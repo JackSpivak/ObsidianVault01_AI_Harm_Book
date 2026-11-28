@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "List councils"
-usage: '{"usedTokens":125826,"contextWindow":1000000,"updatedAt":1795906425540}'
+usage: '{"usedTokens":142028,"contextWindow":1000000,"updatedAt":1795907103064}'
 lastAccessedAt: 1795903542646
 ---
 
@@ -638,3 +638,137 @@ agents may hold multiple perspectives held by any of several traditions of which
 
 Do you want me to record these three statements in the ledger as a proposal, with the candidate relation names and their status as open? I would not log them as decided until you confirm the wording.
 [Timestamp: 2026/11/28 15:53:34]
+
+**user**: disciplines may be agents in the sense that they create regulatory bodies for themself and for the practice of the discipline.  they may certify member agents.  they may have adjudicating bodies determining whether practitioners are practicing iin ways conssistent with policies, codes of conduct,, training requirements, practice guidelines and/or requirements
+[Timestamp: 2026/11/28 15:58:03]
+
+**ai**: Yes, this moves disciplines from "body of practitioners" to a social agent that can act on its members. Much of what you describe is already in the schema, but a few pieces are missing.
+
+**Already covered:**
+- **Creating regulatory bodies.** The 2026-11-25 decision says a `RegulatoryInstitution` is a kind fixed by its founding charter, and that "Regulator" is a role any agent can hold. A discipline can establish one. A discipline can also hold the Regulator role over its own practice, which the role model allows.
+- **Codes, guidelines and training requirements.** These are `Norm`s (dul:Norm), so they fit as they are.
+- **Adjudication.** The 2026-11-28 procedure decision gives `AssessmentProcedure` an `issuedBy` (the body that writes it) and a `hasEnforcementAuthority` (the body that can act on a judgment). A disciplinary panel reviewing whether a practitioner followed the code is an `Assessment` under such a procedure.
+
+**Missing:**
+- **Certification as a thing, not a property.** A certificate has a holder, a scope, a date range and possibly a revocation. By the 2026-11-28 object-or-data rule, it needs to be an object, `Certification`, not a literal. Proposed relations: `Discipline establishes RegulatoryInstitution`, `RegulatoryInstitution grantsCertification Certification`, and `Certification certifiesAgent Agent`. Each name shows its direction.
+- **Self-regulation.** The same discipline is both regulator and regulated. The model permits this, but the conflict of interest should be a recorded, assessable feature, not something the schema hides.
+- **Who the codes belong to.** The 2026-11-28 decision says a procedure is not linked to a `PerspectiveType`, so the discipline's codes attach through `issuedBy`. That keeps the code separate from the lens. It also means a discipline's code can differ from the perspective its practitioners use. That is a real case, and it should be tested rather than assumed away.
+
+**What this does to the open items:**
+- **S22** (do disciplines hold perspectives?) moves forward. Disciplines appear to be agents that establish regulators, certify members and adjudicate conduct. Whether they also hold perspectives is still separate.
+- **S15** (`heldBy`) gets a clearer answer for disciplines: they act through institutions and procedures, not by directly holding a perspective.
+- **Collective agency** is now concrete. The discipline's unity comes from its `unitySource` (norms, and possibly commandAndControl through its regulator) and its `unityLocus` (the body that issues the codes). That fits the 2026-11-25 decision on shallow agency.
+
+Do you want me to log this as a proposal in the ledger, with the candidate relation names and open points, and mark S22 as partly answered? I would leave it unlogged as a decision until you have confirmed the wording.
+[Timestamp: 2026/11/28 15:58:03]
+
+**user**: ok.  this is as far as i want to go.  should all that we note here and glean from earlier conversations be summarized, linked and explained in a central location - probably a design note - for future reference/resolution
+[Timestamp: 2026/11/28 16:00:24]
+
+**ai**: Yes. Several of these points are scattered across the decisions log, the ledger, the skeleton schema and this chat, and some are only in chat. A single design note would stop them drifting apart.
+
+I suggest a note in `04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/`, named something like **Design Note - Perspectives, Disciplines, Traditions and Agency (open)**. It would contain:
+
+1. **Settled decisions that the note depends on**, each linked to its [[Decisions_Log]] entry: the `PerspectiveType` / `PerspectiveSpecification` split (2026-11-17), `usesHarmCategory` and the directional naming commitment (2026-11-28), `assessedFromPerspective` (2026-11-28), the procedure ownership rules (2026-11-28), `Regulator` as a role and `RegulatoryInstitution` as a class (2026-11-25), and the shallow agency rule with `unitySource` and `unityLocus` (2026-11-25).
+2. **Open items and their blockers**, taken from the ledger: S15 (`heldBy`), S16 (`usedBy` against `practisedIn`), S21 (deferred scope), S22 (do disciplines or communities hold perspectives), S25 (naming test, not run) and S9. Each would show its domain and range as currently written, since those conflict.
+3. **Candidate relations from this discussion, marked as proposals**: `hasPerspective`, `memberOf`, `subdisciplineOf`, `alignedWith` or `characteristicPerspective`, `establishes`, `grantsCertification`, `certifiesAgent`, plus the `Certification` object and its validity dates.
+4. **Points to test rather than assume**: self-regulation as an assessable conflict, a discipline's code differing from the perspective its members use, agents who belong to several traditions, and collective agency.
+5. **A short glossary** of the terms used, so that "discipline", "tradition", "perspective" and "lens" keep the meanings already logged.
+
+Once the note exists, the ledger items can link to it instead of repeating the text. Do you want me to create it with that outline? It would be marked Draft, and nothing in it would be logged as settled.
+[Timestamp: 2026/11/28 16:00:24]
+
+**user**: great. do it
+[Timestamp: 2026/11/28 16:00:52]
+
+**ai**: I created the design note at `04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Design Note - Perspectives, Disciplines, Traditions and Agency (open).md`. It is marked **Draft**.
+
+It has eight sections:
+1. **Glossary** of the working meanings of tradition, perspective, council, discipline and agent.
+2. **Settled decisions it depends on**, each with its date and log reference.
+3. **Perspectives, traditions and agents** (proposals): `hasPerspective`, `subdisciplineOf`, `alignedWith`, `memberOf`.
+4. **Disciplines as agents** (proposals): `establishes`, `grantsCertification`, `certifiesAgent`, and the procedure links. It also records self-regulation and code-versus-lens divergence as open.
+5. **Open items and blockers** from the ledger (S1, S9, S15, S16, S21, S22, S25).
+6. **Conflicting domains and ranges**, mainly the three different domains of `heldBy`.
+7. **Points to test**, not assume.
+8. **Next steps**, in order.
+
+Nothing in the note is logged as settled. Items 3 and 4 are proposals until you confirm them one at a time. I also did not change the ledger or the decisions log, so the ledger entries still say "Open" and do not yet link to the note. Do you want me to add a link to the note from S15, S16, S21 and S22 in the ledger?
+<!-- copilot-message {"tools":["write (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Design Note - Perspectives, Disciplines, Traditions and Agency (open).md"]} -->
+[Timestamp: 2026/11/28 16:00:52]
+
+**user**: ok.  back to the work we were doing with vocabulary
+
+i think we are at #3  assigning and partitioning the harmcategories.   can uou restate that
+[Timestamp: 2026/11/28 16:03:51]
+
+**ai**: Step 3 is to **audit and re-partition the 31 v1 harm categories**, so that each one sits in the vocabulary scheme of the perspective it actually comes from.
+
+**What the step involves:**
+1. **Start from the current state.** All 31 categories sit in one working scheme, `ex:V1HarmCatalog`, with the note "source perspective not yet recorded." Their definitions, scope notes and history notes are carried over from v1.
+2. **Assign each category to a source.** For each one, decide which council (of the seven) it comes from, and record that with `skos:inScheme` pointing to the matching scheme, such as `hovoc:EthicsPerspectiveVocab`.
+3. **Handle categories with more than one source.** Either give the category one primary home and record the others as mappings, or keep it in one scheme and link it to the other schemes with `skos:closeMatch`, `skos:broadMatch`, `skos:narrowMatch` or `skos:relatedMatch`, each with a one-line reason.
+4. **Keep the hierarchy within each scheme.** `skos:broader` links are kept only within a scheme, and never cross schemes.
+5. **Record the provenance of each assignment.** Use `dcterms:source` or `prov:wasDerivedFrom`, so the reason for each placement can be traced to a council review or a v1 note.
+
+**The main obstacle:** the v1 file does not say which perspective each category came from. So step 3 cannot be done by reading the file alone. Each assignment needs evidence from the council reviews (the seven reviews of PerspectiveStructure 0.01 and the council rosters in [[Claude_philosophers]]). Where a category has no clear source, it should be marked **unassigned**, not forced into a scheme.
+
+**What I suggest next:** I list the 31 categories with their v1 identifiers and labels, and for each one propose a council assignment with the evidence, marked as a proposal. You then confirm or change each one before I write any `skos:inScheme` statements. Should I start with that list?
+[Timestamp: 2026/11/28 16:03:51]
+
+**user**: perfect do it
+[Timestamp: 2026/11/28 16:04:38]
+
+**ai**: Here is the proposed partition of the 31 v1 categories, plus the root. These are **proposals**. I have assigned each one from its label and definition and from the council rosters in [[Claude_philosophers]]. I have not yet checked each assignment against the evidence in the seven council reviews, so the confidence column matters. Nothing has been written to any file.
+
+**Scheme keys:** Cl = Classical, Et = Ethics, Lg = Legal, Lo = Logic, Ph = Physics, SF = Sci-Fi, Co = Cognitive. "Primary" is the proposed home, and "mapped" is a proposed `skos:closeMatch` or `skos:relatedMatch` to another scheme.
+
+| # | v1 category | Primary scheme | Confidence | Mapped to | Reason |
+|---|---|---|---|---|---|
+| 0 | HarmCategory (root) | none (hub candidate) | n/a | all | Cross-cutting root; no single lens owns it |
+| 1 | ExperientialCategory | Et | Medium | Cl | Harm as felt experience (Mill, Singer) |
+| 2 | HedonicCategory | Cl | High | Et | Pleasure and pain (Epicurus: ataraxia, aponia) |
+| 3 | DignitaryRelationalCategory | Et | Medium | Lg | Dignity and relations (Kant, Gilligan) |
+| 4 | PsychologicalEmotionalTraumaCategory | Co | Low | Et | Psychological injury; no clear classical match in the roster |
+| 5 | NuisanceSensoryOffenseCategory | Lg | High | Et | Tort of nuisance |
+| 6 | VicariousMoralInjuryCategory | Et | Medium | Co | Moral injury to a witness (care ethics) |
+| 7 | WelfareInterestCategory | Lg | Medium | Et | Interest-based harm sits in legal interests |
+| 8 | InterestSetbackCategory | Lg | Medium | Et | Counterfactual setback to interests |
+| 9 | PublicCriminalCategory | Lg | High | none | Crime against the public (Hart, Holmes) |
+| 10 | PrivateTortiousCategory | Lg | High | none | Private wrong (Holmes, Fuller) |
+| 11 | ExpectationRelianceCategory | Lg | High | none | Reliance on promises (Fuller) |
+| 12 | ProbabilisticRiskCategory | Lo | Medium | Ph | Risk under uncertainty (Bayes) |
+| 13 | CollectiveEnvironmentalCategory | Ph | Medium | Lg | Environmental, collective (Dyson, Fermi) |
+| 14 | OpportunityCostChoiceCategory | unassigned | Low | Et | Economic lens; no economist in the seven rosters |
+| 15 | DeontologicalRightsCategory | Et | High | none | Rights violations (Kant) |
+| 16 | KantianDeontologicalCategory | Et | High | none | Kantian duty and ends |
+| 17 | InjuriaSineDamnoCategory | Lg | High | none | Injury without damage (Roman law) |
+| 18 | EpistemicTestimonialCategory | Lo | Medium | Co | Testimony and trust (Descartes, Peirce) |
+| 19 | FiduciaryBetrayalCategory | Lg | High | Et | Breach of trust (legal fiduciary duty) |
+| 20 | TeleologicalDeprivationCategory | Cl | High | none | Harm as thwarting a telos (Aristotle) |
+| 21 | PerfectionistTeleologicalCategory | Cl | High | Et | Perfectionism (Aristotle, Confucius) |
+| 22 | DeprivationCategory | Cl | Medium | Et | Deprivation of future goods |
+| 23 | CapabilityStructuralCategory | Et | Medium | Cl | Capabilities and justice (Rawls) |
+| 24 | WrongfulDeathConsortiumCategory | Lg | High | none | Wrongful death and loss of consortium |
+| 25 | ParensPatriaePaternalisticCategory | Lg | High | none | State protection of the vulnerable |
+| 26 | AttachmentDevelopmentalCategory | Co | Medium | Et | Attachment and development (Gopnik, Saxe; Gilligan) |
+| 27 | SystemicCyberneticCategory | Co | Low | SF | Systems and feedback (Friston, Hofstadter; Asimov) |
+| 28 | ExternalityCoordinationCategory | Lg | Low | Ph | Externalities and coordination |
+| 29 | InformationAsymmetryCategory | Lo | Low | Lg | Information gaps between parties |
+| 30 | AlgorithmicAlignmentCategory | Co | Low | Et | Misalignment of algorithms (Hinton, Dennett) |
+| 31 | EpistemicPollutionCategory | Lo | Medium | SF | Degradation of shared knowledge (Arendt, Popper) |
+
+**Summary of the proposal:**
+- **Confident (High):** 13 categories, mostly legal and classical.
+- **Medium:** 12 categories.
+- **Low or unassigned:** 6 categories (4, 14, 27, 28, 29, 30). These need a check against the council reviews, and two of them (14 and 28) may need a lens the seven councils do not have, such as an economic one.
+- **Hub:** the root, which should stay outside any single scheme.
+
+**Decisions needed from you:**
+1. Accept or change each primary assignment, especially the low-confidence rows.
+2. For row 14 (OpportunityCostChoice), decide whether to leave it unassigned or to propose an economics council.
+3. Confirm that the root stays a hub, not a member of a scheme.
+
+Once you confirm, I will write the `skos:inScheme` and `skos:broader` statements, with `dcterms:source` provenance back to v1, and record the mappings. Should I save this table as a working note first, so that the decisions can be recorded against it?
+<!-- copilot-message {"tools":["read (read): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Proposed Class Tree and DUL Alignment.md"]} -->
+[Timestamp: 2026/11/28 16:04:38]
