@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "List councils"
-usage: '{"usedTokens":121263,"contextWindow":1000000,"updatedAt":1795905883375}'
+usage: '{"usedTokens":125826,"contextWindow":1000000,"updatedAt":1795906425540}'
 lastAccessedAt: 1795903542646
 ---
 
@@ -596,3 +596,45 @@ Please retry in 15.977863825s.
 Do you want me to log these domain conflicts in the ledger, so S15 and S16 can be settled against a single domain?
 <!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/ontology/Harm Ontology v3.1 - Skeleton Schema (proposed).md","read (read): 04_Ideas Topics Concepts/Harm Ontology/ontology/Harm Ontology v3.1 - Skeleton Schema (proposed).md"]} -->
 [Timestamp: 2026/11/28 15:44:26]
+
+**user**: ok.  having deferred discussion on discipline and tradition and knowing that we still need to resolve issues of agency (indivvidual and collective) are we still clear that deferring discipline and tradition are not blocking
+[Timestamp: 2026/11/28 15:47:53]
+
+**ai**: Mostly, but not completely. Deferring discipline and tradition does not block the vocabulary work or the category link. It does block the holder relations, and the agency question feeds into them.
+
+**Not blocked:**
+- **The seven concept schemes, the skos:Concepts and their annotations.** The 2026-11-26 ledger entry for S21 says the catalog design does not depend on the discipline and tradition question. That still holds.
+- **`usesHarmCategory`.** Its domain is `PerspectiveType`, which is settled as a first-class object whatever holds it. Its range is the category catalog. Neither end depends on whether disciplines are classes.
+
+**Blocked or affected:**
+- **`heldBy` (S15)** is blocked by S22 ("do disciplines or communities of practitioners hold perspectives?"), and by S25 (the naming and overlap test, not yet run). S22 is the discipline and tradition question under another name, so the deferral and this relation are linked.
+- **Agency sits inside S15 as well.** The skeleton's Open 2 says `CollectiveAgent` is not yet linked to a `PerspectiveType` as its holder. The 2026-11-25 decision on unity (`unitySource` and `unityLocus`) is settled only as a requirement. So the individual and collective holder question is part of the same open item, and it is not resolved by deferring disciplines.
+- **`practisedIn` (S16)** has a `Discipline` domain. If disciplines are not represented as things, that option has no domain. S16 is blocked by S9, and S9 is blocked by S25. So the discipline deferral affects S16 directly, even though the `usedBy` option does not.
+
+**Summary:** The deferral is safe for the catalog and the perspective-to-category link. It is blocking for `heldBy`, for the `practisedIn` option of S16, and for any holder relation to a collective. The ledger does not record these dependencies yet. Do you want me to add them to S15 and S16 so that the blockers are visible?
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 15:47:53]
+
+**user**: i am going to suspect just to go a bit down the rabbithole i want to avoid...  thinking more deeply
+a tradition may hold multiple related but diverging perspectives over time
+a discipline is probably a body of practitioners that may have subdisciplines aligned with one or more perspectives
+agents may hold multiple perspectives held by any of several traditions of which they are considered a member
+[Timestamp: 2026/11/28 15:53:34]
+
+**ai**: These three statements are a useful sketch. They map onto existing decisions and add a few relations that are not in the schema yet. I'd treat them as a candidate for the ledger, not a decision.
+
+**How they fit what's already logged:**
+1. **Tradition holds diverging perspectives over time.** This matches the 2026-11-17 decision, which says a tradition is a holder that contains perspectives over time, linked by `transmittedBy` and `hasPerspective`. The new part is divergence: sibling perspectives within one tradition. The Council concept (a version-defining set, which may be classical or revisionist) already covers versions, so this may be a relation between `PerspectiveType` individuals, not a new class.
+2. **Discipline is a body of practitioners with subdisciplines aligned to perspectives.** This leans toward the community reading of S22, which would make disciplines agents of some kind. It also suggests `subdisciplineOf` and an alignment relation. The skeleton already has `characteristicPerspective` (Discipline → PerspectiveType), so the alignment part may reuse it.
+3. **Agents hold perspectives through membership in traditions.** This answers the question behind S15 for individuals. It is a chain: agent `memberOf` tradition, tradition `hasPerspective` perspective. Holding would then be derived, not asserted directly. That also means `heldBy` may not be needed for individuals at all.
+
+**What this implies, if adopted:**
+- Directional names: `hasPerspective` (Tradition → PerspectiveType), `memberOf` (Agent → Tradition), `subdisciplineOf` (Discipline → Discipline), `alignedWith` or reuse `characteristicPerspective` (Discipline → PerspectiveType). Each name shows its domain, which is what the 2026-11-28 commitment asks for.
+- Time: "over time" means several of these relations need validity dates, so they are time-indexed.
+- S15 narrows: `heldBy` may be replaceable by `memberOf` plus `hasPerspective` for individuals. Collective agents would still need a decision.
+- S22 partly answers itself: if disciplines are bodies of practitioners, they are not themselves holders of perspectives, and their perspectives come through alignment.
+
+**Risks to note before going further:** membership of an agent in several traditions creates multiple perspectives per agent, and an assessment will need to say which one applies. That already fits `assessedFromPerspective`, so it is not a new problem.
+
+Do you want me to record these three statements in the ledger as a proposal, with the candidate relation names and their status as open? I would not log them as decided until you confirm the wording.
+[Timestamp: 2026/11/28 15:53:34]
