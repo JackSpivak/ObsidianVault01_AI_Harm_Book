@@ -181,16 +181,36 @@ Not a DUL class (SKOS, vocabulary layer):
 - Definition: a social object that prescribes or permits conduct.
 - Description: legal personhood, regulatory mandates and corporate charters are expressed as Norms, and their application is a determination.
 
-## Catalogs
+## Catalogs & Council Concept Schemes
 
-A catalog is a `skos:ConceptScheme`, one per source perspective. It is a vocabulary-layer object, not a DUL class.
+A catalog is a `skos:ConceptScheme`, representing the vocabulary layer for a source perspective. Catalogs are vocabulary-layer objects, not DUL classes (per [[Classes and Concepts - How Elements Are Represented]]).
 
-- Each category is `skos:inScheme` of the catalog it comes from.
-- Hierarchy among categories is recorded with `skos:broader` within a catalog. It is not `rdfs:subClassOf`, and the reasoner does not follow it.
-- Shared ideas across catalogs are hubs, with categories as spokes mapped by `skos:closeMatch`, `skos:narrowMatch`, `skos:broadMatch` or `skos:relatedMatch`, each with a one-line reason (the hub-and-spoke pattern, HO-II.d.3).
-- Listing, counting and cross-catalog comparison are SPARQL queries, not reasoner results.
+### The 7 Council Concept Schemes (Schemes & Vocabularies)
+1. `hovoc:ClassicalPerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Classical Philosophy Perspective Vocabulary"@en`
+2. `hovoc:EthicsPerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Ethics & Moral Philosophy Perspective Vocabulary"@en`
+3. `hovoc:LegalPerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Legal Theory & Jurisprudence Perspective Vocabulary"@en`
+4. `hovoc:LogicPerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Epistemology, Logic & Truth Perspective Vocabulary"@en`
+5. `hovoc:PhysicsPerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Applied Physics & Lateral Engineering Perspective Vocabulary"@en`
+6. `hovoc:SciFiPerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Speculative Futures & Science Fiction Perspective Vocabulary"@en`
+7. `hovoc:CognitivePerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Cognitive Science & Theory of Mind Perspective Vocabulary"@en`
 
-**Working catalog for the v1 import:** a single catalog, `ex:V1HarmCatalog`, holds all 31 categories below. Its source perspective is not recorded in the v1 file, so the catalog is split into per-source catalogs once that is decided. Until then the import makes no claim about which perspective each category belongs to.
+### Standard SKOS Descriptive Properties per Concept (`skos:Concept`)
+Every concept (`skos:Concept`) within these schemes carries the following annotation properties:
+- `skos:prefLabel`: Primary preferred term for the category.
+- `skos:altLabel`: Alternative labels, domain-specific names, or phrasing from specific thinkers.
+- `skos:definition`: Formal boundary and definition of the category.
+- `skos:scopeNote`: Contextual scope and exclusions.
+- `skos:note`: General notes on the concept.
+- `skos:usageNote`: Specific guidance on when and how to apply the concept in an assessment.
+- `skos:example` / `skos:usageExample`: Real-world or illustrative examples of the harm category in practice.
+- `skos:historyNote`: Provenance, origin, and historical evolution (e.g., from council reviews or v1 sources).
+- `skos:editorialNote`: Editorial caveats, tensions, or open verification notes.
+- `dcterms:source` / `prov:wasDerivedFrom`: Citations and source provenance linking back to original council transcripts or V1 notes.
+
+### Attachment Rule (DUL Layer vs. Vocabulary Layer)
+- **Do concept schemes or skos:Concepts attach/subclass to `dul:Description`?** **No.** 
+- The *Perspective itself* (`PerspectiveType`) is a DUL class instance residing under `dul:Description`. 
+- The *catalogs and concept schemes* (`skos:ConceptScheme` and `skos:Concept`) exist purely in the SKOS vocabulary layer. They are linked to perspectives via ontology properties, keeping logical reasoning clean and separate from lexical labeling.
 
 ## Relations (working picture)
 
