@@ -101,3 +101,65 @@ The 2026-11-17 decision runs the other way: the tradition holds the perspective,
 2. Resolve the `heldBy` domain conflict (section 6) before S15.
 3. Run the S25 naming test before logging S8 to S20.
 4. Decide S21 when a case requires disciplines or traditions as things in the model.
+
+## 9. Build and staleness check: design (Draft)
+
+Governed by the 2026-11-28 decision on the single membership record in [[Decisions_Log]]. This section is design only. It says what the build should do. Nothing here is built yet.
+
+### 9.1 Single record and generated view
+- **Source (stored):** `PerspectiveType usesHarmCategory PerspectivalHarmCategory`, in the ontology file.
+- **Derived (generated):** `<category> skos:inScheme <scheme>`, one triple for each usage, where the scheme is the perspective's vocabulary scheme (for example `hovoc:EthicsPerspectiveVocab`).
+- Derived triples are never edited by hand. Each generated file starts with a header saying so, and the build overwrites it.
+
+### 9.2 File layout (proposed)
+| Path (under `04_Ideas Topics Concepts/Harm Ontology/ontology/`) | Role | Hand-edited? |
+|---|---|---|
+| `Interdisciplinary Harm Ontology v1.ttl` and later ontology files | Source, including `usesHarmCategory` | Yes |
+| `generated/inscheme.ttl` | Derived `skos:inScheme` triples | No, generated |
+| `profiles/membership-shapes.ttl` | SHACL shapes for the staleness check (profiles layer, `hosh:`) | Yes |
+| `scripts/build_inscheme.py` | Generator | Yes |
+| `scripts/check_membership.py` | Runs the check and returns a status code | Yes |
+| `tests/membership/` | Fixtures, including deliberate mismatches | Yes |
+
+The file names are proposals. The only fixed point is that generated output sits apart from the source and is never edited.
+
+### 9.3 Generator
+- Reads the source file with rdflib.
+- Walks each `usesHarmCategory` triple and writes one `skos:inScheme` triple for the scheme of that perspective.
+- Writes the output in a fixed order, so that a clean rebuild gives a byte-identical file. This makes a change in the file a real change, not noise.
+- Fails if a perspective has no vocabulary scheme, rather than skipping it silently.
+
+### 9.4 Staleness check
+- A SHACL shape loaded from `membership-shapes.ttl`, with a SPARQL constraint (core SHACL cannot compare two properties across nodes).
+- Runs over one graph containing the source and the generated file.
+- Reports two kinds of mismatch, each with the category and scheme named:
+  - **Stale:** a usage with no matching `skos:inScheme`.
+  - **Orphan:** a `skos:inScheme` with no matching usage.
+- Exit status is non-zero on any mismatch.
+
+### 9.5 Build order
+1. Run the generator, which writes `generated/inscheme.ttl`.
+2. Load the source and the generated file into one graph.
+3. Run the membership check and the existing triple validation (`validate_ttl.py`).
+4. Stop on the first failure. Nothing downstream is regenerated from a failed build.
+
+### 9.6 Failure handling
+- A mismatch is repaired by rerunning the build, not by editing the generated file.
+- The check does not repair. If the check fails after a clean build, the generator itself has a bug, and that is the thing to fix.
+
+## 10. Building and testing: open items (not started)
+
+Writing the design does not build anything. Two separate open items follow.
+
+- **Build:** write `build_inscheme.py`, `check_membership.py` and `membership-shapes.ttl`. Requires a decision on the file layout in 9.2, which is proposed here but not logged.
+- **Test in practice:** a test is an open item in its own right, not part of the build. The test should show that the check catches each failure mode, and nothing else. Minimum cases:
+  1. A clean build passes.
+  2. A category added to `usesHarmCategory` with no regeneration fails as **stale**.
+  3. A `usesHarmCategory` link removed with no regeneration fails as **orphan**.
+  4. A regeneration after either change makes the check pass.
+  5. Rebuilding twice without changes gives a byte-identical generated file.
+  6. A perspective with no vocabulary scheme makes the generator fail.
+
+  Fixtures for these cases belong in `ontology/tests/membership/`, next to the existing `tests/three_layer_mini/`. Each case should be a small, hand-made file, so that a failure points to one cause.
+
+Status: design drafted (Draft). Build open. Test open. Neither is logged as settled.
