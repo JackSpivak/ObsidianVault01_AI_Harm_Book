@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "List councils"
-usage: '{"usedTokens":142028,"contextWindow":1000000,"updatedAt":1795907103064}'
+usage: '{"usedTokens":166063,"contextWindow":1000000,"updatedAt":1795907578440}'
 lastAccessedAt: 1795903542646
 ---
 
@@ -772,3 +772,76 @@ i think we are at #3  assigning and partitioning the harmcategories.   can uou r
 Once you confirm, I will write the `skos:inScheme` and `skos:broader` statements, with `dcterms:source` provenance back to v1, and record the mappings. Should I save this table as a working note first, so that the decisions can be recorded against it?
 <!-- copilot-message {"tools":["read (read): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Proposed Class Tree and DUL Alignment.md"]} -->
 [Timestamp: 2026/11/28 16:04:38]
+
+**user**: this is a good exercise. i am almost sure that the experiential category occurred in at least the classical category and possibly the legal but maybe under a adifferent name
+[Timestamp: 2026/11/28 16:06:37]
+
+**ai**: You're probably right about the Classical council, and I was wrong to leave it out. I checked the seven council reviews, and the Legal review does not support your memory.
+
+**Classical: yes, under different names.**
+- **`effectOnHolder`** (Classical review, Epicurus). It asks how holding a lens changes the holder's mind and feelings, using *ataraxia* (calm) against *tarachē* (disturbance). This is the closest match to an experiential harm, but it concerns the person holding the lens, not the person the lens is applied to.
+- **`criterionOfTruth`** (Classical review). Epicurus accepted sensations and feelings as criteria of truth. This is about what counts as evidence, not about harm itself.
+- **The Classical roster** includes Epicurus, whose concern for untroubled mind and freedom from pain (*aponia*) is the root of the hedonic line. That supports `HedonicCategory` as a Classical item, which I had already put there.
+
+**Legal: not supported.** The Legal review has no experiential or mental-state concept. Its closest material is *standardOfProof*, *limitationPeriod* and *changeMode*. The only use of "experience" is Holmes's line that the life of the law has been experience, which is not a harm category. I would not place `ExperientialCategory` in the Legal scheme.
+
+**Other councils with related material:**
+- **Ethics**: `valueTheory`, with its hedonic option (Mill, Singer). This is the best match for the value theory behind experiential harm.
+- **Sci-Fi**: `livedExperience` in the proposed subject's-side group (Le Guin, Rosenblat). This is close to the affected party's experience, which is what the v1 category is about.
+- **Cognitive**: `precisionWeighting`, which covers pain reports discounted in assessment. This is relevant to how experiential harm is recognised, not to the category itself.
+
+**Proposed revision to rows 1 and 2:**
+- **ExperientialCategory**: primary **Classical** (medium confidence, based on `effectOnHolder` and the Epicurean material). Mapped to **Ethics** (`valueTheory`) and **Sci-Fi** (`livedExperience`).
+- **HedonicCategory**: stays **Classical** (high), mapped to Ethics.
+- **Legal** is removed from the experiential rows.
+
+There is a caveat. The Classical material is about the holder's experience, while the v1 category is about the affected party's experience. So the match is partial and should be recorded as a `skos:relatedMatch` with a one-line reason, not a close match.
+
+Do you want me to update the proposed partition table with this revision, and keep the remaining rows as they are until you have checked them?
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology","grep (search): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md","grep (search): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md"]} -->
+[Timestamp: 2026/11/28 16:06:37]
+
+**user**: isint this part of the point? that they can be inScheme for multiple schemes?  and that theres great value in that? knowing that certian kinds of harm are recognized accross many perspectives'
+[Timestamp: 2026/11/28 16:08:00]
+
+**ai**: Yes, you're right, and my earlier framing was too narrow. I proposed one "primary home" for each category, but SKOS allows a concept to belong to several schemes at once. `skos:inScheme` is not limited to one value, and the Proposed Class Tree rule already says a category is in the scheme of the catalog it comes from, without saying only one.
+
+**Why multi-membership is valuable:**
+- It shows which kinds of harm are recognised across many perspectives. A category in four schemes is a harm that four lenses name. A category in one scheme is specific to that lens.
+- It makes the convergence visible. The Legal and Classical reviews, for example, both reached misnaming and the Logic review gave a fourth witness, and that kind of agreement is exactly what multi-membership would show.
+- It answers the question the project actually asks: which harms survive translation between lenses, and which are lens-specific.
+
+**Two things to settle before writing it:**
+1. **It duplicates a fact we already record.** `PerspectiveType usesHarmCategory PerspectivalHarmCategory` (logged 2026-11-28) says the same thing as "this category is in this perspective's scheme". We need one as the source and the other derived, or they will drift apart. My suggestion is that `usesHarmCategory` is the source and `skos:inScheme` is generated from it, or the reverse. Either way, the choice should be logged.
+2. **One concept, several definitions.** A category shared across schemes can carry only one `skos:prefLabel` per language, and a council may define the same harm differently. The hub-and-spoke rule was designed for this. Shared identity can be one concept with per-scheme notes, or a hub with one spoke per perspective linked by `skos:closeMatch`. This is a real choice, not a detail.
+
+**Revised step 3, if you agree:** each category is assigned to every scheme whose perspective recognises it, with an evidence level per assignment (direct text, inferred from the label, or not supported). Then the cross-perspective count is a SPARQL query, not a judgment. The experiential category would then be in Classical (supported) and possibly Ethics (via `valueTheory`) with the caveat about the holder versus the affected party. Low-evidence assignments would be marked as such, not dropped.
+
+Do you want me to log the two points above as open questions in the design note, and then redo the partition as multi-membership with evidence levels?
+[Timestamp: 2026/11/28 16:08:00]
+
+**user**: one thing rather than having us duplicating a fact we already record can we simply leave the record in a single place.  i suspect the answer is no.  and that we are somehow trying to enable a different direction or means of querying.  is that correct?
+
+if we simply make our verbs directional and properly reverse domain and range is this enough?
+[Timestamp: 2026/11/28 16:12:43]
+
+**ai**: Yes, you're correct on both points.
+
+**Why we were duplicating.** `skos:inScheme` and `usesHarmCategory` record the same fact in two layers. One is the vocabulary layer, which SKOS tools read to list a scheme's members. The other is the ontology layer, which the reasoner and SHACL use. The duplication is there because each layer has its own query habits, not because either fact is missing. So the real question is which direction each layer needs to query.
+
+**Direction is the point.** Two questions are common:
+- *Forward:* which categories does this perspective use? That is `usesHarmCategory` read left to right.
+- *Reverse:* which perspectives recognise this category? That is the same triple read backwards.
+
+Reversing the triple pattern in SPARQL already answers the reverse question, so we do not need a second assertion for it. A single `usesHarmCategory` triple is enough for both directions in queries.
+
+**Is directional naming plus correct domain and range enough?** For querying, yes. For the reasoner, the domain and range matter more than the name. Getting them right fixes what the reasoner infers. Two caveats:
+- **Direction in the name is for readers, the domain and range are for the reasoner.** Both are needed, and a wrong domain will produce wrong inferences even if the verb reads well.
+- **An `owl:inverseOf` property is optional.** It gives a named reverse direction (for example `recognisedByPerspective`, Category → PerspectiveType) without a second assertion. It is worth adding only if you want the reverse readable in the ontology itself.
+
+**Practical consequence.** If `usesHarmCategory` is the one record, `skos:inScheme` becomes an export, generated from it, and never edited by hand. That keeps a single source. A concept can still sit in several schemes, because `usesHarmCategory` is already many-to-many.
+
+**Still open after this:** the per-scheme wording problem. One concept can carry only one `skos:prefLabel` per language, so a category seen differently by two councils needs either a shared concept with per-perspective notes, or a hub with spokes. Direction does not solve that.
+
+Do you want me to log this as a decision: `usesHarmCategory` is the single source, the reverse is by query or an optional inverse, `skos:inScheme` is generated, and the wording question stays open?
+[Timestamp: 2026/11/28 16:12:43]
