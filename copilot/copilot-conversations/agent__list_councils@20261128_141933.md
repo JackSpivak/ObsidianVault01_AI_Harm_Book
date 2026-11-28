@@ -3,11 +3,11 @@ epoch: 1795900773575
 mode: agent
 backendId: opencode
 sessionId: "ses_ddbfe00edffeAaGB9vQnfpa6IM"
-model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
+model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "List councils"
-usage: '{"usedTokens":54796,"contextWindow":1048576,"updatedAt":1795905206386}'
+usage: '{"usedTokens":121263,"contextWindow":1000000,"updatedAt":1795905883375}'
 lastAccessedAt: 1795903542646
 ---
 
@@ -512,3 +512,87 @@ Rather than tagging every individual concept with a property like `heldByPerspec
 ### Which one should be used?
 In your current schema design ([[Proposed Class Tree and DUL Alignment]]), the established relation is **`usesCategory`** (or `hasCategory`), running from the `PerspectiveType` to the category. This matches how assessments work: an assessment invokes a perspective, and that perspective draws upon its catalog of categories (`PerspectivalHarmCategory` / `skos:Concept`) via `usesCategory`.
 [Timestamp: 2026/11/28 15:33:24]
+
+**user**: ok.  i thought we resolved this in a different conversation and logged it. the reason i got it wrong (and literally backwards) is because the phrase is direction agnostic.  i thought we decided that a PerspectiveType could be assigned to use something like usesHarmCategory or hasHarmCategory.  this is both expressive and directional because surely a perspectivetype might have other categories
+[Timestamp: 2026/11/28 15:36:40]
+
+**ai**: You are entirely right, and that distinction is much more precise. 
+
+Naming the property **`usesHarmCategory`** or **`hasHarmCategory`** (running explicitly from `PerspectiveType` $\rightarrow$ `PerspectivalHarmCategory` / `skos:Concept`) is far more expressive, completely unambiguous about direction, and prevents any backward confusion with holder relations. 
+
+Let's check if `usesHarmCategory` or `hasHarmCategory` is logged or if we should explicitly record it in your decisions log and ontology notes. It solves the exact directional ambiguity you highlighted.
+[Timestamp: 2026/11/28 15:36:40]
+
+**user**: please check everywhere and log this as a decision.  also at a higher level lets make a commitment and practice to only use object property names that are semantically directional and appropriately semantically directional
+[Timestamp: 2026/11/28 15:38:38]
+
+**ai**: **Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 15.977863825s.
+more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 15.977863825s.
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology","glob (search): 04_Ideas Topics Concepts/Harm Ontology","glob (search)","read (read): 02_Claude_Admin/Decisions_Log.md"]} -->
+[Timestamp: 2026/11/28 15:38:38]
+
+**user**: continue
+[Timestamp: 2026/11/28 15:38:56]
+
+**ai**: No existing entry uses `usesHarmCategory` or `hasHarmCategory`, so I'll log it as new and correct the relation in the schema.I logged the decision and corrected the schema. I could not find any earlier log entry for `usesHarmCategory` or `hasHarmCategory`, so I've recorded it as new. If you resolved it in another chat, that record is not in the vault, and you may want to check that chat's history for any wording to reconcile.
+
+**Decisions_Log (2026-11-28, newest entry at the top of the table):**
+- A `PerspectiveType` `usesHarmCategory` a `PerspectivalHarmCategory` (`skos:Concept`). The perspective is always the domain and the category is always the range.
+- This replaces the direction-agnostic `usesCategory` and `hasCategory`.
+- `heldBy` stays a separate relation, from a holder to a perspective. It is not the inverse of `usesHarmCategory`.
+- **Standing commitment:** object property names must show their direction in the name, read left to right as subject, verb, object. Names such as `usesCategory`, `category` or `relatedTo` are not used for object properties. This applies to new properties, and to existing ones when they are next edited.
+- Status: settled for the name and direction. I have not decided whether `hasHarmCategory` should also exist as an alias.
+
+**Schema:** [[Proposed Class Tree and DUL Alignment]] now lists `usesHarmCategory` in the Relations section, with its direction stated and a note that it is distinct from `heldBy`. The only other `usesCategory` reference was in that section, so nothing else needed changing.
+
+**Still open:** the `heldBy` question (ledger S15 and S22). Whether a discipline or community can hold a perspective is undecided, so that relation has no settled range yet.
+<!-- copilot-message {"tools":["grep (search): 02_Claude_Admin","grep (search): 04_Ideas Topics Concepts/Harm Ontology","edit (edit): 02_Claude_Admin/Decisions_Log.md","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Proposed Class Tree and DUL Alignment.md"]} -->
+[Timestamp: 2026/11/28 15:38:56]
+
+**user**: hang on.  did we make a similar decision for this and simply use a different choice of name?  i remember going thru this before. if we did i want to see the other naming
+[Timestamp: 2026/11/28 15:41:04]
+
+**ai**: Yes, the closest precedent is the `assessedFromPerspective` decision, logged 2026-11-28 in the same batch as the placement test. It is the only logged case where we chose one relation name over alternatives on the grounds that the name should carry its meaning and direction.
+
+**The alternatives that were considered:**
+- **`takenFrom`** (from the 2026-11-17 Perspective entry, `Assessment takenFrom PerspectiveSpecification`) was renamed. The stated reason was that it reads as a citation.
+- **`enabledBy`** was rejected because it reads as a licence. The lens was never meant to grant permission.
+- **`enablesAssessment`** was removed altogether. The log says nothing in the graph should grant permission to an assessment through a lens.
+- The chosen name was **`assessedFromPerspective`**. The author said it was "uniquely meaningful and expressive", and it runs from the assessment to the perspective specification.
+
+**Related naming decisions:**
+- **`hasConstituent`, not `hasMember`** (2026-11-25, emergent wholes). The new name says the whole is made up of its parts.
+- **`participatesIn`, with inverse `hasMember`** (2026-11-14, causal assembly). This was an early direction choice, though it did not state a general rule.
+
+**What I did not find:** an earlier entry that compares `usesHarmCategory` with other names for the perspective-to-category link. The 2026-11-28 `assessedFromPerspective` entry is the nearest match, but it deals with a different relation. If you remember an alternative being discussed for the category link, it may have been in a chat that was not saved to the vault.
+
+**Still open on the same naming question:** S16 (`usedBy` against `practisedIn`) and S15 (`heldBy`) are both unresolved, so those names may need the same directional test.
+<!-- copilot-message {"tools":["grep (search): 02_Claude_Admin","grep (search): 04_Ideas Topics Concepts/Harm Ontology","grep (search): 02_Claude_Admin/Decisions_Log.md"]} -->
+[Timestamp: 2026/11/28 15:41:04]
+
+**user**: for s16 and s15 what are the domains of those properties
+[Timestamp: 2026/11/28 15:44:26]
+
+**ai**: The domains are set out in the v3.1 Skeleton Schema, but the schema gives them inconsistently, and neither has been logged.
+
+| Property | Domain (as written) | Range (as written) | Where it appears | Notes |
+|---|---|---|---|---|
+| `heldBy` (S15) | **PerspectiveType** | Discipline | PerspectiveType branch | Reads "perspective is held by discipline". |
+| `heldBy` (S15) | **Discipline** | Agent (community of practitioners) | Discipline branch | A second `heldBy` on a different class, with a different range. |
+| `heldBy` (S15) | Open 2 suggests **CollectiveAgent** → PerspectiveType | | Open questions | A third reading, with the arrow reversed. |
+| `usedBy` (S16) | **PerspectiveType** | Agent (organisations) | PerspectiveType branch | Also listed in the 2026-11-25 Relations section of [[Proposed Class Tree and DUL Alignment]], with `heldBy` and `transmittedBy`. |
+| `practisedIn` (S16 alternative) | **Discipline** | FieldOfApplication | Discipline branch | The alternative to `usedBy` for "settings". |
+
+**What this means for the naming question:**
+- **`heldBy` has three different domains in the skeleton.** The PerspectiveType and Discipline entries point in opposite directions, and the Open 2 note points in a third way. Any choice has to name the domain before the name can be settled.
+- **The 2026-11-17 decision points the other way from the PerspectiveType entry.** It says a tradition holds perspectives, through `transmittedBy` and `hasPerspective`. That makes the holder the domain and the perspective the range, which is the reverse of `PerspectiveType heldBy Discipline`.
+- **`usedBy` is a passive form.** Under the 2026-11-28 commitment, the domain is the perspective, so "perspective usedBy agent" is directionally correct when read left to right. The name does not show the domain, though, so the commitment may call for an active or explicit form if S16 is settled that way.
+- **S16 is blocked by S9**, so the `usedBy` versus `practisedIn` choice cannot be made yet. Under the current schema, `practisedIn` has a different domain (Discipline, not PerspectiveType). That means the two options are not alternative names for one relation. They describe different things.
+
+Do you want me to log these domain conflicts in the ledger, so S15 and S16 can be settled against a single domain?
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/ontology/Harm Ontology v3.1 - Skeleton Schema (proposed).md","read (read): 04_Ideas Topics Concepts/Harm Ontology/ontology/Harm Ontology v3.1 - Skeleton Schema (proposed).md"]} -->
+[Timestamp: 2026/11/28 15:44:26]

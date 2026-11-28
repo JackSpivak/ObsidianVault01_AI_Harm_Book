@@ -216,7 +216,7 @@ Every concept (`skos:Concept`) within these schemes carries the following annota
 
 - `originatedBy`: founder or originator to a perspective.
 - `heldBy`, `transmittedBy`, `usedBy`: holders and users of a perspective, each optional, repeatable and time-indexed. Holder kinds are not yet settled (ledger S15, S22).
-- `usesCategory` (or `hasCategory`): a perspective to the categories it uses. Several perspectives may use one category.
+- `usesHarmCategory`: `PerspectiveType` → `PerspectivalHarmCategory`. The perspective uses the category. Direction is fixed by the name: the perspective is the domain, the category is the range. Several perspectives may use one category, and one perspective may use many (logged 2026-11-28; see [[Decisions_Log]]). Not to be confused with `heldBy`, which runs from a holder to a perspective.
 - `hasClassificationClaim`, `claimsCategory`, `assessedBy`, `usedPerspective`, `citesBasis`, `atHorizon`: the claim pattern above.
 - `hasBearer`, `judgesState`, `atHorizon`, `assessedBy`, `perspective`, `standard`: on HarmDetermination (already logged 2026-11-25).
 
