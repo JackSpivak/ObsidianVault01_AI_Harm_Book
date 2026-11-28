@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Blockers and open questions"
-usage: '{"usedTokens":259317,"contextWindow":1000000,"updatedAt":1795897524316}'
+usage: '{"usedTokens":274080,"contextWindow":1000000,"updatedAt":1795899705037}'
 ---
 
 **user**: Blockers and Open Questions
@@ -1698,3 +1698,51 @@ The later structuring into a schema happened in the same chat, around line 506, 
 I also added a short "Still open" note saying that per-attribute provenance has not been traced yet. That note is my addition, not part of the earlier responses.
 <!-- copilot-message {"tools":["edit (edit): copilot/skills/harm-ontology-gap-analyst/references/GAP_MAPPING_BENCHMARKS.md"]} -->
 [Timestamp: 2026/11/28 13:25:06]
+
+**user**: in the conversation agent__2_plus_2@20261121_2115 a gap analysis methodology was developed that examined the adequacy of Harm Ontology 3 to represent concepts and results in real world risk management frameworks
+
+please describe in detail how gaps in classes, attributes etc were identified for 3 example frameworks
+[Timestamp: 2026/11/28 13:55:59]
+
+**ai**: The gap analysis in that chat was a single-pass comparison, not a documented procedure. The method can be reconstructed from the transcript, but it was not applied systematically to each framework, so I'll describe what happened and where it falls short.
+
+**Starting point.** Before the gap analysis, the assistant produced a table of about ten evaluative frameworks (lines 380–390). Each row gave the framework's basis, purpose, typical domains, professional users, governing bodies and scale of use. This table came from the model's own knowledge, without sources or verification.
+
+**The comparison step.** You asked for a mapping of those frameworks onto the `PerspectiveType` structure, to find missing or insufficiently expressive classes, subclasses and attributes (line 395). For each framework the assistant seems to have asked three questions:
+
+1. What does the framework need in order to operate in practice?
+2. Does v3 already have a place for that need?
+3. If not, what is the smallest addition that would hold it?
+
+Where the answer to (2) was no, a gap was recorded in four parts: the real-world need, what v3 lacks, and a proposed remedy.
+
+**Three examples, as the transcript records them:**
+
+- **Cost-Benefit Analysis.** The need is a common unit for trade-offs, such as monetised value or QALYs, against which costs and benefits are summed. The assistant said v3 has `commensurability` in its epistemic properties but no structured slot for the valuation method or currency. The proposed remedy was a `valuationCurrency`-type property on `PerspectiveType`. This became Group 2 of the procedure.
+- **Environmental Impact Assessment.** The need is legal backing: a statutory mandate, a binding veto, and an enforcing agency. The assistant said `PerspectiveType` has `lineage`, `foundationalCommitments` and `disciplines` but nothing for statutory standing. The proposed remedy was `statutoryMandate` or `enforcementAuthority` on `PerspectiveType`. This became Group 1. The EIA case also raised the trigger question (when an assessment must happen), which became Group 3.
+- **Clinical Bioethics.** The need is an output that binds: a halt, a protocol change, or a mandated modification. The assistant said v3 records verdicts such as Harmful or Beneficial but has no class for the remedy the framework must issue. The proposed remedy was a `Remedy` or `PrescriptiveOutput` class linked from the assessment. This became Group 4.
+
+**Where the method is weak, and what that means for S27:**
+
+- **The framework table and the v3 check were both from memory.** The transcript does not show a check of each claimed v3 element against the schema file. For example, the claim that v3 has `commensurability` should be verified before it is relied on.
+- **The proposed remedies sat on `PerspectiveType`.** Those were the same placement that S26 later corrected. So the gap list identified needs correctly, but the first remedies put the fixes on the wrong node. This is why the placement decisions were needed.
+- **Only four gap groups were produced from ten frameworks.** Nothing in the transcript shows how the other frameworks were assigned to the four groups, or whether any framework produced a gap that did not fit.
+
+So the honest description is: the gaps were identified by asking, for each framework, what it needs that the model lacks, and by recording the need, the missing element and a proposed fix. The method was not written down as a repeatable procedure, and its checks were not done against the source file. If you want it recorded as a method, I can draft that note, marking each step as done or not done.
+<!-- copilot-message {"tools":["read (read): copilot/copilot-conversations/agent__2_plus_2@20261121_211527.md"]} -->
+[Timestamp: 2026/11/28 13:55:59]
+
+**user**: i do want this method recorded along with the examples above
+[Timestamp: 2026/11/28 14:01:01]
+
+**ai**: I've recorded the method in `GAP_MAPPING_BENCHMARKS.md`, in a new section "Method: how the gaps were identified", placed after the provenance section.
+
+It contains:
+
+- **Eight steps**, each marked done or not done. Steps 1 to 5 were done in the transcript. Steps 6 to 8 were not: checking claims against the schema file, verifying each framework against a source, and testing coverage.
+- **The three worked examples**: Cost-Benefit Analysis, Environmental Impact Assessment and Clinical Bioethics. For each, the need, what the model lacks, the remedy proposed, and whether that remedy's node was tested. None was tested at the time. Each was later placed under the S26 decisions.
+- **Four weaknesses** to correct before reuse: remedies placed on the wrong node first, unchecked claims about the model, untested coverage, and only three of the ten frameworks worked through.
+
+I did not mark the method as validated. It is a record of what was done, with the gaps stated.
+<!-- copilot-message {"tools":["edit (edit): copilot/skills/harm-ontology-gap-analyst/references/GAP_MAPPING_BENCHMARKS.md","grep (search): copilot/skills/harm-ontology-gap-analyst/references/GAP_MAPPING_BENCHMARKS.md"]} -->
+[Timestamp: 2026/11/28 14:01:01]
