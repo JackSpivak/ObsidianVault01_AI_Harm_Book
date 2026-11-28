@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Blockers and open questions"
-usage: '{"usedTokens":249369,"contextWindow":1000000,"updatedAt":1795859537213}'
+usage: '{"usedTokens":256933,"contextWindow":1000000,"updatedAt":1795895820985}'
 ---
 
 **user**: Blockers and Open Questions
@@ -1644,6 +1644,48 @@ Recommendation: log S28 now as settled for the assessment side, with the tie-bre
 **user**: yes
 [Timestamp: 2026/11/28 02:53:33]
 
-**ai**: 
+**ai**: I've logged S28 as settled for the assessment side.
+
+- **Decisions_Log:** a new 2026-11-28 row. It adopts the four-category placement test from `PLACEMENT_TEST.md` for every new element, and records the two follow-ups.
+- **Change ledger, S28:** marked settled for the assessment side. It now blocks only S27. The two follow-ups are recorded: a tie-break rule for elements that cannot be split, and running the test on `PerspectiveType` groups 0 to 12. Follow-up (b) gates the lens groups.
+
+S27 (the four gap groups) is now unblocked, because its blockers, S26 and S28, are both settled in substance. Do you want to take S27 next, or the two follow-ups first?
 <!-- copilot-message {"tools":["edit (edit): 02_Claude_Admin/Decisions_Log.md","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
 [Timestamp: 2026/11/28 02:53:33]
+
+**user**: yes
+[Timestamp: 2026/11/28 12:53:00]
+
+**ai**: Your "yes" doesn't say which of the two options you meant, so I haven't started either one.
+
+- **S27, the four gap attribute groups:** go through each attribute and place it on `AssessmentProcedure`, `Assessment`, `AssessmentOutput` or `RemedialObligation`, and mark any that don't yet fit.
+- **The two follow-ups:** write the tie-break rule for elements that can't be split, and run the placement test on `PerspectiveType` groups 0 to 12.
+
+Which one should we start with?
+[Timestamp: 2026/11/28 12:53:00]
+
+**user**: do we know which of the attributes were contributed as gaps identified by what perspective
+[Timestamp: 2026/11/28 12:54:50]
+
+**ai**: The vault records which frameworks the gap groups were benchmarked against, but not which perspective contributed each attribute.
+
+The source is the file above, `GAP_MAPPING_BENCHMARKS.md`. It states that the four groups were identified by benchmarking against frameworks such as CBA, EIA, PRA, the capability approach, antitrust economics, constitutional review, LCA, clinical bioethics and algorithmic impact assessments. Each group is described as a bridge from abstract traditions to institutional practice.
+
+So the contribution is at the level of the group, not the attribute, and the mapping is to institutional frameworks rather than to the lenses in our `PerspectiveType` set. For example, `valuationCurrency` cites cost-benefit and capability frameworks, but the file does not say which of those is the source of each value.
+
+If you want per-attribute provenance for the S27 decisions, the next step is to trace each attribute to a named framework and a source, and mark any that have no source. Should I do that before we place them?
+<!-- copilot-message {"tools":["read (read): copilot/skills/harm-ontology-gap-analyst/references/GAP_MAPPING_BENCHMARKS.md"]} -->
+[Timestamp: 2026/11/28 12:54:50]
+
+**user**: not yet. what conversation and location in that conversation initiated this gap analysis
+[Timestamp: 2026/11/28 12:56:47]
+
+**ai**: The gap analysis was initiated in the chat saved as `copilot/copilot-conversations/agent__2_plus_2@20261121_211527.md` (topic: "HarmOntology Gap Identification Skill Design", 2026-11-21).
+
+The initiating prompt is at about line 395. You asked the assistant to compare and map the brief research it had just performed, "internal to LLM", against the Harm Ontology, and to identify gaps that would stop the ontology representing particular instances of PerspectiveType, which you described as an EvaluativeFramework or Lens.
+
+The four gaps appear at about line 400, which is where the assistant's answer begins. Those are the groups we now call mandate and enforcement, metric and valuation, procedural lifecycle, and remedial closure. The frameworks that prompted them were cost-benefit analysis, human rights and environmental impact assessments, algorithmic audits and clinical bioethics.
+
+The later structuring into a schema happened in the same chat, around line 506, when you asked for the four categories to be condensed into a schema of missing elements. The session record is [[2026-11-21 Harm Ontology Searchlight and Gap Session]], which lists these steps in order.
+<!-- copilot-message {"tools":["read (read): 03_The Writer's Room/2026-11-21 Harm Ontology Searchlight and Gap Session.md","grep (search): copilot/copilot-conversations/agent__2_plus_2@20261121_211527.md"]} -->
+[Timestamp: 2026/11/28 12:56:47]
