@@ -8,7 +8,7 @@ tags: [harm-ontology, design-note, perspectives, agency]
 
 Status: **Draft.** Nothing in this note is a settled decision unless it links to an entry in [[Decisions_Log]]. Items marked *Proposal* are candidates from discussion and have not been logged. Items marked *Open* are unresolved. This note collects them in one place so that later work can resolve them without re-reading earlier chats.
 
-Related notes: [[Proposed Class Tree and DUL Alignment]], [[Harm Ontology v3.1 - Skeleton Schema (proposed)]], [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]], [[Classes and Concepts - How Elements Are Represented]].
+Related notes: [[Harm Ontology v0.03.01 Draft Model]], [[Harm Ontology v3.1 - Skeleton Schema (proposed)]], [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]], [[Classes and Concepts - How Elements Are Represented]].
 
 ## 1. Glossary (working meanings)
 

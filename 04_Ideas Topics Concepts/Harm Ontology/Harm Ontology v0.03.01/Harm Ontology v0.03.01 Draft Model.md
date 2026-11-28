@@ -1,4 +1,4 @@
-# Proposed Class Tree and DUL Alignment
+# Harm Ontology v0.03.01 Draft Model
 
 Status: **Proposed.** Revised 2026-11-26 to the working picture: harm categories are individuals held by perspectives, not classes; a perspective is a first-class object whose holders are optional relations; catalogs are concept schemes; claims are separate from curation. Each class carries a definition (`skos:definition` or `rdfs:comment`) and a description (`skos:scopeNote`). The DUL links are IRI references only, permitted for testing by [[Decisions_Log]] (2026-11-25). Nothing is imported or copied from DUL. Index: [[_Harm Ontology v0.03.1 Master Index]]. Licence: ledger T1. Decisions behind this revision: [[Decisions_Log]] (2026-11-17 PerspectiveType entry, revised; 2026-11-22 entry, reopened). Discipline and tradition are out of scope for now (ledger S21).
 

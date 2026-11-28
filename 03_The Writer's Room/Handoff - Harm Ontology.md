@@ -32,7 +32,7 @@ Session record: [[2026-11-24 Harm Ontology Common Schema and DUL Alignment Sessi
 - **Ledger:** new section 0 of [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]] (HD1 to HD27) holds the open, draft and deferred items from this session. Open items to settle first: HD21 (State), HD9 (Situation and Event bearers), HD24 (naming), HD26 (DUL checks).
 - **Open:** State (Quality or Situation); ExposureSituation; natural individuals (river) and systems (ecosystem); Community / Group / Collection against DUL; DUL version (3.22 read, 3.32 and 4.2 reported); licence before any import.
 - **Tests:** competency questions in [[Model Structure Test Note - Competency Questions and Coverage]] (coverage matrix, section 4a). Next: run the matrix against the surgeon-sued case.
-- **Saved tree is out of date.** [[Proposed Class Tree and DUL Alignment]] predates the bearer, functional harm and emergent-whole decisions. Replacing it with the current version is pending author confirmation.
+- **Saved tree is out of date.** [[Harm Ontology v0.03.01 Draft Model]] predates the bearer, functional harm and emergent-whole decisions. Replacing it with the current version is pending author confirmation.
 - **Ledger conventions:** unchanged (newest first; Complete and Rejected stay at the bottom).
 
 ## Current focus (2026-11-25, later): nonce tests and graph traversal
