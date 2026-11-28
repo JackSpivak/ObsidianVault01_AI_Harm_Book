@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Blockers and open questions"
-usage: '{"usedTokens":248519,"contextWindow":1000000,"updatedAt":1795859481714}'
+usage: '{"usedTokens":249369,"contextWindow":1000000,"updatedAt":1795859537213}'
 ---
 
 **user**: Blockers and Open Questions
@@ -1624,3 +1624,26 @@ S28 is the remaining item. I can draft its logging entry, stating the four-categ
 The next step is to log S28, which should unblock S27 formally. Should I draft that?
 <!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
 [Timestamp: 2026/11/28 02:51:13]
+
+**user**: is anything unresolved on s28 or does it just need logging
+[Timestamp: 2026/11/28 02:52:10]
+
+**ai**: S28 mostly needs logging, but two gaps should be recorded with it.
+
+**Already settled through use:**
+- The four categories (tradition or lens, act of assessment, thing assessed, output or resolution) have been applied to S26. The provenance decision, the procedure split and the output split all relied on them.
+- The rule that an element fitting several categories should be split was used for the `closureStatus` and remedy decisions.
+
+**Still open:**
+1. **No tie-break rule.** The test does not say what to do when an element cannot be split cleanly, for example a value that is partly a rule and partly a result. We have resolved cases by judgment, not by a written rule.
+2. **Not yet run on the lens itself.** The test has been applied to the assessment side, but not to the `PerspectiveType` groups 0 to 12. `enablesAssessment` was placed in Group 9 without a test, and that relation has now been dropped. The other lens groups have not been checked against the four categories.
+
+Recommendation: log S28 now as settled for the assessment side, with the tie-break rule and the lens-side check recorded as follow-ups. Should I draft that entry, with those two follow-ups stated?
+[Timestamp: 2026/11/28 02:52:10]
+
+**user**: yes
+[Timestamp: 2026/11/28 02:53:33]
+
+**ai**: 
+<!-- copilot-message {"tools":["edit (edit): 02_Claude_Admin/Decisions_Log.md","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.1/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 02:53:33]
