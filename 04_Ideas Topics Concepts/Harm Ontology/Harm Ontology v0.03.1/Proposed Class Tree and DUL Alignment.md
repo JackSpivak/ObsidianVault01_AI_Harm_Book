@@ -53,7 +53,7 @@ ENTITY (dul:Entity)
 │
 └── SOCIAL OBJECTS (dul:SocialObject)
     ├── Concept (dul:Concept)
-    │   └── PerspectiveHarmCategory (Proposed; class of harm categories held by a perspective;
+    │   └── PerspectivalHarmCategory (Proposed; class of harm categories held by a perspective;
     │         instances are named individuals, see the categories table below; not harm classes)
     ├── Description (dul:Description)
     │   ├── SituationDescription (satisfied by CausalChain)
@@ -70,7 +70,7 @@ ENTITY (dul:Entity)
     │   │   ├── HarmDetermination (a bearer's harm; declares bearer, judged state, horizon)
     │   │   │   ├── SubstrateHarm (somatic, psychological, pecuniary, normative status)
     │   │   │   └── FunctionalHarmDetermination (impairment of an assigned function)
-    │   │   └── ClassificationClaim (Proposed; claims that a PerspectiveHarmCategory
+    │   │   └── ClassificationClaim (Proposed; claims that a PerspectivalHarmCategory
     │   │         applies to a HarmDetermination; carries assessor, perspective, horizon, basis)
     │   └── Record, report, testimony
     └── Assessment (act of judging; dul:Action with an agent)
@@ -141,7 +141,7 @@ Not a DUL class (SKOS, vocabulary layer):
 - Definition: a Description that a Situation can satisfy, stating the condition for membership.
 - Description: the content of a ChainDetermination. Many situations can satisfy one description, and one situation can satisfy several, one per perspective.
 
-**PerspectiveHarmCategory** (Proposed; dul:Concept, SKOS narrative)
+**PerspectivalHarmCategory** (Proposed; dul:Concept, SKOS narrative)
 - Definition: a concept that a perspective uses to describe harm: a category of harm as conceptualised by that perspective.
 - Description: a category is held by a perspective, not a property of harm. Its instances are curated from a source entry, with provenance. Being an instance is a fact about the catalogue, not a claim that any case falls under the category. Applying a category to a case is a ClassificationClaim. The name says that a perspective can hold categories of many kinds.
 
@@ -170,7 +170,7 @@ Not a DUL class (SKOS, vocabulary layer):
 - Description: declares `hasBearer` (Entity), `judgesState`, `atHorizon`, with `assessedBy`, `perspective` and `standard`. Harm attaches to a state of the bearer, not to the bearer as such.
 
 **ClassificationClaim** (Proposed; dul:InformationObject)
-- Definition: a claim that a PerspectiveHarmCategory applies to a HarmDetermination, made by an assessor using a perspective.
+- Definition: a claim that a PerspectivalHarmCategory applies to a HarmDetermination, made by an assessor using a perspective.
 - Description: carries `assessedBy`, `usedPerspective` and `citesBasis` (citations that support the claim), and `atHorizon`. Names are provisional: `hasClassificationClaim` on the determination, `claimsCategory` from the claim to the category. A perspective uses a frame; it does not make the claim. The assessor does.
 
 **Assessment** (dul:Action with an agent)
@@ -222,7 +222,7 @@ Every concept (`skos:Concept`) within these schemes carries the following annota
 
 ## Imported harm categories (v1)
 
-Each v1 harm class becomes one individual of `PerspectiveHarmCategory`, in the working `ex:V1HarmCatalog`. The name is the v1 local name plus "Category". The v1 `rdfs:subClassOf` links are dropped, and the v1 `skos:broader` links are kept as the hierarchy within the catalog. Definitions, scope notes, examples, history notes and citations are carried over unchanged, as SKOS annotations, with provenance back to the v1 IRI. The v1 root `harm:Harm` becomes the root category `ex:HarmCategory`, which has no broader category.
+Each v1 harm class becomes one individual of `PerspectivalHarmCategory`, in the working `ex:V1HarmCatalog`. The name is the v1 local name plus "Category". The v1 `rdfs:subClassOf` links are dropped, and the v1 `skos:broader` links are kept as the hierarchy within the catalog. Definitions, scope notes, examples, history notes and citations are carried over unchanged, as SKOS annotations, with provenance back to the v1 IRI. The v1 root `harm:Harm` becomes the root category `ex:HarmCategory`, which has no broader category.
 
 | v1 class | Individual | Broader (within catalog) |
 |---|---|---|
@@ -261,12 +261,12 @@ Each v1 harm class becomes one individual of `PerspectiveHarmCategory`, in the w
 
 ## Catalog view: membership and hierarchy (shown separately)
 
-Part 1 is membership: every item is an individual of `PerspectiveHarmCategory`, with no subclassing. Part 2 is the `skos:broader` hierarchy within `ex:V1HarmCatalog`. Part 2 is a relation between individuals, not a class tree; it is shown as a tree for reading only.
+Part 1 is membership: every item is an individual of `PerspectivalHarmCategory`, with no subclassing. Part 2 is the `skos:broader` hierarchy within `ex:V1HarmCatalog`. Part 2 is a relation between individuals, not a class tree; it is shown as a tree for reading only.
 
 Part 1, membership (32 individuals, all in `ex:V1HarmCatalog`):
 
 ```text
-PerspectiveHarmCategory (class)
+PerspectivalHarmCategory (class)
   members:
     HarmCategory (root)
     ExperientialCategory, HedonicCategory, DignitaryRelationalCategory,
@@ -334,7 +334,7 @@ Example (three exemplars, in Turtle):
 ex:V1HarmCatalog a skos:ConceptScheme, owl:NamedIndividual ;
     skos:prefLabel "v1 harm categories (source perspective not yet recorded)"@en .
 
-ex:HedonicCategory a ex:PerspectiveHarmCategory, owl:NamedIndividual ;
+ex:HedonicCategory a ex:PerspectivalHarmCategory, owl:NamedIndividual ;
     skos:inScheme ex:V1HarmCatalog ;
     skos:prefLabel "Experiential Harm (Hedonic / Phenomenological Harm)"@en ;
     skos:definition "An action harms a subject if and only if it causes negative mental states—such as physical pain, emotional distress, anguish, or grief—or deprives the subject of positive states like pleasure and contentment."@en ;
@@ -342,7 +342,7 @@ ex:HedonicCategory a ex:PerspectiveHarmCategory, owl:NamedIndividual ;
     skos:broader ex:ExperientialCategory ;
     dcterms:bibliographicCitation "Bentham, Jeremy. An Introduction to the Principles of Morals and Legislation (1789)."@en .
 
-ex:InterestSetbackCategory a ex:PerspectiveHarmCategory, owl:NamedIndividual ;
+ex:InterestSetbackCategory a ex:PerspectivalHarmCategory, owl:NamedIndividual ;
     skos:inScheme ex:V1HarmCatalog ;
     skos:prefLabel "Interest-Based Harm (The Counterfactual Comparative Account)"@en ;
     skos:definition "Harm occurs when an action sets back a person's vital, ongoing stakes in their well-being (such as health, property, privacy, or liberty), leaving them worse off than they otherwise would have been."@en ;
@@ -350,7 +350,7 @@ ex:InterestSetbackCategory a ex:PerspectiveHarmCategory, owl:NamedIndividual ;
     skos:broader ex:WelfareInterestCategory ;
     dcterms:bibliographicCitation "Mill, John Stuart. On Liberty (1859)."@en , "Feinberg, Joel. Harm to Others (1984)."@en .
 
-ex:DeprivationCategory a ex:PerspectiveHarmCategory, owl:NamedIndividual ;
+ex:DeprivationCategory a ex:PerspectivalHarmCategory, owl:NamedIndividual ;
     skos:inScheme ex:V1HarmCatalog ;
     skos:prefLabel "Harm by Deprivation (Comparative Non-Existence / Omission)"@en ;
     skos:definition "Blocking access to a good state a subject would otherwise have enjoyed—most notably death, which harms a person by depriving them of future experiences and projects."@en ;
