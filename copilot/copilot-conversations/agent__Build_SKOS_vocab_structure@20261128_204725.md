@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":266776,"contextWindow":1000000,"updatedAt":1795927909291}'
+usage: '{"usedTokens":235613,"contextWindow":1000000,"updatedAt":1795933306886}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -943,3 +943,61 @@ So the Legal scheme would display as a set of top concepts with no visible group
 
 **Decision needed:** keep the v1 `skos:broader` tree as one shared backbone (Option A), or allow per-scheme trees (Option B)? Once you decide, I'll propose the broader links to check alongside the membership links.
 [Timestamp: 2026/11/28 21:51:38]
+
+**user**: for now option a
+[Timestamp: 2026/11/28 23:19:21]
+
+**ai**: I've logged Option A in `Decisions_Log` as settled for now.
+
+**The decision:** there is one shared `skos:broader` tree for all `hovoc:` categories, taken from the v1 hierarchy. A category has one set of broader parents, whichever scheme it sits in. Scheme views show a subset of that tree. Per-scheme trees are not used.
+
+**What it means next**
+- The broader links are proposed after the membership links are confirmed, as before.
+- Some v1 parents may not hold up against the reviews, for example Dignitary sitting under Experiential. Any change to a parent gets its own log entry.
+- The Legal scheme will display as scattered top-level concepts unless the full tree is shown with the members highlighted. That is a display decision for later.
+
+I've only changed the log. The draft model is unchanged.
+<!-- copilot-message {"tools":["edit (edit): 02_Claude_Admin/Decisions_Log.md"]} -->
+[Timestamp: 2026/11/28 23:19:21]
+
+**user**: are we ready to apply these to the conceptschemes
+[Timestamp: 2026/11/28 23:20:22]
+
+**ai**: No, not yet. Three things are still open, and writing the links now would bake them in.
+
+1. **Membership is not confirmed.** The matrix is provisional. Its zero-hit categories were checked by keyword search, and the partial hits from the vocabulary tables rest on subagent reports. Nothing has been linked, and the log says `usesHarmCategory` links are proposed one category at a time, each confirmed by you.
+
+2. **Layer 1 and the legal scheme aren't settled.** The Legal column is thin, and the sample you pasted assigned different schemes, so the scheme list itself may change.
+
+3. **The shared tree is still the v1 tree.** I logged it as "for now". Some parents, such as Dignitary under Experiential, may fail against the reviews, and that should be checked before the tree is applied.
+
+What I'd suggest is a short confirmation pass:
+- Go through the matrix one category at a time, starting with the strongest rows (27, 30, 3, 13, 18, 23). For each, you confirm or reject the proposed scheme links.
+- Only the confirmed links get written, as `usesHarmCategory` in the draft model, with `skos:inScheme` generated from them.
+- Then run the SHACL check to confirm the generated schemes match the membership record.
+- Broader links come last, after the v1 parents are reviewed.
+
+Do you want to start the confirmation pass with category 27?
+[Timestamp: 2026/11/28 23:20:22]
+
+**user**: yes
+[Timestamp: 2026/11/28 23:21:37]
+
+**ai**: **Category 27: Systemic, Emergent & Cybernetic.** Proposed links: Legal, Logic, Physics, Sci-Fi and Cognitive (each partial, two hits per scheme). Classical and Ethics have no hit.
+
+v1 definition: harm as a destabilising shift in a complex system, incentive structure or information network, with no single linear perpetrator.
+
+| Scheme | Level | Review section | Evidence (quote from the review) | My view |
+|---|---|---|---|---|
+| Legal | Partial ×2 | Vocabulary rows `incentiveEffects`, `accountabilityLocus`-type text | "incentive structure shifts producing gaming" (benchmark gaming, ethics washing) | Mechanism match only. Incentive-induced harm is a related idea, but Legal's version is about gaming a rule. |
+| Logic | Partial ×2 | `accountabilityLocus` row | "responsibility is spread across data providers, developers, deployers, operators and the system itself"; "harm arises from an assembly of individually innocent factors" | Good match for "no single linear perpetrator". The second hit points to HO-003 (causal assembly), which is a neighbouring concept. |
+| Physics | Partial ×2 | Tesla in Council output; `performativity`, `resonance` rows | "Predictive policing sends officers where crime was recorded, they record more crime there, and the system confirms itself"; "Recommender systems and the communities they serve reinforce each other" | Strong. Feedback and amplification are the core of this category. |
+| Sci-Fi | Partial ×2 | `accountabilityLaundering`; Stephenson para | "Using a lens or system so that responsibility … appears to belong to no one"; "Change the plumbing and the lens changes, often without anyone deciding" | Good on diffused responsibility and infrastructure. The Stephenson point about substrate change is a weaker fit to "destabilising shift". |
+| Cognitive | Partial ×2 | `predictionErrorHandling`; `activeSampling` | "Performativity as active inference: institutions act on the world until it matches their scores"; "A lens that samples only where it expects harm will keep confirming its expectations" | Performativity fits well. The sampling point is about epistemic blind spots, so it may belong to category 31 or to a gap. |
+
+**Questions for you**
+1. Confirm, reject or change each scheme link above. My suggestion: confirm Physics and Logic, confirm Sci-Fi and Cognitive on the performativity and accountability points only, and mark Legal as weak.
+2. Is "no single linear perpetrator" the defining feature of 27 for you? If so, the Legal hit is the weakest of the five.
+
+Nothing is written until you confirm.
+[Timestamp: 2026/11/28 23:21:37]
