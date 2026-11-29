@@ -88,11 +88,11 @@ Members do not remove items and do not set exclusions. Each contribution names t
 
 **Step 6a. Scope line (generated from the lists, never by hand).** After the lists are final, a separate generation writes the scope line from the final lists only. It is given the lists and nothing else.
 - It must cover every dimension: subjects (objects), actors (roles), operations (practices), departures (general departures and their named sub-departures, such as offence, felony and misdemeanour), and exclusions.
-- Length: one to three sentences, condensed, no list of more than about twelve names per sentence. Group related items under their general name where that keeps the line short, but never drop a general departure.
-- Coverage check, run by the generator and reported: every general departure and every exclusion appears in the line; if one does not, the line is regenerated with that item named.
+- Length: no fixed limit. The line is a readable index over the lists and must not drop any item to save length. It may be one paragraph per dimension, and should be as long as coverage requires.
+- Grouping is allowed: an item may be covered by a group label (for example "wrongs of commission and omission") provided the group label is listed with the IDs it covers.
 - The line is a draft. The author may edit it, and the edit is recorded.
 
-**Step 6b. Scope line check.** Compare the scope line with the lists. Any dimension, general departure or exclusion missing from the line is reported as a coverage failure, and Step 6a is repeated.
+**Step 6b. Scope line check (ID-based).** Every item ID in the lists must appear in the line, either named or under a group label that covers it. Any ID not covered is reported as a coverage failure, and Step 6a is repeated for that dimension. General departures and exclusions are checked the same way. Grouping is never a failure in itself; only a missing ID is.
 
 ## Status (replaces the earlier tiers)
 

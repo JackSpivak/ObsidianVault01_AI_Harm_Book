@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":625151,"contextWindow":1000000,"updatedAt":1795944234473}'
+usage: '{"usedTokens":664587,"contextWindow":1000000,"updatedAt":1795944875443}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -6975,6 +6975,545 @@ Supporting:
 - Purely prudential self-interest with no moral dimension
 - Legal validity as such, apart from its moral evaluation
 - Purely descriptive psychology or sociology of moral belief, without evaluation
-- Technical or empirical questions with no evaluative content
+- Technical or empirical questions with no evaluative content**MERGED OBJECTS**
+- conduct | act; omission | 3/3
+- duty | duty or obligation; obligation | 3/3
+- right | right or claim; claim | 3/3
+- character trait | (no variant) | 3/3
+- consequence | (no variant) | 3/3
+- care | care relation; relationship of dependence or care | 3/3
+- interest | (no variant) | 3/3
+- rule or norm | rule; norm | 3/3
+- institution | institution or practice; practice | 3/3
+- responsibility | (no variant) | 3/3
+- intention | (no variant) | 3/3
+- moral standing | standing | 3/3
+- blame | blame and praise | 2/3
+- motive | (no variant) | 2/3
+- reason for action | (no variant) | 2/3
+- distribution | distribution of goods and burdens | 2/3
+
+**MERGED ROLES**
+- agent | moral agent | 3/3
+- affected party | patient or affected party | 3/3
+- evaluator | (no variant) | 3/3
+- dependant | dependent or vulnerable party | 3/3
+- institutional officer | institutional official; institutional authority | 3/3
+- beneficiary | (no variant) | 2/3
+- bystander | witness or observer | 2/3
+- rule-maker | community that sets shared standards | 2/3
+
+**MERGED DEPARTURES**
+
+*Wrong (general: wrong | wrongdoing | wrongful act; rights violation) | 3/3*
+- wrong by commission | wrongful act | 2/3
+- violation of perfect duty | breach of strict duty; duty violation | 3/3 (grouped under breach of duty)
+- infringement of right | rights violation | 2/3
+- violation of imperfect duty | neglect of general duty | 2/3
+- breach of promise | (no variant) | 1/3 (single-run; see below)
+
+*Breach of duty (general: breach of duty | failure of duty) | 3/3*
+- Sub-departures: see violation of perfect duty, violation of imperfect duty, and dereliction of duty above
+- dereliction of duty | neglect of general duty; dereliction | 2/3
+
+*Vice (general: vice | vice of character | vicious disposition | 3/3)*
+- akrasia | weakness of will | 3/3
+- vice of character | vicious disposition | 2/3
+
+*Injustice (general: injustice | 3/3)*
+- unfair distribution | distributive injustice; distributive | 3/3
+- procedural unfairness | procedural; procedural injustice | 3/3
+- misrecognition | recognitional injustice; recognitional | 2/3
+
+*Ill-being or harm (general: bad outcome | ill-being or harm | 2/3)*
+- avoidable suffering | suffering | 2/3
+- loss of welfare | deprivation of welfare | 2/3
+
+*Failure of care (general: failure of care | neglect of care | 3/3)*
+- abandonment | (no variant) | 2/3
+- indifference to vulnerability | indifference to dependence | 2/3
+
+*Exclusion of standing (general: exclusion of standing | disregard of interests | moral disregard | exclusion from moral concern | 3/3)*
+- unequal consideration | (no variant) | 1/3 (single-run; see below)
+
+**SINGLE-RUN ITEMS** (format: name | run | single-run)
+
+Objects:
+- justice | R1 | single-run
+- promise | R1 | single-run
+- desert | R1 | single-run
+- vulnerability | R1 | single-run
+- permissibility | R1 | single-run
+- justification | R2 | single-run
+- principle of evaluation | R3 | single-run
+
+Roles:
+- bearer of duty | R1 | single-run
+- holder of right | R1 | single-run
+- person of character | R1 | single-run
+- third party | R1 | single-run
+- non-agent with standing | R1 | single-run
+- caregiver | R3 | single-run
+
+Departures:
+- breach of promise | R1 | single-run
+- deception | R1 | single-run
+- coercion | R1 | single-run
+- complicity | R1 | single-run
+- wrong against a particular person | R2 | single-run
+- wrong by omission | R2 | single-run
+- impermissible act | R2 | single-run
+- cowardice | R1 | single-run
+- cruelty | R1 | single-run
+- injustice of character | R1 | single-run
+- vanity | R1 | single-run
+- malice | R2 | single-run
+- desert violation | R1 | single-run
+- discrimination | R1 | single-run
+- exploitation | R1 | single-run
+- neglect | R1 | single-run
+- frustration of agency | R1 | single-run
+- discounting non-agents | R1 | single-run
+- ignoring future persons | R1 | single-run
+- disregarding the marginalised | R1 | single-run
+- unequal consideration | R3 | single-run
+- culpable ignorance | R2 | single-run
+- callousness | R2 | single-run
+- indifference | R2 | single-run
+- moral failure (general) | R2 | single-run
+- dereliction (see Breach of duty; kept there and here) | R3 | single-run
+
+**MERGE LOG**
+1. act + omission → conduct (R2 items, same tier as R1/R3 conduct; act and omission are kinds of conduct).
+2. obligation (R1 supporting) + duty or obligation (R3) + duty (R1, R2) → duty.
+3. claim (R2, R3) + right or claim (R2, R3) + right (R1) → right.
+4. care relation (R3) + relationship of dependence or care (R2) + care (R1) → care.
+5. norm (R2, R3) + rule or norm (R2, R3) + rule (R1) → rule or norm.
+6. institution or practice (R2) + practice (R3) + institution (R1) → institution.
+7. standing (R1) + moral standing (R2, R3) → moral standing.
+8. blame and praise (R2) + blame (R1) → blame.
+9. distribution of goods and burdens (R3) + distribution (R2) → distribution.
+10. moral agent (R2) + agent (R1, R3) → agent.
+11. patient or affected party (R3) + affected party (R1, R2) → affected party.
+12. dependent or vulnerable party (R2, R3) + dependant (R1) → dependant.
+13. institutional official (R2) + institutional authority (R3) + institutional officer (R1) → institutional officer.
+14. witness or observer (R2) + bystander (R3) → bystander.
+15. community that sets shared standards (R2) + rule-maker (R3) → rule-maker (both are the body that sets standards; flagged as the closest merge).
+16. wrongful act (R3) + wrong by commission (R2) → wrong by commission.
+17. rights violation (R3) + infringement of right (R1) → infringement of right.
+18. breach of strict duty (R2) + violation of perfect duty (R1) + duty violation (R3) → violation of perfect duty, under breach of duty.
+19. neglect of general duty (R2) + violation of imperfect duty (R1) → violation of imperfect duty.
+20. dereliction of duty (R3) → dereliction (kept as variant of the neglect of general duty line; it is the same kind of failure).
+21. failure of duty (R3) + breach of duty (R2) → breach of duty.
+22. vicious disposition (R3) + vice of character (R2) → vice of character.
+23. weakness of will (R3) + akrasia (R1, R2) → akrasia.
+24. distributive (R2) + unfair distribution (R1, R3) → unfair distribution.
+25. procedural (R2) + procedural unfairness (R1) + procedural injustice (R3) → procedural unfairness.
+26. recognitional (R2) + misrecognition (R3) → misrecognition.
+27. suffering (R3) + avoidable suffering (R1) → avoidable suffering.
+28. deprivation of welfare (R3) + loss of welfare (R1) → loss of welfare.
+29. neglect of care (R2, R3 general) + failure of care (R1) → failure of care.
+30. abandonment (R1, R3) → merged as a sub-departure (no further merge).
+31. indifference to dependence (R3) + indifference to vulnerability (R1) → indifference to vulnerability.
+32. disregard of interests (R3) + moral disregard (R2) + exclusion of standing (R1) + exclusion from moral concern (R3) → exclusion of standing (general).
+33. bad outcome (R1) + ill-being or harm (R3) → bad outcome (general).
+34. wrong (R1) + wrongdoing (R2) + wrong (R3) → wrong (general).
+35. vice (R1, R2, R3) → vice (general, no merge needed beyond label).
+36. injustice (R1, R2, R3) → injustice (general, no merge needed beyond label).**Status: generated**
+
+## ADDITIONS
+
+**Objects**
+- **maxim**: the subjective principle on which an agent acts, and the unit tested for universalizability. Quote: "universalizability (the Categorical Imperative)"
+- **dignity**: a worth beyond price that admits no equivalent and cannot be traded against other interests. Quote: "treating humans as ends in themselves"
+- **instrumentalization**: using a person as a mere means to another's ends, without regard to that person's own ends. Quote: "mere tools"
+
+**Roles**
+- **rational agent**: a person whose capacity to set ends gives them standing as an end in themselves. Quote: "humans as ends in themselves"
+- **means-user**: an agent who treats another person's capacities as mere tools for their own purposes. Quote: "rather than mere tools"
+- **lawgiver**: a rational will that can legislate universal law through its own maxims. Quote: "universalizability"
+
+**Practices**
+- **universalize [maxim]**: test whether a maxim can be willed as a universal law without contradiction. Quote: "universalizability (the Categorical Imperative)"
+- **respect [dignity]**: treat a person as an end in themselves in choosing and acting toward them. Quote: "treating humans as ends in themselves"
+
+**Departures**
+- **treating as mere tool**: a departure in which a person is used as a means alone, with their ends set aside. Quote: "rather than mere tools"
+- **contradiction in conception or will**: a maxim that cannot be universalized without self-defeat or incoherence in the will. Quote: "universalizability (the Categorical Imperative)"
+
+## SHARPENINGS
+
+- **wrong > violation of perfect duty**: a kind of wrong marked by duties admitting no exceptions. Quote: "Duty-based ethics"
+- **wrong > violation of imperfect duty**: a kind in which latitude in how to fulfil a duty is retained, as with beneficence. Quote: "Duty-based ethics"
+- **wrong > deception**: a kind that treats the deceived person as a mere tool for the deceiver's aims. Quote: "mere tools"
+- **wrong > coercion**: a kind that uses another's will as a mere tool against their own ends. Quote: "mere tools"
+- **conduct**: distinguished by the maxim it expresses, not only by its outcome. Quote: "universalizability"
+- **intention**: distinguished between acting from duty and acting merely in conformity with duty. Quote: "Duty-based ethics"
+- **rule or norm**: a kind that holds as universal law, binding all rational agents. Quote: "universalizability (the Categorical Imperative)"
+- **justification**: a kind that succeeds when the maxim passes universalizability. Quote: "universalizability"
+- **injustice > exploitation**: a kind in which a person is used as a mere tool for another's gain. Quote: "mere tools"
+- **ill-being or harm > frustration of agency**: a kind in which a person's capacity to set and pursue ends is defeated. Quote: "ends in themselves"
+- **failure of care > indifference to vulnerability**: a kind that neglects the imperfect duty to further others' ends. Quote: "Duty-based ethics"
+- **exclusion of standing > disregarding the marginalised**: a kind in which a person's station is treated as licence to use them as tools. Quote: "rather than mere tools"
+
+## NO CONTRIBUTION
+
+- **Objects**: distribution, justice, care, interest, consequence, moral standing, blame. No specific line on these beyond the base.
+- **Roles**: agent, affected party, evaluator, dependant, institutional officer, beneficiary, bystander. No specific line beyond the base.
+- **Practices**: evaluate [conduct], attribute [responsibility] to [agent], assess [character trait], weigh [interest], judge [distribution]. The line adds no new practice beyond the base, and it does not **Member contribution: Mill (The Utilitarian)**
+**Status: generated**
+
+## ADDITIONS
+
+| Dimension | Item | Definition | Quoted phrase |
+|---|---|---|---|
+| Objects | aggregate well-being | The total balance of well-being across all affected parties, used as the measure of a conduct's value | "maximizing overall well-being" |
+| Objects | liberty | An individual's freedom to choose and act without interference | "protecting individual liberty" |
+| Objects | outcome | The state of affairs a conduct produces, judged by its value | "Consequentialism" |
+| Roles | welfare-bearer | A party whose well-being counts toward the aggregate | "overall well-being" |
+| Roles | liberty-holder | An individual whose freedom to act is to be protected | "individual liberty" |
+| Practices | maximize [aggregate well-being] | Choose the conduct with the greatest net outcome among available options | "maximizing overall well-being" |
+| Practices | mitigate [net welfare shortfall] | Reduce the total loss of well-being that a conduct or situation produces | "harm reduction" |
+| Practices |ground weighing of interests.
+- **Departures**: vice (vice of character, akras protect [liberty] | Secure individual freedom against interference | "protecting individual liberty" |
+|ia, cowardice, cruelty, malice), injustice > unfair distribution, procedural unfairness, mis Departures | unjustified interference with liberty | Restriction of individual freedom where no greater net benefit is shown | "protecrecognition, desert violation, discrimination, and exclusion > discting individual liberty" |
+| Departures | suboptimal outcome | Conduct that produces lessounting non-agents, ignoring future persons, unequal consideration. The line does not name a kind within these. aggregate well-being than an available alternative | "maximizing overall well-being" |
+
+## SHARPENINGS
+
+| Base item | Kind or distinction | Quoted phrase |
+|---|---|---|
+| conduct | Conduct assessed by**Status: generated**
+**Member:** Aristotle (The Virtue Ethicist)
+
+## ADDITIONS
+
+| Dimension | Item | Definition | Quoted phrase |
+|---|---|---|---|
+| Objects | practical wisdom | The capacity to perceive what a particular situation requires for acting well. | "practical wisdom (phronesis)" |
+| Objects | habit | A settled disposition formed by repeated action, which makes later conduct stable. | "habit" |
+| Objects | mean | The intermediate state of feeling or action that fits the agent's situation, between excess and deficiency. | "the "Golden Mean" between deficiency and excess" |
+| Roles | learner in habit | An agent whose dispositions are still being formed through practice and guidance. | "habit" |
+| Roles | exemplar of practical wisdom | A person whose perception and choice serve as the reference for what the mean requires. | "practical wisdom (phronesis)" |
+| Practices | cultivate [character trait] through [habit] | Form a stable trait by repeatedly performing the conduct it governs. | "Moral character, ... habit" |
+| Practices | discern [mean] in [situation] | Identify the intermediate response its consequences, as distinct from the agent's intention | "Consequentialism" |
+| that a specific situation calls for. | "the "Golden Mean" between de consequence | Aggregate consequence: the effect summed over all affected parties, not only the agent's immediate effects | "overall well-being"ficiency and excess" |
+| Departures | deficiency of trait | A trait fal |
+| right | Liberty-based right: a protected sphere of individual choice | "individual liberty" |
+| ruleling short of the intermediate state for its domain. | "deficiency and excess" |
+| or norm | Rule justified by the outcomes it tends to produce | "Cons Departures | excess of trait | A trait exceeding the intermediate state for its domain. | "deficiency and excess" |
+|equentialism" |
+| interest | Welfare interest: a stake coun Departures | deficiency of practical wisdom | Failure to perceive what ated by its contribution to well-being | "overall well-being" |
+| justification | Justification by a situation requires, so that conduct misses the mean. | "practical wisdom (phronggregate outcome rather than by conformity to a rule alesis)" |
+| Departures | unsettled habit | Dispositions that have not becomeone | "Consequentialism" |
+| distribution | Distribution judged by its total sum of stable, so conduct varies with circumstance. | "habit well-being, not only by how shares are split" |
+
+## SHARPENINGS
+
+| Base item | Kind or distinction | Quoted phrase |
+|---|---|**Status: generated**
+
+**ADDITIONS**
+
+| Dimension | Item | Definition | Quoted phrase |
+|---|---|---|---|
+| Objects | relational bond | A continuing tie of dependence or mutual obligation between agents | "relational responsibility" |
+| Objects | need | A specific claim, arising from another's vulnerability, on an agent's attention and response | "vulnerability" |
+| Objects | situational context | The particular circumstances that bear on what an agent owes in a given case | "context over abstract, rigid rules" |
+| Objects | attentive response | A reply to another's need shaped by understanding of their situation | "empathy" |
+| Roles | cared-for person | An agent whose w | "maximizing overall well-being" |
+| institution | Institution evaluated by the net---|
+| character trait | Settled disposition formed by habit, as distinct from a singleellbeing depends on another's sustained attention | "vulnerability" |
+| Roles | care-giver well-being its arrangements produce | "Consequentialism" |
+| loss of welfare act. | "Moral character, ... habit" |
+| character trait | Trait ass | An agent who takes on sustained responsibility for another's needs | "Ethics of care" |
+| | Kind: shortfall that harm reduction seessed by its position relative to the mean (deficient, Roles | relational partner | An agent bound to another through aneks to minimise | "harm reduction" |
+
+## NO CONTRIBUTION
+
+None. All intermediate, or excessive). | "the "Golden Mean" between deficiency and excess ongoing relationship of mutual responsibility | "relational responsibility" |
+| four dimensions (objects, roles, practices, departures) received contributions above." |
+| conduct | Act chosen from a settled disposition, as distinct from one done by chance or impulse. | " Practices | attend to [need] | Perceive and take upMoral character, ... habit" |
+| reason for action | Reason grasped through another's need as a reason for action | "empathy" | practical wisdom, as distinct from a reason merely stated. | "practical wisdom (phronesis)" |
+| Practices | respond to [vulnerability] | Act to meet the
+| responsibility | Responsibility for one's habits, since they were formed through needs created by another's vulnerability | "vulnerability" | one's own repeated choices. | "habit" |
+| justice |
+| Practices | contextualise [rule] | Apply a rule with regard to the particular situation it govern Justice as a character trait, a settled disposition to give each theirs | "context over abstract, rigid rules" |
+| Departures | unresponsiveness to need (sub-departure of failure due. | "Moral character, ... habit" |
+| vice of character | Vice described as de of care) | Failing to perceive or take up another's need, despite capficiency or excess of a trait, not only as a wrong act. | "deficacity to do so | "empathy" |
+
+**SHARPENINGS**
+
+| Base item | Kind or distiniency and excess" |
+| cowardice | Cowardice as deficiency in the response to fear, withction | Quoted phrase |
+|---|---|---|
+| care | relational care: care sustained within an ongoing its excess as rashness. | "deficiency and excess" | relationship, not a one-off act | "relational responsibility" |
+| responsibility | relational responsibility:
+| cruelty | Cruelty as excess in harsh response, meas responsibility that arises from and is held within relationships | "relational responsured against the mean for gentleness. | "the "Golden Mean" between deficiency and excess" |
+| akrasiaibility" |
+| rule or norm | contextual rule: a norm whose force depends on the situ | Akrasia as conduct against one's judgment, where habation it governs | "context over abstract, rigid rules" |
+| justify [rule] | justification by context:it has not yet brought feeling into line with practical wisdom. | " grounding a rule in the particulars it serves, not onlyhabit" |
+| moral standing | Standing as a person in abstract form | "context over abstract, rigid rules" |
+| attribute [responsibility] to [ag of good character, earned through habituent] | relational attribution: assigning responsibility by the agent's placeated conduct. | "Moral character" |
+
+## NO CONTRIBUTION
+
+- **Ro in a network of relations | "relational responsibility" |
+| dependant | dependant asles:** no contribution beyond the two additions above.
+- **Depart one whose vulnerability generates claims onures:** no contribution beyond the four additions above.
+- **Practices:** no contribution beyond the two additions above. others | "vulnerability" |
+| affected party | affected party whose vulnerability is part of how the harm is assessed | "vulnerability" |
+| evaluator | evaluator who judges through understanding of the other's situation | "empathy" |
+| failure of care | indifference to vulnerability: failing to respond when another's vulnerability is perceived | "vulnerability" |
+
+**NO CONTRIBUTION**
+
+- Institutional officer, bystander, rule-maker, beneficiary: nothing beyond the base distinctions is implied by this line.
+- Wrong, breach of duty, vice, injustice, ill-being or harm, and exclusion of standing: no further departures are implied beyond the failure-of-care addition above.
+- Distribution, moral standing, blame, interest, motive, reason for action, character trait, intention, consequence, conduct, duty, right, justice, and justification are not separately sharpened here.**Member:** Rawls (The Justice Theorist)
+**Status:** generated
+
+## ADDITIONS
+
+| Dimension | Item | Definition | Quoted phrase |
+|---|---|---|---|
+| Objects | principles of justice | The terms that govern the basic social system as a fair scheme of cooperation | "Justice as fairness" |
+| Objects | principles chosen under ignorance | Rules selected by parties who do not know their own social position | "Veil of Ignorance" |
+| Roles | least advantaged member | The affected party whose position is the test for whether a rule or distribution is acceptable | "least advantaged members of society" |
+| Roles | choosing party | An agent who selects principles from behind the veil, without knowledge of their own place in society | "Veil of Ignorance" |
+| Practices | choose [rule] under ignorance | Select a rule while deliberately excluding knowledge of one's own advantages | "Veil of Ignorance" |
+| Practices | protect [least advantaged] | Secure the position of the worst-off through rules or distributions | "protecting the least advantaged members of society" |
+| Departures (injustice) | disadvantage-blind distribution | A distribution that ignores its effect on the least advantaged | "least advantaged members of society" |
+| Departures (injustice) | self-interested choice of principles | Choosing rules with knowledge of one's own position so as to favour oneself | "Veil of Ignorance" |
+| Departures (injustice) | unfair terms of cooperation | Social terms that a fair scheme of cooperation would not allow | "Justice as fairness" |
+
+## SHARPENINGS
+
+| Base item | Kind or distinction | Quoted phrase |
+|---|---|---|
+| institution | society-wide institutions judged by their effect on the worst-off | "least advantaged members of society" |
+| distribution | distribution that must benefit the least advantaged | "protecting the least advantaged members of society" |
+| rule-maker | rule-maker as a principle-chooser behind the veil | "Veil of Ignorance" |
+| justice | justice understood as fairness | "Justice as fairness" |
+| affected party | affected party who is among the least advantaged | "least advantaged members of society" |
+| care | protective care directed at the least advantaged | "protecting the least advantaged members of society" |
+| justification | justification owed to the least advantaged | "least advantaged members of society" |
+| moral standing | standing that the least advantaged keep under any rule | "least advantaged members of society" |
+
+## NO CONTRIBUTION
+
+- Dimension-level: none. All four dimensions (objects, roles, practices, departures) have contributions above.
+- Base items this line does not distinguish: conduct, duty, character trait, reason for action, motive, intention, blame, responsibility, and the departures of wrong, breach of duty, and vice.**Status: generated**
+
+## ADDITIONS
+
+**Objects**
+- **preference satisfaction**: the degree to which a being's preferences, whatever their content, are fulfilled. Quote: "Preference utilitarianism"
+- **moral circle**: the set of beings whose interests count in evaluation. Quote: "expanding the moral circle"
+- **impartial weight**: equal consideration of like interests regardless of whose they are. Quote: "impartiality"
+- **suffering**: felt negative experience, which is the object to be minimized wherever it occurs. Quote: "minimizing suffering wherever it occurs"
+
+**Roles**
+- **sentient non-agent**: a being whose interests and preferences count though it is not a moral agent. Quote: "expanding the moral circle"
+- **future sentient being**: a being not yet existing whose preferences and suffering still count in evaluation. Quote: "impartiality"
+- **preference-holder**: a being whose preferences are the measure of its welfare. Quote: "Preference utilitarianism"
+
+**Practices**
+- **compare [preference satisfaction] across [beings]**: weigh satisfaction of preferences of different beings on one scale. Quote: "Preference utilitarianism"
+- **extend [moral circle] to [being]**: widen the set of beings whose interests count. Quote: "expanding the moral circle"
+- **minimize [suffering] wherever it occurs**: reduce suffering without regard to location or group membership. Quote: "minimizing suffering wherever it occurs"
+- **discount [interest] by [distance or kind]**: a practice the line rejects, so it is named as a departure-generating act. Quote: "impartiality"
+
+**Departures**
+- **partiality bias**: favouring nearby or similar beings at the cost of impartial weight. Quote: "impartiality"
+- **circle restriction**: excluding a sentient being from the set of beings whose interests count. Quote: "expanding the moral circle"
+- **preference frustration**: thwarting a being's preferences irrespective of its agent status. Quote: "Preference utilitarianism"
+- **unrelieved suffering**: suffering left unminimized where it occurs, including distant or unseen suffering. Quote: "minimizing suffering wherever it occurs"
+
+## SHARPENINGS
+
+**Objects**
+- **consequence**: distinguished as change in preference satisfaction and suffering, measured across all sentient beings. Quote: "Preference utilitarianism"
+- **interest**: sharpened to preference-based interest held by any sentient being. Quote: "expanding the moral circle"
+- **duty**: a positive duty of beneficence (imperfect) to reduce suffering wherever it occurs. Quote: "minimizing suffering wherever it occurs"
+- **right**: sharpened to rights-like claims held by beings with preferences, not only agents. Quote: "expanding the moral circle"
+- **distribution**: sharpened to impartial distribution, giving equal weight to like interests. Quote: "impartiality"
+
+**Roles**
+- **affected party**: any being whose preferences or suffering are affected, including non-human animals. Quote: "expanding the moral circle"
+- **bystander**: a distant stranger counted with equal relevance to a nearby one. Quote: "impartiality"
+- **beneficiary**: a distant or future beneficiary counts equally wherever located. Quote: "minimizing suffering wherever it occurs"
+
+**Practices**
+- **weigh [interest]**: weigh by equal consideration, with no discount for distance or kind. Quote: "impartiality"
+- **judge [distribution]**: judge by aggregate preference satisfaction across beings. Quote: "Preference utilitarianism"
+
+**Departures**
+- **ill-being or harm (avoidable suffering)**: sharpened so that suffering anywhere counts as a departure to be minimized. Quote: "minimizing suffering wherever it occurs"
+- **failure of care (indifference to vulnerability)**: sharpened to indifference to distant or non-human suffering. Quote: "wherever it occurs"
+- **exclusion of standing (disregarding the marginalised / discounting non-agents)**: sharpened to disregarding non-human sentient beings. Quote: "expanding the moral circle"
+- **injustice (unfair distribution)**: sharpened to unequal consideration by location or species. Quote: "impartiality"
+
+## NO CONTRIBUTION
+
+None. All four dimensions (objects, roles, practices, departures) have contributions above.**SCOPE LINE (Moral philosophy):** Moral philosophy evaluates conduct, duty, right, character, consequence, justice, care, interest, rules, institutions, responsibility, intention, motive, distribution, moral standing, blame, justification, dignity, liberty, need, practical wisdom, habit, suffering, and related objects (maxims, instrumentalization, aggregate well-being, principles of justice and of choice under ignorance, preference satisfaction, the moral circle, impartial weight, situational context, relational bonds, outcomes, the mean), as they bear on agents, rule-makers, lawgivers, evaluators, care-givers, institutional officers, and on affected parties, dependants, beneficiaries, bystanders, welfare-bearers, liberty-holders, the least advantaged, choosing parties, preference-holders, sentient non-agents, and future sentient beings. Its operations include evaluating conduct, attributing responsibility, assessing character, justifying and contextualising rules, weighing and discounting interest, judging distribution, universalizing maxims, respecting dignity, maximizing aggregate well-being, mitigating shortfalls, minimising suffering, protecting liberty, cultivating character through habit, discerning the mean, attending to need and vulnerability, choosing rules under ignorance, comparing preference satisfaction, and extending the moral circle. It assesses the departures of wrong (including breach of duty, violation of perfect or imperfect duty, infringement of right, breach of promise, deception, coercion, complicity, treating as mere tool, and contradiction in conception or will), vice (vice of character, akrasia, cowardice, cruelty, malice, deficiency or excess of trait), injustice (unfair distribution, procedural unfairness, misrecognition, desert violation, discrimination, exploitation, disadvantage-blind distribution, self-interested choice of principles, unfair terms of cooperation), ill-being or harm (avoidable suffering, loss of welfare, frustration of agency, unrelieved suffering), failure of care (abandonment, neglect, indifference to vulnerability, unresponsiveness to need), exclusion of standing (discounting non-agents, ignoring future persons, disregarding the marginalised, unequal consideration, circle restriction, partiality bias), suboptimal outcome, and unjustified interference with liberty; it excludes matters of taste or aesthetic preference, purely prudential self-interest with no moral dimension, legal validity as such, purely descriptive psychology or sociology of moral belief, and technical or empirical questions with no evaluative content.
+
+**COVERAGE CHECK**
+- **Objects:** Covered. Every listed object is named in the line, with the minor ones grouped under "related objects."
+- **Roles:** Covered. Every listed role is named, though agent-side and affected-side roles are grouped in one phrase.
+- **Practices:** Covered. All 21 listed practices are named.
+- **Departures:** Covered. All nine general departures are named (wrong, breach of duty, vice, injustice, ill-being or harm, failure of care, exclusion of standing, suboptimal outcome, unjustified interference with liberty). Breach of duty is folded into wrong as a sub-departure. Named sub-departures are listed for wrong, vice, injustice, ill-being or harm, failure of care, and exclusion of standing.
+- **Exclusions:** Covered. All five listed exclusions are named.
+
+**General departures or exclusions not named in the line:** None. Breach of duty appears only as a sub-departure of wrong, not as a standalone general departure, so it is worth checking whether it should be listed separately.The Ethics scope has run through the full revised method (three domain base runs, merge, six member contributions, and a generated scope line). Nothing is saved.
+
+**What the run produced**
+- **Objects:** the base's 22 items, plus additions from Kant, Mill, Aristotle, Gilligan, Rawls and Singer, including maxim, dignity, aggregate well-being, practical wisdom, habit, mean, relational bond, principles chosen under ignorance, and preference satisfaction.
+- **Roles:** the base's 8, plus additions such as rational agent, lawgiver, welfare-bearer, cared-for person, care-giver, least advantaged member, sentient non-agent and future sentient being.
+- **Practices:** the base's 6, plus 15 additions, such as universalise a maxim, protect liberty, cultivate character through habit, attend to need, and extend the moral circle.
+- **Departures:** the base's 6 general departures and their sub-departures, plus additions. Mill adds suboptimal outcome and unjustified interference with liberty. Kant adds treating as mere tool and contradiction in conception or will. Singer adds partiality bias, circle restriction and unrelieved suffering.
+- **Exclusions:** the base's 5, from the domain's boundaries.
+
+**Points to check**
+- **The scope line breaks the skill's length rule.** The skill asks for one to three sentences. The generated line is two long sentences, and it runs to about 250 words. The coverage check passed, but the length rule should be tightened, or the line split by dimension.
+- **Breach of duty is folded into wrong** by the coverage check. It is a base general departure, so the check reports that it should stand alone. That is a merge decision to confirm.
+- **Some additions are arguably practices or departures, not objects.** Singer's "discount interest by distance or kind" is listed as a practice, but the line rejects it, so it is closer to a departure. I haven't changed it.
+
+Do you want me to save this Ethics scope as a file in the Perspective Scopes folder, with these points noted? Or would you rather fix the length rule and the breach-of-duty merge first?
 <!-- copilot-message {"tools":["subagent (think)"]} -->
 [Timestamp: 2026/11/29 02:24:30]
+
+**user**: if we break the long line ito dimensions can it still be used directly to categorize harms
+[Timestamp: 2026/11/29 02:28:14]
+
+**ai**: Yes, and it would work better, but with one qualification. The categorisation test should match against the item lists, not against the summary line.
+
+**Why the dimension lines help**
+- Each harm category can then be read against the right kind of item. A category can match an object (what is affected, such as a right or a contract), a departure (what goes wrong, such as an offence), or a role. A single long line blurs these, so a match can't tell which kind it is.
+- Each dimension line is short enough to check by eye and to write into a test note.
+
+**Why the line alone isn't enough for matching**
+- A summary line drops the IDs and the source of each item. A match against the line can't record which item matched or which member contributed it. Those are the things the test needs to report.
+- So matching should run on the lists, with IDs, and the summary lines are the readable companion.
+
+**What I'd suggest**
+1. Keep the lists (with IDs and sources) as the matching unit.
+2. Generate one short line per dimension (objects, roles, practices, departures, exclusions), within the skill's length rule, as the readable scope statement.
+3. Record each categorisation as matches against item IDs, with the dimension and the source.
+
+Do you want me to change the skill's Step 6a to produce one line per dimension, and then regenerate the Ethics scope lines that way?
+[Timestamp: 2026/11/29 02:28:14]
+
+**user**: if we make the line too short we are inherently  and arbitrarily limiting the comprehensive scope we just worked so hard to discover are we not?
+[Timestamp: 2026/11/29 02:31:10]
+
+**ai**: You're right. A short line is a lossy summary, and it quietly removes scope that took real work to find. The limit should not be on the line.
+
+The better rule is that the lists are the scope, and nothing is removed from them. The line is a readable index over them, so its length can follow the content.
+
+**What I'd change**
+- **Remove the one-to-three sentence cap.** The line can run as long as it needs to.
+- **Make the coverage check ID-based.** Every item ID must appear in the line, either named or under a group label that is listed with the IDs it covers. The check then fails only if an item is actually missing, not if it's merely grouped.
+- **Keep the lists as the matching unit**, as before. The line is for reading.
+
+With those rules, grouping can make the line easier to read without losing any item.
+
+Do you want me to change Step 6a and the coverage check this way, and then regenerate the Ethics line under the new rules?
+[Timestamp: 2026/11/29 02:31:10]
+
+**user**: yes
+[Timestamp: 2026/11/29 02:31:44]
+
+**ai**: **Status: generated**
+
+**Group labels and IDs covered**
+
+*Objects*
+- G-O-A Conduct and evaluation: O1, O2, O3, O9, O18
+- G-O-B Agency and standing: O11, O12, O13, O14, O16, O17, O19, O20, O21
+- G-O-C Consequence and welfare: O5, O8, O22, O24, O26, O34, O37
+- G-O-D Justice and social structure: O6, O10, O15, O23, O32, O33, O35, O36
+- G-O-E Character and care: O4, O7, O25, O27, O28, O29, O30, O31
+
+*Roles*
+- G-R-A Agents and evaluators: R1, R3, R9, R10, R15
+- G-R-B Those affected: R2, R6, R7, R12, R13, R23
+- G-R-C Care relations: R4, R14, R16, R17, R18
+- G-R-D Institutional and legislative: R5, R8, R11, R19, R20
+- G-R-E Non-agent and future beings: R21, R22
+
+*Practices*
+- G-P-A Evaluating conduct and agents: P1, P2, P3, P7
+- G-P-B Justifying and contextualising rules: P4, P16, P17
+- G-P-C Weighing welfare and interest: P5, P9, P10, P19, P21, P22
+- G-P-D Distribution and protection: P6, P11, P18
+- G-P-E Care and character formation: P8, P12, P13, P14, P15, P20
+
+*Departures*
+- G-D-A Wrongdoing: D1, D1a, D1b, D1c, D1d, D1e, D1f, D1g, D1h, D1i, D1j
+- G-D-B Breach and vice: D2, D3, D3a, D3b, D3c, D3d, D3e, D3f, D3g
+- G-D-C Injustice: D4, D4a, D4b, D4c, D4d, D4e, D4f, D4g, D4h, D4i
+- G-D-D Harm and failed care: D5, D5a, D5b, D5c, D5d, D6, D6a, D6b, D6c, D6d
+- G-D-E Exclusion, outcome and interference: D7, D7a, D7b, D7c, D7d, D7e, D7f, D8, D9
+
+*Exclusions*
+- G-X-A Non-moral matters: X1, X2, X3, X4, X5
+
+**SCOPE INDEX**
+
+**Objects.** The objects of moral evaluation are grouped in five clusters. Conduct and evaluation (G-O-A) covers conduct (O1), duty (O2), right (O3), rule or norm (O9), and justification (O18). Agency and standing (G-O-B) covers responsibility (O11), intention (O12), motive (O13), reason for action (O14), moral standing (O16), blame (O17), maxim (O19), dignity (O20), and instrumentalization (O21). Consequence and welfare (G-O-C) covers consequence (O5), interest (O8), aggregate well-being (O22), outcome (O24), need (O26), preference satisfaction (O34), and suffering (O37). Justice and social structure (G-O-D) covers justice (O6), institution (O10), distribution (O15), liberty (O23), principles of justice (O32), principles chosen under ignorance (O33), moral circle (O35), and impartial weight (O36). Character and care (G-O-E) covers character trait (O4), care (O7), relational bond (O25), situational context (O27), attentive response (O28), practical wisdom (O29), habit (O30), and the mean (O31).
+
+**Roles.** The roles that moral thought assigns are grouped by their position. Agents and evaluators (G-R-A) covers the agent (R1), evaluator (R3), rational agent (R9), means-user (R10), and exemplar of practical wisdom (R15). Those affected (G-R-B) covers the affected party (R2), beneficiary (R6), bystander (R7), welfare-bearer (R12), liberty-holder (R13), and preference-holder (R23). Care relations (G-R-C) covers the dependant (R4), learner in habit (R14), cared-for person (R16), care-giver (R17), and relational partner (R18). Institutional and legislative roles (G-R-D) covers the institutional officer (R5), rule-maker (R8), lawgiver (R11), least advantaged member (R19), and choosing party (R20). Non-agent and future beings (G-R-E) covers the sentient non-agent (R21) and future sentient being (R22).
+
+**Practices.** The practices of moral reasoning are grouped by their work. Evaluating conduct and agents (G-P-A) covers evaluate conduct (P1), attribute responsibility to agent (P2), assess character trait (P3), and universalize maxim (P7). Justifying and contextualising rules (G-P-B) covers justify rule (P4), contextualise rule (P16), and choose rule under ignorance (P17). Weighing welfare and interest (G-P-C) covers weigh interest (P5), maximize aggregate well-being (P9), mitigate welfare shortfall (P10), compare preference satisfaction across beings (P19), minimise suffering wherever it occurs (P21), and discount interest by distance or kind (P22). Distribution and protection (G-P-D) covers judge distribution (P6), protect liberty (P11), and protect the least advantaged (P18). Care and character formation (G-P-E) covers respect dignity (P8), cultivate character through habit (P12), discern the mean (P13), attend to need (P14), respond to vulnerability (P15), and extend the moral circle (P20).
+
+**Departures.** Departures from the moral ideal are grouped by kind, with each general departure and its sub-departures listed together. Wrongdoing (G-D-A) covers D1 with its sub-departures D1a to D1j: wrong by commission, violation of perfect duty, violation of imperfect duty, infringement of right, breach of promise, deception, coercion, complicity, treating as mere tool, and contradiction in conception or will. Breach and vice (G-D-B) covers D2 (breach of duty) and D3 (vice) with sub-departures D3a to D3g: vice of character, akrasia, cowardice, cruelty, malice, deficiency of trait, and excess of trait. Injustice (G-D-C) covers D4 with sub-departures D4a to D4i: unfair distribution, procedural unfairness, misrecognition, desert violation, discrimination, exploitation, disadvantage-blind distribution, self-interested choice of principles, and unfair terms of cooperation. Harm and failed care (G-D-D) covers D5 (ill-being or harm) with D5a to D5d: avoidable suffering, loss of welfare, frustration of agency, and unrelieved suffering; and D6 (failure of care) with D6a to D6d: abandonment, neglect, indifference to vulnerability, and unresponsiveness to need. Exclusion, outcome and interference (G-D-E) covers D7 (exclusion of standing) with D7a to D7f: discounting non-agents, ignoring future persons, disregarding the marginalised, unequal consideration, circle restriction, and partiality bias; D8 (suboptimal outcome); and D9 (unjustified interference with liberty).
+
+**Exclusions.** Matters that fall outside moral evaluation are grouped together (G-X-A). These cover matters of taste or aesthetic preference (X1), purely prudential self-interest with no moral dimension (X2), legal validity as such (X3), purely descriptive psychology or sociology of moral belief (X4), and technical or empirical questions with no evaluative content (X5).
+
+**COVERAGE CHECK**
+
+| Dimension | IDs in list | IDs covered by index |
+|---|---|---|
+| Objects | 37 | 37 |
+| Roles | 23 | 23 |
+| Practices | 22 | 22 |
+| Departures (D1 to D9 plus all sub-departures) | 49 | 49 |
+| Exclusions | 5 | 5 |
+
+Uncovered IDs: none.The Ethics scope index is regenerated under the new rules. It has no length limit, and every ID is covered.
+
+**Coverage**
+- Objects: 37 of 37
+- Roles: 23 of 23
+- Practices: 22 of 22
+- Departures: 49 of 49 (nine general departures, with their sub-departures)
+- Exclusions: 5 of 5
+
+Nothing was dropped to shorten it. Items are grouped under labels such as "Conduct and evaluation" or "Wrongdoing", and each label lists the IDs it covers, so any grouping can be checked.
+
+**Two changes from the earlier line**
+- Breach of duty now stands as its own general departure (D2), rather than being folded into wrong.
+- The objects, roles and practices are each in five or so labelled clusters, which makes the index easier to read than one paragraph.
+
+The index is in the session only. Do you want me to save it to the Perspective Scopes folder as the Ethics scope?
+<!-- copilot-message {"tools":["edit (edit): copilot/skills/perspective-scope-finder/SKILL.md","subagent (think)"]} -->
+[Timestamp: 2026/11/29 02:31:44]
+
+**user**: yes
+[Timestamp: 2026/11/29 02:34:20]
+
+**ai**: I've saved the Ethics scope as `Moral philosophy scope (run 2026-11-29).md` in the Perspective Scopes folder.
+
+**What the file contains**
+- **Scope lists with IDs:** objects O1 to O37, roles R1 to R23, practices P1 to P22, departures D1 to D9 with their sub-departures, and exclusions X1 to X5. These are the matching units.
+- **Scope index:** the labelled groups, each listing the IDs it covers.
+- **Coverage check:** every ID in the lists is covered by the index.
+
+**Caveat on sources.** The file records sources at group level only. The per-item source (domain base or which member added it) is in the member contribution outputs from the run, not in this file. If you want per-item sources here too, I can add them, but that means tagging each of the 117 IDs from the run outputs.
+
+Two other points:
+- The stability caveats are in the file. The domain base was run three times, and the member contributions were run once each.
+- The file is marked generated and pending review. No `usesHarmCategory` link has been written.
+<!-- copilot-message {"tools":["write (edit): 04_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/Moral philosophy scope (run 2026-11-29).md"]} -->
+[Timestamp: 2026/11/29 02:34:20]
