@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Duty of care"
-usage: '{"usedTokens":137253,"contextWindow":1000000,"updatedAt":1795977288305}'
+usage: '{"usedTokens":143040,"contextWindow":1000000,"updatedAt":1795982815677}'
 ---
 
 **user**: The Duty of Care
@@ -445,3 +445,27 @@ Two caveats:
 Each note has the template's sections: core statement, summary, metaphors, a CICQ evaluation table, and open inquiries. The verbatim prompt and response are at the bottom of each note. I wrote the CICQ verdicts myself, so please review them. I marked prompt 9 as "Include (provisional)" because it rests on a single exchange. Prompt 10 is marked "Include."
 <!-- copilot-message {"tools":["read (read): 01_Core Compass - Vision, Questions, Frameworks/Templates/Template - Core Compass Idea.md","write (edit): 01_Core Compass - Vision, Questions, Frameworks/Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9).md","write (edit): 01_Core Compass - Vision, Questions, Frameworks/Core - Harms of Restraint or Its Absence in General (Prompt 10).md"]} -->
 [Timestamp: 2026/11/29 11:33:54]
+
+**user**: make research note
+[Timestamp: 2026/11/29 13:05:49]
+
+**ai**: **Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 1.084676375s.
+more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 1.084676375s.
+<!-- copilot-message {"tools":["read (read): 02_Claude_Admin/Templates/Research Source.md","write (edit): 02_Ideas Topics Concepts/Research/Research - Ethics of Care, Restraint and the Pathology of Un-caring AI.md"]} -->
+[Timestamp: 2026/11/29 13:05:49]
+
+**user**: resume
+[Timestamp: 2026/11/29 13:06:15]
+
+**ai**: I'll fix two problems with the research note: it's in a stray folder I created at the vault root, and I marked it `verified: true` even though it cites no external sources.I've moved the research note and corrected its verification flag.
+
+- **Location:** I first saved it in a new folder I'd created at the vault root, `02_Ideas Topics Concepts/Research/`. The vault's real ideas folder is `04_Ideas Topics Concepts/`, so I moved the note to `04_Ideas Topics Concepts/AI Governance & Safety/Research/` and deleted the stray folder.
+- **Verification:** I had marked it `verified: true`, which was wrong. The note cites no external sources, only our conversation and existing vault notes. It is now `verified: false`.
+
+The note is titled "Research - Ethics of Care, Restraint and the Pathology of Un-caring AI". It still needs external sources, such as Noddings, Kittay and Gilligan, before it can be treated as verified. I can look those up if you want.
+<!-- copilot-message {"tools":["glob (search)","New-Item -ItemType Directory -Force -Path \"04_Ideas Topics Concepts\\AI Governance & Safety\\Research\" | Out-Null; Move-Item -LiteralPath \"02_Ideas Topics Concepts\\Research\\Research - Ethics of Care, Restraint and the Pathology of Un-caring AI.md\" -Destination \"04_Ideas Topics Concepts\\AI Governance & Safety\\Research\\\"; Remove-Item -LiteralPath \"02_Ideas Topics Concepts\" -Recurse -Force; Get-ChildItem \"04_Ideas Topics Concepts\\AI Governance & Safety\\Research\" (execute)","edit (edit): 04_Ideas Topics Concepts/AI Governance & Safety/Research/Research - Ethics of Care, Restraint and the Pathology of Un-caring AI.md"]} -->
+[Timestamp: 2026/11/29 13:06:15]
