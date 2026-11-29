@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":585668,"contextWindow":1000000,"updatedAt":1795943627699}'
+usage: '{"usedTokens":625151,"contextWindow":1000000,"updatedAt":1795944234473}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -6214,6 +6214,767 @@ Do you want me to revise the skill this way and re-run Legal (not saved), so we 
 **user**: yes
 [Timestamp: 2026/11/29 02:14:20]
 
-**ai**: The skill is revised. Pass 1 is unchanged, so I'll reuse the merged domain base from the last Legal run as the starting point, and run the six member contributions separately. Nothing will be saved.
+**ai**: The skill is revised. Pass 1 is unchanged, so I'll reuse the merged domain base from the last Legal run as the starting point, and run the six member contributions separately. Nothing will be saved.**Status: generated**
+
+## ADDITIONS
+
+- **Objects | rule of recognition**: a social rule that sets the criteria officials use to identify which other rules count as law. Quote: "rules of recognition".
+- **Objects | primary rule**: a rule that imposes duties on subjects of law. Quote: "what the law actually is".
+- **Objects | secondary rule**: a rule that confers powers to create, alter, or adjudicate primary rules. Quote: "rules of recognition".
+- **Practices | internal point of view**: a stance in which officials or participants treat rules as common standards for their own conduct and criticism. Quote: "rules of recognition".
+- **Practices | external description**: a stance that reports what officials and subjects do under a rule without accepting it. Quote: "what the law actually is".
+
+## SHARPENINGS
+
+- **legal validity**: validity as a membership test, meaning a rule is valid when it meets the criteria set by the rule of recognition. Quote: "rules of recognition".
+- **legal system**: a system understood as the union of primary and secondary rules. Quote: "rules of recognition".
+- **injustice**: a kind of injustice in which a rule is valid but morally objectionable, so that the law is distinguished from what it ought to be. Quote: "what the law ought to be".
+- **indeterminacy**: a kind of indeterminacy called open texture, in which rules have a settled core and an unsettled penumbra of**Generated**
+
+**ADDITIONS**
+
+- **Objects** | *Principle of integrity*: a legal standard requiring that rules, decisions, and institutions be coherent and express one consistent scheme of principle. | "Law as integrity"
+- **Objects** | *Constructive interpretation*: a method of reading legal material so that it shows the practice in its best justified light. | "reading legal rules in their best constructive light"
+- **Objects** | *Underlying moral principle*: a moral standard that supplies the justification for legal mater borderline cases. Quote: "what the law actually is versus what it ought to be".
+- **judge**: a judge as an official whose acceptance of the rule of recognition fixes whichials. | "underlying moral principles"
+- **Practices** (no pract rules are applied. Quote: "rules of recognition".
+- **official or administrator**: an official as**Member:** Holmes (The Legal Realist)
+**Status:** generated
+
+## ADDITIONS
+
+- **Objects:** *Predicted judicial outcome* (generated). A forecast of how courts will decide a matter, treated as the working content of law. Quote: "law as a prediction of what courts will actually do" (generated).
+- **Objects:** *Judicial practice* (generated). The observed pattern of what courts actually do, as distinct from what their stated reasons say. Quote: "what courts will actually do in practice" (generated).
+-ices list in base) | *Interpretive justification*: the practice of justifying legal out a role-holder whose shared practice identifies valid law. Quote: "rcomes by fitting them to past materials and principle **Roles:** *Outcome forecaster* (generated). An adviser whules of recognition".
+- **legal adviser, jurist or legal scholar**: a scholar role that. | "Law as integrity"
+- **Departures** | *Incoherence*: a failose task is to predict court behaviour for a client. describes law as it is and separately assesses what iture of integrity where rules or decisions across institutions express conflicting principles. | " Quote: "judicial experience over abstract logic" (generated).
+- **Practices:** *Judicial- ought to be. Quote: "what the law ought to be".
+- **subject of law**: a subject who complLaw as integrity"
+
+**SHARPENINGS**
+
+- **legal rule** | Distinguished as a text toexperience reasoning* (generated). Reasoning from accumulated experience of courties with rules without accepting them, distinguished from one who accepts them as standards. Quote: " be read for its justifying principle, not only its literal content behaviour rather than from deductive derivation from rules. Quote: "judicial experience over abstract logic" (generated).
+- **Departwhat the law actually is".
+
+## NO CONTRIBUTION
+
+- **Roles**: no further addition beyond the s. | "reading legal rules in their best constructive light"
+- **legal principle** | Namedures:** *Predictive divergence* (generated). A gap between the predicted and the as a kind: underlying moral principles that the law embodies. | "underharpenings above.
+- **Departures** (other than injustice and indeterminacy above actual judicial outcome, which the line treats as the measlying moral principles"
+- **right** | Named as a kind: individual rights that law): no contribution. The line does not name additional breaches, wrongs, offences, abuses of power, judure of law's content. Quote: "what courts will actually do in practice"icial errors, contempt, or institutional failures. exists to protect. | "protect individual rights"
+- **legal reasoning and argument** | Named as a (generated).
+
+## SHARPENINGS
+
+- **Legal rule** (generated): dist kind: constructive interpretation that presents law in its best light. | "bestinguished as a statement whose content is the forecast of judicial action. Quote: "law as a constructive light"
+- **precedent** | Its authority is distinguished as fit prediction of what courts will actually do" (generated).
+- **Legal reasoning and argument** (generated): distinguished into with integrity across past decisions. | "Law as integrity"
+- ** experience-based reasoning about likely court action versjudge** | Role sharpened as an interpreter who mustus deductive reasoning from premises. Quote: "over abstract logic" (generated).
+- **Judic construct the best justification of existing law. | "best constructive light"
+- **subject of law** | Role sharial decision** (generated): distinguished as the observable event that tests apened as a right-holder whose individual rights the legal order must protect. | "protect prediction, rather than a deduction from rules. Quote: "what courts will actually do" individual rights"
+- **injustice** | Named as failure to protect individual rights or to (generated).
+- **Legal adviser, jurist or legal scholar** (generated): sharpened into the reflect underlying principles. | "protect individual rights"
+- **judicial error (error of law)** | Named as mis predictive adviser, whose primary product is forecast courtreading legal rules against their best constructive light. | "best constructive light"
+- behaviour. Quote: "prediction of what courts will actually do" (generated).
+- **Indeterminacy** (generated): s **indeterminacy** | Distinguished as resolvable by appeal to underlying moral principle. | "underlyingharpened into practical indeterminacy, where rules fail to fix what cour moral principles"
+
+**NO CONTRIBUTION**
+
+- **Roles** (apart from the sts will do. Quote: "over abstract logic" (generated).
+- **Judicharpenings above): no further additions. Legislator, advocate, prosecutorial error (error of law)** (generated): sharpened into error measured by failure of, party roles, and witness are not addressed by the line.
+- **Rem prediction against actual outcome. Quote: "what courts will actually do in practice" (generaining base items** in objated).
+
+## NO CONTRIBUTION
+
+- **Roles:** the baseects and departures (contract, legal system, leg roles already cover judge, advocate, and party; no further role is implal validity, legal procedure, constitution, legal evidence, legal remedy, legal doied beyond the outcome forecaster above. (generated)
+- **Departures:** no further departure bectrine, legal institution, offence, wrong, breach of legal obligation, invalidity, abuse of power, contyond predictive divergence and practical indeterminacy is implied. (generated)empt of court): the line says nothing specific about them.**Generated: MEMBER CONTRIBUTION, Ginsburg (The Equal Protection & Incrementalist Jurist)**
+
+**ADDITIONS**
+
+- **Objects | equal citizenship status:** the condition of persons holding equal standing as bearers of legal rights and protections. Quote: "Equal citizenship"
+- **Objects | equal-protection guarantee:** a legal principle requiring like treatment of persons in like circumstances under a rule. Quote: "Equal citizenship"
+- **Roles | member of a historically disadvantaged group:** a subject of law whose claim rests on structural exclusion from equal treatment. Quote: "dismantling systemic discrimination"
+- **Practices | systemic discrimination analysis:** examining the structural effects of a facially neutral rule or practice on protected groups. Quote: "dismantling systemic discrimination"
+- **Practices | narrow, case-bound adjudication:** deciding a dispute on its own facts so that the holding extends no further than needed. Quote: "durable, incremental legal progress"
+- **Practices | procedural precision review:** checking that a legal procedure is specified, applied, and applied consistently. Quote: "procedural precision"
+- **Departures | overreaching doctrinal change:** a sweeping shift in legal doctrine that outruns the settled consensus and cannot be sustained incrementally. Quote: "durable, incremental legal progress"
+
+**SHARPENINGS**
+
+- **Legal principle:** split into equal-protection principle (equal treatment of persons) and anti-discrimination principle (removal of structural disadvantage). Quote: "Equal citizenship" and "dismantling systemic discrimination"
+- **Legal doctrine:** named as incrementally developed doctrine, built through successive narrow holdings. Quote: "durable, incremental legal progress"
+- **Precedent:** distinguished as narrow precedent (a holding limited to its facts) and broad precedent (a general rule). Quote: "durable, incremental legal progress"
+- **Legal procedure:** a kind named procedural precision, meaning exact specification and consistent application of procedural steps. Quote: "proc**Status: generated**
+
+**MEMBER:** Fuller (The Procedural Naturalist)
+
+**Note:** The domain base scope has no practices section, so the practices dimension is treated as having no base items. Nothing is added there, and the base is left unchanged.
+
+## ADDITIONS
+
+- **Objects**: *Publicity requirement*. A legal rule must be promulgated so its addressees can know it. Supporting phrase: "rules must be clear, public".
+- **Objects**: *Prospectivity requirement*. A legal rule must operate forward from its promulgation and not reach back to prior conduct. Supporting phrase: "non-retroactive".
+- **Objects**: *Rule consistency requirement*. Legal rules within a system must not contradict one another. Supporting phrase: "consistent".
+- **Objects**: *Feasibility requirement (obeyability)*. A legal rule must be capable of being complied with by its addressees. Supporting phrase: "possible to obey".
+- **Objects**: *Inner morality of law*. The set of formal conditions (publicity, prospectivity, clarity, consistency, feasibility) that a legal order must meedural precision"
+- **Judge:** distinguished as incrementalist judge, who prefers the narrowest set to count as law. Supporting phrase: "inner morality of law".ufficient ground. Quote: "durable, incremental legal progress"
+- **Advocate:** a
+- **Roles**: *Rule-framing duty of kind named civil rights advocate, who litigates to dismantle systemic discrimination. Quote: the legislator*. The obligation to frame rules that meet the formal conditions. Supporting phrase: "dismantling systemic discrimination"
+- **Injustice:** a kind named systemic injustice, produ "rules must be clear, public".
+- **Roles**: *Addressee's capacity to comply*. The subject of law asced by facially neutral rules with unequal effects. Quote: "dismantling systemic discrimination"
+- **Constitutional invalidity:** a kind named equal-protection invalidity, where a rule f the party for whom compliance must be possible. Supporting phrase: "possible to obey".
+- **Departures**: *Retroactive application of a rule*. Applying a rule to conduails the equal-citizenship standard. Quote: "Equal citizenship"
+- **Institutional failurect that occurred before it was promulgated. Supporting phrase: "non-retroactive".
+- **Departures:** a kind named procedural imprecision, where institutions apply procedures un**: *Unpublished rule*. A rule whose content is not made available to its addressees. Supevenly or vaguely. Quote: "procedural precision"
+
+**NO CONTRIBporting phrase: "must be clear, public".
+- **Departures**: *Contradictory rUTION**
+
+- **Roles:** no contribution for legisl**Member contribution: Scalia (Textualism and originalism). Status: generated**
+
+**ADDITIONS**
+
+- **Objects:** *original public meaning*. The sense a legal text's words would have conveyed to a reasonable reader when enacted. Quote: "original public meaning"
+- **Objects:** *textual meaning*. The ordinary sense of enacted words, read in their whole context. Quote: "Textualism"
+- **Practices:** *judicial restraint*. Confining a decision to what the enacted text requires and declining to extend it. Quote: "judicial restraint"
+- **Departures:** *judicial policymaking*. A judicial decision that supplies a policy choice the enacted text does not contain. Quote: "preventing judges from inventing policy from the bench"
+
+**SHARPENINGS**
+
+- **Legal rule:** distinguished as the enacted wording (text) versus the meaning that wording had at enactment. Quote: "original public meaning"
+- **Legal reasoning and argument:** kind *textual argument*, which grounds a conclusion in the ordinary meaning of enacted words. Quote: "Textualism"
+- **Judge:** kind *restrained judge*, who applies the text and does not create policy from the bench. Quote: "judicial restraint"
+- **Judicial decision:** kind *policy-free decision*, whose basis is enacted meaning rather than a policy preference. Quote: "inventing policy from the bench"
+- **Judicial error (error of law):** kind *interpretive error that substitutes judicial policy for enacted meaning*. Quote: "inventing policy from the bench"
+- **Legislator:** sharpened as the body whose enacted text is the sole source of policy choice. Quote: "inventing policy from the bench"
+
+**NO CONTRIBUTION**
+
+- **Roles:** no contribution beyond the judge sharpening above (advocate, prosecutor, party, witness, jury, claimant, defendant, subject of law, legal adviser).
+- **Departures:** no contribution to wrong (tort), offence (felony, misdemeanour), contempt of court, injustice, indeterminacy, or institutional failure beyond the items above.
+- **Objects:** no contribution to contract, legal remedy, legal evidence, legal procedure, or legal validity beyond the items above.ules*. Two or more rules in one system that cannot be jointly followed. Supporator, official or administrator, prosecutor, legal adviser or scting phrase: "consistent".
+- **Departures**: *Impossible command*. A rule that demholar, jury or lay adjudicator, accused person, claimant, party to aands conduct its addressees cannot perform. Supporting phrase: "possible to obey".
+
+## SHARPENIN contract, parties to proceedings, and witness.
+- **Departures:** no contribution for breach of legal obligation (GS
+
+- **Legal rule**: Kinds named by the conditions they meet:including breach of contract and breach of fiduciary duty), wrong (tort), offence (felony and misdemeanour), proc clear rule, public rule, prospective rule, consistent rule, feasible rule. Supporting phredural invalidity, abuse of power (ultra vires act), judicial error (error of law), contempt of court, and indeterminacy.ase: "rules must be clear, public, non-retroactive, consistent".
+- **Legal validity**: Distinction between formal-procedural validity (satisfying the inner morality conditions) and other validity grounds. Supporting phrase: "to be valid law".
+- **Legal system**: Distinction between a system whose rules are internally consistent and one in which they conflict. Supporting phrase: "consistent".
+- **Legal procedure**: Procedures that must produce rules meeting publicity and clarity conditions. Supporting phrase: "clear, public".
+- **Legal reasoning and argument**: Reasoning constrained by consistency across rules. Supporting phrase: "consistent".
+- **Indeterminacy**: Kind arising from unclear rules. Supporting phrase: "must be clear".
+- **Invalidity**: Kind arising from failure of the inner-morality conditions, such as retroactivity, non-publication, or impossibility. Supporting phrase: "to be valid law".
+- **Institutional failure**: Kind in which the legislative or administrative process fails to meet publicity or consistency conditions. Supporting phrase: "rules must be clear, public".
+
+## NO CONTRIBUTION
+
+- **Practices**: The base has no practices dimension, and the line adds no practice-level item within the listed dimensions.
+- **Legal concepts (right, duty, power)**: The line does not distinguish a further kind of right, duty, or power.
+- **Contract, party to a contract, claimant, prosecutor, advocate, jury, witness**: The line does not bear on these items.
+- **Wrong (tort), offence (felony, misdemeanour), abuse of power, contempt of court, judicial error, breach of legal obligation**: The line does not add a kind within these departures.The member-contribution run is complete for Legal, and nothing is saved. All six members contributed, which answers your question. Each contributed additions, sharpenings, or nothing.
+
+**Contributions by member (summary)**
+- **Hart:** rule of recognition, primary and secondary rules, internal and external points of view, and two kinds of injustice and indeterminacy (open texture).
+- **Dworkin:** principle of integrity, constructive interpretation, underlying moral principle, and incoherence as a departure.
+- **Holmes:** predicted judicial outcome, judicial practice, outcome forecaster as a role, and predictive divergence as a departure.
+- **Scalia:** original public meaning, textual meaning, judicial restraint, and judicial policymaking as a departure.
+- **Ginsburg:** equal citizenship status, equal-protection guarantee, members of disadvantaged groups, systemic discrimination analysis, narrow adjudication, and overreaching doctrinal change.
+- **Fuller:** publicity, prospectivity, rule consistency and feasibility as objects, the inner morality of law, and four departures (retroactive application, unpublished rule, contradictory rules, impossible command).
+
+**What this changes**
+- The scope has grown by about thirty items, most of them from Hart, Fuller, Dworkin and Scalia, and they are described in the members' own terms.
+- Nothing was removed. Items with no member contribution stay in scope as domain-only.
+- **Offences, bodily crimes and conspiracy are still domain-only.** No member's line speaks to them, so they survive only because the base kept them. They are no longer excluded by a missing member line, but no member has added depth to them either.
+
+**An error on my side.** The merged base I gave the members had no practices section, so the practice dimension wasn't contributed to by anyone. Fuller noticed this, and it is my omission, not a finding. If the practices are needed, the base must include them before the member step runs.
+
+**Decision needed**
+Should I re-run the member step with practices included in the base, and then give you the full Legal scope as one draft for review, with each item showing its source (domain-only, or the member who contributed)?
 <!-- copilot-message {"tools":["write (edit): copilot/skills/perspective-scope-finder/SKILL.md","subagent (think)"]} -->
 [Timestamp: 2026/11/29 02:14:20]
+
+**user**: yes
+[Timestamp: 2026/11/29 02:15:56]
+
+**ai**: **generated**
+
+**ADDITIONS**
+
+- **Objects:** *rule of recognition*. The social criterion by which a legal system identifies which rules count as valid law. Quote: "rules of recognition".
+- **Objects:** *separation thesis (law and morality)*. The conceptual claim that a rule's status as law does not depend on its moral merit. Quote: "Separation of law and morality".
+- **Roles:** *descriptive legal analyst*. A observer who describes what the law is without assessing what it ought to be. Quote: "analyzing what the law actually is".
+- **Roles:** *internal-point official*. An official who treats the system's recognition criteria as standards for their own conduct. Quote: "rules of recognition".
+- **Practices:** *identify [legal rule] by [rule of recognition]*. Determining validity by reference to the system's criteria of recognition. Quote: "rules of recognition".
+- **Departures:** *legal but unjust*. A rule or decision that is valid law yet morally deficient. Quote: "Separation of law and morality".
+
+**SHARPENINGS**
+
+- **Legal validity:** distinguish validity by social recognition criteria from validity by moral merit. Quote: "rules of recognition".
+- **Legal scholar:** distinguish descriptive scholarship (what the law is) from evaluative scholarship (what it ought to be). Quote: "what the law actually is versus what it ought to be".
+- **Interpret [legal rule or precedent]:** distinguish descriptive interpretation from evaluative interpretation. Quote: "what the law actually is versus what it ought to be".
+- **Review [judicial decision]:** distinguish review for legal validity from review for moral correctness. Quote: "Separation of law and morality".
+- **Invalidity:**ADDITIONS**
+
+- **Objects:** *Integrity of the legal system*: a standard that the body of law should express one coherent set of principles. Quote: "Law as integrity."
+- **Objects:** *Underlying moral principle*: the moral justification that a legal rule or precedent is taken to serve. Quote: "underlying moral principles."
+- **Practices:** *Reconstruct [legal rule or precedent] in its best light*: interpreting a rule by finding the justification under which it is best understood as a whole. Quote: "reading legal rules in their best constructive light."
+- **Practices:** *Integrate [legal system] under principle*: deciding new cases so they fit and justify the existing body of law. Quote: "Law as integrity."
+- **Departures:** *Integrity failure* (sub-departure of institutional failure): decisions that treat like cases inconsistently or rest on no principle. Quote: "Law as integrity."
+- **Departures:** *** distinguish invalidity by failure of recognition criteria from moral objection to a valRights infringement* (sub-departure of breach of legal obligation): an act that violates an individual'sid rule. Quote: "rules of recognition".
+- **Abuse of power (ultra vires act):** legal right. Quote: "protect individual rights."
+
+**SHARPENINGS**
+
+- **Subject of law:** dist distinguish ultra vires as failure of recognition-basedinguished as *rights-holding individual*, the person whADDITIONS authority from a morally wrongful exercise of valose rights the interpretation must protect. Quote: "protect individual rights."
+- **Legal princip
+
+- Objects: "original public meaning" of a legal text. The meaning a reasonable member of the public would have attached to theid power. Quote: "rules of recognition".
+
+**NO CONTRIBUTION**
+
+- **Roles:** no furtherle:** distinguished as *underlying moral principle*, which justifies legal rules and words when enacted. Quoted phrase: "original public meaning". is not merely a rule's wording. Quote: "underlying moral principles." contribution beyond the additions and sharpenings above.
+- **Depart Status: generated.
+- Objects: "plain text" of a legal rule.
+- **Legal reasoning and argument:** distinguished as *constructive argument*, justification that presents lawures:** wrong (tort), offence, contempt of court, judicial error, indetermin The ordinary meaning of the enacted words, read as a in its best light. Quote: "best constructive light."
+- **Interpret [legal racy, institutional failure. The line does not bear on these beyond the points whole, used as the primary guide to a rule's above.ule or precedent]:** distinguished as *constructive interpretation*, which aims at content. Quoted phrase: "Textualism". Status: generated.
+- Practices: "rest the best justification and not at the author's intrain" judicial policy-making [legal reention or the literal text alone. Quote: "best constructive light."
+- **Legal right:** distinguished as *individual right*asoning and argument]. Declining to supply a rule the text does not cont, a right grounded in principle and held against the state orain, so that interpretation does not become enactment. Quoted ph others. Quote: "protect individual rights."
+- **Judge:** distinguished as *principledrase: "judicial restraint". Status: generated.
+- Departures: "judicial invention" of adjudicator*, who decides by reference to princip policy. A court creating newle and integrity. Quote: "Law as integrity."
+
+**NO CONTRIBUTION**
+
+- rule content from its own policy preferences, under the guise of interpreting a legal rule. Quoted phrase: "inventing policy from the bench Roles: no further additions beyond the sharpening of". Status: generated.
+
+SHARPENINGS
+
+- Legal rule: dist judge and subject of law above.
+- Departures: no further additions beyond integrity failure and rights infringement.
+
+*All output above is generated.*inguish the enacted text (words as adopted) from the policy purpose a court may attribute to it. Quoted phrase: "Textualism". Status: generated.
+- Interpret [legal rule or precedent]: a kind of interpretation fixed to the meaning at enactment (original meaning) rather than to present-day consequences. Quoted phrase: "original public meaning". Status: generated.
+- Legislator: the legislator's role is to make policy; the enacting body's text, not its presumed intent, governs. Quoted phrase: "preventing judges from inventing policy". Status: generated.
+- Judge: a judge who confines the decision to the text and original meaning, as opposed to one who decides from policy judgment. Quoted phrase: "judicial restraint". Status: generated.
+- Judicial error (error of law): a kind in which a court departs from the original public meaning of the text. Quoted phrase: "original public meaning". Status: generated.
+- Judicial decision: a decision justified by the text's original public meaning, as opposed to one justified by policy the court supplies. Quoted phrase: "judicial rest**generated**
+
+**ADDITIONS**
+
+- **Objects** | *judicial prediction*: a forecast of how courts will decide a matter, treated as the working content of law. | "viewing law as a prediction of what courts will actually do"
+- **Objects** | *judicial experience*: the accumulated record of how courts actually decide, offered as a source of legal meaning. | "judicial experience over abstract logic"
+- **Roles** | *outcome forecaster*: an adviser whose task is to predict court outcomes for a client. | "law as a prediction of what courts will actually do"
+- **Practices** | *predict [judicial decision]*: forecast the likely decision of a court in a given matter. | "what courts will actually do in practice"
+- **Practices** | *assess [legal rule] by its judicial consequences*: test a rule by how courts apply it in practice. | "judicial experience over abstract logic"
+- **Departures** | *predictive failure*: a court decision diverges from what the rule or practice would lead one to expect. | "what courts will actually do in practice"
+
+**SHARPENINGS**
+
+- **legal rule** | distinguished as a rule understood through its predicted court behaviour. | "law as a prediction of what courts will actually do"
+- **judicial decision** | distinguished as an observed practical outcome,raint". Status: generated.
+- Abuse of power (ultra vires act): an ad not only a logical consequence of premises. | "what courts will actually do in practice"
+- **legal reasoningjudicator acting outside the role of applying en and argument** | distinguished as argument judged by its practical outcome rather than by logical derivationacted text. Quoted phrase: "inventing policy from the bench". Status: generated.. | "judicial experience over abstract logic"
+- **legal doctrine** | distinguished as a tool ass
+
+NO CONTRIBUTION
+
+- Roles: no further roleessed by its practical results in courts. | "judicial experience over abstract logic"
+- **indetermin is implied beyond the base setacy** | a kind: practice-level indeterminacy, where r; the line concerns how the judge andules fail to fix what courts will do. | "what courts will actually do in pract legislator act, alreadyice"
+
+**NO CONTRIBUTION**
+
+- None. Every dimension has a contribution above. covered.
+- Departures: no further sub-departure beyond "judicial invention" is implied; the other base departures are not addressed by this line.**Member: Ginsburg (The Equal Protection & Incrementalist Jurist)** | Status: generated
+
+**ADDITIONS**
+
+| Dimension | Item | Definition (domain terms) | Quoted phrase |
+|---|---|---|---|
+| Objects | equal citizenship status | Legal status under which all persons hold the same rights, duties and standing before the law | "Equal citizenship" |
+| Roles | affected class member | Subject of law who bears a group-based disadvantage in the legal order and may claim relief from it | "dismantling systemic discrimination" |
+| Practices | dismantle [systemic discrimination] | Remove structural legal barriers that produce unequal treatment across a class | "dismantling systemic discrimination" |
+| Practices | reform incrementally [legal rule] | Change a legal rule through successive, narrow alterations that preserve continuity | "durable, incremental legal progress" |
+| Departures | systemic injustice | Injustice that arises from structures and rules applied across a group rather than from a single act | "dismantling systemic discrimination" |
+
+**SHARPENINGS**
+
+| Base item | Kind or distinction added | Quoted phrase |
+|---|---|---|
+| legal principle | equal protection principle: a principle requiring like treatment of like persons under law | "Equal citizenship" |
+| legal procedure | procedural safeguard: a procedural rule whose precision protects against arbitrary outcomes | "procedural precision" |
+| legal remedy | incremental remedy: phased or narrowly tailored relief rather than a single sweeping order | "durable, incremental legal progress" |
+| judge | incrementalist judge: a judge who decides the narrowest ground sufficient for the case | "incremental legal progress" |
+| interpret [legal rule or precedent] | interpret for equal protection: read a rule so as to secure equal citizenship | "Equal citizenship" |
+| invalidity (procedural invalidity) | procedural imprecision: invalidity from failure of procedural precision in enact**Member: Fuller** (generated)
+
+**ADDITIONS**
+
+- **Objects**
+  - *Legal publicity*: the requirement that rules be made known to those they govern. Quote: "rules must be clear, public".
+  - *Rule clarity*: the property of a rule being intelligible enough to guide conduct. Quote: "rules must be clear".
+  - *Prospectivity*: the property of a rule operating only on conduct after its enactment. Quote: "non-retroactive".
+  - *Rule consistency*: the property of rules in a system not contradicting one another. Quote: "consistent".
+  - *Compliability*: the property of a rule being possible for its addressee to obey. Quote: "possible to obey".
+  - *Inner morality of law*: the set of formal desiderata that rules must meet to count as law. Quote: "inner morality of law".
+
+- **Roles**
+  - *Rment or adjudication | "procedural precision" |
+| injustice | structural injustice: unule addressee*: a subject of law who must be able to know and act on a rule. Quoteequal treatment of a group produced by the legal order itself | "d: "possible to obey".
+
+- **Practices**
+  - *Reconcile [inismantling systemic discrimination" |
+| institutional failure | entrenched institutional failure: aconsistent legal rules]*: resolve contradictions between rules so the system is failure of institutions to deliver durable, incremental change | "durable, incremental legal progress" |
+
+**NO CONTRIBUTION**
+
+None. The line contributes in all four dimensions ( consistent. Quote: "consistent".
+  - *Test [legal rule] forobjects, roles, practices, departures). inner morality*: check a rule against clarity, publicity, prospectivity, consistency and compliability. Quote: "to be valid law".
+
+- **Departures**
+  - *Formal invalidity*: a rule or system that fails the inner-morality conditions and so is not valid law. Quote: "to be valid law".
+  - *Retroactive application*: applying a rule to conduct that preceded its enactment. Quote: "non-retroactive".
+  - *Impossible command*: a rule that cannot be obeyed, as a sub-departure of institutional failure. Quote: "possible to obey".
+
+**SHARPENINGS**
+
+- **legal rule**: distinguished by formal qualities (clear, public, prospective, consistent, compliable). Quote: "rules must be clear, public".
+- **legal validity**: validity conditioned on meeting formal desiderata, not only on enactment by proper authority. Quote: "to be valid law".
+- **legal system**: assessed as a whole for internal consistency and compliability. Quote: "consistent".
+- **legislator**: bound by duties of publicity and prospectivity in enacting rules. Quote: "rules must be clear, public".
+- **subject of law**: characterised as one who needs notice of rules to be governed by them. Quote: "possible to obey".
+- **enact [legal rule]**: specified as enacting rules that are public and prospective. Quote: "non-retroactive".
+- **interpret [legal rule or precedent]**: includes resolving unclarity or conflict between rules. Quote: "rules must be clear".
+- **review [judicial decision]**: includes checking whether the decision applied a rule retroactively or a rule that was not public. Quote: "non-retroactive".
+- **indeterminacy**: a sub-kind of unclear rules that fail the clarity desideratum. Quote: "rules must be clear".
+- **abuse of power (ultra vires act)**: includes retroactive enforcement of rules. Quote: "non-retroactive".
+
+**NO CONTRIBUTION**
+
+- Roles: no further contribution beyond the rule addressee addition and the legislator sharpening above.
+- Departures: no contribution to breach of legal obligation, wrong (tort), offence, contempt of court, or the offence sub-kinds (felony, misdemeanour).The full Legal scope is generated, with practices in the base this time. Nothing is saved. Each item shows its source: the domain base, or the member who added it.
+
+**Caveats first**
+- **Offence, felony and misdemeanour** come from the domain base only. No member contributed to them.
+- **Bodily injury, assault, battery, murder, rape and conspiracy** are absent. No member contributed them, and the domain base did not generate them.
+- Items from the domain base were kept unless a member sharpened them. Nothing was removed.
+
+**A. Objects**
+
+Domain base (15): legal rule, legal principle, legal institution, judicial decision, legal concepts (right, duty, power), contract, legal system, legal validity, legal procedure, precedent, constitution, legal reasoning and argument, legal remedy, legal doctrine, legal evidence.
+
+Added by members:
+- **Hart:** rule of recognition; separation thesis (law and morality).
+- **Dworkin:** integrity of the legal system; underlying moral principle.
+- **Holmes:** judicial prediction; judicial experience.
+- **Scalia:** original public meaning; plain text of a rule.
+- **Ginsburg:** equal citizenship status.
+- **Fuller:** legal publicity; rule clarity; prospectivity; rule consistency; compliability; inner morality of law.
+
+**B. Roles**
+
+Domain base (14): legislator, judge, official or administrator, advocate, prosecutor, legal adviser/jurist/scholar, subject of law, jury or lay adjudicator, accused or defendant, claimant or plaintiff, party to a contract, parties to proceedings, witness.
+
+Added by members:
+- **Hart:** descriptive legal analyst; internal-point official.
+- **Holmes:** outcome forecaster.
+- **Ginsburg:** affected class member.
+- **Fuller:** rule addressee.
+
+**C. Practices**
+
+Domain base (6): interpret, adjudicate, enact, prosecute, advise on, review.
+
+Added by members:
+- **Hart:** identify a rule by the rule of recognition.
+- **Dworkin:** reconstruct a rule in its best light; integrate a case into the legal system.
+- **Holmes:** predict a judicial decision; assess a rule by its judicial consequences.
+- **Scalia:** restrain judicial policymaking.
+- **Ginsburg:** dismantle systemic discrimination; reform a rule incrementally.
+- **Fuller:** reconcile inconsistent rules; test a rule for inner morality.
+
+**D. Departures**
+
+Domain base, with sub-departures:
+- breach of legal obligation (breach of contract; breach of fiduciary duty)
+- wrong (tort)
+- offence (felony; misdemeanour)
+- invalidity (procedural; constitutional)
+- abuse of power (ultra vires act)
+- judicial error (error of law)
+- contempt of court
+- injustice
+- indeterminacy
+- institutional failure
+
+Added by members:
+- **Hart:** legal but unjust.
+- **Dworkin:** integrity failure; rights infringement.
+- **Holmes:** predictive failure.
+- **Scalia:** judicial invention of policy.
+- **Ginsburg:** systemic injustice.
+- **Fuller:** formal invalidity; retroactive application; impossible command.
+
+**E. Exclusions** (from the domain's boundaries, consolidated from the domain runs; no member sets these)
+- Non-legal normative orders (etiquette, games, religious ritual) except as comparison.
+- Purely factual or statistical description of behaviour.
+- Clinical, medical and engineering practice as such.
+- Historical chronology of legal events without legal consequence.
+
+**Points for your review**
+- **Sharpening counts are large.** Each member also sharpened several base items. Those sharpenings are in the member outputs, and I've left them out here to keep this readable.
+- **Items with no member contribution** are domain-only. Offence and its kinds are the main ones.
+- **Two caveats on this run.** Each member was run once, so the stability of the contributions is untested. And the domain base was generated only three times, so its merged items may still shift.
+
+Do you want me to save this as the Legal scope draft (with the stability caveats recorded), or keep it unsaved while we review it first?
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 02:15:56]
+
+**user**: yes
+[Timestamp: 2026/11/29 02:18:55]
+
+**ai**: The Legal scope draft is saved as `Legal Theory & Jurisprudence scope (run 2026-11-29, member contributions).md` in the Perspective Scopes folder.
+
+**What's in it**
+- The five dimensions (objects, roles, practices, departures, exclusions), with each item's source: domain base, or the member who added it.
+- The scope line and the stability caveats.
+- Single-run items marked, so they stay visible without being treated as settled.
+- Merge notes for overlaps (for example, integrity failure and incoherence) for you to decide.
+
+**What the draft does not do**
+- **Offence, felony and misdemeanour** are domain-only. No member sharpened them, so they're the main gap for the criminal side.
+- **Bodily injury, assault, battery, murder, rape and conspiracy** are absent entirely.
+- **The member contributions were run once**, so their stability is untested.
+
+The earlier file from the filter method is kept as the record of that run, and the new file's front matter says it supersedes it for the revised method. No `usesHarmCategory` link has been written.
+<!-- copilot-message {"tools":["write (edit): 04_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/Legal Theory & Jurisprudence scope (run 2026-11-29, member contributions).md"]} -->
+[Timestamp: 2026/11/29 02:18:55]
+
+**user**: offence including felony and misdemenor was included in "departures" in your full scope but they did not make it into the scope line.  why not?
+[Timestamp: 2026/11/29 02:21:39]
+
+**ai**: There's no good reason. I wrote the scope line by hand from the objects, roles and practices, and I left departures out. The skill says the scope line should be drawn from all the lists, so I didn't follow it.
+
+Offence, felony and misdemeanour are in the departures list, and they also appear in the Merge notes as domain-only. But the sentence about what the scope "examines" never mentions wrongs, breaches or offences. So anyone reading only the scope line would miss the criminal side, which is exactly the gap you were asking about.
+
+Here's a corrected scope line that includes departures:
+
+> Legal theory and jurisprudence examines legal rules, principles, institutions, judicial decisions, legal concepts, contracts, validity, procedure, precedent, constitutions, legal reasoning, remedies, doctrine and evidence, as they are made, interpreted, applied, adjudicated, enforced and reviewed by legislators, judges, officials, advocates, prosecutors, legal advisers, subjects of law and others. It also examines the departures from this normal case that the domain itself names: breach of legal obligation, wrongs, offences (including felonies and misdemeanours), invalidity, abuse of power, judicial error, contempt of court, injustice, indeterminacy and institutional failure. It excludes non-legal normative orders, purely factual description, clinical and engineering practice, and historical chronology without legal consequence.
+
+Should I replace the scope line in the saved file with this version, and mark the old one as hand-written in the merge notes?
+[Timestamp: 2026/11/29 02:21:39]
+
+**user**: maybe we have a problem here.  shouldnt this be part of the skill? to include all the dimensions in a condensed scope of one or several lines?  you doing it is not scalable
+[Timestamp: 2026/11/29 02:23:22]
+
+**ai**: Yes, it should be part of the skill. I'll add a step that generates the scope line from all five dimensions, then regenerate the Legal line the same way.**Output status: generated**
+
+**SCOPE LINE:** Covers legal rules, principles, institutions, decisions, concepts (right, duty, power), contracts, legal systems, validity, procedure, precedent, constitutions, reasoning, remedies, doctrine, evidence, the rule of recognition, the separation thesis, underlying moral principles, and the inner morality of law, along with interpretive and publicity notions (original public meaning, plain text, legal publicity, clarity, prospectivity, consistency, compliability, equal citizenship status). It concerns the roles of legislators, judges, officials, advocates, prosecutors, advisers, jurors, parties, defendants, claimants, witnesses, analysts, forecasters and rule addressees, and the practices of interpreting, adjudicating, enacting, prosecuting, advising, reviewing, predicting, reconstructing, integrating, reconciling, reforming, assessing, restraining, dismantling and testing rules. Departures: breach of legal obligation (breach of contract, breach of fiduciary duty, rights infringement), wrong (tort), offence (felony, misdemeanour), invalidity (procedural, constitutional, formal), abuse of power (ultra vires act, judicial invention of policy), judicial error (error of law), contempt of court, injustice (systemic injustice, legal but unjust), indeterminacy, institutional failure (integrity failure, impossible command), retroactive application, incoherence, and predictive failure. Excludes non-legal normative orders (etiquette, games, religious ritual) except as comparison, purely factual or statistical description of behaviour, clinical, medical and engineering practice as such, and historical chronology of legal events without legal consequence.
+
+**COVERAGE CHECK:**
+- **Objects:** covered.
+- **Roles:** covered.
+- **Practices:** covered.
+- **Departures:** covered. All general departures and their sub-departures are named.
+- **Exclusions:** covered. All four exclusions are named.
+
+No general departure or exclusion is omitted from the line.You're right. Writing the scope line by hand doesn't scale, and it's the step that dropped the departures. So I've now built it into the skill and used the skill's method to regenerate the Legal line.
+
+**What changed in the skill**
+- **Step 6a:** a separate generation writes the scope line from the final lists only. It must cover all five dimensions, name every general departure and exclusion, and stay to one to three sentences.
+- **Step 6b:** a coverage check compares the line with the lists. Any missing dimension, departure or exclusion sends the line back for regeneration.
+
+**What changed in the Legal file**
+- The scope line now covers objects, roles, practices, departures (including offence, felony and misdemeanour) and all four exclusions.
+- The coverage check found no omissions.
+- The old hand-written line is replaced.
+
+It's a long line (about 180 words), and it's better as one line per dimension if you want it easier to read. The skill allows several lines, but the generator put everything in one paragraph. We could tighten the length rule in Step 6a so each sentence covers one dimension.
+<!-- copilot-message {"tools":["edit (edit): copilot/skills/perspective-scope-finder/SKILL.md","subagent (think)","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/Legal Theory & Jurisprudence scope (run 2026-11-29, member contributions).md"]} -->
+[Timestamp: 2026/11/29 02:23:22]
+
+**user**: now can you run the skill for ethics
+[Timestamp: 2026/11/29 02:24:30]
+
+**ai**: I'll run the revised skill for Ethics in the same order as Legal: three domain-only base runs, a merge, six member contributions, then the scope line generated from the lists.**Status: generated**
+
+**DOMAIN BASE: Moral philosophy**
+
+**STEP 1. Frame answers**
+
+1. **Subjects:** Conduct, rules, character traits, institutions, and the distribution of interests and claims among those affected.
+2. **Actors:** Agents who act and choose; bearers of duties and rights; persons of character; institutions and their officers; those whose interests count (including non-agents such as dependants, future persons, and animals where the framework extends standing).
+3. **Operations:** Evaluating acts against duties, consequences, character ideals, relations of care, and principles of justice; ranking competing claims; attributing responsibility and blame; prescribing conduct; testing rules for consistency and universality; weighing whose interests count.
+4. **Outputs:** Verdicts of right, wrong, permissible, obligatory, or supererogatory; judgments of virtue or vice; principles and rules; assignments of responsibility, desert, and entitlement; prescriptions for institutions; accounts of who is owed consideration.
+5. **Departures:** The domain treats a departure from the normal case of right conduct as a wrong, a failing, or a vice. Its named departures are:
+   - **Wrong** (breach of duty or of a right)
+   - **Vice** (a defective or corrupt character trait)
+   - **Injustice** (unfair distribution, or treatment that violates desert or equal standing)
+   - **Failure of care** (neglect or abandonment of a dependant or relation)
+   - **Bad outcome** (an act or rule that makes things worse in the morally relevant sense)
+   - **Exclusion of standing** (a party whose interests are wrongly discounted)
+
+   5a. Specific kinds:
+   - Wrong: violation of perfect duty; violation of imperfect duty; infringement of a right; breach of promise or contract; deception; coercion; complicity.
+   - Vice: cowardice; cruelty; injustice of character (partiality, malice); akrasia (weakness of will); vanity.
+   - Injustice: unfair distribution; procedural unfairness; desert violation; discrimination; exploitation.
+   - Failure of care: neglect; abandonment; indifference to vulnerability.
+   - Bad outcome: avoidable suffering; loss of welfare; frustration of agency.
+   - Exclusion of standing: discounting the interests of non-agents; ignoring future persons; disregarding the marginalised.
+
+6. **Boundaries:** Excludes empirical description of what people actually believe or do (except as evidence); purely legal validity questions; aesthetic judgment; prudential self-interest unconnected to others' claims; metaphysical questions about the nature of mind or freedom except where they bear on responsibility; applied technical design questions with no evaluative content.
+
+**STEP 2. Base**
+
+**OBJECTS**
+- Central: Conduct (act, omission); Duty; Right; Character trait (virtue, vice); Consequence (outcome, welfare); Justice (distribution, desert, equality); Care (relation, dependency); Interest (claim, stake); Rule (principle, norm); Institution (practice, office).
+- Supporting: Responsibility; Blame; Intention; Promise; Desert; Vulnerability; Standing; Permissibility; Obligation; Motive.
+
+**ROLES**
+- Central: Agent (chooser of conduct); Bearer of duty; Holder of right; Affected party (whose interests count).
+- Supporting: Person of character; Dependant; Institutional officer; Evaluator; Beneficiary; Third party; Non-agent with standing.
+
+**PRACTICES**
+1. Evaluate [conduct] by duty, consequence, character, care, and justice.
+2. Assign [responsibility or blame] to [agent] for [departure].
+3. Test [rule] for consistency and universal applicability.
+4. Weigh [interests] of [affected party] against competing claims.
+5. Prescribe [duty or rights] for [institution or bearer of duty].
+6. Discount**Domain BASE: Moral philosophy (pass 1, generated)**
+
+**Frame answers**
+
+1. **Subjects:** conduct (acts and omissions), rules and norms, character traits, institutions and practices, states of affairs, and the distribution of interests among persons.
+2. **Actors:** moral agents who act, affected parties (those whose interests are at stake), evaluators who judge conduct, institutions acting through officials, and communities that set shared standards.
+3. **Operations:** evaluate, justify, prescribe, assign duties, weigh consequences, assess character, attribute responsibility, allocate goods and burdens, and determine whose interests count.
+4. **Outputs:** verdicts of right, wrong, permissibility or obligation; judgments of praise and blame; assessments of character; principles and rules; justifications; reasons for action; recommendations for institutions.
+5. **Departures:** wrongdoing, breach of duty, vice, moral failure, injustice, neglect of care, and moral disregard (failing to count someone's interests).
+- 5a. **S [standing] of [non-agent] when [departure] occurs.
+
+**DEPARTURES**
+- **ub-departures:**
+  - Wrongdoing: wrong by commission; wrong by omission; w**Status: generated**
+
+**Domain:** Moral philosophy
+
+**Frame answers**
+
+1. **Subjects:** conduct, rules, character, institutions, and the distribution of goods and burdens.
+2. **Actors:** agents who act, persons affected by those acts, rule-makers, institutions, and evaluators who judge.
+3. **Operations:** evaluating, judging, justifying, weighing competing interests, prescribing duties, and assessing character.
+4. **Outputs:** verdicts of right, wrong, or permissible; assigned obligations; virtue and vice ascriptions; principles; judgments of just or unjust distribution; determinations of whose interests count.
+5. **Departures:** the domain's own terms for a breach from its normal case are wrong (wrongdoing), failure of duty, vice, ill-being or harm, injustice, neglect of care, and disregard of interests.
+5a. **Sub-kinds:**
+   - Wrong: wrongful act, rights violation.Wrong:** violation of duty or right, as a breach of what isrong against a particular person (violation of a claim or owed.
+  - Violation of perfect duty: breach of a duty owed without ex
+   - Failure of duty: duty violation, dereliction of duty.
+   - Vice: vic right); impermissible act.
+  - Breach of duty: breach of strict duty; neglect of general duty ofception.
+  - Violation of imperfect duty: failure to fulfil a duty with latious disposition, weakness of will.
+   - Ill-being or harm: suffering, deprivation of beneficence.
+  - Vice: vice of character; malice; akrasia (failure of self-control againstitude in its discharge.
+  - Infring welfare.
+   - Injustice: unfair distribution, procedural injustice, mis judged reasons).
+  - Moral failure: culpable ement of right: act that overrides a claim someone holds.
+  - Breach of promise: failure to kerecognition.
+   - Neglect of care: abandonment, indifference to dependence.
+   - Disignorance; callousness; indifference to others' suffering.
+  - Injustice: distributive injustep a made commitment.
+  - Deception: inducing false belief toregard of interests: unequal consideration, exclusion from moral concice; procedural injustice; recognitional injustice (denial of equal moral standing).
+  - Neglect of care: gain advantage.
+  - Coercion: forcing another's choern.
+6. **Boundaries:** purely empirical description of behavior without evaluation; legice through threat or force.
+  - Complicity: contributing to anotheral enforcement mechanics; aesthetic judgment; prudential self-interest with no moral d failure of attentive responsiveness to a dependent or's wrong.
+- **Vice:** defective or corrupt character trait.
+  - Cowardice: failure to faceimension; technical or engineering performance.
+
+**OBJECTS** vulnerable party.
+  - Moral disregard: exclusion of an what should be faced.
+  - Cruelty: p
+
+Central:
+- Conduct (act)
+- Rule or norm
+- Duty or affected party's interests from consideration.
+6. **Boundaries:** matleasure or indifference in another's suffering.
+  - Injustice of character: part obligation
+- Character trait (virtue or vice)
+- Institution
+- Interters of taste or aesthetic preference; purely prudential self-interest with no moral diality or malice in dealing with others.
+  - Akrasia:est
+- Right or claim
+- Consequenceimension; legal validity as such; purely descriptive psychology or s acting against one's own judgment of the good
+- Distribution of goods and burdens
+- Care relation
+
+Supporting:
+-ociology of moral belief without evaluation; technical or empirical questions with no ev.
+  - Vanity: valuing esteem above what Intention
+- Reason for action
+- Responsibility
+- Practice (socialaluative content.
+
+**OBJECTS**
+
+Central:
+- Act (con it tracks.
+- **Injustice:** unfair distribution or tre or institutional)
+- Principle of evaluation
+- Moralduct)
+- Omission
+- Rule or norm
+- Duty
+- Right or claim
+- Character trait (virtueatment against desert or equal standing.
+  - Unfair distribution: go standing
+
+**ROLES**
+
+Central:
+- Agent (who acts)
+- Patient or affected party or vice)
+- Consequence (outcome of conduct)
+- Interest (whatods or burdens allotted inequitably.
+  - Procedural unfair (whose interests are at stake)
+- Evaluator (who judges)
+- Rule-maker matters to a person)
+- Institution or practice
+- Responsibility
+
+Supportingness: process that denies fair hearing or equ
+
+Supporting:
+- Institutional authority
+- Dependent or v:
+- Intention
+- Motive
+- Reason for action
+- Distribution (al rules.
+  - Desert violation: reward or punishment unmatulnerable party
+- Caregiver
+- Beneficiary
+- Bystander
+
+**Pof goods and burdens)
+- Relationship of dched to what is deserved.
+  - Discrimination: treatment that wRACTICES**
+
+1. Evaluate [conduct, by duty, consequenceependence or care
+- Moral standing
+- Justification
+- Blame and praise (asrongly differentiates on irrelevant grounds.
+  - Exploitation: gain, character, care or justice]
+2. Justify [rule or principle, against responses)
+
+**ROLES**
+
+Central:
+- Moral agent (the one who taken from another's vulnerability or unequ competing interests]
+3. Assess [character trait, as virtue or vice]
+4 acts)
+- Affected party (the one whose interests are at stake)
+- Evaluator (theal bargaining.
+- **Failure of care:** neglect or abandonment of those in one. Weigh [interests of affected parties, to determine whose interests count]
+5. Jud one who judges)
+
+Supporting:
+- Institutional official
+- Dependent or vulnerable party
+- Community that's charge or relation.
+  - Neglect: failure to attend to age [distribution, as just or unjust]
+6. Identify [wrong, fail sets shared standards
+- Witness or observer
+
+**PRACTICES**
+
+1. Ev dependant's need.
+  - Abandonment: withdrawal of care from oneure of duty, or neglect of care, and attribute responsibility to an agent]
+
+**DEPaluate [act, against duty or consequence]
+2. Attribute [responsibility, who relies on it.
+  - Indifference to vulnerability: failure to respond to anotherARTURES**
+
+- **Wrong:** an act that violates a standard of right to moral agent for departure]
+3. Assess [character trait, as virtue or vice]'s exposed condition.
+- **Bad outcome:** act or rule that wor conduct.
+  - Wrongful act: a spec
+4. Justify [rule or norm, to affected party]
+5. Allocate [distribution, of goods and burdens amongsens welfare in a morally relevant way.
+  - Avoidable suffering: harific act judged impermissible.
+  - Rights violation: an act that infringes another affected parties]
+6. Weigh [interest, of affected party againstm that could have been prevented at reasonable cost.
+  - Loss of welfare's valid claim.
+- **Failure of duty:** an omission or act competing interests]
+
+**DEPARTURES**
+
+- **Wrongdoing:** con: diminution of wellbeing.
+  - Frustration of agency: blocking another that falls short of a binding obligation.
+  - Duty violation: contraveningduct that falls below what duty or the's capacity to pursue their own  a determinate obligation.
+  - Dereliction of duty: neglecting an ass rights of others require.
+  - Wrong by commission: a wrong doneigned responsibility.
+- **Vice:** a disposition of through a positive act.
+  - Wrong by omission: a wrong done by failing to act whenends.
+- **Exclusion of standing:** wrongful discounting of a party whose interests count.
+  - Discounting non-agents: dis character judged defective.
+  - Vicious disposition: a settled tr required.
+  - Wrong against a particular person: a violation of another's claim or right.
+  -regarding animals or those unable to act as agents.
+  - Ignoring future persons: giait of character that tends to wrong.
+  - Weakness of Impermissible act: an act that no sufficient reason permits.
+- **Breachving no weight to those not yet existing.
+  - Disregarding the marginalised: will: acting against one's own judgment of what is right.
+- **Ill-being or harm:** of duty:** failure to meet a duty owed.
+  - Breach denying equal consideration to the socially dis of strict duty: violation of a duty with fixed content.
+  - Neglect of general duty: failure to meet a duty of beneficence or care that leaves room for judadvantaged.
+
+**EXCLUSIONS**
+- Empirical description of actual belief or behaviour, except as evidence.
+- Purely legal validity quest a diminution of welfare or flourishing.
+  - Suffering: subjective pain or distress.
+  - Deprivation of welfare:ions.
+- Aesthetic judgment.
+- Prudential self-interest with no b loss of goods necessary for a good life.
+- **Injustgment.
+- **Vice:** a settled disposition to actearing on others' claims.
+- Metaphysics of mind or freedom, except where bearing on responsibility.
+- Technice:** a distribution, procedure, or recognition judged unfair.
+  - Unfair distribution: badly.
+  - Vice of character: a stable trait that inclical applied design with no evaluative content. unequal allocation without justification.
+  - Procedural injustice: unfair processines toward wrong.
+  - Malice: a disposition to int for deciding or allocating.
+  - Misrecognition: failureend harm to others.
+  - Akrasia: acting against one's own to accord a person due standing.
+- **Ne judged reasons through weakness of will.
+- **Moral failure:** a lapse in moglect of care:** failure to respond to dependence or need.
+  - Abandonment: withral perception or response.
+  - Culpable ignorance: failing to know whatdrawing care from a dependent party.
+  - Indifference to dependence: failing to not one should have known.
+  - Callousness: failice or respond to vulnerability.
+- **Disregard of interests:** failure to give dueure to respond to others' suffering.
+  - Indifference: lack of conc weight to a party's interests.
+  - Unequal consideration: weighing oneern for whether one's conduct aff party's interests less without reason.
+  - Exclusion from moral concern:ects others.
+- **Injustice:** an unfair distribution, process, treating a party's interests as not counting.
+
+**EXCLUSIONS** or denial of standing.
+  - Distributive injustice: unfair allocation of goods
+
+- Purely empirical description of behavior without evaluation
+- Legal enforcement mechanics and proc and burdens.
+  - Procedural injustice: unfair process for deedure
+- Aesthetic judgment
+- Prudential self-interest with no moral dimension
+- Technical or engineering performanceciding or applying rules.
+  - Recognitional injustice: denial of equal moral standing to a person.
+- **Neglect of care:** failure of attentive responsiveness to a dependent or vulnerable party.
+- **Moral disregard:** failing to count an affected party's interests in deliberation.
+
+**EXCLUSIONS**
+
+- Matters of taste or aesthetic preference
+- Purely prudential self-interest with no moral dimension
+- Legal validity as such, apart from its moral evaluation
+- Purely descriptive psychology or sociology of moral belief, without evaluation
+- Technical or empirical questions with no evaluative content
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 02:24:30]

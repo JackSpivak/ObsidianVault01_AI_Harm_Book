@@ -86,6 +86,14 @@ Members do not remove items and do not set exclusions. Each contribution names t
 - the number of members who contributed to it (0 to the member total);
 - whether the contribution recurred when the member's generation was run again (run the contribution step `run count` times for each member if the environment allows it).
 
+**Step 6a. Scope line (generated from the lists, never by hand).** After the lists are final, a separate generation writes the scope line from the final lists only. It is given the lists and nothing else.
+- It must cover every dimension: subjects (objects), actors (roles), operations (practices), departures (general departures and their named sub-departures, such as offence, felony and misdemeanour), and exclusions.
+- Length: one to three sentences, condensed, no list of more than about twelve names per sentence. Group related items under their general name where that keeps the line short, but never drop a general departure.
+- Coverage check, run by the generator and reported: every general departure and every exclusion appears in the line; if one does not, the line is regenerated with that item named.
+- The line is a draft. The author may edit it, and the edit is recorded.
+
+**Step 6b. Scope line check.** Compare the scope line with the lists. Any dimension, general departure or exclusion missing from the line is reported as a coverage failure, and Step 6a is repeated.
+
 ## Status (replaces the earlier tiers)
 
 - **Domain-only:** the item came from the domain base scope and no member contributed to it. It stays in scope.
