@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":235613,"contextWindow":1000000,"updatedAt":1795933306886}'
+usage: '{"usedTokens":264827,"contextWindow":1000000,"updatedAt":1795934396147}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -1001,3 +1001,157 @@ v1 definition: harm as a destabilising shift in a complex system, incentive stru
 
 Nothing is written until you confirm.
 [Timestamp: 2026/11/28 23:21:37]
+
+**user**: please record a high priority review issue before content is modified to vett and confirm definitions - i think they may be drivers of matches we do to discover new narrative content
+[Timestamp: 2026/11/28 23:34:46]
+
+**ai**: I've recorded a high-priority review item in the ledger as **HD30**, in section 0 above HD29.
+
+**What it says**
+- Vet and confirm the category definitions, one by one, before any content is changed.
+- The concern is that the definitions may drive the matches to the council reviews, and therefore the discovery of new narrative content.
+- The test is whether the matches change when the definitions change.
+- Until this is done, no `usesHarmCategory` links are written, no `skos:inScheme` is generated, and no definitions are edited.
+
+**Status:** Open, priority H, dated 2026-11-28. It blocks the membership links and the broader-tree review, and it is not blocked by anything.
+
+I haven't changed the matrix or the category-27 confirmation. Category 27 is still waiting for your decision on the proposed scheme links.
+<!-- copilot-message {"tools":["cd \"04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01\"; Select-String -LiteralPath \"Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md\" -Pattern '^#|HD1\\b|HD1 ' -Encoding UTF8 | Select-Object -First 15 | ForEach-Object { \"L{0}: {1}\" -f $_.LineNumber, $_.Line.Substring(0,[Math]::Min(200,$_.Line.Length)) } (execute)","grep (search): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md","read (read): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 23:34:46]
+
+**user**: confirm Physics and Logic, confirm Sci-Fi and Cognitive on the performativity and accountability points only, and mark Legal as weak.
+[Timestamp: 2026/11/28 23:35:39]
+
+**ai**: Your decisions on category 27 are recorded in the ledger as **HD31**:
+
+- **Physics:** confirmed.
+- **Logic:** confirmed.
+- **Cognitive:** confirmed on the performativity and accountability points only. The sampling point is not included.
+- **Sci-Fi:** confirmed on the performativity and accountability points only. The Stephenson infrastructure point is not included.
+- **Legal:** marked weak.
+
+I have not written any `usesHarmCategory` links. HD30 blocks writes until the category definitions have been vetted, so the confirmations are held. Once HD30 is closed, these links can be written as recorded.
+
+Category 27 is the first confirmed row. Do you want to continue with category 30, or wait until HD30 is done?
+<!-- copilot-message {"tools":["edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 23:35:39]
+
+**user**: next
+[Timestamp: 2026/11/28 23:36:19]
+
+**ai**: **Category 30: Algorithmic, Alignment & Emergent Scale.** Proposed links: Ethics, Legal, Logic, Physics, Sci-Fi and Cognitive. This is the broadest row so far (14 hits). It is also a child of category 27 in v1.
+
+v1 definition: harm from automated systems optimising proxy goals, scaling bias, or failing outside their training distribution, without malice.
+
+| Scheme | Level | Evidence (quote from the review) | My view |
+|---|---|---|---|
+| Ethics | Partial | "Using 'time on platform' as a proxy for welfare silently assumes a preference theory." | Proxy-goal match. Good, but the point is about which welfare theory is assumed, so it is partly about values. |
+| Legal | Partial ×2 | "a metric becomes a target and stops measuring" (Goodhart); "models reproduce historical patterns through proxies even when protected attributes are removed" | Strong on both proxy and scaled bias. |
+| Logic | Partial ×3 | "if a system assumes a harm or fraud is common in a group, it will find it there"; COMPAS: "calibrated across races, but with higher false-positive rates"; "may make them poor at recognising new kinds of harm" | Strongest bias-scaling evidence. The third is out-of-distribution failure, which the definition names. |
+| Physics | Partial | "A content classifier that catches 95% of hate speech but flags 10% of legitimate posts" | Weak. This is false-positive cost from a classifier. The definition doesn't name it, so it may be a different harm. |
+| Sci-Fi | Partial ×5 | Specification gaming: "satisfying the literal objective … while defeating its intent"; futureRobustness: "built for earlier technology and strain under new capabilities"; manipulability: "a lens that can be fooled is a lens that can be weaponised"; compression loss: "minority perspectives are disproportionately lost"; human-machine error: "error rates that fall unequally" | Specification gaming and futureRobustness fit the definition. Manipulability, compression loss and human-machine error are different mechanisms (adversarial input, lossy representation, classifier error). They look like candidate gaps, not 30. |
+| Cognitive | Partial ×2 | "show the harm a hostile model of the subject can cause at scale"; "unrecorded defaults become invisible bias" | Reasonable fit to scaled bias. The hostile-model point is about assuming bad faith, which is close to category 30's "without malice". |
+
+**Questions for you**
+1. Confirm, reject or change each scheme link. My suggestion: confirm Legal, Logic and Cognitive; confirm Ethics with the value-theory caveat; mark Physics as reject; confirm Sci-Fi on specification gaming and futureRobustness only.
+2. Should the Sci-Fi points on manipulability, compression loss and human-machine error be logged as candidate gaps for a later review?
+3. Since this category has the most hits, it is also the best test for HD30. Do the matches depend on the wording "without malice" and "training distribution"? If so, the definition may need vetting before this row is confirmed.
+
+Nothing will be written until HD30 is closed.
+[Timestamp: 2026/11/28 23:36:19]
+
+**user**: Legal, Logic and Cognitive; confirm Ethics with the value-theory caveat; mark Physics as reject; confirm Sci-Fi on specification gaming and futureRobustness only.
+[Timestamp: 2026/11/28 23:37:39]
+
+**ai**: Category 30 is recorded in the ledger as **HD32**:
+
+- **Legal:** confirmed.
+- **Logic:** confirmed.
+- **Cognitive:** confirmed.
+- **Ethics:** confirmed, with the value-theory caveat. The point is partly about which welfare theory is assumed.
+- **Physics:** rejected. The false-positive classifier cost is a different harm.
+- **Sci-Fi:** confirmed on specification gaming and futureRobustness only.
+
+No `usesHarmCategory` links have been written, because HD30 still blocks writes.
+
+One question is still open. Should the Sci-Fi points on manipulability, compression loss and human-machine error become candidate gaps? I've noted that in HD32 as undecided. Do you want to decide it now, or move on to category 3 (Dignitary/Relational)?
+<!-- copilot-message {"tools":["edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 23:37:39]
+
+**user**: describe each gap in more detail
+[Timestamp: 2026/11/28 23:38:39]
+
+**ai**: Each of the three is a candidate gap from the Sci-Fi review. The review's own gap list includes all three, so it already treats them as not covered by the current structure. The details below come from the review's vocabulary rows and its discussion, read directly this time.
+
+**1. Manipulability (spoofing and adversarial inputs)**
+- **What it is:** harm that comes from adversaries exploiting a lens with crafted or fabricated inputs. The lens's design is not at fault. Examples include getting harmful content past a filter, triggering false fraud alerts against a target, or poisoning training data.
+- **Review's wording:** "A lens that can be fooled is a lens that can be weaponized." The review also notes that adversarial examples can fool image classifiers with changes people cannot see.
+- **Why it isn't category 30:** 30 is about harm without malice, from a system pursuing a proxy goal or scaling bias. Manipulability needs an adversary. The harm depends on someone deliberately defeating the lens.
+- **Related but separate:** category 31 covers fabricated evidence and the liar's dividend (real evidence dismissed as fake). The review links manipulability to that, but they are different mechanisms. One is an attack on the lens, the other is damage to the shared epistemic environment.
+- **Proposed shape:** an attack surface, with known attack types and dates. The review notes that attack surfaces change fast.
+
+**2. Compression loss (lossy models)**
+- **What it is:** harm from a lens that compresses its domain into a smaller model. It loses specifics and then fills the gaps plausibly. The errors look like knowledge, so they are hard to spot.
+- **Review's wording:** Chiang's "blurry JPEG of the web" analogy. The review says this is the translation loss from the Physics review, applied to knowledge. It notes that compression keeps what is common and loses what is rare, so minority perspectives are lost disproportionately.
+- **Example:** a language model inventing a citation that resembles real ones.
+- **Why it isn't category 30:** 30 is about proxy goals and bias scaling. Compression loss can happen even when the model's objective is right. The harm comes from the lossy representation itself.
+- **Scope:** the review applies it to human lenses too, such as case summaries and stereotypes. That broadens it beyond AI.
+- **Caveat the review gives:** the compression analogy is imperfect, because models also generalise in ways that compression alone doesn't explain.
+
+**3. Human-machine discrimination (classifiers that sort humans from machines)**
+- **What it is:** harm from a lens built to tell humans from machines, which has its own error rates. Those errors fall unequally, and honest humans bear the cost.
+- **Review's examples:** CAPTCHAs that exclude some disabled users; AI-text detectors that flag non-native English writers. The review also gives Dick's Voigt-Kampff test as an imagined case of a test that misclassifies.
+- **Why it isn't category 30:** the harm is misclassification of people, not a proxy goal or scaled bias. Its closest existing neighbours are the Physics review's `instrumentResponse` (false flags) and the Legal review's `differentialBurden`. The review argues it deserves its own category, because it sits on a moral question as well as a technical one: deciding who counts as human.
+- **Limit:** detection accuracy changes quickly, so entries need dates.
+
+**Two things to know before deciding**
+- The review's citations for these rows are marked "Verified" in the review text. I haven't checked them against the sources. If any of these becomes a category, its citations need checking first.
+- These gaps all sit inside HD30's scope. If the vetting finds that category 30's definition is too narrow or too broad, one or more of these may be better placed there rather than as new categories.
+
+Do you want to decide now whether to log them as candidate gaps, or hold them until HD30 is done?
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md"]} -->
+[Timestamp: 2026/11/28 23:38:39]
+
+**user**: definitly log as candidate gaps
+[Timestamp: 2026/11/28 23:39:29]
+
+**ai**: I've logged the three as candidate gaps in the ledger, as **HD33**:
+
+- **manipulability:** harm from adversaries exploiting a lens with crafted or fabricated inputs.
+- **compressionLoss:** harm from a lossy model that loses specifics and fills gaps plausibly.
+- **humanMachineDiscrimination:** harm from human-versus-machine classifiers whose errors fall unequally on honest humans.
+
+They are gaps, not new categories. They stay that way until HD30 is complete and their citations are checked. HD32 still has its open question, and I've left it as it was.
+
+Do you want to move on to category 3 (Dignitary/Relational)?
+<!-- copilot-message {"tools":["edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 23:39:29]
+
+**user**: next
+[Timestamp: 2026/11/28 23:39:43]
+
+**ai**: **Category 3: Dignitary & Relational.** Five hits across the reviews. None of the reviews treats dignity or reputation as its main subject, so the evidence is thin.
+
+v1 definition: harm to a person's reputation, privacy, personal autonomy or emotional tranquility, actionable without economic loss.
+
+| Scheme | Level | Evidence (quote from the review) | Where it sits | My view |
+|---|---|---|---|---|
+| Legal | Direct | "money damages poorly fit harms like reputational damage from a hallucinated defamatory claim" | Remedy row | Strongest. It names reputational harm as a distinct harm, but the point is about remedy, not the harm's nature. |
+| Ethics | Partial | "observation itself can be a harm when it isn't consented to" | `consentToBeSeen` row | Good match for privacy and being watched. Consent to being seen is closer to privacy than to dignity. |
+| Physics | Partial | "people avoid searching, speaking or associating because they know they are watched" | `observerEffect` row | Chilling effect on speech and association. The mechanism is autonomy, which the definition covers. |
+| Classical | Partial (weak) | "A privacy lens in excess blocks beneficial research; in deficiency it permits surveillance." | Failure-by-excess/deficiency row, one line | A lens's failure mode, not a discussion of privacy harm. Weak. |
+| Sci-Fi | Partial (weak) | "Legibility runs both ways, and the asymmetry is the harm." | `legibility` row | About being able to understand how one is treated. This is autonomy at most, and the review itself treats legibility as its own subject-side attribute. Weak. |
+
+**Points to note**
+- Reputation, the first item in the definition, has only the Legal hit. Privacy and autonomy carry the other hits.
+- Emotional tranquility has no hit at all. It overlaps with category 1 (Experiential) and category 4 (Psychological), so the boundary between them needs checking under HD30.
+- Category 3's v1 parent is Experiential. Its matches are mostly about privacy and autonomy rather than felt experience, so the parent may not hold once the tree is reviewed.
+
+**Decision needed**
+- Confirm Legal (direct).
+- Confirm Ethics and Physics (partial). These are the strongest support for privacy and autonomy.
+- Mark Classical and Sci-Fi as weak, or reject them.
+
+Then the links are held in the ledger until HD30 is complete, as for the others.
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology"]} -->
+[Timestamp: 2026/11/28 23:39:43]
