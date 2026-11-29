@@ -1,4 +1,4 @@
-# Harm Ontology v0.03.1: Master Index
+# Harm Ontology v0.03.01: Master Index
 
 The single bookmark index for v0.03.01 work. Every v0.03.01 note is listed here. The older index in the parent `Harm Ontology` folder now points here.
 

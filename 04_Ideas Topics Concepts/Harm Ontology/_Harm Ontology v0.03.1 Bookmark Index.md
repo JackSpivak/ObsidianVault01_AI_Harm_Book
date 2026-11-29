@@ -1,5 +1,5 @@
-# Harm Ontology v0.03.1: Bookmark Index (moved)
+# Harm Ontology v0.03.01: Bookmark Index (moved)
 
-The v0.03.01 bookmark index has been consolidated into the master index in the v0.03.1 folder.
+The v0.03.01 bookmark index has been consolidated into the master index in the v0.03.01 folder.
 
 → [[_Harm Ontology v0.03.1 Master Index|Harm Ontology v0.03.1 Master Index]]

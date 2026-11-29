@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "List councils"
-usage: '{"usedTokens":196447,"contextWindow":1000000,"updatedAt":1795909563801}'
+usage: '{"usedTokens":202960,"contextWindow":1000000,"updatedAt":1795909790433}'
 lastAccessedAt: 1795903542646
 ---
 
@@ -1125,3 +1125,24 @@ Both are standard. I'd suggest the padded form, because the model will be revise
 
 Do you want the padded form everywhere?
 [Timestamp: 2026/11/28 16:45:54]
+
+**user**: ok please go with padded and update all references once and for all
+[Timestamp: 2026/11/28 16:47:06]
+
+**ai**: I found the remaining `v0.03.1` references. Two are file names, which Obsidian must rename so that the links update automatically. The others are text, which I can change now. I'll change the text that is not inside a link, and leave the links until the files are renamed.Two of the remaining references are file names, so they need renaming in Obsidian, which will then update every link to them. I haven't touched those links, since changing them now would break them until the rename.
+
+**Please rename these two files in Obsidian:**
+1. `04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/_Harm Ontology v0.03.1 Master Index.md` → `_Harm Ontology v0.03.01 Master Index.md`
+2. `04_Ideas Topics Concepts/Harm Ontology/_Harm Ontology v0.03.1 Bookmark Index.md` → `_Harm Ontology v0.03.01 Bookmark Index.md`
+
+**What I've already changed:**
+- The H1 headings of both index files now read `v0.03.01`.
+- The bookmark index's text now says "v0.03.01 folder".
+
+**What I'll change after the renames:** the link alias text, mainly in the bookmark index, and any remaining plain-text mentions.
+
+**Not changing:** the ledger's "Harm Ontology v3.1" and the skeleton schema's "v3.1". That is a separate numbering, for the v3 series, not the `v0.03.x` series. Mixing them would be a different error. If you want the v3 series padded or renamed too, that is a separate decision.
+
+Tell me when the renames are done, and I'll check for any remaining references.
+<!-- copilot-message {"tools":["grep (search): .","grep (search): 04_Ideas Topics Concepts","grep (search): 02_Claude_Admin","glob (search)","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/_Harm Ontology v0.03.1 Master Index.md","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/_Harm Ontology v0.03.1 Bookmark Index.md"]} -->
+[Timestamp: 2026/11/28 16:47:06]
