@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":269553,"contextWindow":1000000,"updatedAt":1795935176630}'
+usage: '{"usedTokens":294345,"contextWindow":1000000,"updatedAt":1795935716760}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -1249,6 +1249,142 @@ Your decision is still open. Under the revised framing, the choice would be reco
 - **Ethics** and **Physics** are partial but cover the privacy and autonomy core of the definition.
 - **Classical** (a one-line failure-mode mention) and **Sci-Fi** (a weak legibility point) don't show the harm itself.
 
-I'm logging it now.
+I'm logging it now.I made the call on category 3 and logged it as **HD34**, marked as a preliminary proposal.
+
+- **Proposed members:** Legal, Ethics and Physics.
+- **Not proposed:** Classical and Sci-Fi.
+- **Status:** the call is mine, made at your request, and you have not reviewed it. No links are written, and HD30 still blocks writes.
+- **Open:** emotional tranquility has no hit and overlaps categories 1 and 4, and the v1 parent (Experiential) may not hold.
+
+Do you want to review this call now, or move on to category 1 (Experiential)?
 <!-- copilot-message {"tools":["edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
 [Timestamp: 2026/11/28 23:53:13]
+
+**user**: i would include this on all perspectives
+[Timestamp: 2026/11/28 23:54:38]
+
+**ai**: I've updated HD34 to include category 3 on all seven perspectives: Classical, Ethics, Legal, Logic, Physics, Sci-Fi and Cognitive. The ledger now records this as your direction.
+
+For Logic and Cognitive, and to a lesser degree Classical and Sci-Fi, the membership rests on your direction alone. Logic and Cognitive have no review evidence for category 3 after the checks. The ledger says so. The write is still held until HD30 is complete, as with the other preliminary proposals.
+
+Do you want to move on to category 1 (Experiential)?
+<!-- copilot-message {"tools":["edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 23:54:38]
+
+**user**: please show all of the properties shown as "category"
+[Timestamp: 2026/11/28 23:55:14]
+
+**ai**: The draft model names three object properties with "Category" in them. Two are still provisional, and two earlier names were retired.
+
+| Property | Domain → range | Status | Source |
+|---|---|---|---|
+| `usesHarmCategory` | `PerspectiveType` → `PerspectivalHarmCategory` | Logged 2026-11-28 (the only stored membership) | [[Decisions_Log]] |
+| `hasHarmCategory` | (not defined) | Alias proposed, not decided | Handoff, 2026-11-28 |
+| `claimsCategory` | `ClassificationClaim` → `PerspectivalHarmCategory` | Provisional name | Draft model, claim pattern |
+
+**Retired:** `usesCategory` and `hasCategory`, replaced by `usesHarmCategory` on 2026-11-28.
+
+**Not yet decided:** an `owl:inverseOf` for the reverse direction of `usesHarmCategory`.
+
+**Related but not properties:** `PerspectivalHarmCategory` is the class, and `hovoc:…Category` is the individual name for each of the 31 categories. The class is not a property.
+
+If you meant something else by "properties shown as category", for example the `skos:` annotation fields that mention "category" in their descriptions, tell me and I'll list those instead.
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
+[Timestamp: 2026/11/28 23:55:14]
+
+**user**: this is not what i meant.  we are partitioning the harmcategories.  some of them - like category 3 have category in their name. show them
+[Timestamp: 2026/11/28 23:56:26]
+
+**ai**: Here are the harm category names in the partition, numbered as in the matrix. The root (#0) is `HarmCategory`, a hub candidate, not a member.
+
+| # | Category name | v1 source | Partition status |
+|---|---|---|---|
+| 0 | HarmCategory (root) | harm:Harm | hub candidate, not scored |
+| 1 | ExperientialCategory | ExperientialHarm | not yet confirmed |
+| 2 | HedonicCategory | HedonicHarm | not yet confirmed |
+| 3 | DignitaryRelationalCategory | DignitaryRelationalHarm | preliminary: all seven perspectives (HD34) |
+| 4 | PsychologicalEmotionalTraumaCategory | PsychologicalEmotionalTrauma | not yet confirmed |
+| 5 | NuisanceSensoryOffenseCategory | NuisanceSensoryOffense | not yet confirmed |
+| 6 | VicariousMoralInjuryCategory | VicariousMoralInjury | not yet confirmed |
+| 7 | WelfareInterestCategory | WelfareInterestHarm | not yet confirmed |
+| 8 | InterestSetbackCategory | InterestSetbackHarm | not yet confirmed |
+| 9 | PublicCriminalCategory | PublicCriminalHarm | not yet confirmed |
+| 10 | PrivateTortiousCategory | PrivateTortiousHarm | not yet confirmed |
+| 11 | ExpectationRelianceCategory | ExpectationRelianceHarm | not yet confirmed |
+| 12 | ProbabilisticRiskCategory | ProbabilisticRiskHarm | not yet confirmed |
+| 13 | CollectiveEnvironmentalCategory | CollectiveEnvironmentalHarm | not yet confirmed |
+| 14 | OpportunityCostChoiceCategory | OpportunityCostChoiceHarm | not yet confirmed |
+| 15 | DeontologicalRightsCategory | DeontologicalRightsHarm | not yet confirmed |
+| 16 | KantianDeontologicalCategory | KantianDeontologicalHarm | not yet confirmed |
+| 17 | InjuriaSineDamnoCategory | InjuriaSineDamnoHarm | not yet confirmed |
+| 18 | EpistemicTestimonialCategory | EpistemicTestimonialHarm | not yet confirmed |
+| 19 | FiduciaryBetrayalCategory | FiduciaryBetrayalHarm | not yet confirmed |
+| 20 | TeleologicalDeprivationCategory | TeleologicalDeprivationHarm | not yet confirmed |
+| 21 | PerfectionistTeleologicalCategory | PerfectionistTeleologicalHarm | not yet confirmed |
+| 22 | DeprivationCategory | DeprivationHarm | not yet confirmed |
+| 23 | CapabilityStructuralCategory | CapabilityStructuralHarm | not yet confirmed |
+| 24 | WrongfulDeathConsortiumCategory | WrongfulDeathConsortiumHarm | not yet confirmed |
+| 25 | ParensPatriaePaternalisticCategory | ParensPatriaePaternalisticHarm | not yet confirmed |
+| 26 | AttachmentDevelopmentalCategory | AttachmentDevelopmentalHarm | not yet confirmed |
+| 27 | SystemicCyberneticCategory | SystemicCyberneticHarm | preliminary: Physics, Logic, Sci-Fi (performativity and accountability), Cognitive (same), Legal weak (HD31) |
+| 28 | ExternalityCoordinationCategory | ExternalityCoordinationHarm | not yet confirmed |
+| 29 | InformationAsymmetryCategory | InformationAsymmetryHarm | not yet confirmed |
+| 30 | AlgorithmicAlignmentCategory | AlgorithmicAlignmentHarm | preliminary: Legal, Logic, Cognitive, Ethics (caveat), Sci-Fi (two points) (HD32) |
+| 31 | EpistemicPollutionCategory | EpistemicPollutionHarm | not yet confirmed |
+
+Only 3, 27 and 30 have been worked through. Every other category is still unassessed. The names are v1 names with "Category" appended, and they were carried over without change.
+[Timestamp: 2026/11/28 23:56:26]
+
+**user**: what is the "category 3" that we just completed
+[Timestamp: 2026/11/28 23:57:08]
+
+**ai**: Category 3 is **DignitaryRelationalCategory**, from the v1 class `DignitaryRelationalHarm`.
+
+Its v1 definition is harm to a person's reputation, privacy, personal autonomy or emotional tranquility, actionable without economic loss. Its v1 parent is ExperientialCategory.
+
+The decision recorded in HD34 is preliminary. It places category 3 on all seven perspectives (Classical, Ethics, Legal, Logic, Physics, Sci-Fi and Cognitive). The write is held until HD30 is complete. The ledger also records that the Logic and Cognitive memberships have no review evidence, and that the Classical and Sci-Fi memberships rest on weak evidence.
+[Timestamp: 2026/11/28 23:57:08]
+
+**user**: ok. next
+[Timestamp: 2026/11/28 23:58:18]
+
+**ai**: **Category 1: ExperientialCategory** (v1 `ExperientialHarm`). It is the parent of categories 2, 3, 4, 5 and 6 in v1.
+
+v1 definition: harm as conscious, felt suffering (pain, distress, grief) of a sentient subject. Unperceived harm is excluded.
+
+| Scheme | Level | Evidence (quote, checked in the review text) | My view |
+|---|---|---|---|
+| Sci-Fi | Partial | Lived-experience row: "anxiety, constant self-monitoring, loss of autonomy, small humiliations, rituals of compliance" | Good fit. This is felt harm of people living under a lens. The definition's "felt suffering" is the match. |
+| Classical | Partial (weak) | Criterion-of-truth row: "a user's report of distress after chatbot use may be dismissed by a lens that accepts only logged metrics" | Weak. The point is about what counts as evidence of distress, which is epistemic. It belongs to category 18 (Epistemic & Testimonial) more than to 1. |
+| Ethics, Legal, Physics, Logic, Cognitive | None | No hit | Expected for Ethics, whose felt-harm material sits under category 2 (hedonic). |
+
+**Points to note**
+- Only one hit is a real match, and it is the Sci-Fi lived-experience row. It is also a partial match, not direct.
+- The v1 definition is about conscious felt suffering. The v1 scope note excludes unperceived harm, which is why categories 7 and 8 (welfare interest, unperceived) sit outside it.
+- Category 1 is a parent in v1. Its children carry most of the felt-harm content, so a broad Experiential membership would mostly repeat them. The question is whether the parent should be a member at all.
+
+**Decision needed**
+Your call for category 1, as with the others, as a preliminary proposal. My suggestion: propose Sci-Fi as a partial member, treat Classical as weak (more likely category 18), and hold the parent question for the tree review.
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology"]} -->
+[Timestamp: 2026/11/28 23:58:18]
+
+**user**: legal certainly has its own representation for this.  it is a critical componant of most civil and criminal claims
+[Timestamp: 2026/11/29 00:01:46]
+
+**ai**: You're right that Legal treats felt harm as a core part of civil and criminal claims. But the Legal review doesn't say so. I searched its full text for pain, suffering, anguish, emotional, mental, distress, damages and injury, and found no concept of felt harm. The review's only references are to damages and injury in the remedy and standing rows. Those are about what can be awarded and who can sue, not about the felt harm itself.
+
+Legal's representation of felt harm sits in the v1 categories rather than in the review:
+
+- **Category 4, PsychologicalEmotionalTraumaCategory:** its v1 altLabels are "Pain and Suffering Damages", "Intentional Infliction of Emotional Distress" and "Negligent Infliction of Emotional Distress". Its definition is legal: severe mental anguish that reaches a legally cognisable threshold. This is the closest legal form of felt harm.
+- **Category 5, NuisanceSensoryOffenseCategory:** the legal form of sensory and environmental suffering, from private and public nuisance.
+
+So the legal form of felt harm is already represented in categories 4 and 5. Category 1 is the general, philosophical frame, and Legal's representation is more specific.
+
+**Implications for category 1**
+- Legal's column for category 1 should be empty, not "partial". Legal's felt-harm content belongs to category 4, so that's where the matrix should show it.
+- Category 1 is supported only by the Sci-Fi lived-experience point, and category 4's legal content may come from the v1 altLabels rather than from any review.
+
+**Decision needed**
+Do you want to (a) record Legal as a gap for category 1 and point to category 4 as the legal form, (b) keep category 1 as a Sci-Fi-only preliminary proposal, or (c) do both? I'd also suggest checking category 4's altLabels against the Legal review in the same pass, since they are the evidence for Legal's felt-harm content.
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md"]} -->
+[Timestamp: 2026/11/29 00:01:46]
