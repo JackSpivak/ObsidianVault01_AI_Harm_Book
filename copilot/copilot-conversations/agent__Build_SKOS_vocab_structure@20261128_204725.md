@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":313608,"contextWindow":1000000,"updatedAt":1795937570321}'
+usage: '{"usedTokens":337761,"contextWindow":1000000,"updatedAt":1795938232420}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -1625,6 +1625,443 @@ Do you want me to draft that prompt, starting with the Legal council as the test
 - *Enforcement instruments:* This domain sees harm from sanctions applied without lawful process, which requires the procedural and legal-status analysis.
 - *Interpreting, applying, adjudicating, enforcing, amending, testing:* Each practice sees harm produced by legal process itself (wrongful application, unlawful enforcement, retroactive change), which is distinct from harm produced by the content of the rule.
 
-**E. Links**: see the tables in A and B. Each row names the Perspective line and the item it extends.
+**E. Links**: see the tables in A and B. Each row names the Perspective line and the item it extends.The test worked. The expansion names the specific objects the Legal line was missing: statutes, regulations, constitutions, judgments, contracts, remedies, jurisdiction, standing and enforcement. It also adds practices (interpreting, applying, adjudicating, enforcing, amending) and an exclusions list. Everything is labelled generated.
+
+**Result (generated, unsourced, for vetting)**
+
+**A. Objects:** statutes; regulations and agency rules; constitutions; judgments and precedent; administrative decisions; contracts; remedies; jurisdiction (territorial, subject-matter, personal); standing; enforcement instruments.
+
+**B. Practices:** interpreting; applying rules to facts; adjudicating disputes; enforcing and remedying; amending, repealing and making law; testing rules against Fuller's inner morality.
+
+**C. Excluded:** moral judgments with no legal status; non-legal social norms unless a statute, contract or judgment adopts them; engineering, physical and cognitive mechanisms, except where a legal instrument regulates them.
+
+**D. Harm lens, quality check**
+- Most entries say what the domain sees that other councils don't, which is the test we need.
+- Two entries overreach. "Jurisdiction: a defect no other council can detect" claims too much. "Standing" repeats the standing gate already in the Legal review.
+- The harm lens says what the domain would see. It does not add harm types, which is correct.
+
+**E. Links:** the links are loose. Several are one-word matches, such as "Holmes: judicial experience" for adjudication. They should be read as pointers, not as tight extensions.
+
+**What this does not yet show.** The real test is whether the expanded scope changes the Legal column of the matrix. Legal had no hits for several categories: Nuisance (5), Public Criminal (9), Expectation and Reliance (11), Injuria Sine Damno (17) and Fiduciary (19). If the expanded scope is right, Legal should now have a plausible reading of at least some of these. It would be a mistake to read the matrix as settled, or to treat new Legal hits as evidence, until we check them against the review text.
+
+Do you want me to run the same expansion for the other six councils, and then re-check the zero-hit categories against each expanded scope?
 <!-- copilot-message {"tools":["subagent (think)"]} -->
 [Timestamp: 2026/11/29 00:33:55]
+
+**user**: yes
+[Timestamp: 2026/11/29 00:34:59]
+
+**ai**: **Council: Ethics & Moral Philosophy (scope draft, generated)**
+
+**A. Objects of the domain**
+
+| # | Object (generated) | Central? | Extends (thinker: item) |
+|---|---|---|---|
+| A1 | Moral agents' maxims and intentions, such as a rule an actor would act on | Yes | Kant: Categorical Imperative |
+| A2 | Persons as ends, including cases of instrumentalization (using someone as a mere means, e.g., deception, coerced consent, data extraction from users) | Yes | Kant: ends in themselves, not mere tools |
+| A3 | Aggregate outcomes and welfare effects across affected populations | Yes | Mill: overall well-being |
+| A4 | Individual liberty and the conditions for autonomous choice | Yes | Mill: protecting individual liberty |
+| A5 | Character traits (e.g., recklessness, cowardice, cruelty, honesty) of agents and institutions as formed by repeated practice | Yes | Aristotle: moral character, habit |
+| A6 | Choices in particular situations that call for judgment rather than rule-following | Yes | Aristotle: phronesis |
+| A7 | Dispositional excess and deficiency in conduct, such as overcaution versus recklessness | No | Aristotle: Golden Mean |
+| A8 | Dependency and caregiving relations, including the vulnerable party's needs | Yes | Gilligan: relational responsibility, vulnerability |
+| A9 | Context-specific features of a case that general rules omit | Yes | Gilligan: context over rigid rules |
+| A10 | Basic institutional structures that distribute benefits and burdens (e.g., access, opportunity, exposure) | Yes | Rawls: justice as fairness |
+| A11 | Positions of the least advantaged, assessed from behind a veil of ignorance | Yes | Rawls: Veil of Ignorance, least advantaged |
+| A12 | Membership of the moral circle: which beings' interests count, including non-human animals and future persons | Yes | Singer: expanding the moral circle |
+| A13 | Preferences and interests of affected beings, weighed impartially | No | Singer: preference utilitarianism, impartiality |
+
+**B. Practices**
+
+| # | Practice (generated) | Extends (thinker: item) |
+|---|---|---|
+| B1 | Testing a proposed rule for universalizability and for contradiction in will | Kant: Categorical Imperative |
+| B2 | Auditing whether an arrangement treats persons as means only | Kant: ends in themselves |
+| B3 | Comparing outcome profiles of alternatives, including impacts on the worst-off | Mill: maximizing well-being; Rawls: least advantaged |
+| B4 | Assessing whether a practice unnecessarily restricts liberty | Mill: protecting liberty |
+| B5 | Evaluating the character a practice cultivates in those who perform it | Aristotle: habit, character |
+| B6 | Locating the mean between excess and deficiency in a specific case | Aristotle: Golden Mean |
+| B7 | Attending to who is vulnerable and what relationships a dec**Scope draft: Classical Philosophy (generated, for vetting)**
+
+Anchor: the six Perspective lines are unchanged and are not restated here.
+
+**A. Objects of the domain**
+
+| ID | Object (generated) | Central? |
+|---|---|---|
+| A1 | Natural versus empty desires and appetites | Yes |
+| A2 | Anticipatory fear of death, loss, or future events | Yes |
+| A3 | Role-bound duties (parent–child, ruler–subject, employer–worker) | Yes |
+| A4 | Ritual and ceremonial forms that carry meaning | No |
+| A5 | Teleological function: what a practice, tool, or institution is for |ision alters | Gilligan: vulnerability, relational responsibility |
+| B8 Yes |
+| A6 | Excess–deficiency pairs in conduct (e.g., over-optimizing vers | Applying a veil-of-ignorance test to a proposed allus neglect) | No |
+| A7 | Outcomes that depend on factors outside an agent's controlocation | Rawls: Veil of Ignorance |
+| B9 | Checking whether exc | Yes |
+| A8 | Forced intervention in natural or social processes, and yin–yang reciprocity | Noluded beings' suffering has been counted impartially | Singer: imp |
+| A9 | Friendship and small trusted groups | Noartiality, minimizing suffering |
+
+**C. Excluded**
+- Legal liability, |
+
+**B. Practices (generated)**
+
+| ID | Practice | Central? |
+|---|---|--- statutory duties, and case precedent (Legal council).
+- Form|
+| B1 | Elenctic questioning of the unstated premises behind a system'sal validity of arguments and inference rules (Logic council).
+- Physical m stated goals | Yes |
+| B2 | Testing whether a practice still serves its telos | Yechanisms and material causation (Physics council).
+- Ces |
+| B3 | Locating conduct on a mean betweenognitive processes such as bias, perception, and lear excess and deficiency | No |
+| B4 | Sorting what an agent can and cannot change,ning (Cognitive council).
+- Fictional or speculative future scenarios treated as nar to assign responsibility | Yes |
+| B5 | Detecting forcing and feedback loops thatrative rather than as moral cases (Sci-Fi council).
+- Classical vir amplify over-intervention | No |
+| B6 | Auditing role obligations and tue texts and historical reception, exceptritual observance | No |
+| B7 | Assessing framings that produce d where used to analyze present conread or craving | Yes |
+
+**C. Excluded (generated)**
+
+- Statutory liability, penalties, and rduct (Classical council).
+
+**D. Harm lens (generated)**
+- A1 ights enforcement (Legal).
+- Formal validity of arguments and proof structure (Logic).(maxims): sees harm in a rule that would be self-def
+- Physical mechanisms and quantitative magnitudes of dameating or unacceptable if universalized, even when no one is yage (Physics).
+- Speculative future or synthetic-agent scenarios (Sci-Fiet hurt.
+- A2 (persons as ends): sees harm in a person being used as a t).
+- Neural and individual cognitive-bias mechanisms (Cognitive).
+-ool while the outcome looks benign.
+- A3 (a General deontic and consequentialist theory, except where it bears on virtue, role**Council: Epistemology, Logic & Truth: Scope Draft**
+
+*All items below are generated for vetting. Nothing was taken from vault files.*
+
+**A. Objects of the domain**
+
+| Object | Why it is central | Source |
+|---|---|---|
+| Falsifiable claims and their stated test conditions | Determines whether a claim can be shown wrong | Generated, Popper line |
+| Probability estimates and base-rate statistics attached to risk or harm claims | Numbers that get presented as settled | Generated, Bayes line |
+| Factual assertions in public or institutional statements, distinguished from opinion and interpretation | Blurring these is a known route to unaccountable claims | Generated, Arendt line |
+| Operational definitions of key terms (e.g., "safggregate welfare): sees harm as a sum of small burdens spread across many people,, or telos (Ethics).
+- Clinical diagnosis and treatment of physical pain.e," "incident," "consent," "harm") | Sloppy definitions produce which individual-case views miss.
+- A4 (liberty): sees har
+
+**D and E. Harm lens and links (generated)**
+
+| ID | Harm lens: disputes that look substantive but are not |m in a restriction of choice that is not justified by a ben what this domain sees that other councils miss | Extends ( Generated, Wittgenstein line |
+| Decomposition trees of aefit to others.
+- A5 (character): sees harm in habits a practice builthinker, item) |
+|---|---|---|
+| A1 | Harm from cultivated wants, such as engineered cra claim into its simplest checkable premises | Shows which premise cards in its operators over time, notving and dependency loops, rather than from outcomes | Epicurus, "avoiding unnecessary desires" |
+| Aries the weight | Generated, Descartes line |
+| Operational metrics and the pract only in single acts.
+- A6 (pract2 | Harm from induced dread that is felt before any event occurs | Epicurical effects they are meant to measure | A concept's meaning is what its measical judgment): sees harm in a rule applied mechanically where the case required discurement does | Generated, Peirce line |
+| Responsibility and decus, "avoiding… fears" |
+| A3 | Harm from rupture of role relretion.
+- A8 (dependency): sees harm in neglect or abandonment of a dision chains where claims pass through several actors | Where accountability diffuses | Generated,ations, which is harm to standependent party, which rules about contracts may not reing and not only to interests | Confucius, " Arendt line |
+| Hedges, disclaimers, and "to the bestach.
+- A9 (context): sees harm in ignoring particulars that makefilial piety" and "duty" |
+| A5 | Harm from a of our knowledge" qualifiers | They change how much a claim can be t the same act damaging in one setting and system performing against its own end | Aristotle, "teleology (purpose)" |
+|ested or held to | Generated, Pop not another.
+- A10 (institutions): sees harm in unfair distributions of exposure or opportunity built A7 | Harm from blame assigned to agents who lacper and Descartes lines |
+
+**B. Practices**
+
+| Practice | Ac into a system's structure.
+- A11 (least advantaged): sees harm in outked control over the outcome | Marcus Aurelius, "focusing only on what is within one's control" |
+| A8 | Harm from forcts on | Source |
+|---|---|---|
+| Designing and reporting refcomes that are acceptable on average but worst for the most dising a process that would have settled on its own | Laozi, "wu wei"utation tests (what result would count against the claim) | Falsifiable claims |advantaged.
+- A12 (moral circle): sees harm to beings others ex Generated, Popper line |
+| Updating stated confidence against new evidence, with the |
+| B1 | Harm sitting in premises nclude from consideration, such as animals or future persons.
+- B8 (veil test): sees harm in anobody has stated or tested | Socrates, "exam prior made explicit | Probability estimates | Generated, Bayes line | allocation that its designers would reject if they didining unexamined assumptions" |
+| B2 | Harm from a practice that persists after
+| Checking claims against base rates before accepting case not know their own position.
+
+**Drop check:** A7 and A13 are kept losing its purpose | Aristotle, "teleology (purpose)" |
+| B3-based reasoning | Base-rate statistics | Generated, Bayes line only as supporting items; A13 | Harm from over-correction as well as under-correction | Aristot |
+| Separating factual, interpretive, and opinion has no distinct harm lens beyond A3 and Ale, "Golden Mean" |
+| B4 | Harm from misattributed responsibility | Marcus Aurelius, components of a statement | Public assertions | Generated, Arendt line |
+|12, so it is dropped from the harm-lens list (see D). "focusing only on what is within one's control" |
+| B6 | Harm from emptied r Tracing who asserted, decided, orituals, where form remains but meaning is gone | Confucius, "ritual can be questioned at each step | Responsibility chains | Generated, Arendt line |
+| Auditing a term's usage across documents for drift or equivocation | Operational" |
+| B7 | Harm from framings that generate fear or craving | Epicurus, "ataraxia" and "aponia" |
+
+Items A4, A6, A9, B definitions | Generated, Wittgenstein line |
+| Reducing a claim to premises and5 have no harm lens stated in one sentence, so they are d checking each one independently | Decomposition trees | Generated, Descartes line |
+| Stating eachropped from the scope. Items A4, A6, A9, and B5 remain available for concept as the observable difference it mak later review if a sharper harm lens is found.es in practice | Metrics and effects | Generated, Peirce line |
+
+**C. Excluded**
+
+- Moral judgment of outcomes (Ethics council).
+- Liability, duty, and legal standing (Legal council).
+- Physical mechanisms and measured physical quantities (Physics council).
+- Speculative or fictional futures (Sci-Fi council).
+- Individual cognitive bias as a psychological process (Cognitive council). This domain examines the claims, not the mind that holds them.
+- Historical texts and classical argument forms as objects of study (Classical council).
+
+**D. Harm lens**
+
+| Addition | Harm this council sees that others do not |
+|---|---|
+| Falsifiable claims with no stated refutation test | A harmful program can be shielded because no result could count against it. |
+| Base-rate neglect in risk statistics | A rare-event claim can be presented as a common one, or the reverse, with consequences for decisions. |
+| Facts blended with opinion in public statements | Opinion carrying factual authority can steer decisions without any party being answerable for it. |
+| Equivocal operational definitions | A harm can go unnamed or unmeasured because its key term means different things in different documents. |
+| Diffuse responsibility chains | Each**Council: Cognitive Science, Neuro-Architectures & Theory of Mind** (scope draft, all items generated)
+
+**A. Objects of the domain** (generated)
+
+| # | Object | Notes |
+|---|---|---| actor can point to another, so no one answers for the outcome. |
+| Hedges and disclaimers | Qualifiers can make a claim impossible to test or hold to account
+| A1 | Distributed representations in artificial and biological networks | Hidden-layer codes, population codes |
+| A2 | Cortical columns and reference frames |. |
+| Metrics that do not track their intended effect | A proxy can report Grid-cell-like location signals applied to object success while the practical effect it was meant to track is abs**Applied Physics & Lateral Engineering: Expanded Scope (generated draft)**
+
+Every item below is generated for vetting. Nothing was taken from vault files.
+
+**A. Objects of the domain**
+
+| # | Object (generated) | Central? |
+|---|---|---|
+| A1 | Feedback-controlled hardware: sensor, controller, actuator loops | Yes |
+| A2 | Resonant and coupled oscillators: mechanical, electrical, grid-scale | Yes |
+| A3 | Calibration frames: the reference conditions under which a sensor or model is valid | Yes |
+| A4 | Scale ladders: device, facility, fleet, and the transition points between them | Yes |
+| A5 | Bio-mechanical hybrids: implants, bioreactors, engineered tissue, prosthetics | No |
+| A6 | Degradation and failure in materials: fatigue, contamination, batch variance, drift | Yes |
+| A7 | Unlogged variables in measurement chains: hidden parameters, unmonitored couplings | Yes |
+| A8 | Throughput and resource budgets: energy, yield, time-to-failure | No |
+
+**B. Practices**
+
+| # | Practice (generated) | Source line |
+|---|---|---|
+| B1 | Stress-test a design by transforming its operating conditions in thought (Einstein) | Gedankenexperiment, invariance |
+| B2 | Run resonance and coupling simulations in the mind before hardware work (Tesla) | and concept spaces |
+| A3 ent. |
+
+**E. Links**
+
+| Addition | Extends (thinker, item) |
+|---|---| Mental simulation |
+| B3 | Search for the simplest physical mechanism that delivers the required function (Feynman) || Predictive-coding hierarchies and generative models | Prediction-error signals across cortical layers |
+| A Workarounds |
+| B4 | Retain out-of-spec readings as signal until a cause is found (Curie) | An
+| Falsifiable claims and test conditions | Popper: "testing claims by trying to disprove them" |4 | Causal world-models built by children and adults | Int
+| Probability estimates and base rates | Bayes: "updating beliefs proportionally," "weighing base rates over anecdotes" |
+| Facts vomalies |
+| B5 | Project a lab device to 10^3–10^6 units over decades (Dyson) | Scalability |
+| B6 |ervention-based causal graphs, counterfactual simulations |
+| A5 | Mental-s. opinion in statements | Arendt: "factual truth from rational truth and opinion" |
+| Responsibility chains | Arendt: "anal Check feasibility with order-of-magnitude energy, throughput, and scale-up estimates (state models of other agents | Belief, desire, intention attributions; false-belief tasks |
+| A6 | RightFermi) | Sanity checks |
+
+**C. Excluded**
+
+- Liability, contract, and regulatory compliance (Legal)yzing how systems obscure accountability" |
+| Operational definitions | Wittgenstein: "sloppy definitions" |
+| Decompos temporoparietal junction (rTPJ) and the mentalizition trees | Descartes: "simplest undeniable parts" |
+| Metrics and effects | Peirce: "practical, observable effects" |
+| Hedges and discla
+- Moral evaluation of purposes and trade-offs (Ethics)
+- Validity of arguments and formal inference (ing network | Specific neural substrate for other-minds inference |
+| A7 | Intentional-imers | Popper and Descartes (testability and certainty) |Logic)
+- Speculative futures without an engineering basis (Sci-Fi)
+- Human perception and decstance predictions | Attributing goals and rationality to systision models, except where they define sensor or interems, including non-human ones |
+| A8 | Degenerate circuit mappings | Many-face specifications (Cognitive)
+- Historical precedent as such (Classical)
+- Theoretical physics thatto-one structure-function relations in neural tissue |
+| A9 | Re-entrant bidirectional signaling and does not bear on device or system behavior
+
+**D. Harm lens (generated)**
+
+- **A1  binding | Synchrony and maps linked without a central clock |
+| A10 (feedback loops):** Harm arises when a control loop's correct beh| Sub-agent architectures | Competing, coalitionavior depends on conditions the loop cannot observe.
+- **A2 (resonance):** Harm ar-forming modules in a single systemises from amplification at a coupled frequency that appears only when |
+
+**B. Practices** (generated)
+
+| # | Practice | Acts on |
+|---|---|---|
+| B1 | Inferring intern subsystems are combined.
+- **A3 (calibration frames):** Harm arises when a systemal states of a model or person from behavior | is used outside the conditions under which it was validated A5, A7 |
+| B2 | Testing causal and counterfactual re.
+- **A4 (scale ladders):** Harm arises from behavior that is safe at one unasoning via intervention tasks | A4 |
+| B3 | Mapit count and unsafe at the next.
+- **A5 ping which circuit or area supports which mental function(bio-mechanical hybrids):** Harm arises at the interface where mechanical and biological failure | A6, A8, A9 |
+| B4 | Modeling sensorimotor prediction loops during active ex modes couple.
+- **A6 (degradation):** Harm arploration | A2, A3 |
+| B5 | Decomposing a system into competing sises from slow, unobserved wear that changes safub-agents and checking which wins | A10 |
+| B6 | Auditingety margins over time.
+- **A7 (unlogged variables):** Harm arises from a c whether a system's competence depends on comause that the measurement system is structurally unprehension or only on structure | A1, A7 |
+
+**C. Excluded** (generated)
+-able to record.
+- **A8 (budgets):** Harm arises when a pl Normative ethics and what agausible-looking design is infeasible at the stents ought to do (Ethics council).
+- Legal liability, rated resource scale.
+- **B1 ights, and personhood status (Legal council).
+- Formal logic and(thought experiments):** Harm arises from a constraint that only appears after a frame shift, which proof systems as such (Logic council).
+- Physical subst a single-frame review misses.
+- **B2 (mental simulation):**rate dynamics and thermodynamics beyond the Free Energy form Harm arises from a resonance or coupling effect that a design review would notalism (Physics council).
+- Speculative fiction about min predict.
+- **B3 (workarounds):** Harm arises when a simplified mds (Sci-Fi council).
+- Classical doctrines of soul and virtue (Classical council).
+
+**D and E. Additions with harm lens and links** (echanism removes a safeguard without angenerated)
+
+| Addition | Harm lens (this councilyone noticing.
+- **B4 (anomaly retention):** Harm arises when a only) | Extends (thinker, line item) |
+|---|---| rare but real failure is dismissed as noise.
+- **B5 (sc---|
+| A5 mental-state models of others | Harm arising when a system'sale projection):** Harm arises from effects that appear only in aggregate and over long time spans.
+- **B6 (order-of-magnitude checks):** Harm arises when model of a person's beliefs or intentions is wrong y an approximation exposes thatet acted on. | Saxe: "model# Council Scope Draft: Speculative Futures & Science Fiction (generated)
+
+**Anchor:** Perspective lines are as supplied. Items below are generated and need vetting.
+
+## A. Objects of the domain (generated)
+
+| # | Object | Central? |
+|---|---|---|
+| A1 | Priority-ordered rule sets governing automated agents, including exception and override clauses | Yes |
+| A2 | Workarounds and rule-gaming that emerge after a stated claim is off by orders of magnitude.
+
+**E. Links ( the hidden beliefs, desires, and intentions of other agents" |
+| A7 intentional-stance automation is deployed | |
+| A3 | Aggregate population models used to predict or steer mass behavior | |generated)**
+
+- A1 extends Feynman, "visualize physical interactions direct predictions | Harm from treating a system as having goals it l
+| A4 | Naming, classification, and terminology systems, including code languages and dialectsly."
+- A2 extends Tesla, "resonance, field dynamics, oscillation."
+- A3 extends Einstacks, or the reverse, in deciding how much | Yes |
+| A5 | Technology-mediated kinship, care, and labor arrangementsein, "shifting reference frames."
+- A4 extends Dyson, "radical long-term scalability." to trust it. | Dennett: "Intentional Stance" |
+| A6 rTPJ and mentalizing network | | |
+| A6 | Material and energy dependency chains: supply, power
+- A5 extends Dyson, "biological-meets-mechanical engineering."
+- A6 extends Curie, "h Harm from assuming a single localized neural basis for social c, and ecological carrying capacity | |
+| A7 | Orbital and telecom infrastructure: constands-on material mastery."
+- A7 extends Curie, "isolating invisible variables."
+- A8 extends Fermiognition when the function is distributed. | Saxe: "right temporoparietal junction" |
+| A8 degenerateellations, spectrum allocation, latency, debris | |
+| A8 | Capability grow, "rapid approximation."
+- B1 extends Einstein, "Gedankenexperiment."
+- circuit mappings | Harm when a system is judged safth curves and the forecasts extrapolated from them | | B2 extends Tesla, "running complete, high-precision simulations in the mind."
+- B3 extends Feynman,e by one internal mechanism that another route
+| A9 | Synthetic social agents: companion AI, simulated staff, and synthetic media presented "simple, unexpected workarounds."
+- B4 extends Curie, "stubbornly investigating anomalies."
+- can replace. | Edelman: "biological degeneracy" |
+| A9 re-ent as human | Yes |
+| A10 | Telemetry, identity verification, and behavioral profiling flows | B5 extends Dyson, "orders-of-magnitude estimation" and scalability.
+- B6 rant binding | Harm from assuming a single controllerextends Fermi, "order-of-magnitude sanity checks." Yes |
+| A11 | Provenance and memory records: proof-of-personhood, audit logs, personal arch or clock where integration is distributed and bidirectional. | Edelman: "re-entryives | |
+| A12 | Power hierarchies inside symbiotic human-system" |
+| A10 sub-agent architectures | Harm from a minority sub-agent's go or host-dependent relations | |
+| A13 | Cals dominating a composite system's output. | Minsky: "cooperating and competing" sryptographic protocols, key custody, and distributed ledgers | |
+| A14 | Sovereignub-agents |
+| A4 causal world-models | Harm from a system acting on a wrong causal model enclaves: private networks, mutual-aid networks, and charter-style it learned through correlation alone. | Gopnik: "causal theories of the world" zones that operate beside fail |
+| A2 reference frames via action | Harm from a system whose learing institutions | |
+
+## B. Practices (generated)
+
+- **B1** Run a rule set intoned world-model was built from curated data without edge cases and record its second-order eff active testing. | Hawkins: "active movement and prediction rather than static datasets" |ects (A1, A2).
+- **B2** Trace one stipulated premise through its
+| B6 competence without comprehension audit | Harm from relying on a system that performs corre logical and emotional consequences (A1, A9, A11).
+- **B3**ctly without the understanding its users Map dependency and failure chains across physical and digital infrastructure (A6, A7, A13).
+- **B4 assume. | Dennett: "competence without comprehension" |
+
+Items I could** Test where growth curves break, and what the forecast assumes ( not state a harm lens for (dropped): B3 as a standalone practice (covA8).
+- **B5** Follow identity, provenance, and surveillance data fromered by A6/A8/A9) and A1 alone (its capture to use (A10, A11).
+- **B6** Describe how a technology chang harm is better seen by the Logic or Physics councils).es daily routine, roles, and who holds authority over them (A4, A5, A12).
+- **B7** Assess an enclave or sovereign system: what it replaces, and who holds its keys and exit options (A13, A14).
+
+## C. Excluded (generated)
+
+- Fiction as literary craft, reception, or fan culture.
+- Individual clinical diagnosis or therapy.
+- Current statutory compliance (Legal council).
+- Spacecraft propulsion physics (Physics council).
+- Formal logical validity of arguments (Logic council).
+- Kinetic military targeting doctrine.
+
+## D and E. Harm lens and links (generated)
+
+Each row gives the harm lens (D) and the Perspective link (E).
+
+| Item | Harm lens: what this domain sees that other councils miss | Link |
+|---|---|---|
+| A1 | Harm sits in the override and exception clauses, which a rule-only reading never reaches. | Asimov: logical rulesets |
+| A2 | Harm appears after deployment, when users adapt the system in ways its designers never tested. | Asimov: unintended consequences of automation |
+| A3 | Harm falls on a population as a whole, through an aggregate model that no individual sees. | Asimov: psychohistory |
+| A4 | Harm arrives through the vocabulary people must use to take part, which shapes what they can say. | Le Guin: culture, language |
+| A5 | Harm is felt in the daily shape of care and work, which changes who depends on whom. | Le Guin: daily relationships |
+| A6 | Harm builds through quiet dependency on fragile supply, so an outage hits people who never chose the system. | Le Guin: ecology |
+| A7 | Harm comes from control of shared orbital and spectrum commons, which determines who can communicate at all. | Clarke: telecommunications |
+| A8 | Harm follows from acting on extrapolated trends whose growth assumptions were never stated. | Clarke: exponential leaps |
+| A9 | Harm is done when people form attachments to, or are deceived by, a synthetic agent that presents as human. | Dick: artificial empathy |
+| A10 | Harm lies in the surveillance trail generated by ordinary use, not in any single disclosed record. | Dick: corporate surveillance |
+| A11 | Harm occurs when a person cannot prove who they are or what happened, because the record is controlled by someone else. | Dick: authentic experience |
+| A12 | Harm is the slow loss of autonomy inside a dependency that looks like mutual benefit. | Butler: symbiosis, power |
+| A13 | Harm occurs when a single key holder can lock others out of a shared system. | Stephenson: cryptography, distributed networks |
+| A14 | Harm lies in the exit options an enclave removes from the people it serves while it replaces a failing institution. | Stephenson: sovereign systems |
+| B2 | Harm is found where a premise's emotional consequences differ from its logical ones, which a purely logical audit would not flag. | Chiang: single premise |
+| B4 | Harm appears when a forecast is trusted past the point where its underlying trend holds. | Clarke: exponential leaps |All six expansions are back. Each is labelled generated and unsourced, and each names the Perspective line it extends. Here is what came back, council by council.
+
+| Council | Objects | Practices | Dropped for no harm lens |
+|---|---|---|---|
+| Classical | 9 (5 central) | 7 | 4 |
+| Ethics | 13 (9 central) | 9 | 1 |
+| Logic | 8 | 8 | none stated |
+| Physics | 8 (5 central) | 6 | none stated |
+| Sci-Fi | 14 (3 central) | 7 | none stated |
+| Cognitive | 10 | 6 | 2 |
+
+**What the expansions add**
+- **Classical:** cultivated wants, anticipatory fear, role-bound duties, teleological function, blame for uncontrolled outcomes.
+- **Ethics:** maxims, persons as ends, aggregate welfare, liberty, character formed by practice, dependency and caregiving, context, institutional distribution, least advantaged, moral circle.
+- **Logic:** falsifiable claims, base rates, facts versus opinion, operational definitions, decomposed premises, metrics versus effects, responsibility chains, hedges.
+- **Physics:** feedback loops, resonance, calibration frames, scale ladders, degradation, unlogged variables, resource budgets.
+- **Sci-Fi:** priority rule sets with override clauses, post-deployment workarounds, population models, naming systems, technology-mediated care, supply dependency, orbital commons, growth forecasts, synthetic agents, surveillance trails, provenance records, symbiotic power, cryptographic key custody, sovereign enclaves.
+- **Cognitive:** distributed representations, reference frames, predictive hierarchies, causal world-models, mental-state models of others, the temporoparietal junction, intentional-stance attribution, degenerate circuits, re-entrant binding, sub-agent architectures.
+
+**Quality flags**
+- **The harm-lens sentences are where drift appears.** Several read as harm types rather than as objects the domain examines. Examples: Sci-Fi A9 ("harm is done when people form attachments to … a synthetic agent"), Physics A6 ("slow, unobserved wear"), Logic's "a harmful program can be shielded". The instruction was not to add harm types, and these come close. They need vetting before any use.
+- **Overlap with existing categories.** Legal's "contracts" and "remedies" overlap category 11 (Expectation and Reliance) and category 16 or 17. Ethics's "dependency and caregiving" and Classical's "role-bound duties" overlap with category 26 (Attachment) and category 3 (Dignitary and Relational). That is useful, since it shows where the zero-hit categories might now have a home, but it also means the expansions can make categories look covered when they are not.
+- **Several objects are central to only one council.** Sci-Fi's enclaves and key custody, and Physics's bio-mechanical hybrids, may be better treated as candidate gaps than as scope.
+- **Scope breadth varies.** Sci-Fi's 14 objects is the broadest, and it has only three marked central. Cognitive's objects are mostly technical mechanisms (rTPJ, grid cells), which fits its name but may push it further from harm than the others.
+
+**Next step:** re-check the eight zero-hit categories (5, 9, 11, 17, 19, 22, 24, 26) against the expanded scopes. That tells us whether the expansion does what we wanted, which is to make the scopes more specific without simply making every council match everything. The check should use the same review-text grounding as before, and should not count harm-lens sentences as evidence. Do you want me to run that check?
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 00:34:59]
+
+**user**: not yet.  initially when we tested this approach for legal you printed a comprehensive result set across multiple dimensions of scope:
+1. objects
+
+2. practices
+3. excluded
+4. harm lens
+5. links
+
+would high level framing questions charactizing what would be in scope for a perspective to ask be a worthy addition?
+[Timestamp: 2026/11/29 00:43:45]
+
+**ai**: Yes, that would be a worthwhile addition, and the handoff already has the concept. The Searchlight idea in the handoff says each discipline-based perspective defines three things: the questions it asks, what it can and cannot see, and what it returns. The five dimensions we have so far cover objects, practices, exclusions, harm lens and links. They don't say what the perspective asks, so they leave out the thing that most distinguishes one council from another.
+
+**Why framing questions would help**
+- **They test scope from the other side.** An object list says what a perspective examines. A question says what it wants to know about anything it examines, which is closer to how a lawyer or a physicist actually works.
+- **They carry less harm-type drift.** A question such as "Who has standing to bring this claim?" describes the domain without saying what harm is, so it avoids the problem I flagged in the harm-lens sentences.
+- **They give the zero-hit categories a fair test.** For example, a Legal question like "Which forum can hear this, and on what terms?" points straight at the procedural side of categories 9, 17 and 19, which the review text does not discuss in those words.
+
+**Proposed shape for each council**
+- **Framing questions:** 3 to 5 questions the council asks of any situation, each traced to a member's Perspective line.
+- **Competencies and blind spots:** what the council can see from its position, and what it cannot.
+- **Returns:** what it produces: findings, consequences, remedies.
+
+I would keep these as a sixth and seventh dimension (questions, then competencies, blind spots and returns), and keep them separate from the Searchlight narrative-generation task, which is a different job.
+
+Do you want me to add these dimensions to the Legal prompt and re-run Legal as the test, before we extend it to the other six?
+[Timestamp: 2026/11/29 00:43:45]
