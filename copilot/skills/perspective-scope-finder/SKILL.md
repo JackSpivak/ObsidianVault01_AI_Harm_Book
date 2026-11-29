@@ -56,7 +56,7 @@ Each pass and each run is a **separate generation**. In an environment that supp
 **Step 1. Required lists.** If the author has not approved lists, propose required objects (6 to 8), roles (4 to 6) and excluded items (3) from the member lines and general knowledge. Each item has a one-line reason tied to a line. Mark them "proposed". Stop for author approval before Step 2.
 
 **Step 2. Pass 1 (generation).** From the domain definition and the approved lists only. No member lines in the input.
-- Exactly 10 objects: the required ones plus additional ones, each marked central or supporting.
+- Total objects = the number of required objects plus 1, and never fewer than 10. Each is marked central or supporting. (Legal has 11 required objects, so its total is 12.)
 - Exactly the required roles, each marked central or supporting, plus any author-stated practice roles.
 - Exactly 6 practices, each "Verb [object or role]", with IDs. Include any author-stated required practice types.
 - Excluded items copied exactly from the approved list.
