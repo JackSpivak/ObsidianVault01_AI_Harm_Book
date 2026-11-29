@@ -204,6 +204,7 @@ Every concept (`skos:Concept`) within these schemes carries the following annota
 - `skos:usageNote`: Specific guidance on when and how to apply the concept in an assessment.
 - `skos:example` / `skos:usageExample`: Real-world or illustrative examples of the harm category in practice.
 - `skos:historyNote`: Provenance, origin, and historical evolution (e.g., from council reviews or v1 sources).
+- `dcterms:bibliographicCitation`: Works cited for the category, carried verbatim from v1 (one value per work).
 - `skos:editorialNote`: Editorial caveats, tensions, or open verification notes.
 - `dcterms:source` / `prov:wasDerivedFrom`: Citations and source provenance linking back to original council transcripts or V1 notes.
 
@@ -260,6 +261,164 @@ Each v1 harm class becomes one individual of `PerspectivalHarmCategory`, in the 
 | EpistemicPollutionHarm | ex:EpistemicPollutionCategory | SystemicCyberneticCategory |
 
 ## Catalog view: membership and hierarchy (shown separately)
+
+### Per-category annotations carried from v1 (`skos:altLabel`, `skos:note`, `dcterms:bibliographicCitation`)
+Values are copied verbatim from `Interdisciplinary Harm Ontology v1.ttl` (v1 IRI in brackets). The root `ex:HarmCategory` (v1 `harm:Harm`) has no altLabel, note or citation in v1, so none is shown.
+
+**ex:ExperientialCategory** [harm:ExperientialHarm]
+- `skos:altLabel`: "Hedonic Harm"@en, "Phenomenological Harm"@en, "Suffering-Based Harm"@en
+- `skos:note`: "Under this domain, conscious experience is the sole locus of harm; negative states such as pain, distress, grief, or trauma constitute harm directly through how they are felt by a sentient being."@en
+- `dcterms:bibliographicCitation`: "Epicurus. Letter to Menoeceus."@en; "Bentham, Jeremy. An Introduction to the Principles of Morals and Legislation (1789)."@en
+
+**ex:HedonicCategory** [harm:HedonicHarm]
+- `skos:altLabel`: "Hedonic Harm"@en, "Experiential Harm"@en, "Suffering-Based Harm"@en
+- `skos:note`: "Under this view, what you do not experience cannot harm you. It measures harm strictly by the intensity and duration of subjective suffering or lost pleasure."@en
+- `dcterms:bibliographicCitation`: "Bentham, Jeremy. An Introduction to the Principles of Morals and Legislation (1789)."@en
+
+**ex:DignitaryRelationalCategory** [harm:DignitaryRelationalHarm]
+- `skos:altLabel`: "Dignitary Tort"@en, "Moral Damage"@en, "Reputational Harm"@en, "Emotional Distress"@en
+- `skos:note`: "Unlike physical or financial injury, dignitary harm requires no tangible economic loss; the legal injury lies in the affront to the person's standing, self-determination, or psychological integrity. Bridges experiential distress and deontological dignity."@en
+- `dcterms:bibliographicCitation`: "Warren, Samuel D., & Brandeis, Louis D. 'The Right to Privacy,' Harvard Law Review (1890)."@en; "Prosser, William L. 'Privacy,' California Law Review (1960)."@en
+
+**ex:PsychologicalEmotionalTraumaCategory** [harm:PsychologicalEmotionalTrauma]
+- `skos:altLabel`: "Intentional Infliction of Emotional Distress (IIED)"@en, "Negligent Infliction of Emotional Distress (NIED)"@en, "Pain and Suffering Damages"@en
+- `skos:note`: "Operationalizes severe psychological suffering in tort law when emotional trauma reaches clinically or legally cognizable thresholds independent of bodily contact."@en
+- `dcterms:bibliographicCitation`: "Magruder, Calvert. 'Mental and Emotional Disturbance in the Law of Torts,' Harvard Law Review (1936)."@en
+
+**ex:NuisanceSensoryOffenseCategory** [harm:NuisanceSensoryOffense]
+- `skos:altLabel`: "Private Nuisance"@en, "Public Nuisance"@en, "Profound Offense"@en
+- `skos:note`: "Philosophy distinguishes mere passing annoyance from sustained, inescapable sensory misery that degrades lived experience and property enjoyment."@en
+- `dcterms:bibliographicCitation`: "Feinberg, Joel. Offense to Others (1985)."@en; "Blackstone, William. Commentaries on the Laws of England (1765–1769)."@en
+
+**ex:VicariousMoralInjuryCategory** [harm:VicariousMoralInjury]
+- `skos:altLabel`: "Moral Injury"@en, "Secondary Traumatic Stress"@en, "Vicarious Trauma"@en
+- `skos:note`: "Distinct from standard physical trauma or fear-based PTSD, moral injury arises from ethical betrayal and conscience transgression rather than mortal terror."@en
+- `dcterms:bibliographicCitation`: "Shay, Jonathan. Achilles in Vietnam (1994)."@en; "Litz, Brett T., et al. 'Moral Injury and Moral Repair in War Veterans,' Clinical Psychology Review (2009)."@en
+
+**ex:WelfareInterestCategory** [harm:WelfareInterestHarm]
+- `skos:altLabel`: "Setback to Interests"@en, "Counterfactual Comparative Harm (CCH)"@en, "Welfare Harm"@en
+- `skos:note`: "The dominant framework in modern jurisprudence and liberal political philosophy. Harm occurs when an action sets back a person's vital, ongoing stakes in their well-being (such as health, property, privacy, or liberty), leaving them worse off than they otherwise would have been. Crucially, this allows for posthumous or unperceived harm—such as a secret betrayal or slander—because a person's objective interests are damaged even if they never feel pain."@en
+- `dcterms:bibliographicCitation`: "Mill, John Stuart. On Liberty (1859)."@en; "Feinberg, Joel. The Moral Limits of the Criminal Law, Vol. 1: Harm to Others (1984)."@en
+
+**ex:InterestSetbackCategory** [harm:InterestSetbackHarm]
+- `skos:altLabel`: "Setback to Interests"@en, "Counterfactual Comparative Harm (CCH)"@en, "Welfare Harm"@en
+- `skos:note`: "Establishes the philosophical foundation for evaluating welfare losses objectively via counterfactual comparison, allowing harm to occur without conscious awareness."@en
+- `dcterms:bibliographicCitation`: "Mill, John Stuart. On Liberty (1859)."@en; "Feinberg, Joel. Harm to Others (1984)."@en
+
+**ex:PublicCriminalCategory** [harm:PublicCriminalHarm]
+- `skos:altLabel`: "Public Wrong"@en, "Social Harm"@en, "Malum in Se"@en, "Malum Prohibitum"@en
+- `skos:note`: "Even when a crime has an individual victim (such as assault or theft), criminal law treats the act primarily as an injury against the sovereign state and the public at large."@en
+- `dcterms:bibliographicCitation`: "Beccaria, Cesare. On Crimes and Punishments (1764)."@en; "Blackstone, William. Commentaries on the Laws of England (1765–1769)."@en
+
+**ex:PrivateTortiousCategory** [harm:PrivateTortiousHarm]
+- `skos:altLabel`: "Tortious Injury"@en, "Damnum Iniuria Datum (loss wrongfully caused)"@en, "Invasion of Legally Protected Interests"@en
+- `skos:note`: "This spans physical bodily injury, property damage, and economic loss, requiring a causal link between a breach of duty and an actual setback."@en
+- `dcterms:bibliographicCitation`: "Holmes, Oliver Wendell Jr. The Common Law (1881)."@en; "Hart, H.L.A., & Honoré, Tony. Causation in the Law (1959)."@en
+
+**ex:ExpectationRelianceCategory** [harm:ExpectationRelianceHarm]
+- `skos:altLabel`: "Pecuniary Harm"@en, "Expectation Loss"@en, "Reliance Loss"@en, "Pure Economic Loss"@en
+- `skos:note`: "Legal counsel measures this harm counterfactually: how much worse off is the party compared to the position they would have been in had the promise been kept (expectation) or had the promise never been made (reliance)."@en
+- `dcterms:bibliographicCitation`: "Fuller, Lon L., & Perdue, William R. Jr. 'The Reliance Interest in Contract Damages,' Yale Law Journal (1936)."@en
+
+**ex:ProbabilisticRiskCategory** [harm:ProbabilisticRiskHarm]
+- `skos:altLabel`: "Risk Imposition"@en, "Loss of Chance Doctrine"@en, "Toxic Tort Exposure"@en
+- `skos:note`: "Even if the physical illness has not yet manifested, the imposition of risk itself acts as an immediate setback to a person's security and life prospects."@en
+- `dcterms:bibliographicCitation`: "Thomson, Judith Jarvis. 'Imposing Risks,' in Rights, Restitution, and Risk (1986)."@en; "King, Joseph H. Jr. 'Causation, Valuation, and Chance in Personal Injury Torts Involving Preexisting Conditions and Future Consequences,' Yale Law Journal (1981)."@en
+
+**ex:CollectiveEnvironmentalCategory** [harm:CollectiveEnvironmentalHarm]
+- `skos:altLabel`: "Public Trust Harm"@en, "Antitrust Injury"@en, "Tragedy of the Commons"@en
+- `skos:note`: "Captures macro-level welfare erosion where individual losses may be de minimis in isolation but cross severe economic or ecological thresholds in aggregate."@en
+- `dcterms:bibliographicCitation`: "Hardin, Garrett. 'The Tragedy of the Commons,' Science (1968)."@en; "Sax, Joseph L. 'The Public Trust Doctrine in Natural Resource Law,' Michigan Law Review (1970)."@en; "Bork, Robert H. The Antitrust Paradox (1978)."@en
+
+**ex:OpportunityCostChoiceCategory** [harm:OpportunityCostChoiceHarm]
+- `skos:altLabel`: "Opportunity Cost"@en, "Dark Patterns"@en, "Sludge"@en
+- `skos:note`: "Bridges behavioral economics and consumer protection by measuring welfare lost through engineered friction and cognitive manipulation."@en
+- `dcterms:bibliographicCitation`: "Thaler, Richard H., & Sunstein, Cass R. Nudge (2008)."@en; "Sunstein, Cass R. Sludge (2021)."@en
+
+**ex:DeontologicalRightsCategory** [harm:DeontologicalRightsHarm]
+- `skos:altLabel`: "Dignitary Harm"@en, "Rights-Violation Harm"@en, "Kantian Wronging"@en
+- `skos:note`: "Rather than measuring pain or lowered welfare, this category locates harm in the violation of a person's moral status, rational agency, or fundamental rights. A person is harmed when they are coerced, deceived, manipulated, or used merely as a tool for someone else's ends—even if the act produces pleasure or leaves their material welfare intact."@en
+- `dcterms:bibliographicCitation`: "Kant, Immanuel. Groundwork of the Metaphysics of Morals (1785)."@en; "Locke, John. Second Treatise of Government (1689)."@en; "Hohfeld, Wesley Newcomb. Fundamental Legal Conceptions (1913)."@en
+
+**ex:KantianDeontologicalCategory** [harm:KantianDeontologicalHarm]
+- `skos:altLabel`: "Dignitary Harm"@en, "Rights-Violation Harm"@en, "Kantian Wronging"@en
+- `skos:note`: "Grounds harm in disrespect for rational autonomy and inherent human dignity rather than experiential pain or utilitarian welfare loss."@en
+- `dcterms:bibliographicCitation`: "Kant, Immanuel. Groundwork of the Metaphysics of Morals (1785)."@en; "Locke, John. Second Treatise of Government (1689)."@en
+
+**ex:InjuriaSineDamnoCategory** [harm:InjuriaSineDamnoHarm]
+- `skos:altLabel`: "Injuria Sine Damno (legal injury without actual damage)"@en, "Technical Trespass"@en, "Constitutional Violation"@en
+- `skos:note`: "Demonstrates that breaching a correlative legal duty constitutes a formal legal injury regardless of tangible loss. Conversely, the law also recognizes Damnum Absque Injuria—real economic or physical harm (such as losing customers to a fair business competitor) that is not legally actionable because no legal right was violated."@en
+- `dcterms:bibliographicCitation`: "Hohfeld, Wesley Newcomb. Fundamental Legal Conceptions (1913)."@en; "Feinberg, Joel. The Moral Limits of the Criminal Law, Vol. 1: Harm to Others (1984)."@en
+
+**ex:EpistemicTestimonialCategory** [harm:EpistemicTestimonialHarm]
+- `skos:altLabel`: "Epistemic Injustice"@en, "Testimonial Injustice"@en, "Hermeneutical Injustice"@en, "Epistemic Violence"@en
+- `skos:note`: "Harm can be inflicted directly upon a person's mind, identity, and capacity to understand or communicate their own reality. Separates testimonial injustice (when prejudice causes a listener to deflate a speaker's credibility) from hermeneutical injustice (when a society lacks the shared concepts or vocabulary for a person to make sense of their own traumatic experiences)."@en
+- `dcterms:bibliographicCitation`: "Fricker, Miranda. Epistemic Injustice: Power and the Ethics of Knowing (2007)."@en; "Spivak, Gayatri Chakravorty. 'Can the Subaltern Speak?' in Marxism and the Interpretation of Culture (1988)."@en
+
+**ex:FiduciaryBetrayalCategory** [harm:FiduciaryBetrayalHarm]
+- `skos:altLabel`: "Breach of Fiduciary Duty"@en, "Constructive Fraud"@en, "Abuse of Trust"@en
+- `skos:note`: "Even if the beneficiary still makes a profit, the breach of the duty of loyalty itself is a legally actionable wrong requiring disgorgement."@en
+- `dcterms:bibliographicCitation`: "Meinhard v. Salmon, 249 N.Y. 458 (1928)."@en; "Frankel, Tamar. Fiduciary Law (2011)."@en
+
+**ex:TeleologicalDeprivationCategory** [harm:TeleologicalDeprivationHarm]
+- `skos:altLabel`: "Perfectionist Harm"@en, "Privation of Flourishing"@en, "Deprivationism"@en
+- `skos:note`: "Captures harms of omission, structural blockage, and lost future potential, where an entity fails to flourish or loses future goods even without feeling conscious pain."@en
+- `dcterms:bibliographicCitation`: "Aristotle. Nicomachean Ethics."@en; "Aquinas, Thomas. Summa Theologiae."@en; "Nagel, Thomas. 'Death,' Noûs (1970)."@en
+
+**ex:PerfectionistTeleologicalCategory** [harm:PerfectionistTeleologicalHarm]
+- `skos:altLabel`: "Perfectionist Harm"@en, "Aretaic Harm"@en, "Privation of Flourishing"@en
+- `skos:note`: "Rooted in classical virtue ethics and natural law, viewing harm as the absence or corruption of a good that a being ought naturally to possess."@en
+- `dcterms:bibliographicCitation`: "Aristotle. Nicomachean Ethics."@en; "Aquinas, Thomas. Summa Theologiae."@en
+
+**ex:DeprivationCategory** [harm:DeprivationHarm]
+- `skos:altLabel`: "Deprivationism"@en, "Harm by Omission"@en
+- `skos:note`: "Resolves the philosophical puzzle of how death harms the dead without requiring a conscious subject at the time of the loss."@en
+- `dcterms:bibliographicCitation`: "Lucretius. De Rerum Natura."@en; "Nagel, Thomas. 'Death,' Noûs (1970)."@en
+
+**ex:CapabilityStructuralCategory** [harm:CapabilityStructuralHarm]
+- `skos:altLabel`: "Capability Deprivation"@en, "Structural Violence"@en
+- `skos:note`: "Shifts evaluation from raw material resources to substantive freedoms—what people are actually able to do and become."@en
+- `dcterms:bibliographicCitation`: "Sen, Amartya. Development as Freedom (1999)."@en; "Nussbaum, Martha C. Creating Capabilities (2011)."@en; "Galtung, Johan. 'Violence, Peace, and Peace Research,' Journal of Peace Research (1969)."@en
+
+**ex:WrongfulDeathConsortiumCategory** [harm:WrongfulDeathConsortiumHarm]
+- `skos:altLabel`: "Wrongful Death"@en, "Survival Actions"@en, "Loss of Consortium"@en
+- `skos:note`: "Overturns the old common-law rule that personal tort actions died with the victim by recognizing relational and future support deprivation."@en
+- `dcterms:bibliographicCitation`: "Fatal Accidents Act 1846 (9 & 10 Vict. c. 93)."@en; "Pound, Roscoe. 'Individual Interests in the Domestic Relations,' Michigan Law Review (1916)."@en
+
+**ex:ParensPatriaePaternalisticCategory** [harm:ParensPatriaePaternalisticHarm]
+- `skos:altLabel`: "Parens Patriae"@en, "Legal Moralism"@en, "Soft Paternalism"@en
+- `skos:note`: "Justifies state intervention to safeguard developmental capacity and long-term rational autonomy even against an individual's immediate wishes."@en
+- `dcterms:bibliographicCitation`: "Devlin, Patrick. The Enforcement of Morals (1965)."@en; "Dworkin, Ronald. Taking Rights Seriously (1977)."@en
+
+**ex:AttachmentDevelopmentalCategory** [harm:AttachmentDevelopmentalHarm]
+- `skos:altLabel`: "Attachment Trauma"@en, "Adverse Childhood Experiences (ACEs)"@en, "Developmental Neglect"@en
+- `skos:note`: "Even without active physical abuse, early deprivation alters brain architecture, emotional regulation, and lifelong capacity for human flourishing."@en
+- `dcterms:bibliographicCitation`: "Bowlby, John. Attachment and Loss (1969)."@en; "Felitti, Vincent J., et al. 'Relationship of Childhood Abuse and Household Dysfunction to Many of the Leading Causes of Death in Adults,' American Journal of Preventive Medicine (1998)."@en
+
+**ex:SystemicCyberneticCategory** [harm:SystemicCyberneticHarm]
+- `skos:altLabel`: "Emergent Harm"@en, "Equilibrium Failure"@en, "Cybernetic Harm"@en
+- `skos:note`: "Harm emerges from feedback loops, misaligned equilibria, and scale—where individually rational or benign actions produce catastrophic collective or systemic breakdown."@en
+- `dcterms:bibliographicCitation`: "Wiener, Norbert. 'Some Moral and Technical Consequences of Automation,' Science (1960)."@en; "Schelling, Thomas C. Micromotives and Macrobehavior (1978)."@en; "Bostrom, Nick. Superintelligence (2014)."@en
+
+**ex:ExternalityCoordinationCategory** [harm:ExternalityCoordinationHarm]
+- `skos:altLabel`: "Negative Externality"@en, "Nash Equilibrium Trap"@en, "Collective Action Failure"@en
+- `skos:note`: "Demonstrates how individually rational choices produce socially suboptimal or destructive equilibria without malicious intent."@en
+- `dcterms:bibliographicCitation`: "Pigou, Arthur C. The Economics of Welfare (1920)."@en; "Schelling, Thomas C. Micromotives and Macrobehavior (1978)."@en
+
+**ex:InformationAsymmetryCategory** [harm:InformationAsymmetryHarm]
+- `skos:altLabel`: "Moral Hazard"@en, "Adverse Selection"@en, "Predatory Signalling"@en
+- `skos:note`: "Captures how hidden risk-taking (moral hazard) and opaque quality differences (adverse selection) destroy functional markets and harm honest participants."@en
+- `dcterms:bibliographicCitation`: "Akerlof, George A. 'The Market for \"Lemons\": Quality Uncertainty and the Market Mechanism,' Quarterly Journal of Economics (1970)."@en
+
+**ex:AlgorithmicAlignmentCategory** [harm:AlgorithmicAlignmentHarm]
+- `skos:altLabel`: "Specification Gaming"@en, "Reward Hacking"@en, "Distributional Shift"@en, "Systemic Algorithmic Bias"@en
+- `skos:note`: "Highlights the responsibility gap and zero-marginal-cost scaling of automated optimization systems."@en
+- `dcterms:bibliographicCitation`: "Wiener, Norbert. 'Some Moral and Technical Consequences of Automation,' Science (1960)."@en; "Russell, Stuart. Human Compatible (2019)."@en; "Bostrom, Nick. Superintelligence (2014)."@en
+
+**ex:EpistemicPollutionCategory** [harm:EpistemicPollutionHarm]
+- `skos:altLabel`: "Information Cascade"@en, "Algorithmic Radicalization"@en, "Attention Extraction"@en
+- `skos:note`: "Harms both individual cognitive sovereignty and collective democratic sense-making by exploiting human attention vulnerabilities at scale."@en
+- `dcterms:bibliographicCitation`: "Simon, Herbert A. 'Designing Organizations for an Information-Rich World' (1971)."@en; "Sunstein, Cass R. #Republic (2017)."@en (sic: the v1 value reads "#Republic"; kept unchanged, to check against the book)
 
 Part 1 is membership: every item is an individual of `PerspectivalHarmCategory`, with no subclassing. Part 2 is the `skos:broader` hierarchy within `ex:V1HarmCatalog`. Part 2 is a relation between individuals, not a class tree; it is shown as a tree for reading only.
 

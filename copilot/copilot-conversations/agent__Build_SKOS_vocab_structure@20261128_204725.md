@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":137271,"contextWindow":1000000,"updatedAt":1795925473583}'
+usage: '{"usedTokens":179664,"contextWindow":1000000,"updatedAt":1795926055678}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -203,3 +203,69 @@ So the membership model is right, but the draft does not yet show the per-catego
 Shall I write the full per-category annotation set into the draft model (as a table or a `ex:V1HarmCatalog` block with all 31 categories), and add the attribute-value concepts as a separate section? I have not changed any vault files.
 <!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl","$f = \"04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl\"; Get-Content -LiteralPath $f -Encoding UTF8 | Select-String -Pattern '\\b(skos|dcterms|rdfs|prov|owl|dc|schema|harm)?:[A-Za-z]+' -AllMatches | ForEach-Object { $_.Matches } | ForEach-Object { $_.Value } | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"{0,5} {1}\" -f $_.Count, $_.Name } (execute)","$f = \"04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl\"; (Get-Content -LiteralPath $f -Encoding UTF8).Count; Get-Content -LiteralPath $f -Encoding UTF8 | Select-Object -Skip 965 | Select-String -Pattern 'skos:|dcterms:|rdfs:' | Select-Object -First 5; echo ---; Get-Content -LiteralPath \"04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md\" -Encoding UTF8 | Select-String -Pattern 'skos:|Category|altLabel|historyNote|example|broader' | Select-Object -First 80 (execute)","$f = \"04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md\"; Select-String -LiteralPath $f -Pattern 'bibliographicCitation|historyNote|scopeNote|altLabel|Citation|citation|topConceptOf|changeNote' -Encoding UTF8 | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber, $_.Line.Substring(0,[Math]::Min(160,$_.Line.Length)) } (execute)"]} -->
 [Timestamp: 2026/11/28 21:10:45]
+
+**user**: please include skos:altLabel, skos:note and dcterms:bibliographicCitation
+[Timestamp: 2026/11/28 21:17:22]
+
+**ai**: I added the three properties to the draft model: `Harm Ontology v0.03.01 Draft Model.md`.
+
+**What changed**
+- **Property list:** `dcterms:bibliographicCitation` is now listed alongside `skos:altLabel` and `skos:note`, which were already there.
+- **New section:** "Per-category annotations carried from v1" sits just before the Part 1 membership paragraph. It gives `skos:altLabel`, `skos:note` and `dcterms:bibliographicCitation` for all 31 `ex:…Category` individuals. Each entry shows its v1 IRI in brackets.
+- The values are copied verbatim from `Interdisciplinary Harm Ontology v1.ttl`. Only the `skos:altLabel`, `skos:note` and citation values were copied. The root `ex:HarmCategory` has none of these in v1, so it has no entry.
+
+**Two things to check**
+- The v1 citation for Sunstein's *#Republic* (2017) reads `#Republic`, which looks like a typo for the book title. I kept it as written, and added a "(sic)" note in the draft to check it against the book.
+- Some v1 `skos:altLabel` values repeat across categories. For example, "Setback to Interests" appears on both WelfareInterest and InterestSetback, and "Dignitary Harm" appears on DeontologicalRights and KantianDeontological. I kept these as they are in v1. You may want to decide whether each category's alternative labels should be unique.
+
+I did not run a parser over the new text, so the section is checked by reading only.
+<!-- copilot-message {"tools":["read (read): 04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
+[Timestamp: 2026/11/28 21:17:22]
+
+**user**: ok please display a simple example tree showing the full conceptscheme branch with all properties for the legal scheme
+[Timestamp: 2026/11/28 21:20:44]
+
+**ai**: There is no legal scheme file yet. The draft model defines `hovoc:LegalPerspectiveVocab` as a planned `skos:ConceptScheme`, but no categories are assigned to it. Legal membership is the open step in the partition, so I can't say which categories belong there. The tree below uses v1 values for a sample branch to show the structure. Membership is shown by `skos:inScheme`, which is generated from `usesHarmCategory`, and nothing is written to the vault.
+
+```
+hovoc:LegalPerspectiveVocab  (skos:ConceptScheme)
+│  skos:prefLabel: "Legal Theory & Jurisprudence Perspective Vocabulary"@en
+│  rdf:type: skos:ConceptScheme
+│  membership: generated from PerspectiveType usesHarmCategory (none assigned yet)
+│
+└── ex:WelfareInterestCategory  (skos:Concept)         [v1: harm:WelfareInterestHarm]
+    │  skos:prefLabel: "Welfare & Interest-Based Harm (Counterfactual Setbacks)"@en
+    │  skos:altLabel: "Setback to Interests"@en, "Counterfactual Comparative Harm (CCH)"@en, "Welfare Harm"@en
+    │  skos:definition: "At the highest level, this domain defines harm objectively rather than subjectively. …"@en
+    │  skos:scopeNote: "Applies to objective setbacks across vital ongoing interests (health, property, privacy, liberty); …"@en
+    │  skos:note: "The dominant framework in modern jurisprudence and liberal political philosophy. …"@en
+    │  skos:example: "A secret betrayal or slander; posthumous or unperceived harm …"@en
+    │  skos:historyNote: "John Stuart Mill introduced the Harm Principle in On Liberty (1859), …"@en
+    │  dcterms:bibliographicCitation: "Mill, John Stuart. On Liberty (1859)."@en; "Feinberg, Joel. The Moral Limits of the Criminal Law, Vol. 1: Harm to Others (1984)."@en
+    │  skos:broader: ex:HarmCategory
+    │  skos:inScheme: hovoc:LegalPerspectiveVocab   (generated; not stored)
+    │  skos:usageNote / skos:usageExample / skos:editorialNote: not present in v1
+    │
+    └── ex:PrivateTortiousCategory  (skos:Concept)     [v1: harm:PrivateTortiousHarm]
+        │  skos:prefLabel: "Private Harm (Tortious / Civil Injury)"@en
+        │  skos:altLabel: "Tortious Injury"@en, "Damnum Iniuria Datum (loss wrongfully caused)"@en, "Invasion of Legally Protected Interests"@en
+        │  skos:definition: "Harm inflicted by one private party upon another that entitles the injured party to a civil remedy, typically monetary damages or an injunction."@en
+        │  skos:note: "This spans physical bodily injury, property damage, and economic loss, requiring a causal link between a breach of duty and an actual setback."@en
+        │  skos:scopeNote: "Requires a breach of an objective legal duty plus a causal link to an actual setback; excludes non-normative economic or physical setbacks where no legal right was violated (Damnum Absque Injuria)."@en
+        │  skos:example: "Physical bodily injury, property damage, and economic loss (such as a car crash)."@en
+        │  skos:historyNote: "Oliver Wendell Holmes Jr., in The Common Law (1881), shifted tort liability away from subjective moral fault toward objective standards of foreseeability and external conduct that causes measurable harm to others. H.L.A. Hart & Tony Honoré, in Causation in the Law (1959), established the modern legal framework for determining when a person's actions are the legally responsible cause of a resulting private harm."@en
+        │  dcterms:bibliographicCitation: "Holmes, Oliver Wendell Jr. The Common Law (1881)."@en; "Hart, H.L.A., & Honoré, Tony. Causation in the Law (1959)."@en
+        │  skos:broader: ex:WelfareInterestCategory
+        │  skos:inScheme: hovoc:LegalPerspectiveVocab   (generated; not stored)
+        │  skos:usageNote / skos:usageExample / skos:editorialNote: not present in v1
+        │
+        └── (no narrower categories in v1)
+```
+
+**Notes**
+- The branch is a sample from v1, to show the property set. It is not a decided legal scheme.
+- Two properties are not in v1 and would be added during the build: `skos:usageNote` and `skos:usageExample` (the draft model lists them), and `skos:editorialNote` (for open verification notes).
+- The `hovoc:` prefix and the `ex:` IRIs follow the draft model. Both are provisional.
+
+Shall I write this branch into the draft model as a worked example, or wait until the legal membership is partitioned?
+[Timestamp: 2026/11/28 21:20:44]
