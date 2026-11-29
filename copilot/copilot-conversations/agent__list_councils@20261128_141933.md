@@ -2,13 +2,13 @@
 epoch: 1795900773575
 mode: agent
 backendId: opencode
-sessionId: "ses_ddbfe00edffeAaGB9vQnfpa6IM"
+sessionId: ses_ddbfe00edffeAaGB9vQnfpa6IM
 model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
-topic: "List councils"
+topic: List councils
 usage: '{"usedTokens":202960,"contextWindow":1000000,"updatedAt":1795909790433}'
-lastAccessedAt: 1795903542646
+lastAccessedAt: 1795924214941
 ---
 
 **user**: list councils

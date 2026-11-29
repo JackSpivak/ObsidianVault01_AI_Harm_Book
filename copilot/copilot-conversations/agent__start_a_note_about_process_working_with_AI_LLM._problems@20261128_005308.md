@@ -2,12 +2,13 @@
 epoch: 1795852388518
 mode: agent
 backendId: opencode
-sessionId: "ses_ddedc8d93ffeoBnaZxsMuBB05D"
+sessionId: ses_ddedc8d93ffeoBnaZxsMuBB05D
 model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
 tags:
   - copilot-conversation
-topic: "AI LLM working notes"
+topic: AI LLM working notes
 usage: '{"usedTokens":16987,"contextWindow":1000000,"updatedAt":1795852405350}'
+lastAccessedAt: 1795924489634
 ---
 
 **user**: start a note about process working with AI LLM.  problems and fixes  don't know where this goes yet. probably unfiled

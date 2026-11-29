@@ -2,12 +2,13 @@
 epoch: 1795852553754
 mode: agent
 backendId: opencode
-sessionId: "ses_dded98ad0ffe5fgyt2SeFStO7k"
+sessionId: ses_dded98ad0ffe5fgyt2SeFStO7k
 model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
-topic: "Blockers and open questions"
+topic: Blockers and open questions
 usage: '{"usedTokens":279956,"contextWindow":1000000,"updatedAt":1795900299224}'
+lastAccessedAt: 1795924267296
 ---
 
 **user**: Blockers and Open Questions
