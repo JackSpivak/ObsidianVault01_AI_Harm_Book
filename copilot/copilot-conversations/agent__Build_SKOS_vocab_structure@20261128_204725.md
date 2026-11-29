@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":179664,"contextWindow":1000000,"updatedAt":1795926055678}'
+usage: '{"usedTokens":192597,"contextWindow":1000000,"updatedAt":1795926737896}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -269,3 +269,110 @@ hovoc:LegalPerspectiveVocab  (skos:ConceptScheme)
 
 Shall I write this branch into the draft model as a worked example, or wait until the legal membership is partitioned?
 [Timestamp: 2026/11/28 21:20:44]
+
+**user**: can we settle on hovoc: namespace officially and have the current v0.03.01 draft model reflect that
+also settle on including skos:usageNote and skos:usageExample and skos:editorialNote
+[Timestamp: 2026/11/28 21:27:57]
+
+**ai**: Both are settled, and the v0.03.01 draft model now reflects them.
+
+**Namespace: `hovoc:` is official**
+- Every `ex:` occurrence in the draft model is now `hovoc:`. That covers the 31 category individuals, the `ex:HarmCategory` root, the catalog `ex:V1HarmCatalog`, the Turtle `@prefix` line, and the membership table and tree.
+- `hovoc:` is the prefix for the vocabulary layer: catalogs and their categories.
+- The namespace IRI is still the placeholder `http://example.org/harm#`. A real IRI needs a decision before any export.
+- I used a plain find-and-replace on this one file. The replacement ran only on `ex:` preceded by a non-word character, so `index:` and similar words were not affected.
+
+**Usage and editorial properties: included on every concept**
+- `skos:usageNote`, `skos:usageExample` and `skos:editorialNote` are now recorded as settled in the draft model's property list.
+- v1 has no values for them, so they stay empty until someone writes them. The draft model says so.
+
+**Decisions_Log**
+- I added a 2026-11-28 entry recording both decisions, marked Settled, with the draft model as its source.
+- The entry sits above the existing 2026-11-28 membership entry. Please check the placement matches the log's ordering convention.
+
+The draft model still has the planned legal scheme with no assigned members, as before.
+<!-- copilot-message {"tools":["$f = \"04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md\"; $m = Select-String -LiteralPath $f -Pattern '\\bex:|hovoc:|\\bhov:|usageNote|usageExample|editorialNote' -Encoding UTF8; \"count: \" + $m.Count; $m | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber, $_.Line.Substring(0,[Math]::Min(140,$_.Line.Length)) } (execute)","$f = (Resolve-Path \"04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md\").Path; $t = [IO.File]::ReadAllText($f, [Text.UTF8Encoding]::new($false)); $n = [regex]::Matches($t, '(?<![A-Za-z0-9_])ex:').Count; $t2 = [regex]::Replace($t, '(?<![A-Za-z0-9_])ex:', 'hovoc:'); [IO.File]::WriteAllText($f, $t2, [Text.UTF8Encoding]::new($false)); \"replaced $n\"; ([regex]::Matches($t2, 'hovoc:')).Count (execute)","edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md","Select-String -LiteralPath \"02_Claude_Admin/Decisions_Log.md\" -Pattern '^\\| 2026-11-28' -Encoding UTF8 | ForEach-Object { $_.Line.Substring(0,[Math]::Min(220,$_.Line.Length)) }; Select-String -LiteralPath \"02_Claude_Admin/Decisions_Log.md\" -Pattern '^\\|' -Encoding UTF8 | Select-Object -First 3 | ForEach-Object { $_.Line.Substring(0,200) } (execute)","edit (edit): 02_Claude_Admin/Decisions_Log.md"]} -->
+[Timestamp: 2026/11/28 21:27:57]
+
+**user**: please redisplay tree as above but reflecting current state
+[Timestamp: 2026/11/28 21:29:01]
+
+**ai**: 
+
+```
+hovoc:LegalPerspectiveVocab  (skos:ConceptScheme)
+│  skos:prefLabel: "Legal Theory & Jurisprudence Perspective Vocabulary"@en
+│  rdf:type: skos:ConceptScheme
+│  membership: generated from PerspectiveType usesHarmCategory (none assigned yet)
+│
+└── hovoc:WelfareInterestCategory  (skos:Concept)      [v1: harm:WelfareInterestHarm]
+    │  skos:prefLabel: "Welfare & Interest-Based Harm (Counterfactual Setbacks)"@en
+    │  skos:altLabel: "Setback to Interests"@en, "Counterfactual Comparative Harm (CCH)"@en, "Welfare Harm"@en
+    │  skos:definition: "At the highest level, this domain defines harm objectively rather than subjectively. …"@en
+    │  skos:scopeNote: "Applies to objective setbacks across vital ongoing interests (health, property, privacy, liberty); …"@en
+    │  skos:note: "The dominant framework in modern jurisprudence and liberal political philosophy. …"@en
+    │  skos:example: "A secret betrayal or slander; posthumous or unperceived harm …"@en
+    │  skos:historyNote: "John Stuart Mill introduced the Harm Principle in On Liberty (1859), …"@en
+    │  skos:usageNote: (empty; settled, to be authored)
+    │  skos:usageExample: (empty; settled, to be authored)
+    │  skos:editorialNote: (empty; settled, to be authored)
+    │  dcterms:bibliographicCitation: "Mill, John Stuart. On Liberty (1859)."@en; "Feinberg, Joel. The Moral Limits of the Criminal Law, Vol. 1: Harm to Others (1984)."@en
+    │  skos:broader: hovoc:HarmCategory
+    │  skos:inScheme: hovoc:LegalPerspectiveVocab   (generated; not stored)
+    │
+    └── hovoc:PrivateTortiousCategory  (skos:Concept)  [v1: harm:PrivateTortiousHarm]
+        │  skos:prefLabel: "Private Harm (Tortious / Civil Injury)"@en
+        │  skos:altLabel: "Tortious Injury"@en, "Damnum Iniuria Datum (loss wrongfully caused)"@en, "Invasion of Legally Protected Interests"@en
+        │  skos:definition: "Harm inflicted by one private party upon another that entitles the injured party to a civil remedy, typically monetary damages or an injunction."@en
+        │  skos:note: "This spans physical bodily injury, property damage, and economic loss, requiring a causal link between a breach of duty and an actual setback."@en
+        │  skos:scopeNote: "Requires a breach of an objective legal duty plus a causal link to an actual setback; excludes non-normative economic or physical setbacks where no legal right was violated (Damnum Absque Injuria)."@en
+        │  skos:example: "Physical bodily injury, property damage, and economic loss (such as a car crash)."@en
+        │  skos:historyNote: "Oliver Wendell Holmes Jr., in The Common Law (1881), shifted tort liability away from subjective moral fault toward objective standards of foreseeability and external conduct that causes measurable harm to others. H.L.A. Hart & Tony Honoré, in Causation in the Law (1959), established the modern legal framework for determining when a person's actions are the legally responsible cause of a resulting private harm."@en
+        │  skos:usageNote: (empty; settled, to be authored)
+        │  skos:usageExample: (empty; settled, to be authored)
+        │  skos:editorialNote: (empty; settled, to be authored)
+        │  dcterms:bibliographicCitation: "Holmes, Oliver Wendell Jr. The Common Law (1881)."@en; "Hart, H.L.A., & Honoré, Tony. Causation in the Law (1959)."@en
+        │  skos:broader: hovoc:WelfareInterestCategory
+        │  skos:inScheme: hovoc:LegalPerspectiveVocab   (generated; not stored)
+        │
+        └── (no narrower categories in v1)
+```
+
+**Changes from the previous tree**
+- All category names use `hovoc:` (previously `ex:`).
+- `skos:usageNote`, `skos:usageExample` and `skos:editorialNote` are shown on each concept. They are empty because v1 has no values for them.
+- The root is shown as `hovoc:HarmCategory`, to match the draft model's naming.
+
+The legal scheme still has no assigned members, so this remains a sample branch from v1.
+[Timestamp: 2026/11/28 21:29:01]
+
+**user**: does the legal scheme actually only have two concepts or was this for example only
+[Timestamp: 2026/11/28 21:30:51]
+
+**ai**: It was an example. The legal scheme has no concepts assigned to it yet. The tree showed two categories to illustrate the structure.
+
+- **In the draft model:** `hovoc:LegalPerspectiveVocab` is defined as a planned `skos:ConceptScheme`. Its membership is generated from `usesHarmCategory`, and no category has been linked to it.
+- **In v1:** there is no legal scheme. v1 has no scheme for legal harm. It has categories that cite legal sources, such as Private Tortious, Public Criminal, Expectation and Reliance, Fiduciary Betrayal, Injuria Sine Damno, and Wrongful Death. Those citations do not decide membership.
+- **Why it's not decided:** the handoff says the earlier category partition was assigned from labels and council rosters, so it is not evidence. Membership will come from the seven-review matrix, which hasn't been built yet. The Legal review is the source for legal membership. It does not support an experiential category.
+
+So the legal scheme could end up with anywhere from none to most of the 31 categories. I can't say which until the matrix is confirmed.
+[Timestamp: 2026/11/28 21:30:51]
+
+**user**: is the matrix we are talking about the task of partitioning the 31 harm categories by discipline
+[Timestamp: 2026/11/28 21:32:14]
+
+**ai**: Yes, with one correction to the wording. The matrix is the output of the partition task, but its columns are the seven council reviews of PerspectiveStructure 0.01, not disciplines.
+
+- **Rows:** the 31 v1 harm categories, plus the root as a hub candidate. The root is not a member.
+- **Columns:** the seven reviews: Classical, Ethics, Legal, Logic, Physics, Sci-Fi and Cognitive.
+- **Cells:** each cell records whether a review contains that category as a direct match (same concept), a partial match (same mechanism, different framing), or no match. Each hit also records the review and section it came from.
+
+The steps are:
+1. One subagent per review reads it in full and extracts its harm-relevant concepts.
+2. Each extracted concept is matched to the 31 categories by definition, not by name.
+3. Concepts that match none of the 31 go into a separate list of candidate gaps.
+4. The matrix is shown to you before any link is proposed.
+5. Only after you confirm does anything get written as `usesHarmCategory`, and `skos:inScheme` is generated from it.
+
+The matrix does not yet assign anything to a discipline. Discipline and tradition are deferred (ledger item S21), so the legal scheme will come from the Legal column once it's built.
+[Timestamp: 2026/11/28 21:32:14]
