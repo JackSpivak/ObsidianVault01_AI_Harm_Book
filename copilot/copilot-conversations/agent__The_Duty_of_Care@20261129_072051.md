@@ -7,7 +7,7 @@ model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Duty of care"
-usage: '{"usedTokens":24160,"contextWindow":1048576,"updatedAt":1795962418126}'
+usage: '{"usedTokens":24346,"contextWindow":1048576,"updatedAt":1795962715227}'
 ---
 
 **user**: The Duty of Care
@@ -98,3 +98,17 @@ By bringing care into the scope of AI harm, you are shifting the book from a tec
 
 **ai**: *(Understood. I am holding all context and will remain silent until you explicitly release me from this instruction.)*
 [Timestamp: 2026/11/29 07:26:57]
+
+**user**: Who doesnt care? what do we think of them? what is different about them that we recognize but rarely articulate?  What is a sociopath and why do we fear them?  what is a narcissist and why do we fear them?  what is a monster and why do we fear them?  i think it is something inherently frightening about a lack of care.  or even worse an intentional lack of care - the willingness to do harm or to sit by and abide it.  to witness it without doing anything.  to turn our heads. to lack the courage to rise above our fear.
+
+something in thiis book is about the ability and even need to care
+[Timestamp: 2026/11/29 07:31:21]
+
+**ai**: *(Holding context. I am continuing to wait for your explicit release before responding.)*
+[Timestamp: 2026/11/29 07:31:21]
+
+**user**: something in this book is about courage and why it is needed?
+[Timestamp: 2026/11/29 07:31:54]
+
+**ai**: *(Holding context. Continuing to wait for your explicit release before responding.)*
+[Timestamp: 2026/11/29 07:31:54]
