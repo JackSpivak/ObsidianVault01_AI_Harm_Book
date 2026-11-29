@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":264827,"contextWindow":1000000,"updatedAt":1795934396147}'
+usage: '{"usedTokens":269553,"contextWindow":1000000,"updatedAt":1795935176630}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -1155,3 +1155,100 @@ v1 definition: harm to a person's reputation, privacy, personal autonomy or emot
 Then the links are held in the ledger until HD30 is complete, as for the others.
 <!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology"]} -->
 [Timestamp: 2026/11/28 23:39:43]
+
+**user**: what are the implication of confirming as partial or weak?  are we selecting an actual value of some strength value on usesHarmCategory
+[Timestamp: 2026/11/28 23:43:53]
+
+**ai**: No, nothing is stored as a strength value on `usesHarmCategory` yet. It is a plain membership link: a perspective uses a category, or it doesn't. The strength ("direct", "partial", "weak") exists only in the matrix and the ledger so far.
+
+That creates a gap. The handoff says membership is "multi-valued, … each with an evidence level", so the intent is to keep strength. But the 2026-11-28 log entry defines `usesHarmCategory` without one, so the design has not decided where the level goes.
+
+**What the choice would change**
+
+- **Binary membership, with no strength:** a partial or weak hit becomes a full member. Category 3 would then look as well supported as category 3's direct Legal hit, and the matrix's distinction would be lost in the scheme.
+- **Membership only when direct:** partial and weak hits are dropped. Schemes would be smaller, and the Ethics and Physics support for category 3 would disappear from the model.
+- **Membership plus a separate evidence record (my recommendation):** `usesHarmCategory` stays a binary link. Each link has an attached evidence record (review, section, level, quote, and who confirmed it). Strength is then queryable without being part of the membership itself, and `skos:inScheme` is still generated only from the link.
+
+**Note on the SKOS grades**
+`skos:exactMatch`, `closeMatch`, `narrowMatch`, `broadMatch` and `relatedMatch` already exist in the crosswalk note. They apply to matches between spokes and hubs, not to category membership. They should not be reused for evidence levels, or the two would be confused.
+
+**Implication for what's already confirmed**
+The category 27 and 30 confirmations recorded partial and weak levels in the ledger (HD31, HD32). Under the recommendation, those levels move into the evidence records when membership is written, and the link itself carries no level.
+
+**Decision needed:** should membership be binary, with evidence held in a separate record (my recommendation), or should the level sit on the link itself? I'll log whichever you choose before any link is written.
+[Timestamp: 2026/11/28 23:43:53]
+
+**user**: i think we can think of this as a preliminary pass.  our evidence is thin really for all.  we are only basing this assessment of usesHarmCategory on one contribution by each of a collection of fictitious "councils" staging a performance to identify gaps actually not to consider whether a definition is common accross several perspectives.  i am imagining that we will need broader perspective of the LLM on each of these decisions.  we can revise iteritively correct?
+[Timestamp: 2026/11/28 23:48:33]
+
+**ai**: Yes, that's the right way to treat it, and it changes how the matrix should be read.
+
+**What the current evidence is**
+- Each council review is one contribution from a simulated council, voiced by one model. The councils are not independent sources, so agreement between them is not corroboration. The crosswalk note already records this for the convergence count.
+- The reviews were written to test the structure, not to decide whether a definition is shared across perspectives. So a hit means "this review says something close to the definition", not "several traditions recognise this harm".
+- Under the evidence-record approach, every level we've recorded (direct, partial, weak) is a preliminary reading, not a finding.
+
+**How to proceed iteratively**
+1. **Label the whole partition as preliminary.** Every membership link gets a status of "preliminary pass", and the ledger says so. HD31 and HD32 will carry that label.
+2. **Add a broader check per category.** Ask several independent model runs, and where possible human experts, whether each definition is recognised in each domain, and record the answers as separate evidence. Each run uses the same definitions so results are comparable.
+3. **Test the definitions first.** HD30 applies here. If the definitions are unstable across runs, the membership check measures the wording, not the harm.
+4. **Revise and log.** Each change to a membership or a definition gets a dated entry, so the history shows how the partition moved.
+
+**What I'd suggest for now**
+- Hold category 3 at "preliminary, not confirmed" with the evidence as it stands, and log that status when you're ready.
+- Before the broader check, settle HD30, because its results decide which definitions the broader check tests.
+
+Do you want me to draft the broader-check prompt, so the same questions go to each run, and log the "preliminary pass" status in the ledger?
+[Timestamp: 2026/11/28 23:48:33]
+
+**user**: im sorry.  we are exactly making proposed assignments that are all inherently preliminary.  correct?
+[Timestamp: 2026/11/28 23:50:48]
+
+**ai**: Yes. Every assignment so far is a proposal, not a finding.
+
+- The matrix comes from simulated councils, each one contribution, voiced by one model. That is a proposal about where a definition might fit, not evidence that it fits.
+- The confirmations we've recorded (category 27, category 30, and the pending one for category 3) are the author's preliminary calls on that matrix. They are provisional by design.
+- Nothing is written to the vault as a link yet. HD30 blocks that until the definitions are vetted.
+
+So the working status for the whole partition is "preliminary proposal", and that's the label I'd use in the ledger.
+[Timestamp: 2026/11/28 23:50:48]
+
+**user**: yes.  can we revise the several assignments that we have made already and revise the log to read preliminary proposal so that they are consistant with our current determination
+[Timestamp: 2026/11/28 23:52:20]
+
+**ai**: I've revised the three ledger rows so they read as preliminary proposals:
+
+- **HD31 (category 27):** status is now "Preliminary proposal; write held". The description says these are the author's provisional calls, made from simulated council contributions by one model, so they are not independent evidence.
+- **HD32 (category 30):** the same change.
+- **HD33 (candidate gaps):** now "Preliminary proposal", described as a provisional call rather than a decision. The three gaps are still candidates, not categories.
+
+The Decisions_Log has no entries for these assignments, so nothing there needed changing. Category 3 was never logged, so it has no row to revise.
+
+The ledger wording now matches our current view. No links have been written, and HD30 still blocks any writes.
+<!-- copilot-message {"tools":["edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 23:52:20]
+
+**user**: did we decide category 3
+[Timestamp: 2026/11/28 23:52:54]
+
+**ai**: No. Category 3 was never decided, and nothing about it is in the ledger or the Decisions_Log.
+
+What happened is that I laid out the evidence and asked for your decision: confirm Legal (direct), confirm Ethics and Physics (partial), and mark Classical and Sci-Fi as weak or rejected. You didn't answer that. Your next message was about what the levels mean for `usesHarmCategory`, and then we moved to the preliminary-proposal framing.
+
+Your decision is still open. Under the revised framing, the choice would be recorded as a preliminary proposal. Do you want to make the call on category 3 now, or leave it for the next pass?
+[Timestamp: 2026/11/28 23:52:54]
+
+**user**: make the call
+[Timestamp: 2026/11/28 23:53:13]
+
+**ai**: I'll make the call and log it as a preliminary proposal, marked as mine rather than yours, since you asked me to decide.
+
+**Call for category 3 (Dignitary & Relational):** Legal, Ethics and Physics are proposed members. Classical and Sci-Fi are not.
+
+- **Legal** has the only direct hit, on reputational harm, so it is the strongest of the five.
+- **Ethics** and **Physics** are partial but cover the privacy and autonomy core of the definition.
+- **Classical** (a one-line failure-mode mention) and **Sci-Fi** (a weak legibility point) don't show the harm itself.
+
+I'm logging it now.
+<!-- copilot-message {"tools":["edit (edit): 04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/11/28 23:53:13]
