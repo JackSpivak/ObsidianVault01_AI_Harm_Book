@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":78555,"contextWindow":1000000,"updatedAt":1795924114788}'
+usage: '{"usedTokens":93750,"contextWindow":1000000,"updatedAt":1795925025448}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -126,3 +126,41 @@ Please retry in 54.103225131s.
 Your earlier request was "Build SKOS vocab structure." That is not in the handoff's next steps. Do you want me to continue with that, or with one of the items above?
 <!-- copilot-message {"tools":["read (read): 03_The Writer's Room/Handoff - Harm Ontology.md"]} -->
 [Timestamp: 2026/11/28 20:48:24]
+
+**user**: please reread updated handoff
+[Timestamp: 2026/11/28 21:03:37]
+
+**ai**: I reread the handoff. It was updated 2026-11-28 and its focus has changed. The earlier summary I gave you was out of date.
+
+**Current focus (2026-11-28): perspective vocabulary, membership and the category partition**
+
+Logged in [[Decisions_Log]] on 2026-11-28:
+- Object property names must show their direction. The perspective-to-category link is `PerspectiveType usesHarmCategory PerspectivalHarmCategory`, replacing `usesCategory` and `hasCategory`.
+- `usesHarmCategory` is the only stored membership record. `skos:inScheme` is generated from it and never hand-edited. A SPARQL-based SHACL check fails on stale or orphan memberships. The check reports; rebuilding repairs.
+- The category class is `PerspectivalHarmCategory`, corrected from `PerspectiveHarmCategory`.
+- `assessedFromPerspective` links each assessment to its perspective specification. `enablesAssessment` is dropped. Procedure ownership uses `issuedBy`, `hasEnforcementAuthority` and optional `adoptedBy`. The placement test (S28) is adopted.
+
+Not decided:
+- `hasHarmCategory` as an alias, and an `owl:inverseOf` for the reverse direction.
+- Per-scheme wording. A concept carries one `skos:prefLabel` per language, so a category that two councils see differently needs a shared concept with per-perspective notes, or a hub with spokes.
+- `heldBy` (S15), `usedBy` vs `practisedIn` (S16), S21, S22 and S25. Discipline and tradition are deferred, but S15 and the `practisedIn` option depend on them.
+- The membership generator and check are designed (design note sections 9 and 10) but not built or tested.
+
+**Next task: restart step 3, partition the 31 v1 harm categories (multi-membership)**
+
+- The earlier partition was assigned from labels and council rosters, so it is not evidence. Do not reuse it, except that the experiential row was checked against the Classical review. The Legal review does not support an experiential category.
+- Membership is multi-valued. Each council scheme records an evidence level, and cross-scheme recognition is the point.
+- Method:
+  1. One subagent per review (seven reviews of PerspectiveStructure 0.01), each reading its review in full and returning concept extractions. Each prompt must include the 31 categories with definitions, the match levels and the return format.
+  2. Match by definition, not name. Levels: direct, partial, none. Record the review and section for each hit.
+  3. Reverse check: harm-relevant concepts that match none of the 31 go into a separate list of candidate gaps.
+  4. Build a 31 × 7 matrix, with the root as a hub candidate, not a member. Show it to you before proposing any link.
+  5. Propose `usesHarmCategory` links one at a time. Write them, and generate `skos:inScheme`, only after you confirm.
+- Known points: `OpportunityCostChoiceCategory` may have no home, since there is no economic council. `PsychologicalEmotionalTraumaCategory` and `AlgorithmicAlignmentCategory` have weak label matches.
+- Afterwards, rerun the gap analysis skill with all three inputs stated: the Ethics Council review, the Anthropic S1 risk-factors excerpt, and the v0.03.01 Draft Model.
+
+**Open housekeeping:** two index files (`_Harm Ontology v0.03.1 Master Index.md` and `_Harm Ontology v0.03.1 Bookmark Index.md`) still use the old spelling in their filenames. You are to rename them in Obsidian, and then the alias text needs updating. The saved tree in the model note is still out of date.
+
+**Where this leaves the SKOS question:** the vocabulary layer is now defined by `usesHarmCategory` and generated `skos:inScheme`, so the SKOS structure should be built from that membership record. Do you want me to start the category partition (the first step is to launch the review extractions), or pick up something else?
+<!-- copilot-message {"tools":["read (read): 03_The Writer's Room/Handoff - Harm Ontology.md"]} -->
+[Timestamp: 2026/11/28 21:03:37]

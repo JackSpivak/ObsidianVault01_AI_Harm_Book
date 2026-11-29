@@ -4,9 +4,9 @@ status: developing
 tags: [handoff, ontology/harm]
 aliases: [Harm Ontology Handoff]
 created: 2026-11-15
-updated: 2026-11-25
+updated: 2026-11-28
 workstream: Harm Ontology
-latest_session: "[[2026-11-25 Nonce Test Session]]"
+latest_session: "[[2026-11-28 Harm Ontology Membership and Vocabulary Session]]"
 ---
 
 # Handoff — Harm Ontology
@@ -22,6 +22,36 @@ latest_session: "[[2026-11-25 Nonce Test Session]]"
   - **toy case run three times** (run 3: 42 of 42 checks pass; findings 1, 5, 6, 7 addressed in the test)
 - **Migration Phase 0** is partly done: the v1 `.ttl` is repaired and validated, and the tooling is ready.
 - **Nothing is adopted.** Variant B can't be adopted until the non-expert test passes.
+
+## Current focus (2026-11-28): perspective vocabulary, membership and the category partition
+Session record: [[2026-11-28 Harm Ontology Membership and Vocabulary Session]]. Model: [[Harm Ontology v0.03.01 Draft Model]]. Design note: [[Design Note - Perspectives, Disciplines, Traditions and Agency (open)]]. Folder: `04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/`. Version spelling is **v0.03.01** (padded) throughout; the v3 series ("v3.1" in the ledger and skeleton) is a separate numbering.
+
+**Logged 2026-11-28 ([[Decisions_Log]]):**
+- Object property names must show their direction. `PerspectiveType usesHarmCategory PerspectivalHarmCategory` is the perspective-to-category link. It replaces `usesCategory` and `hasCategory`.
+- Single membership record: `usesHarmCategory` is the only stored membership. `skos:inScheme` is generated from it, never hand-edited. A SHACL check (SPARQL-based) fails validation on any mismatch: stale or orphan. The check reports; rebuilding repairs.
+- Category class is `PerspectivalHarmCategory` (corrected from `PerspectiveHarmCategory`).
+- `assessedFromPerspective` links every assessment to its perspective specification; `enablesAssessment` dropped; procedure ownership (`issuedBy`, `hasEnforcementAuthority`, optional `adoptedBy`); placement test (S28).
+
+**Not decided:**
+- `hasHarmCategory` as an alias; an `owl:inverseOf` for the reverse direction.
+- Per-scheme wording: one concept carries one `skos:prefLabel` per language, so a category seen differently by two councils needs a shared concept with per-perspective notes, or a hub with spokes.
+- `heldBy` (S15), `usedBy` vs `practisedIn` (S16), S21, S22, S25. Domains and ranges of `heldBy` conflict across the skeleton; the design note section 6 lists them. Discipline and tradition are deferred, but **S15 and the `practisedIn` option of S16 depend on them**; agency (individual and collective) feeds S15.
+- Build and test of the membership generator and check: designed (design note sections 9 and 10), not built, not tested.
+
+**Next task: restart step 3, partition the 31 v1 harm categories (multi-membership).**
+- The earlier partition was assigned from category labels and council rosters. **It is not evidence.** Do not reuse it as a starting point, except that the experiential row was checked against the Classical review (`effectOnHolder`, criterion of truth); the Legal review does not support an experiential category.
+- Membership is multi-valued: a category may sit in several council schemes, each with an evidence level. Cross-scheme recognition is the point of the exercise.
+- **Read first, in full:** this handoff; [[Decisions_Log]] (2026-11-28 entries); [[Design Note - Perspectives, Disciplines, Traditions and Agency (open)]]; [[Harm Ontology v0.03.01 Draft Model]] (including the imported v1 categories table); [[Claude_philosophers]] (council rosters); and the seven reviews of PerspectiveStructure 0.01 (Classical, Ethics, Legal, Logic, Physics, Sci-Fi, Cognitive), each in full, not sampled.
+- **Method:**
+  1. One subagent per review, each reading its review in full and returning a short extraction: every harm-relevant concept, its name in that review, a one-line definition, and the section or row it comes from. Subagents start with fresh context, so each prompt must include the 31 category names with their definitions, the match levels, and the return format.
+  2. Match by definition, not by name. Levels: **direct** (same concept), **partial** (same mechanism, different framing), **none**. Record the review and section for each hit.
+  3. Reverse check: any harm-relevant concept in a review that matches none of the 31 is a candidate gap. Return these separately.
+  4. Build a 31 × 7 matrix (plus the root as a hub candidate, not a member). Show it to the author before proposing any link.
+  5. Propose `usesHarmCategory` links one by one. Only write them, and generate `skos:inScheme`, after the author confirms.
+- **Known points for the matrix:** `OpportunityCostChoiceCategory` may have no home (no economic council); `PsychologicalEmotionalTraumaCategory` and `AlgorithmicAlignmentCategory` have weak label matches; the experiential category may appear in the Classical review under the holder-facing `effectOnHolder`, which is a partial match only.
+- **Then, only after the matrix is confirmed:** run the gap analysis skill again (Input A Ethics Council, Input B the Anthropic S1 risk-factors excerpt, Input C Harm Ontology v0.03.01 Draft Model), stating all three inputs explicitly. The skill carries no context between runs.
+
+**Open items to track:** rename check. The folder and model file are `v0.03.01`. Two index files (`_Harm Ontology v0.03.1 Master Index.md` and `_Harm Ontology v0.03.1 Bookmark Index.md`) still carry the old spelling in their filenames: the author renames them in Obsidian, then the alias text and any plain-text mentions need updating (not yet done). The saved tree in the model note is still out of date as to the bearer, functional harm and emergent-whole decisions; replacing it awaits author confirmation.
 
 ## Current focus (2026-11-25): common schema, determinations and DUL alignment
 Session record: [[2026-11-24 Harm Ontology Common Schema and DUL Alignment Session]] (session ran 2026-11-24 to 2026-11-25 02:30).
