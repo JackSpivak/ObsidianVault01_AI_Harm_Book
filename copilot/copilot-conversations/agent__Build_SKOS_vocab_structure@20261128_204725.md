@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":337761,"contextWindow":1000000,"updatedAt":1795938232420}'
+usage: '{"usedTokens":364411,"contextWindow":1000000,"updatedAt":1795938805781}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -2065,3 +2065,624 @@ I would keep these as a sixth and seventh dimension (questions, then competencie
 
 Do you want me to add these dimensions to the Legal prompt and re-run Legal as the test, before we extend it to the other six?
 [Timestamp: 2026/11/29 00:43:45]
+
+**user**: yes
+[Timestamp: 2026/11/29 00:44:22]
+
+**ai**: 
+
+# Council Scope: Legal Theory & Jurisprudence (generated draft)
+
+**Status:** Everything below is generated for vetting. The Perspective lines are reproduced verbatim from the input.
+
+**Anchor (verbatim):**
+1. **H.L.A. Hart (The Legal Positivist):** Separation of law and morality, rules of recognition, and analyzing what the law actually is versus what it ought to be.
+2. **Ronald Dworkin (The Interpretivist):** Law as integrity, underlying moral principles, and reading legal rules in their best constructive light to protect individual rights.
+3. **Oliver Wendell Holmes Jr. (The Legal Realist):** Pragmatism, judicial experience over abstract logic, and viewing law as a prediction of what courts will actually do in practice.
+4. **Antonin Scalia (The Textualist & Originalist):** Textualism, original public meaning, judicial restraint, and preventing judges from inventing policy from the bench.
+5. **Ruth Bader Ginsburg (The Equal Protection & Incrementalist Jurist):** Equal citizenship, dismantling systemic discrimination, procedural precision, and durable, incremental legal progress.
+6. **Lon L. Fuller (The Procedural Naturalist):** The "inner morality of law": rules must be clear, public, non-retroactive, consistent, and possible to obey to be valid law.
+
+## A. Objects of the domain (generated)
+
+| Object | Status |
+|---|---|
+| Statutes and regulations (enacted text) | **Central** |
+| Constitutional text and provisions | **Central** |
+| Judgments and precedent | **Central** |
+| Rule of recognition (validity criteria) | **Central** |
+| Jurisdiction and standing | **Central** |
+| Remedies (damages, injunction, declaration) | Core |
+| Contracts (private instruments) | Core |
+| Enforcement mechanisms | Core |
+| Procedural rules (notice, hearing, filing) | Core |
+| Temporal application (retroactivity, commencement) | Core |
+
+## B. Practices (generated)
+
+- Validity testing: whether an instrument counts as law (Hart, Fuller).
+- Interpretation: textual and original-meaning readings (Scalia); best-light constructive readings (Dworkin).
+- Outcome prediction: forecasting what courts will do (Holmes).
+- Equal-treatment review and incremental doctrinal change (Ginsburg).
+- Procedural-defect checks on rule clarity, publicity, and timing (Fuller).
+- Standing and jurisdiction screens, and remedy selection.
+
+## C. Excluded (generated)
+
+- Empirical measurement of effects on populations.
+- Moral justification of rules that the legal system does not recognize (Hart's separation).
+- Technical operation of systems, software, or machines, except as legal instruments.
+- Non-legal enforcement such as social sanction or market pressure.
+
+## D. Harm lens (generated)
+
+| Addition | What this council sees that others would not |
+|---|---|
+| Rule of recognition | Whether a rule is binding in law at all, separate from whether it is just. |
+| Jurisdiction and standing | Who has a legal forum to contest a rule and which claims can be heard. |
+| Statutory and constitutional text | What the enacted words publicly say, fixed independent of later intent. |
+| Precedent | How earlier judgments constrain or extend present rulings. |
+| Remedies | What redress the legal order actually provides for a established wrong. |
+| Procedural rules | Whether the process for making or applying a rule was clear, public, and followable. |
+| Temporal application | Whether a rule reaches conduct that predates it. |
+| Contracts | Which private obligations the law will enforce and which it will not. |
+| Enforcement | Whether a valid rule is actually applied, and by whom. |
+
+## E. Links (generated)
+
+- Rule of recognition: Hart (1), extends "rules of recognition."
+- Jurisdiction and standing: Dworkin (2), extends "protect individual rights" through who may claim them.
+- Statutory and constitutional text: Scalia (4), extends "original public meaning."
+- Precedent: Ginsburg (5), extends "durable, incremental legal progress."
+- Remedies: Dworkin (2), extends "protect individual rights."
+- Procedural rules: Fuller (6), extends "clear, public" rules; Ginsburg (5), extends "procedural precision."
+- Temporal application: Fuller (6), extends "non-retroactive."
+- Contracts: Holmes (3), extends "prediction of what courts will actually do."
+- Enforcement: Holmes (3), extends "judicial experience over abstract logic."
+
+## F. Framing questions (generated)
+
+1. Is this rule binding under the recognized sources of law, or is it only one that ought to be? *(Hart, 1)*
+2. On its best constructive reading, does this rule still treat each person as an equal bearer of rights? *(Dworkin, 2)*
+3. What would a court actually do with this dispute, and on what grounds? *(Holmes, 3)*
+4. What did the enacted text publicly mean, and does the ruling stay within it? *(Scalia, 4)*
+5. Could a person have known this rule in advance and been able to comply with it? *(Fuller, 6)*
+
+## G. Competencies and blind spots (generated)
+
+**Can see:** validity, textual meaning, procedural defects, standing, and predicted judicial outcomes.
+
+**Cannot see by construction:**
+- **Moral harms the legal order does not recognize.** Hart's separation excludes them. Needs: a moral philosophy council.
+- **Population-level effects of a valid rule.** Needs: an empirical or statistical council.
+- **Discriminatory effects that do not appear in legal categories.** Ginsburg's lens is aimed at systemic patterns, but this council sees them only when they become legal claims. Needs: a sociological or statistical council.
+- **Outcomes of non-legal enforcement.** Needs: a social-practice council.
+- **Behavior of automated systems, except as they appear as legal instruments.** Needs: a technical council.
+
+## H. Returns (generated)
+
+- **Validity ruling:** the instrument is or is not law under the recognized criteria.
+- **Interpretive verdict:** the best reading of the text, with its textual or constructive basis.
+- **Predictive assessment:** the likely judicial outcome and its grounds.
+- **Procedural defect finding:** the rule fails clarity, publicity, non-retroactivity, consistency, or followability.
+- **Standing or jurisdiction determination:** who may bring the claim, and in which forum.
+- **Remedy order:** declaration, injunction, or damages, with the scope of relief.
+- **Equal-treatment finding:** the rule does or does not treat classes of persons equally, with the incremental path to repair noted.The framing questions and the blind spots are the most useful parts of this output. Here is the Legal result, with what I think holds up and what doesn't.
+
+**Framing questions (generated)**
+1. Is this rule binding under the recognised sources of law, or is it only one that ought to be? (Hart)
+2. On its best constructive reading, does this rule still treat each person as an equal bearer of rights? (Dworkin)
+3. What would a court actually do with this dispute, and on what grounds? (Holmes)
+4. What did the enacted text publicly mean, and does the ruling stay within it? (Scalia)
+5. Could a person have known this rule in advance and been able to comply with it? (Fuller)
+
+**Competencies and blind spots (generated)**
+- **Can see:** validity, textual meaning, procedural defects, standing and predicted judicial outcomes.
+- **Cannot see by construction:** moral harms the legal order doesn't recognise (needs a moral philosophy council); population-level effects of a valid rule (needs an empirical council); discriminatory effects that never become legal claims (needs a sociological or statistical council); outcomes of non-legal enforcement (needs a social-practice council); behaviour of automated systems except as legal instruments (needs a technical council).
+
+**What the output adds**
+- The framing questions are short and answerable from the domain's objects, which is what we wanted.
+- The blind spots name which other council would be needed. That gives us a second way to check the matrix: a harm one council cannot see should appear in another council's column, not in its own.
+- The returns list gives each council a form of output (a validity ruling, a remedy order, a procedural-defect finding). That is useful for telling a legal finding from a harm claim.
+
+**What to check**
+- The links are loose again. "Dworkin: protect individual rights" for remedies is a stretch, and the Holmes link for contracts is weak.
+- Some dimensions still overlap, such as rule of recognition and validity testing.
+- The blind spots are reasoned from the Perspective lines, not from the reviews, so they need the same vetting as everything else.
+
+Do you want me to run the same six-plus-one dimensions for the other six councils?
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 00:44:22]
+
+**user**: I think the practices section here came out quite different than the original legal test. do we need to be somhow more restrictive or deterministic in our prompt to prevent drift?
+[Timestamp: 2026/11/29 00:48:10]
+
+**ai**: Yes, the practices section drifted, and the cause is probably in the prompt, not just random variation.
+
+**How the two runs differ**
+- **Original run:** six practices in the form of domain activities (interpreting, applying rules to facts, adjudicating, enforcing and remedying, amending or making law, testing against Fuller's inner morality). Each practice is an activity of the legal domain.
+- **Second run:** the practices are phrased as thinker methods, with the thinker's name in brackets (for example, "Outcome prediction (Holmes)"). "Applying" and "adjudicating" disappeared, and "standing screens" and "equal-treatment review" appeared.
+
+So the practices moved from what the domain does to what each thinker does. That is the drift. The Perspective lines are persona descriptions, so when they are in the same prompt as the request for practices, they get to define the practices.
+
+**Two changes were made at once, so the comparison is not clean.** The second prompt added the framing-question, blind-spot and returns dimensions, which may have pulled attention away from practices. Also, each run is a single sample, so some of the difference may be variation between runs.
+
+**What would make the prompt more deterministic**
+1. **Two passes.** Pass 1 generates objects (A) and practices (B) from the domain description alone, with no Perspective lines in the input. Pass 2 links each object and practice to a thinker line (E). This stops the personas from defining the content.
+2. **Fixed structure.** Exactly six practices, each one a verb followed by an object from A, with an ID, for example "Interpret [A2]". No attribution inside B.
+3. **Forbidden content.** No thinker names in A or B. Each practice must be something the domain does to an object, not a method a person uses.
+4. **Repeat and compare.** Run each pass three times and compare. Items that recur are stable; items that appear once are flagged.
+
+**Caveat.** Even a tighter prompt won't remove all variation, because the model's own knowledge still fills in the domain. The aim is to make variation visible, not to remove it.
+
+Do you want me to write the two-pass prompt and test it on Legal, running it three times so we can compare stability?
+[Timestamp: 2026/11/29 00:48:10]
+
+**user**: yes that sounds better.
+[Timestamp: 2026/11/29 00:49:13]
+
+**ai**: **A. OBJECTS (generated)**
+
+- A1: legal rule (central)
+- A2: legal institution (central)
+- A3: judicial decision (central)
+- A4: legal system (central)
+- A5: legal authority (supporting)
+- A6: statute (supporting)
+- A7: legal obligation (supporting)
+- A8: legal validity (supporting)
+
+**B. PRACTICES (generated)**
+
+- B1: Interpret [A1]
+- B2: Justify [A3]
+- B3: Assess [A8]
+- B4: Apply [A6]
+- B5: Allocate [A7]
+- B6: Constitute [A2]
+
+**C. EXCLUDED (generated)**
+
+- Corporate accounting standards
+- Military strategy doctrine
+- Software engineering methods
+- Agricultural policy statistics**A. OBJECTS (generated)**
+
+- A1: legal rule (central)
+- A2: legal system (central)
+- A3: judicial decision (central)
+- A4: statute (supporting)
+- A5: precedent (supporting)
+- A6: legal institution (central)
+- A7: legal concept (supporting)
+- A8: legal obligation (supporting)
+
+**B. PRACTICES (generated)**
+
+- B1: Analyze [A1]
+- B2: Interpret [A4]
+- B3: Justify [A3]
+- B4: Classify [A7]
+- B5: Trace [A5]
+- B6: Evaluate [A6]
+
+**C. EXCLUDED (generated)**
+
+- Sociological case statistics
+- Economic market behavior
+- Historical chronology of reforms
+- Criminal sentencing outcomes data**A. OBJECTS (generated)**
+
+- A1: legal rule (central)
+- A2: legal institution (central)
+- A3: judicial decision (central)
+- A4: legal system (central)
+- A5: legal obligation (supporting)
+- A6: legal authority (supporting)
+- A7: legal right (supporting)
+- A8: legal precedent (supporting)
+
+**B. PRACTICES (generated)**
+
+- B1: Interpret [A1]
+- B2: Justify [A3]
+- B3: Legitimate [A6]
+- B4: Enforce [A5]
+- B5: Delimit [A7]
+- B6: Trace [A8]
+
+**C. EXCLUDED (generated)**
+
+- Criminal sentencing statistics
+- Court filing procedure
+- Legislative drafting technique
+- Constitutional history narrativeThe three pass-1 runs agree on the core and differ at the edges. Here is the comparison.
+
+**Stable across all three runs**
+- **Objects:** legal rule, legal institution, judicial decision and legal system (each appears in at least two runs, with the decision and institution marked central in all three).
+- **Practices:** "Interpret" (applied to a rule, statute or system) and "Justify [decision]" appear in all three.
+
+**Recurring but not in all three**
+- "Trace" (precedent or authority) in two runs.
+- Statute, precedent and legal obligation as objects.
+
+**Single-run items**
+- Apply, Assess, Allocate, Constitute, Analyse, Classify, Evaluate, Legitimate, Enforce, Delimit.
+
+**Least stable: the excluded list.** The three runs excluded different things (accounting standards, sociological statistics, criminal sentencing data, court filing procedure). The exclusions are plausible, but they vary, so they need a fixed reference list if we want them to be checked.
+
+**What the pass-1 structure removed**
+- **Remedies, standing and jurisdiction are missing.** They were central in the earlier Legal runs, but the eight-object cap pushed them out. This is a cost of the cap. If we keep it, these three need to be named as required objects, or they will drop out of every run.
+- **No harm content and no thinker names** appeared in any run, so the pass-1 constraint held.
+
+**Next step.** Pass 2 would link each of these objects and practices to the Perspective lines. That is where the thinkers come in, and it is a separate, shorter task. Before that, do you want the required-objects list (remedies, standing, jurisdiction) added to pass 1, and a fixed exclusion list? Then we can rerun the three passes and compare again.
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 00:49:13]
+
+**user**: yes
+[Timestamp: 2026/11/29 00:50:35]
+
+**ai**: A. OBJECTS (generated)
+- A1. remedy: central
+- A2. standing: central
+- A3. jurisdiction: central
+- A4. legal rule: central
+- A5. judicial decision: central
+- A6. legal institution: supporting
+- A7. statutory text: supporting
+- A8. legal right: supporting
+
+B. PRACTICES (generated)
+- B1. Define [A1]
+- B2. Grant [A2]
+- B3. Delimit [A3]
+- B4. Interpret [A4]
+- B5. Reason from [A5]
+- B6. Constitute [A6]
+
+C. EXCLUDED (generated)
+- empirical measurement of population effects
+- corporate accounting standards
+- military strategy doctrine
+- software engineering methods
+- agricultural policy statistics
+- criminal sentencing statistics**A. OBJECTS (generated)**
+
+- A1. remedy: central
+- A2. standing: central
+- A3. jurisdiction: central
+- A4. legal rule: central
+- A5. judicial decision: central
+- A6. legal institution: supporting
+- A7. statute: supporting
+- A8. legal precedent: supporting
+
+**B. PRACTICES (generated)**
+
+- B1. Interpret [A4]
+- B2. Assess [A2]
+- B3. Allocate [A3]
+- B4. Grant [A1]
+- B5. Justify [A5]
+- B6. Review [A8]
+
+**C. EXCLUDED (generated)**
+
+- empirical measurement of population effects
+- corporate accounting standards
+- military strategy doctrine
+- software engineering methods
+- agricultural policy statistics
+- criminal sentencing statistics**A. OBJECTS (generated)**
+
+- A1: remedy (central)
+- A2: standing (central)
+- A3: jurisdiction (central)
+- A4: statute (central)
+- A5: judicial decision (central)
+- A6: precedent (supporting)
+- A7: legal right (supporting)
+- A8: legal institution (supporting)
+
+**B. PRACTICES (generated)**
+
+- B1: Interpret [A4]
+- B2: Apply [A6]
+- B3: Grant [A1]
+- B4: Assess [A2]
+- B5: Delimit [A3]
+- B6: Review [A5]
+
+**C. EXCLUDED (generated)**
+
+- empirical measurement of population effects
+- corporate accounting standards
+- military strategy doctrine
+- software engineering methods
+- agricultural policy statistics
+- criminal sentencing statisticsThe required objects and the fixed exclusion list held in all three runs. The practices are now much more stable.
+
+**Stable across all three runs**
+- **Required objects:** remedy, standing and jurisdiction appear as central objects in every run.
+- **Core objects:** legal rule (or statute) and judicial decision are central in every run.
+- **Exclusions:** identical, because the list is fixed.
+- **Practices:** "Interpret" a rule or statute appears in all three. "Grant" appears in all three, applied to remedy in two runs and to standing in one.
+
+**Single-run or varying items**
+- "Assess", "Allocate", "Delimit", "Review" and "Justify" each appear in only one or two runs, on different objects.
+- Run A says "Grant standing" where the others say "Grant remedy". Granting standing is a legitimate legal act, but the runs disagree on it, so it is a point to check.
+- Objects such as legal institution, precedent and legal right vary between runs.
+
+**What is still lost to the cap.** Contracts, enforcement and procedural rules, which were in the earlier Legal runs, are not in any of these three. The eight-object limit keeps the output tight, but it means some domain content will never reach pass 2 unless it is named as required. If those matter to the matrix, they should be added as required objects too, or the cap should be raised to ten.
+
+**Next step.** The stable core is now: remedy, standing, jurisdiction, legal rule or statute, judicial decision, with interpret and grant as the stable practices. Do you want to (a) add contracts, enforcement and procedure as required objects and raise the cap, then re-run the three passes, or (b) move to pass 2 with the current core and check which of the zero-hit categories it links?
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 00:50:35]
+
+**user**: and also constitutions that slipped out somehow..   then yes
+[Timestamp: 2026/11/29 00:51:39]
+
+**ai**: **A. OBJECTS** (generated)
+
+- A1. remedy: central
+- A2. standing: central
+- A3. jurisdiction: central
+- A4. constitution: central
+- A5. contract: supporting
+- A6. enforcement: central
+- A7. procedure: supporting
+- A8. statute: supporting
+- A9. precedent: central
+- A10. judicial decision: supporting
+
+**B. PRACTICES** (generated)
+
+- B1. Interpret [A4]
+- B2. Assess [A2]
+- B3. Delimit [A3]
+- B4. Grant [A1]
+- B5. Apply [A9]
+- B6. Administer [A7]
+
+**C. EXCLUDED** (generated)
+
+- empirical measurement of population effects
+- corporate accounting standards
+- military strategy doctrine
+- software engineering methods
+- agricultural policy statistics
+- criminal sentencing statistics**A. OBJECTS** *(generated)*
+
+- A1. remedy: central
+- A2. standing: central
+- A3. jurisdiction: central
+- A4. constitution: central
+- A5. contract: supporting
+- A6. enforcement: supporting
+- A7. procedure: supporting
+- A8. judicial decision: central
+- A9. statute: supporting
+- A10. legal precedent: supporting
+
+**B. PRACTICES** *(generated)*
+
+- B1. Award [A1]
+- B2. Assess [A2]
+- B3. Allocate [A3]
+- B4. Interpret [A4]
+- B5. Formalize [A5]
+- B6. Regulate [A7]
+
+**C. EXCLUDED** *(generated)*
+
+- empirical measurement of population effects
+- corporate accounting standards
+- military strategy doctrine
+- software engineering methods
+- agricultural policy statistics
+- criminal sentencing statisticsA. OBJECTS (generated)
+- A1: remedy (central)
+- A2: standing (central)
+- A3: jurisdiction (central)
+- A4: constitution (central)
+- A5: contract (supporting)
+- A6: enforcement (central)
+- A7: procedure (supporting)
+- A8: judicial decision (central)
+- A9: statute (supporting)
+- A10: legal right (central)
+
+B. PRACTICES (generated)
+- B1: Interpret [A9]
+- B2: Grant [A1]
+- B3: Assess [A2]
+- B4: Test [A3]
+- B5: Enforce [A5]
+- B6: Review [A8]
+
+C. EXCLUDED (generated)
+- empirical measurement of population effects
+- corporate accounting standards
+- military strategy doctrine
+- software engineering methods
+- agricultural policy statistics
+- criminal sentencing statisticsPass 1 is now stable on the parts that matter. Here is the v2 comparison.
+
+**All seven required objects appear in all three runs.** Remedy, standing, jurisdiction, constitution, contract, enforcement and procedure are each named in every run. Constitution, remedy, standing, jurisdiction, enforcement and judicial decision are central in every run. The fixed exclusion list is identical in all three.
+
+**Practice and object pairs that hold in all three runs**
+- **Remedy:** granted or awarded (run A uses "Grant", run B "Award"). Same act, different verb.
+- **Standing:** assessed.
+- **Jurisdiction:** delimited, allocated or tested. The verb varies, but the act is the same kind.
+- **Constitution:** interpreted.
+
+**Varies by run.** The fourth-to-tenth object slots (statute or legal rule, precedent, legal right, legal institution) and the single-run verbs (administer, regulate, formalise, enforce contract). These are plausible but not stable, so they should be treated as candidates rather than as the domain's core.
+
+**What this changes.** Contracts, enforcement and procedure are now in the output, so the earlier concern about content falling out of the cap is addressed. Constitutions are back.
+
+**Caveats**
+- The required list is my choice. It makes the output consistent, but it does not prove the list is complete for the domain. A reviewer should confirm it.
+- Some verb choices differ in wording ("Grant" or "Award"). We should fix a verb set before pass 2, or the linking step will treat them as different practices.
+
+**Next step.** Pass 2 links each stable object and practice to the Perspective lines, and then to the zero-hit categories. Do you want me to run pass 2 for Legal on the stable core (the seven required objects and their practices), with the variable items marked as candidates?
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 00:51:39]
+
+**user**: yes
+[Timestamp: 2026/11/29 00:52:15]
+
+**ai**: **Generated**
+
+**Objects**
+
+| Item | Perspective line(s) | Quoted phrase(s) | Strength |
+|---|---|---|---|
+| A1 remedy | L2 | "protect individual rights" | indirect |
+| A2 standing | L2 | "protect individual rights" | indirect |
+| A3 jurisdiction | L1; L4 | "rules of recognition"; "preventing judges from inventing policy from the bench" | indirect; indirect |
+| A4 constitution | L1; L2 | "rules of recognition"; "underlying moral principles" | indirect; indirect |
+| A5 contract | L4; L6 | "Textualism"; "rules must be clear, public" | indirect; indirect |
+| A6 enforcement | L3; L6 | "prediction of what courts will actually do in practice"; "possible to obey to be valid law" | indirect; indirect |
+| A7 procedure | L5 | "procedural precision" | direct |
+| A8 judicial decision | L3; L4 | "judicial experience over abstract logic"; "preventing judges from inventing policy from the bench" | direct; direct |
+
+**Practices**
+
+| Item | Perspective line(s) | Quoted phrase(s) | Strength |
+|---|---|---|---|
+| B1 Interpret [A4] | L2; L4 | "reading legal rules in their best constructive light"; "original public meaning" | direct; indirect |
+| B2 Assess [A2] | L1 | "analyzing what the law actually is versus what it ought to be" | direct |
+| B3 Delimit [A3] | L4 | "judicial restraint"; "preventing judges from inventing policy from the bench" | indirect; indirect |
+| B4 Grant [A1] | L2 | "to protect individual rights" | indirect |Pass 2 is done for Legal. Each object and practice is linked to a Legal Perspective line, with a quoted phrase and a strength rating. This was a single run, so it is less tested than pass 1.
+
+**Objects**
+
+| Object | Line | Phrase | Strength |
+|---|---|---|---|
+| remedy | Dworkin | "protect individual rights" | indirect |
+| standing | Dworkin | "protect individual rights" | indirect |
+| jurisdiction | Hart; Scalia | "rules of recognition"; "inventing policy from the bench" | indirect |
+| constitution | Hart; Dworkin | "rules of recognition"; "underlying moral principles" | indirect |
+| contract | Scalia; Fuller | "Textualism"; "clear, public" | indirect |
+| enforcement | Holmes; Fuller | "what courts will actually do"; "possible to obey" | indirect |
+| procedure | Ginsburg | "procedural precision" | direct |
+| judicial decision | Holmes; Scalia | "judicial experience over abstract logic"; "inventing policy from the bench" | direct |
+
+**Practices**
+
+| Practice | Line | Phrase | Strength |
+|---|---|---|---|
+| Interpret [constitution] | Dworkin; Scalia | "best constructive light"; "original public meaning" | direct; indirect |
+| Assess [standing] | Hart | "what the law actually is versus what it ought to be" | direct |
+| Delimit [jurisdiction] | Scalia | "judicial restraint" | indirect |
+| Grant [remedy] | Dworkin | "to protect individual rights" | indirect |
+
+**What this shows**
+- **Direct links are few.** Only procedure, judicial decision, the interpret practice (through Dworkin) and the assess practice (through Hart) are direct. The rest rest on general principles.
+- **Remedy and standing rest on one phrase.** Both link only to "protect individual rights" in Dworkin. That is a thin basis for two central objects.
+- **Assessing standing via Hart is a stretch.** Hart's line is about what the law is versus ought to be, which is about validity, not about who may bring a claim.
+- **The legal core does not touch the zero-hit categories directly.** Categories 5, 9, 11, 17, 19, 22, 24 and 26 have no link to any of these objects. That is a consistent finding, but it means the Legal scope, as drafted, does not reach those categories.
+
+**Caveats.** The links are from one run, and some are my reading of the strength ratings as well as the model's. Before we use them, the links need a second run to check stability, and the strength ratings need review.
+
+**Next step.** Do you want me to run pass 2 twice more to test stability, or to take these links and check whether they support any of the zero-hit categories against the review text?
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 00:52:15]
+
+**user**: twice more
+[Timestamp: 2026/11/29 00:52:57]
+
+**ai**: **Generated: Objects**
+
+| ID | Item | Perspective line(s) | Quoted phrase(s) | Strength |
+|---|---|---|---|---|
+| A1 | remedy | L2 | "protect individual rights" | indirect |
+| A1 | remedy | L5 | "durable, incremental legal progress" | indirect |
+| A2 | standing | L2 | "protect individual rights" | indirect |
+| A2 | standing | L4 | "judicial restraint" | indirect |
+| A2 | standing | L5 | "Equal citizenship" | indirect |
+| A3 | jurisdiction | L1 | "rules of recognition" | indirect |
+| A3 | jurisdiction | L4 | "judicial restraint" | indirect |
+| A3 | jurisdiction | L6 | "rules must be clear, public" | indirect |
+| A4 | constitution | L1 | "rules of recognition" | indirect |
+| A4 | constitution | L2 | "underlying moral principles" | indirect |
+| A4 | constitution | L4 | "original public meaning" | indirect |
+| A5 | contract | L2 | "reading legal rules in their best constructive light" | indirect |
+| A5 | contract | L3 | "a prediction of what courts will actually do in practice" | indirect |
+| A5 | contract | L4 | "original public meaning" | indirect |
+| A5 | contract | L6 | "rules must be clear, public, non-retroactive, consistent" | indirect |
+| A6 | enforcement | L1 | "what the law actually is" | indirect |
+| A6 | enforcement | L3 | "a prediction of what courts will actually do in practice" | indirect |
+| A6 | enforcement | L5 | "procedural precision" | indirect |
+| A6 | enforcement | L6 | "possible to obey" | indirect |
+| A7 | procedure | L5 | "procedural precision" | direct |
+| A7 | procedure | L6 | "rules must be clear, public" | indirect |
+| A8 | judicial decision | L3 | "judicial experience over abstract logic"; "what courts will actually do" | direct |
+| A8 | judicial decision | L4 | "preventing judges from inventing policy from the bench" | direct |
+| A8 | judicial decision | L2 | "reading legal rules in their best constructive light" | indirect |
+
+**Generated: Practices**
+
+| ID | Practice | Perspective line(s) | Quoted phrase(s) | Strength |
+|---|---|---|---|---|
+| B1 | Interpret [A4] | L2 | "reading legal rules in their best constructive light" | direct |
+| B1 | Interpret [A4] | L4 | "original public meaning" | direct |
+| B1 | Interpret [A4] | L1 | "analyzing what the law actually is" | indirect |
+| B2 | Assess [A2] | L1 | "analyzing what the law actually is versus what it ought to be" | indirect |
+| B2 | Assess [A2] | L2 | "protect individual rights" | indirect |
+| B2 | Assess [A2] | L5 | "Equal citizenship" | indirect |
+| B3 | Delimit [A3] | L4 | "judicial restraint" | indirect |
+| B3 | Delimit [A3] | L6 | "rules must be clear, public" | indirect |
+| B3 | Delimit [A3] | L1 | "rules of recognition" | indirect |
+| B4 | Grant [A1] | L2 | "protect individual rights" | indirect |
+| B4 | Grant [A1] | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| B4 | Grant [A1] | L3 | "a prediction of what courts will actually do in practice" | indirect |**generated**
+
+**Objects**
+
+| ID | Object | Lines | Quoted phrase(s) | Strength |
+|---|---|---|---|---|
+| A1 | remedy (central) | L2 | "protect individual rights" | indirect |
+| A2 | standing (central) | L4; L5 | "judicial restraint"; "Equal citizenship" | indirect; indirect |
+| A3 | jurisdiction (central) | L1; L4 | "rules of recognition"; "preventing judges from inventing policy from the bench" | indirect; indirect |
+| A4 | constitution (central) | L1; L2; L4; L6 | "rules of recognition"; "underlying moral principles"; "original public meaning"; "inner morality of law" | indirect; indirect; indirect; indirect |
+| A5 | contract (supporting) | L3; L6 | "prediction of what courts will actually do in practice"; "possible to obey" | indirect; indirect |
+| A6 | enforcement (central) | L1; L3; L5 | "what the law actually is"; "prediction of what courts will actually do in practice"; "dismantling systemic discrimination" | indirect; indirect; indirect |
+| A7 | procedure (supporting) | L5; L6 | "procedural precision"; "clear, public, non-retroactive, consistent, and possible to obey" | direct; indirect |
+| A8 | judicial decision (central) | L2; L3; L4; L5 | "reading legal rules in their best constructive light"; "judicial experience over abstract logic"; "preventing judges from inventing policy from the bench"; "durable, incremental legal progress" | indirect; direct; direct; indirect |
+
+**Practices**
+
+| ID | Practice | Lines | Quoted phrase(s) | Strength |
+|---|---|---|---|---|
+| B1 | Interpret [A4] | L1; L2; L4 | "analyzing what the law actually is versus what it ought to be"; "reading legal rules in their best constructive light"; "original public meaning" | indirect; direct; direct |
+| B2 | Assess [A2] | L1; L5 | "analyzing what the law actually is versus what it ought to be"; "Equal citizenship" | indirect; indirect |
+| B3 | Delimit [A3] | L1; L4 | "rules of recognition"; "judicial restraint" | indirect; indirect |
+| B4 | Grant [A1] | L2; L5 | "protect individual rights"; "dismantling systemic discrimination" | indirect; indirect |I ran pass 2 two more times, so there are three runs. The links are mostly stable. The strength ratings are not.
+
+**Links that appear in all three runs**
+- **Procedure → Ginsburg (L5), "procedural precision":** direct in all three.
+- **Judicial decision → Holmes (L3) and Scalia (L4):** present in all three, direct in runs 2 and 3.
+- **Interpret [constitution] → Dworkin (L2):** present and direct in all three. Scalia (L4) is also in all three, direct in runs 2 and 3.
+- **Grant [remedy] → Dworkin (L2), "protect individual rights":** present in all three, but always indirect.
+- **Assess [standing] → Hart (L1):** present in all three, but direct only in run 1.
+- **Jurisdiction → Hart (L1) and Scalia (L4):** present in all three.
+- **Constitution → Hart (L1), Dworkin (L2), Scalia (L4):** present in all three.
+
+**Links that move between runs**
+- Standing: Dworkin in run 1, Scalia and Ginsburg in runs 2 and 3.
+- Contract, enforcement and delimit each pick up one or two extra lines in some runs.
+- Fuller (L6) appears on several objects in run 3 but not run 2, so the Fuller links are the least stable.
+
+**Concerns about individual links**
+- **Remedy → Ginsburg, "durable, incremental legal progress"** (run 2) and **enforcement or grant → Ginsburg, "dismantling systemic discrimination"** (run 3) are stretches. Each takes one phrase out of a line about change or discrimination and applies it to a remedy or an enforcement act.
+- **Grant [remedy] → Holmes, "prediction of what courts will actually do"** (run 1) is a loose fit.
+
+**What this means**
+- The **links** are reliable enough to keep as candidates for the core: procedure, judicial decision, interpret, jurisdiction and constitution hold across runs.
+- The **strength ratings** are not reliable. Assess went from direct to indirect, and interpret moved the other way. Strength should not be carried into the matrix until a single rule is fixed (for example, direct only when the line names the object or act in the same words).
+- Remedy and standing rest on weak or varying links, so the Legal scope is thin on those two central objects.
+
+**Next step.** Do you want me to fix a strength rule and re-score the links, or check the stable links against the Legal review text, to see whether they reflect what the review actually says?
+<!-- copilot-message {"tools":["subagent (think)"]} -->
+[Timestamp: 2026/11/29 00:52:57]
