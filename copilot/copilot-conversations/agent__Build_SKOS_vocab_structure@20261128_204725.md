@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":93750,"contextWindow":1000000,"updatedAt":1795925025448}'
+usage: '{"usedTokens":137271,"contextWindow":1000000,"updatedAt":1795925473583}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -164,3 +164,42 @@ Not decided:
 **Where this leaves the SKOS question:** the vocabulary layer is now defined by `usesHarmCategory` and generated `skos:inScheme`, so the SKOS structure should be built from that membership record. Do you want me to start the category partition (the first step is to launch the review extractions), or pick up something else?
 <!-- copilot-message {"tools":["read (read): 03_The Writer's Room/Handoff - Harm Ontology.md"]} -->
 [Timestamp: 2026/11/28 21:03:37]
+
+**user**: looking at the renamed Harm Ontology v0.03.01 Draft Model i do not see the full complement of skos "spokes" on the PerspectivalHarmCategories
+
+i gave examples which seem to be there.  However i want you to go back and mine Interdisciplinary Harm Ontology 1.0 for additional skos properties that were used to identify a wide variety of rich narrative. please display what you find
+[Timestamp: 2026/11/28 21:10:45]
+
+**ai**: I went through the full v1 file (`Interdisciplinary Harm Ontology v1.ttl`, 965 lines) and counted every SKOS and citation property on the harm categories. Counts are from text matching, not from a parser run.
+
+**What the v1 file uses for each category**
+
+| Property | Count | What it carries |
+|---|---|---|
+| `skos:prefLabel` | 127 | Names (includes attribute and value concepts) |
+| `skos:definition` | 53 | Definition |
+| `skos:scopeNote` | 51 | Scope and exclusions |
+| `skos:broader` | 33 | Hierarchy |
+| `skos:altLabel` | 32 | Alternative names, including thinkers' terms |
+| `skos:historyNote` | 32 | Provenance and intellectual history |
+| `skos:note` | 32 | Explanatory narrative |
+| `dcterms:bibliographicCitation` | 32 | Sources, with author, title and year |
+| `skos:example` | 29 | Illustrative cases |
+| `skos:topConceptOf` | 3 | Marks the root and top-level categories |
+| `skos:changeNote` | 4 | Version history on the ontology header only |
+| `dcterms:creator` | 2 | Councils, on the ontology header |
+
+The `skos:note`, `skos:historyNote` and `dcterms:bibliographicCitation` properties carry most of the narrative. The v1 file does not contain `skos:usageNote`, `skos:usageExample` or `skos:editorialNote`, although the draft model lists them.
+
+**Where the draft model falls short**
+
+- The membership table in the draft model maps each v1 class to its individual and `skos:broader` parent. It does not carry any annotation values for those individuals.
+- The draft says definitions, scope notes, examples, history notes and citations "are carried over unchanged", but it shows values for only three categories. Those are the examples in the Bentham, Mill and Nagel blocks.
+- `skos:altLabel`, `skos:note` and `dcterms:bibliographicCitation` are not listed in the draft's property list. The list includes `dcterms:source` and `prov:wasDerivedFrom`, which the v1 file does not use.
+- The v1 attribute-value concepts (for example `PerceivedSubjective`, `NarrowConcentrated`, `ReversibilityValue`) are not in the draft's membership table. They are concepts of the attribute schemes, not of `PerspectivalHarmCategory`.
+
+So the membership model is right, but the draft does not yet show the per-category annotation complement you were looking for.
+
+Shall I write the full per-category annotation set into the draft model (as a table or a `ex:V1HarmCatalog` block with all 31 categories), and add the attribute-value concepts as a separate section? I have not changed any vault files.
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl","$f = \"04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl\"; Get-Content -LiteralPath $f -Encoding UTF8 | Select-String -Pattern '\\b(skos|dcterms|rdfs|prov|owl|dc|schema|harm)?:[A-Za-z]+' -AllMatches | ForEach-Object { $_.Matches } | ForEach-Object { $_.Value } | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"{0,5} {1}\" -f $_.Count, $_.Name } (execute)","$f = \"04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl\"; (Get-Content -LiteralPath $f -Encoding UTF8).Count; Get-Content -LiteralPath $f -Encoding UTF8 | Select-Object -Skip 965 | Select-String -Pattern 'skos:|dcterms:|rdfs:' | Select-Object -First 5; echo ---; Get-Content -LiteralPath \"04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md\" -Encoding UTF8 | Select-String -Pattern 'skos:|Category|altLabel|historyNote|example|broader' | Select-Object -First 80 (execute)","$f = \"04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md\"; Select-String -LiteralPath $f -Pattern 'bibliographicCitation|historyNote|scopeNote|altLabel|Citation|citation|topConceptOf|changeNote' -Encoding UTF8 | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber, $_.Line.Substring(0,[Math]::Min(160,$_.Line.Length)) } (execute)"]} -->
+[Timestamp: 2026/11/28 21:10:45]
