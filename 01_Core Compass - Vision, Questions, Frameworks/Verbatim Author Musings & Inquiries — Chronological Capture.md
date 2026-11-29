@@ -1,4 +1,4 @@
-#Verbatim Author Musings & Inquiries — Chronological Capture
+# Care: Verbatim Author Musings & Inquiries — Chronological Capture
 
 *Status: Active Capture Note*  
 *Classification:* **Core (Core Compass Idea)** — *Captures the foundational inquiries, framing, and ontological assertions about care, leverage, and the architecture of the book.*
@@ -14,7 +14,7 @@
 > "I am thinking a lot about scope from yesterdays conversation and thinking about the scope of the book and i thought about care."
 
 ### 3. The Elephant in the Room
-> "thinking about the elephant in the room. how and how much do we need to care about eachother? what would we pay attention to if we really did? why care at all?"  We teach eachother and o
+> "thinking about the elephant in the room. how and how much do we need to care about eachother? what would we pay attention to if we really did? why care at all?"  We teach each other and our children to care.  We teach AI everything else? Can we teach AI to care?  If we can will we? How can we not? Am i my brothers keeper? Will AI think so?
 
 ### 4. Sociopathy, Narcissism, and Monsters
 > "Who doesnt care? what do we think of them? what is different about them that we recognize but rarely articulate? What is a sociopath and why do we fear them? what is a narcissist and why do we fear them? what is a monster and why do we fear them? i think it is something inherently frightening about a lack of care. or even worse an intentional lack of care - the willingness to do harm or to sit by and abide it. to witness it without doing anything. to turn our heads. to lack the courage to rise above our fear."
