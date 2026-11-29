@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":192597,"contextWindow":1000000,"updatedAt":1795926737896}'
+usage: '{"usedTokens":197953,"contextWindow":1000000,"updatedAt":1795927392544}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -376,3 +376,419 @@ The steps are:
 
 The matrix does not yet assign anything to a discipline. Discipline and tradition are deferred (ledger item S21), so the legal scheme will come from the Legal column once it's built.
 [Timestamp: 2026/11/28 21:32:14]
+
+**user**: can you see the sample i've copied on the clipboard ?
+is this the style of the table you will display for me?
+[Timestamp: 2026/11/28 21:40:50]
+
+**ai**: I can't see your clipboard. I have no tool that reads it, so I can only see the excerpt that came through in the context block.
+
+That excerpt is a markdown table with columns for number, v1 category, primary scheme, confidence, mapped-to schemes and reason. I can use that layout, but the matrix from the partition task would be different:
+
+- **Columns:** the seven reviews (Cl, Et, Lg, Lo, Ph, SF, Co), one cell per category.
+- **Cell values:** direct, partial or none, with the review and section for each hit, not a single primary scheme.
+- **Basis:** matches come from the reviews' own text, not from labels or the council rosters. The excerpt you pasted was assigned from labels and rosters, and its own text says it has not been checked against the reviews. So it should be treated as a hypothesis for the matrix to test, not as its output.
+
+If you paste the clipboard text here, I can compare its rows against the matrix once it exists, or use it as the starting list of hypotheses.
+[Timestamp: 2026/11/28 21:40:50]
+
+**user**: pasting here
+
+ai: Here is the proposed partition of the 31 v1 categories, plus the root. These are proposals. I have assigned each one from its label and definition and from the council rosters in Claude_philosophers. I have not yet checked each assignment against the evidence in the seven council reviews, so the confidence column matters. Nothing has been written to any file.
+
+Scheme keys: Cl = Classical, Et = Ethics, Lg = Legal, Lo = Logic, Ph = Physics, SF = Sci-Fi, Co = Cognitive. "Primary" is the proposed home, and "mapped" is a proposed skos:closeMatch or skos:relatedMatch to another scheme.
+
+#	v1 category	Primary scheme	Confidence	Mapped to	Reason
+0	HarmCategory (root)	none (hub candidate)	n/a	all	Cross-cutting root; no single lens owns it
+1	ExperientialCategory	Et	Medium	Cl	Harm as felt experience (Mill, Singer)
+2	HedonicCategory	Cl	High	Et	Pleasure and pain (Epicurus: ataraxia, aponia)
+3	DignitaryRelationalCategory	Et	Medium	Lg	Dignity and relations (Kant, Gilligan)
+4	PsychologicalEmotionalTraumaCategory	Co	Low	Et	Psychological injury; no clear classical match in the roster
+5	NuisanceSensoryOffenseCategory	Lg	High	Et	Tort of nuisance
+[Timestamp: 2026/11/28 21:41:15]
+
+**ai**: I can see the pasted text. It covers rows 0 to 5 of the proposed partition, so the other 26 rows are still missing.
+
+I also ran a quick keyword search of the seven reviews to test these six rows. It is not the full review-by-review reading the matrix method calls for. Each hit below needs checking in context.
+
+- **Row 2, Hedonic → Cl (High):** the Classical review contains only *ataraxia* in its effect-on-holder row. The hedonic value theory appears in the Ethics review (`valueTheory {hedonic · preference · capability · rights · relational}`, Mill and Singer). So the Ethics review supports this row more directly, and High confidence looks too strong for Classical.
+- **Row 5, Nuisance → Lg (High):** the Legal review has zero hits for *nuisance*, *sensory*, *dignit*, *trauma*, *suffer* or *felt*. The label and the tort reason come from the category, not from the review. High confidence isn't supported by the review text, although the review may use other words for the same idea.
+- **Row 4, PsychologicalEmotionalTrauma → Co (Low):** the Cognitive review has zero hits. The Physics review has a related row (*observerCost*, vicarious trauma, harm to observers), which is a partial match at best, not a Cognitive one.
+- **Row 1, Experiential → Et (Medium):** the Ethics review has hits for *valueTheory* and *well-being*, which fit a partial match. The Classical review's *ataraxia* row fits too, so this row may be a partial match in both reviews rather than a primary home in one.
+- **Row 3, DignitaryRelational → Et (Medium):** the Ethics review has no direct *dignity* hit in this search. Mapping it to Lg is also unsupported, since the Legal review has no hits at all.
+
+Since the Legal review has no hits for several of the rows, it may use different words for the same ideas. That is why the matrix has to read each review in full. Keyword checks only show where to look.
+
+Nothing has been written. If you paste the remaining rows, I'll check them the same way and then build the matrix. The matrix will record direct, partial or none for each cell, with the review and section for each hit, so the rows above can be settled against the text.
+<!-- copilot-message {"tools":["cd \"04_Ideas Topics Concepts/Harm Ontology\"; Get-ChildItem -Filter \"v-0.01*\" | ForEach-Object { $n=$_.Name; $m = Select-String -LiteralPath $_.FullName -Pattern 'nuisance|hedonic|pleasure|ataraxia|dignit|trauma|sensory|felt|suffer' -Encoding UTF8; \"== $n : $($m.Count) hits\"; $m | Select-Object -First 4 | ForEach-Object { \" L{0}: {1}\" -f $_.LineNumber, $_.Line.Substring(0,[Math]::Min(150,$_.Line.Length)) } } (execute)"]} -->
+[Timestamp: 2026/11/28 21:41:15]
+
+**user**: i am simply trying to establish that the columns headers you propose for the partition are what the pasted sample ?  is the work we are about to complete the same as what was started here
+[Timestamp: 2026/11/28 21:43:08]
+
+**ai**: The column keys match, but the table layout doesn't.
+
+**What the sample has:** one row per category, with a single "Primary scheme" column (one of Cl, Et, Lg, Lo, Ph, SF, Co), plus Confidence, Mapped-to and Reason. It assigns each category a home from its label and the council rosters.
+
+**What I proposed for the matrix:** 31 categories by 7 review columns (Cl, Et, Lg, Lo, Ph, SF, Co). Each cell records direct, partial or none, with the review and section for each hit. It is built by matching each category against the reviews' text.
+
+So the scheme keys are the same, but the structure and the method are different. The sample is a single-home assignment; the matrix is multi-membership with evidence in each cell.
+
+The sample is also the kind of partition the handoff says not to reuse. It says the earlier partition was assigned from category labels and council rosters, is not evidence, and should not be used as a starting point. The only exception it allows is the experiential row, checked against the Classical review.
+
+So this work is the step that starts from the sample's list, but tests it rather than builds on it. The sample's assignments will become hypotheses for the matrix to confirm or reject. Nothing has been written to the vault.
+[Timestamp: 2026/11/28 21:43:08]
+
+**user**: ok go ahead generate and display the matrix with agents reading the individual reviews as you proposedd
+[Timestamp: 2026/11/28 21:44:09]
+
+**ai**: EXTRACTION:
+- harm as setback to interests (review's definitionByDomain for "harm") | harm defined as a setback to interests, one of three domain definitions alongside tort injury and clinical adverse event | Vocabulary table, row definitionByDomain
+- tort injury / liability-bound harm | harm understood as an injury someone can be held liable for, the legal lens's scope | Section "Marcus Aurelius" (para 59); Vocabulary row definitionByDomain
+- negligence as failure of care | negligence as a failure (genus) to take the care a reasonable person would take (differentia) | Vocabulary row definitionByDomain (example)
+- harm from consenting to an impression | the Stoic lens sees mainly harm that a person's assent to an impression does to their own mind | Section "Marcus Aurelius" (para 59)
+- effectOnHolder (affective harm to holder) | a lens can produce fear, suspicion or disturbance in the person holding it, so some lenses produce the harms they claim to measure | Section "Epicurus" (para 69); Vocabulary row effectOnHolder; Section "Moderator's summary"
+- threat-framing psychological effects | constant exposure to threat framing ("AI will end the world") causes distress regardless of whether the threat materialises | Vocabulary row effectOnHolder (AI harm note)
+- user distress dismissed (testimonial injustice) | a user's report of distress may be dismissed by a lens accepting only logged metrics; testimonial injustice as a clash of criteria | Vocabulary row criterionOfTruth
+- individualised structural harm | harm that is structural is individualised, telling the harmed person the problem lies in their reaction or settings | Vocabulary row controlLocus (AI harm note)
+- slow diffuse harms missed by short horizons | slow harms (habituation, environmental damage, institutional erosion) that short temporal horizons miss | Vocabulary row temporalScope
+- precautionary failure to foreseeable harm | a precautionary lens in deficiency waves through foreseeable harm; in excess freezes innovation | Vocabulary row failureByExcess/failureByDeficiency
+- surveillance and privacy harm | a privacy lens in excess blocks beneficial research; in deficiency it permits surveillance | Vocabulary row failureByExcess/failureByDeficiency
+- over-refusal harm | safety filters' excess (over-refusal) as a harm alongside under-protection | Vocabulary row failureByExcess/failureByDeficiency (AI harm note)
+- captured assent / habituation harm with consent | harm that occurs with full consent through habituation, cross-referenced to HO-001 | Vocabulary row originatingCircumstance
+- misnaming as harmful label | a name ("safety", "responsible AI") claims a protective virtue the practice lacks, deflecting criticism | Section "Confucius" (para 65); Vocabulary row name; Vocabulary row misnaming
+- negligent blind spot | an exclusion that serves no function or serves the holder's interests, used as "out of scope" alibi, so harm goes unseen | Vocabulary row blindSpot (constitutive)
+- loss of perception of persons behind metrics | professionals working through dashboards may lose capacity to see the people behind them | Vocabulary row effectOnHolder (AI harm note)
+- harm from opacity of practice | a content-moderation lens's real practice lives in habits, so auditing published policy misses harm | Vocabulary row transmissionMode (AI harm note)
+
+HITS:
+2 | partial | effectOnHolder (fear, suspicion, disturbance) | Section "Epicurus"; Vocabulary row effectOnHolder | "Some lenses produce the harms they measure. Record what a perspective does to the person who looks through it."
+2 | partial | consent to an impression harms the mind | Section "Marcus Aurelius" | "A Stoic lens sees mainly the harm that consent to an impression does to the mind."
+1 | partial | user distress report | Vocabulary row criterionOfTruth | "a user's report of distress after chatbot use may be dismissed by a lens that accepts only logged metrics"
+2 | partial | threat framing psychological effects | Vocabulary row effectOnHolder | "has psychological effects independent of whether the threat materializes"
+31 | partial | threat framing as epistemic pollution | Vocabulary row effectOnHolder | "constant exposure to threat framing (\"AI will take your job\", \"AI will end the world\")"
+8 | direct | harm as setback to interests | Vocabulary row definitionByDomain | "setback to interests" (harm defined by domain as tort injury, clinical adverse event, or setback to interests)
+10 | partial | harm as tort injury | Vocabulary row definitionByDomain | "\"harm\" as tort injury, as clinical adverse event, as setback to interests"
+10 | partial | liability-bound harm | Section "Marcus Aurelius" | "A legal lens sees only harms someone can be held liable for."
+10 | partial | negligence as breach of care | Vocabulary row definitionByDomain | "a failure (genus) to take the care a reasonable person would take (differentia)"
+18 | partial | testimonial injustice as clash of criteria | Vocabulary row criterionOfTruth | "Testimonial injustice (Ethics review) is partly a clash of criteria."
+23 | partial | individualising structural harm | Vocabulary row controlLocus | "telling the person harmed that the problem lies in their reaction"
+13 | partial | slow environmental harm missed by short horizons | Vocabulary row temporalScope | "reveal slow harms (habituation, environmental damage, institutional erosion) that short horizons miss"
+12 | partial | precautionary lens and foreseeable harm | Vocabulary row failureByExcess/failureByDeficiency | "in deficiency it waves through foreseeable harm"
+3 | partial | privacy harm via surveillance | Vocabulary row failureByExcess/failureByDeficiency | "A privacy lens in excess blocks beneficial research; in deficiency it permits surveillance."
+
+CANDIDATE GAPS:
+over-refusal as harm (excess protection) | Vocabulary row failureByExcess/failureByDeficiency | Safety filters that refuse too much cause a harm distinct from under-protection; the review names it but no category covers harm from excess caution.
+captured assent / habituation harm | Vocabulary row originatingCircumstance | Harm that occurs with full consent through gradual habituation, cross-referenced to HO-001; not covered by consent-violation categories.
+negligent blind spot (alibi of "out of scope") | Vocabulary row blindSpot (constitutive) | Harm left unseen because an exclusion serves the holder's interests, rather than because it is unperceived or unrecorded.
+misnaming as harm (deceptive protective labels) | Section "Confucius"; Vocabulary row name | Harm from names that claim protection or virtue a practice does not deliver, deflecting scrutiny.
+loss of perception of persons behind metrics | Vocabulary row effectOnHolder | Harm to practitioners and to those they assess when dashboards or metrics displace seeing the affected person.
+
+COVERAGE: I read the file in two chunks (lines 1–170, then 171–194) and reached the end at line 194. Some vocabulary table rows were truncated to 2000 characters per cell by the read tool, so harm content in those long cells may be incomplete. The review is mostly about perspective structure; harm-relevant content is sparse.EXTRACTION:
+- Observer cost (harm to the one who looks) | Harm suffered by people whose role is to observe, review or assess harm, e.g. moderators who view abusive material | Stance table row `observerCost`; Curie passage in Council output; Real-world examples; table row `observerCost`
+- Observer effect (chilling effect) | Harm produced by the act of being observed: people self-censor or avoid acts once they know they are watched | Table row `observerEffect`
+- Performativity / runaway feedback | A lens changes the thing it measures, so verdicts confirm themselves (predictive policing; credit scores) | Tesla in Council output; table row `performativity`; Real-world examples
+- Resonance / amplification | Mutual reinforcement between lenses or between a recommender and its community, driving escalation and polarisation | Tesla in Council output; table row `resonance`
+- Emergent harm at scale | Some harms exist only when aEXTRACTION:
+standingOfSubjects | Whether a lens treats those it examines as agents with ends, as patients to protect, or as mere data or means; "mere means" is the harm | Council, Kant; Vocabulary table, row standingOfSubjects
+consentToBeSeen | Observation without agreement is itself a harm; records given, possible, absent or not asked | Council, Kant; Vocabulary table, row consentToBeSeen
+costggregated over large populations and do not appBearer | Who pays a lens's burdens, which canear in any single instance | Dyson in Council output; table differ from who benefits; harm as displacement of costs onto row `scaleValidity`; Summary "Most book-relevant"
+- Noise-floor harm | Small others | Council, Mill; Section 1 table row costBearer;, rare or minority-group harms that fall below a lens's detection floor and Vocabulary table, row costBearer
+harmPrincipleRespected | Interference with are invisible by construction | Table row `noiseFloor`
+- Instrument-invisible harm | Harms miss someone is justified only to prevent harm to others; paternalism is not a ground | Council, Mill; Vocabulary tableed because the lens's measures (e.g. complaint counts) only, row harmPrincipleRespected
+valueTheory | Account of what makes a life go well (hed capture people who report | Table row `instrumentDependence`
+- Anomalonic, desire-satisfaction, objective list, capability, relational), which defines what being worse off meansous harm | Harms that fit no recognised category and are set aside as an | Section 1 table row valueTheory; Vocabulary table, row valueTheory
+adaptive preferomalies, though they may be the first sign of a new harm | Curie inences | Harm when a system trains people to want what it offers, so des Council output; table row `anomalies`
+- Normalisation of deviance | Gradual acceptanceire-satisfaction measures miss the harm | Vocabulary table, row valueTheory ( of small safety deviations until a disaster occurs (Explanation)
+proxy-goal harm | Using a proxy (time on platform)Challenger O-rings) | Table row `normalizationOfDeviance`
+- Challenger risk gap | as welfare silently fixes a theory of harm and wel Imposed risk estimated at 1 in 100,000 by management versus 1 in 100 fare | Vocabulary table, row valueTheory (Explanation)
+commensurability | Whether allby engineers | Feynman in Council output; Real-world examples; Order-of-magnitude row ` harms and goods can be put on one scale; single-scale lenses can trade away dignity or rights for efficiency | Section 1 table row commensurability; VocabularyorderOfMagnitude`
+- Order-of-magnitude misjudgement of harm | A table, row commensurability
+whoseVoice | Whose account of their own situation is heard and credited; being lens gets the scale of a harm wrong by a factor of ten or more | Fermi in Council output; disbelieved or lacking concepts to name one's experience is table row `orderOfMagnitude`
+- Harm lost in translation | A victim's experience  a harm | Council, Gilligan; Section 1 table row whoseVoice; Vocabulary table, row who("I was humiliated") has no counterpart in a legal or technical lens, so the harm disappears | Table row `translationLoss`seVoice
+moralCircle | The set of beings whose interests count; whether harm to them and `transformationRule`
+- Dominant harm factor | The one or two factors that set most of a harm's size; sensitivity mat registers at all (animals, future peopleters more than magnitude | Table row `dominantFactors`
+- Credit-access feedback |, ecosystems, AI systems) | Council, Singer; Section 1 table row moralCircle; Vocabulary table, row moralCircle A credit score affects access to credit, which shapes the next score | Tesla in Council output
+- False-fl
+impartiality | Equal weight to like interests regardless of distanceag harm | A classifier that flags legitimate content or people, relationship or membership | Council, Singer; Section 1 table row impartiality; Vocabulary table, row impartiality
+disc, producing wrongful detection costs alongside misses | Table row `instrountRate | How much less future welfare counts; a discount makes future harms nearly worumentResponse`
+- Unperceived / chilling speech harthless | Section 1 table row discountRate; Vocabulary table, row discountRate
+distributiveConcern | Whetherm | Overall, the review treats privacy- a lens cares how harms are spread and gsensitive avoidance (Penney 2016) as a realives priority to the worst-off, not only their total | Council, Rawls; Section 1 harm produced by the lens | Table row `observerEffect`
+
+HITS:
+6 | partial | observerC table row distributiveConcern; Vocabulary table, row distributiveConcern
+characterFormation | Harm asost | Council output (Curie); table row `observerCost` | "Content moderators who dispositions trained by repeated practice (deskilling of moral habits view harm all day are injured by their lens. Record `observerCost`."
+4 | partial | observerC, habituation) | Council, Aristotle; Section 1 table row characterFormation; Vocabulost | table row `observerCost` | "Content moderators developing PTSD from reviewing violent and abusive material"
+3 |ary table, row characterFormation
+publicJustifiability | Coercive verdicts binding people who did not choose the lens must be justifiable partial | observerEffect (chilling effects) | table row `observerEffect` | "people avoid searching, spea to them; unexplained denials wrong them | Council, Rawlsking or associating because they know they are watched"
+27 | partial | performativity | Tesla (Council output);; Section 1 table row publicJustifiability; Vocabulary table, row publicJustifiability
+dist table row `performativity` | "Predictive policing sends officers where crime was recorded, they record more crime there, and the system confirmsributive offset | A lens that sums wel itself."
+27 | partial | resonance | table row `resonance` | "Recommender systems and the communities they serfare lets concentrated harm to a few be outweighed by small gains to many | Vocve reinforce each other until the oscillation tears something apart."
+31 | partial | resonance | table row `resonance` | "abulary table, row normativeForm: consequentialist (Explanation)
+relational harm | BreakdownRecommendation algorithms and online communities reinforcing each other's extremes"
+13 | partial | sc of care relations: neglect, abandonment, exploitation of dependency | VocabulaleValidity / emergentBlindness | Dyson (Council output) | "Some harms only exary table, row normativeForm: relational (Explanation)
+labeller trauma | Trauma imist at scale."
+13 | partial | noiseFloor | table row `noiseFloor` | "Small but real harms to rposed on low-paid workers who witness harmful content to makeare groups lost in the noise of aggregate statistics"
+12 | partial | Challenger risk gap | Feynman ( AI safe for others | Section 1 table row costBearCouncil output); Real-world examples | "Management put the chance of losing a shuttle at about one in 100,000. The engineers said roughlyer (Explanation of costBearer row)
+objectification components | Nussbaum's seven components one in 100."
+12 | partial | normalizationOfDeviance | table row `normalizationOfDeviance` | "O (instrumentality, denial of autonomy, inertness, fungibility, violability, ownership, denial of subjectivity)-ring erosion on earlier shuttle flights treated as acceptable, then Challenger exploded"
+18 | partial | as degrees of objectification | Vocabulary table, row standingOfSubjects (Explanation)
+misj translationLoss | table row `transformationRule` | "A harm described in a victim's terms ('I was humiudged wrong without loss | Wrongs with no noticed effliated') may have no counterpart in a legal lens"
+23 | partial | Credit-access feedback |ect, such as covert profiling, count as wrongs | Vocabulary table, Tesla (Council output) | "A credit score affects access to credit, which affects the next score."
+30 | partial | instrument row normativeForm: deontic (Explanation)
+
+HITS:
+15 | direct | normResponse (false flags) | table row `instrumentResponse` | "A content classifier that catches ativeForm: deontic (harmless wrongs) | Vocabulary table, row normativeForm: de95% of hate speech but flags 10% of legitimate posts"
+
+CANDIDATE GAPS:
+- Instrument-invisible harm |ontic | "That makes it the natural home of 'harmless wrongs' such as covert profiling that is never noticed"
+16 Council output (Curie); table row `instrumentDependence` | Harm that exists but is missed because | partial | standingOfSubjects (mere means) | Vocabulary table, row standingOfSubjects | "it the measuring instrument only captures complainants becomes wrong only when they are not also respected as ends"
+3 | partial | consentToBeSeen | Vocabulary or reported cases; a measurement artefact r table, row consentToBeSeen | "observation itself can be a harm when it isn't consented to"
+25 | partial |ather than a perception or welfare issue.
+- Unrecognised an harmPrincipleRespected | Vocabulary table, row harmPrincipleRespected | "Power over someone is legitomalous harm | table row `anomalies` | Harm that fits no existing category and is set aside asimate only to prevent harm to others"
+28 | partial | costBearer | Vocabulary table, row costBearer (Explanation an anomaly; the review treats it as an early signal of new harm types.
+- Order-of-magnitude harm mis) | "costs moved onto people who don't share the benefits"
+6 | partial | costBearer (labeller traujudgement | table row `orderOfMagnitude` | Error in the estma) | Vocabulary table, row costBearer (Explanation) | "Safety for users is purchased with traumaimated size of a harm by a factor of ten or more, distinct from any category of harm it for low-paid labellers"
+18 | direct | whoseVoice | Vocabulary table, row whoseVoice |self.
+- Dominant-factor / leverage harm | table row `dominantFactors`; Fe "testimonial injustice occurs when a system or its operators discount reports from certain groups"
+15 | partial | moynman/HO-004 cross-reference | Harm governed by oneralCircle | Vocabulary table, row moralCircle | "The moral circle answers a prior question every harm assessment dep or two decisive factors or small factors at critical points, where size alone misends on: who can be harmed at all?"
+13 | partial | moralCircle (ecosystems) | Vocabulary tableleads.
+- Normalisation of deviance (gradual drift) | table row `normalizationOfDeviance, row moralCircle (Explanation) | "ecosystems affected by compute and energy use"
+2 | partial | valueT` | Slow acceptance of safety deviations until failure;heory (hedonic theory) | Vocabulary table, row valueTheory | "satisfaction surveys ass the harm is produced by the erosion of margins overume a hedonic one"
+14 | partial | valueTheory (adaptive preferences) | Vocabulary table, row val time, not by a single act. Only partly covered by 12.
+
+COVERAGE: IueTheory (Explanation) | "people come to want what a system has trained them to want"
+20 | partial | valueThe read the file in two chunks (lines 1–163,ory (capability approach) | Vocabulary table, row valueTheory (Explanation) | "whether a system expanded then 164–178) and reached the end of the file. Several table rows in the vocabulary section or narrowed what people can actually do and be"
+23 | partial | valueTheory (capability approach) | Vocabulary table were cut off at 2000 characters in the read output, so I worked from the visible port, row valueTheory (Explanation) | "whether a system expanded or narrowed what people can actually do and be"
+21 |ions of those rows. Nothing was edited. partial | valueTheory (objective-list theory) | Vocabulary table, row valueTheory (Explanation) | "Objective-list theories can see such harm but face charges of paternalism"
+30 | partial | valueTheory (proxy goal) | Vocabulary table, row valueTheory (Explanation) | "Using 'time on platform' as a proxy for welfare silently assumes a preference theory"
+15 | partial | publicJustifiability | Vocabulary table, row publicJustifiability (Explanation) | "fails public justification even if it is accurate"
+15 | partial | distributiveConcern / impartiality (moral status) | Vocabulary table, row moralCircle | "does a lens count AI systems as possible moral patients?"
+
+CANDIDATE GAPS:
+commensurability (trade-off of incommensurable harms) | Section 1 table row commensurability; Vocabulary row | How harms and goods are weighed on one scale orEXTRACTION:
+- Harm as an interpretive, contested concept | "Harm" is a concept people disagree about substantively, not a set of translated labels; it should be a Divergence, not a synonym list | Council output, Dworkin; Vocabulary, interpretiveConcept row
+- Assessed (non-intrinsic) harm | Harm is assessed from a perspective, not an intrinsic property of an act | Section 2 (Divergence); Vocabulary, interpretiveConcept row (refers to HO-premise)
+- Drift of harm meaning over time | The same word "harm" (Mill 1859 vs 2025 policy) carries different content, so definitions must be date-stamped | Council output, Scalia; Vocabulary, meaningAsOf row
+- Time-barred harm (limitation period) | A harm that cannot be seen before the window closes is, legally, not a harm; the window can exclude latent harm | Council output, Ginsburg; Vocabulary, limitationPeriod/discoveryRule row; Section 3 temporalScope
+- Latent, undiscovered harm | Harms that accumulate quietly and surface only later, such as biased scores or late kept apart; no category addresses how harms are traded against each other
+distributi-discovered data use | Vocabulary, limitationPeriod/discoveryRule row
+- DifferveConcern (priority to worst-off) | Section 1 table row distributiveConcern | Weightingential burden (disparate impact) | A facially neutral rule that falls more of harm by how it is spread and whether heavily on some groups, through proxies, even without protected attributes | Council output, Ginsburg the worst-off get priority; the categories count; Vocabulary, differentialBurden row
+- Intersectional burden | Burdens falling on combinations of groups totals, not distribution
+impartiality (dist invisible when each group is checked alone | Vocabulary, differentialBurden row (ance-weighted harm) | Section 1 table row impartiality | Discounting of aCrenshaw)
+- Remedy gap | A lens that names a harm but off harm by the distance, membership or relationship of the person harmed
+discountRate (ers no remedy is commentary; some harms have no ffuture harm discounted) | Section 1 table row discountRate | Reduction of the weight of future harms by timeitting remedy type (reputational damage, lost chance) preference; categories count harm without a temporal weighting
+charac | Council output, Ginsburg; Vocabulary, remedy row
+- Reputational harm fromterFormation (harm as trained disposition) | Section 1 table row characterFormation | Harm as a defamatory AI output | Reputational damage from a hallucinated defam lasting character change through repeated practice, distinct from felt suffering oratory claim, poorly compensated by money | Vocabulary, rem choice manipulation
+relational harm (neglect, abandonment)edy row
+- Loss of a chance | Loss of a ch | Vocabulary row normativeForm: relational | Harm to the relationship of care itself, notance at a job as a harm needing a remedy | Vocab just to one party's interests; the closest is 26,ulary, remedy row
+- Algorithmic disgorgement | Remedy  which is developmental only
+distributive offset (concentrated harm outweighed by diffuseordering deletion of gains or models for harm | Vocabulary, gain) | Vocabulary row normativeForm: consequentialist | Aggregation that l remedy row
+- Concrete injury requirement (standing) | Standing requires particets concentrated harm be cancelled by small gains to many; not covular, concrete injury, which excludes diffuse, probabilistic and latent harms | Council output,ered by 13, which is about diffuse harms
+harm to non-sentient or Ginsburg/council; Vocabulary, standing row; AI moral patients | Section 1 table row moralCircle; Vocabulary row moralCircle | Section 3 whoseVoice
+- Clapper-type Harm to beings that may not be sentient (AI systems, ecosystems); 1 fear-based harm excluded | Harm from f requires felt suffering of a sentient subject
+
+COVERAGE: Read the full file in 2 chunks (linesear of surveillance does not count as injury | Vocabulary, standing row
+- Harm to 1–151, then 152–173), reached the end of the file ( aggregate privacy | Diffuse aggregated privacy loss, not individually concline 173). Caveat: the viewer truncated individual longrete | Vocabulary, standing row
+- Risk of misuse | Exposure to risk of table cells at 2,000 characters, so the tail of some Explanation and Historical note cells was misuse as a harm that standing currently excludes | Vocabulary, standing row
+- Prec not visible; hits and gaps drawn from those cells rautionary burden shift | When harm is uncertain,ely on the visible text only. burden falls on the party creating the risk | Vocabulary, standardOfProof row (Rio Principle 15)
+- Uncertainty allocation | Who loses when evidence of causation is unclear, the central effect of the standard of proof | Vocabulary, standardOfProof row
+- Incentive-induced harm (bad man) | Lens-induced incentives that defeat purpose: fines as licence fees, metrics gamed | Council output, Holmes; Vocabulary, incentiveEffects row
+- Goodhart-type metric failure | A metric becomes a target and stops measuring; benchmark gaming, ethics washing | Vocabulary, incentiveEffects row
+- Selective enforcement | Verdicts applied unequally across communities, so one name covers two lenses and two harm regimes | Council output, Holmes; Vocabulary, enforcementReality row
+- Dutch childcare-benefit harm | Risk scoring falling disproportionately on dual-nationality families | Vocabulary, enforcementReality row
+- Secret/unpublished rule (Loomis) | Sentencing shaped by a proprietary risk score the defendant could not examine; an unpublished rule | Council output, Fuller; VEXTRACTION:
+- Harm-relevant concepts are sparse in this review, which is an epistemology and logic review, not a harm review. | Source of harm concepts is the harm-bearing examples and the `harm` mentions in the rows. | Whole file
+- Misnaming / *Sprachregelung* (euphemism that makes harmful operations sound benign) | Language rules that turn harmful practice into neutral talk, such as "special treatment" for killing | Section 1 table, `languageRules` row; Section 3 `misnaming`; Vocabulary row `languageRules`
+- Harm concealed by self-immunizing lens | A lens that counts both incidents and their absence as success cannot register its own harm | Lines 47 (Popper); Vocabulary row `falsifiers`; row `immunizingMoves`
+- Wrongful welfare debt (Robodebt) | Individuals wrongly assigned debts by an averaging system, a setback to property and welfare | Vocabulary row `priors` (Explanation column)
+- False-positive harm from base rates | Assumed base rates inflate wocabulary, proceduralIntegrity row; Real-world examples
+- Incongruence of declared rule and official action | Official action that does not match the declared rule, the erongful flagging of people in a group | Vocabulary row `priors`; Section 1 Bayes paragraph (line 53)
+- Unighth desideratum (misnaming, hidden maxim) | Council output, Fuller; Vocabulary, proceduralIntegrity row
+- Misnaming | Naming a lequal error burden across groups | Different base rates produce unequal error rates across demographic groups | Vocabulary row `priors`; row `fairnessMetric` (COMPAS)
+- Harm as rule byens or practice falsely, so the label misleads | Council output, Hart and Fuller
+- Hidden maxim (Kant) | Operative maxim differing from stated rule | Council output, Fuller
+- Unforeseeable distant harm | Liability limited to foreseeable pl Nobody (no answerable agent) | Harm that no named agent must answer for, so it has no remedy, deterrence or learning | Vocabulary row `accountabilityLocus`; Moaintiffs (Palsgraf) | Vocabulary, causationTest row
+- Many-hands causal harm | Harm from distributed causation with no single but-for cause | Vocabulary, causationTest row
+- Multi-cause material contribution | Harm from several contributing causes, such as industrial disease | Vocabulary, causationTest row
+- Reasonable-person standard of care | Objective standard againstEXTRACTION:
+- acceptedHarm (sacrifice zone, accepted harm, tolerated cost) | A harm that a lens's holders know about and tolerate as the price of a benefit, so it is seen and agreed to rather than missed | Section "2. Divergence..."/"Le Guin" under Subject's side; vocabulary row acceptedHarm; "Omelas" para (Le Guin)
+- Omelas-style blind spot vs accepted harm | Distinction: a blind spot is unseen, accepted harm is seen and tolerated, so ignorance cannot excuse it | "3. Divergence on the meaning of existing attributes" (blindSpot bullet); vocabulary row acceptedHarm
+- specificationGaming | Harm from a system satisfying the letter of its objective while defeating its intent | Omissions table row specificationGaming; vocderator's summary; Why it matters to the book
+- Distributed responsibility in automated decisions | Responsibility spread across developers, deployers and the system, so no single perpetrator | V which conduct is judged as negligent, encoding a standpoint | Vocabulary, reabulary row specificationGaming
+- categoryImposition | Harm when a lens forcesocabulary row `accountabilityLocus`
+- Harm from individually innocent factors (causal assembly) | Harm arising from a combasonablePerson row
+- Legal personhood and rights-holding | Which entities can its categories onto subjects whose reality they do not fit, so they hold rights; diverges from moral status | Vocabulary, legalPersonhood row; Section 3 mo are misread or misclassified | Le Guin para; omissions table row categoryImposition; vocabularyralCircle
+- Harm to non-persons (rights-of row categoryImposition
+- livedExperience / everydayEffects | Felt eff-nature) | Rights of nature and animal status as a legal questionects on subjects living under a lens: anxiety, self | Vocabulary, legalPersonhood row (Whanganui)
+- De facto precedent encination of innocent contributors, which the review ties to HO-003 | Vocabulary row `accountabilityLocus`; row `Cartesian`/`methodicalDoub-monitoring, loss of autonomy, small humiliations | Le Guin para; vocabulary row livedExperienceoding harm | Trained models encode past decisions as binding without overruling | Vocabulary, precedentialW
+- legibility | Harm of being acted oneight row
+- Forum-less cross-border harm | Models built in one jurisdi by a system one cannot understand, creating an asymmetry betweenction harm people in others with no available forum | Vocabulary, jurisdiction being read and being unreadable | Clarke para; vocabulary row row
+- Unjust profit from wrong | "No one shall profit from his own wrong" (Ri legibility
+- manipulability | Harm from adversaries exploiting a lens via spoofedt` (Limit)
+- Harm as family resemblance | "Harm" has no single shared feature, covering physical injury, insult, loss of chance and dignitary harm | Vocabulary row `conceptStructure`; Section 2 ggs) as a principle | Council output, Dworkin; Vocabulary, princip or adversarial inputs, so protective systems become tools of harm |les row
+- Consent to harm / harm justWittgenstein bullet (line 97)
+- Harm as assessed, not intrinsic | Ontology commitment that harm is a judgment made by a lens, not a fixed property | Vocabul Dick para; vocabulary row manipulability
+- authenticityAssumption / liar's dividend |ification | Not addressed directly; only implied Harm when fabricated evidence is passed off as real, or real in the reasonable-person and profit-from-wrong principles | evidence is dismissed as fake, eroding the factual floor | Dick para; vocabary row `conceptStructure` (Explanation)
+- Unfamiliar harm not recognised | Harm lacking a familiar explanatory story often goes unrecognised, since diagnosis works (no direct passage;ulary row authenticityAssumption; Real-world examples
+- powerAsymmetry | noted for completeness)
+
+HITS:
+3 | direct | reputational dam Harm from imbalance of power between lens-holder and subage from a hallucinated defamatory claim | Vocabulary, remedy row | "money damages poorlyject, which removes effective refusal, voice and remedy | Butler para; om fit harms like reputational damage from a hallucinated defamatory claim"
+7 | partial | unperceivedissions table row powerAsymmetry; vocabulary row powerAsymmetry
+- consentUnderAsymmetry abductively | Vocabulary row `inferenceModes`
+- Harm outside exemplars unrecognised | Harms unlike paradigm cases may go unrecognised because exemplars anchor recognition | Vocabulary row `exem harm excluded for legal purposes until discovered | Council output, Ginsburg | Harm of consent given where refusal is not a real option (take-it-or-leave-it ter; Vocabulary, limitationPeriod row | "a harm that can't be seen can't be challenged in time"ms), so the consent is a formality | Butler para; vocabulary row consentUnderAsymmetry
+- compressionLo
+10 | partial | breach of standard of care plus causal link (plars`
+- Dissolving facts into opinion | A lens treats an established fact as just an opinion, making a contested harm look negotiable | Section 1 Arendt paragraph (line 55); Vocabss / fabrication | Harm from a lossy model thatreasonable-person negligence) | Vocabulary, reasonablePerson row | "held loses rare specifics, fills g to an objective standard despite acting 'to the best of his judgment'"
+10 | partial | causal link as liulary row `factHandling`
+- Harm to people's shared concept of experience | Lacking shared concepts to articulate harm, so experience cannot be namedaps plausibly, and so loses minority perspectives while sability gate (Palsgraf) | Vocabulary, causationTest row | "limited liability to foreseounding authoritative | Chiang para; vocabulary row compressionLoss
+- cognitiveAlteration | Harmeable plaintiffs"
+12 | partial | lost chance as a harm | Vocab to holders' memory, judgment and sense of self from relying on a lens (extends | Vocabulary row `languageRules` (Explanation) and row `conceptStructure`
+
+HITS:
+- 31 | partial | factHandling / dissolving facts into opinion | Section 1 (line 55); Vocabulary row `factHandlingulary, remedy row | "loss of a chance at a job"
+12 | partial | precautionary burden on party creating u the effect-on-holder) | Chiang para; vocabulary row cognitiveAncertain risk | Vocabulary, standardOfProof row | "shift the burden when harm is uncertain"
+12 lteration
+- accountabilityLaundering | Harm that makes other harms unanswerable by| partial | risk of misuse and exposure to biased scoring before deliberately spreading responsibility so that "the system decided" | Chiang para; voc` | "A lens can turn an inconvenient fact into 'just an opinion'"
+- 31 | partial | misnaming / languageRules | Section 1 (line 57); Vocabulary row `languageRules` | " decision | Vocabulary, standing row | "risk of misuse, aggregated privacy loss, exposure to biased scoabulary row accountabilityLaundering; Real-world examples
+- moral crumple zones (blring"
+13 | partial | diffuse aggregated privacy loss across many people | Vocabulame displacement) | Harm when blame for a system's failure lands on the nary, standing row | "aggregated privacy loss, exposure to biased scoring that hasn't yet produced a decision"Sprachregelungen, language rules that turned killing into 'special treatment'"
+- 10 | partial | accountabilityLocus / rule of Nobody | Vocabulary row `accountabilityLocus` | "A harm that can't be traced to anyone whoearest, lowest-ranking human operator | vocabulary row accountabilityLaundering (Elish cit
+15 | partial | rights-holding status as normative standing | Vocabulary must answer for it is a harm with no remedy"
+- 27 | partial | accountabilityLocus / distributed responsibility | Vocabulary row `accountabilityLocus` | "responsibility is spread across data providers, developers, deployers, operators and the system itself"
+- 27 | partial |ation and explanation)
+- infrastructureDependence | Harm when chang, legalPersonhood row; Section 3 | "legal twin of moralCircle, and the two oftenes in the material substrate (vendor, cloud, chips) alter a diverge"
+16 | partial | stated rule diverging from operative action, deception- lens, often without any decision | Stephenson para; omissions table row infrastructureDependence;like | Council output, Fuller; Vocabulary, proceduralIntegrity row | "official action that doesn't match the declared rule"
+23 vocabulary row infrastructureDependence
+- interfaceAbstraction | Harm when an interface hides u | partial | facially neutral rules blocking equal functioning viancertainty and mechanism, producing misplaced trust and the oracle effect | Stephenson para proxies and unequal enforcement | Council output, Ginsburg; Vocabulary, different; vocabulary row interfaceAbstraction
+- emergentEcosystems | Eff HO-003 causal assembly | Vocabulary row `accountabilityLocus` | "harm arises from an assembly of individually innocent factors"
+- 30 | partial | priors / false-positive scaling | VocabulialBurden row | "whether facially neutral rules fall unequally"
+23 | partial | selective enforcement against one communityects produced by subcultures and markets that form around a lens, | Council output, Holmes; Vocabulary, enforcementReality row | "enforced against one community and notary row `priors` | "if a system assumes a harm or fraud is common in a group, it will find it there"
+- 30 | partial | fairnessMetric / COMPAS unequal errors | Vocabulary row `fairnessMetric` | "calibrated across races, but with higher false often larger than the lens itself | Stephenson para; vocabulary row emergent another"
+27 | partial | diffuse causation with no single identifiable cEcosystems
+- moralCircleOverTime (companion loss) | Grause | Vocabulary, causationTest row | "harm occurs without an identifiable cause"
+27 |ief and loss when relationships with companion partial | incentive structure shif systems are cut off by platform decisions | Chiang (Lifecycle) para; vocabulary row mots producing gaming | Vocabulary, incentiveEffects row | "benchmark gaming, 'ethics washing' and compliance the-positive rates for Black defendants"
+- 30 | partial | inferenceModes / poor at new kinds of harm | Vocabulary row `inferenceModes` | "may make them poor at recognizing new kinds of harm"
+- 7 | partralCircleOverTime
+- humanMachineDiscrimination | Harm of misclassification byatre"
+29 | partial | secrecy of proprietary scoring hidesial | priors / Robodebt welfare debts | Vocabulary row `priors` | "wrongly raised welfare debts through income averaging"
+- 23 | partial | priors / differential burden | Vocabulary row `priors` | "different base rates between groups drive unequal error rates human-vs-machine tests, with error rates that fall unequally on risk from the subject | Council output, Fuller; Vocabulary, proceduralInt honest humans | Dick para; vocabulary row humanMachineDiscrimination
+- narrativeFor"
+- 3 | partial | conceptStructure / dignitary harm (name only, not developed) | Vocabulary row `conceptStructure` | "Harm covers physical injury, insult, loss of chance and degrity row | "a proprietary risk score whose workings he couldn't examine"
+30 | partial | proxy-gom / slow violence | Harm that is hard to see because the framing of stignitary harm"
+- 12 | partial | conceptStructure / loss of chance (name only, not developed) | Vocabulary row `conceptStructure` | "Harm covers physical injury, insult, loss of chance and dignitary harm"
+
+CANDIDATE GAPS:
+-al optimisation (Goodhart) and encoding of historical patterns | Vocabulary, incentiveories favours sudden, attributable events over slow, distributed accumulation |Effects and differentialBurden rows | "a metric becomes a target and stops measuring"
+30 | partial | Misnaming that conceals harm | Vocabulary row `languageRules` | Euphemism that makes a harmful operation sound neutral, Le Guin para ("slow, gathering harms"); vocabulary row narrativeForm
+- futureRobustness | models reproduce historical patterns through proxies | Vocabulary, differentialBurden Harm when a lens built for earlier technology fails to foresee new row | "reproduce historical patterns through proxies even when protected attributes are removed" capabilities (failure of nerve or imagination) | Clarke para; vocabulary row futureRobustness
+31 | none found | (no hit)
+
+CANDIDATE GAPS:
+- adaptiveResponse | Subjects' gaming, evasion and resistance chang
+Harm as contested interpretive concept | Council output, Dworkin; Vocabulary, interpretiveConcing the lens, sometimes making apparent harms into adaptations | Butlerept row | The meta-level point that the word "harm" itself is essentially contested, para; vocabulary row adaptiveResponse
+
+HITS:
+1 | partial | liv hiding who does what to whom. Nearest are 31 and 18, but neither covers concealment of the harm itself.
+- Harm invisible to the assessing l so competing definitions are substantive disagreements.
+Assessed,edExperience | Le Guin para, Subject's side | "anxiety, constant self-ens | Lines 47, 137; row `falsifiers`, `immunizingMoves` | A safety lens that counts incidents and their absence both as success can make non-intrinsic harm | Section 2; Vocabulary, interpretiveConcept rowmonitoring, loss of autonomy, small humiliations, rituals of compliance"
+3 | partial | legibility | Clarke para | Harm is assessed from a perspective, not intrinsic to acts (ontology its own harm unregistrable. Recognition failure of the assessor is not covered; 1 and 7 address the victim's perception only, Omissions table row legibility | "Legibility runs both ways, and the asymmetry is the harm." ( premise).
+Time-barred or latent harm | Council output, Ginsburg; Vocabulary, limweak: autonomy-related onlyitationPeriod row | Harm excluded by limitation periods or accrual before.
+- Unrecognised harm without familiar explanation | Vocabulary rows `inferenceModes`, `exemplars` | Harm not recognised because no familiar explanatory story or paradigm case)
+13 | partial | narrativeForm | Le Guin para, Subject's side | "the discovery.
+Remedy adequacy gap | Council output,  slow, gathering harms that are better told in what I called the carrier-bag shape"
+13  exists for it. Recognition-dependence is not a category.
+- Harm as family resemblance (no shared essence) | Vocabulary row `conceptStructure`; SectionGinsburg; Vocabulary, remedy row | Harm that is named but cannot be remed| partial | acceptedHarm | Vocabulary row acceptedHarm, Exampleied by available remedy types.
+Standing gate on concrete injury | V 2 (line 97) | Meta-level claim that harm has no single defining feature, so membership is by similarity to exemplars. None of the 31 categories is a meta-concept about how harm is defined.
+- column | "communities near polluting plants accepted as 'sacrifice zones'"
+16 | partialocabulary, standing row | Requirement of particular, concrete injury that Harm as assessed rather than intrinsic | Vocabulary row `conceptStructure` | The ontology's commitment that harm is a lens-relative judgment, not an intrinsic property. No category add | consentUnderAsymmetry | Vocabulary row consentUnderAsymmetry, excludes diffuse, probabilistic and fear-based harm; inverse of category Definition | "Consent given where refusal isn't a real option"
+16 | partial | powresses the judgment-dependence of harm.
+
+COVERAGE: I read the whole file in one chunk (lines 1–174), which reached the end of the file. Some long Vocabulary-table cells were cut at  17.
+Burden of uncertainty / evidenterAsymmetry (Butler "Dawn") | Butler para | "humans are 2000 characters in the tool output (rows `priors`, `fairnessMetric`, `factHandling`, `accountabilityLocus`, `languageRules`, `inferenceModes`, `communityOfInquiry`iary allocation | Vocabulary, standardOfProof row | Harm allocated by who must'saved' by beings who give them no real choice"
+18 | partial | categoryImposition | Le Guin para, prove causation under uncertainty; procedural rather than subst Left Hand of Darkness | "the envoy keeps misreading a society because he forces his own gender categories onto it"antive.
+Unjust enrichment from wrong | Council output, Dworkin; Vocabulary, principles row | Profit gained from one
+14 | partial | interfaceAbstraction | Stephenson para | "A conversational interface mak's own wrong, the principle "no one shall profit from his own wrong."
+Forum-less cross-border harm | Ves a statistical model feel like a knowledgeable person"
+20 | partial | cognitiveAlterationocabulary, jurisdiction row | Harm to people in a jurisdiction with no eff | Chiang para | "A lens can alter the cognition of thoseective forum or enforcement.
+Drift of harm meaning | Council output, Scalia; Vocabul and others), so their final sentences were not seen. Hits from those rows rely on the visible portions. who hold it."
+23 | partial | powerAsymmetry |ary, meaningAsOf row | Semantic drift of "harm" across time, as dist Vocabulary row powerAsymmetry, Explanation | "the people most intensely subject to automated linct from contest over current meaning.
+Legenses... have the least power to contest them"
+24 | partial | moal personhood as harm-bearer | Vocabulary, legralCircleOverTime | Vocabulary row moralCircleOverTime, Historical note | "many users reported grief"alPersonhood row | Which entities can be harmed or h (companion removal; relational loss, not death)
+27 | partialold rights, distinct from moral status.
+Lost chance as harm | Vocabul | accountabilityLaundering | Vocabulary row accountabilityLaundering, Definary, remedy row | Loss of a chance at a benefit as a harm needing redition | "Using a lens or system so that responsibility... appears to belong to no one"
+27 | partial |ress.
+
+COVERAGE: Read the full file in two chunks (lines 1–154 and 155–177), infrastructureDependence | Stephenson para | "Change the plumbing and the lens changes, often without anyone deciding." then recovered the truncated tails of lines 138, 141, 145 and 156 direct
+30 | partial | specificationGaming | Vocabulary row specificationGaming, Definly; the file ends at line 177 (Related section) and I reached the end.ition | "Satisfying the literal objective of a lens or system while defeating its intent"
+30 | partial | manipulability | Vocabulary row manipulability, Explanation | "A lens that can be fooled is a lens that can be weaponized."
+30 | partial | compressionLoss | Vocabulary row compressionLoss, Explanation | "minority perspectives are disproportionately lost"
+30 | partial | humanMachineDiscrimination | Vocabulary row humanMachineDiscrimination, Explanation | "error rates that fall unequally"
+30 | partial | futureRobustness | Vocabulary row futureRobustness, Explanation | "Many AI-harm lenses were built for earlier technology and strain under new capabilities"
+31 | partial | authenticityAssumption | Vocabulary row authenticityAssumption, Explanation | "real evidence can be dismissed as fake... erodes the factual floor"
+31 | partial | emergentEcosystems (partial hit on epistemic-environment reading; weak) | Vocabulary row emergentEcosystems | "Those ecosystems often produce more effects than the lens itself." (weak, mechanism only)
+22 | partial | cognitiveAlteration | Chiang para | "dependence on AI for writing, navigation, memory and judgment may reshape human capacities" (vocabulary row cognitiveAlteration; capability erosion, weEXTRACTION:
+- Suppressed harm (suppressors) | Observations a lens could make but is actively inhibited from forming or recording; a harm hidden by the lens itself, not just missed | Section 2 (Minsky bullet); Section 3 "Blind spots"; Vocabulary row `suppressors`
+- Accepted harm (Le Guin) | A harm the lens sees and tolerates as acceptable | Section 3 "Blind spots now have four kinds"
+- Negligent blind spot | A harm the lens fails to notice through carelessness | Section 3 "Blind spots now have four kinds"
+- Constitutive blind spot (Laozi) | A harak)
+
+CANDIDATE GAPS:
+accepted harm (tm invisible because of the lens's basic structure, so it cannot be seen fromolerated, known costs borne by others) | Omelas para; vocabulary row acce inside | Section 3 "Blind spots now have four kinds"
+- ptedHarm | A harm known to the lens-Ignored complaints (precision weighting) | Signals from a group (forholder and tolerated as the price of a benefit; not missed, not a loss of cons example complaints or pain reports) are given low reliability, so they are heard but do not changeent by the victim; no category covers "knowingly accepted by the lens's judgments | Section 1 table row `precisionWeighting`; Fri others".
+misrecognition by a lens (category imposition) | Leston paragraph; Section 3 "whoseVoice"; Real Guin para; vocabulary row categoryImposition | Being misread or exc-world examples "Pain assessment bias"
+- Testimonial injustice (Fricker) | Aluded by someone else's classification scheme; the harm is mis knower's credibility is discounted through a socclassification itself, not deflated credibility (18 is about testimonyially shared prejudice; named as the social).
+blame displacement onto a scapegoat (moral crumple zone) | v form of precision weighting | Vocabulary row `precisionWeighting` (Historical note andocabulary row accountabilityLaundering (Elish) | Harm to the lowest-ranking human who Explanation)
+- Pain-assessment racial bias (Hoffman et al. absorbs blame for a system's failure; 6 cov) | False beliefs about biological difference lead to under-treatment of Black paters guilt of perpetrators, not blame imposed on innocents.
+unequal errorients' reported pain | Vocabulary row `precisionWeighting` (Example and burden of misclassification (CAPTCHA, AI-text detectors) | Dick para; Historical note)
+- Performativity as active inference | Institutions act on the world until it vocabulary row humanMachineDiscrimination | Honest or disabled users b matches their scores or predictions, so the forearing the cost of a classifier's false positives; distributive harecast makes itself true | Section 3 "performativity"; Frim not captured by 30 or 12.
+lived humiliation and compliance ston paragraph; Vocabulary row `predictionErrorHandling`
+- Platform nudging toritual under observation | Le Guin para; vocabulary row livedExperience |  match forecasts | A system shapes user behaviour to fit its predictions rather than updOngoing small indignities and self-monitoring imating itself | Vocabulary row `predictionErrorHandling` (Example, Explanation)
+-posed by constant assessment; closest is 3 (dignit Confirmation loop from sampling | A lens that searary), but the mechanism is daily surveillance rather than a discrete violation.
+
+COVERAGE: Read the file in ches only where it expects harm confirms its expectations and misses harm elsewhere2 chunks (lines 1–168, then 169–193), reaching the | Hawkins paragraph; Vocabulary row `activeSampling` (Explanation)
+- end of the file at line 193. Caveat: several vocabulary table rows were Invisible bias from unrecorded defaults | Default values filled in for missing information enc truncated at 2000 characters by the read tool, so theirode stereotypes and bias when they are not recorded | Vocabulary row `frameDefaults` (Explanation)
+- H Explanation and Limit text beyond the cut was not seen.ostile model of subject | A system that assumes bad faith treats errors as deception, causing harm at scale (Dutch childcare benefits scandal, Robodebt) | Vocabulary row `modelOfSubject` (Explanation)
+- Counterfeit people | Systems designed to pass as persons, exploiting the intentional stance to win trust, causing misplaced trust and blame and exploitable attachment | Dennett paragraph; Section 4 / Vocabulary row `stanceTowardObject`
+- Manufactured doubt (agnotology) | Institutions produce ignorance on harms; tobacco industry manufactured doubt; strategic ignorance | Vocabulary row `suppressors` (Historical note, Explanation)
+- Unmeasured harms | Organisations avoid collecting data on harms that would trigger obligations | Vocabulary row `suppressors` (Example, Explanation)
+- Undisclosed training provenance | Information about training data and objectives is withheld as a trade secret, so the party with most to lose controls the disclosure | Vocabulary row `trainingProvenance` (Explanation)
+- Fabricated authority / competence without comprehension | Fluent systems produce plausible but invented content (for example fake legal citations, Mata v. Avianca), and fluency hides failure | Dennett paragraph; Vocabulary row `comprehensionClaim`
+- Correlated shared errors | Models or lenses trained on similar data share blind spots, so aggregating them amplifies the same error | Vocabulary row `consensusMechanism` (Explanation)
+- Intent versus outcome in harm judgment | Harm assessment differs by whether lenses weigh intent (mens rea) or outcome (moral luck) | Vocabulary row `intentWeighting`
+- Accountability gap in composite lenses | Responsibility diffuses across sub-lenses (classifier, reviewer, appeal) and across AI systems that have no intent | Vocabulary rows `internalSublenses`, `intentWeighting` (cross-references to Logic review)
+- Harm-imagination framing | Governing analogies (tool, parrot, brain, employee) decide which harms are thinkable at all | Vocabulary row `governingAnalogies` (Explanation)
+- Learned-lens transmission harm | Harms arising when a model transmits compressed and recombined perspectives from its training data, including transmission errors | Vocabulary row `culturalTechnology` (Explanation, truncated in source)
+- Competing-verdict fragility | Two lenses agree on a verdict for different reasons, and the agreement breaks when circumstances change | Vocabulary row `degeneracy` (Explanation, truncated in source)
+
+HITS:
+- 18 | partial | Ignored complaints / precision weighting | Section "Conceptual territory" Friston paragraph | "A lens that assigns low precision to complaints from one group simply doesn't hear them."
+- 18 | partial | Testimonial injustice (Fricker) | Vocabulary row `precisionWeighting` | "Fricker's testimonial injustice (2007) describes the same mechanism socially."
+- 18 | partial | Voices discounted (whoseVoice) | Section 3 "Divergence on the meaning of existing attributes" | "Voices are heard but discounted."
+- 31 | partial | Manufactured doubt (agnotology) | Vocabulary row `suppressors` | "Proctor developed it using the tobacco industry's efforts to manufacture doubt."
+- 31 | partial | Fabricated authority | Vocabulary row `comprehensionClaim` (Historical note) | "lawyers filed AI-fabricated citations, became a widely cited example"
+- 29 | partial | Undisclosed training provenance | Vocabulary row `trainingProvenance` (Explanation) | "Undisclosed, a pattern HO-I.b already describes as information held by the party with most to lose"
+- 29 | partial | Unmeasured harms / suppression for avoided obligations | Vocabulary row `suppressors` (Explanation) | "when companies avoid measuring harms that would trigger obligations"
+- 16 | partial | Counterfeit people exploiting the intentional stance | Section "Conceptual territory" Dennett paragraph | "systems designed to pass as persons exploit our habit of taking the intentional stance."
+- 14 | partial | Platform nudging to match forecasts | Vocabulary row `predictionErrorHandling` (Explanation) | "a platform nudging users until behaviour matches its forecasts"
+- 27 | partial | Performativity as active inference | Section 3 "performativity"; Friston paragraph | "Tesla's performativity is active inference by institutions."
+- 27 | partial | Confirmation loop from sampling | Hawkins paragraph, "Conceptual territory" | "A lens that samples only where it expects harm will keep confirming its expectations"
+- 30 | partial | Invisible bias from unrecorded defaults | Vocabulary row `frameDefaults` (Explanation) | "unrecorded defaults become invisible bias"
+- 30 | partial | Hostile model of subject at scale | Vocabulary row `modelOfSubject` (Explanation) | "show the harm a hostile model of the subject can cause at scale"
+
+CANDIDATE GAPS:
+- Suppressed harm (suppressors) | Section 2 (Minsky) and Vocabulary row `suppressors` | Harm the lens could perceive but is actively prevented from forming or recording; no category covers deliberate non-recognition by the observer itself.
+- Accepted harm (Le Guin) | Section 3 "Blind spots" | Harm the lens recognises and tolerates as acceptable; the category set has no entry for tolerated harm as distinct from unperceived harm.
+- Negligent and constitutive blind spots | Section 3 "Blind spots" | Harm missed through carelessness or through the lens's basic structure; these are kinds of unperceived harm and are not typed in the 31 categories.
+- Audit sampling blind spot | Vocabulary row `activeSampling` | Harm concentrated where scrutiny is not directed, so audits find harm only where they already look.
+- Moral luck and intent-dependent wrongness | Vocabulary row `intentWeighting` | Whether an act counts as harmful or wrongful depends on intent or on the luck of outcome; no category addresses intent-dependence of harm.
+- Accountability diffusion in composite lenses | Vocabulary rows `internalSublenses`, `intentWeighting` | Responsibility for a harm dissolves across sub-lenses or an intentless AI system; no category covers harm that results from diffused agency.
+- Harm-imagination framing | Vocabulary row `governingAnalogies` | Analogies decide which harms are thinkable, so some harms are never seen; this is about the framing of harm rather than a kind of harm.
+- Learned-lens transmission harm | Vocabulary row `culturalTechnology` | Harm from a model transmitting compressed and recombined perspectives, including transmission loss; no category covers harm via transmission of inherited perspectives.
+- Correlated shared errors | Vocabulary row `consensusMechanism` | Lenses trained on similar data share errors, so aggregation amplifies harm; only partly covered by 27 and not named as a distinct category.
+- Competing-verdict fragility | Vocabulary row `degeneracy` | Verdicts agree for different reasons and fail together when circumstances change; a structural fragility in judgment, not a harm category.
+
+COVERAGE: Read the whole file in 2 chunks (lines 1–170, then 171–197) and reached the end at line 197. Some long Explanation cells in the vocabulary table were cut at 2000 characters by the read tool, so their tails were not seen (rows `learnedRepresentation`, `activeSampling`, `suppressors`, `predictionErrorHandling`, `precisionWeighting`, `explorationMode`, `culturalTechnology`, `degeneracy`, `reentrantIntegration`, and the rest of `stanceTowardObject`).
+<!-- copilot-message {"tools":["subagent (think)","Classical review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md","Ethics review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md","Legal review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md","Logic review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01.md","Legal review extraction: $l = Get-Content -LiteralPath '04_Ideas Topics Concepts\\Harm Ontology\\v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md' -Encoding UTF8; foreach ($i in 138,141,145,156) { $s = $l[$i-1]; \"--- line $i (len $($s.Length))\"; if ($s.Length -gt 1900) { $s.Substring(1900) } } (execute)","Physics review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01.md","Sci-Fi review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md","Cognitive review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01.md","cd \"04_Ideas Topics Concepts/Harm Ontology\"; $pats = 'one in 100,000|sacrifice zone|special treatment|setback to interests|testimonial injustice|Robodebt|proprietary risk score|deviance|COMPAS|Mata|nuisance|reasonable person|Palsgraf|moral crumple|Omelas|humiliat|performativ|precision'; Get-ChildItem -Filter \"v-0.01*\" | ForEach-Object { $n = $_.Name -replace 'v-0.01 | Review of - PerspectiveStructure 0.01.md',''; $c = (Select-String -LiteralPath $_.FullName -Pattern $pats -Encoding UTF8 | ForEach-Object { ([regex]::Matches($_.Line, $pats) | ForEach-Object { $_.Value }) }) | Group-Object | ForEach-Object { \"$($_.Name)=$($_.Count)\" }; \"$n :: \" + ($c -join ', ') } (execute)"]} -->
+[Timestamp: 2026/11/28 21:44:09]
