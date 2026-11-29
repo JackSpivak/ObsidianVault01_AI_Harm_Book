@@ -132,6 +132,8 @@ Why should we (and by extension, our systems) care? Because care is the foundati
 
 Therefore, an AI that incorporates care into its core ontology recognizes a profound limitation: it recognizes that human life, human suffering, and human meaning possess an unquantifiable dignity that no optimization metric can capture. When an AI "cares" about restraining itself, it is acknowledging the boundary where its competence ends and human moral agency begins. It is stepping back to let human beings be human.
 
+We teach each other, and our children, to care. We teach AI nearly everything else. Can we teach AI to care? If we can, how could we not? And if we will not, what does that say about us? Cain answered God's question with one of his own: "Am I my brother's keeper?"[^1] It was an evasion, and we have never stopped answering it badly. Can we expect AI to ask us?
+
 ---
 
 ### Part IV: The Ultimate Stakes
@@ -151,3 +153,5 @@ That is the future worth fighting for. And that is why boundaries, instructions,
 ## Linked Notes & References
 - [[Verbatim Author Musings & Inquiries — Chronological Capture]]
 - [[Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
+
+[^1]: Genesis 4:9, King James Version: "And the LORD said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother's keeper?"
