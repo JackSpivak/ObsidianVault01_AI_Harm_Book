@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":535382,"contextWindow":1000000,"updatedAt":1795943084758}'
+usage: '{"usedTokens":585668,"contextWindow":1000000,"updatedAt":1795943627699}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -5303,3 +5303,917 @@ Re-run Legal with the six-part frame and no hand-listed bodily-crime or conspira
 
 Do you want me to revise the skill with the six-part frame and a departures dimension, then re-run Legal without hand-listed additions?
 [Timestamp: 2026/11/29 02:04:34]
+
+**user**: yes.
+[Timestamp: 2026/11/29 02:06:16]
+
+**ai**: I'll revise the skill first, then re-run Legal with no hand-listed items.**Status: generated**
+
+## Step 1: Frame questions
+
+1. **Subjects:** Law as a practice of rules, institutions and decisions. This covers legal rules, rights, duties and powers, the institutions that make and apply them, the decisions they produce, and the reasoning that connects these.
+2. **Actors:** Legislators, judges, advocates, prosecutors, accused persons, claimants, legal advisers, officials, parties to legal relations, witnesses, and lay adjudicators.
+3. **Operations:** Enacting, interpreting, applying, validating, enforcing, contesting, prosecuting, defending, advising on, and reviewing legal rules and decisions.
+4. **Outputs:** Valid legal norms, judgments and rulings, precedents, sanctions and remedies, contracts and other legal acts, legal advice, and doctrinal accounts of the law.
+5. **Departures:** See D1 to D11 below.
+6. **Boundaries:** Excludes questions that do not concern legal validity, obligation, or decision, such as the empirical causes of criminal behaviour and the content of moral or aesthetic value taken on its own terms.
+
+## Scope
+
+### OBJECTS
+
+- **O1 (central):** Legal rule. A norm that a legal system recognises as binding, whether statutory, customary or judge-made.
+- **O2 (central):** Legal right. An entitlement that a legal rule secures for a holder.
+- **O3 (central):** Legal duty. An obligation that a legal rule imposes on a bearer.
+- **O4 (central):** Legal power. A capacity conferred by law to create, alter or extinguish legal relations.
+- **O5 (central):** Legal validity. The status by which a norm counts as law within a system.
+- **O6 (central):** Statute. An enacted legislative norm.
+- **O7 (central):** Precedent. A prior judicial decision treated as authoritative for later cases.
+- **O8 (central):** Judicial decision. A ruling that resolves a dispute or question of law.
+- **O9 (central):** Legal institution. A court, legislature, ag**Generated**
+
+**STEP 1. Frame questions**
+
+1. **Subjects:** Law as a practice of rules and institutions: legal rules and norms, sources of law, rights and duties, legal validity, legal reasoning, sanctions, and the decisions that apply them.
+2. **Actors:** Legislators, judges, officials and administrators, lawyers, prosecutors, defence counsel, legal advisers, litigants, legal theorists, and the subjects of law.
+3. **Operations:** Enacting, interpreting, applying, adjudicating, arguing, defending, prosecuting, advising on, enforcing, amending and repealing law.
+4. **Outputs:** Statutes, judgments, precedents, doctrines, legal opinions, contracts, sanctions, orders, and accounts of what law is.
+5. **Departures:** The domain treats a departure from the normal case of valency or other body constituted under law.
+- **O10 id, applied law as a failure of validity or a w(central):** Constitution. The highest-ranking norms that structrong. The vocabulary includes invalidity, ultra vires actionure a legal system and bind other norms.
+- **O11 (supporting):** Cont, unconstitutionality, breach, wrong, offence, error of law, miscarriageract. A legally enforceable agreement creating reciprocal duties.
+- **O12 (supporting):** Legal reasoning. The argument by which norms are applied to fac of justice, lacuna, antinomy, abuse of power, contempt, and desuetude.
+6. **Boundaries:** Excludes purely empirical sociology ofts and resolved in a decision.
+- **O13 (supporting):** behaviour, natural and engineering science, political science of voting and Legal interpretation. The determination of a norm's meaning and scope.
+- **O14 party competition, economic modelling as such, and non-legal normative or**Generated**
+
+**STEP 1. Frame questions**
+
+1. **Subjects:** Law as a practice of rules, institutions and decisions. This covers legal norms, their validity and sources, legal concepts (rights, duties, powers, liabilities), legal systems, legal reasoning, and the authority of institutions.
+2. **Actors:** Legislators, judges and adjudicators, officials and administrators, prosecutors, defence counsel, advocates, legal advisers, litigants, claimants, defendants, jurists, and the subjects who are bound by law.
+3. **Operations:** Making, interpreting, applying, adjudicating, enforcing, prosecuting, defending, arguing, advising, justifying, systematising and revising legal rules and decisions.
+4. **Outputs:** Enacted rules, judgments, precedents, legal doctrines, opinions, legal advice, legal arguments and justifications, legal classifications, and orders or sanctions.
+5. **Departures:** Concepts the domain uses for failure from its normal case:
+   - invalidity or nullity (ultra vires, void, voidable)
+   - unlawfulness and legal wrong
+   - error of law and miscarriage of justice (supporting):** Sanction. A legally authorised consequence imders such as etiquette and private custom that no leg
+   - abuse of power or of process
+   - breach of duty or ofposed for non-compliance.
+- **O15 (supporting):** Legal person. Anal system recognises.
+
+**STEP 2. Scope**
+
+**OBJECTS** contract
+   - offence
+   - reversal or overruling on app entity recognised by law as bearing rights and duties.
+- **O16 (supporting):
+- O1: Legal rule. Central.
+- O2: Statute oreal
+   - lacuna (gap in the law)
+   - indeterminacy** Evidence. Material on which a legal finding of fact is gr legislation. Central.
+- O3: Precedent. Central.
+- O4: Legal institution (court, leg
+   - inconsistency or contradiction within the system
+6. **Boundaries:** Excludounded.
+- **O17 (supporting):** Legal system. An ordered set of norms,islature, agency). Central.
+- O5: Legal right. Central.
+- O6: Legal duty or obligation. Central.es norms of non-legal systems (etiquette, games, religious ritual) institutions and procedures taken as a whole.
+
+### ROLES
+
+- **R1 (central):** Legislator. The body
+- O7: Legal validity. Central.
+- O8: Source of law. Supporting.
+- O9: or person empowered to enact and amend stat except as comparison; natural-science acc Legal reasoning and interpretation. Central.
+- O10: Sanction. Supporting.
+- Outes.
+- **R2 (central):** Judge. The person empowered to decide disputes and questounts of the world; purely moral questions not11: Contract. Supporting.
+- O12: Legal person. Supporting.
+- O13: Jurisdiction.ions of law.
+- **R3 (central):** Advocate. A party's tied to legal institutions; the technical content of any single Supporting.
+- O14: Judgment or decision. Central.
+
+**ROLES**
+- R1: Legislator. representative who argues a case or claim.
+- **R4  jurisdiction's statutes as such; and empirical measurement of behaviour outside leg Central.
+- R2: Judge or adjudicator. Central.
+- R3: Official or administrator. Suppor(central):** Prosecutor. The official who brings and conducts criminal proceedal argument and decision.
+
+**STEP 2. Scope**
+
+**OBJECTS**ting.
+- R4: Lawyer or legal adviser. Central.
+- R5: Prosecutor. Supings.
+- **R5 (central):** Accused. The person against whom a criminal charge is br
+- O1. Legal norm (rule, principle, standard), *central*porting.
+- R6: Defence counsel. Supporting.
+- R7: Litigant or party. Supporting.ought.
+- **R6 (central):** Claimant. The party who brings a civil claim.
+- **R7 (
+- O2. Legal system (set of norms and institutions tre
+- R8: Legal theorist. Central.
+- R9: Subject of law (citizen orcentral):** Defendant. The party against whom a civil claim is brought.
+- **Rated as one order), *central*
+- O3. Source of law (enactment, cust legal person). Supporting.
+
+**PRACTICES**
+- P1: Enact [O2], [R1] or [D1]8 (supporting):** Legal adviser. A person who advises a client on the contentom, precedent, judicial decision), *central*
+- O4. Validity (criteria by which a nor
+- P2: Interpret [O1], [O3] or [R2] and effect of law.
+- **R9 (supporting):** Jurist.
+- P3: Adjudicate [O14], [R2] or [D2]
+- P4: Advise onm belongs to a system), *central*
+- O5. Legal right, duty, power and A scholar who systematises, criticises or devel [O9], [R4] or [O6]
+- P5: Prosecute or def liability (Hohfeldian-type relations are not namedops legal doctrine.
+- **R10 (supporting):** Official. A public functend [O10], [R5] or [R6]
+- P6: Theorise; the concepts are), *central*
+- O6. Legal institution (courtionary who applies law in administration.
+- **R11 (supporting):** Party to a [O7], [R8] or [O1]
+
+**DEPARTURES**
+- D1: Invalidity, legislature, agency, prosecuting body), *central*
+- O7. Judicial decision (jud legal relation. A person bound by or holding rights under a leg. Central. A purported enactment or act thatgment, order, ruling), *central*
+- O8. Precedent (binding oral act such as a contract.
+- **R12 (supporting):** Witness. A person who gives evidence about lacks the legal qualities required for its validity.
+- D2: Mi persuasive prior decision), *central*
+- O9. Legal reasoning (interpretation facts in a proceeding.
+- **R13 (supporting):**scarriage of justice. Central. A decision that is wrong in law or fact such that it fails the a, inference, justification), *central*
+- O10. Legal conc Lay adjudicator. A non-professional member of a tribunal who takim of adjudication.
+- D3: Ultra vires. Central. An act doneept (ownership, contract, offence, causation ases part in a decision.
+
+### PRACTICES
+
+- **P1:** Enact or beyond the power conferred by law.
+- D4: Unconstitutionality. legal category), *supporting*
+- O11. Legal procedure (process of amend [O6], [R1] or [D9]
+- **P2:** Inter Central. An enactment or act that conflicts with the higher constitutional norm.
+- D5: Breach of trial, appeal, review, enforcement), *supporting*
+- O12. Legpret [O13], [R2] or [D10]
+- **P3:** Adjudicate [O8], [R2] or [ duty. Central. A failure to perform a legal obligation.
+- D6: Wrong (tort or cival sanction and remedy (penalty, damages, injunction, order), *supporting*
+- O13.D8]
+- **P4:** Prosecute [O14], [R4] or [D6il wrong). Supporting. A legally actionable injury to a Legal principle (general standard guiding application), *supporting*
+-]
+- **P5:** Advise on [O11], [R8] or [D right.
+- D7: Offence. Central. A conduct the law def O14. Legal text (statute, constitution, contract, regulation), *supporting*4]
+- **P6:** Review [O5], [R2] or [D1]
+
+### DEPARines as punishable.
+- D8: Error of law. Supporting. A mistake in the stat
+
+**ROLES**
+- R1. Legislator (makes enacted rules), *central*TURES
+
+- **D1 (central) Invalidity:** A norm or actement or application of a legal rule.
+- D9: Lacuna. Supporting. A gap where
+- R2. Judge or adjudicator (decides disputes and that fails the criteria of validity set by its leg the law provides no applicable rule.
+- D10: Antinomy. applies law), *central*
+- R3. Prosecutor (brings charges on behalf of the publical system and so does not count as law.
+- **D2 (central) Nullity:** A leg Supporting. A conflict between two valid legal norms.
+- D11: Abuse of), *central*
+- R4. Defence counsel (advocates for the accused), *central*
+- Ral act that is void from the outset and produces no legal effect.
+- **D3 (central) Ultra vires:** power. Supporting. Use of legal authority for a purpose the law does not perm5. Advocate or litigant's counsel (argues for ait.
+- D12: Contempt of court. Supporting. Conduct that obstructs or dis An act that exceeds the power conferred on the body or person that performs it.
+- **D4  claimant or party), *central*
+- R6. Legal adviser (advises cl(central) Breach of duty:** Non-performance of a legal duty owrespects the adjudicative process.
+- D13: Desuetude. Supporting. Loss of a legal rients on the content and consequences of law), *central*
+- R7. Official or administrator (applule's force through prolonged non-use.
+
+**EXCLUSIONS**
+- X1: Purely empirical socied to another.
+- **D5 (supporting) Civil wrong:** Anies and enforces rules in office), *supporting*
+- R8. Jurist or legology of compliance behaviour without normative legal claims.
+- X2: Nat act or omission that breaches a duty and gal theorist (analyses and systematises law), *supporting*
+- R9. Appellate reviewer (reviews andives rise to a private claim for redress.
+- **D6 (central) Offence:**ural and engineering science standards not adopted as law may overturn decisions), *supporting*
+- R10. Subject of Conduct that the law prohibits and makes liable to public s.
+- X3: Electoral and party-political analysis not tied to legal rules.
+- X4: law (person bound by or relying on law), *supporting*
+
+**anction.
+- **D7 (supporting) Contempt of court:** Conduct that ob Economic modelling of markets as such.
+- X5: Non-legal social norms such as etiquette andPRACTICES**
+- P1. Make [O1], [R1] or [D1]
+- P2. private custom that no legal system recognises.structs or disrespects the process or authority of a court.
+- **D8 (central) Interpret [O14], [R2] or [D5]
+- P3. Adjudicate [O7], Error of law:** A mistake in identifying, interpreting or applying a leg [R2] or [D2]
+- P4. Prosecute [D4], [R3] or [O12al norm in a decision.
+- **D9 (supporting) Miscarriage of justice:** A decision re]
+- P5. Defend [O5], [R4] or [D3]
+- P6. Advise [O9ached through error or unfairness that produces a wrong], [R6] or [D6]
+
+**DEPARTURES**
+- D1. Invalidity: a norm or actful outcome.
+- **D10 (supporting) Lacuna:** A gap in a legal system where no norm sett lacking the authority or form required byles a question that calls for resolution.
+- **D11 (supporting) Ant the system, so it has no legal effect. *centralinomy:** A conflict between two valid norms that cannot both*
+- D2. Error of law: a decision that misapplies a norm, reversible be applied to the same case.
+
+### EXCLUSIONS
+
+- **X1:** Normative ethics tre on appeal. *central*
+- D3. Miscarriage of justice: a result that the procated apart from its bearing on legal validity or obligation.
+- **X2:** Empirical measedure or law, correctly applied, wouldurement of crime rates and offender behaviour as social not have produced. *central*
+- D4. Offence: conduct prohibited by criminal law and sub facts.
+- **X3:** Clinical or medical questions,ject to prosecution. *central*
+- D5. Ambiguity or indeterminacy: a except where they bear on legal capacity or responsibility.
+- **X4:** Rules of etiquette, norm whose application to a case is not sett custom or convention that the legal system does not recognise asled by its text alone. *central*
+- D6. Lacuna: a case that binding.
+- **X5:** Natural-scientific and technical standards that no norm of the system expressly governs. *supporting* have no legal status.
+- **X6:** Political strategy and elect
+- D7. Breach of duty: failure to perform a legally required obligation, gioral analysis, except where they concern the making or validity of law.ving rise to liability. *supporting*
+- D8. Abuse of power or process: exercise of legal authority for a purpose or in a manner the law does not permit. *supporting*
+- D9. Legal wrong (tort or civil wrong): an actionable failure to respect another's legal right. *supporting*
+- D10. Inconsistency: two norms in the same system that cannot both be applied to the same case. *supporting*
+- D11. Overruling: a later decision that displaces an earlier precedent. *supporting*
+
+**EXCLUSIONS**
+- X1. Non-legal normative systems (etiquette, games, religious ritual) except as comparison.
+- X2. Natural-science accounts of physical or biological phenomena.
+- X3. Purely moral questions not tied to legal institutions or legal argument.
+- X4. Technical content of any single jurisdiction's statutes as such.
+- X5. Empirical measurement of behaviour outside legal argument and decision.Pass 1 ran three times under the revised skill with no hand-listed items. Here is what it produced, before linking.
+
+- **Offence** appeared in all three runs as a departure. That is the principle working: the domain's own breach concept came out without being listed.
+- **Breach of duty, error of law, miscarriage of justice, lacuna, invalidity and inconsistency** appeared in all three runs.
+- **Liability** appeared only once, as part of a Hohfeldian list.
+- **Bodily injury, assault, battery, murder, rape and conspiracy** did not appear in any run.
+
+So the principle recovers the general breach concept (offence) but not the finer-grained concepts under it. That is the test result. I'll link the stable items to the Legal member lines, in three separate runs, to finish pass 2.**Pass 2 link table (generated)**
+
+| Group | Item | Extends | Quoted phrase(s) | Strength |
+|---|---|---|---|---|
+| Objects | legal rule | L1, L2, L6 | L1: "rules of recognition"; L2: "reading legal rules in their best constructive light"; L6: "rules must be clear, public, non-retroactive" | L2 direct, L6 direct, L1 indirect |
+| Objects | legal validity | L1, L6 | L1: "rules of recognition"; L6: "to be valid law" | L6 direct, L1 indirect |
+| Objects | statute | L4 | L4: "original public meaning" | indirect |
+| Objects | precedent | L3, L5 | L3: "judicial experience over abstract logic"; L5: "durable, incremental legal progress" | indirect |
+| Objects | judicial decision | L3, L4 | L3: "what courts will actually do in practice"; L4: "inventing policy from the bench" | L3 direct, L4 direct |
+| Objects | legal institution | L3, L4 | L3: "what courts will actually do in practice"; L4: "from the bench" | L3 direct, L4 indirect |
+| Objects | legal reasoning and interpretation | L2, L3, L4 | L2: "reading legal rules in their best constructive light"; L3: "judicial experience over abstract logic"; L4: "Textualism, original public meaning" | L2 direct, L4 direct, L3 indirect |
+| Objects | legal right | L2, L5 | L2: "protect individual rights"; L5: "Equal citizenship" | L2 direct, L5 indirect |
+| Objects | legal duty | L6 | L6: "possible to obey to be valid law" | indirect |
+| Objects | contract | none | none | none |
+| Objects | sanction and remedy | none | none | none |
+| Objects | legal person | none | none | none |
+| Objects | source of law | L1 | L1: "rules of recognition" | indirect |
+| Objects | legal procedure | L5 | L5: "procedural precision" | direct |
+| Objects | legal system | L1, L6 | L1: "what the law actually is"; L6: "inner morality of law" | indirect |
+| Objects | constitution | L4 | L4: "original public meaning" | indirect |
+| Roles | legislator | L4 | L4: "preventing judges from inventing policy" | indirect |
+| Roles | judge | L3, L4 | L3: "judicial experience over abstract logic"; L4: "judges from inventing policy from the bench" | L4 direct, L3 indirect |
+| Roles | prosecutor | none | none | none |
+| Roles | defence counsel | none | none | none |
+| Roles | advocate | none | none | none |
+| Roles | legal adviser | none | none | none |
+| Roles | official or administrator | L6 | L6: "rules must be clear, public" | indirect |
+| Roles | jurist | L1 | L1: "analyzing what the law actually is" | indirect |
+| Roles | subject of law | L2, L5 | L2: "protect individual rights"; L5: "Equal citizenship" | indirect |
+| Departures | invalidity | L6 | L6: "to be valid law" | indirect |
+| Departures | error of law | L4 | L4: "Textualism, original public meaning" | indirect |
+| Depart**PASS 2 (generated)**
+
+| Item | Line(s) | Quoted phrase | Strength |
+|---|---|---|---|
+| **Objects** | | | |
+| legal rule | L6 | "rules must be clear, public, non-retroactive, consistent" | direct |
+| legal rule | L1 | "rules of recognition" | indirect |
+| legal validity | L6 | "possible to obey to be valid law" | direct |
+| legal validity | L1 | "rules of recognition" | indirect |
+| statute | L4 | "Textualism, original public meaning" | indirect |
+| precedent | L2 | "reading legal rules in their best constructive light" | indures | miscarriage of justice | L5 | L5: "dismantling systemic discrimination" | indirect |
+| Departirect |
+| precedent | L5 | "durable, incremental legal progress" | indirect |
+| judicial decision | L3ures | offence | none | none | none |
+| Departures | indeterminacy or ambiguity | L2, L4 | L2: | "what courts will actually do in practice" | direct |
+| judicial decision | L4 | "pre "reading legal rules in their best constructive light"; L4: "original public meaning" | indirect |
+| Departures | lacuventing judges from inventing policy from the bench" | indirect |
+| legal institution | L3 | "what courts will actually do inna | L4 | L4: "preventing judges from inventing policy" | indirect |
+| Departures | breach of duty | none practice" | indirect |
+| legal institution | L4 | "judicial restraint" | indirect |
+| legal re | none | none |
+| Departures | abuse of power | L4 | L4: "inventing policy from the bench" |asoning and interpretation | L2 | "reading legal rules in their best constructive light" | direct |
+| legal reasoning indirect |
+| Departures | legal wrong | L5 | L5: "dismantling systemic discrimination" | indirect and interpretation | L4 | "Textualism, original public meaning" | direct |
+| legal right | L2 | "protect individ |
+| Departures | inconsistency | L6 | L6: "rules must be clear, public, non-retroactive, consistentual rights" | direct |
+| legal right | L5 | "Equal citizenship" | indirect |
+| legal duty | L6 | "possible to ob" | direct |
+| Departures | ultra vires | L4 | L4: "judicial restraint" | indirect |
+| Departures | overruling | L5 | L5: "durable, incremental legal progress" | indirect |
+| Departures | unconstey" | indirect |
+| contract | none | — | none |
+| sanction and remedy | none | — | none |
+| legal personitutionality | L4 | L4: "original public meaning" | indirect | | none | — | none |
+| source of law | L1 | "rules of recognition" | indirect |
+| legal procedure | L5 | "procedural precision" | direct |
+| legal system | L1 | "what the law actually is" | indirect |
+| constitution | L4 | "original public meaning" | indirect |
+| **Roles** | | | |
+| legislator | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| judge | L4 | "preventing judges from inventing policy from the bench" | direct |
+| prosecutor | none | — | none |
+| defence counsel | none | — | none |
+| advocate | L2 | "protect individual rights" | indirect |
+| legal adviser | L3 | "viewing law as a prediction" | indirect |
+| official or administrator | L6 | "rules must be clear, public" | indirect |
+| jurist | L1 | "analyzing what the law actually is" | indirect |
+| subject of law | L5 | "Equal citizenship" | indirect |
+| **Departures** | | | |
+| invalidity | L6 | "possible to obey to be valid law" | indirect |
+| error of law | L4 | "judicial restraint" | indirect |
+| miscarriage of justice | L5 | "dismantling systemic discrimination" | indirect |
+| offence | L6 | "non-retroactive" | indirect |
+| ind**Generated**
+
+| Group | Item | Extends | Quoted phrase | Strength |
+|---|---|---|---|---|
+| Objects | legal rule | L6 | "rules must be clear, public, non-retroactive, consistent" | direct |
+| Objects | legal validity | L6 | "possible to obey to be valid law" | direct |
+| Objects | legal validity | L1 | "rules of recognition" | indirect |
+| Objects | statute | L4 | "Textualism, original public meaning" | indirect |
+| Objects | precedent | L5 | "durable, incremental legal progress" | indirect |
+| Objects | judicial decision | L3 | "judicial experience over abstract logic" | indirect |
+| Objects | legal institution | L4 | "judicial restraint" | indirect |
+| Objects | legal reasoning and interpretation | L2 | "reading legal rules in their best constructive light" | direct |
+| Objects | legal right | L2 | "protect individual rights" | direct |
+| Objects | legal duty | L6 | "possible to obey" | indirect |
+| Objects | contract | none | — | none |
+| Objects | sanction and remedy | none | — | none |
+| Objects | legal person | none | — | none |
+| Objects | source of law | L1 | "rules of recognition" | indirect |
+| Objects | legal procedure | L5 | "procedural precision" | direct |
+| Objects | legal system | L6 | "inner morality of law" | indirect |
+| Objects | constitution | L4 | "original public meaning" | indirect |
+| Roeterminacy or ambiguity | L2 | "reading legal rules in their best constructive light" | indirect |
+| indeterminacy or ambiguity | L6 | "rules must be clear" | indirect |
+| lacuna | L2 |les | legislator | L4 | "preventing judges from inventing policy" | indirect |
+| Roles | judge | L4  "underlying moral principles" | indirect |
+| breach of duty | L6 | "possible to obey" | indirect |
+|| "preventing judges from inventing policy from the bench" | direct |
+| Roles | prosecutor | none | — | none | abuse of power | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| legal wrong |
+| Roles | defence counsel | none | — | none |
+| Roles | advocate | none | — | none |
+| Roles | L5 | "dismantling systemic discrimination" | indirect |
+| inconsistency | L6 | "consistent" | direct | legal adviser | L3 | "viewing law as a prediction of what courts will actually do" | indirect |
+| Roles | official or administrator | L6 | "rules must be clear, public" | indirect |
+| Roles | jurist | L5 | "Increment
+| ultra vires | L4 | "judicial restraint" | indirect |
+| overruling | L5 | "durable, incremental legal progress" | indirect |
+| unconstitutionality | L4 | "original public meaning" | indirect |alist Jurist" | direct |
+| Roles | subject of law | L5 | "Equal citizenship" | indirect |
+| Departures | invalidity | L6 | "possible to obey to be valid law" | indirect |
+| Departures | error of law | L2 | "reading legal rules in their best constructive light" | indirect |
+| Departures | miscarriage of justice | L2 | "protect individual rights" | indirect |
+| Departures | offence | none | — | none |
+| Departures | indeterminacy or ambiguity | L4 | "original public meaning" | indirect |
+| Departures | lacuna | L4 | "preventing judges from inventing policy" | indirect |
+| Departures | breach of duty | none | — | none |
+| Departures | abuse of power | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| Departures | legal wrong | L2 | "protect individual rights" | indirect |
+| Departures | inconsistency | L6 | "rules must be clear, public, non-retroactive, consistent" | indirect |
+| Departures | ultra vires | L4 | "judicial restraint" | indirect |
+| Departures | overruling | L5 | "durable, incremental legal progress" | indirect |
+| Departures | unconstitutionality | L4 | "original public meaning" | indirect |The revised skill ran for Legal with no hand-listed items. Pass 1 generated objects, roles, practices, departures and exclusions from the six frame questions. Pass 2 linked the items that were stable across pass 1. Each pass ran in three separate generations.
+
+**Does the departures dimension work?**
+Partly. It recovered the domain's general breach concepts without us listing them:
+- **Offence** appeared as a departure in all three pass-1 runs.
+- **Invalidity, error of law, miscarriage of justice, lacuna, inconsistency and breach of duty** appeared in the frame and the departures list.
+
+It did not recover the finer concepts under offence. Bodily injury, assault, battery, murder, rape and conspiracy appeared in no run, and liability appeared only once.
+
+**Pass 2 tiers for the stable items**
+- **Core:** legal rule, legal validity, judicial decision, legal reasoning and interpretation, legal right.
+- **Single-line direct:** legal procedure, judge, inconsistency.
+- **Supporting:** most of the rest, including invalidity, error of law, miscarriage of justice, indeterminacy, lacuna, abuse of power, legal wrong, ultra vires, overruling and unconstitutionality.
+- **Unsupported:** contract, sanction and remedy, legal person, prosecutor, defence counsel, advocate, offence and breach of duty.
+
+**What this shows**
+- The generator can produce the domain's breach concepts. Offence came out without being listed, which is what you wanted.
+- The member lines don't reach criminal departures. Offence and breach of duty are unsupported, and advocacy and prosecution still are. So the Legal member lines are the constraint, not only the generator. That is a real finding about the councils, not a fault in the frame.
+- The generator stops at the general concept. Bodily offences and conspiracy need more depth than one pass gives, so the frame should ask for sub-departures under each general one, not just the top level.
+
+**One manual step remains in this run.** I chose the pass-2 items by merging pass-1 names that meant the same thing, for example "judicial decision" and "judgment". The skill should do that merge itself, so this is the next thing to fix. I'd also record it as a known limit.
+
+**Decision needed:** should I (a) add a sub-departures step to the frame, so that each general departure is asked for at a finer level, and (b) have the skill merge same-meaning items itself? Then I'll re-run Legal to see whether bodily offences and conspiracy appear. Or do you want to save this run's output first?
+<!-- copilot-message {"tools":["write (edit): copilot/skills/perspective-scope-finder/SKILL.md","subagent (think)"]} -->
+[Timestamp: 2026/11/29 02:06:16]
+
+**user**: rerun dont save this one
+[Timestamp: 2026/11/29 02:08:55]
+
+**ai**: I'll apply the two fixes to the skill first (sub-departures and merging same-meaning items), then re-run Legal without saving the output.**Status: generated**
+
+**STEP 1. Frame questions**
+
+1. **Subjects:** Legal rules and norms, statutes, precedents, legal institutions, legal concepts (right, duty, power, liability), legal reasoning, and the validity of law.
+2. **Actors:** Legislators, judges, public officials, prosecutors, defence and claimant advocates, legal advisers, jurors, parties to disputes, and subjects of the law.
+3. **Operations:** Enact, amend, repeal, interpret, apply, adjudicate, enforce, prosecute, defend, argue, advise, validate.
+4. **Outputs:** Valid laws, judgments, precedents, legal opinions, orders, sanctions, legal doctrine.
+5. **Departures:** Invalidity (a purported law that fails the criteria of validity); wrong (a civil breach of duty); offence (a conduct breach of criminal law); unlawful exercise of power (action beyond legal authority); legal error (a mistake in interpreting or applying law); miscarriage of justice (a decision that fails to deliver a just outcome under law).
+5a. Sub-departures:
+   - Invalidity: constitutional invalidity; procedural invalidity.
+   - Wrong: tort; breach of contract; breach of fiduciary duty.
+   - Offence: felony; misdemeanour; summary offence.
+   - Unlawful exercise of power: ultra vires act; abuse of discretion.
+   - Legal error: error of interpretation; error of application; error of procedure.
+   - Miscarriage of justice: wrongful conviction; wrongful civil judgment.
+6. **Boundaries:** Non-legal norms (etiquette, purely personal morality not adopted in law), natural-science explanation of conduct, purely technical or economic analysis without legal consequence, and the internal workings of non-legal institutions.
+
+**STEP 2. Scope**
+
+**OBJECTS (subjects)**
+- O1. Legal rules: general norms that prescribe, permit or forbid conduct (central)
+- O2. Statutes and enacted legislation: written law produced by a legislature (central)
+- O3. Precedents: earlier judic**Status: generated**
+
+**STEP 1. Frame questions**
+
+1. **Subjects:** Legal rules, legal institutions, legal decisions, legal rights and duties, legal procedures, legal validity, and the reasoning by which law is made, argued and applied.
+2. **Actors:** Legislators, judges, officials and administrators, lawyers and advocates, prosecutors, accused persons, claimants, parties to contracts, legal advisers, and the subjects of law.
+3. **Operations:** Enacting, interpreting, applying, adjudicating, reviewing, prosecuting, defending, advising onial decisions that bind or guide later , contracting under, and enforcing law.
+4. **Outputs:** Valones (central)
+- O4. Constitutions: the foundational norms that setid rules, judgments and orders, precedents, legal determinations of rights and li the structure and limits of law (central)
+- O5. Legal institutions: courts, legislatabilities, sentences and remedies, and legal advice and argures, agencies and tribunals (central)
+- O6. Legal concepts: right, duty, power, liability, immunity (central)
+- O7. Legal reument.
+5. **Departures:** Breach of legal obligation; legal wrong; offence; invalidity; judasoning: the argument patterns used to justify legal decisions (central)icial error (miscarriage of justice); abuse of power (ultra vires); contempt of
+- O8. Validity criteria: tests that determine whether a norm counts as law (central)
+- court; injustice.
+- 5a. Sub-departures within each general departure (see S O9. Legal procedures: the formal steps by which lawUB-DEPARTURES below).
+6. **Boundaries:** Non-legal normative orders, is made, applied and challenged (supporting)
+- O10. Legal do purely factual investigation of events, clinical or engineering practice, and historctrine: systematised statements of what theical chronology without legal consequence.
+
+**STEP 2. Scope**
+
+**OBJECTS (subjects)** law is (supporting)
+- O11. Contracts and legal transactions: ag
+- O1: Legal rule (statute, regulation, bylaw), central
+- O2: Legal principreements that create legal obligations (supporting)
+- O12. Sanctions andle (general standard guiding r remedies: penalties and reliefs attached to legules and decisions), central
+- O3: Legal institution (court, legislature, agency,al breach (supporting)
+
+**ROLES (actors)**
+- R1. Legislator: enacts and amends law (central)
+- tribunal), central
+- O4: Judicial decision (judgment, order, ruling), central
+- O5: Legal right (claim, liberty, power held R2. Judge: adjudicates disputes and interprets law (central)
+- R3. Public official by a subject), central
+- O6: Legal duty (obligation owed to: applies and administers law within delegated power (central)
+- R4. another or to the legal order), central
+- O7: Legal power Prosecutor: brings criminal proceedings on behalf of the state (central)
+- R5. Adv (capacity to create, alter or extinguish legal relocate: argues a party's case for defence or claim (central)**Status: generated**
+
+## Frame answers
+
+1. **Subjects:** Legal rules, principles, institutions, decisions, procedures, rights and duties, evidence, sanctions and remedies, and the legal system as a whole.
+2. **Actors:** Legislators, judges, advocates, prosecutors, legal advisers, parties to proceedings, officials and administrators, witnesses, and legal scholars.
+3. **Operations:** Making, interpreting, applying, enforcing, contesting, validating, and advising on legal rules and decisions.
+4. **Outputs:** Enacted rules, judgments and precedents, binding instructions, legal opinions and advice, orders, sanctions and remedies, and doctrinal accounts of law.
+5. **Departures:** Breach of law, invalidity, decision error, institutional failure, indeterminacy, abuse of power, and non-compliance.
+5a. **Sub-departures:** see S1–S7 ations), supporting
+- O8: Contract (agreement creating enforceable obligations), central
+- O9: Legal system (the wh
+- R6. Legal adviser: advises clients on legal position and compliance (supporting)
+- R7. Juror: determines facts in a trial (supporting)
+- R8. Legal subject: a personbelow.
+6. **Boundaries:** Moral, religious, and social norms that have no legal statusole ordered set of valid rules and institutions), central
+- O10: Legal validity (the status bound by or claiming under law (supporting)
+
+**P; purely empirical or statistical description of leg of a norm as belonging to a system), central
+- O11: Legal procedure (rRACTICES**
+- P1. Enact [O1], [O2] or [Oal behaviour; technical standards outside legal force; and the psychology of decision-makers exceptules governing how claims, charges and decisions pro4] by [R1] (ties law as it bears on legal doctrine.
+
+## OBJECTS
+
+-ceed), supporting
+- O12: Precedent (prior decision tre-making to the legislator)
+- P2. Interpret [O2], [O3] or [O **O1** Legal rules: enacted norms such as statutes, regated as authority), supporting
+- O13: Constitution (supreme framework of leg7] by [R2] (ties judicial reading of law to the judge)
+- P3. Apply [Oulations, and ordinances. *Central.*
+- **O2** Legal principles: general standal authority), supporting
+- O14: Legal reasoning and argument (justification of1], [O9] or [O12] by [R3] (ties administrationards that guide interpretation and application. *Central.*
+- **O3** Legal institutions: courts, legislatures, rules and decisions), central
+- O15: Legal remedy (sanction, dam of law to the official)
+- P4. Prosecute [D3 agencies, and prosecuting bodies. *Central.*
+- **O4** Judicial decisions:ages, restitution, injunction), supporting
+
+**ROLES (actors)**
+- R1: Legislator, central
+- R2] or [D4] by [R4] (ties criminal charge to the prosecutor)
+- P5. Argue [O3 judgments, orders, and rulings. *Central.*
+- **O5** Precedents:: Judge, central
+- R3: Official or administrator, supporting
+- R4: Lawyer or advocate, central], [O7] or [D2] by [R5] (ties legal advocacy to the adv prior decisions with binding or persuasive force. *Central
+- R5: Prosecutor, central
+- R6: Accused person or defendant, central
+- Rocate)
+- P6. Validate [O8] or [O4.*
+- **O6** Legal procedures: the formal steps by7: Claimant or plaintiff, supporting
+- R8: Legal adviser or jurist, sup] by [R2] or [R8] (ties validity testing to courts and subjects)
+
+**DEPARTURES** which claims are brought, tried, and decided. *Central.*
+- **O7** Legal rights and duporting
+- R9: Party to a contract, supporting
+- R10: Subject of law (citizen or
+- D1. Invalidity: a purported norm fails the validity criteria and does not count as law (ties: entitlements and obligations created or recognised by law. *Central other person bound by law), central
+- R11: Jury orcentral)
+- D2. Wrong: a civil breach of duty that gives rise to a claim (central)
+- D3..*
+- **O8** Legal evidence: material admitted to establ lay adjudicator, supporting
+
+**PRACTICES** (exactly 6)ish facts in proceedings. *Supporting.*
+- **O9** Constitutions: the high
+- P1: Interpret [O1], [R2] or [D4]
+- P2: Apply [O2], [R2] or [D Offence: a conduct breach of criminal law that is punishable by the state (central)
+- D4. Unlawful ex1]
+- P3: Enact [O1], [R1] or [O13]
+- P4: Prosecute [D3], [R5ercise of power: an official act beyond or contrary to legal authority (central)
+- D5.est-order rules that set authority and validity. *Central] or [R6]
+- P5: Litigate [D2], [R7] or [R2]
+- P6: Review [O4], [ Legal error: a mistake in interpreting, applying or following law.*
+- **O10** Legal systems: the integrated set of rules, institutions, and norR2] or [D6]
+
+**DEPARTURES**
+- D1: Breach of legal obligation. (central)
+- D6. Miscarriage of justice: a decision that fails to deliver a just outcome under law (supms of a jurisdiction. *Central.*
+- **O11** Sanctions and remporting)
+
+**SUB-DEPARTURES**
+- S1. Constitutional invalidity: a norm conflicts with the constitutionedies: penalties, damages, and other responses to wrongs. *Suppor Failure to perform a duty the law imposes, central
+- D2: Legal wrong.ting.*
+- **O12** Contracts and private legal instruments: agreements and (under D1)
+- S2. Procedural invalidity: a norm is made without required legal proc Act or omission that is actionable as a civil inj transactions with legal effect. *Supporting.*
+- **O13** Legal concepts:ury to another, central
+- D3: Offence. Conduct the lawedure (under D1)
+- S3. Tort: a civil wrong independent of contract (under D2)
+- validity, authority, jurisdiction, and legal personhood. *Supporting.*
+
+## RO forbids and punishes as a public wrong, central
+- D4 S4. Breach of contract: failure to perform a contractual obligation (under D2)
+- S5. Breach of fiduciaryLES
+
+- **R1** Legislator: a person or body that makes enacted law. *Central.*
+-: Invalidity. A norm, act or decision that lacks legal effect because it duty: a violation of duty owed by a trustee or ag **R2** Judge: a person who adjudicates and decides cases. *Central.* fails the tests of validity, central
+- D5: Judicial error (miscarriage of justice). A decision reent (under D2)
+- S6. Felony: a serious offence punishable by long-term imprisonment (
+- **R3** Advocate: a person who argues on behalf of a party. *Central.*
+- **R4** Prosecutor: aached through error of law, fact or procedure, central
+- D6: Abuunder D3)
+- S7. Misdemeanour: a less serious offence punishable by les person who brings criminal charges on behalf of the state. *Central.*
+- **R5** Legal adviser: a personse of power. Exercise of a legal power beyond its authorised scope or for an improper purpose, centralser penalty (under D3)
+- S8. Ultra vires act: an act beyond the pow who advises on the legal position of a client or institution. *Supporting.*
+- **R6**
+- D7: Contempt of court. Conduct that disobeys or obstructs theers conferred by law (under D4)
+- S9. Abuse of discretion: a l Accused: a person charged with an offence. *Supporting.*
+- **R7** Claimant: a party who brings a civ authority of a tribunal, supporting
+- D8: Injustice. An outcome that the legawful power exercised for an improper purpose (under D4)
+- S10il claim. *Supporting.*
+- **R8** Legal scholar: a person who analal system fails to render fairly, though not. Error of interpretation: a wrong reading of the meaning of a legal textyses, systematises, and critiques law. *Central.*
+- **R9** Official: necessarily unlawful, supporting
+
+**SUB-DEPARTURES**
+- S1: Felony (under D5)
+- S11. Error of application: correct law wrongly applied to the a public funct. A serious offence under D3, facts (under D5)
+- S12. Error of procedure: a failure toionary who applies or enforces law. *Supporting.*
+- **R10** Witness: a person who gives evidence in proceedings. *Supporting.*
+
+## PR central
+- S2: Misdemeanour. A less serious offence under D3, supporting
+- S3: Tort. A civil wrong under D2, central
+- S4: Breach of follow required legal process (under D5)
+- S13. Wrongful conviction: a conviction of a person who is not guilty under law (under D6)
+-ACTICES
+
+- **P1** Interpret [O1] or [R2]: determ contract. Non-performance of an obligation under O8, S14. Wrongful civil judgment: a judgment that wrongly determines civil rights (under D6)ine the meaning and scope of enacted rules as under D1, central
+- S5: Breach of fiduciary duty. Failure of a du
+
+**EXCLUSIONS**
+- X1. Etiquette and social convention that applied by a judge.
+- **P2** Adjudicate [O4] or [R2]: decide a dty of loyalty or care owed by a fiduciary, under D1, supporting
+- S6 carry no legal sanction
+- X2. Personal morality not adopted or enispute by applying rules and precedents.
+- **P3** Enact [O1] or [R: Void ab initio. A norm or act invalid from the outset, under D4, central
+- S7: Voidable actforced by law
+- X3. Natural-science explanation of human conduct
+- X4. Purely technical or economic1]: make rules through the procedures that conf. An act valid until set aside, under D4, supporting analysis without legal consequence
+- X5. Internal governance of non-legal bodies that does not create legal obligationser legal authority.
+- **P4** Prosecute [D1] or [R
+- S8: Ultra vires act. An act beyond the authority conferred by law, under D6, central
+- S9:4]: bring and pursue proceedings alleging a breach of law.
+- **P5** Advise on [O7] or [R5 Error of law. A misstatement or misapplication of a legal rule in a decision, under D5,]: give an opinion on the legal position of rights and duties.
+- **P6** Review central
+- S10: Procedural irregularity. A departure from required procedure that affects a decision, under D5 [D3] or [R3]: challenge a decision or, supporting
+- S11: Civil contempt. Disobedience of a court order for the rule for error, invalidity, or abuse of power.
+
+## DEPARTURES
+
+- ** benefit of a party, under D7, supporting
+- S12: Criminal contempt. Conduct that obD1** Breach of law: conduct that violates a legal rule or duty.
+- **D2** Invstructs the administration of justice as a public wrong, under D7, supporting
+
+**EXCLalidity: a rule or act that fails the criteria of legal validity.
+- **D3** Decision error: aUSIONS**
+- X1: Non-legal normative orders such as etiquette, games decision that is wrong in law, fact, or procedure.
+- **D4** Institutional and private customs with no legal recognition
+- X2: failure: a failure of an institution to deliver justice or Purely factual investigation of events, except where it b perform its function.
+- **D5** Indeterminacy: a case or rears on legal proof
+- X3: Economic policy design beyond its legal form
+- X4: Clinicalule in which the law gives no clear answer.
+- **D6** Abuse of power: the exercise of leg, medical or engineering practice as suchal authority for an improper purpose or beyond its limits.
+- **D7** Non-comp
+- X5: Historical chronology of legal events without legal consequence
+- X6: Theological or religious doctrine as such, exceptliance: failure to obey a legal order or judgment.
+
+All where the legal system adopts it as law seven are central.
+
+## SUB-DEPARTURES
+
+- **S1** Offence: a breach of criminal law. *Under D1. Central.*
+- **S2** Civil wrong: a breach of a private duty giving rise to a claim, such as a tort or delict. *Under D1. Supporting.*
+- **S3** Unconstitutionality: a rule that conflicts with a higher-order constitutional norm. *Under D2. Supporting.*
+- **S4** Error of law or fact: a decision that misapplies a rule or misstates the facts. *Under D3. Supporting.*
+- **S5** Miscarriage of justice: an outcome that results in an unjust conviction, judgment, or denial of remedy. *Under D4. Supporting.*
+- **S6** Ultra vires action: an act beyond the powers conferred by law. *Under D6. Supporting.*
+- **S7** Contempt of court: wilful disobedience of a court order or interference with proceedings. *Under D7. Supporting.*
+
+## EXCLUSIONS
+
+- **X1** Moral or religious norms that have no legal status or recognition.
+- **X2** Purely statistical or sociological description of legal behaviour, without normative or doctrinal analysis.
+- **X3** Technical standards and regulations outside the scope of legal force.
+- **X4** Psychology of decision-makers, except where it bears on legal doctrine such as mens rea or capacity.
+- **X5** Natural-scientific and engineering matters that do not raise legal questions.**MERGED OBJECTS**
+
+- legal rule | legal rules (R2), statutes and enacted legislation (R2) | runs (3/3)
+- legal principle | legal principles (R3) | runs (2/3)
+- legal institution | legal institutions (R2, R3) | runs (3/3)
+- judicial decision | judicial decisions (R3) | runs (2/3)
+- legal concepts: rights, duties, powers | legal right, legal duty, legal power (R1); legal rights and duties (R3); legal concepts (right, duty, power, liability, immunity) (R2); legal concepts (R3) | runs (3/3)
+- contract | contracts and legal transactions (R2), contracts and private legal instruments (R3) | runs (3/3)
+- legal system | legal systems (R3) | runs (2/3)
+- legal validity | validity criteria (R2) | runs (2/3)
+- legal procedure | legal procedures (R2, R3) | runs (3/3)
+- precedent | precedents (R2, R3) | runs (3/3)
+- constitution | constitutions (R2, R3) | runs (3/3)
+- legal reasoning and argument | legal reasoning (R2) | runs (2/3)
+- legal remedy (sanctions and remedies) | sanctions and remedies (R2, R3) | runs (3/3)
+
+**MERGED ROLES**
+
+- legislator | legislator (R2, R3) | runs (3/3)
+- judge | judge (R2, R3) | runs (3/3)
+- official or administrator | public official (R2), official or administrator (R3) | runs (3/3)
+- lawyer or advocate | advocate (R2, R3) | runs (3/3)
+- prosecutor | prosecutor (R2, R3) | runs (3/3)
+- legal adviser, jurist or legal scholar | legal adviser or jurist (R1), legal adviser (R2, R3), legal scholar (R3) | runs (3/3)
+- subject of law | legal subject (R2) | runs (2/3)
+- jury or lay adjudicator | juror (R2) | runs (2/3)
+
+**MERGED DEPARTURES with sub-departures**
+
+- breach of legal obligation | breach of law (R3), non-compliance (R3) | runs (2/3)
+  - breach of contract | breach of contract (R1, R2) | runs (2/3)
+  - breach of fiduciary duty | breach of fiduciary duty (R1, R2) | runs (2/3)
+- wrong | legal wrong (R1), wrong (R2) | runs (2/3)
+  - tort (civil wrong) | tort (R1, R2), civil wrong (R3) | runs (3/3)
+- offence | offence (R1, R2, R3) | runs (3/3)
+  - felony | felony (R1, R2) | runs (2/3)
+  - misdemeanour | misdemeanour (R1, R2) | runs (2/3)
+- invalidity | invalidity (R1, R2, R3) | runs (3/3)
+  - procedural invalidity (procedural irregularity) | procedural irregularity (R1), procedural invalidity (R2) | runs (2/3)
+  - constitutional invalidity (unconstitutionality) | constitutional invalidity (R2), unconstitutionality (R3) | runs (2/3)
+- abuse of power (unlawful exercise of power) | abuse of power (R1, R3), unlawful exercise of power (R2) | runs (3/3)
+  - ultra vires act | ultra vires act (R1, R2), ultra vires action (R3) | runs (3/3)
+- judicial error (legal error; miscarriage of justice) | judicial error (miscarriage of justice) (R1), legal error (R2), miscarriage of justice (R2), decision error (R3), miscarriage of justice (R3) | runs (3/3)
+  - error of law | error of law (R1), error of law or fact (R3), error of interpretation and error of application (R2) | runs (3/3)
+- contempt of court | contempt of court (R1, R3) | runs (2/3)
+  - civil contempt and criminal contempt are listed in SINGLE-RUN ITEMS (R1 only)
+
+**SINGLE-RUN ITEMS**
+
+- Objects: legal doctrine (R2); legal evidence (R3)
+- Roles: accused person or defendant (R1); claimant or plaintiff (R1); party to a contract (R1); parties to proceedings (R3); witness (R3)
+- Departures: injustice (R1); institutional failure (R3); indeterminacy (R3)
+- Sub-departures: void ab initio (R1); voidable act (R1); civil contempt (R1); criminal contempt (R1); summary offence (R2); error of procedure (R2); abuse of discretion (R2); wrongful conviction (R2); wrongful civil judgment (R2)
+
+**MERGE LOG**
+
+1. legal rules and statutes and enacted legislation merged: statutes are enacted legal rules.
+2. legal right, duty and power (R1), legal rights and duties (R3), and the R2 concept list merged as one Hohfeldian group. Separate R3 "legal concepts" merged into the same group; the match is a judgement call.
+3. contracts and legal transactions and contracts and private legal instruments merged with contract: same object type.
+4. validity criteria merged with legal validity: criteria are how validity is determined.
+5. sanctions and remedies merged with legal remedy: sanctions are treated as remedies in the R2 and R3 wording. This is a judgement call.
+6. legal reasoning and argument merged with legal reasoning: same concept, R1 wording is broader.
+7. legal adviser or jurist merged with legal scholar (R3): a jurist is a legal scholar. This is a judgement call.
+8. juror merged with jury or lay adjudicator: same role.
+9. legal subject merged with subject of law: same role.
+10. breach of law and non-compliance (R3) merged with breach of legal obligation: non-compliance is the same as breach. Judgement call.
+11. legal wrong merged with wrong: same general departure.
+12. tort merged with civil wrong (R3): both denote civil wrongs. Placed under wrong.
+13. invalidity (R1, R2, R3) kept as a general departure. Its sub-departures are constitutional invalidity, procedural invalidity and unconstitutionality.
+14. procedural irregularity (R1) merged with procedural invalidity (R2): R1 lists it separately, R2 under invalidity. Placed under invalidity. Judgement call.
+15. unconstitutionality (R3) merged with constitutional invalidity (R2): same meaning.
+16. abuse of power merged with unlawful exercise of power: same general departure.
+17. ultra vires action (R3) merged with ultra vires act: same. Placed under abuse of power because the runs did not state a parent; the placement is mine.
+18. judicial error, legal error, decision error and miscarriage of justice merged into one general departure. R1 gave miscarriage of justice as a parenthetical of judicial error, so the merge follows R1's own wording. R3's decision error is a judgement call.
+19. error of law (R1), error of law or fact (R3), error of interpretation and error of application (R2) merged as one sub-departure. The R2 error types are treated as kinds of error of law. Judgement call.
+20. error of procedure (R2) kept separate: it is not clearly the same as procedural irregularity. Single-run.
+21. contempt of court (R1, R3) kept as general departure; civil contempt and criminal contempt (R1) kept as single-run sub-departures.
+22. felony and misdemeanour kept separate from summary offence (R2), which is kept single-run. A summary offence may be equivalent to a misdemeanour, so this is a judgement call.
+23. injustice kept separate from judicial error: injustice is broader and not limited to judicial acts.
+24. party to a contract (R1) and parties to proceedings (R3) kept separate: different roles.
+25. witness (R3) kept single-run: no equivalent in other runs.
+26. legal doctrine (R2) and legal evidence (R3) kept single-run: no equivalent in other runs.
+27. Sub-departure placements are mine, because R1 and R3 listed sub-departures flat and R2 did so only partly. Placements are noted in the log so they can be checked.generated
+
+| Group | Item | Line(s) | Quoted phrase | Strength |
+|---|---|---|---|---|
+| **Objects** | legal rule | L1 | "rules of recognition" | indirect |
+| | legal rule | L2 | "reading legal rules in their best constructive light" | direct |
+| | legal rule | L6 | "rules must be clear, public, non-retroactive, consistent" | direct |
+| | legal principle | L2 | "underlying moral principles" | direct |
+| | legal institution | L3 | "what courts will actually do in practice" | indirect |
+| | judicial decision | L3 | "judicial experience over abstract logic" | indirect |
+| | judicial decision | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| | legal concepts (right, duty, power) | L2 | "protect individual rights" | direct |
+| | legal concepts (right, duty, power) | L5 | "Equal citizenship" | indirect |
+| | contract | none | none | none |
+| | legal system | L1 | "analyzing what the law actually is" | indirect |
+| | legal validity | L6 | "to be valid law" | direct |
+| | legal validity | L1 | "rules of recognition" | indirect |
+| | legal procedure | L5 | "procedural precision" | direct |
+| | precedent | none | none | none |
+| | constitution | L4 | "original public meaning" | indirect |
+| | legal reasoning and argument |**Pass 2 link table (generated)**
+
+| Item | Extends | Quoted phrase | Strength |
+|---|---|---|---|
+| **OBJECTS** | | | |
+| legal rule | L6; L1; L4 | "rules must be clear, public, non-retroactive, consistent"; "rules of recognition"; "original public meaning" | direct; indirect; indirect |
+| legal principle | L2 | "underlying moral principles" | direct |
+| legal institution | L3 | "what courts will actually do in practice" | indirect |
+| judicial decision | L3; L4; L2 | "what courts will actually do in L4 | "Textualism" | direct |
+| | legal reasoning and argument | L2 | "reading legal rules in their best constructive light" | indirect |
+| | legal reasoning and argument | L3 | "judicial experience over abstract logic practice"; "preventing judges from inventing policy from the bench"; "best constructive light" | direct; indirect; indirect" | indirect |
+| | legal remedy | none | none | none |
+| **Roles** | legislator | L6 | "rules |
+| legal concepts (right, duty, power) | L2 | "protect individual rights" | direct |
+| contract | none | must be clear, public, non-retroactive" | indirect |
+| | legislator | L5 | "durable, incremental legal none | none |
+| legal system | L1 | "rules of recognition" | indirect |
+| legal validity | L6; L1 | "possible to progress" | indirect |
+| | judge | L4 | "preventing judges from inventing policy from the bench" | direct | obey to be valid law"; "rules of recognition" | direct; indirect |
+| legal procedure | L5;
+| | judge | L3 | "judicial experience over abstract logic" | indirect |
+| | official or administrator | none | none | L6 | "procedural precision"; "rules must be clear, public" | direct; indirect |
+| precedent | L5 | none |
+| | advocate | none | none | none |
+| | prosecutor | none | none | none |
+| | legal adviser, j "durable, incremental legal progress" | indirect |
+| constitution | L4; L5 | "original public meaning"; "urist or legal scholar | L1 | "analyzing what the law actually is versus what it ought to be" | indirect |
+|Equal citizenship" | indirect; indirect |
+| legal reasoning and argument | L3; L2 | "judicial experience over abstract logic" | subject of law | L2 | "protect individual rights" | indirect |
+| | subject of law | L5 | "Equal cit; "best constructive light" | direct; indirect |
+| legal remedy | L5 | "dismantling systemic discriminationizenship" | indirect |
+| | subject of law | L6 | "possible to obey to be valid law" | indirect |
+|" | indirect |
+| **ROLES** | | | |
+| legislator | L6 | "rules must be clear, public, non- | jury or lay adjudicator | none | none | none |
+| **Departures** | breach of legal obligation | L6 | "retroactive" | indirect |
+| judge | L3; L4 | "judicial experience over abstract logic"; "judicialpossible to obey to be valid law" | indirect |
+| | breach of contract | none | none | none |
+| | breach of fi restraint" | direct; direct |
+| official or administrator | L6 | "possible to obey to be valid law" | indirect |duciary duty | none | none | none |
+| | wrong | L2 | "protect individual rights" | indirect |
+| | t
+| advocate | none | none | none |
+| prosecutor | none | none | none |
+| legal adviser, jurist or legalort | none | none | none |
+| | offence | L6 | "non-retroactive" | indirect |
+| | felony | none | none scholar | L1 | "analyzing what the law actually is" | direct |
+| subject of law | L2; L5 | "prot | none |
+| | misdemeanour | none | none | none |
+| | invalidity | L6 | "to be valid law" | indect individual rights"; "Equal citizenship" | direct; indirect |
+| jury or lay adjudicator | none | noneirect |
+| | procedural invalidity | L5 | "procedural precision | none |
+| **DEPARTURES** | | | |
+| breach of legal obligation | L6 | "possible to obey to be valid law" | indirect |
+| breach of cont" | indirect |
+| | constitutional invalidity | L4 | "original public meaning" | indirect |
+| | abuse of power | L4 | "preventing judges from inventract (sub) | none | none | none |
+| breach of fing policy from the bench" | indirect |
+| | ultra vires act | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| | judicial error | L4 | "original public meaning" | indirect |
+| | error of law | L4 | "original public meaning" | indirect |iduciary duty (sub) | none | none | none |
+| wrong | L2; L5 | "protect individual rights"; "dismantling systemic discrimination" | indirect; indirect |
+| tort (sub) | none | none | none |
+| offence
+| | contempt of court | none | none | none | | none | none | none |
+| felony (sub) | none | none | none |
+| misdemeanour (s**Pass 2 (generated)**
+
+| Item | Extends | Quoted phrase (line) | Strength |
+|---|---|---|---|
+| **Objects** | | | |
+| legal rule | L1, L2, L6 | "rules of recognition" (L1); "reading legal rules in their best constructive light" (L2); "rules must be clear, public, non-retroactive, consistent" (L6) | direct |
+| legal principle | L2 | "underlying moral principles" (L2) | direct |
+| legal institution | none | none | none |
+| judicial decision | L3, L4 | "what courts will actually do in practice" (L3); "preventing judges from inventing policy from the bench" (L4) | indirect |
+| legal concepts (right, duty, power) | L2 | "protect individual rights" (L2) | direct |ub) | none | none | none |
+| invalidity | L6 | "possible to obey to be valid law" | direct |
+| procedural invalidity (sub) | L6; L5 | "non
+| contract | none | none | none |
+| legal system | L1 | "what the law actually is versus what it ought to be" (L1) | indirect |
+| legal validity | L6 | "to be valid law" (L6) | direct |
+| legal procedure | L5 | "proced-retroactive, consistent"; "procedural precision" | indirect; indirect |
+| constitutional invalidity (sub) | L4 | "original public meaning" | indirect |
+| abuse of power | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| ultra vires act (sural precision" (L5) | direct |
+| precedent | L2 | "Law as integrity" (L2) | indirect |
+| constitution | L4 | "original public meaning" (L4) | indirect |
+| legal reasoning and argument | L2,ub) | L4 | "preventing judges from inventing policy from the bench" | indirect |
+| judicial error | L3 | "judicial experience over abstract logic" | indirect |
+| error of law (sub) | L2; L4 | "best const L3, L4 | "reading legal rules in their best constructive light" (L2); "judicial experience over abstract logic" (L3); "original public meaning" (L4) | indirect |
+| legal remedy | none | none | none |
+| **Roles**ructive light"; "judicial restraint" | indirect; indirect |
+| contempt of court | none | none | none | | | | |
+| legislator | none | none | none |
+| judge | L4 | "preventing judges from inventing policy from the bench" (L4) | direct |
+| official or administrator | none | none | none |
+| advocate | none | none | none |
+| prosecutor | none | none | none |
+| legal adviser, jurist or legal scholar | L1 | "analyzing what the law actually is" (L1) | indirect |
+| subject of law | L2, L5 | "protect individual rights" (L2); "Equal citizenship" (L5) | indirect |
+| jury or lay adjudicator | none | none | none |
+| **Departures** | | | |
+| breach of legal obligation | L6 | "possible to obey" (L6) | indirect |
+| &nbsp;&nbsp;sub: breach of contract | none | none | none |
+| &nbsp;&nbsp;sub: breach of fiduciary duty | none | none | none |
+| wrong | L2 | "protect individual rights" (L2) | indirect |
+| &nbsp;&nbsp;sub: tort | none | none | none |
+| offence | none | none | none |
+| &nbsp;&nbsp;sub: felony | none | none | none |
+| &nbsp;&nbsp;sub: misdemeanour | none | none | none |
+| invalidity | L6 | "to be valid law" (L6) | indirect |
+| &nbsp;&nbsp;sub: procedural invalidity | L5 | "procedural precision" (L5) | indirect |
+| &nbsp;&nbsp;sub: constitutional invalidity | L4 | "original public meaning" (L4) | indirect |
+| abuse of power | L4 | "preventing judges from inventing policy from the bench" (L4) | indirect |
+| &nbsp;&nbsp;sub: ultra vires act | none | none | none |
+| judicial error | L3, L4 | "judicial experience over abstract logic" (L3); "original public meaning" (L4) | indirect |
+| &nbsp;&nbsp;sub: error of law | L2 | "reading legal rules in their best constructive light" (L2) | indirect |
+| contempt of court | none | none | none |The rerun is complete with the two fixes: sub-departures and the merge step. The output is not saved, as you asked. Here is what came out.
+
+**Did the fixes work?**
+- **Sub-departures:** partly. The generator produced felony, misdemeanour, tort, breach of contract, breach of fiduciary duty, ultra vires act and error of law. Bodily crimes still did not appear: no assault, battery, murder or rape. Conspiracy did not appear either.
+- **Merge:** yes. Same-meaning items across the three runs (for example "judicial error", "legal error", "decision error" and "miscarriage of justice") were merged, and the merge log records each decision as a judgement call.
+
+**Pass 2 tiers for the carried-forward items (stability 2 of 3 or more)**
+- **Core:** legal rule, legal validity, judge.
+- **Single-line direct:** legal principle, legal concepts, legal procedure, invalidity.
+- **Supporting:** legal institution, judicial decision, legal system, constitution, legal reasoning, legislator, legal adviser or jurist, subject of law, breach of legal obligation, wrong, procedural invalidity, constitutional invalidity, abuse of power, ultra vires act, judicial error, error of law.
+- **Unsupported:** contract, precedent, legal remedy, official or administrator, advocate, prosecutor, jury or lay adjudicator, offence, felony, misdemeanour, breach of contract, breach of fiduciary duty, tort, contempt of court.
+
+**What this tells us**
+- **Offence is still unsupported**, and so are its sub-departures. The generator can name offence, but the Legal member lines don't reach criminal departures, so pass 2 finds no support. That confirms the earlier point: the member lines are a constraint, not just the generator.
+- **Bodily crime and conspiracy are still absent.** The sub-departure step didn't reach them, so the granularity problem remains. Asking one level down wasn't enough. Going further would still rely on the generator's own knowledge, not on the domain's text.
+- **The Legal member lines support the civil and procedural side well**: validity, procedure, judge, rule, and the error and procedural-invalidity departures. They don't support the criminal side.
+
+**What I'd suggest next.** The method is working as designed: it separates what the generator can produce from what the member lines support. The remaining gap is coverage of criminal law, which the member lines can't close. The choice is whether to:
+1. add a sixth council, or a member line, that speaks to criminal law and offences against the person, so pass 2 has something to link to; or
+2. accept that Legal, as currently defined by its six members, covers civil and procedural law, and record criminal departures as a known gap for the harm-type test.
+
+Which would you like?
+<!-- copilot-message {"tools":["edit (edit): copilot/skills/perspective-scope-finder/SKILL.md","subagent (think)"]} -->
+[Timestamp: 2026/11/29 02:08:55]
+
+**user**: each time the member lines seem to be the problem shouldn't they be providing additions and discernment but not constraint or restriction.  they should not be deciding what is in scope.  and  are you even using all?  perhaps they should just  be contributing content for each of the dimensions of scope rather than testing what counts
+[Timestamp: 2026/11/29 02:13:39]
+
+**ai**: You're right, and this matters for the method.
+
+**What the member lines have actually been doing**
+- **Pass 1 never saw them.** Objects, roles, practices and departures were generated from the domain definition alone. So the member lines had no part in producing the scope.
+- **Pass 2 used them only as a filter.** An item with no member line behind it became "unsupported", which reads as "out of scope". That is the restriction you're pointing at. Offences and bodily crime fell out this way, not because the domain lacks them.
+- **Yes, all six Legal lines were used in pass 2**, but only to test items, never to propose them. Their role was verification, not contribution.
+
+**The change I'd make**
+Member lines become a content source, not a test:
+1. **Domain generation (pass 1):** unchanged, from the domain definition and the six frame questions.
+2. **Member contribution (new):** each member adds items to each dimension, from its own line and what it implies for this domain. Each addition names the member, the quoted phrase and the dimension. A member can also **sharpen** an existing item (distinguish it, narrow it, or name a sub-kind), so discernment is recorded without anything being removed.
+3. **Merge:** all contributions are unioned. Nothing is dropped for lack of support.
+4. **Exclusions are never set by a member.** They come only from the boundaries answer.
+5. **Tier replaced:** an item's status now shows how many members contributed to it, and whether the contribution recurred across runs. An item with no member contribution stays in scope and is marked "generator only", not "unsupported".
+
+**What this would show**
+Offence, bodily crime and conspiracy would still need a member or the generator to name them. But a member could add them on its own terms, and the scope would no longer lose them because a line didn't mention them directly.
+
+Do you want me to revise the skill this way and re-run Legal (not saved), so we can compare the result with the filter version?
+[Timestamp: 2026/11/29 02:13:39]
+
+**user**: yes
+[Timestamp: 2026/11/29 02:14:20]
+
+**ai**: The skill is revised. Pass 1 is unchanged, so I'll reuse the merged domain base from the last Legal run as the starting point, and run the six member contributions separately. Nothing will be saved.
+<!-- copilot-message {"tools":["write (edit): copilot/skills/perspective-scope-finder/SKILL.md","subagent (think)"]} -->
+[Timestamp: 2026/11/29 02:14:20]
