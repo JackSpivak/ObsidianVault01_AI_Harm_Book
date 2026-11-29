@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":529554,"contextWindow":1000000,"updatedAt":1795942298903}'
+usage: '{"usedTokens":535382,"contextWindow":1000000,"updatedAt":1795943084758}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -5210,3 +5210,96 @@ Jurisdiction, advocacy, defence, precedent, advocate, defendant, argue/represent
 **Next step.** Do you want me to save this as a test output in the Perspective Scopes folder, and then run the same method for the other six scopes? Or would you like to settle the borderline cases first, since they change the counts?
 <!-- copilot-message {"tools":["subagent (think)","Legal scope vs 31 harm bundles pilot: read (read): 04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl","Legal scope vs 31 harm bundles pilot: read (read): 04_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/Legal Theory & Jurisprudence scope (run 2026-11-29).md","Legal scope vs 31 harm bundles pilot: grep (search): 04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl"]} -->
 [Timestamp: 2026/11/29 01:49:19]
+
+**user**: if experiential is excluded from legal, where will bodily injury type of harm actually be within the legal perspective as it should be?
+[Timestamp: 2026/11/29 01:56:38]
+
+**ai**: Experiential isn't excluded from the Legal scope. Nothing in the Legal scope excludes it; the Legal scope just has no item that covers it. That is a gap in the scope, not a boundary.
+
+**Where bodily injury sits legally, in the v1 categories**
+- **Private Tortious Harm** is the main home. Its note says it "spans physical bodily injury, property damage, and economic loss", and its example is a car crash. The text test matched it to Legal through the civil remedy and the legal duty, not through a bodily-injury object.
+- **Psychological & Emotional Trauma** carries the legal forms of felt harm: its altLabels are "Pain and Suffering Damages", IIED and NIED.
+- **Public Criminal Harm** covers bodily harm when it is prosecuted as assault.
+
+**Why the Legal scope misses it**
+The scope has no object for personal or bodily injury. Remedy, standing and jurisdiction are there, but the thing that remedies and tort claims are about is not. So the test could only reach bodily injury indirectly, through tort remedy.
+
+**The fix**
+Bodily or personal injury should be a required Legal object, because it is what tort and criminal law examine, not just a side effect. The right route is to add it to the approved required list, re-run pass 1 and pass 2, and re-test against the 31 bundles. That keeps the scope honest. Adding it to the output file by hand would skip the stability check.
+
+Do you want me to propose the new required object (with its reason), then re-run Legal pass 1 and pass 2 under the same procedure?
+[Timestamp: 2026/11/29 01:56:38]
+
+**user**: got it.  also were do criminal harms to body live like assult, battery, murder, rape etc
+[Timestamp: 2026/11/29 01:57:52]
+
+**ai**: Only assault appears in v1, and it appears only in the Public Criminal category. Battery, murder and rape are not in the v1 file at all.
+
+**Where bodily crimes sit in v1**
+- **Assault** is in **Public Criminal Harm** (WelfareInterestCategory branch). Its note says criminal law treats even an assault on an individual "primarily as an injury against the sovereign state and the public at large". That is the legal framing, and it is the reason assault belongs under public harm rather than personal harm.
+- **Battery** is not named. It would fall under the same category by the same reasoning, but v1 doesn't say so.
+- **Murder** is not named as a criminal harm. The nearest v1 category is **Wrongful Death & Loss of Consortium**, which is a civil action by survivors for lost support and relational goods. It covers the damage to dependants, not the killing itself.
+- **Rape** and other sexual offences are absent from v1 altogether. They are not in the Public Criminal examples, the bodily categories or the attribute values.
+
+**What this means for the Legal scope**
+Bodily crimes are a real part of the criminal side of Legal, and the Legal scope has no item for them. Together with bodily or personal injury, a criminal-offence object (or two: offences against the person, and offences against the state) would cover this. Murder and rape cannot be placed by v1 at all, so they are a gap in v1 as well as in the scope.
+
+**Decision needed**
+Should I propose the Legal scope additions together (bodily or personal injury, and offences against the person), with their reasons, and then re-run the Legal scope under the same procedure? I would also flag, separately, that v1 has no sexual offences, since that is a content gap in the harm vocabulary, not only a scope gap.
+<!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/ontology/Interdisciplinary Harm Ontology v1.ttl"]} -->
+[Timestamp: 2026/11/29 01:57:52]
+
+**user**: i am surprised that neither our thinkers nor the LLM produced scope including crimes of bodily harm.  why do you think so?  also conspiracy seems to be missing as well
+[Timestamp: 2026/11/29 02:00:39]
+
+**ai**: I think the omission has four causes, and the first two are mine.
+
+**1. My domain definition left them out.** The Legal domain definition I wrote says "rules and institutions, decisions, and the people who make, argue, apply, defend, prosecute and advise". It never mentions offences, crime, liability, culpability or intent. The generator could only work from what the definition named, so it produced procedural and institutional objects. I wrote the definition, so this is my error.
+
+**2. The rule against harm-type language removed the content.** The pass-1 rules say "do not describe harms or harm types". That rule was meant to keep harm categories out of scope. But criminal offences like assault, battery and murder are legal objects, not harm categories, and the rule doesn't distinguish the two. So the generator avoided the whole area. The rule needs a clear line: offences and liability modes are scope objects; harm categories are not.
+
+**3. The member lines don't reach crime.** Hart, Dworkin, Holmes, Scalia, Ginsburg and Fuller reason about validity, interpretation, procedure and judicial behaviour. None discusses offences against the person, or the doctrines of liability. So even if an object had been generated, pass 2 had no line to link it to, and it would have been tiered unsupported. This is the same gap that hides advocacy and defence.
+
+**4. Conspiracy is a liability doctrine, and the scope has none.** Conspiracy, attempt, complicity and vicarious liability describe how someone is answerable for an offence. The Legal scope has no object for liability, culpability or intent, and the v1 harm categories have no equivalent. I haven't searched v1 for "conspiracy" yet, but I'd expect the same result.
+
+**What I'd change**
+- Rewrite the domain definition to name offences, liability and culpability, as the author-written input.
+- Split the rule: scope may include offences and liability modes as legal objects, but not harm types.
+- Accept that member lines may not support these. Gaps should show, not be filled.
+
+Do you want me to check v1 for conspiracy, and then propose the revised domain definition and the new Legal objects (bodily or personal injury, offences against the person, liability modes), with reasons, before re-running?
+[Timestamp: 2026/11/29 02:00:39]
+
+**user**: yes, this is certainly true for law.  but the whole point of this exercise is to generate scope not have to specify it as required items? no?  is there a general principle level inclusion we could frame here?  we will obviously need this pattern for hte other perspectives as well and i would prefer the skill not be so dependant on our manually including required scope items
+[Timestamp: 2026/11/29 02:04:34]
+
+**ai**: You're right, and the aim is for the skill to generate the scope. The fix I suggested would have made the scope depend on our manually listing items, which doesn't scale. The change should be to the general principle the generator uses.
+
+**A general principle for inclusion**
+A domain's scope should cover six things, whatever the domain:
+
+1. **Subjects:** what the domain examines.
+2. **Actors:** who acts in it.
+3. **Operations:** what is done to the subjects.
+4. **Outputs:** what the domain produces (verdicts, fixes, predictions, remedies).
+5. **Departures:** what the domain itself treats as a breach, failure or error from its normal case, in its own terms.
+6. **Boundaries:** what it excludes.
+
+Items 1 to 4 are already in the skill as objects, roles, practices and exclusions. The missing piece is item 5, departures. Each domain has its own concept of what goes wrong, and our scopes have left it out:
+- **Law:** offences, wrongs, liability (where bodily crime, battery and conspiracy would sit).
+- **Physics:** failure, breakdown, error at scale.
+- **Ethics:** wrongdoing, vice, harm to standing.
+- **Cognitive science:** misprediction, misattribution, error.
+- **Classical:** excess, deficiency and the disordering of role.
+- **Sci-fi:** loss of control, collapse of a system.
+
+**How it fits the skill**
+- Add a fifth dimension, **departures**, with its own table. The generator asks: "What does this domain itself treat as a breach, failure or error from its normal case? Name each in the domain's own vocabulary."
+- The required lists become optional. The generator derives the standard items from the six-part frame, and the author only reviews them.
+- Keep the ban on **harm types**, but allow **departures and offences** as scope objects. Offences are legal objects, not harm categories, and departures are the domain's own concept of breach, not a harm category from v1.
+
+**How we'd test it**
+Re-run Legal with the six-part frame and no hand-listed bodily-crime or conspiracy items. If bodily offences, battery and conspiracy come out of the departures dimension, the principle works. If they don't, we learn something about the frame.
+
+Do you want me to revise the skill with the six-part frame and a departures dimension, then re-run Legal without hand-listed additions?
+[Timestamp: 2026/11/29 02:04:34]
