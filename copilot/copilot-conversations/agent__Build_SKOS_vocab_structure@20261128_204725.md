@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":296513,"contextWindow":1000000,"updatedAt":1795936208339}'
+usage: '{"usedTokens":299680,"contextWindow":1000000,"updatedAt":1795936904496}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -1439,3 +1439,89 @@ Do you want me to log this as a question for HD30, so the definitions are checke
 
 Which do you want me to record as the preliminary proposal?
 [Timestamp: 2026/11/29 00:10:02]
+
+**user**: i am wondering if this exercise is even generating preliminary value.
+
+Perhaps we need to develop a better preliminary partitioning methodology.
+
+in Harm Ontology v1 ttl and compendium we have rich narrative.
+we also have a list of 7 perspectivetypes.
+
+for the harmtypes in v1, which narrative fields do we have filled out with values?
+
+i am thinking that if we :
+0. recognize/notice that these harm types originated by eliciting types of harm considered within various perspectives
+0a. somehow i thought we recorded the respective perspective as source.  maybe not
+1. use the collection of narrative content for each of the harm types - definition, source, notes, historical, explanation, labels
+2. use the 7 named perspectives
+3. invite use of the LLM to categorize these named harms (by virtue of matching on the collection of narrative content) as associated with one or more of the 7 named perspectives
+
+is it possible to craft a prompt that espresses this proceedure?
+[Timestamp: 2026/11/29 00:21:30]
+
+**ai**: This exercise is only partly generating value. It has so far matched categories against review text, which the reviews weren't written to support. A narrative-based method would give a sounder starting point. Yes, a prompt can express the procedure, but one step should be done before the LLM sees anything.
+
+**1. Narrative fields filled in v1 for the harm categories**
+
+From my earlier count of the v1 file (approximate, since counts also include attribute concepts):
+
+| Field | Present on | Notes |
+|---|---|---|
+| `skos:prefLabel` | all | names |
+| `skos:definition` | all | the core definition |
+| `skos:scopeNote` | most | boundaries |
+| `skos:note` | most | explanatory narrative |
+| `skos:example` | most (29 of 31 categories, roughly) | cases |
+| `skos:historyNote` | most | names thinkers and works |
+| `skos:altLabel` | most | alternative names |
+| `dcterms:bibliographicCitation` | most | sources |
+| `skos:usageNote`, `skos:usageExample`, `skos:editorialNote` | none | settled but empty |
+
+**0a. Source perspective: you're right, it isn't recorded.** The only creator statement in v1 lists all five councils on the ontology header. Each category has no `source` perspective field. The draft model already labels the catalogue "source perspective not yet recorded".
+
+**Step 0 (before the LLM).** The `historyNote` and `bibliographicCitation` fields already name thinkers and works ("Kant, Groundwork"; "Bentham"; "Aristotle, Nicomachean Ethics"). Using that gives a rough origin for each category. It is deterministic, so it can be checked against the citations. This is a stronger starting point than asking an LLM to infer from labels.
+
+**Steps 1–3.** Give the LLM each category's narrative bundle and the seven perspective descriptions, then ask for a per-perspective association with evidence.
+
+**Draft prompt**
+
+```
+You are classifying harm categories from a structured vocabulary. For each category below, decide which of the seven perspectives recognise this harm as a category of their own, based ONLY on the narrative text provided.
+
+Perspectives (use these names exactly):
+- Classical: [scope line from the Classical review header]
+- Ethics: [scope line]
+- Legal: [scope line]
+- Logic: [scope line]
+- Physics: [scope line]
+- Sci-Fi: [scope line]
+- Cognitive: [scope line]
+
+For each category:
+1. Read the definition, scopeNote, note, example, historyNote, altLabel and bibliographicCitation.
+2. List the perspectives that recognise the harm. A perspective recognises a harm if the narrative would be used by that perspective to name, explain or assess that harm, not merely mention it.
+3. For each perspective listed, give:
+   - level: "strong" (the narrative names this harm in that perspective's own terms), "partial" (same mechanism, different framing), or "weak" (a passing or incidental link)
+   - evidence: the field name and a short quote (under 25 words) from the narrative
+4. List perspectives you considered and rejected, with a reason.
+5. Say which fields you did not have, or found empty, for this category.
+
+Rules:
+- Use only the text provided. If a field is empty, say so; do not fill it from memory.
+- Do not assume a category belongs to a perspective because of its label.
+- Treat citations as evidence of origin only where the text makes that explicit.
+- If a category fits two perspectives in different ways, record both and say how they differ.
+
+Categories:
+[paste 31 narrative bundles, one per category, with field names]
+
+Return one block per category, in the order given.
+```
+
+**Caveats**
+- The seven perspective scope lines need filling from the council review headers. I haven't checked those headers against the Logic and Cognitive rosters, so I'd take those two from the reviews, not from memory.
+- The prompt matches narrative to perspectives. It does not test whether the definitions are right. That is still HD30.
+- One model's answer is one reading. Repeat it across several runs and compare, before treating any result as a proposal.
+
+Do you want me to log this procedure as a candidate method in the ledger, and draft the 31 narrative bundles so the prompt can be run?
+[Timestamp: 2026/11/29 00:21:30]
