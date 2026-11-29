@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":294345,"contextWindow":1000000,"updatedAt":1795935716760}'
+usage: '{"usedTokens":296513,"contextWindow":1000000,"updatedAt":1795936208339}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -1388,3 +1388,54 @@ So the legal form of felt harm is already represented in categories 4 and 5. Cat
 Do you want to (a) record Legal as a gap for category 1 and point to category 4 as the legal form, (b) keep category 1 as a Sci-Fi-only preliminary proposal, or (c) do both? I'd also suggest checking category 4's altLabels against the Legal review in the same pass, since they are the evidence for Legal's felt-harm content.
 <!-- copilot-message {"tools":["grep (search): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md"]} -->
 [Timestamp: 2026/11/29 00:01:46]
+
+**user**: 1 and 4 seem like very overlapping definitions.  if either were presented to a lawyer or judge i think they would say that the definitions largely describe the same conceptual territory.  does this mean that a concept could have multiple definitions
+[Timestamp: 2026/11/29 00:07:12]
+
+**ai**: Yes, a concept can have more than one definition. SKOS allows several `skos:definition` values on one concept, and the draft model already carries several per category. The real question is whether 1 and 4 are one concept, or two concepts that overlap.
+
+**Why that matters here**
+
+- **If they are one concept:** merge them, keep one identifier, and record each perspective's wording as a separate definition with its source. The lawyer's and philosopher's versions would then sit side by side on one concept.
+- **If they are two concepts:** keep both and link them. SKOS has relations for this: `skos:closeMatch` if they are nearly the same, or `skos:narrowMatch` / `skos:broader` if one is a narrower case of the other.
+
+**What the lawyer's objection suggests**
+
+The overlap looks real in territory: both are about felt suffering. The difference is in scope. Category 4 requires a legally cognisable threshold (severe anguish, a tort), while category 1 is the general claim that felt suffering is harm. That points to a narrower-broader relation, not a merger. A court applies a narrower test than a philosophical account of harm, so keeping both is more accurate.
+
+**The open design issue**
+
+The handoff already flags this: one `skos:prefLabel` per language per concept means a category seen differently by two perspectives needs either a shared concept with per-perspective notes, or a hub with spokes. The hub-and-spoke pattern, with grades for each link, exists for exactly this case.
+
+**My recommendation**
+Keep 1 and 4 as separate concepts, linked as narrower and broader, with the overlap recorded as a mapping grade and a scope note on each. Don't merge them yet. Merging would hide the scope difference the lawyer is pointing to, and HD30 has to settle definitions before any of this is written.
+
+Do you want me to log this as a question for HD30, so the definitions are checked for overlap as well as for stability?
+[Timestamp: 2026/11/29 00:07:12]
+
+**user**: so i am not clear what to accept or not in partitioning category 1
+[Timestamp: 2026/11/29 00:10:02]
+
+**ai**: Here is the category 1 position, so you can accept or reject each part.
+
+**What the evidence supports**
+
+| Scheme | Evidence | Accept? | Why |
+|---|---|---|---|
+| Sci-Fi | Lived-experience row: "anxiety, constant self-monitoring, loss of autonomy, small humiliations" | **Accept (partial)** | The only real match. It describes felt harm to people under a lens, which is the definition. |
+| Classical | Criterion-of-truth row: a distress report "may be dismissed" by a metrics-only lens | **Reject** | It's about what counts as evidence of distress, which is category 18's territory, not felt harm. |
+| Legal | No concept of felt harm in the review | **Reject** | Legal's felt harm is category 4 (pain and suffering, emotional distress), not 1. |
+| Ethics, Physics, Logic, Cognitive | No hit | **No membership** | Ethics's felt-harm material is under category 2. |
+
+**What this means for the decision**
+- The only membership the evidence supports is **Sci-Fi, partial**.
+- That is a single hit, so it is the thinnest support of any category so far.
+- The parent question (category 1 is the v1 parent of 2 to 6) is a tree question, not a membership question. It can wait for the tree review.
+
+**Choice for you**
+1. **Accept Sci-Fi only** (my recommendation, matching the evidence).
+2. **Direct inclusion on all seven**, as you did for category 3. Note that category 3 had some evidence on five schemes, and category 1 has evidence on one, so this would rest on your direction alone.
+3. **Hold** until HD30 is complete.
+
+Which do you want me to record as the preliminary proposal?
+[Timestamp: 2026/11/29 00:10:02]
