@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "SKOS vocabulary structure"
-usage: '{"usedTokens":197953,"contextWindow":1000000,"updatedAt":1795927392544}'
+usage: '{"usedTokens":266776,"contextWindow":1000000,"updatedAt":1795927909291}'
 ---
 
 **user**: Build SKOS vocab structure
@@ -789,6 +789,157 @@ CANDIDATE GAPS:
 - Correlated shared errors | Vocabulary row `consensusMechanism` | Lenses trained on similar data share errors, so aggregation amplifies harm; only partly covered by 27 and not named as a distinct category.
 - Competing-verdict fragility | Vocabulary row `degeneracy` | Verdicts agree for different reasons and fail together when circumstances change; a structural fragility in judgment, not a harm category.
 
-COVERAGE: Read the whole file in 2 chunks (lines 1–170, then 171–197) and reached the end at line 197. Some long Explanation cells in the vocabulary table were cut at 2000 characters by the read tool, so their tails were not seen (rows `learnedRepresentation`, `activeSampling`, `suppressors`, `predictionErrorHandling`, `precisionWeighting`, `explorationMode`, `culturalTechnology`, `degeneracy`, `reentrantIntegration`, and the rest of `stanceTowardObject`).
+COVERAGE: Read the whole file in 2 chunks (lines 1–170, then 171–197) and reached the end at line 197. Some long Explanation cells in the vocabulary table were cut at 2000 characters by the read tool, so their tails were not seen (rows `learnedRepresentation`, `activeSampling`, `suppressors`, `predictionErrorHandling`, `precisionWeighting`, `explorationMode`, `culturalTechnology`, `degeneracy`, `reentrantIntegration`, and the rest of `stanceTowardObject`).The matrix is below. It was built from the seven subagent reports, so it is provisional. Nothing has been written to the vault, and no links have been proposed yet.
+
+**Legend:** D = direct, P = partial, a number after P = number of partial hits, · = no hit. Root (#0) is a hub candidate and is not scored.
+
+| # | v1 category | Cl | Et | Lg | Lo | Ph | SF | Co | Hits |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Experiential | P | · | · | · | · | P | · | 2 |
+| 2 | Hedonic | P3 | P | · | · | · | · | · | 4 |
+| 3 | Dignitary/Relational | P | P | D | P | P | P | · | 6 |
+| 4 | Psychological/Emotional Trauma | · | · | · | · | P | · | · | 1 |
+| 5 | Nuisance/Sensory Offense | · | · | · | · | · | · | · | 0 |
+| 6 | Vicarious/Moral Injury | · | P | · | · | P | · | · | 2 |
+| 7 | Welfare Interest | · | · | P | P | · | · | · | 2 |
+| 8 | Interest Setback | D | · | · | · | · | · | · | 1 |
+| 9 | Public Criminal | · | · | · | · | · | · | · | 0 |
+| 10 | Private Tortious | P3 | · | P2 | P | · | · | · | 6 |
+| 11 | Expectation & Reliance | · | · | · | · | · | · | · | 0 |
+| 12 | Probabilistic Risk | P | · | P3 | P | P2 | · | · | 7 |
+| 13 | Collective & Environmental | P | P | P | · | P2 | P2 | · | 7 |
+| 14 | Opportunity Cost & Choice Architecture | · | P | · | · | · | P | P | 3 |
+| 15 | Deontological & Rights | · | D+P3 | P | · | · | · | · | 5 |
+| 16 | Kantian Deontological | · | P | P | · | · | P2 | P | 5 |
+| 17 | Injuria Sine Damno | · | · | · | · | · | · | · | 0 |
+| 18 | Epistemic & Testimonial | P | D | · | · | P | · | P3 | 6 |
+| 19 | Fiduciary & Betrayal | · | · | · | · | · | · | · | 0 |
+| 20 | Teleological & Deprivation | · | P | · | · | · | P | · | 2 |
+| 21 | Perfectionist Teleological | · | P | · | · | · | · | · | 1 |
+| 22 | Deprivation | · | · | · | · | · | P | · | 1 |
+| 23 | Capability & Structural | P | P | P2 | P | P | P | · | 7 |
+| 24 | Wrongful Death & Consortium | · | · | · | · | · | P | · | 1 |
+| 25 | Parens Patriae & Paternalistic | · | P | · | · | · | · | · | 1 |
+| 26 | Attachment & Developmental | · | · | · | · | · | · | · | 0 |
+| 27 | Systemic, Emergent & Cybernetic | · | · | P2 | P2 | P2 | P2 | P2 | 10 |
+| 28 | Externalities & Coordination | · | P | · | · | · | · | · | 1 |
+| 29 | Information Asymmetry | · | · | P | · | · | · | P2 | 3 |
+| 30 | Algorithmic & Alignment | · | P | P2 | P3 | P | P5 | P2 | 14 |
+| 31 | Epistemic Pollution | P | · | · | P2 | P | P2 | P2 | 8 |
+
+**What the matrix shows**
+- **Six categories have no hit in any review:** Nuisance (5), Public Criminal (9), Expectation & Reliance (11), Injuria Sine Damno (17), Fiduciary (19) and Attachment (26). These zeros are provisional until the truncated table rows are checked (see below).
+- **Only four direct matches:** Interest Setback (Cl), Deontological (Et, harmless wrongs), Epistemic & Testimonial (Et, testimonial injustice), and Dignitary (Lg, reputational damage from a defamatory output).
+- **Most-supported categories:** Systemic (27) and Algorithmic (30), each with hits in all or most reviews. Algorithmic is concentrated in Sci-Fi.
+- **Legal column is thin.** It has no hit for 31 and only a few hits for the categories it would be expected to cover. That is the main reason the legal scheme can't be sized from this matrix alone.
+- **Against the pasted sample:** Nuisance → Legal (High) has no hit. Hedonic → Classical (High) is only partial, and Ethics has a partial hit too. Psychological Trauma → Cognitive (Low) has no hit, and the Physics partial is the stronger signal. Experiential → Ethics (Medium) has no hit; the matches are in Classical and Sci-Fi.
+
+**Caveats**
+- **The reports are from subagents, not from my reading.** I spot-checked seven distinctive quotes across the reviews, and all are present: "one in 100,000", "sacrifice zone", "special treatment", "proprietary risk score", "Mata", "Omelas" and "setback to interests". The other hits are not individually checked.
+- **Some table cells were truncated.** The read tool cut vocabulary-table cells at 2,000 characters, which affects the Logic, Physics, Sci-Fi and Cognitive reviews most. Zero-hit results and some partial hits may change once those cells are read in full.
+- **One Sci-Fi hit was dropped.** The subagent proposed Category 18 for "categoryImposition", but its own gap note says that concept is not testimonial. I treated it as not a match.
+- **Weakest partial hits, to check first:** Legal → 16 (a rule declared differently from action, mapped to Kantian deception: a poor fit); Logic → 3 and 12 (name-only mentions); Cognitive → 16 ("counterfeit people"); Sci-Fi → 14, 22, 24 and 31 (interface, cognitive alteration, companion loss, emergent ecosystems).
+
+**Candidate gaps:** the reviews repeatedly raise concepts that none of the 31 categories covers. The main ones are accepted harm (Sci-Fi, Cognitive), blind spots (Cognitive), commensurability, distributive priority and discounting (Ethics), time-barred or latent harm and remedy adequacy (Legal), harm invisible to the instrument (Physics), misnaming (Classical, Logic), and accountability diffusion (Logic, Cognitive, Sci-Fi). I can list the full gap set from the reports.
+
+**Next step:** the matrix needs your confirmation before any `usesHarmCategory` link is proposed. Two checks would make it firmer: reading the truncated vocabulary-table cells in full, and checking the weakest hits above. Do you want me to run those checks before we discuss the matrix?
 <!-- copilot-message {"tools":["subagent (think)","Classical review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md","Ethics review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md","Legal review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md","Logic review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01.md","Legal review extraction: $l = Get-Content -LiteralPath '04_Ideas Topics Concepts\\Harm Ontology\\v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md' -Encoding UTF8; foreach ($i in 138,141,145,156) { $s = $l[$i-1]; \"--- line $i (len $($s.Length))\"; if ($s.Length -gt 1900) { $s.Substring(1900) } } (execute)","Physics review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01.md","Sci-Fi review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md","Cognitive review extraction: read (read): 04_Ideas Topics Concepts/Harm Ontology/v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01.md","cd \"04_Ideas Topics Concepts/Harm Ontology\"; $pats = 'one in 100,000|sacrifice zone|special treatment|setback to interests|testimonial injustice|Robodebt|proprietary risk score|deviance|COMPAS|Mata|nuisance|reasonable person|Palsgraf|moral crumple|Omelas|humiliat|performativ|precision'; Get-ChildItem -Filter \"v-0.01*\" | ForEach-Object { $n = $_.Name -replace 'v-0.01 | Review of - PerspectiveStructure 0.01.md',''; $c = (Select-String -LiteralPath $_.FullName -Pattern $pats -Encoding UTF8 | ForEach-Object { ([regex]::Matches($_.Line, $pats) | ForEach-Object { $_.Value }) }) | Group-Object | ForEach-Object { \"$($_.Name)=$($_.Count)\" }; \"$n :: \" + ($c -join ', ') } (execute)"]} -->
 [Timestamp: 2026/11/28 21:44:09]
+
+**user**: yes
+[Timestamp: 2026/11/28 21:48:33]
+
+**ai**: The checks are done. I searched the full text of each review (not the truncated view) for the zero-hit categories and re-read the weakest hits in context. Seven hits did not hold up and are removed. The matrix below is the corrected version.
+
+**Zero-hit categories:** the full-text search found no concept matching Nuisance (5), Public Criminal (9), Expectation & Reliance (11), Injuria Sine Damno (17), Fiduciary (19) or Attachment (26). Keyword hits for these were false positives, such as "noise" in the physics noise floor, "contract" in ethics normativity, and "criminal" in the Legal review's limitation and standard-of-proof rows. Two more categories dropped to zero after the weak-hit check (22 and 24).
+
+**Hits removed**
+- **Legal → 16 (Kantian):** the Legal review's "stated vs operative" concept is Fuller's congruence, which is about rule and official action, not deception of persons. Removed; this is a candidate gap.
+- **Logic → 3 and 12:** these were only name-list mentions in the family-resemblance row, not developed concepts. Removed.
+- **Sci-Fi → 14 (interface):** interface abstraction is about hiding mechanism, not manipulating choice environments. Removed.
+- **Sci-Fi → 22 (cognitive alteration):** a change in cognition is not a deprivation of goods. Removed.
+- **Sci-Fi → 24 (companion loss):** the category is about a death. Platform-ended relationships are a different harm. Removed.
+- **Sci-Fi → 31 (emergent ecosystems):** the quote describes effects, not epistemic pollution. Removed.
+
+**Corrected matrix**
+
+| # | v1 category | Cl | Et | Lg | Lo | Ph | SF | Co | Hits |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Experiential | P | · | · | · | · | P | · | 2 |
+| 2 | Hedonic | P3 | P | · | · | · | · | · | 4 |
+| 3 | Dignitary/Relational | P | P | D | · | P | P | · | 5 |
+| 4 | Psychological/Emotional Trauma | · | · | · | · | P | · | · | 1 |
+| 5 | Nuisance/Sensory Offense | · | · | · | · | · | · | · | 0 |
+| 6 | Vicarious/Moral Injury | · | P | · | · | P | · | · | 2 |
+| 7 | Welfare Interest | · | · | P | P | · | · | · | 2 |
+| 8 | Interest Setback | D | · | · | · | · | · | · | 1 |
+| 9 | Public Criminal | · | · | · | · | · | · | · | 0 |
+| 10 | Private Tortious | P3 | · | P2 | P | · | · | · | 6 |
+| 11 | Expectation & Reliance | · | · | · | · | · | · | · | 0 |
+| 12 | Probabilistic Risk | P | · | P3 | · | P2 | · | · | 6 |
+| 13 | Collective & Environmental | P | P | P | · | P2 | P2 | · | 7 |
+| 14 | Opportunity Cost & Choice Architecture | · | P | · | · | · | · | P | 2 |
+| 15 | Deontological & Rights | · | D+P3 | P | · | · | · | · | 5 |
+| 16 | Kantian Deontological | · | P | · | · | · | P2 | P | 4 |
+| 17 | Injuria Sine Damno | · | · | · | · | · | · | · | 0 |
+| 18 | Epistemic & Testimonial | P | D | · | · | P | · | P3 | 6 |
+| 19 | Fiduciary & Betrayal | · | · | · | · | · | · | · | 0 |
+| 20 | Teleological & Deprivation | · | P | · | · | · | P | · | 2 |
+| 21 | Perfectionist Teleological | · | P | · | · | · | · | · | 1 |
+| 22 | Capability Deprivation (Deprivation) | · | · | · | · | · | · | · | 0 |
+| 23 | Capability & Structural | P | P | P2 | P | P | P | · | 7 |
+| 24 | Wrongful Death & Consortium | · | · | · | · | · | · | · | 0 |
+| 25 | Parens Patriae & Paternalistic | · | P | · | · | · | · | · | 1 |
+| 26 | Attachment & Developmental | · | · | · | · | · | · | · | 0 |
+| 27 | Systemic, Emergent & Cybernetic | · | · | P2 | P2 | P2 | P2 | P2 | 10 |
+| 28 | Externalities & Coordination | · | P | · | · | · | · | · | 1 |
+| 29 | Information Asymmetry | · | · | P | · | · | · | P2 | 3 |
+| 30 | Algorithmic & Alignment | · | P | P2 | P3 | P | P5 | P2 | 14 |
+| 31 | Epistemic Pollution | P | · | · | P2 | P | P | P2 | 7 |
+
+Total: 99 hits. Eight categories now have no hit: 5, 9, 11, 17, 19, 22, 24 and 26.
+
+**What changed for the legal scheme:** the Legal column now has no match for 16 and 31, and it has no concept for Nuisance, Public Criminal, Expectation & Reliance, Injuria Sine Damno, Fiduciary or Attachment. Its direct and partial matches are concentrated in 3, 7, 10, 12, 13, 15, 23, 27, 29 and 30.
+
+**Remaining weak hits:** Cognitive → 16 ("counterfeit people", a plausible deception case but not a strong one) and Classical → 23 (individualised structural harm, which is a loose fit). I kept both, flagged. The Physics hit on 23 (credit-access feedback) is also moderate.
+
+**Not yet checked:** I did not re-read every truncated table cell by hand. The full-text keyword search covers those cells for the zero-hit categories, but the partial hits drawn from the vocabulary tables still rest on the subagent reports.
+
+**Decision needed:** should I keep the corrected matrix as the basis for proposing `usesHarmCategory` links, one category at a time, starting with the categories that have the strongest support (27, 30, 3, 13, 18, 23)?
+<!-- copilot-message {"tools":["cd \"04_Ideas Topics Concepts/Harm Ontology\"; $terms = @{ '5 nuisance' = 'nuisance|noise|odou?r|sensory|offen[cs]e|annoy'; '9 public criminal' = 'crim|prosecut|public order|sovereign|malum'; '11 expectation/reliance' = 'expectation|reliance|breach of (contract|promise)|broken promise|contract'; '17 injuria' = 'injuria|technical trespass|legal right|constitutional right|no damage|without damage'; '19 fiduciary' = 'fiduciar|trustee|self-dealing|loyalty|betray'; '26 attachment' = 'attachment|caregiv|childhood|developmental|neglect'; '16 kantian-weak' = 'means to an end|mere means|as a means|deceiv|coerc' }; foreach ($k in $terms.Keys) { \"=== $k\"; Get-ChildItem -Filter \"v-0.01*\" | ForEach-Object { $c = (Select-String -LiteralPath $_.FullName -Pattern $terms[$k] -Encoding UTF8 -AllMatches).Count; $n = ($_.Name -replace 'v-0.01 | Review of - PerspectiveStructure 0.01.md',''); \" $n : $c\" } } (execute)","cd \"04_Ideas Topics Concepts/Harm Ontology\"; function show($file,$pat){ Select-String -LiteralPath $file -Pattern $pat -Encoding UTF8 | ForEach-Object { \" L{0}: {1}\" -f $_.LineNumber, $_.Line.Substring(0,[Math]::Min(230,$_.Line.Length)) } }; \"--- Legal criminal\"; show \"v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md\" 'crim|prosecut|malum|sovereign'; \"--- Physics nuisance/noise\"; show \"v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01.md\" 'nuisance|offen[cs]e|annoy|sensory|odou?r'; \"--- Ethics attachment\"; show \"v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md\" 'attachment|caregiv|neglect|childhood'; \"--- Ethics expectation\"; show \"v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md\" 'expectation|reliance|contract|broken promise'; \"--- Cognitive expectation\"; show \"v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01.md\" 'expectation|reliance|contract|broken promise'; \"--- Classical attachment\"; show \"v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md\" 'attachment|caregiv|childhood|neglect' (execute)","cd \"04_Ideas Topics Concepts/Harm Ontology\"; function show($file,$pat){ Select-String -LiteralPath $file -Pattern $pat -Encoding UTF8 | ForEach-Object { \" L{0}: {1}\" -f $_.LineNumber, $_.Line.Substring(0,[Math]::Min(260,$_.Line.Length)) } }; \"--- Legal 16 (Fuller)\"; show \"v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md\" 'declared rule|official action|Fuller|congruen'; \"--- Logic 3/12 (conceptStructure)\"; show \"v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01.md\" 'Harm covers|loss of chance|dignitary'; \"--- SciFi 14/22/24 (companion, cognition, interface)\"; show \"v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md\" 'companion|cognitive|interface|dependence on AI' (execute)"]} -->
+[Timestamp: 2026/11/28 21:48:33]
+
+**user**: these partition proposed usesHarmCategories links.   at what point do we identify skos:broader categories to group the skos tree?
+[Timestamp: 2026/11/28 21:51:38]
+
+**ai**: Broader links come after membership is confirmed, but there is a design question to settle first. Each category is one `skos:Concept`, and `skos:broader` belongs to that concept, not to a scheme. A category that sits in several council schemes can only have one set of broader parents.
+
+**Proposed order**
+1. **Confirm the membership links** (`usesHarmCategory`), one category at a time, against the corrected matrix.
+2. **Generate `skos:inScheme`** from those links. The SHACL check then confirms they match.
+3. **Decide the hierarchy** (`skos:broader`). This is the step you're asking about.
+
+**The question to settle first: one tree or one tree per scheme**
+
+- **Option A: one shared tree.** Keep the v1 `skos:broader` links as the single backbone. Every category has one place in the tree, and each scheme shows a subset of it. This matches the draft model's current design (Part 2).
+- **Option B: a tree per scheme.** Different councils might group the same category under different parents. SKOS can't do that on one concept, so each scheme would need its own copy of the concept. That breaks the single-membership rule logged on 2026-11-28.
+
+I recommend Option A. Option B would mean giving up single membership.
+
+**What a shared tree does to a scheme's view**
+
+Take the Legal scheme as the current proposal: 3, 7, 10, 12, 13, 15, 23, 27, 29 and 30. Their v1 parents are mostly outside that set:
+
+- Dignitary (3) → Experiential, not in Legal
+- Private Tortious (10), Probabilistic Risk (12), Collective (13) → Welfare Interest, not in Legal
+- Capability & Structural (23) → Teleological, not in Legal
+- Systemic (27) is top-level in v1, but only sub-categories 29 and 30 are in Legal, and their parent (Systemic) isn't
+
+So the Legal scheme would display as a set of top concepts with no visible grouping, unless the tree is shown in full with the Legal members highlighted. That's a display question, not a data problem, but it should be decided before the scheme views are built.
+
+**Other things to check at this step**
+- The v1 hierarchy came from the v1 class tree, not from the council partition. Parts of it (for example, Experiential containing Dignitary) may not hold up once the reviews are read. Any change should be logged as a new decision.
+- The matrix can't set `skos:broader`. It only records membership. The hierarchy needs its own review.
+
+**Decision needed:** keep the v1 `skos:broader` tree as one shared backbone (Option A), or allow per-scheme trees (Option B)? Once you decide, I'll propose the broader links to check alongside the membership links.
+[Timestamp: 2026/11/28 21:51:38]
