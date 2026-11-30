@@ -2,12 +2,13 @@
 epoch: 1796070317778
 mode: agent
 backendId: opencode
-sessionId: "ses_dd1deab26ffeZTuDKSrzZGVszQ"
+sessionId: ses_dd1deab26ffeZTuDKSrzZGVszQ
 model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
-topic: "Duplicate The writers room folders"
+topic: Duplicate The writers room folders
 usage: '{"usedTokens":86154,"contextWindow":1048576,"updatedAt":1796072475786}'
+lastAccessedAt: 1796078106016
 ---
 
 **user**: i seem to have two folders named the writers room  compare these are they candidates for simply merging
