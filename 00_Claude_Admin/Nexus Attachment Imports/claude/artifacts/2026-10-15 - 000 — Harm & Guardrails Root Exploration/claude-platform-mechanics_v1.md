@@ -14,7 +14,7 @@ aliases: [claude-platform-mechanics, claude-platform-mechanics_v1]
 
 # claude-platform-mechanics (Version 1)
 
-**Conversation:** [[07_Imported Chat Test/claude/2026/10/2026-10-15 - 000 — Harm & Guardrails Root Exploration|000 — Harm & Guardrails: Root Exploration]]
+**Conversation:** [[2026-10-15 - 000 — Harm & Guardrails Root Exploration|000 — Harm & Guardrails: Root Exploration]]
 
 ## Content
 

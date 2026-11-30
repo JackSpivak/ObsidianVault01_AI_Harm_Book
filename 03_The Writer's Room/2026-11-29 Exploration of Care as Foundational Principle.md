@@ -72,8 +72,8 @@ topics: [care, restraint, silence, Cain, heart-brain neurophysiology, session-ca
 - Created: `01_Core Compass - Vision, Questions, Frameworks/Verbatim Author Musings & Inquiries — Chronological Capture.md` (later sections added from memory; check against chat)
 - Created: `01_Core Compass - Vision, Questions, Frameworks/Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9).md`
 - Created: `01_Core Compass - Vision, Questions, Frameworks/Core - Harms of Restraint or Its Absence in General (Prompt 10).md` (Cain passage and footnote added to Part III; verbatim record altered)
-- Created: `04_Ideas Topics Concepts/AI Governance & Safety/Research/Research - Ethics of Care, Restraint and the Pathology of Un-caring AI.md` (`verified: false`)
-- Created: `04_Ideas Topics Concepts/Research/Research - Biology of Transcendence, Heart-Brain Neurophysiology and the 1930s Emotion Circuits.md` (`verified: false`)
+- Created: `02_Ideas Topics Concepts/AI Governance & Safety/Research/Research - Ethics of Care, Restraint and the Pathology of Un-caring AI.md` (`verified: false`)
+- Created: `02_Ideas Topics Concepts/Research/Research - Biology of Transcendence, Heart-Brain Neurophysiology and the 1930s Emotion Circuits.md` (`verified: false`)
 - Created then removed: stray `02_Ideas Topics Concepts/` folder at vault root (contents moved)
 - Created: `copilot/copilot-conversations/AI_Internal_Monologue_Log.md` (incomplete; word target not met)
 

@@ -43,7 +43,7 @@ latest_session: "[[2026-11-29 Exploration of Care as Foundational Principle]]"
 - **The Prompt 10 verbatim record has been altered** by the Cain insertion. Say so when citing it.
 - **Heart-brain claims:** the Google Doc's sources support the 1930s physiology, not the "transcendence" claims. Keep the two separate.
 - **Restraint exercise:** the AI's logging and monologue file (`copilot/copilot-conversations/AI_Internal_Monologue_Log.md`) is incomplete. Do not cite it as a record of reasoning.
-- **Folder check:** research notes belong under `04_Ideas Topics Concepts/`, not `02_`.
+- **Folder check:** research notes belong under `02_Ideas Topics Concepts/`, not `02_`.
 
 ## Read first
 - [[2026-11-29 Exploration of Care as Foundational Principle]] (session note, with the list of artifacts touched)

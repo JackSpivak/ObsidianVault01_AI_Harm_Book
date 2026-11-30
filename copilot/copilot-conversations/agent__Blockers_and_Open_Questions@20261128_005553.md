@@ -192,7 +192,7 @@ Grouping these attributes into a procedural layer means an institution's ruleboo
 
 **ai**: **Yes, absolutely.** A provenance and epistemic tracking group is essential. 
 
-As noted in the design gaps (e.g., [[design-note-harm-ontology-v0.03.01-gap-assessment.md]]), real-world harm records are uncertain, contested, and evolve over time. An assessment procedure doesn't just specify *how* to measure something; it also establishes the evidentiary foundation and epistemic pedigree of the findings.
+As noted in the design gaps (e.g., [[design-note-harm-ontology-v0.03.01-gap-assessment]]), real-world harm records are uncertain, contested, and evolve over time. An assessment procedure doesn't just specify *how* to measure something; it also establishes the evidentiary foundation and epistemic pedigree of the findings.
 
 If we expand the procedural/assessment metadata groups to include a robust **Provenance & Epistemic Status** group, it would capture:
 

@@ -22,4 +22,4 @@ REQUIRED PRACTICE TYPES (optional, author-stated):
 RUN COUNT (default 3):
 ```
 
-Output is not written here. Each run's report goes to `04_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/`, one file per run.
+Output is not written here. Each run's report goes to `02_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/`, one file per run.

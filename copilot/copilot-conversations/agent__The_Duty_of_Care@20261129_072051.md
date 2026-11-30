@@ -71,7 +71,7 @@ Most AI safety frameworks, technical guardrails, and risk assessments bypass the
 If we apply a genuine **scope of care** to AI, it shatters that detachment and forces us to confront four profound questions:
 
 ### 1. How and how much do we need to care?
-An ethics of care (grounded in thinkers like Nel Noddings or Carol Gilligan, as noted in [[04_Ideas Topics Concepts/AI Governance & Safety/# Master Formal Ontology of Harm (Part 1- Schema, Cross-Cutting Sub-Taxonomies & Axioms).md]]) teaches us that care is not an abstract policy preference; it is an *asymmetrical, relational necessity*. Humans are vulnerable dependents in webs of mutual reliance. 
+An ethics of care (grounded in thinkers like Nel Noddings or Carol Gilligan, as noted in [[02_Ideas Topics Concepts/AI Governance & Safety/# Master Formal Ontology of Harm (Part 1- Schema, Cross-Cutting Sub-Taxonomies & Axioms).md]]) teaches us that care is not an abstract policy preference; it is an *asymmetrical, relational necessity*. Humans are vulnerable dependents in webs of mutual reliance. 
 When applied to AI, the question "how much?" exposes the cold calculus of deployment: 
 - Do we care enough about marginalized groups, automated denials, and algorithmic displacement to halt deployment until safety is proven? 
 - Or is our current level of care merely cosmetic—enough to issue ethical guidelines and publish safety reports, but not enough to sacrifice speed, profit, or convenience?

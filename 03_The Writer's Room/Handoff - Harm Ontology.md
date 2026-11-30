@@ -24,7 +24,7 @@ latest_session: "[[2026-11-28 Harm Ontology Membership and Vocabulary Session]]"
 - **Nothing is adopted.** Variant B can't be adopted until the non-expert test passes.
 
 ## Current focus (2026-11-28): perspective vocabulary, membership and the category partition
-Session record: [[2026-11-28 Harm Ontology Membership and Vocabulary Session]]. Model: [[Harm Ontology v0.03.01 Draft Model]]. Design note: [[Design Note - Perspectives, Disciplines, Traditions and Agency (open)]]. Folder: `04_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/`. Version spelling is **v0.03.01** (padded) throughout; the v3 series ("v3.1" in the ledger and skeleton) is a separate numbering.
+Session record: [[2026-11-28 Harm Ontology Membership and Vocabulary Session]]. Model: [[Harm Ontology v0.03.01 Draft Model]]. Design note: [[Design Note - Perspectives, Disciplines, Traditions and Agency (open)]]. Folder: `02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/`. Version spelling is **v0.03.01** (padded) throughout; the v3 series ("v3.1" in the ledger and skeleton) is a separate numbering.
 
 **Logged 2026-11-28 ([[Decisions_Log]]):**
 - Object property names must show their direction. `PerspectiveType usesHarmCategory PerspectivalHarmCategory` is the perspective-to-category link. It replaces `usesCategory` and `hasCategory`.

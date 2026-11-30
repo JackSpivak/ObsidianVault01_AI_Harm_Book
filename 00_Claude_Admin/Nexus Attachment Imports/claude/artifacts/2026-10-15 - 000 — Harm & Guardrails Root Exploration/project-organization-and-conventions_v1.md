@@ -14,7 +14,7 @@ aliases: [project-organization-and-conventions, project-organization-and-convent
 
 # project-organization-and-conventions (Version 1)
 
-**Conversation:** [[07_Imported Chat Test/claude/2026/10/2026-10-15 - 000 — Harm & Guardrails Root Exploration|000 — Harm & Guardrails: Root Exploration]]
+**Conversation:** [[2026-10-15 - 000 — Harm & Guardrails Root Exploration|000 — Harm & Guardrails: Root Exploration]]
 
 ## Content
 

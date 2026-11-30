@@ -112,7 +112,7 @@ Governed by the 2026-11-28 decision on the single membership record in [[Decisio
 - Derived triples are never edited by hand. Each generated file starts with a header saying so, and the build overwrites it.
 
 ### 9.2 File layout (proposed)
-| Path (under `04_Ideas Topics Concepts/Harm Ontology/ontology/`) | Role | Hand-edited? |
+| Path (under `02_Ideas Topics Concepts/Harm Ontology/ontology/`) | Role | Hand-edited? |
 |---|---|---|
 | `Interdisciplinary Harm Ontology v1.ttl` and later ontology files | Source, including `usesHarmCategory` | Yes |
 | `generated/inscheme.ttl` | Derived `skos:inScheme` triples | No, generated |

@@ -1,6 +1,6 @@
 {
   "settings": {
-    "conversationFolder": "07_Imported Chat Test",
+    "conversationFolder": "99_Imported Chat Test",
     "reportFolder": "00_Claude_Admin/Nexus Chat Imports",
     "attachmentFolder": "00_Claude_Admin/Nexus Attachment Imports",
     "addDatePrefix": true,

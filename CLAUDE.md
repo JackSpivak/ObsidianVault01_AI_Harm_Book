@@ -22,10 +22,11 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 | `00_Claude_Admin/` | Brief, style guide, canon, decisions, templates — the book's "source of truth" |
 | `03_The Writer's Room/` | Working space: discussions, brainstorms, session notes, to-dos |
 | `02_Ideas Topics Concepts/` | Ideas, themes, concepts; research notes in `Research/` |
-| `03_Manuscript/` | Actual book text — chapters/scenes |
-| `04_Characters/` | One note per character |
-| `05_Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |
-| `06_Outline/` | Structure: acts, chapter order, plot/argument arcs |
+| `05_Manuscript/` | Actual book text — chapters/scenes |
+| `07_Characters/` | One note per character |
+| `06_Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |
+| `04_Outline/` | Structure: acts, chapter order, plot/argument arcs |
+| `08_Resources/` | Research notes, excerpts, design notes |
 
 ## How to help
 
