@@ -1,0 +1,52 @@
+formulas:
+  problem: 'if(fileClass != "CoreCompass", "missing fileClass: CoreCompass · ", "") + if(!["framing", "inquiry", "question", "principle", "commitment", "value", "vision"].contains(type), "type not allowed · ", "") + if(!["evolving", "active", "ratified", "archived"].contains(status), "status not allowed · ", "") + if(!["untested", "passed", "needs-revision"].contains(cicq_status), "cicq_status not allowed · ", "")'
+properties:
+  formula.problem:
+    displayName: Problem
+views:
+  - type: table
+    name: All compass notes
+    filters:
+      and:
+        - file.inFolder("01_Core Compass - Vision, Questions, Frameworks")
+        - '!file.inFolder("01_Core Compass - Vision, Questions, Frameworks/Templates")'
+        - "!/^_README$/.matches(file.basename)"
+        - "!/^Essay - /.matches(file.basename)"
+        - "!/^Framework - /.matches(file.basename)"
+        - "!/^Verbatim /.matches(file.basename)"
+    order:
+      - file.name
+      - type
+      - status
+      - cicq_status
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Problems
+    filters:
+      and:
+        - file.inFolder("01_Core Compass - Vision, Questions, Frameworks")
+        - '!file.inFolder("01_Core Compass - Vision, Questions, Frameworks/Templates")'
+        - "!/^_README$/.matches(file.basename)"
+        - "!/^Essay - /.matches(file.basename)"
+        - "!/^Framework - /.matches(file.basename)"
+        - "!/^Verbatim /.matches(file.basename)"
+        - or:
+            - fileClass != "CoreCompass"
+            - '!["framing", "inquiry", "question", "principle", "commitment", "value", "vision"].contains(type)'
+            - '!["evolving", "active", "ratified", "archived"].contains(status)'
+            - '!["untested", "passed", "needs-revision"].contains(cicq_status)'
+    order:
+      - file.name
+      - formula.problem
+      - type
+      - status
+      - cicq_status
+      - fileClass
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      formula.problem: 360

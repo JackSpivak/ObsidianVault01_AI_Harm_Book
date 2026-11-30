@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Metadata menu plugin note issue"
-usage: '{"usedTokens":95005,"contextWindow":1048576,"updatedAt":1796059264044}'
+usage: '{"usedTokens":98049,"contextWindow":1048576,"updatedAt":1796059432600}'
 lastAccessedAt: 1796058326418
 ---
 
@@ -381,3 +381,24 @@ The only downside is one more file. Given the vault's "one base per curated fold
 
 Want me to go ahead and build `CoreCompass Status.base` now? I'll scope it to the core folder, skip `_README.md`, the `Templates/` subfolder and the `Essay - …` notes (since those aren't compass ideas), and include the `Problem` formula checking `fileClass`, `type`, `status`, and `cicq_status`.
 [Timestamp: 2026/11/30 10:20:23]
+
+**user**: yes
+[Timestamp: 2026/11/30 10:21:39]
+
+**ai**: Created **`01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base`** with two tabs:
+
+- **All compass notes** — every note in the folder (excluding `_README`, `Templates/`, and the `Essay -` / `Framework -` / `Verbatim` notes)
+- **Problems** — same scope, filtered to notes where `fileClass != "CoreCompass"`, or `type`/`status`/`cicq_status` isn't on the allowed list
+
+The four notes I wired up earlier (Consideration, Principle, Inquiry, Framing) should come through clean. The two `Core - …` notes (Restraint, Harms of Restraint) will land in **Problems** because they have no `fileClass` and no `cicq_status` yet — which is exactly the point: the view surfaces them so you can decide whether to promote them to CoreCompass notes or leave them as working notes.
+
+Open it from the file explorer in that folder, or via Quick Switcher (`Ctrl+O` → `CoreCompass Status.base`).
+<!-- copilot-message {"tools":["read (read): 01_Core Compass - Vision, Questions, Frameworks/Framework - Core Idea Competency Questions (CICQ).md","read (read): 01_Core Compass - Vision, Questions, Frameworks/Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9).md","write (edit): 01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base"]} -->
+[Timestamp: 2026/11/30 10:21:39]
+
+**user**: this is great;  it shows problems as expected;  can you attach fileclass properties to each of hte notes in the core compas folder
+[Timestamp: 2026/11/30 10:25:38]
+
+**ai**: 
+<!-- copilot-message {"tools":["read (read): 01_Core Compass - Vision, Questions, Frameworks/Core - Harms of Restraint or Its Absence in General (Prompt 10).md","read (read): 01_Core Compass - Vision, Questions, Frameworks/Verbatim Author Musings & Inquiries — Chronological Capture.md","edit (edit): 01_Core Compass - Vision, Questions, Frameworks/Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9).md","edit (edit): 01_Core Compass - Vision, Questions, Frameworks/Core - Harms of Restraint or Its Absence in General (Prompt 10).md"]} -->
+[Timestamp: 2026/11/30 10:25:38]
