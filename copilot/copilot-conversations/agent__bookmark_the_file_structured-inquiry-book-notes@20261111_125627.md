@@ -35,7 +35,7 @@ Which do you want? If it's option 1, should I group closely related items, such 
 **user**: is the structure of the stub note any different than the idea note in templates
 [Timestamp: 2026/11/11 13:01:13]
 
-**ai**: Yes. There are two templates, and they're built for different jobs. [[Idea Stub]] is the shape the bookmark skill produces. [[Idea]] is a general note for developing an idea.
+**ai**: Yes. There are two templates, and they're built for different jobs. [[Idea Stub]] is the shape the bookmark skill produces. [[00_Claude_Admin/Templates/Idea]] is a general note for developing an idea.
 
 **Frontmatter**
 
@@ -114,7 +114,7 @@ That keeps the indices small, which fits the skill's principle that not everythi
 
 **What changes:**
 
-1. **Harvesting this file.** Instead of filing ideas into indices, I'd create an Idea note for each idea, or each group of ideas, in `02_Ideas Topics Concepts/`, using the [[Idea]] template. No index entries, no IDs, and no new indices would be needed yet.
+1. **Harvesting this file.** Instead of filing ideas into indices, I'd create an Idea note for each idea, or each group of ideas, in `02_Ideas Topics Concepts/`, using the [[00_Claude_Admin/Templates/Idea]] template. No index entries, no IDs, and no new indices would be needed yet.
 2. **Bookmarking later.** When you explicitly bookmark an existing Idea note, the skill would add the stub fields to it: `bookmark`, `canonical_id`, `territory`, and the three sections (Why this is distinct, Anticipated direction, Conceptual territory). It would then rename and file the note. This is the reverse of the growth step we just discussed.
 3. **The end state is the same either way.** A note that started as a stub and grew, and an Idea note that was later bookmarked, both end up with every section from both templates. I could make that one combined shape.
 

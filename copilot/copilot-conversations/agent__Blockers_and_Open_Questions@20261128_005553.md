@@ -108,7 +108,7 @@ When you ask whether those gap attributes belong on **`HarmAssessment`** or a **
 1. **Option A (Attach directly to `HarmAssessment`):** 
    Every single assessment instance carries its own statutory basis, valuation currency, and deadline properties directly. 
    * *Trade-off:* Simple schema, but if a regulatory body runs 500 assessments under the same legal mandate, you repeat those attributes on every single assessment node.
-   * *Status:* This is what [[Harm Ontology v3 Harm Assessment Schema Extensions (Proposed).md]] tentatively did before S26 flagged it.
+   * *Status:* This is what [[Harm Ontology v3 Harm Assessment Schema Extensions (Proposed)]] tentatively did before S26 flagged it.
 
 2. **Option B (Create a dedicated "procedural layer" node—e.g., an `AssessmentProcedure` or `Mandate` class):** 
    You introduce a shared intermediate object that groups the rules, mandates, and lifecycles together. A specific `HarmAssessment` then links to that procedure, allowing multiple assessments to share the same institutional context.
@@ -156,7 +156,7 @@ If you model a procedural layer, different types of harm assessments can cleanly
 only mentions four explicitly.  do we have other attributes that would qualify as assessment metadata that belong in an AssessmentProcedure?
 [Timestamp: 2026/11/28 01:07:41]
 
-**ai**: Looking at [[GAP_MAPPING_BENCHMARKS.md]] and [[Harm Ontology v3 Harm Assessment Schema Extensions (Proposed).md]], the four institutional gap groups contain several other specific attributes that qualify as assessment metadata. 
+**ai**: Looking at [[GAP_MAPPING_BENCHMARKS.md]] and [[Harm Ontology v3 Harm Assessment Schema Extensions (Proposed)]], the four institutional gap groups contain several other specific attributes that qualify as assessment metadata. 
 
 If an `AssessmentProcedure` (or procedural layer) were instantiated, these attributes would naturally live there rather than on a static `PerspectiveType` or a standalone `HarmAssessment`:
 

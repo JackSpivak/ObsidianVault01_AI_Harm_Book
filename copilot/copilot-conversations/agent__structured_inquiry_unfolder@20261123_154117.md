@@ -205,7 +205,7 @@ Because infinite causal tracing leads to paralyzing ambiguity, societies and sys
 
 # Section IV: Towards an Open, Self-Revising Framework of Harm Recognition
 
-As we trace the inquiry from individual phenomenology through relational attunement and systemic feedback up to civilizational scale, a final structural requirement emerges: **the necessity of open, unallocated conceptual slots for unrecognized harms** ([[Open Harm Categories - Harm Beyond Human Experience.md]]).
+As we trace the inquiry from individual phenomenology through relational attunement and systemic feedback up to civilizational scale, a final structural requirement emerges: **the necessity of open, unallocated conceptual slots for unrecognized harms** ([[Open Harm Categories - Harm Beyond Human Experience]]).
 
 ## 1. The Limits of Historical Experience
 Everything we currently know about harm is rooted in human and physical-world experience. However, as artificial intelligence, digital realities, and autonomous socio-technical networks evolve, they introduce novel modalities of disruption that do not neatly fit existing interdisciplinary categories (whether tort law, bioethics, or psychological trauma). 
@@ -807,7 +807,7 @@ Because infinite causal tracing leads to paralyzing ambiguity, societies and sys
 
 # Section IV: Open Harm Categories and Future Unforeseen Harms
 
-As we trace the inquiry across scales, temporal horizons, and institutional closures, a final structural requirement emerges: **the necessity of open, unallocated conceptual slots for unrecognized harms** ([[Open Harm Categories - Harm Beyond Human Experience.md]]).
+As we trace the inquiry across scales, temporal horizons, and institutional closures, a final structural requirement emerges: **the necessity of open, unallocated conceptual slots for unrecognized harms** ([[Open Harm Categories - Harm Beyond Human Experience]]).
 
 ## 1. The Limits of Historical Experience
 Everything we currently know about harm is rooted in human and physical-world experience. However, as artificial intelligence, digital realities, and autonomous socio-technical networks evolve, they introduce novel modalities of disruption that do not neatly fit existing interdisciplinary categories (whether tort law, bioethics, or psychological trauma). 

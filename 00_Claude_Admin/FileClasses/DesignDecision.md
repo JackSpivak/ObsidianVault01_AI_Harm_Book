@@ -48,7 +48,7 @@ fields:
 
 # DesignDecision (fileClass)
 
-This is the **single source of allowed property values for design decision notes**. A design decision note records a choice about the structure or governance of the ontology (for example, a naming rule, a class design, or a commitment). It is not an idea. Ideas use the [[Idea]] fileClass.
+This is the **single source of allowed property values for design decision notes**. A design decision note records a choice about the structure or governance of the ontology (for example, a naming rule, a class design, or a commitment). It is not an idea. Ideas use the [[00_Claude_Admin/FileClasses/Idea]] fileClass.
 
 - `type`: design-decision
 - `status`: proposed → pending → settled → superseded

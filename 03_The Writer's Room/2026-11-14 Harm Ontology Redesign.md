@@ -122,7 +122,7 @@ All ten are logged in [[Decisions_Log]] on 2026-11-14:
 ## Artifacts touched
 - **Read:** root `Interdisciplinary_Harm_Ontology_Compendium.md` (v1, in full); root `Interdisciplinary Harm Ontology.ttl` (lines 1–565, rest searched only); [[Interdisciplinary_Harm_Ontology_Compendium v2]] (beneficiary attribute only); [[Claude_philosophers]]; [[structured-inquiry-book-notes]] (council section).
 - **Both stress tests were run against v1**, not v2.
-- **Edited:** [[Decisions_Log]] (10 rows); created the [[Session]] template and this note.
+- **Edited:** [[Decisions_Log]] (10 rows); created the [[00_Claude_Admin/Session]] template and this note.
 
 ## Follow-ups
 - [ ] Harvest the concepts into idea notes and a new bookmark index (planned in this session).
@@ -165,7 +165,7 @@ All ten are logged in [[Decisions_Log]] on 2026-11-14:
   - `ontology/` folder: repaired v1 `.ttl`, v3 draft structure, migration plan
   - [[Handoff]] template; [[Handoff - Harm Ontology]]
 - **Edited:**
-  - [[Session]] template (fields, closing checklist)
+  - [[00_Claude_Admin/Session]] template (fields, closing checklist)
   - bookmark-index-maintainer skill (incremental harvest)
   - [[Decisions_Log]]
   - Harm Ontology and AI Governance & Safety indices; [[_Master Bookmark Index]]

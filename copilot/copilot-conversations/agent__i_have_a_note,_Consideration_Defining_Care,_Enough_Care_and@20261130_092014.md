@@ -52,7 +52,7 @@ created: 2026-11-27
 ---
 ```
 
-*(Note: If considerations use a separate fileClass definition that hasn't been created yet, you would want to define that fileClass under `02_Claude_Admin/FileClasses/` following the pattern in [[Idea]] or [[DesignDecision]]).***
+*(Note: If considerations use a separate fileClass definition that hasn't been created yet, you would want to define that fileClass under `02_Claude_Admin/FileClasses/` following the pattern in [[00_Claude_Admin/Templates/Idea]] or [[DesignDecision]]).***
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)","glob (search): 02_Claude_Admin/FileClasses","read (read): 01_Core Compass - Vision, Questions, Frameworks/Consideration - Defining Enough Care and Legal Precedent.md","grep (search): 02_Claude_Admin"]} -->
 [Timestamp: 2026/11/30 09:20:14]
 
@@ -75,7 +75,7 @@ created: 2026-11-27
 **user**: is there a metadata menu fileclass that is distinct for a core idea that would correspond to the obsidian template we have created?
 [Timestamp: 2026/11/30 09:37:06]
 
-**ai**: Yes! You already have **`Idea`** (`02_Claude_Admin/FileClasses/Idea.md`), which corresponds directly to your **[[02_Claude_Admin/Templates/Idea|Idea]]** template. 
+**ai**: Yes! You already have **`Idea`** (`02_Claude_Admin/FileClasses/Idea.md`), which corresponds directly to your **[[00_Claude_Admin/Templates/Idea|Idea]]** template. 
 
 Both use `fileClass: Idea`, and both share the exact same standardized properties:
 - `type`: `idea`

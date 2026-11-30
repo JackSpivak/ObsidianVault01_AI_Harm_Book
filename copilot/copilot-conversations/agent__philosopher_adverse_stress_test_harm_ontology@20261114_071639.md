@@ -2781,7 +2781,7 @@ Should I do all three?
 
 ## Making it standard
 
-- Add a **"Closing checklist"** section with the six steps to the [[Session]] template, plus `harvested_through` and `continued_in` frontmatter fields.
+- Add a **"Closing checklist"** section with the six steps to the [[00_Claude_Admin/Session]] template, plus `harvested_through` and `continued_in` frontmatter fields.
 - Log it in the Decisions Log.
 - Optionally add it to the bookmark skill's incremental-harvest section, so steps 1 and 3 always happen together.
 
