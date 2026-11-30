@@ -1,7 +1,9 @@
 ---
 title: "Inquiry - Ontology Competency for Care and the Character of Builders"
+fileClass: CoreCompass
 type: inquiry
 status: evolving
+cicq_status: untested
 tags:
   - meta/inquiry
   - meta/core-question

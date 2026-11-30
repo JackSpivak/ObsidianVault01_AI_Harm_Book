@@ -1,7 +1,9 @@
 ---
 title: "Framing - Webs of Harm and the Expanding Circle of Care"
+fileClass: CoreCompass
 type: framing
 status: evolving
+cicq_status: untested
 tags:
   - meta/framing
   - ethics

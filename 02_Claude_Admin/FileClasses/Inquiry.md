@@ -41,7 +41,8 @@ fields:
 
 # Inquiry / Consideration (fileClass)
 
-This is the **single source of allowed property values for inquiry and consideration notes**. Metadata Menu reads it to show dropdowns and manage fields for notes exploring core compass, questions, frameworks, or legal/ethical precedents.
+This is the **single source of allowed property values for inquiry and consideration notes**. Metadata Menu reads it to show dropdowns. The rules, the skill and the Base all point here, so don't keep a second copy of these lists elsewhere.
+Metadata Menu reads it to show dropdowns and manage fields for notes exploring core compass, questions, frameworks, or legal/ethical precedents.
 
 - `type`: `inquiry`, `consideration`, or `question`
 - `status`: `stub` → `evolving` → `active` → `stable` → `archived`

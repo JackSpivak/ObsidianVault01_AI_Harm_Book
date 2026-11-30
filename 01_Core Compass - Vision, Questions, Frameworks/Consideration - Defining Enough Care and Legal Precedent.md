@@ -1,14 +1,15 @@
 ---
 title: Consideration - Defining Enough Care and Legal Precedent
+fileClass: CoreCompass
 type: inquiry
 status: evolving
+cicq_status: untested
 tags:
   - meta/inquiry
   - ethics
   - legal
   - care
 created: 2026-11-27
-fileClass: Inquiry
 ---
 
 # Consideration: Defining Care, Enough Care and Legal Precedent

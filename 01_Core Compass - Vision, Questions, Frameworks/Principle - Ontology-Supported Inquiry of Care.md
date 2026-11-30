@@ -1,7 +1,9 @@
 ---
 title: "Principle - Ontology-Supported Inquiry of Care"
+fileClass: CoreCompass
 type: principle
 status: evolving
+cicq_status: untested
 tags:
   - meta/principle
   - meta/commitment
