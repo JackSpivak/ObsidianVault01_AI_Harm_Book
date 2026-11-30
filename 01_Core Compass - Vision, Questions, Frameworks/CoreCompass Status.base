@@ -45,8 +45,6 @@ views:
       - status
       - cicq_status
       - fileClass
-    sort:
-      - property: file.name
-        direction: ASC
+    sort: []
     columnSize:
       formula.problem: 360

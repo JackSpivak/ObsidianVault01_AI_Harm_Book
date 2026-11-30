@@ -1,7 +1,9 @@
 ---
 title: "Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)"
+fileClass: CoreCompass
 type: inquiry
 status: evolving
+cicq_status: untested
 tags:
   - meta/framing
   - meta/core-question

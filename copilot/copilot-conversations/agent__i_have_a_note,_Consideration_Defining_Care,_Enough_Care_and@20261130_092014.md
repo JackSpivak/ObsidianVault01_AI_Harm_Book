@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Metadata menu plugin note issue"
-usage: '{"usedTokens":98049,"contextWindow":1048576,"updatedAt":1796059432600}'
+usage: '{"usedTokens":99357,"contextWindow":1048576,"updatedAt":1796060596068}'
 lastAccessedAt: 1796058326418
 ---
 
@@ -399,6 +399,6 @@ Open it from the file explorer in that folder, or via Quick Switcher (`Ctrl+O` �
 **user**: this is great;  it shows problems as expected;  can you attach fileclass properties to each of hte notes in the core compas folder
 [Timestamp: 2026/11/30 10:25:38]
 
-**ai**: 
+**ai**: Done. Both `Core - …` notes now carry `fileClass: CoreCompass`, `type: inquiry`, `status: evolving`, and `cicq_status: untested`. The **Problems** tab in `CoreCompass Status.base` should now be empty for the compass notes — refresh the base view to confirm.
 <!-- copilot-message {"tools":["read (read): 01_Core Compass - Vision, Questions, Frameworks/Core - Harms of Restraint or Its Absence in General (Prompt 10).md","read (read): 01_Core Compass - Vision, Questions, Frameworks/Verbatim Author Musings & Inquiries — Chronological Capture.md","edit (edit): 01_Core Compass - Vision, Questions, Frameworks/Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9).md","edit (edit): 01_Core Compass - Vision, Questions, Frameworks/Core - Harms of Restraint or Its Absence in General (Prompt 10).md"]} -->
 [Timestamp: 2026/11/30 10:25:38]

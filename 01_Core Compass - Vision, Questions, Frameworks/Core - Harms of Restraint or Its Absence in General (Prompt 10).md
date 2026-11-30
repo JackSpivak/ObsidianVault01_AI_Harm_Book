@@ -1,7 +1,9 @@
 ---
 title: "Core - Harms of Restraint or Its Absence in General (Prompt 10)"
+fileClass: CoreCompass
 type: inquiry
 status: evolving
+cicq_status: untested
 tags:
   - meta/framing
   - meta/core-question
