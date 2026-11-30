@@ -21,8 +21,12 @@ views:
       - cicq_status
       - created
     sort:
+      - property: type
+        direction: DESC
       - property: file.name
         direction: ASC
+    columnSize:
+      note.type: 90
   - type: table
     name: Problems
     filters:
