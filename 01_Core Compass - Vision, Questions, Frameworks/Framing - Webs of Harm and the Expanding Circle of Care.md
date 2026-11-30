@@ -1,7 +1,7 @@
 ---
-title: "Framing - Webs of Harm and the Expanding Circle of Care"
+title: Framing - Webs of Harm and the Expanding Circle of Care
 fileClass: CoreCompass
-type: framing
+type:
 status: evolving
 cicq_status: untested
 tags:

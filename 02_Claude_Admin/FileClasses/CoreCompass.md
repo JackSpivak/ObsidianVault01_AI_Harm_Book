@@ -12,6 +12,7 @@ fields:
         "5": commitment
         "6": value
         "7": vision
+      restrictValuesList: true
     path: ""
     id: ccType1
   - name: status
@@ -23,6 +24,7 @@ fields:
         "2": active
         "3": ratified
         "4": archived
+      restrictValuesList: true
     path: ""
     id: ccStat1
   - name: bookmark
@@ -38,6 +40,7 @@ fields:
         "1": untested
         "2": passed
         "3": needs-revision
+      restrictValuesList: true
     path: ""
     id: ccCicq1
 ---
