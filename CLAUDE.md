@@ -20,7 +20,7 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 | Folder | Holds |
 |---|---|
 | `00_Claude_Admin/` | Brief, style guide, canon, decisions, templates — the book's "source of truth" |
-| `01_The Writer's Room/` | Working space: discussions, brainstorms, session notes, to-dos |
+| `03_The Writer's Room/` | Working space: discussions, brainstorms, session notes, to-dos |
 | `02_Ideas Topics Concepts/` | Ideas, themes, concepts; research notes in `Research/` |
 | `03_Manuscript/` | Actual book text — chapters/scenes |
 | `04_Characters/` | One note per character |
