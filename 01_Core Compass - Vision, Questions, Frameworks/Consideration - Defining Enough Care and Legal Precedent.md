@@ -1,21 +1,22 @@
 ---
-title: "Consideration - Defining Enough Care and Legal Precedent"
+title: Consideration - Defining Enough Care and Legal Precedent
 type: inquiry
 status: evolving
 tags:
   - meta/inquiry
   - ethics
   - legal
+  - care
 created: 2026-11-27
 ---
 
-# Consideration: Defining Enough Care and Legal Precedent
+# Consideration: Defining Care, Enough Care and Legal Precedent
 
 ## Core Statement / Thesis
 Determining whether "enough care" has been taken requires examining legal standards, peer judgment, historical precedents, and the motivational roots of care.
 
 ## Elaborations & Webs of Thought
-- **The Threshold of Sufficiency:** How will we know if enough care has been taken? Is there an endpoint? Historically, lovers, parents, soldiers, and philosophers have cared more than for their own lives.
+- **The Threshold of Sufficiency:** How will we know if enough care has been taken? Is there an endpoint? Historically, lovers, parents, warriors, soldiers, and philosophers have cared more than for their own lives.
 - **Legal and Peer Standards:** In the law, sufficient care is judged by a jury of responsible, competent peers, guided by historical precedents and lighthouses pointing away from dangerous shoals.
 - **Passion and Persuasion:** Care shares an original basis with passion—the key determiner of our ability to gather followers and affect the future. This points toward a core persuasive statement associated with each care that could help motivate remediators and prevent harm.
 

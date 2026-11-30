@@ -310,16 +310,6 @@
       "configuredAt": 1793736346404
     },
     {
-      "providerId": "482a21c3-2ded-4ffc-b107-6a7da22d6430",
-      "info": {
-        "id": "claude-fable-5-1[1m]",
-        "displayName": "Fable",
-        "description": "Fable 5.1 · Most capable for your hardest and longest-running tasks · $10/$50 per Mtok"
-      },
-      "configuredModelId": "76abdaee-2169-4d48-8701-fd9217b9e418",
-      "configuredAt": 1794933873263
-    },
-    {
       "providerId": "f43ab59c-66b7-4d4d-8dfe-1cec701c3abd",
       "info": {
         "id": "opencode/beam-free",
@@ -450,6 +440,16 @@
       },
       "configuredModelId": "2a6627b3-a2b4-4abd-9fee-2426a9c428a4",
       "configuredAt": 1795667154530
+    },
+    {
+      "providerId": "482a21c3-2ded-4ffc-b107-6a7da22d6430",
+      "info": {
+        "id": "claude-fable-5-2[1m]",
+        "displayName": "Fable",
+        "description": "Fable 5.2 · Most capable for your hardest and longest-running tasks"
+      },
+      "configuredModelId": "f489a373-b0a9-4c1b-894c-38952ec4309b",
+      "configuredAt": 1796055096030
     }
   ],
   "backends": {
