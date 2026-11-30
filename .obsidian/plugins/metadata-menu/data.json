@@ -27,8 +27,8 @@
   "fileIndexingExcludedRegex": [],
   "frontmatterOnly": false,
   "showFileClassSelectInModal": true,
-  "chooseFileClassAtFileCreation": false,
-  "autoInsertFieldsAtFileClassInsertion": false,
+  "chooseFileClassAtFileCreation": true,
+  "autoInsertFieldsAtFileClassInsertion": true,
   "fileClassIcon": "package",
   "isAutoCalculationEnabled": true,
   "disableDataviewPrompt": false

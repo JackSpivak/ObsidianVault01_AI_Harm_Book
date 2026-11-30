@@ -8,6 +8,7 @@ tags:
   - legal
   - care
 created: 2026-11-27
+fileClass: Inquiry
 ---
 
 # Consideration: Defining Care, Enough Care and Legal Precedent
