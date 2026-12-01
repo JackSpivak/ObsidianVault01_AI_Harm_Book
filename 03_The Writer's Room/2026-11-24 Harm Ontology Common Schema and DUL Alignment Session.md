@@ -122,7 +122,7 @@ Note: the assistant's replies are paraphrased in this note. Quotes are copied fr
 - Read: [[Handoff - Harm Ontology]], [[Decisions_Log]], the Harm Ontology v0.03.1 folder notes (ledger, proposed tree, test note).
 - Created: [[Model Structure Test Note - Competency Questions and Coverage]] (test note, Proposed, not logged).
 - Created: [[Harm Ontology v0.03.01 Draft Model]]. **Saved version is out of date**; the current tree is in the chat (02:30). Replacing it is an open follow-up.
-- Edited: [[Decisions_Log]] (three 2026-11-25 entries, T1 narrowed), [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]] (T1), [[_Harm Ontology v0.03.1 Master Index]] (sections 4 and 6).
+- Edited: [[Decisions_Log]] (three 2026-11-25 entries, T1 narrowed), [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]] (T1), [[_Harm Ontology v0.03.01 Bookmark Index]] (sections 4 and 6).
 - Tool or model errors: quota-limit errors interrupted replies at 00:50 and 01:23 (the answer was given after "resume"). Not a loss of content.
 
 ## Follow-ups

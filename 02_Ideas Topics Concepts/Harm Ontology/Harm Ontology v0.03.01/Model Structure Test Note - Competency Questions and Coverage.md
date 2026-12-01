@@ -1,6 +1,6 @@
 # Model Structure Test Note: Competency Questions and Coverage
 
-Status: **Proposed.** Working test record for the v0.03.01 structure. Nothing here is settled or logged in the decisions log. Index: [[_Harm Ontology v0.03.1 Master Index]].
+Status: **Proposed.** Working test record for the v0.03.01 structure. Nothing here is settled or logged in the decisions log. Index: [[_Harm Ontology v0.03.01 Bookmark Index]].
 
 ## 1. Purpose
 Test whether the candidate structure can answer the questions it must answer, and whether each part of it earns its place. The test has three parts: (a) competency questions (CQs), (b) case tests, and (c) a coverage matrix that checks every class answers a question and every question maps to a class.

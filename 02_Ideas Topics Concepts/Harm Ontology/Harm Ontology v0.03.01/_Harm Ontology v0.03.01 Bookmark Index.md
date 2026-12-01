@@ -1,4 +1,13 @@
-# Harm Ontology v0.03.01: Master Index
+---
+canonical_id: ho-index-v0-03-01
+type: index
+iteration: "0.03.01"
+status: current
+design_folder: "Design Ideas 0.03.01"
+aliases: [Harm Ontology v0.03.1 Master Index, Harm Ontology v0.03.01 Master Index]
+---
+
+# Harm Ontology v0.03.01: Bookmark Index
 
 The single bookmark index for v0.03.01 work. Every v0.03.01 note is listed here. The older index in the parent `Harm Ontology` folder now points here.
 

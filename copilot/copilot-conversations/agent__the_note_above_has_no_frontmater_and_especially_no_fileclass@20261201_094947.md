@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":210579,"contextWindow":1000000,"updatedAt":1796163557626}'
+usage: '{"usedTokens":235828,"contextWindow":1000000,"updatedAt":1796164205525}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -2754,3 +2754,153 @@ Three questions for you:
 2. For open ideas at an iteration change, do you want them moved forward with `revisits`, or left behind?
 3. Should the folder name follow the ontology version exactly, as `Design Ideas 0.03.01`?
 [Timestamp: 2026/12/01 15:19:07]
+
+**user**: good question and raises another point.  it probably makes sense for each iteration of the Harm Ontology should have its own bookmark index as well pointing to related ideas in the top level folder for that design level
+[Timestamp: 2026/12/01 15:21:26]
+
+**ai**: Agreed. A per-iteration index fits the bookmark skill better than a folder alone, and it solves the marker question. The current iteration becomes a single record in the master index: the iteration index with `status: current`. Only one can be current, so the filer reads one place and asks if the answer is unclear.
+
+**How it would fit the existing rules:**
+
+- **Master index** lists each iteration index with its status (`current` or `archived`), as it already does for indices.
+- **Harm Ontology index (`HO-`)** stays as the topic index that holds the concept-level bookmarks. Each iteration index lists the items that belong to that design level, and links back to the topic index.
+- **Moves between iterations** use the skill's existing move rules: `canonical_id` stays the same, `moved_from` and the date are recorded, and the old name is kept as an alias. A carried-over open idea is a move, not a new note.
+- **Numbering** keeps the rule that existing IDs are never renumbered. A new iteration index doesn't restart numbering. Its items keep their existing IDs, and only new items get new numbers.
+
+**Two decisions:**
+
+1. **Prefix scheme.** Keep one prefix across iterations (`HO-…`), so an ID is stable across design levels, or give each iteration its own prefix (for example `HO3.1-`)? I'd keep one prefix, since `canonical_id` already gives stable identity across moves.
+2. **Index names.** `_Harm Ontology v0.03.01 Bookmark Index.md`, following the underscore convention, and the same for each new iteration. The folder `Design Ideas 0.03.01` sits alongside it.
+
+Once you decide the prefix, I'll draft the iteration index template and the master index change for your review. Nothing will be written until you approve.
+[Timestamp: 2026/12/01 15:21:26]
+
+**user**: yes one prefix accross design iterations
+[Timestamp: 2026/12/01 15:21:57]
+
+**ai**: Before drafting, I found something that affects the design. A v0.03.01 index already exists: `Harm Ontology v0.03.01/_Harm Ontology v0.03.1 Master Index.md`. A stub file in `Harm Ontology/` says the v0.03.01 index was "consolidated into the master index in the v0.03.01 folder". So the first iteration index already exists, but it's named "Master Index", which the bookmark skill reserves for the vault-wide index. That needs fixing.
+
+Here is the draft for review. Nothing is written.
+
+**1. Naming**
+
+- Iteration index: `_Harm Ontology v0.03.01 Bookmark Index.md`, in `Harm Ontology v0.03.01/`
+- Rename the existing `_Harm Ontology v0.03.1 Master Index.md` to match, and keep the old name as an alias.
+- Keep the `HO-` prefix across all iterations.
+- The stub at `Harm Ontology/_Harm Ontology v0.03.1 Bookmark Index.md` stays as a redirect until the rename is done, then it can be removed.
+
+**2. Iteration index template**
+
+```markdown
+---
+canonical_id: ho-index-v0-03-01
+type: index
+iteration: "0.03.01"
+status: current          # current | archived
+design_folder: "Design Ideas 0.03.01"
+aliases: [Harm Ontology v0.03.01 Bookmark Index]
+created: YYYY-MM-DD
+---
+
+# Harm Ontology v0.03.01 — Bookmark Index
+
+*The bookmarks of the v0.03.01 design level. Concept bookmarks are shared across iterations (prefix HO-). Design ideas for this level live in `Design Ideas 0.03.01/`.*
+
+Topic index: [[_Harm Ontology Bookmark Index]]
+
+## Bookmarks
+- [[HO-006 …|HO-006 — …]]: one line.
+
+## Design ideas
+- [[Design Idea - …]]: one line, with status.
+
+## Summary
+## Original wording
+```
+
+**3. Master index entry**
+
+- One record per iteration index with its `status`: `current` or `archived`.
+- Exactly one iteration index is `current` at a time. The filer resolves the current iteration by reading this one field, and asks if zero or two are current.
+- Changing the current iteration is a logged decision, not just a field edit.
+
+**4. Filer behaviour at an iteration change**
+
+Filing a design idea moves it into `design_folder` of the current iteration index. When the author starts a new iteration, the filer asks before creating `Design Ideas 0.03.02` and `_Harm Ontology v0.03.02 Bookmark Index.md`. Open ideas carried forward are moved with `revisits`, as you approved before.
+
+**Questions:**
+1. Should I rename the existing v0.03.1 master index now, or wait for the bookmark skill update?
+2. Is `status: current | archived` enough, or do you want a status for the iteration itself, such as `design` or `frozen`?
+<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/_Harm Ontology v0.03.1 Bookmark Index.md","read (read): 02_Ideas Topics Concepts/Harm Ontology/_Harm Ontology Bookmark Index.md"]} -->
+[Timestamp: 2026/12/01 15:21:57]
+
+**user**: 
+
+1. naming - approve all
+2. iteration index template approve
+[Timestamp: 2026/12/01 15:23:36]
+
+**ai**: 
+<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/_Harm Ontology v0.03.1 Master Index.md","grep (search): .","$root = (Get-Location).Path Move-Item -LiteralPath (Join-Path $root \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\_Harm Ontology v0.03.1 Master Index.md\") -Destination (Join-Path $root \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\_Harm Ontology v0.03.01 Bookmark Index.md\") $enc = New-Object System.Text.UTF8Encoding($false) $changed = @() Get-ChildItem -LiteralPath $root -Recurse -Filter *.md | Where-Object { $_.FullName -notmatch 'copilot-conversations' } | ForEach-Object { $t = [System.IO.File]::ReadAllText($_.FullName, $enc) $n = $t.Replace('_Harm Ontology v0.03.1 Master Index', '_Harm Ontology v0.03.01 Bookmark Index').Replace('Harm Ontology v0.03.1 Master Index', 'Harm Ontology v0.03.01 Bookmark Index') if ($n -ne $t) { [System.IO.File]::WriteAllText($_.FullName, $n, $enc); $changed += $_.FullName.Substring($root.Length + 1) } } $changed (execute)","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","write (edit): 00_Claude_Admin/Templates/Bookmark Index - Harm Ontology Iteration.md"]} -->
+[Timestamp: 2026/12/01 15:23:36]
+
+**user**: sorry.  an unlabeled window is showing up at random asking me to choose from braindump and several other choices. bad design. no idea what this is for or what i am being asked to do.  why did this happen? are you running the skill or some other thing?
+[Timestamp: 2026/12/01 15:26:01]
+
+**ai**: I didn't start a braindump or any other skill in this turn, and I didn't pick any of those options. I can't see the window you're describing, so I can't say exactly what produced it. The likely source is Copilot's own prompt for the "harvest" trigger, which shows a choice list when a trigger is ambiguous. I should have warned you about that. The safe move is to dismiss it without selecting anything.
+
+I also need to correct something from this turn. Two of my edits were declined, but a rename I ran earlier did go through, so these changes are on disk:
+
+- **Renamed** `Harm Ontology v0.03.01/_Harm Ontology v0.03.1 Master Index.md` to `_Harm Ontology v0.03.01 Bookmark Index.md`.
+- **Link updates** in six files: `Decisions_Log.md`, the old-named redirect in `Harm Ontology/`, the Draft Model note, the Model Structure test note, the 2026-11-24 session note, and the Handoff note. The text now points to the new name.
+
+Not done, because those calls were declined:
+- The new index's frontmatter, which would add `canonical_id`, `iteration`, `status` and the old name as an alias. The renamed file currently has no frontmatter, so it doesn't yet have a `current` status or the alias the rename needs.
+- The iteration index template in `Templates/`.
+
+Do you want me to undo the rename and link changes, or keep them and add the frontmatter? Please tell me which before I run anything else.
+[Timestamp: 2026/12/01 15:26:01]
+
+**user**: keep and add frontmattere
+[Timestamp: 2026/12/01 15:28:01]
+
+**ai**: The index is renamed, its links are updated, and it now has frontmatter.
+
+**The index** is `Harm Ontology v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md`. Its frontmatter has:
+- `canonical_id: ho-index-v0-03-01`
+- `type: index`
+- `iteration: "0.03.01"`
+- `status: current`
+- `design_folder: "Design Ideas 0.03.01"`
+- aliases for both old spellings, `Harm Ontology v0.03.1 Master Index` and `Harm Ontology v0.03.01 Master Index`, so old links still resolve
+
+The heading now reads "Bookmark Index" instead of "Master Index".
+
+**Still not done:** the iteration index template in `Templates/` (the declined write). I haven't retried it. Do you want me to create it now?
+<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
+[Timestamp: 2026/12/01 15:28:01]
+
+**user**: ok.  are we ready to try the harvester for real now with the example i tested before?
+i want to be certain (confirm) that the previous failure converting design decision to design idea will not happen again
+[Timestamp: 2026/12/01 15:29:44]
+
+**ai**: Not quite yet. The fileClass and template problem is fixed in the places that matter, but two things would stop a real run.
+
+**Confirmed clean (no `DesignDecision` remains in the live harvester path):**
+- `FileClasses/DesignIdea.md`, with `type: design-idea` and the approved status set.
+- `Templates/Design Idea.md`, with Original wording and the growth sections.
+- `CLAUDE.md`: the rule now names `DesignIdea` and the log-only decision rule.
+- `.claude/skills/idea-harvester/SKILL.md`: the candidate table and creation steps name the Design Idea template. Its only remaining mention is the 2026-12-01 "Done" line.
+- The Vocabulary Placement design idea and the links to it.
+
+The only remaining `Design Decision` strings in live notes are the alias on the renamed design idea, which is intentional, and the history in `Decisions_Log`, which should stay as it is. The rest are in old transcripts, which are historical records.
+
+**Blockers for the test:**
+1. **The example note would be refused.** `structured-inquiry-book-notes.md` has `verbatim: false` (it's an AI summary) and `status: harvested`. The skill's source gate and its already-harvested check would both stop the run. To test with it, we'd need to change the note's status, which would also change the test. The cleaner option is a fresh braindump, as you originally planned.
+2. **A dangling link.** `Harm Ontology v0.03.01 Design Notes - Harmfulness…` links to `[[Pending Design Decision - Harmfulness as Reified Class]]`, a note we deleted earlier. It's a broken link, not a fileClass problem, but it will show up during the run.
+
+Also, the iteration index template is still not created.
+
+Do you want me to fix the dangling link and create the iteration template now? Then tell me whether to test with a fresh braindump or with the old example after changing its status.
+<!-- copilot-message {"tools":["grep (search): .","grep (search): 02_Ideas Topics Concepts","grep (search): .claude"]} -->
+[Timestamp: 2026/12/01 15:29:44]
