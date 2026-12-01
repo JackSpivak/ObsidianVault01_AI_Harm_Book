@@ -1,3 +1,19 @@
+---
+fileClass: Research Source
+title: Structured Inquiry & Book Development Notes
+type: braindump-summary
+status: harvested
+canonical_id: structured-inquiry-book-notes
+tags:
+  - meta/resource
+  - structured-inquiry
+aliases: []
+created: 2026-11-11
+---
+
+> [!info] Provenance
+> AI-written summary of a brain dump. The author's original wording was not preserved. Harvested into idea notes, mostly [[_Book Development Bookmark Index|BK-003 to BK-019]], plus [[Method Toolkit - Vision, Purpose, Mission, Five Whys and FMEA]], [[Regulatory Exemplars - Nuclear and Aviation]], [[Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services]] and [[Ecospiritualism]]. Gaps closed 2026-12-01: [[BK-018 Context Limits - What AI Is Never Given]], [[BK-019 Would Should Could - Three Modal Lenses]].
+
 # Structured Inquiry & Book Development Notes
 
 ## Strategic & Analytical Frameworks

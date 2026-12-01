@@ -312,15 +312,6 @@
     {
       "providerId": "f43ab59c-66b7-4d4d-8dfe-1cec701c3abd",
       "info": {
-        "id": "opencode/beam-free",
-        "displayName": "opencode/Beam Free"
-      },
-      "configuredModelId": "c4479045-f37b-4925-8da0-769d1db79be0",
-      "configuredAt": 1795025401963
-    },
-    {
-      "providerId": "f43ab59c-66b7-4d4d-8dfe-1cec701c3abd",
-      "info": {
         "id": "opencode/big-pickle",
         "displayName": "opencode/Big Pickle"
       },
@@ -472,7 +463,6 @@
       "enabledModels": [
         "4d9c4a96-7971-4385-9f16-20f26dc48845",
         "8dc5d9d7-0536-496d-af50-07796fbe293d",
-        "c4479045-f37b-4925-8da0-769d1db79be0",
         "8583f78e-e9f4-4608-ae79-8b8473850d3c",
         "3bd840da-e669-4007-845f-9ec5a78a0c0d",
         "6aff1df4-d9cb-410f-9e94-3f3d3dd6655c"

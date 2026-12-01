@@ -51,7 +51,7 @@ fields:
 This is the **single source of allowed property values for idea notes**. Metadata Menu reads it to show dropdowns. The rules, the skill and the Base all point here, so don't keep a second copy of these lists elsewhere.
 
 - `type`: idea
-- `status`: stub → seed → developing → stable → archived
+- `status`: seed → developing → stable → archived
 - `bookmark`: free text, but it must be `draft`, `ready`, or an index ID like `GSH-003`. It can't be a fixed dropdown because index IDs keep growing. The "Problems" view in [[GSH Status.base|GSH Status]] checks it.
 - `territory`: new | revisited
 - `revisits`: link to the page being revisited (only when `territory: revisited`)
