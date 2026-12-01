@@ -79,7 +79,7 @@ Fuzzy match: search by filename only, not semantically. One close match: suggest
 
 ## Grouping pass
 
-- **Mode B:** always. Split the verbatim text into groups of one coherent topic each. Tag each group: idea, design idea, core compass, inquiry, or not-a-topic. Not-a-topic items are routed as the bookmark skill's routing section describes (process insight or housekeeping). Quote the group's verbatim text in the classification zone.
+- **Mode B:** always. Split the verbatim text into groups of one coherent topic each. Tag each group: idea, design idea, core compass, inquiry, or not-a-topic. Tag core compass when the CICQ draft gives at least one strong Yes (see Creating stubs). Not-a-topic items are routed as the bookmark skill's routing section describes (process insight or housekeeping). Quote the group's verbatim text in the classification zone.
 - **Mode T:** only when the new segment covers several unrelated topics. Otherwise treat each substantive exchange as one candidate.
 
 Grouping never paraphrases. Each group names its verbatim source (line range or timestamp).
@@ -108,7 +108,8 @@ Wait for the user's answer. Accept "yes", "adjust" or "cancel". Do not write bef
 
 - Create every approved candidate from its template in `02_Ideas Topics Concepts/_Unfiled Ideas/`, with `bookmark: draft`. Idea and inquiry notes follow `CLAUDE.md`'s source and external-references rules.
 - Fill the routing sections (Why this is distinct, Anticipated direction, Conceptual territory) from the source. Leave the rest empty, and mark judgment calls with `> [!todo]`.
-- Core compass: CICQ table left blank with a note that the author must test it. `cicq_status: untested`.
+- Core compass: fill the CICQ table's harvester columns. For each of the five criteria (Generative Power, Generative Illumination, Boundary & Definition, Anchor & Compass, Cross-Domain Resonance), record Yes, No or Unclear, plus a rationale quoted from the source. A Yes must name a concrete, checkable consequence (for example, a schema, note, task or design choice that would change). A Yes without one is recorded as Unclear. Leave the author columns (Pass/Fail and author rationale) blank. Set `cicq_status: untested`.
+- Candidate rule: any single strong Yes makes the group a core compass candidate. The verdict (Include / Reject) is always the author's. The harvester never sets it.
 - Design idea: `Design Decision` template and fileclass until the rename is approved. Never filed as an idea.
 - Then hand the notes to `bookmark-index-maintainer` for filing. One confirmation has already covered the plan; do not ask again.
 

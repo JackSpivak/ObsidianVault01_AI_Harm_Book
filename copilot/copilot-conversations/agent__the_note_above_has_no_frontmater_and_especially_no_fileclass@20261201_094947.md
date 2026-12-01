@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":121737,"contextWindow":1000000,"updatedAt":1796159346389}'
+usage: '{"usedTokens":132347,"contextWindow":1000000,"updatedAt":1796159871236}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -1493,3 +1493,111 @@ The first two columns are the harvester's draft. The author columns are blank, a
 Once you pick the threshold, I'll add the CICQ pre-screen to the skill's grouping pass and the core compass stub section, and update the skill's version note.
 <!-- copilot-message {"tools":["grep (search): .","read (read): 01_Core Compass - Vision, Questions, Frameworks/Framework - Core Idea Competency Questions (CICQ).md"]} -->
 [Timestamp: 2026/12/01 14:08:50]
+
+**user**: before i answer threshhold please list the criterion and definition
+[Timestamp: 2026/12/01 14:10:21]
+
+**ai**: Here are the five criteria, using the wording in `Framework - Core Idea Competency Questions (CICQ)`:
+
+**1. Generative Power (Action & Architecture)**
+- **Question:** Does this idea act as an engine rather than a dead-end? Does it force active work, such as re-evaluating schemas, generating tasks, or shifting workflow, across the vault?
+- **Intent:** Core ideas should drive tangible downstream execution and structural change.
+
+**2. Generative Illumination (Vision & Optics)**
+- **Question:** Does this idea change our perceptual repertoire? Does it expand our optical capacity by inventing new categories of searchlights (perspectives) and new modalities of lighthouses (care, guidance and protection)?
+- **Intent:** Core ideas should reveal previously unperceived dimensions and blind spots, not just solve immediate puzzles.
+
+**3. Boundary & Definition (Semantic Rigor)**
+- **Question:** Does this idea carve reality at the joints? Does it establish a rigid, necessary distinction that prevents category errors and conceptual drift across disciplines?
+- **Intent:** High-level framings should keep semantic precision and avoid fuzzy thinking when bridging philosophy, technical ontology and narrative.
+
+**4. Anchor & Compass (Directional Pull)**
+- **Question:** When we hit a complex design choice or narrative crossroads, does this principle or value offer a clear, unambiguous directional pull toward our ultimate vision?
+- **Intent:** Core ideas should work as navigational aids during difficult architectural trade-offs.
+
+**5. Cross-Domain Resonance (Interdisciplinary Bridge)**
+- **Question:** Does this concept hold true and remain vital whether we view it through a technical ontology schema, a philosophical lens or a narrative or character arc?
+- **Intent:** Hard-won framings should keep their structural integrity across technical modelling and creative writing.
+
+The framework calls itself "a definitive operational filter", but it gives no pass threshold. That's the open question for your answer.
+[Timestamp: 2026/12/01 14:10:21]
+
+**user**: wow.  all of these are really great.  i think any one of these would be sufficient for a candidate but only if it were strong enough.  i am not proposing a strength dimension to help judge because i am not sure how we would measure that strength except by some semantic resonance if that were even possible
+[Timestamp: 2026/12/01 14:13:30]
+
+**ai**: I agree that a numeric strength score would be false precision. Semantic resonance can't do the job either. It measures how similar two texts are, which is useful for finding near-duplicates. Whether an idea passes criterion 1, for example, depends on whether it changes something specific in the vault, and a similarity score can't see that.
+
+A workable middle ground is to make strength a matter of evidence rather than a scale. For each criterion, the harvester would give a draft Yes, No or Unclear, and a Yes would need a concrete, checkable consequence, such as:
+
+- **Generative Power:** names a schema, note, task or workflow that would change.
+- **Generative Illumination:** names a perspective or blind spot that the vault doesn't currently represent.
+- **Boundary & Definition:** names the distinction, and the category error it prevents.
+- **Anchor & Compass:** names a design choice where the idea gives a clear answer.
+- **Cross-Domain Resonance:** names two lenses (for example, ontology and narrative) where the idea holds.
+
+A Yes without such a consequence is downgraded to Unclear. That makes strength visible in the rationale, and you can judge it when you read it.
+
+There's one decision left, and it is the threshold question in a new form. If any single strong pass is enough, the filter is lenient. Five different tests, each sufficient on its own, will admit most good ideas. A stricter rule would require strong passes on two or more criteria, or a specific one such as Generative Power. Which rule do you want: any one strong pass, two or more, or a required criterion plus others?
+[Timestamp: 2026/12/01 14:13:30]
+
+**user**: ok lets go with that but any single yes makes it a candidate
+[Timestamp: 2026/12/01 14:14:25]
+
+**ai**: I've recorded the rule in the skill. Any single strong Yes makes a group a core compass candidate. Strong means the Yes names a concrete, checkable consequence. The verdict stays yours, and the harvester never sets it.
+
+**Changes to `.claude/skills/idea-harvester/SKILL.md`:**
+- **Grouping pass:** a group is tagged core compass when the CICQ draft has at least one strong Yes.
+- **Creating stubs:** the core compass section now describes the five harvester columns (Yes, No or Unclear, with a quoted rationale). A Yes without a concrete consequence is recorded as Unclear. The author columns and `cicq_status: untested` are left as they are.
+
+**Still open:**
+- The skill is still `0.2-draft`, and nothing has been tested yet.
+- Design-idea statuses, the DesignDecision rename, Inquiry types, and the skill home are still unapproved.
+- The bookmark skill still has its old harvest and dedup sections.
+- The decision log has no entry for the stub change or the Braindump fileClass.
+
+Should I run the test on `structured-inquiry-book-notes` next, in dry-run form, so you can see the CICQ columns filled in?
+<!-- copilot-message {"tools":["edit (edit): .claude/skills/idea-harvester/SKILL.md"]} -->
+[Timestamp: 2026/12/01 14:14:25]
+
+**user**: 
+
+1. lets test next
+2. approve
+3. lets update the old bookmark skill as needed to use the new harvester if testing of the harvester is successful
+4. log the stub change
+[Timestamp: 2026/12/01 14:17:09]
+
+**ai**: 
+
+## Dry run: Mode B on `structured-inquiry-book-notes`
+
+Nothing was written. This run is simulated, following `.claude/skills/idea-harvester/SKILL.md` as it now stands.
+
+**Step 0, trigger:** "harvest" with the file named. Path 3 (braindump) applies, because the source is a note in `08_Resources/`. Fuzzy match: exact name, so no confirmation was needed.
+
+**Source gate: fails.** The note has `verbatim: false` in its frontmatter. It is an AI summary, and the original dictation is gone. The skill says Mode B works on the verbatim zone, so there is nothing verbatim to group. I've continued the run below, marking every group as "from summary". Please decide how to handle this (see the end).
+
+### Grouping: core compass candidates and CICQ draft
+
+Six of the 29 groups have at least one strong Yes, so they're tagged core compass. The other groups are ideas.
+
+| Group | Criterion | Draft | Consequence named (must be concrete) |
+|---|---|---|---|
+| 1. Vision, Purpose, Mission | 4. Anchor & Compass | Yes | Gives a test for each design trade-off: does the choice serve the stated vision? |
+| 4. Framing and Situating | 3. Boundary & Definition | Yes | Separates the situation where the inquiry lives from where people deny it applies. Prevents scope drift. |
+| 8. Context Limits of AI | 3. Boundary & Definition | Yes | Separates what is given to the AI from what humans hold. Supports BK-018 and a rule that prompts state what is missing. |
+| 14. Care, Suffering, Motivation | 2. Generative Illumination | Yes | Adds a dimension the vault lacks: care as the engine of change, and minimising suffering as a standard. |
+| 14. Care, Suffering, Motivation | 4. Anchor & Compass | Yes | Gives a standard for choosing between harm-reducing options. |
+| 19. Would / Should / Could | 3. Boundary & Definition | Yes | Separates prediction, ethics and possibility. Gives a three-column test per scenario. |
+| 12. Non-Reasoning Intelligence | 2. Generative Illumination | Yes | Names a perspective (function without reasoning) that the vault doesn't yet hold. |
+| 6. Stakes of the Inquiry | 4. Anchor & Compass | Unclear | Magnitude sets urgency, but doesn't choose between designs. Not a candidate on this criterion alone. |
+
+Group 6 shows the rule working. It has no strong Yes, so it stays an idea.
+
+Note that the core compass candidates now have 7 rows, not 5, because group 14 has two strong Yes results. That's allowed. The verdict still belongs to you.
+
+### Dedup
+
+-
+<!-- copilot-message {"tools":["grep (search): 00_Claude_Admin/Decisions_Log.md","read (read): 00_Claude_Admin/Decisions_Log.md","edit (edit): 00_Claude_Admin/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/01 14:17:09]
