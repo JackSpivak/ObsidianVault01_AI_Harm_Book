@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":59591,"contextWindow":1048576,"updatedAt":1796149745324}'
+usage: '{"usedTokens":62569,"contextWindow":1048576,"updatedAt":1796150258674}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -589,3 +589,102 @@ The harvester proposes all four types as stubs when appropriate, but only `Inqui
 
 Does this capture what you had in mind? If so, I'll draft the fileClass, template, and the skill updates.
 [Timestamp: 2026/12/01 11:28:49]
+
+**user**: i think we've landed it. this is great.  but before you draft it we were working on a list:
+Decisions still open
+Core Compass: stop at "candidate" or propose a full stub?
+Semantic dedup: acceptable as flag-only?
+Capture: harvester creates the braindump note, or you create it?
+Skill home: .claude/skills or copilot/skills?
+Test: run on structured-inquiry-book-notes (Mode B) and one transcript (Mode T)?
+[Timestamp: 2026/12/01 11:30:46]
+
+**ai**: Let me walk through each with the Inquiry design now settled.
+
+**1. Core Compass: full stub, flagged.** Resolved. The harvester proposes a full stub with the CICQ table left blank and a note that it needs your review. Same rule for all types: full stub, flagged sections.
+
+**2. Semantic dedup: flag-only.** Resolved. Exact match stays the rule for identity. Semantic pass flags near-duplicates for your decision. Never auto-merges. This doesn't violate the existing skill's rule because that rule is about resolving identity, which stays exact. Semantic is only used as a relevance flag, which the skill already permits in the filing step ("semantic search is correct here — this is a relevance question").
+
+**3. Capture: harvester creates the braindump note.** Resolved. Your step 2 says "i request a braindump note", which means I create it from your paste. The capture sub-step runs only in Mode B when the input is raw text rather than an existing Braindump note.
+
+**4. Skill home: `.claude/skills`.** Recommendation: `.claude/skills/idea-harvester/`, alongside `bookmark-index-maintainer`. The bookmark skill is already there and is the one that will reference the harvester. The `copilot/skills/` folder holds skills that are distributed with Copilot itself (json-canvas, obsidian-markdown, etc.) — those are product skills, not vault-specific ones. The harvester is vault-specific, so `.claude/skills` is the right home. If you want it available in Copilot's skill picker too, I can sync a copy to `copilot/skills/` as a second step.
+
+**5. Test: yes, both modes.** Mode B on `structured-inquiry-book-notes` (this is the note that started all of this). Mode T on one transcript — I'd suggest the 2026-11-27 "please read the following" session, since that's the one that produced the BK-003 through BK-016 notes and has a clear watermark opportunity.
+
+If those all look right, I'll draft: the `Inquiry` fileClass, the `Inquiry` template, the `idea-harvester` skill, and the bookmark skill updates. I won't execute yet — I'll present them for your review first.
+[Timestamp: 2026/12/01 11:30:46]
+
+**user**: i think the trigger needs to be better defined especially if the user is vague or casual.
+what if i just say harvest?  or braindump?   
+If i am right we still have 3 input paths   
+1a. unharvested or partially harvested archived md of copilot conversation to be harvested from watermark on
+1b. harvested archived md of copilot conversation (that we should identify, refuse and tell user its already been harvested)
+2. current live chat starting at last harvest point
+3. pasted brain dump
+[Timestamp: 2026/12/01 11:37:09]
+
+**ai**: Good catch. The trigger needs to be unambiguous because the three paths have different mechanics. Here's the refined trigger detection.
+
+## Trigger detection (first thing the skill does)
+
+**Step 0: Detect source type from context.**
+
+| User says | Context | Resolved path |
+|---|---|---|
+| "harvest" (alone) | Live chat, no file attached | **Path 2** — current live chat, from last watermark. |
+| "harvest" (alone) | A file is attached or named | **Path 1a/1b** — archived transcript. |
+| "harvest [name]" | Named conversation | **Path 1a/1b** — archived transcript. |
+| "braindump" | Text pasted in message | **Path 3** — capture + harvest. |
+| "braindump" | A file is attached or named | **Path 3** — read braindump note, harvest. |
+| "harvest" + "braindump" | Either | **Path 3** — braindump takes priority. |
+
+If the trigger is ambiguous (no file, no paste, but not clearly in a live chat context), ask: "Harvest the current chat, or did you have a file or paste in mind?"
+
+## Path resolution
+
+**Path 1 — Archived transcript:**
+1. Read the transcript. Find its last `[Timestamp: …]` line.
+2. Look for a session note whose `source` cites this transcript. Read its `harvested_through`.
+3. If `harvested_through` ≥ last timestamp → **Path 1b: already harvested.** Refuse. Tell the user: "This transcript was fully harvested on [date]. Nothing new to extract." Offer to re-harvest only if they confirm.
+4. If `harvested_through` < last timestamp → **Path 1a: partial harvest.** Harvest only the tail after the watermark.
+5. If no session note or no watermark → **Path 1a: full harvest.** Harvest the entire transcript. Create the session note and watermark.
+
+**Path 2 — Live chat:**
+1. Check for a session note for this conversation. Read `harvested_through`.
+2. If watermark exists → harvest from watermark to now.
+3. If no watermark → harvest everything so far. Create the session note and watermark.
+4. Watermark is set to the timestamp of the last message at the time of harvest.
+
+**Path 3 — Braindump:**
+1. If input is raw text → run capture sub-step: create `Braindump` note with verbatim zone + classification zone.
+2. If input is an existing Braindump note → read it.
+3. Check `harvested_to` list. If it already contains entries for every group, tell the user it's already harvested. Offer to re-run if they confirm.
+4. Otherwise → harvest the unharvested groups.
+
+## What "already harvested" looks like
+
+**Path 1b (transcript):**
+> "This transcript was fully harvested on 2026-11-27 (watermark: 2026-11-27 19:30). No new content since then. Want me to re-harvest anyway?"
+
+**Path 3 (braindump):**
+> "This braindump was already harvested into [BK-018, BK-019, ...]. All groups have been filed. Want me to re-run the classification pass?"
+
+## Key principle
+
+The harvester never silently re-processes. If the source is already harvested, it says so and asks before proceeding. This prevents the exact problem you hit with `structured-inquiry-book-notes`, where the original content was summarized and re-summarized without anyone checking what had already been captured.
+
+## Updated checklist
+
+| # | Requirement | Status |
+|---|---|---|
+| 23 | Vague trigger "harvest" resolved by context | Covered by trigger detection table. |
+| 24 | Vague trigger "braindump" resolved by context | Covered by trigger detection table. |
+| 25 | Already-harvested transcript detected and refused | Path 1b. |
+| 26 | Partially harvested transcript handled | Path 1a, tail only. |
+| 27 | Live chat with no prior harvest | Path 2, full harvest + create watermark. |
+| 28 | Live chat with prior harvest | Path 2, from watermark. |
+| 29 | Already-harvested braindump detected and refused | Path 3, check `harvested_to`. |
+| 30 | Ambiguous trigger asks for clarification | Fallback in trigger detection. |
+
+Does this cover it? If so, I'll draft everything: the `Inquiry` fileClass, the `Inquiry` template, the `idea-harvester` skill with all three paths and trigger detection, and the bookmark skill updates. I'll present them for your review before writing any files.
+[Timestamp: 2026/12/01 11:37:09]
