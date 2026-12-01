@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":65818,"contextWindow":1048576,"updatedAt":1796151231794}'
+usage: '{"usedTokens":74811,"contextWindow":1048576,"updatedAt":1796152100421}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -835,5 +835,146 @@ design decision is language we were using because of conversational momentum and
 seed -> developing/evolving -> mature/open -> mature/settled/ pending implementaion -> decision -> pending implementation -> implemented
 [Timestamp: 2026/12/01 11:59:26]
 
-**ai**: 
+**ai**: That's an important correction. "Design Decision" as a fileClass implies the decision is the artifact, when really the artifact is a design idea that moves through a decision lifecycle. The decision is a state, not a type.
+
+Let me make sure I understand the lifecycle you're proposing:
+
+**Design Idea status lifecycle:**
+1. `seed` — just captured
+2. `developing` / `evolving` — being explored
+3. `mature/open` — well-defined, decision still open
+4. `mature/settled` — settled, but pending implementation or testing
+5. `decision` — the decision has been made
+6. `pending implementation` — approved, waiting to build
+7. `implemented` — done
+
+And you noted that `settled` may still require testing, which means `mature/settled` and `decision` are distinct states: settled means "we've landed on an answer" while decision means "we've formally committed to it."
+
+Is that the right reading? A few things I want to confirm:
+
+- **Does `mature/settled` mean "the idea is settled but not yet decided"?** Or does it mean "decided but not yet implemented"?
+- **Is `decision` a terminal state or a transition?** It sounds like a transition between "settled" and "pending implementation."
+- **Does this lifecycle apply only to Design Ideas, or should Idea notes also use it?** I'm guessing only Design Ideas, since regular ideas don't have an implementation step.
+
+Once I have this, I'll update the harvester and bookmark skill references to use `Design Idea` as the fileClass and the new status lifecycle. I'll also note that the existing `DesignDecision` fileClass and template need renaming.
+
+Should I also flag the existing `Design Decision.md` template and `FileClasses/DesignDecision.md` for renaming, or do you want to handle that separately?
 [Timestamp: 2026/12/01 11:59:26]
+
+**user**: my sequence is not actually quite a proposal yet.  more a musing.  we already have some status tags.  can you look at those and see how it compares to my thoughts here
+[Timestamp: 2026/12/01 12:01:06]
+
+**ai**: Here's how the existing status values compare to your musings.
+
+## Existing status sets
+
+| FileClass | Status lifecycle |
+|---|---|
+| **Idea** | stub → seed → developing → stable → archived |
+| **DesignDecision** | proposed → pending → settled → superseded |
+| **Inquiry** | stub → evolving → active → stable → archived |
+| **CoreCompass** | evolving → active → ratified → archived |
+
+## Your musing for design ideas
+
+seed → developing/evolving → mature/open → mature/settled (pending implementation) → decision → pending implementation → implemented
+
+## Comparison
+
+| Your musing | Existing equivalent | Gap or overlap |
+|---|---|---|
+| seed | proposed (DesignDecision) | Close. "Seed" implies earlier stage. |
+| developing/evolving | pending (DesignDecision) | Close. "Developing" implies more activity than "pending." |
+| mature/open | *(none)* | **New.** Means well-defined but decision still open. No existing equivalent. |
+| mature/settled (pending implementation) | settled (DesignDecision) | Close. Existing "settled" means "chosen, in Decisions_Log." Your version adds "pending implementation" and "may still require testing." |
+| decision | *(none)* | **New.** A distinct state between "settled" and "pending implementation." |
+| pending implementation | *(none)* | **New.** Approved, waiting to build. |
+| implemented | superseded (DesignDecision) | Different. "Superseded" means replaced by a later decision. "Implemented" means built and done. These are not the same thing. |
+
+## What your musing adds
+
+1. **Implementation tracking.** The existing `settled` stops at "chosen." Your lifecycle continues through "decision" → "pending implementation" → "implemented." This is a real gap — the vault has no way to track whether a settled decision has actually been built.
+
+2. **"mature/open" as a distinct state.** The existing `pending` means "author has not chosen between options." Your `mature/open` means "well-defined, decision still open." These are different: pending is unresolved, mature/open is resolved in understanding but not yet decided.
+
+3. **"settled" vs "decision" as separate states.** You noted that settled may still require testing. So `mature/settled` = "we've landed on an answer, but it may need testing" and `decision` = "we've formally committed." The existing `settled` conflates these.
+
+## What the existing system already covers
+
+- `proposed` → `pending` → `settled` → `superseded` is a simpler version of your lifecycle. It captures the decision but not the implementation.
+- The `Decisions_Log.md` and roadmap track implementation separately, outside the note's frontmatter. So implementation tracking exists, just not in the note's status field.
+
+## Two options
+
+**Option A: Enrich the DesignDecision status lifecycle.** Add the missing states to the existing fileClass. Status becomes: proposed → pending → mature/open → settled → decision → pending implementation → implemented → superseded. This keeps one fileClass and one status field.
+
+**Option B: Keep DesignDecision as-is and track implementation elsewhere.** The existing system already tracks implementation in the Decisions_Log and roadmap. The note's status stops at "settled" and the log tracks the rest. This avoids a long status list.
+
+## One more thing
+
+You mentioned renaming "DesignDecision" to "Design Idea." That's a separate question from the status lifecycle. The rename makes sense if the artifact is an idea that goes through a decision process, not a decision record. But it would require:
+- Renaming the fileClass (`DesignDecision.md` → `DesignIdea.md`)
+- Renaming the template (`Design Decision.md` → `Design Idea.md`)
+- Updating all existing design decision notes
+- Updating `CLAUDE.md` references
+- Updating the bookmark skill
+
+That's a bigger change. Do you want to pursue the rename, or keep the name and just enrich the status lifecycle? And which option (A or B) for the status?
+<!-- copilot-message {"tools":["grep (search): 00_Claude_Admin","glob (search)","read (read): 00_Claude_Admin/FileClasses/Idea.md","read (read): 00_Claude_Admin/FileClasses/DesignDecision.md","read (read): 00_Claude_Admin/FileClasses/CoreCompass.md","read (read): 00_Claude_Admin/FileClasses/Inquiry.md"]} -->
+[Timestamp: 2026/12/01 12:01:06]
+
+**user**: i want to see decision and implementation status on notes themselves - but simply for easy reference - so that we don't have to dig back through the decision file to find the state - which should be the original and prime source of truth.  this creates the potential for the field to drift out of alignment with the decision file.  can the state be internally set to decided and frozen if a decision about this is logged?
+[Timestamp: 2026/12/01 12:07:52]
+
+**ai**: That's the right tension to surface. Here's how I'd resolve it.
+
+## The problem
+
+Two sources of truth for the same fact. The Decisions_Log is the prime source. The note's status field is a convenience. If both are editable, they will drift. The question is how to make the note's field useful without creating a maintenance burden.
+
+## The pattern: frozen snapshot
+
+The note's status field is a **snapshot**, not a live tracker. Here's how it works:
+
+1. **Before a decision is logged:** the note's status is editable and tracks the lifecycle (proposed → pending → settled). This is the working state.
+
+2. **When a decision is logged:** the status is set to `decided` and **frozen**. It becomes read-only. The Decisions_Log entry is the authority; the note field records what was decided and when. A `decision_ref` field links to the log entry.
+
+3. **Implementation tracking is separate.** A second field, `implementation_status`, tracks: `not-started → in-progress → implemented`. This field is not frozen — it updates as work progresses. It is not part of the decision lifecycle; it's a build tracker.
+
+So the note carries two fields:
+
+```yaml
+decision_status: decided       # frozen once logged
+decision_ref: "2026-11-14 — Harm ontology redesign..."  # link to Decisions_Log
+implementation_status: in-progress   # live tracker
+```
+
+## Why this works
+
+- **No drift on decision status.** Once frozen, the field is a record, not a tracker. It can't drift because it doesn't change.
+- **Implementation status is separate.** It's a build tracker, not a decision tracker. It updates independently and doesn't conflict with the log.
+- **The log stays prime.** If anyone wants to know the full decision context, they follow `decision_ref` to the log. The note gives a quick answer; the log gives the full picture.
+- **"Settled" and "decided" are distinct.** Settled means "we've landed on an answer." Decided means "we've formally committed, and it's in the log." The freeze happens at decided, not at settled.
+
+## What this means for the status lifecycle
+
+**Design Idea (renamed from DesignDecision):**
+- `decision_status`: proposed → pending → settled → decided (frozen)
+- `implementation_status`: not-started → in-progress → implemented → superseded
+
+**Idea:**
+- `status`: stub → seed → developing → stable → archived (unchanged, no decision tracking)
+
+**Inquiry:**
+- `status`: stub → evolving → active → stable → archived (unchanged)
+
+**CoreCompass:**
+- `status`: evolving → active → ratified → archived (unchanged)
+
+## Does this resolve it?
+
+The key point is that the freeze makes the field a snapshot, not a tracker. The log is the tracker. The note just shows the last known state so you don't have to dig.
+
+If this looks right, I'll incorporate it into the harvester and bookmark skill updates, and note the fileClass/template changes needed for the rename and the new fields.
+[Timestamp: 2026/12/01 12:07:52]
