@@ -1,7 +1,7 @@
 ---
 fileClass: Research Source
 title: Structured Inquiry & Book Development Notes
-type: braindump-summary
+type: braindump
 status: harvested
 canonical_id: structured-inquiry-book-notes
 tags:

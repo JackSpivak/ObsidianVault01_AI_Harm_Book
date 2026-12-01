@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":110148,"contextWindow":1000000,"updatedAt":1796153172508}'
+usage: '{"usedTokens":112797,"contextWindow":1000000,"updatedAt":1796158114440}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -1369,3 +1369,57 @@ Revert items 1, 3 and 4, and restore the read-only flag on item 5 unless you wan
 
 Should I revert those changes now, or do you want to keep any of them?
 [Timestamp: 2026/12/01 12:26:03]
+
+**user**: 1, 2, 3 are fine i would have approved.  lets just review them don't undo
+4 review. may be fine or not
+5.  braindump looks simpler where possible as does braindump-summary.  lets use it but use it uniformly. so lets correct that wherever its needed including fileclass and frontmatter values as needed
+[Timestamp: 2026/12/01 13:47:24]
+
+**ai**: I went with `type: braindump` as the one value, because it's the simpler of the two and matches the proposed `Braindump` fileClass. I've changed `08_Resources/structured-inquiry-book-notes.md` to match. No other live note used `braindump-summary`. The remaining hits are in the old conversation transcript, which I'm leaving alone as a historical record.
+
+**Review of the changes so far**
+
+1. **`Templates/Inquiry.md`** (new): fine. It has the seven sections from the design and `status: seed`. `spawned_by` is blank, to be filled when a branch is captured.
+2. **`FileClasses/Idea.md`**: fine. `stub` is removed and the lifecycle is seed → developing → stable → archived. The Idea template already starts at `seed`, so it matches.
+3. **`.claude/skills/idea-harvester/SKILL.md`**: a short outline only. It is not the full spec and still lacks the grouping rules, the sample outputs, and the Braindump and Inquiry details. Treat it as a placeholder.
+4. **`_Book Development Bookmark Index.md`**: the BK-018 and BK-019 entries are fine. Two caveats. First, both notes were created outside the documented process (`_Unfiled Ideas/`, `bookmark: draft`, then filing on approval), so they should be re-run through the bookmark skill once the design is settled. Second, I can't see that my re-applied edit changed anything.
+5. **`structured-inquiry-book-notes.md`**: now `type: braindump`.
+
+**Still outstanding (not changed)**
+
+- **`FileClasses/Inquiry.md`** still lists the old statuses (stub, evolving, active, stable, archived). It must change to seed → developing → stable → archived, or to whatever the final Inquiry lifecycle is.
+- **`FileClasses/Braindump.md`** and its template don't exist yet.
+- **`Decisions_Log.md`** (2026-11-13) still says stubs use `status: stub`. It needs a new entry, not an edit to the old one.
+- **`structured-inquiry-book-notes.md`** is still marked read-only. I cleared that earlier and haven't restored it. Should I restore it?
+
+Should I draft the Braindump fileClass and template, and fix the Inquiry fileClass to match the design? Both would be written only after you approve.
+<!-- copilot-message {"tools":["grep (search): .","read (read): 02_Ideas Topics Concepts/Book Development/_Book Development Bookmark Index.md","edit (edit): 08_Resources/structured-inquiry-book-notes.md"]} -->
+[Timestamp: 2026/12/01 13:47:24]
+
+**user**: yes
+[Timestamp: 2026/12/01 13:48:07]
+
+**ai**: I've drafted the Braindump fileClass and template, and aligned the Inquiry fileClass with the design. Each change is a file write you can review in Copilot.
+
+**Created**
+- **`00_Claude_Admin/FileClasses/Braindump.md`**: `type: braindump`; `status: raw → classified → harvested`; plus `captured`, `source`, `verbatim` and `harvested_to`.
+- **`00_Claude_Admin/Templates/Braindump.md`**: three zones: Verbatim (never edited), Classification (filled by the grouping pass), and Transcription notes (where dictation errors go).
+
+**Changed**
+- **`00_Claude_Admin/FileClasses/Inquiry.md`**:
+  - Statuses are now seed → developing → stable → archived, matching the Idea lifecycle and the Inquiry template.
+  - Added `spawned_by`, which the template already uses. `source_idea` stays for a parent idea.
+
+**Decisions I made that you may want to change**
+- The Inquiry fileClass still lists `consideration` and `question` as types. The design only has `inquiry`. I left them so nothing is removed without your say.
+- The Braindump fileClass has `source` as free text, and `harvested_to` as a multi-file link. I chose free text because the original may be in Google Keep, which has no vault link.
+- Templates use Obsidian's `{{date}}` syntax, as the existing Idea template does.
+
+**Still open**
+- `Decisions_Log.md` needs a new dated entry recording the stub → seed change and the Braindump fileClass. I haven't written it.
+- `structured-inquiry-book-notes.md` is still not read-only. I'll restore that flag if you want.
+- The `idea-harvester` skill is still only an outline. The full spec and the grouping rules are next.
+
+Should I draft the full `idea-harvester` spec next, for review before anything else is written?
+<!-- copilot-message {"tools":["write (edit): 00_Claude_Admin/FileClasses/Braindump.md","write (edit): 00_Claude_Admin/Templates/Braindump.md","edit (edit): 00_Claude_Admin/FileClasses/Inquiry.md"]} -->
+[Timestamp: 2026/12/01 13:48:07]

@@ -15,11 +15,10 @@ fields:
     options:
       sourceType: ValuesList
       valuesList:
-        "1": stub
-        "2": evolving
-        "3": active
-        "4": stable
-        "5": archived
+        "1": seed
+        "2": developing
+        "3": stable
+        "4": archived
     path: ""
     id: inqStt4
   - name: bookmark
@@ -27,6 +26,11 @@ fields:
     options: {}
     path: ""
     id: inqBkmK
+  - name: spawned_by
+    type: File
+    options: {}
+    path: ""
+    id: inqSpwn
   - name: source_idea
     type: File
     options: {}
@@ -45,9 +49,10 @@ This is the **single source of allowed property values for inquiry and considera
 Metadata Menu reads it to show dropdowns and manage fields for notes exploring core compass, questions, frameworks, or legal/ethical precedents.
 
 - `type`: `inquiry`, `consideration`, or `question`
-- `status`: `stub` → `evolving` → `active` → `stable` → `archived`
+- `status`: `seed` → `developing` → `stable` → `archived`. An inquiry starts at `seed`, the same as an idea. There is no `stub`.
 - `bookmark`: free text / index ID if part of a tracking base or index.
-- `source_idea`: link to the originating or parent idea note.
+- `spawned_by`: link to the conversation, session or note where the branch point was noticed.
+- `source_idea`: link to the originating or parent idea note, if there is one.
 - `related_ideas`: link(s) to related ideas or conceptual roots.
 
 To add or rename a field, edit it here or through Metadata Menu's fileClass view.
