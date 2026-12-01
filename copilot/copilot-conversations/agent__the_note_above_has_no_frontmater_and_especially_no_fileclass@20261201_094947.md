@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":62569,"contextWindow":1048576,"updatedAt":1796150258674}'
+usage: '{"usedTokens":64343,"contextWindow":1048576,"updatedAt":1796150877620}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -688,3 +688,106 @@ The harvester never silently re-processes. If the source is already harvested, i
 
 Does this cover it? If so, I'll draft everything: the `Inquiry` fileClass, the `Inquiry` template, the `idea-harvester` skill with all three paths and trigger detection, and the bookmark skill updates. I'll present them for your review before writing any files.
 [Timestamp: 2026/12/01 11:37:09]
+
+**user**: maybe if the user says harvest alone - the skill offers the optional paths for confirmation before resolving them.  the context could be used rather than for direct resolution it could indicate with a tag on the option the proposed/suggested resolution
+[Timestamp: 2026/12/01 11:41:03]
+
+**ai**: That's better. Instead of silently resolving, the skill presents the options and tags the suggested one based on context. Here's the revised trigger detection.
+
+## Trigger detection (revised)
+
+**When the user says "harvest" alone:**
+
+Present the three paths as options, with the context-suggested one tagged:
+
+> **What would you like to harvest?**
+>
+> 1. **Current live chat** — from the last harvest point (or from the beginning if none). *(suggested — no file or paste detected)*
+> 2. **An archived transcript** — provide a file path or name.
+> 3. **A braindump** — paste text or provide a file path.
+>
+> *(Suggestion based on: no file attached, no paste detected, live conversation in progress.)*
+
+The user picks a number, or just says "yes" to accept the suggestion. If they pick 2 or 3, the skill then asks for the file or paste.
+
+**When the user says "harvest [name]":**
+
+Resolve directly to Path 1 (archived transcript). No options needed because the name disambiguates.
+
+**When the user says "braindump":**
+
+Resolve directly to Path 3. No options needed because the word disambiguates.
+
+**When the user says "harvest" and a file is attached:**
+
+Resolve directly to Path 1 (archived transcript). The attachment disambiguates.
+
+**When the user says "harvest" and text is pasted:**
+
+Resolve directly to Path 3 (braindump). The paste disambiguates.
+
+**When the user says "harvest" and both a file and text are present:**
+
+Braindump takes priority. Resolve to Path 3.
+
+**When the user says "harvest" and nothing else is clear:**
+
+Present the three options with the suggested tag, as above.
+
+## Why this is better
+
+- The user always sees what the skill thinks they meant before any work starts.
+- The suggestion is transparent, not silent. If the context guess is wrong, the user corrects it with one word.
+- It removes the "ambiguous → ask" fallback, because the options themselves serve as the clarification.
+
+## Updated trigger table
+
+| User says | Context | Behavior |
+|---|---|---|
+| "harvest" | No file, no paste, live chat | Present 3 options. Suggest path 2 (live chat). |
+| "harvest" | File attached | Resolve to Path 1 directly. |
+| "harvest" | Text pasted | Resolve to Path 3 directly. |
+| "harvest [name]" | Any | Resolve to Path 1 directly. |
+| "braindump" | Any | Resolve to Path 3 directly. |
+| "harvest" + "braindump" | Any | Resolve to Path 3 directly. |
+
+Does this feel right? If so, I'll draft everything now.
+[Timestamp: 2026/12/01 11:41:03]
+
+**user**: this looks good except for two question. 
+ if the harvest is from an existing md file of archived chat, how accurately does the name need to be specified? if it's not accurate but close can the skill respond with "do you mean this file? <filename/path> or something close to that?
+2. if the skill is called from within bookmark/filing skill it probably doesn't need to resolve the archived/live chat options.  correct?
+[Timestamp: 2026/12/01 11:47:39]
+
+**ai**: Both good questions. Here are the answers.
+
+**1. Fuzzy file matching for archived transcripts.**
+
+The skill doesn't need an exact name. When the user says "harvest [name]", the harvester does a file search (glob/grep by name pattern, not semantic search). Three outcomes:
+
+- **Exact or single close match:** suggest it. "Did you mean `03_The Writer's Room/2026-11-27 Uncategorized Brain Dump Fragments.md`?"
+- **Multiple close matches:** list them with paths and ask which one.
+- **No match:** say so and ask for the path.
+
+The user confirms before anything is read. This is different from the bookmark skill's canonical-document resolution, which requires exact `canonical_id` match. A transcript file is a file lookup, not an identity resolution, so fuzzy matching is fine here.
+
+**2. Called from within the bookmark/filing skill.**
+
+Correct. When the bookmark skill invokes the harvester, the source is already known (it's the note being filed or the conversation being harvested). The harvester skips trigger detection and source selection entirely. It runs in whatever mode the bookmark skill specifies, with the source already provided.
+
+This means the trigger detection table only applies when the user invokes the harvester directly. When invoked by the bookmark skill, the harvester is a sub-routine with a known input.
+
+**Updated trigger table (final)**
+
+| User says | Context | Behavior |
+|---|---|---|
+| "harvest" | No file, no paste, live chat | Present 3 options. Suggest path 2 (live chat). |
+| "harvest" | File attached | Resolve to Path 1. Fuzzy-match the name. Confirm. |
+| "harvest" | Text pasted | Resolve to Path 3. |
+| "harvest [name]" | Any | Fuzzy-match file. Confirm if not exact. |
+| "braindump" | Any | Resolve to Path 3. |
+| "harvest" + "braindump" | Any | Resolve to Path 3. |
+| (called by bookmark skill) | Source already known | Skip trigger detection. Run specified mode with provided source. |
+
+Does this look complete? If so, I'll draft everything now.
+[Timestamp: 2026/12/01 11:47:39]
