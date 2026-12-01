@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":21607,"contextWindow":1000000,"updatedAt":1796145386666}'
+usage: '{"usedTokens":45816,"contextWindow":1000000,"updatedAt":1796146001650}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -73,3 +73,46 @@ For future brain dumps, save the raw text first as a `Research Source` or `Sessi
 Do you want me to do step 1 now and draft the split list from the rest of the file? I'd first read the rest of the file and check which sections already have idea notes.
 <!-- copilot-message {"tools":["grep (search): .","Get-Item \"08_Resources\\structured-inquiry-book-notes.md\" | Select CreationTime,LastWriteTime; git log --format=\"%h %ad %s\" --date=short -- \"08_Resources/structured-inquiry-book-notes.md\" (execute)"]} -->
 [Timestamp: 2026/12/01 10:16:11]
+
+**user**: no but please check the coverage in ideas. i believe i already asked that this be harvested into ideas
+[Timestamp: 2026/12/01 10:26:21]
+
+**ai**: Most of this note is already covered in `02_Ideas Topics Concepts`. A few items aren't. I matched sections to notes by title and by grep hits. I haven't opened every note, so treat the "covered" rows as likely rather than confirmed.
+
+The existing idea notes explicitly cite this file. BK-012, BK-013 and BK-016 each link back to it, which suggests a harvest pass already happened, mostly into `Book Development/BK-*`.
+
+**Covered**
+
+| Section in the note | Idea note |
+|---|---|
+| Vision/Purpose/Mission, Root Cause (5 Whys) | Method Toolkit - Vision, Purpose, Mission, Five Whys and FMEA (in `_Unfiled Ideas`) |
+| Wisdom Pyramid | BK-015, BK-006 |
+| Framing and Situating the Conversation | BK-005 |
+| Competing Needs/Interests/Beliefs, Care and Who Cares | BK-009 |
+| Stakes of the Inquiry | BK-004 |
+| High-Reliability Regulation (nuclear, aviation) | Regulatory Exemplars - Nuclear and Aviation |
+| AI-to-AI Inquiry, Paradox of Reasoning Tools | BK-013 |
+| Non-Reasoning Intelligence (forest, reef) | Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services |
+| Parables | BK-007 |
+| Southern vernacular | Test Case Corpus for Harm Detection (idiom source only) |
+| Ecospiritualist/Elder Council | Ecospiritualism |
+| Council rosters: historical/legal, writers, embodied | BK-010, Embodied Experience Councils |
+| Human-AI Collaborative Councils | BK-014 |
+| Council engagement rules, Iterative Editing | BK-011 |
+| Questions over Answers, Meta-Prompt | BK-012 |
+| Pitching (elevator and Kickstarter) | BK-006 |
+| Audience, Voice, Bestseller Style Guide | BK-003 |
+| Flying Under the Radar | BK-012 and BK-016 |
+| Ontology of Harm and Defensive Agents | Many notes. For example, Advantages of a Harm Ontology vs Strict LLM Training, and the HO-* notes. |
+
+**Partial or no obvious home**
+
+- **Context Limitations of AI** (AI only has the context it's given, while humans carry tacit knowledge): I found only tangential material. The tacit-practice and form-of-life notes are inside council reviews, and there is no standalone idea note. This looks like a real gap.
+- **Would / Should / Could framework:** grep found no match anywhere in the ideas folder. This is a gap.
+- **Platform & Question Architecture** (build the book platform around tracking questions): this is probably touched on in BK-012, but I haven't confirmed it.
+- **Pirsig and Buddhism** (care as the engine, minimizing suffering): no match for Pirsig. BK-009 and the Ethics of Care research note may cover the care theme, but the Pirsig and Buddhist references look uncaptured.
+- **Southern vernacular as a voice device** (plain, folksy warnings): it appears only as an idiom source in the test corpus note. It isn't captured as a voice or style idea, though BK-003 might be the place for it.
+
+I suggest three new idea notes for the clear gaps: Context Limitations, Would/Should/Could, and Pirsig/Buddhism on care. I'd first open BK-003, BK-009 and BK-012 to confirm the partial items. Then I'd add the minimal frontmatter to the source file so it is marked as already harvested, with links to the notes above. Should I go ahead?
+<!-- copilot-message {"tools":["read (read): 08_Resources/structured-inquiry-book-notes.md","glob (search)","grep (search): 02_Ideas Topics Concepts"]} -->
+[Timestamp: 2026/12/01 10:26:21]
