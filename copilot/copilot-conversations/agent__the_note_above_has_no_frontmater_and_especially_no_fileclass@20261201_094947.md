@@ -3,11 +3,11 @@ epoch: 1796143787789
 mode: agent
 backendId: opencode
 sessionId: "ses_dcda2b654ffeRmIcTKrn69SgfH"
-model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
+model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":78183,"contextWindow":1000000,"updatedAt":1796147764343}'
+usage: '{"usedTokens":54246,"contextWindow":1048576,"updatedAt":1796148399749}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -293,3 +293,99 @@ The bookmark skill then changes in three ways:
 
 If the skill doesn't fit both uses after the first test, I'd revise the harvester again before touching the bookmark skill. Should I go ahead and draft the harvester spec for your review?
 [Timestamp: 2026/12/01 10:55:49]
+
+**user**: one more consideration comes up as i read this.  maybe need to rethink the above and re-present updated version as above but with new considerations.  Here's what i notice:  there are two very different primary intents and focus here that also require or operate on different inputs.  the original seems to work on chat transcripts - either live or stored as md.  the one we are working on currently is evolving to work primarily with a braindump.
+
+a merged multipurpose harvester would have to distinguish and work on both
+[Timestamp: 2026/12/01 11:01:56]
+
+**ai**: You're right — that's the real flaw. The two workflows have different intents, inputs, and mechanics. Merging them into one undifferentiated skill would blur that. Here is the revised proposal.
+
+## Revised comparison
+
+| | Transcript harvest (existing) | Braindump harvest (new) |
+|---|---|---|
+| **Intent** | "What's new in this conversation?" | "Structure this raw material." |
+| **Source** | `copilot/copilot-conversations/…` MD transcript. | A `Braindump` note in `08_Resources/`. |
+| **Input shape** | Timestamped exchanges, already segmented. | Unstructured prose, one block. |
+| **Grouping pass** | Not needed. | Required. This is the whole point. |
+| **Progress marker** | `harvested_through` timestamp in a session note. | `harvested_to` list on the braindump note. |
+| **Re-runnability** | Incremental: tail only, ever. | One-shot, but idempotent via the list. |
+| **Source persistence** | Transcript already exists. | The dump must be captured first. |
+| **Dedup** | Exact `canonical_id` / title. | Same, plus semantic flagging of near-duplicates. |
+| **Note types** | Idea only. | Idea, Design Decision, Core Compass. |
+| **Filing** | One confirmation covers creation and filing. | Same. |
+
+The shared part is the tail: dedup, plan, one confirmation, create stubs, file, update marker. The front half differs completely.
+
+## How the skill should be structured
+
+One skill, **`idea-harvester`**, with **two named modes** plus a **shared core**. The modes are first-class, not branches buried in prose.
+
+**Mode T — Transcript**
+- Trigger: "harvest this conversation", "what's new since last time", or a session note with a `harvested_through` watermark.
+- Reads the transcript only after the watermark. No grouping. Each new item goes straight to dedup.
+- Creates idea notes only. Design and core notes are out of scope for transcripts; if one appears, it gets flagged and deferred rather than filed.
+
+**Mode B — Braindump**
+- Trigger: a `Braindump` note, or raw pasted text.
+- If the input is raw text, run a **capture sub-step** first: create the `Braindump` note with a verbatim zone and a classification zone, then proceed. This is the only mode that creates a source note.
+- Group the verbatim text into topics. Tag each group: idea, design, core compass, or not a topic idea. The "not a topic idea" branch reuses the bookmark skill's existing routing (process insight, housekeeping).
+- Dedup each group.
+
+**Shared core (both modes)**
+1. Dedup: exact match on `canonical_id` and title first. Then a semantic pass that flags near-duplicates for your decision. Semantic never auto-merges.
+2. One plan, one confirmation: groups, dedup results, proposed notes, filing plan.
+3. Create stubs from the right template (`Idea`, `Design Decision`, or `Core Compass Idea`) in `_Unfiled Ideas/` with `bookmark: draft`.
+4. File via the bookmark skill's mechanics: IDs, folders, index entries, link rewriting.
+5. Update the source marker: `harvested_through` for transcripts, `harvested_to` for braindumps.
+6. Report what was created and where.
+
+The modes never share front-half logic. The only thing they share is the core, which is written once.
+
+## What changes in the bookmark skill
+
+- **Remove** "Incremental harvest from a conversation" and "Dedup before creating" as standalone sections. Replace them with one line: "Harvesting is handled by `idea-harvester`; this skill handles filing."
+- **Keep** "Filing an existing note" as-is. It still files `ready` notes that were written by hand, with its own lightweight dedup check. That check stays exact-match only.
+- **Add** routing for Core Compass notes, since the harvester can now propose them. They go to `01_Core Compass - Vision, Questions, Frameworks/` and require your sign-off on the CICQ test.
+- **Add** a note that Design Decision notes are never filed as ideas, per `CLAUDE.md`.
+
+## The one real tension
+
+Transcripts currently file in one shot: harvest and file in a single confirmation. Braindumps create as `draft` first, then you flip to `ready` and file later. Unifying means picking one. I recommend **one confirmation that creates and files together**, matching the transcript flow. The `draft`-then-`ready` path stays available for notes you write by hand, which is what `_Unfiled Ideas/` is for.
+
+## Decisions needed before drafting
+
+1. **Core Compass routing.** The harvester can propose a core compass note, but the CICQ test needs your judgment. Should the harvester stop at "candidate" and let you decide, or propose a full stub?
+2. **Semantic dedup.** Exact match stays the rule for identity. Semantic flagging of near-duplicates is the new part. Confirm that's acceptable.
+3. **Capture location.** Should the capture sub-step create the braindump note, or should you create it and paste into it? Your step 2 says "i request a braindump note", which implies I create it.
+4. **Skill home.** `.claude/skills` or `copilot/skills`. One canonical copy, synced to the other.
+5. **Test case.** Run the harvester on `structured-inquiry-book-notes` (Mode B) and on one transcript (Mode T). If both produce clean results, the design holds.
+
+Should I draft the skill spec now, or do you want to adjust the design first?
+[Timestamp: 2026/12/01 11:01:56]
+
+**user**: one nuance (or not) for the transcript - one source is a copilot archived md transcript. what about harvesting an ongoing chat?  for example if it has been somewhat wide ranging brainstorming and generated multiple unrelated ideas.  you mentioned harvesting starting at a watermark.  could this be used similarly for an active chat/converssation?
+[Timestamp: 2026/12/01 11:06:26]
+
+**ai**: Yes, and the existing process already covers it. The skill's "Incremental harvest from a conversation" section says: "Inside a live conversation this mainly prevents re-processing." The watermark lives in a session note, and if no session note exists yet, the whole conversation gets harvested and a watermark is created. So the mechanism is the same for both. The only difference is that an archived transcript already has its timestamps written down, while a live chat is still generating them.
+
+That means Mode T should handle both. When you say "harvest this chat", the harvester checks for a session note. If one exists, it reads from the `harvested_through` timestamp. If not, it harvests everything so far and creates the session note with the watermark set to the last message.
+
+The one thing to add: a live brainstorming chat can be wide-ranging, so the harvest should group the new items before filing, the same way Mode B groups a braindump. That would add a grouping step to Mode T, which shrinks the front-half difference between the two modes. The distinction still holds though: Mode B always groups because the input is unstructured, while Mode T groups only when the conversation was wide-ranging.
+
+Does that cover what you had in mind? I can fold it into the design and then draft the spec.
+[Timestamp: 2026/12/01 11:06:26]
+
+**user**: i think that covers it.  can you show the comparision table again and make sure we've checked all the boxes for a single integrated harvester skill proposal that can be folded back into a revised bookmarking/filing skill that uses it by reference so that we only have one single source of harvesting to maintain
+[Timestamp: 2026/12/01 11:08:54]
+
+**ai**: 
+
+## Final comparison table
+
+| Dimension | Mode T — Transcript | Mode B — Braindump | Shared core |
+|---|---|---|---|
+| **Intent** | "What's new in this conversation?" | "Structure this raw material." | — |
+| **Input** | Archived
+[Timestamp: 2026/12/01 11:08:54]
