@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Duplicate The writers room folders"
-usage: '{"usedTokens":165930,"contextWindow":1048576,"updatedAt":1796079563702}'
+usage: '{"usedTokens":169010,"contextWindow":1048576,"updatedAt":1796079911056}'
 lastAccessedAt: 1796078106016
 ---
 
@@ -447,3 +447,65 @@ Once you confirm those are done, I'll begin with step 2 (grep + fix remaining wi
 The rename is complete and verified. You can commit these changes to git if you haven't already.
 <!-- copilot-message {"tools":["Get-ChildItem -Directory | Select-Object Name (execute)","grep (search)","grep (search): .claude","grep (search): .obsidian","grep (search): CLAUDE.md","read (read): CLAUDE.md","read (read): .obsidian/templates.json","read (read): .obsidian/plugins/nexus-ai-chat-importer/data.json","edit (edit): .obsidian/templates.json","edit (edit): .obsidian/plugins/nexus-ai-chat-importer/data.json","edit (edit): CLAUDE.md","edit (edit): 00_Claude_Admin/_Master Bookmark Index.md","edit (edit): 03_The Writer's Room/Handoff - Harm Ontology.md","edit (edit): 03_The Writer's Room/Handoff - Exploration of Care as Foundational Principle.md","edit (edit): 03_The Writer's Room/2026-11-29 Exploration of Care as Foundational Principle.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Design Note - Perspectives, Disciplines, Traditions and Agency (open).md","edit (edit): 00_Claude_Admin/Nexus Chat Imports/claude/20261106-171636 - index mobile.md","edit (edit): 00_Claude_Admin/Nexus Chat Imports/claude/20261106-171636 - index heavy.md","edit (edit): copilot/copilot-conversations/agent__The_Duty_of_Care@20261129_072051.md","powershell -NoProfile -ExecutionPolicy Bypass -File \".claude\\hooks\\unfiled-check.ps1\" (execute)","[14 more tool calls]"]} -->
 [Timestamp: 2026/11/30 15:54:17]
+
+**user**: ok.  now, you found what i called maintenance procedures that i might have called skills earlier but they are not actually skills.md technically
+
+can you list them again
+[Timestamp: 2026/11/30 16:01:02]
+
+**ai**: Here are the maintenance procedures I found — none of them are standalone `.md` skill files; they're procedures embedded within the `bookmark-index-maintainer` skill and a separate hook script:
+
+## Procedures defined in `bookmark-index-maintainer/SKILL.md`
+
+1. **Sweep unfiled notes** — Files every `ready` note into bookmark indexes in one batch. Lists `draft` notes by name only without filing them. Triggered by "sweep unfiled notes", "file notes", "file uncategorized", etc.
+
+2. **File a single note** — Files one specific note (attached or named) into an index. Works even on `draft` notes if explicitly requested, but flags the draft status. Triggered by "file this note".
+
+3. **Move a filed note to another index** — Reassigns a note's bookmark ID, updates `moved_from` and aliases, removes from old index, adds to new index, renames/moves the file, and rewrites all links. Triggered when a note turns out to fit better elsewhere.
+
+4. **Incremental harvest from a conversation** — Reads only the transcript portion after a `harvested_through` watermark in the session note, checks each item against existing notes, files new ideas, and updates the watermark. Prevents re-processing in fresh sessions.
+
+5. **Session-start reminder** — If the unfiled-check hook reports ready notes at session start, mention the count once and offer a sweep. Does not file unprompted.
+
+6. **Dedup before creating** — Exact match on `canonical_id` or distinctive title before creating a new idea page. Prevents silent duplicates.
+
+7. **Rename and move mechanics** — Filesystem move (no copy-and-delete), rewrite all `[[Old Name]]` links across the vault, exclude historical records from rewriting, keep old filename as alias, verify by re-resolving `canonical_id`.
+
+## Separate maintenance mechanism (not a skill at all)
+
+8. **unfiled-check.ps1 hook** — `.claude/hooks/unfiled-check.ps1` — PowerShell script that runs automatically at every Claude Code session start (via `SessionStart` hook in `.claude/settings.json`). Scans `02_Ideas Topics Concepts/` for notes marked `bookmark: ready` (or legacy `unfiled`) and prints a one-line reminder if any are found. Prints nothing if none are ready.
+
+## What IS an actual skill file
+- `.claude/skills/bookmark-index-maintainer/SKILL.md` — the only `.md` skill file for bookmark/index maintenance. All procedures 1–7 above live inside it.
+- `.claude/skills/structured-inquiry-epistemic-unfolder/SKILL.md` — a separate skill, not a maintenance procedure.
+
+So when you said "maintenance procedures that I might have called skills earlier," you were likely referring to items 1–7 (which are procedures inside the bookmark-index-maintainer skill) and item 8 (the hook script), rather than standalone skill files.
+[Timestamp: 2026/11/30 16:01:02]
+
+**user**: is that #8 located in reference material in the bookmark-index-maintainer folder since it seems to be related to the bookmark maintenance
+[Timestamp: 2026/11/30 16:04:08]
+
+**ai**: The `bookmark-index-maintainer/SKILL.md` references the hook **conceptually** (line 72: "if a hook reports ready notes at the start of a session, mention the count once and offer a sweep"), but it does **not** point to the actual implementation files. The hook lives elsewhere:
+
+| File | Location | Role |
+|---|---|---|
+| `unfiled-check.ps1` | `.claude/hooks/unfiled-check.ps1` | The script itself — scans for `bookmark: ready` notes |
+| `settings.json` | `.claude/settings.json` | Registers the script as a `SessionStart` hook |
+
+So the skill describes the *behavior* ("if a hook reports ready notes..."), and the hook infrastructure in `.claude/` provides the *mechanism*. They're related but not co-located — the hook is a separate piece of Claude Code configuration, not part of the skill folder.
+<!-- copilot-message {"tools":["grep (search): .claude/skills/bookmark-index-maintainer/SKILL.md"]} -->
+[Timestamp: 2026/11/30 16:04:08]
+
+**user**: so you would say that it is in the best place
+[Timestamp: 2026/11/30 16:05:00]
+
+**ai**: Yes, I'd say it's in the right place. Here's why:
+
+**Separation of concerns.** The hook is Claude Code infrastructure — it runs automatically at session start regardless of which skill is active. The skill is behavioral — it defines *what to do* when ready notes are found. Coupling them physically would mean the skill "owns" infrastructure that should work even if the skill isn't loaded.
+
+**Standard convention.** `.claude/hooks/` and `.claude/settings.json` are the standard Claude Code locations for hooks. Anyone familiar with Claude Code knows to look there. Putting the script inside the skill folder would be non-standard and harder to discover.
+
+**Portability.** The skill is deliberately location-agnostic (it re-resolves the index each time rather than hard-coding paths). Baking in a reference to a specific hook file path would undermine that.
+
+**The only minor gap:** The skill says "if a hook reports ready notes..." but doesn't name the hook or where it lives. Someone reading the skill alone wouldn't know to look in `.claude/hooks/` and `.claude/settings.json`. That's a documentation gap, not an architectural one — the implementation is where it should be, it's just not cross-referenced. If you wanted, a one-line note in the skill could point to it, but it's not necessary for functionality.
+[Timestamp: 2026/11/30 16:05:00]
