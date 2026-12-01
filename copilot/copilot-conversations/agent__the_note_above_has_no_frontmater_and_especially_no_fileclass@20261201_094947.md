@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":244690,"contextWindow":1000000,"updatedAt":1796164611553}'
+usage: '{"usedTokens":251938,"contextWindow":1000000,"updatedAt":1796165367311}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -2943,3 +2943,82 @@ Two ways to stop it from appearing unexpectedly:
 Do you want me to turn off that setting, or would you rather find the trigger first?
 <!-- copilot-message {"tools":["grep (search): .obsidian"]} -->
 [Timestamp: 2026/12/01 15:36:34]
+
+**user**: i am sorry i don't understand.
+what operation is happening that the metadata Menu plugin wants me to select a fileclass?  
+i didn't do anything to trigger this.  the last thing i did was approved your request to add frontmatter to the index template
+[Timestamp: 2026/12/01 15:41:49]
+
+**ai**: I can't see the plugin's internal trigger from here, so I can only tell you what the picker is and what I changed just before it appeared.
+
+**What the operation is:** the Metadata Menu plugin has a function that adds a `fileClass` to a note. It shows the list of fileclasses so you can pick one. That's the only thing that window does. It runs when the plugin decides a note needs a fileclass, and you don't have to be the one who starts it.
+
+**What changed just before:** the last edits were to the bookmark index (frontmatter added) and the iteration template (new file). Both have frontmatter but no `fileClass:` field. The index's frontmatter doesn't name one, and neither does the template's. The plugin may treat a note with frontmatter and no fileclass as one that needs a class. That's my best guess, and I haven't confirmed it.
+
+Two things would settle it:
+1. Tell me which note was open when the window appeared. I think it was BK-003, which has `fileClass: Idea`, so that may not match.
+2. I can read the plugin's code and find the exact condition that opens this picker.
+
+I'd rather not change any setting until we know the trigger, so the picker can be dismissed with Escape for now.
+[Timestamp: 2026/12/01 15:41:49]
+
+**user**: multiple notes are open. BK-003 Authorship, Voice and Style Guide is the one being actively displayed. i did not open and did not see any open just before the picker popped up.
+[Timestamp: 2026/12/01 15:45:28]
+
+**ai**: I found the trigger in the plugin's code.
+
+The plugin has a setting called `chooseFileClassAtFileCreation`, currently on. When it's on, Metadata Menu listens for any **new `.md` file** appearing in the vault. Each time one appears, it opens the fileclass picker. It doesn't matter which note is open. That explains why BK-003 was on screen and the picker appeared anyway.
+
+The new files were created by me, not by you:
+- `Templates/Bookmark Index - Harm Ontology Iteration.md`, which I created last turn.
+- Earlier this session, the `DesignIdea`, `Design Idea` and `Braindump` files.
+
+Obsidian detects a file written outside its own editor as a new file, and the detection can happen a little after the write. So the picker can appear while you're looking at another note. Each new file I create will likely trigger it again while this setting is on.
+
+**Fix:** set `chooseFileClassAtFileCreation` to `false` in `.obsidian/plugins/metadata-menu/data.json`. I write the `fileClass` in each note's frontmatter myself, so the picker isn't needed. This change would stop the picker for new files and leave the manual "Add fileClass to file" command working. It's a plugin setting, so I'll make the change only if you approve it.
+
+Should I turn that setting off?
+<!-- copilot-message {"tools":["grep (search): .obsidian/plugins/metadata-menu/main.js","read (read): .obsidian/plugins/metadata-menu/main.js","grep (search): .obsidian/plugins/metadata-menu/data.json"]} -->
+[Timestamp: 2026/12/01 15:45:28]
+
+**user**: yes
+[Timestamp: 2026/12/01 15:46:39]
+
+**ai**: I've set `chooseFileClassAtFileCreation` to `false` in `.obsidian/plugins/metadata-menu/data.json`. That setting was the cause. Metadata Menu will no longer open the fileclass picker when a new `.md` file appears. The manual "Add fileClass to file" command still works. Obsidian may need a restart before the change takes effect.
+
+I changed only that one setting. The `showFileClassSelectInModal` setting is still on, which controls the fileclass option inside field modals.
+
+If the picker shows up again, tell me what was open and what happened just before. That would mean another trigger, and I'd check the code for it.
+<!-- copilot-message {"tools":["edit (edit): .obsidian/plugins/metadata-menu/data.json"]} -->
+[Timestamp: 2026/12/01 15:46:39]
+
+**user**: ok. are we ready to run the harvester for real now
+[Timestamp: 2026/12/01 15:47:12]
+
+**ai**: Almost. Three things remain before a real run:
+
+1. **Fresh braindump.** The old example can't be used: it's marked as already harvested and is an AI summary, so the skill would refuse it. Paste the new dictation in your next message, or give me the path to a braindump note.
+2. **Your trigger.** Send "braindump" with the text, or "harvest" by itself. A bare "harvest" brings up the three-option choice again.
+3. **Restart Obsidian.** The Metadata Menu setting change needs a restart to take effect.
+
+A real run will write files: the braindump note in `08_Resources/Braindumps/`, the candidate notes in `_Unfiled Ideas/` with `bookmark: draft`, and any refinements. It won't file anything or change indexes. You'll see the full plan and approve it before any file is written.
+
+One open item doesn't block the run: the broken link in the Harmfulness design notes, which still points to the deleted "Pending Design Decision" note. Let me know whether to repoint it to the Decisions_Log or remove it.
+[Timestamp: 2026/12/01 15:47:12]
+
+**user**: where is the previous braindump that you say is labeled as harvested.  i would like to delete it since it was just a tesgt
+[Timestamp: 2026/12/01 15:49:15]
+
+**ai**: The only note that matches is `08_Resources/structured-inquiry-book-notes.md`. It's marked `status: harvested` because I set that in an earlier step.
+
+I don't think you want to delete it. It isn't a test artifact. It's the original brain-dump summary that the first harvested notes (BK-018 and BK-019, and the refinements in BK-003, BK-009 and others) were built from. Deleting it would remove the only copy of that source, and some of those notes link to it.
+
+The test didn't create a separate file. The braindump I typed on 2026-12-01 was shown in chat only and never saved to the vault, so there's nothing else to delete.
+
+Your options:
+1. **Keep the note, and change its status to `raw`.** That makes it a plain source the harvester can re-read. It's the same note, with the harvest marker removed.
+2. **Delete it.** That's your call. If you choose this, I'll also check the links from BK-018, BK-019 and the other notes that cite it. Those links would break.
+
+Which do you want?
+<!-- copilot-message {"tools":["glob (search)","grep (search): 08_Resources"]} -->
+[Timestamp: 2026/12/01 15:49:15]
