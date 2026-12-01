@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":60765,"contextWindow":1000000,"updatedAt":1796146972446}'
+usage: '{"usedTokens":78183,"contextWindow":1000000,"updatedAt":1796147764343}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -206,3 +206,90 @@ I'd convert `structured-inquiry-book-notes` to a legacy braindump. It would stay
 
 Should I draft the `Braindump` template and the harvester skill spec next? Or do you want to change the proposal first?
 [Timestamp: 2026/12/01 10:42:40]
+
+**user**: almost.  don't we already have some kind of process somewhere - possibly inside bookmarking skill where we somhow scan for ideas, check for similarity/uniqueness to other idea notes and then capture as formal idea notes
+
+i am concerned that we might be duplicating processes and maybe creating divergence with drift
+[Timestamp: 2026/12/01 10:52:06]
+
+**ai**: Yes, a process already exists, so my proposal would partly duplicate it. I read `CLAUDE.md` and the `bookmark-index-maintainer` skill (v1.6). It already covers steps 4 to 6 of your proposal.
+
+**What exists**
+
+| Your step | Existing coverage |
+|---|---|
+| 4. Scan for coherent topics | "Incremental harvest from a conversation" does this for chat transcripts. It uses a `harvested_through` watermark in a session note. Nothing does it for a pasted document. |
+| 5. Check uniqueness and create idea notes | "Dedup before creating" uses an exact `canonical_id` or title match. Its "refinements extend the existing note" rule covers similar ideas. Notes use the `Idea` template, go to `_Unfiled Ideas/` with `bookmark: draft`, and need `Original wording`, `Source` and `External references`. |
+| 6. Move and bookmark | "Filing an existing note" handles this. It triggers when you flip `bookmark` to `ready`. It routes the note, assigns an ID and moves it, all on one confirmation. |
+
+The skill never mentions braindumps. The gap is steps 2 and 3, the capture and verbatim classification of a raw dump. The skill's harvest process also starts from a conversation transcript, so a pasted braindump has no entry point into it.
+
+**Recommendation: add only a thin front end**
+
+1. **A `Braindump` fileClass and template.** Add them next to the existing ones in `00_Claude_Admin/FileClasses` and `Templates`. They would hold the verbatim zone, the classification zone, a style rule against paraphrasing, and the `harvested_through` watermark, reusing the field the skill already uses. This is step 2 of your proposal and is the only new artifact.
+2. **A classification pass for steps 3 and 4.** I'd add it as a short section inside the bookmark skill, not as a separate skill. It would say: "when the source is a Braindump note, group the verbatim text, tag each group as idea, design or core compass, then hand off to the existing dedup and filing steps." That avoids a second skill with its own copy of the dedup rules.
+3. **Steps 5 and 6 unchanged.** One addition is needed: each idea note's `Source` points to the braindump, and its `Original wording` quotes the braindump rather than a summary.
+
+Core Compass has its own template (the CICQ test), and `CLAUDE.md` says design notes use the `DesignDecision` fileClass. Neither is in the skill's routing right now. Before relying on it, you'd need to decide how the skill should route those.
+
+**One correction on my earlier work.** I created BK-018 and BK-019 directly in `Book Development` and added them to the index. The documented process says new idea notes go to `_Unfiled Ideas/` with `bookmark: draft`, then get filed once you've marked them `ready` and approved a plan. I skipped that. I can move both back to `_Unfiled Ideas/` with `bookmark: draft` and remove them from the index, so they go through the normal filing. Do you want that?
+
+Do you want me to draft the `Braindump` fileClass, the template and the short skill addition for your review?
+<!-- copilot-message {"tools":["glob (search)","grep (search): .","read (read): .claude/skills/bookmark-index-maintainer/SKILL.md","grep (search): .claude","grep (search): CLAUDE.md"]} -->
+[Timestamp: 2026/12/01 10:52:06]
+
+**user**: since we already have a process, heres a proposal do not execute.  lets compare the existing with the new proposal, look at the differences and pros/cons and synthesize the best of both worlds into a single harvesting skill.  then go back and rework the bookmarking and fileing skill to use that harvester skill.  if it is not yet appropriate, iterate until the skill suits both purposes because i am pretty sure it should
+[Timestamp: 2026/12/01 10:55:49]
+
+**ai**: This is design only. I haven't changed any files.
+
+## Comparison
+
+| | Existing (in `bookmark-index-maintainer`) | My braindump proposal |
+|---|---|---|
+| **Input** | A chat transcript, read from a watermark onward. Also filing of hand-written `Idea` notes. | A pasted verbatim dictation. |
+| **Raw source kept?** | Transcripts are kept in `copilot-conversations/`. Dictation has no equivalent. | Yes, as a Braindump note in resources. |
+| **Verbatim rule** | Applied at the idea-note level (`Original wording`). | Applied at the source level, and again per idea note. |
+| **First-pass grouping** | None. Items are found, then checked one at a time. | An explicit grouping step, tagged idea / design / core. |
+| **Dedup** | Exact `canonical_id` or title match. Refinements extend the existing note. | Check existing notes (I used semantic and title matching today). |
+| **Note types** | Idea only (design decisions explicitly excluded). | Idea, design and core compass. |
+| **Progress marker** | `harvested_through` in a session note. | `status` plus a `harvested_to` list. |
+| **Human gate** | One confirmation covers the whole filing plan. | An approve step after grouping (4b). |
+| **Filing** | Complete: IDs, folders, indices, link rewriting. | Delegated to the bookmark skill. |
+
+## Pros and cons
+
+**Existing**
+- **Pros:** the dedup is strict, the filing mechanics are tested, there is one confirmation, and the watermark prevents re-processing.
+- **Cons:** it assumes the source is a transcript. It has no way to group topics before filing. It doesn't handle design or core notes. The skill also mixes three jobs: indexing, harvesting and filing.
+
+**New proposal**
+- **Pros:** the raw source stays in the vault with its provenance. The grouping is visible and checkable, and it solves the problem behind today's gaps, where nobody audited the dump line by line.
+- **Cons:** it would repeat dedup and template rules that already exist. A second copy of those rules is the drift you are worried about.
+
+## Synthesis: one `idea-harvester` skill
+
+The harvester owns everything between "raw source" and "approved notes". The bookmark skill keeps only indexing, IDs and moving.
+
+1. **Source adapters.** There is one pipeline and three entry points. The first two are a Braindump note, and a Copilot transcript or session note, which keeps today's watermark. The third is a hand-written note marked `ready`, which skips grouping.
+2. **Capture rule.** The verbatim zone is never edited. Every idea note quotes it, and the `Source` field links to it.
+3. **Group.** Group the source into topics and tag each as idea, design, core compass or not a topic idea. The skill's routing already has "not a topic idea", so this reuses it.
+4. **Check against existing notes.** Run an exact check by `canonical_id` and title. Then run a semantic check to find notes that cover the same ground. The semantic check only flags candidates for a human decision. That keeps the exact-match rule for identity and gives the harvester a way to catch near-duplicates. Today's partial-coverage findings came from this.
+5. **One plan, one confirmation.** Show the groups, the dedup results and the proposed notes in one message. You approve once.
+6. **Create the notes** from the matching template: `Idea`, `Design Decision`, or `Core Compass Idea`. They go to `_Unfiled Ideas/` with `bookmark: draft`, as `CLAUDE.md` requires.
+7. **Update the source.** Set the watermark and the `harvested_to` list.
+
+The bookmark skill then changes in three ways:
+- **Harvest and dedup text removed.** It loses its "Dedup before creating" and "Incremental harvest" sections. It calls the harvester instead.
+- **Filing stays.** Routing, IDs, folder moves and index updates stay as they are.
+- **Core compass routing.** It needs a new rule for sending core compass notes to the `01_Core Compass` folder, with a CICQ check.
+
+## Points to resolve before drafting
+
+1. **Core compass and design notes.** `CLAUDE.md` says design decisions are never filed as ideas. The harvester can propose them, but you should decide where they get filed. Their own index is one option.
+2. **Dedup method.** Exact match handles identity. Semantic search flags candidates. You need to confirm that mix, since the current skill forbids semantic search for dedup.
+3. **Where the skill lives.** Existing skills sit in `.claude/skills` and `copilot/skills`. The harvester should live in one place and be synced to the other, or the two copies will drift.
+4. **Test.** Run it on `structured-inquiry-book-notes` and on the 2026-11-27 braindump. If it reproduces today's findings and finds the gaps that were missed, the design holds.
+
+If the skill doesn't fit both uses after the first test, I'd revise the harvester again before touching the bookmark skill. Should I go ahead and draft the harvester spec for your review?
+[Timestamp: 2026/12/01 10:55:49]
