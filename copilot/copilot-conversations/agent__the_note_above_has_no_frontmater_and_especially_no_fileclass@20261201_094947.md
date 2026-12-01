@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":235828,"contextWindow":1000000,"updatedAt":1796164205525}'
+usage: '{"usedTokens":244690,"contextWindow":1000000,"updatedAt":1796164611553}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -2904,3 +2904,42 @@ Also, the iteration index template is still not created.
 Do you want me to fix the dangling link and create the iteration template now? Then tell me whether to test with a fresh braindump or with the old example after changing its status.
 <!-- copilot-message {"tools":["grep (search): .","grep (search): 02_Ideas Topics Concepts","grep (search): .claude"]} -->
 [Timestamp: 2026/12/01 15:29:44]
+
+**user**: the alias is fine (if that is the dangling link)
+create the iteration template (but this should not affect the harvester.  is it true that the harvester does not do filing, index creation or bookmarking using the bookmark indexes?)
+[Timestamp: 2026/12/01 15:32:29]
+
+**ai**: The iteration template is created at `00_Claude_Admin/Templates/Bookmark Index - Harm Ontology Iteration.md`. It has the iteration frontmatter, a link to the topic index, and sections for bookmarks, design ideas, summary and original wording. It doesn't touch the harvester.
+
+**Is the harvester free of filing, index creation and bookmarking?** Mostly, but not entirely. The skill's rule is that it creates notes only in the inbox, and filing and index entries belong to the bookmark skill. That part holds. These are the exceptions:
+
+- **Braindump capture:** it creates a `Braindump` note in `08_Resources/`. This is outside the inbox by design.
+- **Session notes:** in transcript mode, it creates a session note to hold the `harvested_through` watermark. That's a vault note, but it isn't an index entry.
+- **Refinements:** it appends verbatim quotes to the Original wording of existing notes. It doesn't move them.
+- **Status fields:** it sets `bookmark: draft` on new notes and `status` on braindumps. It doesn't set index IDs.
+
+So the harvester doesn't file, create index entries or assign bookmark IDs. It does write to places other than the inbox, and its report should list those writes.
+
+**The dangling link:** the alias is fine, as you said. The broken link is in the body of `Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md`. It points to `[[Pending Design Decision - Harmfulness as Reified Class]]`, a note we deleted earlier. I can change that link to point at the Decisions_Log row, or remove it. Which do you want?
+<!-- copilot-message {"tools":["grep (search): .claude/skills/idea-harvester/SKILL.md","write (edit): 00_Claude_Admin/Templates/Bookmark Index - Harm Ontology Iteration.md"]} -->
+[Timestamp: 2026/12/01 15:32:29]
+
+**user**: have a problem.  the selection window came up again. looks like this:
+
+<!-- copilot-image:0d14c6746c0162d5b27b37580957bc17651c2ea4bd335dc9b9b24ea7daf953bb -->
+![[copilot-image-0d14c6746c0162d5b27b37580957bc17651c2ea4bd335dc9b9b24ea7daf953bb.png]]
+<!-- /copilot-image -->
+[Timestamp: 2026/12/01 15:36:34]
+
+**ai**: That window is from the **Metadata Menu** plugin, not from the harvester or any skill. It's the plugin's "add fileclass to file" picker. It lists every fileclass file in the FileClasses folder, which is why `Braindump` and `DesignIdea` show up: they're the two I added. I didn't run any action that opens it, and I can't see which note or action triggered it on your screen.
+
+To dismiss it, press Escape or click the X. Don't pick anything, because choosing a class would write a `fileClass` value into the open note.
+
+Two ways to stop it from appearing unexpectedly:
+
+- **Turn off the fileclass select in note modals.** This is the Metadata Menu setting "Fileclass Select" (`showFileClassSelectInModal`, currently on). Turning it off should stop this picker, but it may also hide the fileclass option in field modals you use on purpose.
+- **Find the trigger.** It probably fires when a note is opened or edited while its fileClass is missing or unreadable. Telling me the note name and what you did just before it appeared would let me check that.
+
+Do you want me to turn off that setting, or would you rather find the trigger first?
+<!-- copilot-message {"tools":["grep (search): .obsidian"]} -->
+[Timestamp: 2026/12/01 15:36:34]
