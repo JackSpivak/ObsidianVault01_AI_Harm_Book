@@ -1,18 +1,16 @@
 ---
-fileClass: DesignDecision
-type: design-decision
-status: pending
-decision_id:
+fileClass: DesignIdea
+type: design-idea
+status: mature/open
+decision_ref:
 bookmark: draft
 roadmap_id: HD28
-log_row:
-supersedes:
 created: 2026-11-25
 tags: [decision/design, ontology/harm]
-aliases: [Vocabulary Placement Decision, Narrative or Classes Decision]
+aliases: [Vocabulary Placement Decision, Narrative or Classes Decision, Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed]
 ---
 
-# Design Decision: Vocabulary Placement - Narrative, OWL Classes or Mixed
+# Design Idea: Vocabulary Placement - Narrative, OWL Classes or Mixed
 
 ## Decision or question
 Where should the richness of harm-type language live: only in the SKOS vocabulary, as OWL classes and subclasses, or split between the two? **Open.** Not yet chosen.

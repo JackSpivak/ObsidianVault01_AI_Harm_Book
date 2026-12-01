@@ -107,5 +107,5 @@ Harm mappings (decoded against the key where a code was used):
 ## Related
 - Ontology files in this folder: NONCE A, NONCE B, CONTROL C (see Part 2).
 - Baseline: `../Interdisciplinary Harm Ontology v1.ttl`
-- Vocabulary placement, the question this test informs: [[Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed]]
+- Vocabulary placement, the question this test informs: [[Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed]]
 - Session record of the discussion: [[2026-11-24 Harm Ontology Common Schema and DUL Alignment Session]]

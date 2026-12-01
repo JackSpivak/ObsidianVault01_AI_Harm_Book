@@ -124,4 +124,4 @@ Full text of each, as run:
 ## Related
 - [[Nonce Test - Initial]]: the first test, with the design and build of the nonce files.
 - [[Nonce Test - Relational]]: the test of the hierarchy, whose T1 result is discussed in Part 6.
-- Design question these tests inform: [[Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed]].
+- Design question these tests inform: [[Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed]].

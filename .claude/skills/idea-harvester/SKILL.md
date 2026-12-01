@@ -4,12 +4,12 @@ metadata:
   version: "0.2-draft"
   status: draft, not yet tested
   description: >-
-    Harvests candidate ideas, design ideas and core compass notes from a Copilot transcript (archived or live) or from a braindump, and proposes stub notes for approval. Also creates Inquiry stubs for branch points. Hands approved notes to bookmark-index-maintainer for filing. Use when the user says "harvest", "braindump", or asks what is new in a conversation.
+    Harvests candidate ideas, design ideas and core compass notes from a Copilot transcript (archived or live) or from a braindump, and proposes stub notes for approval. Also creates Inquiry stubs for branch points. Creates notes only in the inbox; filing is done by bookmark-index-maintainer. Use when the user says "harvest", "braindump", or asks what is new in a conversation.
 ---
 
 # Idea Harvester
 
-This skill is the only place where harvesting is defined. Filing, IDs, folder moves and index entries belong to `bookmark-index-maintainer`. Where the two meet, this skill calls that one; it does not repeat its rules.
+This skill is the only place where harvesting is defined. This skill only creates notes, and every note it creates goes to the inbox. Filing, routing, IDs, folder moves and index entries belong to `bookmark-index-maintainer`. This skill never chooses a folder or index, and does not repeat filing rules.
 
 ## Purpose and intent
 
@@ -23,7 +23,7 @@ Two modes share a back end but differ in intent:
 | Type | Fileclass / template | Created when |
 |---|---|---|
 | Idea | `Idea` | A coherent topic that could stand alone. |
-| Design idea | `DesignDecision` (rename pending, see Open items) | A choice between options about the ontology's structure or governance. |
+| Design idea | `DesignIdea` / `Design Idea` template | A choice between options about the ontology's structure or governance. |
 | Core compass | `CoreCompass` | A vision, principle, value or framing. |
 | Inquiry | `Inquiry` | A branch point: a place where a conversation diverged and the divergence is worth returning to. |
 | Braindump | `Braindump` | Mode B only: the raw source kept in `08_Resources/`. |
@@ -35,7 +35,7 @@ Every candidate is proposed as a full stub in its template. Sections the harvest
 - Idea: `seed → developing → stable → archived`
 - Inquiry: `seed → developing → stable → archived`. An inquiry is `explored` in the sense that a child note exists. Set `status: stable` and link the child in `Notes`.
 - CoreCompass: `evolving → active → ratified → archived`
-- DesignDecision: `proposed → pending → settled (untested) → settled (verified) → decided → pending implementation → implemented → superseded`. Frozen at `decided`. A separate `implementation_status` field tracks build progress. **These values are a musing, not an approved list. Do not write them to notes until the rename and status set are approved.**
+- DesignIdea: `seed → developing → mature/open → settled (untested) → settled (verified) → decided → pending implementation → implemented → superseded`. One `status` field. `decided` is set only after the Decisions_Log row exists, then frozen, with `decision_ref` linking to it.
 
 There is no `stub` status. A new page starts at `seed`.
 
@@ -110,8 +110,9 @@ Wait for the user's answer. Accept "yes", "adjust" or "cancel". Do not write bef
 - Fill the routing sections (Why this is distinct, Anticipated direction, Conceptual territory) from the source. Leave the rest empty, and mark judgment calls with `> [!todo]`.
 - Core compass: fill the CICQ table's harvester columns. For each of the five criteria (Generative Power, Generative Illumination, Boundary & Definition, Anchor & Compass, Cross-Domain Resonance), record Yes, No or Unclear, plus a rationale quoted from the source. A Yes must name a concrete, checkable consequence (for example, a schema, note, task or design choice that would change). A Yes without one is recorded as Unclear. Leave the author columns (Pass/Fail and author rationale) blank. Set `cicq_status: untested`.
 - Candidate rule: any single strong Yes makes the group a core compass candidate. The verdict (Include / Reject) is always the author's. The harvester never sets it.
-- Design idea: `Design Decision` template and fileclass until the rename is approved. Never filed as an idea.
-- Then hand the notes to `bookmark-index-maintainer` for filing. One confirmation has already covered the plan; do not ask again.
+- Design idea: `Design Idea` template and `DesignIdea` fileclass. Never `type: idea`. Decisions are logged only in `Decisions_Log`.
+- Every type (idea, design idea, core compass, inquiry) goes to the inbox with `bookmark: draft`. Braindump notes are the exception: they stay in `08_Resources/`.
+- Do not file the notes. They are filed later by `bookmark-index-maintainer`, after the author marks them `ready`. The harvest plan's single confirmation covers creating the notes, not filing them.
 
 ## Inquiry stubs
 
@@ -125,19 +126,19 @@ Template sections: Topic / question, Statement of intent, Why this diverges, Ant
 
 ## Writing the watermark
 
-- **Mode T:** update `harvested_through` in the session note to the last timestamp included, after filing is complete.
+- **Mode T:** update `harvested_through` in the session note to the last timestamp included, after the notes are created in the inbox.
 - **Mode B:** set `status: harvested` on the braindump and append each created or refined note to `harvested_to`. Set `status: classified` after grouping and before approval.
 
 Write the watermark only after the notes exist. A failed run must not move it.
 
 ## Report
 
-After filing, list: notes created (with paths), notes refined, flags left open, and the watermark or status change.
+After creating the notes, list: notes created (with inbox paths), notes refined, flags left open, and the watermark or status change. Note that nothing is filed yet; the next step is a sweep by the bookmark skill.
 
 ## Open items (not approved)
 
-1. Rename `DesignDecision` to a design idea fileclass and template.
-2. Approve the design-idea status set above.
+1. Done: `DesignIdea` fileclass and `Design Idea` template replace DesignDecision (logged 2026-12-01).
+2. Done: design-idea status set approved and logged.
 3. Decide whether Inquiry types `consideration` and `question` stay (currently in the fileclass).
 4. Decide the skill home: `.claude/skills` (current) or `copilot/skills`.
 5. Test on `structured-inquiry-book-notes` (Mode B) and one transcript (Mode T).

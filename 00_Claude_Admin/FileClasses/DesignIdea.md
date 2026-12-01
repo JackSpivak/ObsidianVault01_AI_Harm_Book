@@ -5,61 +5,69 @@ fields:
     options:
       sourceType: ValuesList
       valuesList:
-        "1": design-decision
+        "1": design-idea
+      restrictValuesList: true
     path: ""
-    id: dDtYp1
+    id: dIType1
   - name: status
     type: Select
     options:
       sourceType: ValuesList
       valuesList:
-        "1": proposed
-        "2": pending
-        "3": settled
-        "4": superseded
+        "1": seed
+        "2": developing
+        "3": mature/open
+        "4": settled (untested)
+        "5": settled (verified)
+        "6": decided
+        "7": pending implementation
+        "8": implemented
+        "9": superseded
+      restrictValuesList: true
     path: ""
-    id: dDsTa2
-  - name: decision_id
+    id: dIStat2
+  - name: decision_ref
     type: Input
     options: {}
     path: ""
-    id: dDidN3
+    id: dIDref3
   - name: bookmark
     type: Input
     options: {}
     path: ""
-    id: dDbKm4
-  - name: roadmap_id
+    id: dIBkm4
+  - name: canonical_id
     type: Input
     options: {}
     path: ""
-    id: dDrdM5
-  - name: log_row
-    type: Input
-    options: {}
+    id: dICan5
+  - name: territory
+    type: Select
+    options:
+      sourceType: ValuesList
+      valuesList:
+        "1": new
+        "2": revisited
     path: ""
-    id: dDlOg6
-  - name: supersedes
+    id: dITer6
+  - name: revisits
     type: File
     options: {}
     path: ""
-    id: dDsUp7
+    id: dIRev7
 ---
 
-# DesignDecision (fileClass)
+# DesignIdea (fileClass)
 
-This is the **single source of allowed property values for design decision notes**. A design decision note records a choice about the structure or governance of the ontology (for example, a naming rule, a class design, or a commitment). It is not an idea. Ideas use the [[00_Claude_Admin/FileClasses/Idea]] fileClass.
+This is the **single source of allowed property values for design idea notes**. A design idea is a choice about the structure or governance of a project (for example, a naming rule, a class design, or a commitment) that moves through a decision lifecycle. It replaces the former DesignDecision fileClass.
 
-- `type`: design-decision
-- `status`: proposed → pending → settled → superseded
-  - **proposed:** drafted and awaiting the author's view.
-  - **pending:** the author has not chosen between options.
-  - **settled:** the author has chosen; the choice is in [[Decisions_Log]].
-  - **superseded:** replaced by a later decision (set `supersedes` on the newer note).
-- `decision_id`: the roadmap or log identifier (for example `S37`), kept in step with the roadmap row.
+- `type`: design-idea. A design idea never takes `type: idea`, and an idea never takes `type: design-idea`.
+- `status`: seed → developing → mature/open → settled (untested) → settled (verified) → decided → pending implementation → implemented → superseded
+  - **decided** is set only after the decision is logged in `Decisions_Log`. It is then frozen. If the decision changes, the note becomes `superseded` and a new design idea is created.
+- `decision_ref`: link to the `Decisions_Log` entry. Filled only when the status is `decided`.
 - `bookmark`: `draft`, or the ID of the index the note is filed under once confirmed.
-- `roadmap_id`: the roadmap row (for example `S38`).
-- `log_row`: the Decisions_Log date and short title, filled in only when settled.
-- `supersedes`: link to the decision this one replaces.
+- `canonical_id`, `territory`, `revisits`: as for the Idea fileClass.
 
-Rule: a design decision note is never filed as an idea, and an idea is never given `type: design-decision`.
+Rules:
+- Decisions are logged only in `Decisions_Log`. A design idea does not hold a decision record of its own.
+- Original wording is required, as for every note created from conversation content.

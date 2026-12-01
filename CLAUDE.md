@@ -66,4 +66,4 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 		- external references - documents or other external references that contributed significant context, data, ideas, quotes or foundational principles that are important to the idea
 - Never reconstruct or polish the quotes.
 - If you can't locate the exact wording, say so.
-- Design decision notes (naming rules, class design, governance commitments, open choices between options) use the `DesignDecision` fileClass (`00_Claude_Admin/FileClasses/DesignDecision.md`) and `Templates/Design Decision.md`. They are never filed as ideas. Ideas use `Idea.md`. Decision status is kept in step with the roadmap row and `Decisions_Log.md`.
+- Design ideas (naming rules, class design, governance commitments, open choices between options) use the `DesignIdea` fileClass (`00_Claude_Admin/FileClasses/DesignIdea.md`) and `Templates/Design Idea.md`. They are never `type: idea`. Ideas use `Idea.md`. Decisions are logged only in `Decisions_Log.md`; a design idea becomes `status: decided` (frozen) with a `decision_ref` link once its row exists.

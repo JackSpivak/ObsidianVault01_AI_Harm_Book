@@ -135,4 +135,4 @@ CONTROL C2 was rebuilt to fix the label flaw in CONTROL C: all 72 value individu
 - [[Nonce Test - Structured Prompt]]: the NONCE B structured runs, and the design of the prompt.
 - [[Nonce Test - Initial]]: the first nonce test.
 - [[Nonce Test - Relational]]: the hierarchy test.
-- [[Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed]]: the design question these tests inform.
+- [[Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed]]: the design question these tests inform.

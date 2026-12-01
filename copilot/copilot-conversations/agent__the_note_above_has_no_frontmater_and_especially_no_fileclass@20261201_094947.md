@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":194177,"contextWindow":1000000,"updatedAt":1796162325878}'
+usage: '{"usedTokens":209258,"contextWindow":1000000,"updatedAt":1796162915297}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -2651,6 +2651,82 @@ Should I confirm option A and write the log entry?
 3 approve
 [Timestamp: 2026/12/01 15:00:07]
 
-**ai**: 
-<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed.md","read (read): 00_Claude_Admin/Templates/Design Decision.md","Move-Item -LiteralPath \"00_Claude_Admin\\FileClasses\\DesignDecision.md\" -Destination \"00_Claude_Admin\\FileClasses\\DesignIdea.md\"; Remove-Item -LiteralPath \"00_Claude_Admin\\Templates\\Design Decision.md\"; Move-Item -LiteralPath \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed.md\" -Destination \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md\"; Get-ChildItem -LiteralPath \"00_Claude_Admin\\FileClasses\",\"00_Claude_Admin\\Templates\" -Filter \"Design*\" | Select-Object Name (execute)","write (edit)"]} -->
+**ai**: **Option A, as approved:** a design idea is its own fileClass, `DesignIdea`, with `type: design-idea`. It is never `type: idea`, so it follows the design-idea status lifecycle and not the idea lifecycle. It's still filed through the bookmark skill. Decisions are logged only in `Decisions_Log`, and a design idea becomes `decided` (frozen) once its row exists.
+
+Steps 2 and 3 are done.
+
+**Decision log:** I added a 2026-12-01 entry at the top of `Decisions_Log.md`. It records the name, the fileClass, the single status field, the log-only rule, Original wording, and the rename. It supersedes the earlier "not decided" note in the 2026-12-01 stub entry.
+
+**Files changed:**
+- **Renamed:** `00_Claude_Admin/FileClasses/DesignDecision.md` → `DesignIdea.md`. Its fields now use `design-idea` and the status set above.
+- **Replaced:** `Templates/Design Decision.md` → `Templates/Design Idea.md`. The old template was deleted.
+- **Renamed:** `Harm Ontology v0.03.01/Design Decision - Vocabulary Placement - …md` → `Design Idea - …md`. Its fileClass is `DesignIdea`, and its status is `mature/open`.
+- **Links updated:** the four nonce-test notes and the v3.1 roadmap ledger now point to the new name.
+- **Rules updated:** `CLAUDE.md` and the idea-harvester skill now refer to the design idea.
+
+**Two things to check:**
+1. **Status mapping.** The vocabulary note was `pending`, which isn't in the new set. I mapped it to `mature/open` because the author hasn't chosen between the options. Tell me if you'd rather use `developing`.
+2. **Historical links.** Older conversation transcripts still mention "Design Decision" and I didn't touch them, as the bookmark skill requires.
+
+The braindump test results are unchanged and nothing from them was written to the vault.
+<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed.md","read (read): 00_Claude_Admin/Templates/Design Decision.md","Move-Item -LiteralPath \"00_Claude_Admin\\FileClasses\\DesignDecision.md\" -Destination \"00_Claude_Admin\\FileClasses\\DesignIdea.md\"; Remove-Item -LiteralPath \"00_Claude_Admin\\Templates\\Design Decision.md\"; Move-Item -LiteralPath \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed.md\" -Destination \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md\"; Get-ChildItem -LiteralPath \"00_Claude_Admin\\FileClasses\",\"00_Claude_Admin\\Templates\" -Filter \"Design*\" | Select-Object Name (execute)","write (edit): 00_Claude_Admin/FileClasses/DesignIdea.md","write (edit): 00_Claude_Admin/Templates/Design Idea.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/ontology/tests/nonce/Nonce Test - Initial.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/ontology/tests/nonce/Nonce Test - Relational.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/ontology/tests/nonce/Nonce Test - Structured Prompt - Baseline and Control.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/ontology/tests/nonce/Nonce Test - Structured Prompt.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md","edit (edit): CLAUDE.md","edit (edit): .claude/skills/idea-harvester/SKILL.md","edit (edit): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md","edit (edit): 00_Claude_Admin/Decisions_Log.md"]} -->
 [Timestamp: 2026/12/01 15:00:07]
+
+**user**: in the current skill are all harvested note types saved uniformly to the unfiled folder
+[Timestamp: 2026/12/01 15:03:43]
+
+**ai**: No. The skill as written sends every approved candidate to `02_Ideas Topics Concepts/_Unfiled Ideas/`, with `bookmark: draft`. That covers ideas, design ideas, core compass notes and inquiries alike. The skill also says that filing belongs to `bookmark-index-maintainer`, but it doesn't say where each type should end up. So the uniform rule is a gap, not a decision.
+
+That's wrong for at least two types:
+
+- **Design ideas** are never ideas, so they shouldn't sit with ideas. Under option A they need their own filing location, or the bookmark skill's routing needs to know about them.
+- **Core compass notes** have a folder, `01_Core Compass - Vision, Questions, Frameworks/`. The skill doesn't mention it, and the bookmark skill has no rule for it either.
+
+Braindumps are a special case. They're created in `08_Resources/` and stay there, so they aren't filed at all.
+
+Inquiries are a judgment call. They're branch points, so they arguably belong with the conversation that spawned them, or in an index, rather than in `_Unfiled Ideas/`.
+
+I'd fix this by having the harvester name a destination for each type, and then letting the bookmark skill confirm it. Do you want me to draft that routing table for your review?
+<!-- copilot-message {"tools":["grep (search): .claude/skills/idea-harvester/SKILL.md"]} -->
+[Timestamp: 2026/12/01 15:03:43]
+
+**user**: if we have the harvester name destinations are we not mixing harvesting and filing skills?  wouldn't it be better to dump all in unfiled and then sweep and bookmark appropriately as was true in the original (old) concept?
+[Timestamp: 2026/12/01 15:07:31]
+
+**ai**: You're right, and that matches the original design. The harvester should only create notes, and everything it creates goes to the inbox, `_Unfiled Ideas/`, with `bookmark: draft`. The bookmark skill then sweeps the inbox and decides where each note belongs. Filing decisions would otherwise be made in two places, which is the drift we set out to avoid.
+
+Under this split, the work breaks down like this:
+
+- **Harvester:** creates the stubs from the right template, in `_Unfiled Ideas/`, with `bookmark: draft`. It doesn't choose folders or indexes.
+- **Bookmark skill:** sweeps the inbox when asked, and routes each note by type and meaning. Design ideas, core compass notes and inquiries need routing rules added to it, because today it only knows ideas.
+- **Braindumps:** stay in `08_Resources/`. They're sources, not inbox items, so the sweep doesn't touch them.
+
+Two consequences to check:
+
+1. **The inbox gets more types.** The sweep has to handle design ideas, core compass notes and inquiries, not just ideas. The bookmark skill needs a routing rule for each, and the core compass rule has to point to `01_Core Compass…`.
+2. **Draft status holds notes back.** Notes stay in the inbox until you mark them `ready`. That's a good safety check, but it means a harvest isn't finished until you've also done a sweep.
+
+Should I update the harvester so it only creates notes in the inbox, and draft the bookmark skill's routing rules for the three types for your review?
+[Timestamp: 2026/12/01 15:07:31]
+
+**user**: yes
+[Timestamp: 2026/12/01 15:08:10]
+
+**ai**: I've updated the harvester so it only creates notes, all in `_Unfiled Ideas/` with `bookmark: draft`. Braindumps stay in `08_Resources/`. The harvester no longer chooses folders or indexes, and its report says nothing is filed yet.
+
+I haven't changed the bookmark skill. Under our earlier rule, that waits until the harvester passes its test. Here is the routing I'd add for your review:
+
+**Sweep trigger:** the author asks for a sweep. Only notes marked `bookmark: ready` are filed. Drafts are listed by name and left alone.
+
+**Routing by type:**
+
+- **Idea:** existing rules, unchanged. Match by meaning to the closest index, or propose a new one. Dedup is exact match on `canonical_id` and title.
+- **Design idea (`type: design-idea`):** never filed as `type: idea`. If it concerns the ontology, route to the Harm Ontology index (`HO-`) and check that its decision is logged. If it doesn't, ask the author before choosing an index. A `decided` design idea must have a valid `decision_ref`, or it stays as `mature/open` until the log row exists.
+- **Core compass:** move to `01_Core Compass - Vision, Questions, Frameworks/`. Check that the CICQ table is filled and that `cicq_status` reflects the author's verdict. The skill never sets the verdict.
+- **Inquiry:** file it under the index for its topic, with `spawned_by` kept. If no index fits, ask. Its `status` stays `seed` until the author explores it.
+
+**Every move:** the usual confirmation plan, one approval, the usual link rewriting, and the note's `bookmark` set to its new ID.
+
+Should I add these rules to the bookmark skill now, or wait until the harvester has been tested in a live run?
+<!-- copilot-message {"tools":["grep (search): .claude/skills/idea-harvester/SKILL.md","edit (edit): .claude/skills/idea-harvester/SKILL.md"]} -->
+[Timestamp: 2026/12/01 15:08:10]

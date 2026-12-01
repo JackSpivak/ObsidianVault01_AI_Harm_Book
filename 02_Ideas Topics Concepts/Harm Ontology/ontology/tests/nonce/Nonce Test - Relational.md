@@ -82,4 +82,4 @@ The three parent-level texts are written to fit a parent's definition and avoid 
 ## Related
 - [[Nonce Test - Initial]]: the first test in this folder, with the design, build and protocol for the nonce files.
 - Ontology files in this folder: NONCE B (hierarchy kept), NONCE B FLAT (hierarchy removed), CONTROL C and NONCE A.
-- Vocabulary placement, the question these tests inform: [[Design Decision - Vocabulary Placement - Narrative, OWL Classes or Mixed]].
+- Vocabulary placement, the question these tests inform: [[Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed]].
