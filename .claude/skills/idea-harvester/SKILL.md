@@ -1,29 +1,142 @@
 ---
 name: idea-harvester
 metadata:
-  version: "1.0"
+  version: "0.2-draft"
+  status: draft, not yet tested
   description: >-
-    Harvests ideas, design decisions, and core compass notes from transcripts (live or archived) or raw braindumps, ensuring verbatim preservation, exact/semantic dedup, grouping, and structured filing via the bookmark-index-maintainer skill.
+    Harvests candidate ideas, design ideas and core compass notes from a Copilot transcript (archived or live) or from a braindump, and proposes stub notes for approval. Also creates Inquiry stubs for branch points. Hands approved notes to bookmark-index-maintainer for filing. Use when the user says "harvest", "braindump", or asks what is new in a conversation.
 ---
 
 # Idea Harvester
 
-A unified harvesting skill supporting two primary modes of input: transcripts (Mode T) and braindumps (Mode B).
+This skill is the only place where harvesting is defined. Filing, IDs, folder moves and index entries belong to `bookmark-index-maintainer`. Where the two meet, this skill calls that one; it does not repeat its rules.
 
-## Modes and Triggers
+## Purpose and intent
 
-- **Mode T (Transcript):** triggered by "harvest" with an archived transcript file/path, or in an active chat session.
-- **Mode B (Braindump):** triggered by "braindump", pasted raw text, or a Braindump resource note.
+Two modes share a back end but differ in intent:
 
-When the user says "harvest" alone without context, present the three options (live chat, archived transcript, braindump) with a context-suggested tag.
+- **Mode T (Transcript):** "What is new in this conversation?" The input is already structured by timestamp. Most items are found, not grouped.
+- **Mode B (Braindump):** "Structure this raw material." The input is unstructured. A grouping pass is always required.
 
-## Core Pipeline
+## Artifact types
 
-1. **Capture & Source Resolution:** resolve path, check if already harvested (via `harvested_through` or `harvested_to`). If already harvested, refuse and ask for confirmation to re-run.
-2. **Grouping & Type Tagging:** group raw text or transcript blocks into topics. Tag each as idea, design decision, core compass, or not-a-topic.
-3. **Dedup & Validation:** 
-   - Exact match on `canonical_id` and title. Refinements extend existing notes.
-   - Semantic pass flags near-duplicates for user decision. Never auto-merges.
-4. **Plan & Confirmation:** present grouped items, dedup results, and proposed note stubs in one confirmation message.
-5. **Stub Creation & Filing:** create stubs in `_Unfiled Ideas/` with `bookmark: draft` using the correct template (`Idea`, `DesignDecision`, or `CoreCompass`), then invoke `bookmark-index-maintainer` to file and index.
-6. **Watermark Update:** update `harvested_through` timestamp (Mode T) or `harvested_to` list (Mode B).
+| Type | Fileclass / template | Created when |
+|---|---|---|
+| Idea | `Idea` | A coherent topic that could stand alone. |
+| Design idea | `DesignDecision` (rename pending, see Open items) | A choice between options about the ontology's structure or governance. |
+| Core compass | `CoreCompass` | A vision, principle, value or framing. |
+| Inquiry | `Inquiry` | A branch point: a place where a conversation diverged and the divergence is worth returning to. |
+| Braindump | `Braindump` | Mode B only: the raw source kept in `08_Resources/`. |
+
+Every candidate is proposed as a full stub in its template. Sections the harvester cannot justify from the source are left blank and marked `> [!todo] needs author review`. This applies to all types, not only core compass.
+
+## Status values
+
+- Idea: `seed → developing → stable → archived`
+- Inquiry: `seed → developing → stable → archived`. An inquiry is `explored` in the sense that a child note exists. Set `status: stable` and link the child in `Notes`.
+- CoreCompass: `evolving → active → ratified → archived`
+- DesignDecision: `proposed → pending → settled (untested) → settled (verified) → decided → pending implementation → implemented → superseded`. Frozen at `decided`. A separate `implementation_status` field tracks build progress. **These values are a musing, not an approved list. Do not write them to notes until the rename and status set are approved.**
+
+There is no `stub` status. A new page starts at `seed`.
+
+## Input resolution
+
+### Triggers
+
+| User says | Context | Behaviour |
+|---|---|---|
+| "harvest" | No file, no paste | Offer three options; suggest live chat. |
+| "harvest" | File attached or named | Mode T on that file. |
+| "harvest" | Text pasted | Mode B, capture first. |
+| "harvest [name]" | Name given | Fuzzy file match (see below). |
+| "braindump" | Any | Mode B. |
+| "harvest" + "braindump" | Any | Mode B. |
+| Called by bookmark skill | Source known | Skip resolution. Run the mode given. |
+
+Fuzzy match: search by filename only, not semantically. One close match: suggest it and wait. Several: list them. None: ask for a path. Nothing is read until the user confirms.
+
+### Path 1: archived transcript (Mode T)
+
+1. Read the transcript's last `[Timestamp: …]` line.
+2. Find the session note whose `source` cites this transcript and read `harvested_through`.
+3. `harvested_through` at or after the last timestamp → **already harvested.** Refuse, report the date, and ask before re-running.
+4. Watermark earlier than the last timestamp → harvest only the tail.
+5. No session note → harvest everything, create the session note, set the watermark.
+
+### Path 2: live chat (Mode T)
+
+1. Find the session note for this conversation and read `harvested_through`.
+2. Watermark present → harvest from it to now.
+3. No watermark → harvest everything so far and create the session note.
+4. Set the watermark to the timestamp of the last message included.
+
+### Path 3: braindump (Mode B)
+
+1. Pasted text → capture: create a `Braindump` note in `08_Resources/` from the Braindump template with the paste in the Verbatim zone, unchanged. Status `raw`.
+2. Existing Braindump note → read it.
+3. Every group already in `harvested_to` → already harvested. Refuse and ask before re-running.
+4. Otherwise run the grouping pass on the unharvested groups.
+
+## Grouping pass
+
+- **Mode B:** always. Split the verbatim text into groups of one coherent topic each. Tag each group: idea, design idea, core compass, inquiry, or not-a-topic. Not-a-topic items are routed as the bookmark skill's routing section describes (process insight or housekeeping). Quote the group's verbatim text in the classification zone.
+- **Mode T:** only when the new segment covers several unrelated topics. Otherwise treat each substantive exchange as one candidate.
+
+Grouping never paraphrases. Each group names its verbatim source (line range or timestamp).
+
+## Dedup
+
+1. **Exact:** match on `canonical_id` and distinctive title. A match becomes a *refinement*: append the new verbatim quote to `Original wording` of the existing note. Do not create a second note.
+2. **Semantic (flag only):** search for notes covering the same ground from a different angle. Flags are listed for the user. Never auto-merge. Recommend `revisits` or a new note linked to the existing one.
+3. **No match:** a new candidate.
+
+Semantic search is used here only for relevance, as the bookmark skill permits. Identity is always exact.
+
+## Confirmation
+
+Present one plan:
+
+- Groups, with type, verbatim source, and dedup result.
+- New candidates, with proposed name and template.
+- Refinements to existing notes.
+- Semantic flags needing a decision.
+- Inquiry stubs proposed (see below).
+
+Wait for the user's answer. Accept "yes", "adjust" or "cancel". Do not write before approval.
+
+## Creating stubs
+
+- Create every approved candidate from its template in `02_Ideas Topics Concepts/_Unfiled Ideas/`, with `bookmark: draft`. Idea and inquiry notes follow `CLAUDE.md`'s source and external-references rules.
+- Fill the routing sections (Why this is distinct, Anticipated direction, Conceptual territory) from the source. Leave the rest empty, and mark judgment calls with `> [!todo]`.
+- Core compass: CICQ table left blank with a note that the author must test it. `cicq_status: untested`.
+- Design idea: `Design Decision` template and fileclass until the rename is approved. Never filed as an idea.
+- Then hand the notes to `bookmark-index-maintainer` for filing. One confirmation has already covered the plan; do not ask again.
+
+## Inquiry stubs
+
+An inquiry is a bookmark on a branch point, usually made during a live chat ("let's come back to this"). It is a record of divergence, not a finished concept.
+
+Template sections: Topic / question, Statement of intent, Why this diverges, Anticipated direction, Conceptual territory, Lineage, Notes.
+
+- `status: seed`, `spawned_by` links to the conversation or source.
+- During a harvest, propose an inquiry only when the source explicitly marks a branch or defers a topic. Flag it as a judgment call. Do not create one on inference alone.
+- When the author explores an inquiry, create the new note from its content, set the inquiry to `stable`, and link the child in `Notes`.
+
+## Writing the watermark
+
+- **Mode T:** update `harvested_through` in the session note to the last timestamp included, after filing is complete.
+- **Mode B:** set `status: harvested` on the braindump and append each created or refined note to `harvested_to`. Set `status: classified` after grouping and before approval.
+
+Write the watermark only after the notes exist. A failed run must not move it.
+
+## Report
+
+After filing, list: notes created (with paths), notes refined, flags left open, and the watermark or status change.
+
+## Open items (not approved)
+
+1. Rename `DesignDecision` to a design idea fileclass and template.
+2. Approve the design-idea status set above.
+3. Decide whether Inquiry types `consideration` and `question` stay (currently in the fileclass).
+4. Decide the skill home: `.claude/skills` (current) or `copilot/skills`.
+5. Test on `structured-inquiry-book-notes` (Mode B) and one transcript (Mode T).
