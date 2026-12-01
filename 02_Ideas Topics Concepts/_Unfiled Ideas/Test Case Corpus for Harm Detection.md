@@ -39,6 +39,9 @@ created: 2026-11-27
 > "Test cases and or training sets ... The primary act and regulation set that reshaped the banking industry after the 2008 financial crisis is the Dodd-Frank Wall Street Reform and Consumer Protection Act of 2010, Lawsuits and criminal filings Insurance claims Recording of really fussy children together in a small room. Little kid at bedtime narrative Literature describing battle and war Little Richard describing gang violence ... Rap songs by matcha Sarah's friend. Use rap lyrics as test looking for harm Use blues lyrics looking for harm Use Hard Rock metal headbanger looking for societal harm ... Emma bains Southern expressions for stupidity like he's dumber than a sack of hammers"
 - **Attribution:** the author
 - **Source:** Obsidian Copilot chat, 2026-11-27, the author's brainstorm dump.
+> "Could the transcripts from Amy Goodman's national public radio show democracy now be perfect test cases?"
+- **Attribution:** Author
+- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** Dodd-Frank Act (2010), as cited in [[Interdisciplinary_Harm_Ontology_Compendium v2a]] for the benefit side. Lyric and literary sources are not yet checked or quoted; the rights and exact text of each would need confirming before use in the book.
 
 ## Real-world examples

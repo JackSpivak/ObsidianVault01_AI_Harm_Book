@@ -36,6 +36,9 @@ created: 2026-11-27
 > "Additions to the harm ontology need mirror image hats for harm the object of harm the means for harm etc for both the rescuer mitigator and also for the perpetrator and maybe I think I got that wrong it's actually for the beneficiary and the intermediates."
 - **Attribution:** the author
 - **Source:** Obsidian Copilot chat, 2026-11-27, the author's brainstorm dump.
+> "There are probably a collection of roles associated with action just as there are a variety of roles associated with cause. All of this is important for mitigation or remediation or change management... Interventions can happen at any stage of the game."
+- **Attribution:** Author
+- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** the existing benefit mirror in [[Interdisciplinary_Harm_Ontology_Compendium v2a]].
 
 ## Real-world examples

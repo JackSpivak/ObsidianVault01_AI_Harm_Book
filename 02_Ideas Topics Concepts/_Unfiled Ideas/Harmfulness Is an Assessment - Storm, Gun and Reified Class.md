@@ -37,6 +37,9 @@ Capability versus harm; relational versus intrinsic properties; the gun-rights d
 - **Attribution:** Author
 - **Source:** Same session
 
+> "We know already that harmfulness is going to require an assessment just like harm does... harmful depending on the state harmful States great example would be in military weaponry there are binary weapons example or chemical weapons possibly biological weapons where two parts of a weapon that are absolutely harmless in their independent state when brought together in a certain way under the right conditions create a harmful substance or a harmful actual effect"
+- **Attribution:** Author
+- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** None checked in this session. The gun-rights argument is referred to as the author framed it.
 
 ## Real-world examples

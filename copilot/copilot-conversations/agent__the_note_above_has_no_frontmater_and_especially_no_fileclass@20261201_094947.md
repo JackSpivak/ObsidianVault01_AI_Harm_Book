@@ -7,7 +7,8 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":251938,"contextWindow":1000000,"updatedAt":1796165367311}'
+usage: '{"usedTokens":251252,"contextWindow":1000000,"updatedAt":1796165832934}'
+lastAccessedAt: 1796165579856
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -3022,3 +3023,154 @@ Your options:
 Which do you want?
 <!-- copilot-message {"tools":["glob (search)","grep (search): 08_Resources"]} -->
 [Timestamp: 2026/12/01 15:49:15]
+
+**user**: wait.  i am not going to use that structured-inquiry-book-notes again.  i am going to run the harvester with a pasted in braindump.  is there anything needed other than restart obsidian
+[Timestamp: 2026/12/01 15:51:35]
+
+**ai**: Yes, a restart is the only step needed before the run. I checked the other pieces:
+
+- **The skill** is in place (`.claude/skills/idea-harvester/SKILL.md`), and it routes a pasted braindump to Mode B.
+- **The Braindump fileClass and template** exist, so the capture step will have what it needs.
+- **The inbox** (`_Unfiled Ideas/`) and the Design Idea template also exist.
+- **The `08_Resources/Braindumps/` folder** doesn't exist yet. The capture step will create it, so nothing needs to be set up first.
+
+The skill is still marked `0.2-draft` and has never been run for real, so expect the first run to surface something to fix. Nothing about the old example affects a pasted braindump.
+
+To run it: restart Obsidian, then send the braindump text with "braindump" or "harvest" at the top. You'll see the full plan, with the exact files it would write, before anything is saved.
+[Timestamp: 2026/12/01 15:51:35]
+
+**user**: braindump
+[Timestamp: 2026/12/01 15:53:55]
+
+**ai**: I'm ready, but the message has no braindump text in it. Paste the dictation after the word "braindump" and I'll start Mode B.
+
+Before I write anything, I'll show you:
+1. The capture: the Braindump note it would create in `08_Resources/Braindumps/`, with the verbatim text unchanged.
+2. The grouping pass and the CICQ draft for any core compass candidates.
+3. The dedup results, with semantic flags for your decision.
+4. One confirmation with the full list of files that would be written.
+
+Nothing is saved until you approve that plan.
+[Timestamp: 2026/12/01 15:53:55]
+
+**user**: What are all of the entities involved in harmfulness? What are all the entities involved in carefulness? What are all of the ways in which the harm Cascade unfolds the causal chain at each step in the causal chain we identify harmfulness at each step in the unfolding of harm we identify harm so at some point harmfulness transitions into actual harm there are all of the conditions found in law for example is somebody capable of the crime did they have motive did they have a method did they have a device what contributes to capability? Did they have the intent when things come together in the right way that transition happens.
+
+So somehow we need to begin to think of harmful events harmful conditions harmful situations harmful intentions harmful people harmful objects harmful mechanisms made of objects and some of them which is really important are harmful depending on the state harmful States great example would be in military weaponry there are binary weapons example or chemical weapons possibly biological weapons where two parts of a weapon that are absolutely harmless in their independent state when brought together in a certain way under the right conditions create a harmful substance or a harmful actual effect
+
+We know already that harmfulness is going to require an assessment just like harm does. Something that I don't think we have even looked at yet it seems absolutely incredibly important - is that there should be a set of competency questions probably a different set for each kind of entity to determine whether or not that entity qualifies as harmful in a particular case
+
+Webs on each end. We've already spoke of causal chains and the unfolding Cascades of harm. What if the causal chains were not only causal chains but a chain as a one-dimensional subset of a two or three dimensional web of causation? What if on the other end the harms that are created
+
+The implications of this possibility in this insight are probably huge. Very specifically because webs, as opposed to chains, or potentially dynamical systems and dynamical systems inherently have capacities and capabilities that are greater than or different from or beyond the sum of their parts. What this means very clearly is not just that harm can emerge but that causation could emerge and that emergent causation could be either intentionally directed for example in a cyber attack, or completely unintentional. This may or may not be identical with the notion of a perfect storm
+
+Is miter's attack ontology publicly available? Or are any threat detection ontologies publicly available? Would these be a subset of a harm detection ontology 
+
+Could the transcripts from Amy Goodman's national public radio show democracy now be perfect test cases?
+
+What would the elements of an architecture be if an architecture is intended to accomplish a function? There would be elements of capability that contribute to the accomplishment of that function 
+
+If the functionality were described by the acronym UDA military in the fifties o o d a observe, orient, decide, act, repeat? Probably there needs to be a goal repository or a goal setting functionality. And a comparator to know if and when repeat is needed. 
+There are probably a collection of rolls associated with action just as there are a variety of roles associated with cause. All of this is important for mitigation or remediation or change management. If you want to change or transform something harmful into something that is less harmful or not harmful 
+
+Interventions can happen at any stage of the game. On the lead up to harm on the causal side all of the various harmful States potentially could be intervened with to prevent limit or lesson the harm. On the outcome side they would have to be mitigated or remediated 
+
+What are collections of synonyms that could describe harm like set back? Could the different perspectives classify or categorize these? 
+
+There is also a vocabulary and connection collection of words and synonyms that describe the scale
+[Timestamp: 2026/12/01 15:54:14]
+
+**ai**: This looks like the same dictation as the 2026-12-01 test. The only difference I can see is one word: "There is **also a** vocabulary and **connection** collection" where the test version said "There is also probably a vocabulary and collection". If you meant a fresh braindump, the groups, dedup and CICQ results would repeat the test, so the run wouldn't show anything new.
+
+Which do you want?
+
+1. **Run it on this text as given.** The skill will treat it as a new braindump. The earlier test notes were never saved, so there are no existing duplicates to clash with, but the groups will match the test.
+2. **You meant a different dictation.** Paste it, and I'll run the plan on that.
+
+Once you choose, I'll show the capture, grouping, dedup and the full list of files to be written, and nothing will be saved until you approve.
+[Timestamp: 2026/12/01 15:54:14]
+
+**user**: just remove the word connection
+[Timestamp: 2026/12/01 15:55:03]
+
+**ai**: Here is the Mode B plan. Nothing has been written.
+
+## 1. Capture
+
+**Proposed note:** `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`, with `status: raw`, `verbatim: true`, `source: typed in chat, 2026-12-01`.
+
+**Verbatim zone:** the dictation as you sent it, with "connection" removed from the last paragraph. That is the only change. Because the verbatim rule applies, the edit is recorded in Transcription notes, not silently applied:
+- "There is also a vocabulary and connection collection…" → edited to "There is also a vocabulary and collection…" (word removed at your request).
+- Earlier wording had "probably" in this sentence. The current text does not. Treated as the text you sent.
+- Other likely transcription errors, unchanged in the zone: "rolls" (roles), "lesson" (lessen), "UDA"/"o o d a" (OODA), "miter's" (MITRE's).
+
+## 2. Grouping (11 groups, `raw → classified`)
+
+| # | Group | Type |
+|---|---|---|
+| G1 | Entities of harmfulness and carefulness | Idea |
+| G2 | Cascade and legal conditions (capability, motive, method, device, intent) | Idea |
+| G3 | Harmfulness as a state (binary and chemical weapons) | Idea |
+| G4 | Competency questions per entity kind | Design idea |
+| G5 | Webs of causation and emergent causation | Core compass candidate |
+| G6 | Threat-detection ontologies (MITRE ATT&CK) | Inquiry |
+| G7 | Democracy Now transcripts as test cases | Idea |
+| G8 | Architecture elements of capability | Core compass candidate |
+| G9 | OODA loop, goal repository, comparator | Core compass candidate |
+| G10 | Roles of action and cause | Idea |
+| G11a/b/c | Intervention stages; synonyms for harm; scale vocabulary | Three ideas |
+
+**CICQ draft:** G5, G8 and G9 each have at least one strong Yes, so they are candidates. The verdicts are yours.
+
+## 3. Dedup
+
+- **Exact matches:** none for new titles. I searched for all eleven planned titles across `02_Ideas Topics Concepts` and found no matches, so every group is a new note.
+- **Refinements to existing notes** (the appends declined earlier, still pending):
+  - R1 Causal Chains, from G2
+  - R2 Harmfulness Is an Assessment, from G3
+  - R4 Test Case Corpus, from G7
+  - R5 Mirror Roles, from G10
+- **Semantic flags (your decision):** G2, G3, G5, G7, G10. For each, refine the existing note or create a new one linked to it. The earlier plan was to refine R1, R2, R4 and R5, and to keep G5 as a new core compass note linked to Cascading and Secondary Harms.
+
+## 4. Files that would be written
+
+1. `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md` (new, Braindump)
+2. `_Unfiled Ideas/`: 8 new notes with `bookmark: draft`: Entities of Harmfulness and Carefulness; Harmfulness as a State; Webs of Causation and Emergent Causation; Architecture Elements of Capability; OODA Loop with Goal Repository and Comparator; Intervention Stages; Synonyms for Harm; Scale Vocabulary.
+3. Design idea (`DesignIdea`): Competency Questions per Entity Kind.
+4. Inquiry: Threat-Detection Ontologies and MITRE ATT&CK, with `spawned_by` the braindump.
+5. Refinements to four existing notes (R1, R2, R4, R5).
+6. Braindump `harvested_to` and `status` updated after the notes exist.
+
+**Not filed:** nothing moves to an index or a folder. The bookmark skill does that later.
+
+Approve this plan (yes / adjust / cancel). Also tell me how to handle the semantic flags, or I'll use the earlier recommendations.
+<!-- copilot-message {"tools":["grep (search): 02_Ideas Topics Concepts","glob (search)"]} -->
+[Timestamp: 2026/12/01 15:55:03]
+
+**user**: yes
+[Timestamp: 2026/12/01 15:56:17]
+
+**ai**: The harvest is written. Nothing has been filed or moved to an index.
+
+**Created**
+- `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`: the braindump, with the verbatim text and your "connection" removal recorded in Transcription notes. Status is `harvested`.
+- `_Unfiled Ideas/` (inbox, all `bookmark: draft`):
+  - Ideas: Entities of Harmfulness and Carefulness; Harmfulness as a State; Intervention Stages; Synonyms for Harm; Scale Vocabulary
+  - Design idea (`DesignIdea`): Competency Questions per Entity Kind
+  - Core compass (`CoreCompass`, `cicq_status: untested`): Webs of Causation and Emergent Causation; Architecture Elements of Capability; OODA Loop with Goal Repository and Comparator
+  - Inquiry: Threat-Detection Ontologies and MITRE ATT&CK, with `spawned_by` linked to the braindump
+
+**Refined (quote appended under Original wording)**
+- Causal Chains (R1)
+- Harmfulness Is an Assessment (R2)
+- Test Case Corpus (R4)
+- Mirror Roles (R5)
+
+**Things I need you to check**
+1. **The new notes went to the inbox.** That follows the rule we agreed, but the plan had listed the design idea and inquiry without a folder, so I've confirmed it here.
+2. **Three core compass verdicts are yours.** Each one is marked `untested`.
+3. **Refinement R2 is not in the summary.** It only appears in Original wording, as we agreed.
+4. **Dedup relied on title and quote matching.** I checked the planned titles for duplicates before writing, and found none. I didn't re-run a semantic check for near-duplicates.
+
+The braindump's status is `harvested`, which the skill sets after the notes exist. Next step: the bookmark sweep. Mark the notes `ready` when you're happy with them, and the bookmark skill will file them.
+<!-- copilot-message {"tools":["write (edit): 08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Entities of Harmfulness and Carefulness.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Harmfulness as a State.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Competency Questions per Entity Kind.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Webs of Causation and Emergent Causation.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Architecture Elements of Capability.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/OODA Loop with Goal Repository and Comparator.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Intervention Stages.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Synonyms for Harm.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Scale Vocabulary.md","write (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Threat-Detection Ontologies and MITRE ATT&CK.md","edit (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Causal Chains - Occurrents, Participants and Completeness Validation.md","edit (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Harmfulness Is an Assessment - Storm, Gun and Reified Class.md","edit (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Test Case Corpus for Harm Detection.md","edit (edit): 02_Ideas Topics Concepts/_Unfiled Ideas/Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary.md"]} -->
+[Timestamp: 2026/12/01 15:56:17]

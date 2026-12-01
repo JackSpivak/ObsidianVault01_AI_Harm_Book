@@ -49,6 +49,9 @@ Occurrents and participants (DOLCE+DnS Ultralite); agency versus causal origin; 
 - **Attribution:** Author
 - **Source:** Same session
 
+> "What are all of the ways in which the harm Cascade unfolds the causal chain at each step in the causal chain we identify harmfulness at each step in the unfolding of harm we identify harm so at some point harmfulness transitions into actual harm there are all of the conditions found in law for example is somebody capable of the crime did they have motive did they have a method did they have a device what contributes to capability? Did they have the intent when things come together in the right way that transition happens."
+- **Attribution:** Author
+- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** DOLCE+DnS Ultralite (DUL), the upper ontology used as the basis for the schema. Its classes and properties were not verified against the published file during this session. Event-Model-F was mentioned in search results as a DUL-based event model, not checked.
 
 ## Real-world examples
