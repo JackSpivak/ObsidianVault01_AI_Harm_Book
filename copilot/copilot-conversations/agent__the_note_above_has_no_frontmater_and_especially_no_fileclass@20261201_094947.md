@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":54246,"contextWindow":1048576,"updatedAt":1796148399749}'
+usage: '{"usedTokens":56601,"contextWindow":1048576,"updatedAt":1796148864898}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -387,5 +387,79 @@ Does that cover what you had in mind? I can fold it into the design and then dra
 | Dimension | Mode T — Transcript | Mode B — Braindump | Shared core |
 |---|---|---|---|
 | **Intent** | "What's new in this conversation?" | "Structure this raw material." | — |
-| **Input** | Archived
+| **Input** | Archived MD transcript OR live chat. | Braindump note OR raw pasted text. | — |
+| **Input shape** | Timestamped exchanges, segmented. | Unstructured prose block. | — |
+| **Capture step** | None (source exists). | Create Braindump note with verbatim + classification zones. | — |
+| **Grouping** | Only if wide-ranging; otherwise item-by-item. | Always. Tag each group: idea / design / core / not-a-topic. | — |
+| **Progress marker** | `harvested_through` timestamp in session note. | `harvested_to` list on braindump note. | — |
+| **Re-runnability** | Incremental: tail only, ever. | One-shot, idempotent via list. | — |
+| **Source persistence** | Transcript already exists. | Must be captured first. | — |
+| **Note types** | Idea only. Flag design/core for deferral. | Idea, Design Decision, Core Compass. | — |
+| **Dedup** | Exact `canonical_id` / title. | Same, plus semantic flagging of near-duplicates. | Exact match first; semantic flags candidates, never auto-merges. |
+| **Plan & confirm** | — | — | One message: groups, dedup results, proposed notes, filing plan. |
+| **Create stubs** | — | — | In `_Unfiled Ideas/` with `bookmark: draft`, from the right template. |
+| **File** | — | — | Via bookmark skill mechanics: IDs, folders, indices, link rewriting. |
+| **Update marker** | — | — | `harvested_through` (T) or `harvested_to` (B). |
+| **Report** | — | — | What was created and where. |
+
+## Checklist: single integrated harvester, folded into bookmark skill by reference
+
+| # | Requirement | Covered by |
+|---|---|---|
+| 1 | Two distinct modes, not one blurred flow | Mode T and Mode B are first-class, named separately. |
+| 2 | Archived transcript input | Mode T reads `copilot/copilot-conversations/…`. |
+| 3 | Live chat input | Mode T checks for session note; creates watermark if none exists. |
+| 4 | Braindump input | Mode B reads a `Braindump` note. |
+| 5 | Raw pasted text input | Mode B capture sub-step creates the note first. |
+| 6 | Verbatim preservation | Braindump note has a verbatim zone that is never edited; idea notes quote it. |
+| 7 | Grouping pass | Mode B always; Mode T only when wide-ranging. |
+| 8 | Type tagging (idea / design / core / not-a-topic) | Mode B groups tagged; "not a topic" reuses bookmark routing. |
+| 9 | Exact dedup | Shared core, both modes. |
+| 10 | Semantic near-duplicate flagging | Shared core, both modes. Never auto-merges. |
+| 11 | Refinement rule (extend existing, don't duplicate) | Carried from bookmark skill into shared core. |
+| 12 | One confirmation gate | Shared core. |
+| 13 | Create as `draft` in `_Unfiled Ideas/` | Shared core, per `CLAUDE.md`. |
+| 14 | Correct template per type | `Idea`, `Design Decision`, or `Core Compass Idea`. |
+| 15 | Filing via bookmark mechanics | Shared core delegates to bookmark skill. |
+| 16 | Link rewriting on move | Bookmark skill's rename/move mechanics. |
+| 17 | Watermark update | Mode-specific marker, updated at end. |
+| 18 | Idempotent re-run | Mode B via `harvested_to` list; Mode T via timestamp. |
+| 19 | Core Compass routing | Bookmark skill needs new rule: CICQ check + folder placement. |
+| 20 | Design Decision exclusion from idea filing | `CLAUDE.md` rule, carried through. |
+| 21 | Single source of truth for harvesting | Bookmark skill references the harvester; no duplicated dedup or grouping logic. |
+| 22 | Hand-written `ready` notes | Still filed by bookmark skill's "Filing an existing note" (no harvest). |
+
+## What the bookmark skill keeps vs. loses
+
+**Keeps:** filing mechanics (routing, IDs, folders, indices, link rewriting), hand-written note filing, "not a topic idea" routing, anti-lock-in check.
+
+**Loses (replaced by reference):** "Dedup before creating", "Incremental harvest from a conversation". Replaced by: "Harvesting is handled by `idea-harvester`. Call it when harvesting is requested."
+
+**Gains:** Core Compass routing rule, and a line pointing to the harvester.
+
+## Decisions still open
+
+1. Core Compass: stop at "candidate" or propose a full stub?
+2. Semantic dedup: acceptable as flag-only?
+3. Capture: harvester creates the braindump note, or you create it?
+4. Skill home: `.claude/skills` or `copilot/skills`?
+5. Test: run on `structured-inquiry-book-notes` (Mode B) and one transcript (Mode T)?
+
+If these look right, I'll draft the skill spec.
 [Timestamp: 2026/12/01 11:08:54]
+
+**user**: consider #1.  not sure why this is only for core compass.  do we propose all canditates?  no?
+[Timestamp: 2026/12/01 11:14:05]
+
+**ai**: Good catch. The candidate-vs-stub distinction shouldn't be type-specific. The bookmark skill's own principle is: "Every confirmed bookmark gets a page immediately — never left page-less." So the harvester should propose full stubs for all three types, not just ideas.
+
+The real question is what "full stub" means for each type:
+
+- **Idea**: lightweight template. The harvester can draft all sections from the source material. Low risk of overreach.
+- **Design Decision**: the template has specific sections (decision, options, rationale, status). The harvester can draft the decision and options from the source, but the rationale and status need your input. It should flag this.
+- **Core Compass**: the CICQ evaluation (5 criteria) requires your judgment. The harvester can draft the core statement and anticipated direction, but should leave the CICQ table blank with a note that it needs your review.
+
+So the rule becomes: **propose full stubs for all types, but flag which sections need your input.** That keeps the "never page-less" principle while being honest about where the harvester's draft ends and your judgment begins.
+
+Does that resolve it, or do you want a different split?
+[Timestamp: 2026/12/01 11:14:05]
