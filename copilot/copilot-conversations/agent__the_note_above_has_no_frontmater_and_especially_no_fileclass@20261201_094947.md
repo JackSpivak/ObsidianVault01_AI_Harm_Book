@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":117161,"contextWindow":1000000,"updatedAt":1796158262988}'
+usage: '{"usedTokens":121737,"contextWindow":1000000,"updatedAt":1796159346389}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -1450,3 +1450,46 @@ It's marked `version: 0.2-draft` and "not yet tested", and the open items are li
 Should I update the bookmark skill to delegate harvesting to this skill, or do you want to test first?
 <!-- copilot-message {"tools":["attrib +r \"08_Resources\\structured-inquiry-book-notes.md\"; (Get-Item \"08_Resources\\structured-inquiry-book-notes.md\").IsReadOnly (execute)","write (edit): .claude/skills/idea-harvester/SKILL.md"]} -->
 [Timestamp: 2026/12/01 13:50:36]
+
+**user**: I am thinking that the CICQ table should be blank in the template but maybe it should have an additional column with the harvesters pass/fail yes/no assessment.  i am thinking that this should be possible because the harvester must use some  criteria to decide if an idea is a core compass or not.  is it using the CICQ ?  please show the existing blank table here for review
+[Timestamp: 2026/12/01 14:08:50]
+
+**ai**: Yes, the criteria exist. The CICQ framework note, `Framework - Core Idea Competency Questions (CICQ)`, is described as "a definitive operational filter" for deciding whether something qualifies as a core compass note. My draft skill doesn't use it yet. It tags core compass by judgment alone, with no criteria. That's a gap.
+
+## The existing blank table
+
+From `Template - Core Compass Idea`, section 8:
+
+| CICQ Criterion | Determination (Pass/Fail) | Concise Rationale |
+|---|---|---|
+| **1. Generative Power** (Action & Architecture) | Pass / Fail | |
+| **2. Generative Illumination** (Vision & Optics) | Pass / Fail | |
+| **3. Boundary & Definition** (Semantic Rigor) | Pass / Fail | |
+| **4. Anchor & Compass** (Directional Pull) | Pass / Fail | |
+| **5. Cross-Domain Resonance** (Interdisciplinary Bridge) | Pass / Fail | |
+| **Verdict:** | **Include / Reject** | |
+
+The framework defines each criterion as a question. For example, criterion 1 asks whether the idea "acts as an engine rather than a dead-end," and criterion 5 asks whether it "holds true whether we view it through a technical ontology schema, a philosophical lens, or a narrative arc."
+
+## Proposed harvester column
+
+| CICQ Criterion | Harvester draft (Yes / No / Unclear) | Harvester rationale (quoted from source) | Author determination (Pass / Fail) | Author rationale |
+|---|---|---|---|---|
+| 1. Generative Power | Yes | "…" | | |
+| 2. Generative Illumination | No | "…" | | |
+| 3. Boundary & Definition | Unclear | "…" | | |
+| 4. Anchor & Compass | Yes | "…" | | |
+| 5. Cross-Domain Resonance | Yes | "…" | | |
+| **Verdict** | Suggest core compass (3 of 5 yes) | | **Include / Reject** | |
+
+The first two columns are the harvester's draft. The author columns are blank, and only the author can set a verdict. This matches the `cicq_status: untested` field already on the core compass notes.
+
+## Decisions for you
+
+1. **Threshold.** The framework doesn't say how many passes make a core compass. I'd suggest the harvester tags a candidate as core compass when at least 4 of 5 draft answers are Yes. The verdict is still yours. Which rule do you want?
+2. **Unclear.** Should the harvester be allowed to answer "Unclear"? I'd say yes, since forcing Yes or No would hide the judgment calls you need to see.
+3. **Where the draft lives.** The harvester's column could go in the stub, or in the candidate list shown in the confirmation message only. I'd put it in the stub, so the reasoning travels with the note.
+
+Once you pick the threshold, I'll add the CICQ pre-screen to the skill's grouping pass and the core compass stub section, and update the skill's version note.
+<!-- copilot-message {"tools":["grep (search): .","read (read): 01_Core Compass - Vision, Questions, Frameworks/Framework - Core Idea Competency Questions (CICQ).md"]} -->
+[Timestamp: 2026/12/01 14:08:50]
