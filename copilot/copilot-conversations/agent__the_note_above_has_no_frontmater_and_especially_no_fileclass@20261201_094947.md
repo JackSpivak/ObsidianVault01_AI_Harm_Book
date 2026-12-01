@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":209258,"contextWindow":1000000,"updatedAt":1796162915297}'
+usage: '{"usedTokens":210579,"contextWindow":1000000,"updatedAt":1796163557626}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -2730,3 +2730,27 @@ I haven't changed the bookmark skill. Under our earlier rule, that waits until t
 Should I add these rules to the bookmark skill now, or wait until the harvester has been tested in a live run?
 <!-- copilot-message {"tools":["grep (search): .claude/skills/idea-harvester/SKILL.md","edit (edit): .claude/skills/idea-harvester/SKILL.md"]} -->
 [Timestamp: 2026/12/01 15:08:10]
+
+**user**: i think the move becomes tricky for design ideas.  i am thinking that we need a new folder for each design iteration.  so we need a design ideas 0.03.01 folder under Harm Ontology v0.03.01 and that is where the file sweep should move them.  when we move to the next level design iteration, maybe the filer skill needs to ask if we use the folder at the current design level "pointer" 0.03.01 or create a new save folder and folder location (for ex: Design Ideas 0.03.02 under Harm Ontology v0.03.02)
+[Timestamp: 2026/12/01 15:19:07]
+
+**ai**: The per-iteration folder fits the design-idea lifecycle. A decided idea belongs to the iteration where it was decided, and a new iteration starts with a clean folder. Three points need deciding before the filer can work this way.
+
+**1. Where the current iteration lives.** The sweep needs one place that says which iteration is current. If that's kept in two places, it will drift. I'd put it in a single marker, for example the `Harm Ontology` index, as one field such as `current_design_iteration: 0.03.01`. The sweep reads it, and if it's missing or ambiguous, it asks rather than guessing.
+
+**2. How the filer behaves at a new iteration.** Your proposal works: when the marker changes, the filer asks whether to keep filing into the current folder or create a new one, such as `Design Ideas 0.03.02` under `Harm Ontology v0.03.02`. It should never create the folder silently.
+
+**3. What happens to open and decided ideas when the iteration changes.**
+- **Decided:** stays in the old folder, frozen. Nothing moves.
+- **Open (seed to mature/open):** the author chooses. Either it stays in the old folder and is marked for carry-over, or it moves to the new folder with `revisits` pointing back to the old note. I'd recommend the second, so the new folder shows what is still live.
+- **Superseded:** stays where it is, with `superseded` set and a link to its replacement.
+
+**Smaller points:**
+- The existing vocabulary placement design idea is in `Harm Ontology v0.03.01/` itself, not in a `Design Ideas 0.03.01` subfolder. It would move into the new folder when the first sweep runs, or be moved now.
+- Folder naming should match the ontology version, so `Design Ideas 0.03.01` lines up with `Harm Ontology v0.03.01`.
+
+Three questions for you:
+1. Should the current iteration marker live on the Harm Ontology index, or somewhere else?
+2. For open ideas at an iteration change, do you want them moved forward with `revisits`, or left behind?
+3. Should the folder name follow the ontology version exactly, as `Design Ideas 0.03.01`?
+[Timestamp: 2026/12/01 15:19:07]
