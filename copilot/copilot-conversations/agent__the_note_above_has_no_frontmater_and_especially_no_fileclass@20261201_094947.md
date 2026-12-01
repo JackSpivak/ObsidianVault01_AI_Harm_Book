@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":56601,"contextWindow":1048576,"updatedAt":1796148864898}'
+usage: '{"usedTokens":59591,"contextWindow":1048576,"updatedAt":1796149745324}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -463,3 +463,129 @@ So the rule becomes: **propose full stubs for all types, but flag which sections
 
 Does that resolve it, or do you want a different split?
 [Timestamp: 2026/12/01 11:14:05]
+
+**user**: yes.  i think the stub question is the real question here.  i remember our original intent and i want to preserve it. the idea of a stub originated because i wanted to be able to "bookmark" a bifurcation/branch/rabbithole point in a conversation/chat where we know we want to talk more about something but not right now.  the stub is essentially the topic + question + intent + conceptual territory + lineage/backlink to conversation that spawned it.  if the stub/bookmark/idea is an actual obsidian note it should probably have its own fileclass and template ... something like stub inquiry.  or fileclass inquiry with some kind of status being stub.  which also isnt quite right because it is a different kind of status than our seed -> developing/evolving -> mature -> settled kind of status set
+[Timestamp: 2026/12/01 11:22:17]
+
+**ai**: That's a real distinction, and it changes the design. Let me lay it out.
+
+## The insight
+
+A stub and an idea are different things:
+
+- **Stub**: a bookmark at a conversation branch point. It says "we noticed this, we want to come back to it, here's why and where it came from." It is a pointer, not a concept.
+- **Idea**: a developed concept with its own template sections (why distinct, anticipated direction, conceptual territory, summary, original wording).
+
+Right now both live in the same fileClass (`Idea`) separated only by `status: stub`. But "stub" is not a maturity level. It's a different kind of artifact. Maturity runs seed → developing → mature → settled. A stub isn't immature; it's unexplored. Conflating them means the status field carries two unrelated meanings.
+
+## What a stub actually needs
+
+Based on your original intent, a stub needs very little:
+
+- **Topic / question**: what the branch point was about.
+- **Intent**: why we flagged it (one line).
+- **Conceptual territory**: where it sits relative to other ideas.
+- **Lineage**: link to the conversation or session that spawned it.
+
+That's it. It does not need "Why this is distinct", "Anticipated direction", "Summary" or "Original wording" — those are idea-note sections that get filled in later when the stub is explored.
+
+## Proposed design
+
+**Separate fileClass and template: `Inquiry` (or `StubInquiry`)**
+
+Frontmatter:
+```yaml
+fileClass: Inquiry
+type: inquiry
+status: open          # open → explored → retired
+bookmark: <ID>
+canonical_id: <slug>
+territory: new
+spawned_by: [[session or conversation]]
+tags: []
+aliases: []
+created: {{date}}
+```
+
+Body sections:
+- Topic / question
+- Intent (why flagged)
+- Conceptual territory
+- Lineage (link to source)
+- Notes (filled in when explored)
+
+When you explore a stub, it graduates: you create an `Idea` (or Design Decision, or Core Compass) note from the stub's content, and the stub's status moves to `explored` with a link to the new note. The stub stays as a record of the branch point.
+
+## What this changes
+
+1. **The harvester** proposes stubs as `Inquiry` notes, not `Idea` notes with `status: stub`. It still creates them immediately (never page-less).
+2. **The bookmark skill** creates `Inquiry` stubs when bookmarking branch points. When a stub is explored and becomes an idea, the skill files the idea and updates the stub's status.
+3. **The `Idea` template** loses `status: stub` from its allowed values. Its lifecycle becomes seed → developing → mature → settled, cleanly.
+4. **Migration**: existing `status: stub` idea notes (BK-003, BK-009, and others) would need converting to `Inquiry` notes. That's a one-time pass.
+
+## Open questions
+
+1. **Name**: `Inquiry` or `StubInquiry`? I lean toward `Inquiry` because the stub is just the open state of an inquiry.
+2. **Graduation**: when an inquiry becomes an idea, do we keep the inquiry note or replace it? I'd keep it as a lineage record.
+3. **The `_Unfiled Ideas/` folder**: should it become `_Unfiled Inquiries/` for stubs, or do stubs go somewhere else? Maybe `02_Ideas Topics Concepts/_Unfiled Inquiries/`.
+
+Do you want to go with this, or adjust before I draft the fileClass, template and skill updates?
+[Timestamp: 2026/12/01 11:22:17]
+
+**user**: close.  i think that in order to come back and pick this up later it would be helpful for intent to include: the statement of intent, why this is diferent or distinct from the original conversation an something about the anticipated direction that makes it worth inquiring. i am thinking that these stubs are possibly significantly characterized by their inherent tendency to divert the original inquiry. so there might be a conceptual territory and possibly an anticipated direction which might be the new conceptual territory that it opens
+[Timestamp: 2026/12/01 11:28:49]
+
+**ai**: That's a strong refinement. The stub isn't just a pointer — it's a record of a *divergence*. The original conversation was going somewhere, and this branch pulls it elsewhere. Capturing that pull is what makes the stub valuable later, because it tells you not just what to explore but why it mattered enough to interrupt the flow.
+
+## Revised Inquiry template
+
+**Frontmatter:**
+```yaml
+fileClass: Inquiry
+type: inquiry
+status: open          # open → explored → retired
+bookmark: <ID>
+canonical_id: <slug>
+territory: new
+spawned_by: [[session or conversation]]
+tags: []
+aliases: []
+created: {{date}}
+```
+
+**Body sections:**
+
+1. **Topic / question** — what the branch point was about.
+2. **Statement of intent** — why we flagged it. One or two sentences.
+3. **Why this diverges** — what makes this different from the conversation it came from. What does it pull away from, and toward what?
+4. **Anticipated direction** — the new conceptual territory it opens. What could this become if explored?
+5. **Conceptual territory** — where it sits relative to existing ideas and indices.
+6. **Lineage** — link to the source conversation or session.
+7. **Notes** — filled in when explored. Empty until then.
+
+The key addition is section 3: "Why this diverges." That's what distinguishes a stub from a regular idea note. An idea note says "why this is distinct" in general. An inquiry says "why this pulled us off course" specifically.
+
+## How graduation works
+
+When you explore an inquiry and it becomes an Idea, Design Decision or Core Compass note:
+- Create the new note from the inquiry's content (topic, intent, anticipated direction, conceptual territory).
+- Set the inquiry's status to `explored` and add a link to the new note.
+- The inquiry stays as a record of the branch point and the divergence.
+
+## What this means for the harvester
+
+The harvester proposes `Inquiry` stubs with all seven sections drafted from the source material. The "why this diverges" section is the one that requires the most care, because it's the judgment call about whether the branch is worth preserving. The harvester should draft it but flag it for your review.
+
+## Summary of the full design
+
+| Artifact | Purpose | Lifecycle |
+|---|---|---|
+| `Inquiry` (new fileClass + template) | Bookmark a divergence point in a conversation. | open → explored → retired |
+| `Idea` (existing) | Developed concept. | seed → developing → mature → settled |
+| `Design Decision` (existing) | Naming, class, governance choices. | (unchanged) |
+| `Core Compass Idea` (existing) | High-level framing with CICQ test. | (unchanged) |
+
+The harvester proposes all four types as stubs when appropriate, but only `Inquiry` stubs are lightweight pointers. The other three are full stubs with their template sections drafted and flagged where judgment is needed.
+
+Does this capture what you had in mind? If so, I'll draft the fileClass, template, and the skill updates.
+[Timestamp: 2026/12/01 11:28:49]
