@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":175875,"contextWindow":1000000,"updatedAt":1796161084968}'
+usage: '{"usedTokens":190130,"contextWindow":1000000,"updatedAt":1796161775558}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -2402,3 +2402,88 @@ The result notes and the filing plan are still only in this window. Nothing is i
 
 Do you want me to keep everything in this window, or write the drafts after you explicitly confirm each step?
 [Timestamp: 2026/12/01 14:38:00]
+
+**user**: no. this was just a test. do nothing else with these results.
+
+two things:
+1. the language Design Decision persisted somehow.  i thought we had a finalized and logged decision that we were going to call these Design Ideas.
+2. i am noticing a shortcoming in all of the templates.  i think we need a section for additional or follow on notes/discussion/explanation. if these new notes are truely seed then i would expect they will grow to contain more significant content in the future.  where would this go?
+[Timestamp: 2026/12/01 14:42:04]
+
+**ai**: **1. "Design Decision" wasn't finalized.** You floated "Design Idea" and asked whether the rename should happen, and we never settled it. The Decisions_Log entry I wrote on 2026-12-01 deliberately excludes it: its last line says the design-idea status set and the DesignDecision rename are "not decided". So the name is still in use because the rename hasn't been approved. The skill and the N3 draft both use the old name for that reason. The decision isn't logged, so no one can point to one.
+
+If you want "Design Idea", it needs a logged decision and then the renames: the fileClass, the template, the skill, `CLAUDE.md`, and the existing design notes. I can draft that as a proposal for you to review.
+
+**2. Growth section.** Yes, the templates need one. Right now they assume a note is finished at creation, and the only growing part is the Summary. I suggest two sections, placed after Open questions and before Related, in every idea, design-idea, core compass and inquiry template:
+
+- **Follow-on notes:** links to notes that grew out of this one, or to discussions that developed it. This is a list of pointers, so it's easy to scan.
+- **Development notes:** dated entries, appended over time, each with a one-line heading (`### 2026-12-03 — what changed`) and the new reasoning or quotes. Earlier entries stay unchanged.
+
+Dated entries keep the history visible, so a later reader can see what the note said before it grew, and the Summary can be rewritten without losing the record. The inquiry template already has a "Notes" section; I'd rename it to Development notes so it matches the others.
+
+Two questions for you:
+- Should Development notes be dated entries, or free prose under one heading?
+- Should the braindump template get these sections too, or stay raw?
+
+I haven't changed any templates yet.
+[Timestamp: 2026/12/01 14:42:04]
+
+**user**: i do want Design Idea to be finalized as a decision what is needed to complete this fully
+[Timestamp: 2026/12/01 14:43:03]
+
+**ai**: Yes. Making "Design Idea" final takes three things: a logged decision, a set of answers to a few open questions, and then the renames. Nothing has been changed.
+
+## Step 1: Decide the open questions
+
+1. **Name and type value.** Is the fileClass `DesignIdea` with `type: design-idea`? Or is the name `Design Idea` with a different type?
+2. **Status set.** The lifecycle we've discussed isn't approved yet. The current `DesignDecision` values are `proposed → pending → settled → superseded`. The proposed additions are `settled (untested)`, `settled (verified)`, `decided` (frozen), `pending implementation` and `implemented`. Which set do you want?
+3. **Decision fields.** Do you want `decision_status` and `implementation_status` as separate fields, as in the musing? Or one `status` field?
+4. **Filenames.** Existing notes are named "Design Decision - …", such as the vocabulary placement note. Rename them, or keep the names and change only the fileClass?
+5. **Scope.** Does the rule "design notes are never filed as ideas" still hold?
+
+## Step 2: Log the decision
+
+Once you've answered the questions above, I'll add a dated entry to `Decisions_Log.md`. It will record the name, the type value, the status set, and the rename scope, following the existing table format.
+
+## Step 3: Make the renames
+
+Once the decision is logged, the changes are:
+
+- **`00_Claude_Admin/FileClasses/DesignDecision.md`**: rename to `DesignIdea.md`, and update the type and status values.
+- **`00_Claude_Admin/Templates/Design Decision.md`**: rename to `Design Idea.md`, and update `fileClass` and `type`.
+- **`CLAUDE.md`** (line 69): change "DesignDecision" and "Design Decision" to the new names.
+- **`.claude/skills/idea-harvester/SKILL.md`**: lines 26, 38, 113 and 139. The skill's "rename pending" notes come out.
+- **`00_Claude_Admin/Decisions_Log.md`**: the 2026-12-01 entry says the rename is "not decided". That text stays as history, and the new entry supersedes it.
+- **Existing notes with `fileClass: DesignDecision`**: the vocabulary placement note, and any others the grep finds. Their links and the four nonce-test notes that link to it would need updating if the filename changes.
+- **Historical transcripts** under `copilot/copilot-conversations/` are left unchanged, as the bookmark skill's rule requires.
+
+Which questions do you want to answer first?
+<!-- copilot-message {"tools":["grep (search): ."]} -->
+[Timestamp: 2026/12/01 14:43:03]
+
+**user**: step 1 item 1:  type should be finalized as design-idea
+step 1 item 2: proposed addition (noting that these values will be status values on Design Idea not DesignDecision (since design decision will no longer exist)
+step 1 item 3: one field
+step 1 item 4: rename to Design Idea
+step 1 item 5: need to discuss now
+[Timestamp: 2026/12/01 14:49:27]
+
+**ai**: Item 5 is the one that affects the design. Here is what it means and a recommendation.
+
+**The question.** The rule "design notes are never filed as ideas" was written when a design decision was a record of a choice, separate from the ideas that led to it. You've now said the artifact is a design idea that moves through a decision lifecycle. That makes it a kind of idea, which weakens the reason for the rule.
+
+**Three options:**
+
+- **A. Separate fileClass, separate class.** `DesignIdea` is its own fileClass with its own statuses, and it's never `type: idea`. It's still filed by the bookmark skill, but into a design-specific location or index. This keeps the current rule, with the name changed.
+- **B. Subtype of idea.** A design idea is an idea with `type: design-idea`, sharing the Idea fields and adding the decision status. Filing and dedup use the Idea rules. The "never filed as ideas" rule is dropped.
+- **C. Keep the rule, reword it.** Design ideas are created from the DesignIdea template, but filing and dedup follow the idea rules. The rule that stays is that a decision is recorded in `Decisions_Log` and nowhere else.
+
+**My recommendation is A, with the rule reworded.** Design ideas carry frozen decision states and an implementation state, and those shouldn't be mixed into the Idea status set, which is seed → developing → stable → archived. A separate fileClass keeps the two lifecycles apart. But the rule should say *why* it exists: "a design idea never takes `type: idea`, and its decision state is recorded in `Decisions_Log` as well." The bookmark skill would then route design ideas to the Harm Ontology index (HO-) when they concern the ontology, which avoids a separate index.
+
+**Questions for you:**
+1. Do you agree with option A, or do you prefer B or C?
+2. Should design ideas be filed to the Harm Ontology index, or to a separate index?
+3. Should a design idea that is still `seed` count as a design idea, or should it be an idea until it reaches `settled`?
+
+Once you answer these, I'll draft the Decisions_Log entry for your review. Nothing will be written before then.
+[Timestamp: 2026/12/01 14:49:27]
