@@ -49,7 +49,7 @@ created: 2026-11-27
 ## Open questions
 - Is care a property of the assessor or a standard the assessment must meet?
 - How does the minimising-suffering standard compare with the weighing rule?
-- Which quote is the Percy one, and is it accurately attributed?
+- Which quote is the Percy one, and is it accurately attributed? Note: [[structured-inquiry-book-notes]] ("Care, Suffering, and Motivation") names **Robert Pirsig** (*Zen and the Art of Motorcycle Maintenance*, Quality and Care), not Percy. The dictated "Robert Percy" is probably Pirsig; still unconfirmed.
 
 ## Related
 - [[Harm-Opportunity Tension and Weighing]]
