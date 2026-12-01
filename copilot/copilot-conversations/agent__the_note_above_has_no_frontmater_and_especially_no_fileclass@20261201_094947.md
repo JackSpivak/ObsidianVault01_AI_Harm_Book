@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":74811,"contextWindow":1048576,"updatedAt":1796152100421}'
+usage: '{"usedTokens":76100,"contextWindow":1048576,"updatedAt":1796152444755}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -978,3 +978,47 @@ The key point is that the freeze makes the field a snapshot, not a tracker. The 
 
 If this looks right, I'll incorporate it into the harvester and bookmark skill updates, and note the fileClass/template changes needed for the rename and the new fields.
 [Timestamp: 2026/12/01 12:07:52]
+
+**user**: two things.
+1. i think in deision_status settled needs to break into settled-needs-testing and settled-tested or some better language.
+2. i am wondering now if we even need the stub status/language at all.  stub was really a beginning point for a new inquiry.  maybe seed is simpler and completely sufficient
+[Timestamp: 2026/12/01 12:13:41]
+
+**ai**: Both good points. Let me address each.
+
+**1. Splitting "settled"**
+
+You're right that "settled" conflates two things: we've landed on an answer, but that answer may still need testing before we commit. Better language:
+
+- `settled (untested)` / `settled (tested)` — clear but clunky in a dropdown
+- `settled-pending-test` / `settled-verified` — more compact
+- `landed` / `verified` — cleaner, but loses the connection to "settled"
+
+I lean toward **`settled (untested)`** and **`settled (verified)`** because they keep the word "settled" and add the qualifier. But I'm open to better options.
+
+The full lifecycle would be:
+
+proposed → pending → settled (untested) → settled (verified) → decided (frozen) → pending implementation → implemented → superseded
+
+**2. Dropping "stub"**
+
+This is a strong simplification. "Stub" was a starting point for a new inquiry. "Seed" serves the same purpose. Having both creates redundancy and confusion about which one to use.
+
+If we drop "stub":
+
+- **Idea:** seed → developing → stable → archived
+- **Inquiry:** seed → evolving → active → stable → archived
+- **CoreCompass:** evolving → active → ratified → archived (unchanged, no stub)
+
+The bookmark skill's "never page-less" principle still holds — a new bookmark gets a page with status `seed` and minimal content. The page exists immediately; it just starts at seed instead of stub.
+
+This also resolves the question about whether Inquiry stubs are a 4th harvest category. They're not — they're seed-level Inquiry notes created during conversation. The harvester doesn't need to propose them.
+
+**What this means for the existing system:**
+
+The `Decisions_Log.md` entry from 2026-11-13 says: "A stub is `type: idea`, `status: stub`, with only a sentence or two filled in." That decision would need updating to reflect `status: seed` instead.
+
+Also, the existing Idea fileClass lists `stub` as the first status value. That would be removed.
+
+Do you want me to go with `settled (untested)` / `settled (verified)` and drop `stub` entirely? If so, I'll incorporate both into the full design and present the complete package for your review.
+[Timestamp: 2026/12/01 12:13:41]
