@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":59287,"contextWindow":1000000,"updatedAt":1796146356201}'
+usage: '{"usedTokens":60765,"contextWindow":1000000,"updatedAt":1796146972446}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -148,3 +148,61 @@ Below the frontmatter I'd add a note that this is an AI summary of a brain dump,
 Should I clear the read-only flag and add this? I'd leave the flag cleared afterward unless you want it set again.
 <!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Book Development/BK-009 Urgency, Priorities and Who Cares.md","read (read): 02_Ideas Topics Concepts/Book Development/BK-003 Authorship, Voice and Style Guide.md","grep (search): 02_Ideas Topics Concepts/Book Development/BK-012 Questions Over Answers and the Book as Prompt.md","read (read): 02_Ideas Topics Concepts/Book Development/BK-016 Working Title and Subtitle.md","read (read): 02_Ideas Topics Concepts/Book Development/_Book Development Bookmark Index.md","write (edit): 02_Ideas Topics Concepts/Book Development/BK-018 Context Limits - What AI Is Never Given.md","write (edit): 02_Ideas Topics Concepts/Book Development/BK-019 Would Should Could - Three Modal Lenses.md","edit (edit): 02_Ideas Topics Concepts/Book Development/_Book Development Bookmark Index.md","edit (edit): 02_Ideas Topics Concepts/Book Development/BK-003 Authorship, Voice and Style Guide.md","edit (edit): 02_Ideas Topics Concepts/Book Development/BK-009 Urgency, Priorities and Who Cares.md","edit (edit): 08_Resources/structured-inquiry-book-notes.md","read (read): 08_Resources/structured-inquiry-book-notes.md","$p=\"08_Resources\\structured-inquiry-book-notes.md\"; Get-Item $p | Select IsReadOnly,Length; git status --short $p (execute)"]} -->
 [Timestamp: 2026/12/01 10:31:44]
+
+**user**: i am a little concerned still.  i like the idea of leaving the original as a brain dump in resources.  but i am uncomfortable with the capture process and the result.  i like brain dumps being resources.  i like the first pass grouping and classification of original verbatim wording captured.
+
+If we were to formalize the process (first proposal only)
+1. i dictate into a google note sometime
+2. i request a braindump note (has template with frontmatter including braindump fileclass and style rule to classify and organize untouched verbatim notes
+3. capture by copy/paste markdown of verbatim dictation captured in the original google note
+4. run a pass to subsequently scan the note for coherent topics that collect into or qualify individually as idea notes, design notes, core compass notes
+5. save these as idea notes using standard process and template
+6. use bookmarking skill to move generated idea or design or core notes to appropriate folder locations and bookmark appropriately
+[Timestamp: 2026/12/01 10:42:40]
+
+**ai**: Your six steps are sound. Here is the proposal with a few changes, followed by the questions that still need your answer.
+
+## Proposed process
+
+**1. Dictate in Google Keep (or any app).** No change.
+
+**2. Create the braindump note from a `Braindump` template** in `00_Claude_Admin/Templates`. The note goes in `08_Resources/Braindumps/`. Suggested frontmatter:
+
+```yaml
+fileClass: Braindump
+type: braindump
+status: raw          # raw → classified → harvested
+captured: YYYY-MM-DD # when you dictated it
+source: Google Keep  # plus note title or link
+verbatim: true
+harvested_to: []     # filled in at step 5
+tags: [meta/braindump]
+```
+
+**3. Paste the dictation verbatim.** I'd split the note into two zones:
+- **`## Verbatim`** is the paste. Nobody edits it, and the style rule says so.
+- **`## Classification`** is the first-pass grouping. Each group has a short label and quotes the original wording unchanged. Nothing is paraphrased.
+
+That keeps what you like (the original wording survives and is grouped) and removes the thing that went wrong with the old note, which was an AI summary standing in for your words. The harvested idea notes' `Original wording` sections can then quote the braindump directly.
+
+**4. Run a classification pass.** I'd split this into two stages so nothing is created without your say-so.
+- **4a. Group.** The pass proposes topic groups and tags each as `idea`, `design`, `core compass` or `unclear`. It also checks for existing notes that already cover each topic and flags duplicates, as I did today. This output goes in the braindump note and creates no notes.
+- **4b. You approve.** You mark which groups to harvest.
+
+**5. Create the notes** from the standard templates. Each new note gets the verbatim quote, a link to the braindump, and its `Source` field filled in. The braindump's `harvested_to` list is updated.
+
+**6. Run the bookmark skill** to file the notes in the right folders and indexes. The braindump status moves to `harvested`.
+
+## Decisions for you
+
+1. **Where the Classification zone lives.** I prefer the same note, below the verbatim. The alternative is a separate companion note, which keeps the verbatim file completely untouched.
+2. **Core Compass.** That template has a competency-question (CICQ) test, so the pass should only nominate candidates. You should decide on any core note.
+3. **Dictation errors.** Voice-to-text produces mistakes, like "Robert Percy" for Pirsig. I suggest leaving the verbatim as dictated and putting any suspected corrections in a `Transcription notes` list under the classification.
+4. **Ownership of the skill.** I'd package steps 3–5 as a skill (`braindump-harvester`) so the pass runs the same way every time. I'd also leave the bookmark skill as the only thing that moves files.
+
+## Existing material
+
+I'd convert `structured-inquiry-book-notes` to a legacy braindump. It would stay in resources, flagged `verbatim: false` and `status: harvested`, because the original dictation is gone. If the original is still in Google Keep, we can re-capture it properly and compare.
+
+Should I draft the `Braindump` template and the harvester skill spec next? Or do you want to change the proposal first?
+[Timestamp: 2026/12/01 10:42:40]
