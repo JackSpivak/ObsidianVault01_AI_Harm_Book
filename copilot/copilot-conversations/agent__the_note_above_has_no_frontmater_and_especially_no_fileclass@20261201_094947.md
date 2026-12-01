@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/beam-free","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Note frontmatter and template placement"
-usage: '{"usedTokens":64343,"contextWindow":1048576,"updatedAt":1796150877620}'
+usage: '{"usedTokens":65818,"contextWindow":1048576,"updatedAt":1796151231794}'
 ---
 
 **user**: the note above has no frontmater and especially no fileclass or template
@@ -791,3 +791,49 @@ This means the trigger detection table only applies when the user invokes the ha
 
 Does this look complete? If so, I'll draft everything now.
 [Timestamp: 2026/12/01 11:47:39]
+
+**user**: almost.  you proposed naming this idea-harvester.  i'm good with that.  just want to be sure we are harvesting into 3 or possibly a 4th category
+1. ideas
+2. design 
+3. core compass
+4?  stub inquiry (or inquiry with some "stub" status ... maybe it actually fits.  like "stub" is a status that somehow even preceeds a "seed".  Or maybe its what a "seed" is really called when its a seed for an Inquiry?
+[Timestamp: 2026/12/01 11:53:23]
+
+**ai**: That's the right question. Let me think through it.
+
+## The four categories and when they appear
+
+| Category | What it is | When it's created |
+|---|---|---|
+| **Idea** | A developed concept. | Harvest finds a coherent topic that could stand alone. |
+| **Design Decision** | A naming, class or governance choice. | Harvest finds a choice between options that needs a record. |
+| **Core Compass** | A high-level framing with a CICQ test. | Harvest finds a vision, principle or value statement. |
+| **Inquiry** | A pointer to a branch point that was noticed but not explored. | Created in real-time during conversation, when you say "let's come back to this." |
+
+The first three are **harvest outputs**. The harvester scans content and finds them. The fourth is different: an Inquiry stub is created when you notice a divergence *as it happens*, not when you review a transcript later.
+
+## Why Inquiry is different from the other three
+
+- Ideas, design decisions and core compass notes are **extracted** from content. The harvester finds them by scanning.
+- An Inquiry stub is **noticed** in the moment. You're in a conversation, you hit a branch point, and you say "bookmark this, we'll come back." The stub records the divergence while it's still fresh.
+
+During a harvest of an archived transcript, the harvester might find sections that look like unexplored branch points. But it can't tell whether something was a deliberate divergence or just a tangent. Only you know that, because you were there.
+
+## Recommendation
+
+The harvester produces **three** categories: Idea, Design Decision, Core Compass. Inquiry stubs are created during live conversation (Mode T) when you explicitly bookmark a branch point. They are not a harvest output.
+
+However, during harvest, if the harvester finds content that looks like it might be an unexplored branch point — something that was flagged but never developed — it can **suggest** creating an Inquiry stub, but it should flag it as a judgment call for you.
+
+So the answer to your question: Inquiry is a 4th category in the vault, but not a 4th harvest output. It's a real-time artifact that the harvester can suggest but not create autonomously.
+
+Does that distinction make sense? If so, I'll draft everything.
+[Timestamp: 2026/12/01 11:53:23]
+
+**user**: pause.  a refinement. then we return to this point.
+design decision is language we were using because of conversational momentum and existing fileclass.  i think this may reveal that the fileclass is wrong.  maybe the class should be design idea.  and the decision is a status of sorts.  settled may still required testing
+seed -> developing/evolving -> mature/open -> mature/settled/ pending implementaion -> decision -> pending implementation -> implemented
+[Timestamp: 2026/12/01 11:59:26]
+
+**ai**: 
+[Timestamp: 2026/12/01 11:59:26]
