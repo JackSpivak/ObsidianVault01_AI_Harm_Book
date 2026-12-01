@@ -37,6 +37,15 @@ created: 2026-11-27
 - Open risk: "flying under the radar" can read as evasion. The book's central claims are about visible harms, so the title should not suggest that the book hides its position.
 - there is a really interesting mirror issue here.  as humans in an AI dominated future we may very well need to fly under the radar for survival (or running between the legs of the dinosaurs to tie to past evolutionary survival imperitive)  but right now (evidence in the epic openAI/ hugging face attack of 2026) AI is also learning to "fly under the radar" of human oversight, detection and control
 
+## More Ideas (Accumulate here)
+
+- My Brothers Keeper - Duty of Care in an Age of AI
+- All Watched Over By Machines of Loving Grace - Richard Brautigan
+- All Watched Over By Machines of Loving Grace - 2011 BBC Miniseries written and directed by Adam Curtis
+- Raised By Wolves - 
+
+
+
 ## Original wording
 > "'Flying under the radar flying in the gaps' would be possibly a title and subtitle thought. did we create a note yet for working title for the book?"
 - **Attribution:** the author
