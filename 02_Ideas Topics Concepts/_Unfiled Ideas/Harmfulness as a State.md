@@ -42,3 +42,4 @@ created: 2026-12-01
 ## Related
 - [[HO-003 Causal Assembly - the Perfect Storm]]
 - [[Harmfulness Is an Assessment - Storm, Gun and Reified Class]]
+- [[Harmfulness as Dispositional Capacity and DUL Mapping|Harmfulness as Dispositional Capacity]]
