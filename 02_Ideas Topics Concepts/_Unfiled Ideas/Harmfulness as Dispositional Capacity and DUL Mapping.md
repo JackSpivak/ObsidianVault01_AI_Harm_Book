@@ -50,3 +50,6 @@ created: 2026-12-02
 - [[Entities of Harmfulness and Carefulness]]
 - [[Competency Questions per Entity Kind]]
 - [[Intervention Stages]]
+
+## Backlink to Original
+- braindump  [[2026-12-02 Exploring Harmfulness and DUL Entities]]
