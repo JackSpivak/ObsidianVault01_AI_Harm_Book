@@ -6,7 +6,7 @@ sessionId: "ses_dc76ef610ffeCiPQmlya8t6mSc"
 model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":61984,"contextWindow":1048576,"updatedAt":1796248271979}'
+usage: '{"usedTokens":71582,"contextWindow":1048576,"updatedAt":1796248955341}'
 topic: "Harm assessment review"
 ---
 
@@ -315,3 +315,95 @@ more message: Internal error: You exceeded your current quota, please check your
 Please retry in 31.022575465s.
 <!-- copilot-message {"tools":["read (read): 00_Claude_Admin/Decisions_Log.md","edit (edit): 00_Claude_Admin/Decisions_Log.md","glob (search)"]} -->
 [Timestamp: 2026/12/02 14:52:21]
+
+**user**: resume
+[Timestamp: 2026/12/02 14:54:25]
+
+**ai**: We have successfully:
+1. **Resolved the ontological tension** between the `HarmAssessment` act and the `HarmDetermination` output artifact.
+2. **Adopted Alternative B**: Assessment completion is naturally signaled by the generation and linking of its output `HarmDetermination`, keeping the graph lean and avoiding unnecessary workflow state engines.
+3. **Structured the `HarmDetermination` outcomes** to handle real-world institutional findings:
+   - Positive assignment of a `PerspectivalHarmCategory` (leaf or mid-tier).
+   - Neutral / Not Harmful (exonerations).
+   - Failed / Inconclusive (epistemic dead ends or blocked investigations).
+4. **Logged this decision** in [[Decisions_Log]].
+
+Everything is fully documented and synchronized. What would you like to tackle next in your harm assessment work or ontology development?
+[Timestamp: 2026/12/02 14:54:25]
+
+**user**: i want to revisit language because i forget
+what do we currently call perspective?
+is it just perspective and an instance or individual might be ClassicalPhilosophicalPerspectiveType?
+what object property links to the fact that a HarmAssessment might utilize an hvoc: HarmType or AssessedHarmType to produce a HarmDetermination
+
+please show a simple visual map using our current naming and relations
+[Timestamp: 2026/12/02 14:57:54]
+
+**ai**: Here is the exact terminology and a visual map based on our current [[Harm Ontology v0.03.01 Draft Model]] and settled decisions:
+
+### 1. Terminology Review
+* **Perspective:** The class is **`PerspectiveType`** (a subclass of `dul:Description`). An individual or instance representing a specific framework (e.g., Classical Philosophy, Legal Theory) is named accordingly (e.g., `ClassicalPerspectiveType`). For a specific assessment snapshot, we use **`PerspectiveSpecification`**.
+* **Harm Category / Type:** Individual categories within catalogs are instances of **`PerspectivalHarmCategory`** (e.g., `hovoc:HedonicCategory`, `hovoc:InterestSetbackCategory`).
+* **Relating Perspective to Category:** **`usesHarmCategory`** (`PerspectiveType` $\rightarrow$ `PerspectivalHarmCategory`).
+* **Relating Assessment to Perspective:** **`assessedFromPerspective`** (`HarmAssessment` $\rightarrow$ `PerspectiveSpecification`).
+* **Relating Assessment to Determination:** The assessment produces the **`HarmDetermination`** (which records whether it assigned a category, found it neutral, or was inconclusive).
+
+---
+
+### 2. Simple Visual Map (Mermaid)
+
+```mermaid
+graph TD
+    PT[PerspectiveType <br/> e.g., LegalPerspective] -->|usesHarmCategory| PHC[PerspectivalHarmCategory <br/> e.g., InterestSetbackCategory]
+    
+    PS[PerspectiveSpecification <br/> (snapshot used in one assessment)] -->|instantiates| PT
+    
+    HA[HarmAssessment <br/> (InProgress / Completed)] -->|assessedFromPerspective| PS
+    
+    HA -->|produces / emits| HD[HarmDetermination <br/> (Output Artifact)]
+    
+    HD -->|records outcome| Outcome[1. Assigned Harm Category <br/> 2. Neutral / Not Harmful <br/> 3. Failed / Inconclusive]
+```
+
+---
+
+### 3. Text-Based Property Chain
+```text
+PerspectiveType ──(usesHarmCategory)──► PerspectivalHarmCategory (Concept in Catalog)
+       ▲
+       │ (instantiates)
+PerspectiveSpecification ◄──(assessedFromPerspective)── HarmAssessment ──(produces)──► HarmDetermination
+```
+[Timestamp: 2026/12/02 14:57:54]
+
+**user**: do we only havce PerspectivalHarmCategory now?  at one point i thought we were discussing AssessedHarmType  did we settle/decide?
+[Timestamp: 2026/12/02 15:00:07]
+
+**ai**: `AssessedHarmType` was a term considered in earlier brainstorming, but what we formally settled on in the v0.03.01 draft model is **`PerspectivalHarmCategory`**.
+
+### Why `PerspectivalHarmCategory` was chosen:
+It reinforces the core foundational premise of the ontology: **Harm categories are not intrinsic properties of the universe.** They are concepts held and defined by specific perspectives (e.g., the legal perspective's categories, the experiential/hedonic perspective's categories). 
+
+When an assessor applies one of these categories to a case in a determination, they are using a category that belongs to that perspective's catalog (`hovoc:`).
+<!-- copilot-message {"tools":["grep (search)"]} -->
+[Timestamp: 2026/12/02 15:00:07]
+
+**user**: So i think PerspectivalHarmCategory would be the spoke/concept/leaf.  Correct?  what did we name the "hub" or the ConceptScheme?  Would it be LegalHarmScheme?  or LegalPerspectiveScheme?  did we decide this?
+[Timestamp: 2026/12/02 15:02:29]
+
+**ai**: 
+
+1. **Yes, exactly.** `PerspectivalHarmCategory` represents the individual concepts (the nodes, leaves, or spokes in the SKOS hierarchy, like `hovoc:HedonicCategory` or `hovoc:InterestSetbackCategory`).
+
+2. **The Hub / ConceptScheme:** We settled on calling the hub a **Catalog** or **Perspective Vocabulary** (`skos:ConceptScheme`). 
+   In the v0.03.01 model, we defined 7 specific perspective vocabularies (schemes) acting as the hubs:
+   * `hovoc:LegalPerspectiveVocab` (for legal theory & jurisprudence)
+   * `hovoc:EthicsPerspectiveVocab` (for ethics & moral philosophy)
+   * `hovoc:ClassicalPerspectiveVocab` (for classical philosophy)
+   * `hovoc:LogicPerspectiveVocab` (for epistemology & logic)
+   * `hovoc:PhysicsPerspectiveVocab` (for applied physics & engineering)
+   * `hovoc:SciFiPerspectiveVocab` (for speculative futures)
+   * `hovoc:CognitivePerspectiveVocab` (for cognitive science)
+   * (`hovoc:V1HarmCatalog` serves as the master imported v1 catalog scheme).
+<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
+[Timestamp: 2026/12/02 15:02:29]
