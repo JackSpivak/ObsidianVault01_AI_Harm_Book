@@ -33,7 +33,7 @@ created: 2026-12-02
 ## Original wording
 > "What actually is the nature of harmfulness? The definition? The characteristics or cues that you might need to identify if you were watching for it with a searchlight?"
 - **Attribution:** Author | Claude: gemini-3.5-flash-lite
-- **Source:** Braindump 2026-12-02, `08_Resources/Braindumps/2026-12-02 Exploring Harmfulness and DUL Entities.md`
+- **Source:** [[08_Resources/Braindumps/2026-12-02 Exploring Harmfulness and DUL Entities|Braindump 2026-12-02]]
 - **External references:** Vault searchlight protocol (`SEARCHLIGHT_PROTOCOL.md`).
 
 ## Real-world examples

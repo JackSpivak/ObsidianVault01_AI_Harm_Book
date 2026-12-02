@@ -33,7 +33,7 @@ created: 2026-12-02
 ## Original wording
 > "Need to explore the notion of harmfulness. In particular what entities were possibly entity types in dulce ultralight might be required to represent the notion of harmfulness... Is harmfulness as simple possibly as the condition of having the capacity for potential future harm?"
 - **Attribution:** Author | Claude: gemini-3.5-flash-lite
-- **Source:** Braindump 2026-12-02, `08_Resources/Braindumps/2026-12-02 Exploring Harmfulness and DUL Entities.md`
+- **Source:** [[08_Resources/Braindumps/2026-12-02 Exploring Harmfulness and DUL Entities|Braindump 2026-12-02]]
 - **External references:** DOLCE UltraLite (DUL) upper ontology.
 
 ## Real-world examples
