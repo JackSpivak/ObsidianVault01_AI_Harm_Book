@@ -74,6 +74,11 @@ ENTITY (dul:Entity)
     │   │         applies to a HarmDetermination; carries assessor, perspective, horizon, basis)
     │   └── Record, report, testimony
     └── Assessment (act of judging; dul:Action with an agent)
+        └── HarmAssessment (subclass; specialized judging act for harm)
+            ├── RegulatoryAssessment
+            ├── ForensicAssessment
+            ├── DiagnosticAssessment
+            └── NormativeCritiqueAssessment
 
 Not in the tree (out of scope for now, ledger S21):
 - Discipline and tradition as classes. Their holder relations are recorded only as optional
@@ -173,9 +178,13 @@ Not a DUL class (SKOS, vocabulary layer):
 - Definition: a claim that a PerspectivalHarmCategory applies to a HarmDetermination, made by an assessor using a perspective.
 - Description: carries `assessedBy`, `usedPerspective` and `citesBasis` (citations that support the claim), and `atHorizon`. Names are provisional: `hasClassificationClaim` on the determination, `claimsCategory` from the claim to the category. A perspective uses a frame; it does not make the claim. The assessor does.
 
-**Assessment** (dul:Action with an agent)
+**Assessment** (dul:Action represented as a SocialObject / dul:SocialObject)
 - Definition: the act of judging, made by an agent from a perspective under a standard.
-- Description: distinct from its determination. The act/output rule applies.
+- Description: distinct from its determination. The act/output rule applies. Placed under Social Objects in the model.
+
+**HarmAssessment** (subclass of Assessment)
+- Definition: a specialized act of assessment evaluating whether and how harm is present.
+- Description: carries functional subclasses reflecting its intended function, use, or purpose: RegulatoryAssessment, ForensicAssessment, DiagnosticAssessment, and NormativeCritiqueAssessment (ledger S1). May be governed by an AssessmentProcedure.
 
 **Norm** (dul:Norm) (P)
 - Definition: a social object that prescribes or permits conduct.
