@@ -27,7 +27,7 @@ created: {{date:YYYY-MM-DD}}
 ## Original wording
 > ""
 - **Attribution:** Author | Claude: <model, version>
-- **Source:** <session or conversation name and location>
+- **Source:** <session, conversation or braindump, with date> — [[<vault note holding it>]]
 - **External references:**
 
 ## Real-world examples
