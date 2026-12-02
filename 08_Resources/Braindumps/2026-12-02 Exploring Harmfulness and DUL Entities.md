@@ -3,7 +3,7 @@ fileClass: Braindump
 type: braindump
 status: classified
 captured: 2026-12-02
-source: Copilot chat session, 2026-12-02
+source: "J. Spivak, Author, Google Doc braindump"
 verbatim: true
 harvested_to:
   - "[[Harmfulness as Dispositional Capacity and DUL Mapping]]"

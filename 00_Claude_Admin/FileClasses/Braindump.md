@@ -52,7 +52,7 @@ This is the **single source of allowed property values for braindump notes**. A 
   - **classified:** grouping pass done, awaiting approval.
   - **harvested:** every approved group has a note; `harvested_to` lists them.
 - `captured`: date of the dictation (YYYY-MM-DD).
-- `source`: where the original dictation lives (for example, Google Keep and the note title). Say "not preserved" if the original is gone.
+- `source`: where the original dictation lives (for example, Google Keep and the note title). Say "not preserved" if the original is gone. Ask the author at capture; never invent a value. If it can only be inferred, prefix it `[inferred] `. Never leave it blank.
 - `verbatim`: true only when the verbatim zone is the author's own words. Set false for summaries.
 - `harvested_to`: links to the notes created or refined from this braindump.
 

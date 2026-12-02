@@ -72,10 +72,19 @@ Fuzzy match: search by filename only, not semantically. One close match: suggest
 
 ### Path 3: braindump (Mode B)
 
-1. Pasted text → capture: create a `Braindump` note in `08_Resources/` from the Braindump template with the paste in the Verbatim zone, unchanged. Status `raw`.
+1. Pasted text → ask for the provenance (see below), then capture: create a `Braindump` note in `08_Resources/` from the Braindump template with the paste in the Verbatim zone, unchanged. Status `raw`.
 2. Existing Braindump note → read it.
 3. Every group already in `harvested_to` → already harvested. Refuse and ask before re-running.
 4. Otherwise run the grouping pass on the unharvested groups.
+
+#### Recording provenance (Mode B capture)
+
+The template leaves `source:` empty, and no template variable can supply it. So it is asked, never guessed.
+
+1. Before writing a new Braindump note, ask one question: *"Where did this dictation come from?"* Accept an application and note title, "this chat", or "not preserved".
+2. Record the answer in `source`. Never invent a value.
+3. If the value can only be inferred from context, prefix it exactly `[inferred] ` — for example `"[inferred] Copilot chat session, 2026-12-02"`. An inference is never presented as a known fact.
+4. `source` is never left blank. Use the answer, the inferred form, or "not preserved".
 
 ## Grouping pass
 
