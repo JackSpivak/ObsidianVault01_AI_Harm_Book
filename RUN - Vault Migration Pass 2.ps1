@@ -162,10 +162,12 @@ function Resolve-PatchPath {
     return $File
 }
 function Test-Patch {
-    param([hashtable]$P)
-    $full = Join-Path $vault (Resolve-PatchPath $P.File)
+    param([hashtable]$P, [string]$Phase = 'pre')
+    $where = if ($Phase -eq 'post') { Resolve-PatchPath $P.File } else { $P.File }
+    $full = Join-Path $vault $where
     if (-not (Test-Path -LiteralPath $full)) { return @{ ok = $false; why = 'file missing (is it in the manifest?)' } }
     $raw = [System.IO.File]::ReadAllText($full)
+    $patchedPaths += $full
     $eol = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
     $expect = if ($P.ContainsKey('Expect')) { [int]$P.Expect } else { 1 }
     $n = ([regex]::Matches($raw, [regex]::Escape(($P.Old -join $eol)))).Count
@@ -289,11 +291,13 @@ else {
 # ---------------------------------------------------------------- patches
 Step '6. Patching in-place references'
 $patched = 0
+$patchedPaths = @()
 foreach ($p in $patches) {
-    $r = Test-Patch $p
-    if (-not $r.ok) { Warn2 ('Skipped ' + $p.File + ': ' + $r.why); continue }
+    $r = Test-Patch $p 'post'
+    if (-not $r.ok) { Bad ('Patch not applied to ' + $p.File + ': ' + $r.why); continue }
     $full = Join-Path $vault (Resolve-PatchPath $p.File)
     $raw = [System.IO.File]::ReadAllText($full)
+    $patchedPaths += $full
     $eol = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
     $raw = $raw.Replace(($p.Old -join $eol), ($p.New -join $eol))
     [System.IO.File]::WriteAllText($full, $raw, (New-Object System.Text.UTF8Encoding($false)))
@@ -323,7 +327,7 @@ foreach ($r in $moves) {
     $leaf = if ($r.NewName) { $r.NewName } else { Split-Path $r.Source -Leaf }
     $dest = Join-Path (Join-Path $vault $r.Destination) $leaf
     if (-not (Test-Path -LiteralPath $dest)) { Bad ('Not at destination: ' + $dest); $bad++ }
-    elseif ((Get-Item -LiteralPath $dest).Length -ne [int64]$r.SizeBytes) { Bad ('Size changed: ' + $dest); $bad++ }
+    elseif (-not ($patchedPaths -contains $dest) -and (Get-Item -LiteralPath $dest).Length -ne [int64]$r.SizeBytes) { Bad ('Size changed: ' + $dest); $bad++ }
     if (Test-Path -LiteralPath (Join-Path $vault $r.Source)) { Bad ('Still at source: ' + $r.Source); $bad++ }
 }
 if ($bad -eq 0) { Ok ('All ' + $moves.Count + ' moves verified; no source left behind') }
