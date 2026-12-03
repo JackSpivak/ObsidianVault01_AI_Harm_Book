@@ -18,7 +18,7 @@ Index: [[_GSH Bookmark Index]] · Root: [[GSH-000 Root Exploration]]
 The framing itself is in question. Is war rooted in culture, or is AI's clearer role in *manipulating* culture and identity? That tension could be an argument in its own right.
 
 ## Anticipated direction
-Possible threads: recommendation algorithms that reward outrage and deepen us-versus-them identities; synthetic propaganda in local languages at almost no cost; AI targeting that puts distance between people and killing. The hopeful counter-thread is [[Peace Can Be Built Intentionally]] and [[Schuman Declaration]].
+Possible threads: recommendation algorithms that reward outrage and deepen us-versus-them identities; synthetic propaganda in local languages at almost no cost; AI targeting that puts distance between people and killing. The hopeful counter-thread is [[Schuman Declaration]].
 
 ## Conceptual territory
 New ground, but it connects to the existing peace-building notes.

@@ -24,13 +24,13 @@ The Schuman Declaration was a proposal made by France on 9 May 1950, five years 
 
 **What came of it:** the ECSC launched with six founding members, including France and West Germany. The EU describes it as the first of a series of supranational European institutions that led to today's European Union. 9 May is now celebrated as Europe Day. *(unverified: not stated on the EU page checked)*
 
-**Why it matters here:** it is a clear historical case of peace designed on purpose, by building shared interests into economic structures (see [[Peace Can Be Built Intentionally]]).
+**Why it matters here:** it is a clear historical case of peace designed on purpose, by building shared interests into economic structures.
 
 ## Summary
 - On 9 May 1950, French foreign minister Robert Schuman proposed pooling French and German coal and steel production under a European Coal and Steel Community (ECSC).
 - The explicit goal was to make war between France and Germany "not merely unthinkable, but materially impossible."
 - The ECSC was the first supranational European institution and led eventually to today's EU.
-- It's an example of [[Peace Can Be Built Intentionally|peace built intentionally]] by structural design: shared resources as a peace engine.
+- It's an example of peace built intentionally by structural design: shared resources as a peace engine.
 
 ## Key facts (with page/section)
 - **9 May 1950:** declaration presented by Robert Schuman, French foreign minister. (EU history page)
@@ -82,5 +82,4 @@ The explainer text is Claude's paraphrase of the facts already in this note. It 
 - Fondation Robert Schuman. "The Declaration of 9 May 1950." https://www.robert-schuman.eu/en/european-issues/833-the-declaration-of-9-may-1950 (full text; seen in search results, not fetched)
 
 ## Related
-- [[Peace Can Be Built Intentionally]]
 - [[Wajir Peace and Development Committee]]

@@ -21,7 +21,7 @@ verified: false
 - A rapid response team (1994) and a permanent Peace and Development Committee (May 1995) brought elders, religious leaders, security forces, government and civil society together.
 - They used traditional Somali dispute resolution (*xeer* and *diya*) alongside state structures.
 - The Better Evidence Project rates the impact as "Lasting." Clashes still happen, and scaling the model beyond Wajir has been hard.
-- It's an example of [[Peace Can Be Built Intentionally|peace built intentionally]] through ongoing local maintenance.
+- It's an example of peace built intentionally through ongoing local maintenance.
 
 ## Key facts (with page/section)
 - **1994:** a rapid response team with local government and civil society members was set up. (Better Evidence Project, Conflict Relapse page)
@@ -77,5 +77,4 @@ verified: false
 - Berkley Center, Georgetown University. "A Discussion with Dekha Ibrahim, Founder, Wajir Peace and Development Committee, Kenya." https://berkleycenter.georgetown.edu/interviews/a-discussion-with-dekha-ibrahim-founder-wajir-peace-and-development-committee-kenya (not fetched)
 
 ## Related
-- [[Peace Can Be Built Intentionally]]
 - [[Schuman Declaration]]
