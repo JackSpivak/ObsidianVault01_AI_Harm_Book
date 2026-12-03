@@ -354,8 +354,13 @@ Rules that follow, and why:
 - Do **not** scaffold `v3.1_Current/`.
 
 ### Phase 4: Scripted Migration with Verification (Recommended)
-- **Precondition:** Obsidian closed; git checkpoint commit created; approved relocation manifest and dependency inventory in hand.
+- **Precondition (all four, none met yet):**
+  1. **Obsidian fully quit** — not just the window closed. Check Task Manager (or `Get-Process Obsidian`): the renderer, GPU and helper processes all exit when the app is really closed. Background/tray instances still hold file handles.
+  2. **Auto git-backup paused** for the duration. The vault has a plugin committing `vault backup: <timestamp>` on a timer (three commits tonight, 22:31, 22:41, 22:51), and mid-run it would snapshot a half-moved tree, which is exactly the state rollback must not start from.
+  3. **Git checkpoint commit created** after the backup is paused, so the pre-migration state is one known hash.
+  4. **Approved relocation manifest and dependency inventory in hand.**
 - **Method:** Scripted `Move-Item`/copy+verify operations (PowerShell) per the approved manifest, followed by scripted text rewrites for every path string in the dependency inventory. Do **not** rely on Obsidian's "Automatically update internal links" UI for this migration; use it only as a manual fallback for a small subset if explicitly chosen.
+- **Why closed, specifically:** Obsidian watches the vault and would rewrite links and re-index note caches while the script is still moving files, so two writers would edit the same links; Windows refuses or half-completes a move when the app holds a handle on the file; and the app rewrites `.obsidian/workspace.json` on exit, which would undo any path patch made before it closes.
 - **Order:** scaffold → rewrite path strings in files that will move (or record their post-move targets) → move content → patch remaining in-place system/config files per Rule 2 → verify.
 - **Auditability:** capture a before/after file list and a `git diff --stat` / `git status` snapshot for review. Because moves are performed via shell, list every moved path in the execution log.
 
