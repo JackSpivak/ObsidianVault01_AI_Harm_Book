@@ -31,7 +31,7 @@ created: 2026-11-10
 - [[_Harm Ontology Bookmark Index|Harm Ontology]]: **live** (created 2026-11-14)
 	- `canonical_id: harm-ontology-bookmark-index` · prefix `HO-`
 	- Scope: design of the perspective-relative harm ontology: its layers (Factor, CausalRole, Effect), the judging layer (Assessment, Perspective, horizon), divergence, and vocabulary reuse.
-	- Pages live in `02_Ideas Topics Concepts/Harm Ontology/`. Created from [[2026-11-14 Harm Ontology Redesign]].
+	- Pages live in `01_Harm_Ontology_Engine/`. Created from [[2026-11-14 Harm Ontology Redesign]].
 - [[_Book Development Bookmark Index|Book Development]]: **live** (registered 2026-11-27)
 	- `canonical_id: book-development-index` · prefix `BK-`
 	- Scope: developing the book itself: narrative devices and structure, voice and audience, framing, editorial councils and method. Ontology and AI-safety ideas stay in their own indices.

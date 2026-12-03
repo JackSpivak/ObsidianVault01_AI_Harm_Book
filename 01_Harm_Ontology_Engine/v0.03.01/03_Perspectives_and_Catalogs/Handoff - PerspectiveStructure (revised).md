@@ -2,14 +2,14 @@
 type: session
 status: archived
 tags: [handoff, ontology/harm]
-aliases: [PerspectiveStructure Handoff, Handoff - Perspective Consolidation]
+aliases: [PerspectiveStructure Handoff, Handoff - Perspective Consolidation, Handoff - PerspectiveStructure 0.02]
 created: 2026-11-17
 updated: 2026-11-17
 workstream: Harm Ontology / PerspectiveType (HO-II.d.1)
 parent_handoff: "[[Handoff - Harm Ontology]]"
 ---
 
-# Handoff — PerspectiveStructure 0.02
+# Handoff - PerspectiveStructure (revised)
 
 *Task-scoped handoff. Attach this note to start a new chat for consolidating the seven council reviews into PerspectiveStructure 0.02. Archive it once 0.02 exists. The wider ontology work is in [[Handoff - Harm Ontology]].*
 

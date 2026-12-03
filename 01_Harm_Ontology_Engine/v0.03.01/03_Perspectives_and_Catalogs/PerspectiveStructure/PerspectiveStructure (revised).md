@@ -7,12 +7,12 @@ canonical_id: ho-perspective-structure-0-02
 territory: revisited
 revisits: "[[PerspectiveStructure 0.01]]"
 tags: [ontology/harm]
-aliases: [HO-II.d.3, PerspectiveStructure 0.02, PerspectiveType Structure v-0.02]
+aliases: [HO-II.d.3, PerspectiveStructure 0.02, PerspectiveType Structure v-0.02, PerspectiveStructure Proposal Draft 3.1]
 created: 2026-11-17
 filed: 2026-11-17
 ---
 
-# PerspectiveStructure 0.02
+# PerspectiveStructure (revised)
 
 Index: [[_Harm Ontology Bookmark Index]] · Parent: [[HO-II.d Perspective - Ten Optional Properties|HO-II.d]] · Previous version: [[PerspectiveStructure 0.01|HO-II.d.1]]
 

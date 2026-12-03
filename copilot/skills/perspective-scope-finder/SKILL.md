@@ -135,7 +135,7 @@ Every item is marked "generated". Nothing is written to the vault unless the aut
 
 ## Output location
 
-Save each run's output to `02_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/<perspective> scope (run YYYY-MM-DD).md`, with the intake's path in the front matter.
+Save each run's output to `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Perspective_Scopes/<perspective> scope (run YYYY-MM-DD).md`, with the intake's path in the front matter.
 
 ## Guardrails
 

@@ -5,12 +5,12 @@ status: developing
 bookmark: draft
 canonical_id: ho-v3-design-notes-harmfulness-imagined-harm
 tags: [ontology/harm, harmfulness, assessed-imagined-harm, causal-chain, modular-ontology, design-notes]
-aliases: [Harmfulness and Imagined Harm Design Notes, Causal Chain Design Notes]
+aliases: [Harmfulness and Imagined Harm Design Notes, Causal Chain Design Notes, Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains]
 created: 2026-11-23
 updated: 2026-11-23
 ---
 
-# Harm Ontology v3 Design Notes: Harmfulness, Imagined Harm and Causal Chains
+# Harm Ontology v0.03.01 Design Notes - Part 2 - Harmfulness, Imagined Harm and Causal Chains
 
 *Record of the realizations from the 2026-11-23 session. Each entry gives the wording from the session (quoted, with cuts marked "…"), then four framings: what it **extended**, what it **accomplished**, what it **enabled the model to represent**, and what was **distinctive**. A **Discussion** follows each entry. Items still awaiting confirmation are listed in [[Pending Design Decision - Harmfulness as Reified Class]], not here. Nothing here is logged in [[Decisions_Log]] yet.*
 

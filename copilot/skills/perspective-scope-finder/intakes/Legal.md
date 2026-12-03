@@ -33,4 +33,4 @@ REQUIRED PRACTICE TYPES (author-stated): at least one practice of advocacy or de
 RUN COUNT: 3
 ```
 
-Output: `02_Ideas Topics Concepts/Harm Ontology/Perspective Scopes/Legal Theory & Jurisprudence scope (run 2026-11-29).md`
+Output: `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Perspective_Scopes/Legal Theory & Jurisprudence scope (run 2026-11-29).md`

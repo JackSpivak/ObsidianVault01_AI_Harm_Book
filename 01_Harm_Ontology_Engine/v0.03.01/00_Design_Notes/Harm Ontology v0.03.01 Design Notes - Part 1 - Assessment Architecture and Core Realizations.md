@@ -5,12 +5,12 @@ status: developing
 bookmark: draft
 canonical_id: ho-v3-design-notes-assessment-architecture
 tags: [ontology/harm, assessment, design-notes]
-aliases: [Harm Ontology v3 Design Notes - Assessment Architecture, Assessment Architecture Design Notes]
+aliases: [Harm Ontology v3 Design Notes - Assessment Architecture, Assessment Architecture Design Notes, Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations]
 created: 2026-11-23
 updated: 2026-11-23
 ---
 
-# Harm Ontology v3 Design Notes: Assessment Architecture and Core Realizations
+# Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations
 
 *Record of the insights, distinctions and structural resolutions from the 2026-11-22 and 2026-11-23 assessment sessions. Each entry gives the Copilot wording from the session (quoted, with cuts marked "…"), then four framings: what it **extended**, what it **accomplished**, what it **enabled the model to represent**, and what was **distinctive**. A **Discussion** follows each entry, drawing out the examples and intent from the session. Nothing here is logged in [[Decisions_Log]] yet. Source session: [[2026-11-22 Harm Ontology Ledger and Assessment Session]]. Related: [[Task - Assessment Structure Initial Thinking]], [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]].*
 
