@@ -58,6 +58,23 @@ function Info  { param([string]$t) Say 'INFO'  $t 'Gray' }
 function Warn2 { param([string]$t) $script:Warns++; Say 'WARN' $t 'Yellow' }
 function Bad   { param([string]$t) $script:Fails++; Say 'FAIL' $t 'Red' }
 
+# Native commands write progress and warnings to stderr, and $ErrorActionPreference='Stop'
+# turns any stderr byte into a terminating error. Git is wrapped so a CRLF warning
+# cannot abort a migration.
+function GitText {
+    param([string[]]$GitArgs)
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $out  = & git @GitArgs 2>&1
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+    $text = (@($out | ForEach-Object { "$_" }) -join "`n").Trim()
+    return [pscustomobject]@{ Code = $code; Text = $text }
+}
+
 $stamp    = Get-Date -Format 'yyyyMMdd_HHmmss'
 $logPath  = Join-Path $vault '_Migration_Execution_Log.txt'
 $trashDir = Join-Path $vault ('.trash\_migration_' + $stamp)
@@ -188,9 +205,11 @@ if ($script:Fails -eq 0) {
 # ---- environment --------------------------------------------------------
 if (-not $script:IsDry) {
     $head = $null
-    try { $head = (git rev-parse --short HEAD 2>$null) } catch { $head = $null }
+    $gHead = GitText -GitArgs @('rev-parse','--short','HEAD')
+    if ($gHead.Code -eq 0 -and $gHead.Text) { $head = $gHead.Text }
     if ($head) {
-        Ok ('Git repository at ' + $head + ' on ' + (git rev-parse --abbrev-ref HEAD 2>$null))
+        $branch = (GitText -GitArgs @('rev-parse','--abbrev-ref','HEAD')).Text
+        Ok ('Git repository at ' + $head + ' on ' + $branch)
     } else {
         Bad 'No git repository at the vault root; there would be no rollback point. Aborted.'
     }
@@ -258,9 +277,9 @@ if ($script:IsDry) {
     Info 'Dry run: no git operations'
     $checkpoint = '(dry run)'
 } else {
-    git add -A 2>$null | Out-Null
+    git add -A 2>&1 | Out-Null
     $msg = 'migration checkpoint: before engine/writers-room split (' + $moves.Count + ' moves)'
-    git commit -q -m $msg 2>$null | Out-Null
+    git commit -q -m $msg 2>&1 | Out-Null
     $checkpoint = (git rev-parse HEAD).Trim()
     Ok ('Checkpoint ' + $checkpoint.Substring(0,8) + ' recorded')
     Info 'Rollback: git reset --hard ' + $checkpoint
