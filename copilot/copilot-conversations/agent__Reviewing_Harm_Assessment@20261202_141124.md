@@ -2,13 +2,13 @@
 epoch: 1796245884397
 mode: agent
 backendId: opencode
-sessionId: "ses_dc76ef610ffeCiPQmlya8t6mSc"
+sessionId: ses_dc76ef610ffeCiPQmlya8t6mSc
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 usage: '{"usedTokens":96868,"contextWindow":200000,"updatedAt":1796265881782}'
-topic: "Structure - Harm assessment review"
-lastAccessedAt: 1796315458055
+topic: Structure - Harm assessment review
+lastAccessedAt: 1796316368876
 ---
 
 **user**: Reviewing Harm Assessment
