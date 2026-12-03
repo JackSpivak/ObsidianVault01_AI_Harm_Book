@@ -6,7 +6,7 @@ captured: 2026-12-03 4:24 pm
 source: "[inferred] Copilot chat session, 2026-12-03"
 verbatim: true
 harvested_to:
-  - "[[Test Case - Retained Surgical Sponge and Multiscale Cascade]]"
+  - "[[BK-020 Test Case - Retained Surgical Sponge and Multiscale Cascade]]"
 tags:
   - meta/braindump
 aliases: []
@@ -50,7 +50,7 @@ Political spillover: If two or three similar incidents surface locally around th
 
 - **Group 1:** Test Case - Retained Surgical Sponge and Multiscale Cascade (`idea` / `book`)
   - *Verbatim Source:* Entire text (Incident + 4 Harm Scales).
-  - *Status:* Created stub in `03_Ideas_and_Inquiries/_Unfiled Ideas/Test Case - Retained Surgical Sponge and Multiscale Cascade.md`.
+  - *Status:* Filed as `BK-020` in `02_Book_Development/Book Ideas/`.
 
 ## Transcription notes
 

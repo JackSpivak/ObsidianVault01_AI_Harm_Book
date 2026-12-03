@@ -2,17 +2,18 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
-canonical_id: IDEA-RETAINED-SPONGE-MULTISCALE
-territory: harm-ontology/test-case
+bookmark: BK-020
+canonical_id: bk-020-retained-sponge-multiscale
+territory: new
 tags:
   - idea/test-case
   - harm/multiscale
 aliases:
   - Retained Surgical Sponge Test Case
+  - Test Case - Retained Surgical Sponge and Multiscale Cascade
 created: 2026-12-03 4:45 pm
 kind: book
-kind_status: provisional
+kind_status: confirmed
 ---
 
 # Test Case - Retained Surgical Sponge and Multiscale Cascade
@@ -74,6 +75,6 @@ kind_status: provisional
 
 ## Confirmation
 - **Kind:** book
-- **kind_status:** provisional → confirmed (move on the author's instruction only)
-- **Author's words:** ""
-- **Date confirmed:** 
+- **kind_status:** confirmed (move on the author's instruction only)
+- **Author's words:** "i did"
+- **Date confirmed:** 2026-12-03

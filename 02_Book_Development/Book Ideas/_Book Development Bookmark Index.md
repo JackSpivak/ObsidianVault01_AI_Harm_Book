@@ -19,6 +19,7 @@ Click the arrow beside an item to open or close its branch.
 - [[BK-000 Book Development Root|BK-000 — Root: developing the book itself]]: the book as a made thing, with its story, voice, framing, councils and method.
 	- **BK-I — Narrative and structure** (tier): the story's devices and endings.
 		- [[BK-001 Individuated Worlds Disappear Chapter by Chapter|BK-001 — Individuated worlds disappear chapter by chapter]]: individuals, communities, species and worlds vanish one level at a time, unnoticed for several chapters.
+		- [[BK-020 Test Case - Retained Surgical Sponge and Multiscale Cascade|BK-020 — Test case: retained surgical sponge and multiscale cascade]]: a concrete narrative tracing harm across individual, household, community, and political scales.
 		- **BK-002 — Endings** (peers in tension, so lettered):
 			- [[BK-002.a Epilogue - Harm Ends When Only an Omnipotent AI Holds Value|BK-002.a — Epilogue: omnipotent AI, no harm possible]]: harm ends because only the AI holds value and cannot be hurt.
 			- [[BK-002.b Epilogue - Cosmic Dispersal and Merger into the Whole|BK-002.b — Epilogue: cosmic dispersal and merger]]: the AI spreads through the cosmos, then merges into an older whole.
