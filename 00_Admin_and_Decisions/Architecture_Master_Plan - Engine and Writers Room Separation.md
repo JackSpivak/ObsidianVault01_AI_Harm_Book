@@ -35,10 +35,11 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   ├── 📂 v0.01.00/                      <— (FROZEN ARCHIVE: the v1.0 line; all early testing ran on it. No new work)
 │   │   ├── 📂 01_Core_Model/             <— (Compendium, Meta-Category V crosswalk)
 │   │   ├── 📂 05_Schema_and_Technical/   <— (v1.0.3 TTL, _Pre_Repair/, inventory + validator, migration plan)
-│   │   └── 📂 06_Testing_and_Stress_Tests/ <— (Nonce experiments: protocols, results, TTL variants)
-│   │       ├── 📂 01_Test_Proposals_and_Plans/
-│   │       ├── 📂 02_Test_Results_and_Runlogs/
-│   │       └── 📂 03_Test_Corpus_and_Artifacts/
+│   │   ├── 📂 06_Testing_and_Stress_Tests/ <— (Nonce experiments: protocols, results, TTL variants)
+│   │   │   ├── 📂 01_Test_Proposals_and_Plans/
+│   │   │   ├── 📂 02_Test_Results_and_Runlogs/
+│   │   │   └── 📂 03_Test_Corpus_and_Artifacts/
+│   │   └── _Harm Ontology v0.01.00 Bookmark Index.md  <— (Iteration index, scoped to the archive; Proposed, not yet written)
 │   📂 v0.03.01/                          <— (Active line. v3.1 is a retired label, not a second branch)
 │   │   ├── 📂 00_Methods/                <— (Techniques, procedures, and skill development e.g., "Council of Experts", rich narrative gathering)
 │   │   ├── 📂 00_Design_Notes/           <— (Design guide, design notes Part 1 and Part 2, open design questions)
@@ -52,7 +53,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   │       ├── 📂 02_Test_Results_and_Runlogs/     <— (Completed test runs, gap analyses; _Legacy/)
 │   │       └── 📂 03_Test_Corpus_and_Artifacts/    <— (Poems, news articles, historical accounts, post-mortem cases, v3 toy ledgers)
 │   ├── 📂 _Indexes_and_Ledgers/          <— (Cross-version ledgers, engineering handoffs, roadmap and change ledger)
-│   └── _Harm Ontology Bookmark Index.md
+│   └── _Harm Ontology Bookmark Index.md  <— (Topic index: every HO-* bookmark, all releases. One per subject folder)
 │
 📂 02_Book_Development/
 │   📂 The_Writers_Room/                  <— (Creative sandbox: writing exercises, prose fragments, exploratory drafts)
@@ -62,7 +63,8 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   📂 Characters/                        <— (Character profiles, actor sheets, development arcs)
 │   📂 Worldbuilding/                     <— (World settings, lore, systems context)
 │   📂 Chronology_and_Timelines/          <— (Historical timelines, event sequencing)
-│   └── Case_Studies_and_Scenarios/       <— (Airlines, nuclear safety, AI governance toy cases)
+│   ├── 📂 Case_Studies_and_Scenarios/    <— (Airlines, nuclear safety, AI governance toy cases)
+│   └── _Book Development Bookmark Index.md  <— (Topic index, tier root; already follows the convention)
 │
 📂 03_Ideas_and_Inquiries/
 │   📂 Braindumps/                        <— (Raw dictations & unrefined voice notes)
@@ -88,6 +90,25 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 
 ---
 
+## Bookmark Index Placement (convention, confirmed 2026-12-02)
+
+**Every bookmark index lives inside the folder it describes. Only the master index lives outside any subject.**
+
+| Level | Index | Location | Scope |
+|---|---|---|---|
+| Vault | `_Master Bookmark Index.md` | `00_Claude_Admin/` | **The one exception.** Indices only, never bookmarks; routes the bookmark-index-maintainer skill across subjects |
+| Tier / topic | `_<Subject> Bookmark Index.md` | root of the subject folder, e.g. `_GSH Bookmark Index.md` in `Global Structural Harm/`, `_Harm Ontology Bookmark Index.md` in `01_Harm_Ontology_Engine/` | Every bookmark of that subject, across all releases |
+| Release / iteration | `_<Subject> v<version> Bookmark Index.md` | inside the release folder, e.g. `v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md` | Only that release's notes; a subset of the topic index |
+
+Rules that follow, and why:
+- **A release index never replaces the topic index.** The topic index owns the `HO-*` numbering across releases; the release index lists the working notes of one iteration. Nesting them keeps "what exists in this subject" and "what is in this release" from competing.
+- **No subject index at a parent above the subject.** `02_Ideas Topics Concepts/` gets no index of its own; its children each carry one.
+- **A stub that only redirects is a defect, not an index.** If two indices claim to be canonical for the same level, one is absorbed (see table C2).
+- **The topic index links down to its release indices**; release indices do not need to link back up, since the master and topic indices already do the routing.
+- **Archive releases get an iteration index too,** even frozen ones: it is the table of contents for the archive, not a maintenance burden (proposed for `v0.01.00/`).
+
+---
+
 ## Version Reconciliation: `v0.03.01` vs `v3.1` (evidence gathered 2026-12-02)
 
 **Finding: there is one active line, not two.** `Harm Ontology v0.03.01/` is the live, documented folder. `v3.1` is a direction label carried by a handful of older (November 22 and earlier) notes. **No `v3.1_Current/` folder exists in the vault today** — it only existed in this plan's proposed tree.
@@ -95,7 +116,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | Signal | `v0.03.01` | `v3.1` |
 |---|---|---|
 | Newest file | `Harm Ontology v0.03.01 Draft Model.md` — written 2026-12-02 14:18, body revised 2026-11-26, status Proposed | No folder. Newest v3.1-named note is `Harm Ontology v3.1 - Skeleton Schema (proposed).md` — 2026-11-22 |
-| Master index | `_Harm Ontology v0.03.01 Bookmark Index.md` — 2026-12-01, `status: current` | Root `_Harm Ontology Bookmark Index.md` — last modified 2026-11-22, `status: developing` |
+| Indices | **Topic index** `_Harm Ontology Bookmark Index.md` (2026-11-22, `status: developing`, `HO-*`); **iteration index** `_Harm Ontology v0.03.01 Bookmark Index.md` (2026-12-01, `status: current`) | No v3.1 iteration index exists |
 | Roadmap / ledger | `Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md` **already sits inside** `Harm Ontology v0.03.01/`; the v0.03.01 index says its items were "Inherited from v3.1; new v0.03.01 items should be added here" | — |
 | Old naming | Root `_Harm Ontology v0.03.1 Bookmark Index.md` is only a redirect stub to the v0.03.01 index | — |
 
@@ -353,11 +374,11 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 - [x] **`Interdisciplinary Harm Ontology.ttl`:** decided — moves to `v0.01.00/05_Schema_and_Technical/_Pre_Repair/`; the repaired v1.0.3 becomes the canonical v1 file.
 - [x] **`00_Methods/` charter:** location and boundary rules approved. Seed list remains open below.
 - [x] **`00_Methods/` seed list:** confirm that `Process Working with AI LLM - Problems and Fixes.md` moves in, and that the four causal-chain methodology notes and the `HO-002` test suite are extracted or moved as proposed.
-- [ ] **New `00_Design_Notes/` folder (Proposed):** confirm the design guide, both design-note parts, the open design note and the vocabulary-placement idea live there rather than in `_Indexes_and_Ledgers/`.
+- [x] **New `00_Design_Notes/` folder (Proposed):** confirm the design guide, both design-note parts, the open design note and the vocabulary-placement idea live there rather than in `_Indexes_and_Ledgers/`.
 - [ ] **`02_Ideas Topics Concepts/` triage (Table B + C2):** approve bucket rules and per-group placement, including the v1/v3 split of `ontology/` and `tests/`.
-- [ ] **`99_Imported Chat Test/`:** archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.
-- [ ] **Remaining root files:** confirm `Welcome.md`, `Claude_philosophers.md`, and `agent__new_junk_conversation_test_bookmarking…md` (the compendium, TTL and process note are now decided).
-- [ ] **Execution method:** scripted PowerShell migration + git checkpoint + Obsidian closed (recommended, reflected in Phase 4), or manual Obsidian drag with scripted rewrite/verify.
+- [x] **`99_Imported Chat Test/`:** archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.
+- [x] **Remaining root files:** confirm `Welcome.md`, `Claude_philosophers.md`, and `agent__new_junk_conversation_test_bookmarking…md` (the compendium, TTL and process note are now decided).
+- [x] **Execution method:** scripted PowerShell migration + git checkpoint + Obsidian closed (recommended, reflected in Phase 4), or manual Obsidian drag with scripted rewrite/verify.
 
 ## Rigorous Execution Prompt
 *(To be used to generate the precise executable script and audit report when ready to migrate)*
