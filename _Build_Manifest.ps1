@@ -1,4 +1,4 @@
-<#
+﻿<#
   Builds the row-per-file relocation manifest for the vault migration.
   READ ONLY: moves nothing. Writes _Migration_Manifest.csv at the vault root.
 
@@ -313,7 +313,7 @@ $mdLines.Add('To change it, change a table there and re-run the script. Editing 
 $mdLines.Add('')
 $mdLines.Add(('- **{0} rows** - {1} moves, {2} deletes, {3:N1} MB' -f $rows.Count, $moves.Count, ($rows.Count - $moves.Count), ($bytes / 1mb)))
 $mdLines.Add(('- Verdict: **{0}**' -f $(if ($problems.Count -eq 0) { 'CLEAN - every file mapped, no duplicate targets, no missing sources' } else { 'PROBLEMS: ' + $problems.Count + ' (listed at the end)' })))
-$mdLines.Add(('- Scope: plan tables **C, C3, D and F** only — the approved set. Table A / B (`00_Claude_Admin`, `01_Core Compass`, `_Unfiled Ideas`, `Book Development`, the research folders) is **not** included and not approved.'))
+$mdLines.Add(('- Scope: plan tables **C, C3, D and F** only â€” the approved set. Table A / B (`00_Claude_Admin`, `01_Core Compass`, `_Unfiled Ideas`, `Book Development`, the research folders) is **not** included and not approved.'))
 $mdLines.Add(('- This note and `_Migration_Manifest.csv` are working artifacts; delete both after Phase 5 verification.'))
 $mdLines.Add('')
 $mdLines.Add('| Destination | Files |')
