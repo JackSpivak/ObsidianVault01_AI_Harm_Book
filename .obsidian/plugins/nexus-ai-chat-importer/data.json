@@ -1,8 +1,8 @@
 {
   "settings": {
-    "conversationFolder": "99_Imported Chat Test",
-    "reportFolder": "00_Claude_Admin/Nexus Chat Imports",
-    "attachmentFolder": "00_Claude_Admin/Nexus Attachment Imports",
+    "conversationFolder": "03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests",
+    "reportFolder": "04_Resources/Imported_Attachments",
+    "attachmentFolder": "04_Resources/Imported_Attachments",
     "addDatePrefix": true,
     "dateFormat": "YYYY-MM-DD",
     "useCustomMessageTimestampFormat": false,
