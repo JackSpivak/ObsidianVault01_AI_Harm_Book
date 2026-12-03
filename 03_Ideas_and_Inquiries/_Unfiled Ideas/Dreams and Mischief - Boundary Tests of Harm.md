@@ -3,7 +3,7 @@ fileClass: Idea
 type: idea
 status: stub
 bookmark: draft
-kind: method
+kind: ontology
 kind_status: provisional
 canonical_id:
 territory: new

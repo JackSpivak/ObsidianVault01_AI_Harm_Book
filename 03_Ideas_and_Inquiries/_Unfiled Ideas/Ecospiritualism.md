@@ -3,7 +3,7 @@ fileClass: Idea
 type: idea
 status: seed
 bookmark: draft
-kind: ontology
+kind: core-compass
 kind_status: provisional
 canonical_id:
 territory: new
