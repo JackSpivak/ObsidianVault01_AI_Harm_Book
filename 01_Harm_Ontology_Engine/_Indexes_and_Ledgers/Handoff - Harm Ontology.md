@@ -24,7 +24,7 @@ latest_session: "[[2026-11-28 Harm Ontology Membership and Vocabulary Session]]"
 - **Nothing is adopted.** Variant B can't be adopted until the non-expert test passes.
 
 ## Current focus (2026-11-28): perspective vocabulary, membership and the category partition
-Session record: [[2026-11-28 Harm Ontology Membership and Vocabulary Session]]. Model: [[Harm Ontology v0.03.01 Draft Model]]. Design note: [[Design Note - Perspectives, Disciplines, Traditions and Agency (open)]]. Folder: `02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/`. Version spelling is **v0.03.01** (padded) throughout; the v3 series ("v3.1" in the ledger and skeleton) is a separate numbering.
+Session record: [[2026-11-28 Harm Ontology Membership and Vocabulary Session]]. Model: [[Harm Ontology v0.03.01 Draft Model]]. Design note: [[Design Note - Perspectives, Disciplines, Traditions and Agency (open)]]. Folder: `01_Harm_Ontology_Engine/v0.03.01/`. Version spelling is **v0.03.01** (padded) throughout; the v3 series ("v3.1" in the ledger and skeleton) is a separate numbering.
 
 **Logged 2026-11-28 ([[Decisions_Log]]):**
 - Object property names must show their direction. `PerspectiveType usesHarmCategory PerspectivalHarmCategory` is the perspective-to-category link. It replaces `usesCategory` and `hasCategory`.
@@ -66,7 +66,7 @@ Session record: [[2026-11-24 Harm Ontology Common Schema and DUL Alignment Sessi
 - **Ledger conventions:** unchanged (newest first; Complete and Rejected stay at the bottom).
 
 ## Current focus (2026-11-25, later): nonce tests and graph traversal
-Session record: [[2026-11-25 Nonce Test Session]]. Test records are in `02_Ideas Topics Concepts/Harm Ontology/ontology/tests/nonce/`.
+Session record: [[2026-11-25 Nonce Test Session]]. Test records are in `01_Harm_Ontology_Engine/v0.01.00/06_Testing_and_Stress_Tests/`.
 
 - **Question being tested:** does querying the ontology's relations (rdflib, fixed SPARQL) change what a model finds, compared with reading the file as text?
 - **Findings so far:** matches come mostly from definitions (initial test); the hierarchy changed one answer in one run (relational); structured prompt is more conservative but leaves core matches unchanged; property checks need value labels (NONCE B has 6 of 72 labelled, the baseline 72 of 72); narrative changes structured decisions (baseline against CONTROL C2).
@@ -176,7 +176,7 @@ Session note: [[2026-11-20 Harm Ontology Sample Review and Methodology]]. Concep
 
 ## Which files to use for the property-attachment question (added 2026-11-19)
 **There is no full v3 `.ttl`.** The design lives in [[Harm Ontology v3 - Draft Structure]] (a markdown outline, the source for each class's properties). For how instances get their properties in Protégé, work with **only** this file:
-- **Use:** `02_Ideas Topics Concepts/Harm Ontology/ontology/tests/editor_first_mini/ho-editor-mini.ttl` (an identical RDF/XML copy, `ho-editor-mini.owl`, is beside it; README there). It models only PerspectiveType and PerspectiveSpecification attributes; Assessment, CausalAssessment, Person, Agent and the other classes are stubs, so it is **incomplete on purpose** for this question.
+- **Use:** `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/03_Test_Corpus_and_Artifacts/editor_first_mini/ho-editor-mini.ttl` (an identical RDF/XML copy, `ho-editor-mini.owl`, is beside it; README there). It models only PerspectiveType and PerspectiveSpecification attributes; Assessment, CausalAssessment, Person, Agent and the other classes are stubs, so it is **incomplete on purpose** for this question.
 - **Superseded, do not use for this question:** `ontology/tests/three_layer_mini/` (four files plus catalog; the first mini example; judged "awful" by the author; no domains, ranges or groups).
 - **Not the schema:** `ontology/tests/toy_branch_ledger_A.ttl` and `…_B.ttl` are test data for the assessment-everywhere test (fictional; the `hoa:` attribute vocabulary, Procedure, Evidence and the status script are test-only).
 - **Not v3:** `ontology/Interdisciplinary Harm Ontology v1.ttl` and the root `Interdisciplinary Harm Ontology.ttl` (v1; do not edit; the root one awaits an archive decision).
@@ -207,7 +207,7 @@ Session note: [[2026-11-20 Harm Ontology Sample Review and Methodology]]. Concep
 
 ## Tooling
 - Conda environment `harm-ontology`: `~/anaconda3/envs/harm-ontology/python.exe -I …` (rdflib, pyshacl).
-- Scripts now live **in the vault** (so they reach GitHub) in `02_Ideas Topics Concepts/Harm Ontology/ontology/scripts/` (`toy_status.py`, `validate_ttl.py`, `inventory.py`, `inventory_v1_v2a.csv`, and `README.md.txt` with run commands). Test `.ttl` files go in `…/ontology/tests/`. The old `~/harm-ontology-scripts/` copy is a duplicate; edit the vault copy. Third-party `.ttl` downloads stay outside the vault.
+- Scripts now live **in the vault** (so they reach GitHub). v1 tooling (`validate_ttl.py`, `inventory.py`, `inventory_v1_v2a.csv`, `README.md.txt` with run commands) is in `01_Harm_Ontology_Engine/v0.01.00/05_Schema_and_Technical/`; the v3 builds and `toy_status.py` are in `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/_Scripts/`. Test `.ttl` files go in `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/03_Test_Corpus_and_Artifacts/`. The old `~/harm-ontology-scripts/` copy is a duplicate; edit the vault copy. Third-party `.ttl` downloads stay outside the vault.
 
 ## Sub-workstreams
 - **PerspectiveType consolidation (HO-II.d):** done 2026-11-17. Follow-ups: [[Handoff - Perspective Vocabulary and v3 Follow-ups]].

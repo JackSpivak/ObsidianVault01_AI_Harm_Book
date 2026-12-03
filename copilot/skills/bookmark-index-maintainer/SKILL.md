@@ -45,9 +45,9 @@ When creating this index for the first time, or recreating it from scratch, in a
 
 Every confirmed bookmark gets a page immediately — never left page-less, and never left as a placeholder whose content has to be invented later. The required content is already produced by the placement step itself: a bookmark can't legitimately be proposed without already being able to say why it's distinct and where it's headed, so writing the stub is recording that justification, not inventing new content on top of it.
 
-Stub structure: use the single idea template, `00_Claude_Admin/Templates/Idea.md` — there is no separate stub template. A new page starts at `status: seed`; the `stub` status was retired on 2026-12-01 (see `Decisions_Log.md`). Maturity lives in `status`, never in a different template or `type`. Fill in:
+Stub structure: use the single idea template, `00_Admin_and_Decisions/Templates/Idea.md` — there is no separate stub template. A new page starts at `status: seed`; the `stub` status was retired on 2026-12-01 (see `Decisions_Log.md`). Maturity lives in `status`, never in a different template or `type`. Fill in:
 
-- Frontmatter: `fileClass: Idea`, `type: idea`, `status: seed`, (allowed values for every field: `00_Claude_Admin/FileClasses/Idea.md`, the single source), `bookmark: <e.g. CG-002>`, `canonical_id: <unique slug>`, `territory: new | revisited`, plus `revisits: [[<page>]]` only if revisited.
+- Frontmatter: `fileClass: Idea`, `type: idea`, `status: seed`, (allowed values for every field: `00_Admin_and_Decisions/FileClasses/Idea.md`, the single source), `bookmark: <e.g. CG-002>`, `canonical_id: <unique slug>`, `territory: new | revisited`, plus `revisits: [[<page>]]` only if revisited.
 - **Why this is distinct** (1–2 sentences), **Anticipated direction**, **Conceptual territory** (new ground, or previously-entered territory approached differently — and how).
 - **Summary** and **Original wording**, as required by the note creation rules in `CLAUDE.md`: verbatim quotes, each with its own attribution, plus source and external references. If the exact wording can't be located, say so in the section rather than reconstructing it.
 - Leave the remaining sections empty; they fill in as the idea develops.

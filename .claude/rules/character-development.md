@@ -1,7 +1,7 @@
 # Character development rules
 
-How Claude creates and develops character notes in `04_Characters/`. Template:
-`00_Claude_Admin/Templates/Character.md`. Background: see the 2026-11-05 entries in
+How Claude creates and develops character notes in `02_Book_Development/Characters/`. Template:
+`00_Admin_and_Decisions/Templates/Character.md`. Background: see the 2026-11-05 entries in
 `00_Admin_and_Decisions/Decisions_Log.md`.
 
 ## Purpose of a character note
@@ -13,7 +13,7 @@ How Claude creates and develops character notes in `04_Characters/`. Template:
 1. Read the character's Fixed facts: profession, background, culture, geography, relationship to AI.
 2. Propose 2–4 real people with similar profiles and wait for the author to pick them.
 3. Run `/deep_person_research` on each one. Save the results as factual research notes in
-   `02_Ideas Topics Concepts/Research/`, and keep the skill's evidence labels.
+   `04_Resources/Research/`, and keep the skill's evidence labels.
 4. Add each note to the character's "Real-world reference profiles" table and to the
    `reference_profiles` frontmatter.
 5. Draft the inner-life sections (below), then let the author accept, change or reject items.

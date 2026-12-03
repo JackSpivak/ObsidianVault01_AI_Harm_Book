@@ -44,7 +44,7 @@ fields:
 
 # Braindump (fileClass)
 
-This is the **single source of allowed property values for braindump notes**. A braindump is a raw dictation or pasted text, kept in [[08_Resources/]] as a resource. The verbatim zone is never edited. Ideas, design ideas and core compass notes are harvested from it through the [[.claude/skills/idea-harvester/SKILL]].
+This is the **single source of allowed property values for braindump notes**. A braindump is a raw dictation or pasted text, kept in [[03_Ideas_and_Inquiries/Braindumps/]] as a resource. The verbatim zone is never edited. Ideas, design ideas and core compass notes are harvested from it through the [[copilot/skills/idea-harvester/SKILL]].
 
 - `type`: braindump
 - `status`: raw → classified → harvested

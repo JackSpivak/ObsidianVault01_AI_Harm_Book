@@ -5,7 +5,7 @@
 - Never fabricate sources, quotes, figures, case details, or links. If unsure, say so.
 - Distinguish: **fact** (sourced), **interpretation** (reasonable inference), **speculation** (for the book's purposes).
 - Prefer primary sources (papers, incident reports, court records, official statements) over commentary.
-- Save research as one note per source or topic in `02_Ideas Topics Concepts/Research/` using the Research template, and link it from the ideas/chapters it supports.
+- Save research as one note per source or topic in `04_Resources/Research/` using the Research template, and link it from the ideas/chapters it supports.
 
 ## Editing
 - Levels: say which level you're working at — developmental (structure/argument), line (sentences/flow), or copy (grammar/consistency).
