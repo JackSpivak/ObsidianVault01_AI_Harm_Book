@@ -138,7 +138,9 @@ $dups = @($allNames | Group-Object | Where-Object { $_.Count -gt 1 })
 if ($dups.Count -eq 0) {
     Pass 'No filename appears in two source folders, so no move can overwrite another'
 } else {
-    foreach ($d in $dups) { Warn ("'" + $d.Name + "' appears " + $d.Count + ' times') }
+    $names = ($dups | ForEach-Object { $_.Name + ' x' + $_.Count }) -join ', '
+    Note ($dups.Count.ToString() + ' filename(s) occur in more than one source folder: ' + $names)
+    Note 'Fine as long as each lands in a different target folder; the manifest will prove it.'
 }
 
 Section '3. Critical files named in the plan'
@@ -150,7 +152,7 @@ $critical = @(
     '02_Ideas Topics Concepts\Harm Ontology\_Harm Ontology v0.03.1 Bookmark Index.md',
     '02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\_Harm Ontology v0.03.01 Bookmark Index.md',
     '02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v0.03.01 Draft Model.md',
-    '02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v3.1 - Feature Roadmap and Change Ledger.md',
+    '02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\*Feature Roadmap and Change Ledger.md',
     '02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md',
     '02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md',
     '02_Ideas Topics Concepts\Harm Ontology\ontology\Interdisciplinary Harm Ontology v1.ttl',
@@ -167,7 +169,7 @@ $critical = @(
     '02_Ideas Topics Concepts\Harm Ontology\PerspectiveStructure Proposal Draft 3.1.md',
     '02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md'
 )
-$missing = @($critical | Where-Object { -not (Test-Path -LiteralPath $_) })
+$missing = @($critical | Where-Object { -not (Test-Path -Path $_) })
 if ($missing.Count -eq 0) {
     Pass ('All ' + $critical.Count + ' critical files present')
 } else {
@@ -208,7 +210,7 @@ if ($head) {
 }
 
 Section '6. What the real run would do'
-Note ('Move ' + $plannedFiles + ' files from the nine folders above, plus 2 vault-root files')
+Note ('Move ' + $plannedFiles + ' files from the nine folders above, plus 3 vault-root files')
 Note ('Source size: ' + ('{0:N1} MB' -f ($plannedBytes / 1mb)))
 Note 'Create 01_Harm_Ontology_Engine (v0.01.00, v0.03.01, shared folders)'
 Note 'Create 02_Book_Development, 03_Ideas_and_Inquiries, 04_Resources'

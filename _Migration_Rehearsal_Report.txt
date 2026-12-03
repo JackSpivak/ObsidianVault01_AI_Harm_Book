@@ -3,7 +3,7 @@
  Nothing is moved, renamed or edited.
 =============================================
  Vault: C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
- When:  2026-12-02 23:21:20
+ When:  2026-12-02 23:23:43
 
 -- 0. Vault root
 [PASS ] Recognised the vault root (.obsidian and CLAUDE.md found)
@@ -20,18 +20,18 @@
 [PASS ] Harm Ontology\Perspective Scopes                              9/9   files       38 KB  fp 494bd4f5ca59
 
 -- 2. Filename collisions
-[WARN ] 'README.md.txt' appears 3 times
+[INFO ] 1 filename(s) occur in more than one source folder: README.md.txt x3
+[INFO ] Fine as long as each lands in a different target folder; the manifest will prove it.
 
 -- 3. Critical files named in the plan
-[FAIL ] 22 of 23 critical files present
-[FAIL ] Missing: 02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v3.1 - Feature Roadmap and Change Ledger.md
+[PASS ] All 23 critical files present
 
 -- 4. Target folders (must not exist yet)
 [PASS ] None of the new tier folders exist yet, so nothing can collide
 
 -- 5. Git (the rollback point)
-[PASS ] Repository on main at 8b73b33
-[WARN ] 3 uncommitted change(s); the real run takes its own checkpoint commit first
+[PASS ] Repository on main at 314d5fe
+[WARN ] 2 uncommitted change(s); the real run takes its own checkpoint commit first
 
 -- 6. What the real run would do
 [INFO ] Move 99 files from the nine folders above, plus 2 vault-root files
@@ -43,4 +43,4 @@
 
 -- Result
 
-NOT READY - 2 failure(s), 2 warning(s). Nothing was moved.
+READY - 0 failures, 1 warning(s). Nothing was moved.
