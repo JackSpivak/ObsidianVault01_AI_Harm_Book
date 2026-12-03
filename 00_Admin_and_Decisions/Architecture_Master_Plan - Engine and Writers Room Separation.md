@@ -147,12 +147,12 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | `2026-11-14 Harm Ontology Redesign.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Ontology design ledger |
 | `2026-11-18 Harm Ontology v3 Toy Case Results.md` | `01_Harm_Ontology_Engine/v3.1_Current/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Completed test results |
 | `2026-11-20 Harm Ontology Sample Review and Methodology.md` | `01_Harm_Ontology_Engine/v3.1_Current/06_Testing_and_Stress_Tests/01_Test_Proposals_and_Plans/` | Test methodology/plan |
-| `2026-11-21 Harm Ontology Searchlight and Gap Session.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Gap-analysis session |
-| `2026-11-22 Harm Ontology Ledger and Assessment Session.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Session ledger |
-| `2026-11-24 Harm Ontology Common Schema and DUL Alignment Session.md` | `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/` | Schema/DUL work |
-| `2026-11-25 Nonce Test Session.md` | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Nonce test runlog |
+| `2026-11-21 Harm Ontology Searchlight and Gap Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
+| `2026-11-22 Harm Ontology Ledger and Assessment Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
+| `2026-11-24 Harm Ontology Common Schema and DUL Alignment Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
+| `2026-11-25 Nonce Test Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
 | `2026-11-27 Uncategorized Brain Dump Fragments.md` | `03_Ideas_and_Inquiries/Braindumps/` | Raw intake |
-| `2026-11-28 Harm Ontology Membership and Vocabulary Session.md` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | Vocabulary work |
+| `2026-11-28 Harm Ontology Membership and Vocabulary Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
 | `2026-11-29 Exploration of Care as Foundational Principle.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Sandbox exploration (book dev) |
 | `Handoff - Exploration of Care as Foundational Principle.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Travels with its subject |
 | `Handoff - Harm Ontology.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Engineering handoff (known path dependency) |
@@ -210,7 +210,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 
 ## Open Decisions (Sign-off Required Before Execution)
 
-- [ ] **Writers Room split (Table C):** approve per-file destinations, especially ontology handoffs/ledgers vs sandbox essays vs intake.
+- [x] **Writers Room split (Table C):** approved per-file destinations — keeping dated session notes centralized in `00_Admin_and_Decisions/Admin/Sessions/` per user convention, while moving core technical/ontology artifacts and sandbox essays to their respective semantic hemispheres.
 - [ ] **`02_Ideas Topics Concepts/` triage (Table B/D):** approve bucket rules and per-file placement for Harm Ontology v0.03.01 vs `v3.1_Current` vs `_Indexes_and_Ledgers/`, and for research/case-study folders.
 - [ ] **`Interdisciplinary Harm Ontology.ttl`:** stay at vault root (current tree) or move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/`?
 - [ ] **`99_Imported Chat Test/`:** archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.

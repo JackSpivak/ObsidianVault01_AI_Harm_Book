@@ -7,7 +7,7 @@ topic: "execute architecture master plan"
 model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":17663,"contextWindow":1048576,"updatedAt":1796266148008}'
+usage: '{"usedTokens":21125,"contextWindow":1048576,"updatedAt":1796270985838}'
 ---
 
 **user**: read  handoff - Architecture Master Plan
@@ -67,6 +67,12 @@ Shall I go ahead and edit the master plan to keep all session and conversation n
 **user**: yes
 [Timestamp: 2026/12/02 19:50:03]
 
-**ai**: 
-<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md"]} -->
+**ai**: I have updated **Table C** in the Architecture Master Plan (`[[Architecture_Master_Plan - Engine and Writers Room Separation]]`) to reflect your convention. 
+
+Specifically:
+- All dated session notes and conversation logs (e.g., `2026-11-21 Harm Ontology Searchlight and Gap Session.md`, `2026-11-22 ... Session.md`, `2026-11-24 ... Session.md`, `2026-11-25 ... Session.md`, `2026-11-28 ... Session.md`) are now designated to move to **`00_Admin_and_Decisions/Admin/Sessions/`**.
+- True engineering artifacts (such as formal redesign ledgers, test results, and test plans) still move to their respective versioned folders in the ontology engine.
+- Exploratory essays and book-chapter prose remain in `02_Book_Development/The_Writers_Room/Exploratory_Essays/`.
+- The Open Decision for Table C has been marked as resolved accordingly.
+<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md"]} -->
 [Timestamp: 2026/12/02 19:50:03]
