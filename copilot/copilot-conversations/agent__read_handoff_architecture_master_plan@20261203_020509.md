@@ -7,7 +7,7 @@ topic: "execute remainder architectural master plan"
 model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":36041,"contextWindow":1000000,"updatedAt":1796289619099}'
+usage: '{"usedTokens":41816,"contextWindow":1000000,"updatedAt":1796290324980}'
 ---
 
 **user**: read handoff architecture master plan
@@ -164,3 +164,70 @@ Option B fits your instinct and gives the BK-* notes a natural home. Its cost is
 Which do you want, A or B? If B, I'll update the plan and handoff before writing any manifest.
 <!-- copilot-message {"tools":["grep (search): 00_Admin_and_Decisions","obsidian-copilot_miyo_search (other)"]} -->
 [Timestamp: 2026/12/03 02:20:07]
+
+**user**: ok.  definitely the clean capture point for raw ideas and braindumps etc at the root.
+however, it makes sense to keep ontology ideaa with ontology and book ideas with book
+so
+02_ Book Development/Book Ideas
+01_ Harm_Ontology_Engine/Ontology Ideas
+lets do that first so that it is clean.
+then all of the ideas that are currently in 02_ ideas topics concepts/Book Development should go into 02_ Book Development/Book Ideas except two for now
+BK-010 Council Roster Expansion
+BK-011 Council Dialog Mechanics
+Harm Ontology Bookmark Index
+can all three go in 01_ Harm_Ontology_Engine/Ontology Ideas
+[Timestamp: 2026/12/03 02:30:19]
+
+**ai**: I created both folders, and nothing has moved yet:
+- `02_Book_Development/Book Ideas/`
+- `01_Harm_Ontology_Engine/Ontology Ideas/`
+
+I used your names with spaces, like `Unfiled Ideas`. I read "02_ Book Development" as `02_Book_Development`.
+
+The move itself needs your sign-off first. The handoff says no move starts before its manifest is shown and approved, and Obsidian has to be closed. Here is what I found for it.
+
+**Book Development folder (22 files):**
+
+| Files | Destination |
+|---|---|
+| BK-000 (root), BK-001 to BK-009, BK-012 to BK-019, plus `_Book Development Bookmark Index.md` (19 files in all, counting the index) | `02_Book_Development/Book Ideas/` |
+| BK-010 Council Roster Expansion | `01_Harm_Ontology_Engine/Ontology Ideas/` |
+| BK-011 Council Dialogue Mechanics - Question-Led Councils | `01_Harm_Ontology_Engine/Ontology Ideas/` |
+
+That leaves 20 files. The folder holds 22 items, and the other two are the BK-010 and BK-011 files counted above. So the rows are 20 to Book Ideas (including BK-000 and the index) and 2 to Ontology Ideas. I haven't sent the index anywhere separate, because it describes the book-idea notes and so goes with them.
+
+**Harm Ontology Bookmark Index:** it's already at `01_Harm_Ontology_Engine/_Harm Ontology Bookmark Index.md`, because pass 1 moved it. Do you want it moved into `Ontology Ideas/`, or left where it is at the engine root? Its Releases line points to the release indexes, so it reads more like an engine-level index. I'd leave it, but that's your call.
+
+**Open points:**
+- The BK notes are wikilinked, so moving them should be safe. I'd still check for path-based references (for example in `.claude/` and `CLAUDE.md`) and patch them as in pass 2.
+- BK-010 and BK-011 are council notes, and I'm assuming that's why you want them on the ontology side. They will carry `fileClass: Idea` with them, which is fine.
+
+Say yes to the 20/2 split and tell me about the index. I'll then write the manifest rows for you to review and build the pass 3 launcher.
+<!-- copilot-message {"tools":["cd \"ObsidianVault01_AI_Harm_Book\"; Get-ChildItem \"02_Ideas Topics Concepts\\Book Development\" | % Name; \"---\"; Get-ChildItem -Recurse -File -Filter \"*Harm Ontology Bookmark Index*\" -ErrorAction SilentlyContinue | ? { $_.FullName -notmatch '\\\\\\.git\\\\|\\\\\\.trash\\\\' } | % { $_.FullName.Substring((Get-Location).Path.Length+1) }; \"---\"; Test-Path \"02_Book_Development\"; Test-Path \"01_Harm_Ontology_Engine\"; Get-ChildItem \"01_Harm_Ontology_Engine\" -Directory | % Name; Get-ChildItem \"02_Book_Development\" -Directory | % Name; git status --short | Select -First 5 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; New-Item -ItemType Directory -Force \"02_Book_Development\\Book Ideas\",\"01_Harm_Ontology_Engine\\Ontology Ideas\" | % FullName (execute)"]} -->
+[Timestamp: 2026/12/03 02:30:19]
+
+**user**: yes to 20/2 split
+[Timestamp: 2026/12/03 02:31:47]
+
+**ai**: I've written the manifest as `_Migration_Manifest_Pass3a.csv` in the vault root. Its status is **Proposed**, and nothing has moved. It has 22 rows, so my earlier "20/2" was a miscount. The folder holds 22 files, and the split is:
+
+- **20 files to `02_Book_Development/Book Ideas/`:** BK-000 to BK-009, BK-012 to BK-019, and `_Book Development Bookmark Index.md`.
+- **2 files to `01_Harm_Ontology_Engine/Ontology Ideas/`:** BK-010 Council Roster Expansion and BK-011 Council Dialogue Mechanics.
+
+The full row list is above. The Harm Ontology Bookmark Index is not in the manifest. It's already in the engine root, so I'm leaving it there unless you say otherwise.
+
+Before I build the launcher, I need three things from you:
+1. Is the manifest approved? The handoff rule is that nothing moves until you've seen the rows and approved them.
+2. May I follow the pass-2 pattern? That means a `RUN - Vault Migration Pass 3a.cmd` and `.ps1` that close Obsidian, checkpoint, move, patch references, verify, commit and log. It would be rehearsed on a copy of the vault first.
+3. Can I move these 22 files before the rest of pass 3? I'd treat this as a small first step (3a). `Unfiled Ideas` and the other groups would follow as 3b.
+
+Once you approve, I'll scan for path-based references to the old `Book Development/` folder (`.claude/`, `CLAUDE.md`, indexes) so the patch list is ready for the rehearsal.
+<!-- copilot-message {"tools":["cd \"ObsidianVault01_AI_Harm_Book\"; Get-ChildItem -Force -File | % Name; \"---\"; Get-Content \"_Migration_Manifest_Pass2.csv\" -TotalCount 4; \"---\"; Get-Content \"RUN - Vault Migration Pass 2.cmd\" -TotalCount 30 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $src=\"02_Ideas Topics Concepts\\Book Development\"; $rows=Get-ChildItem $src -File | % { $d= if($_.Name -like 'BK-010*' -or $_.Name -like 'BK-011*'){'01_Harm_Ontology_Engine\\Ontology Ideas'}else{'02_Book_Development\\Book Ideas'}; [pscustomobject]@{Source=\"$src\\$($_.Name)\";SizeBytes=$_.Length;Action='Move';Destination=$d;NewName='';Status='Proposed';Note=''} }; $rows | Export-Csv \"_Migration_Manifest_Pass3a.csv\" -NoTypeInformation -Encoding UTF8; $rows | % { \"$($_.Destination.Split('\\')[-1].PadRight(14)) <- $($_.Source.Split('\\')[-1])\" }; \"count: $($rows.Count)\" (execute)"]} -->
+[Timestamp: 2026/12/03 02:31:47]
+
+**user**: yes
+[Timestamp: 2026/12/03 02:32:23]
+
+**ai**: 
+<!-- copilot-message {"tools":["cd \"ObsidianVault01_AI_Harm_Book\"; Get-Content \"RUN - Vault Migration Pass 2.ps1\" -Raw; \"=====REFS\"; git grep -n -I -F \"Book Development\" -- . \":!copilot/copilot-conversations\" \":!_Migration*\" \":!_Build*\" \":!RUN*\" \":!00_Admin_and_Decisions/Architecture_Master_Plan*\" | Select-String -NotMatch \"02_Book_Development\" | Select -First 60 (execute)","grep (search): .","grep (search): .claude","grep (search): 00_Claude_Admin/_Master Bookmark Index.md"]} -->
+[Timestamp: 2026/12/03 02:32:23]
