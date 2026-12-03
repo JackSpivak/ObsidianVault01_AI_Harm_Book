@@ -8,18 +8,18 @@ tags: [admin, vault-architecture, migration]
 aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 ---
 
-# Vault Architecture Migration: Separating Ontology Engine from Writer's Room
+# Vault Architecture Migration: Separating Ontology Engine from Book Development and Sandbox
 
 ## High-Level Intent
-- **Separation of Concerns:** Separate the rigorous, formal engineering of the Interdisciplinary Harm Ontology (the "Engine") from the narrative, creative, and structured development of the book and its worldbuilding (the "Writer's Room").
-- **Co-evolution:** Keep both hemispheres in a single Obsidian vault so they continuously inform each other (ontology informs the narrative scenarios; narrative cases test the ontology).
+- **Separation of Concerns:** Separate the rigorous, formal engineering of the Interdisciplinary Harm Ontology (the "Engine") from structured book work (outlines, chapters, characters, chronology) and creative writing exercises (the Sandbox).
+- **Co-evolution:** Keep all hemispheres in a single Obsidian vault so they continuously inform each other (ontology informs narrative scenarios; narrative cases test the ontology).
 - **Time-Versioned Ontology Releases:** Structure the ontology branch to support immutable version snapshots (`v0.03.01`, `v3.1`, etc.) so historical models and schema-vocabulary layers remain intact and referenceable.
 
 ## What This Will Enable
 1. **Frictionless Engineering:** A dedicated zone (`01_Harm_Ontology_Engine/`) for TTL files, SHACL shapes, SKOS catalogs (`hovoc:`), and formal decisions without cluttering prose.
-2. **Robust Worldbuilding & Story Development:** A rich, dedicated zone (`02_The_Writers_Room/`) containing deep structures for characters, timelines, chapter outlines, world development, and case studies.
-3. **Structured Intake:** A clean, central capture point (`03_Ideas_and_Inquiries/`) for raw braindumps and inquiries that graduate into their proper permanent homes via the bookmark/fileclass pipeline.
-4. **Clean Release Snapshots:** The ability to cut monolithic, unified release packages for the ontology at each milestone version.
+2. **Creative Sandbox:** A dedicated space (`02_The_Writers_Room/`) for exploratory prose samples, writing exercises, and narrative fragments that aren't yet formal manuscript chapters.
+3. **Structured Manuscript Production:** A dedicated space (`03_Book_Development/`) housing all official outlines, chapters, characters, worldbuilding, chronology, and case studies.
+4. **Structured Intake & Resources:** A clean capture point (`04_Ideas_and_Inquiries/`) for raw braindumps, and `05_Resources/` for external reference material.
 
 ---
 
@@ -42,20 +42,22 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   📂 v3.1_Current/                      <— (Active Development Version mirroring the layers above)
 │   └── _Harm Ontology Bookmark Index.md
 │
-📂 02_The_Writers_Room/
-│   📂 Book_Structure_and_Outlines/       <— (Root pages, chapter mappings, pitch docs)
-│   📂 Chapters/                          <— (Technical and popularized chapters)
-│   📂 Worldbuilding_and_Chronology/      <— (Timelines, lore, setting notes)
-│   📂 Characters/                        <— (Character profiles, development arcs, actor sheets)
-│   📂 Case_Studies_and_Scenarios/        <— (Airlines, nuclear safety, AI governance toy cases)
-│   └── Handoffs_and_Ledgers/             <— (Session handoffs, change ledgers, roadmaps)
+📂 02_The_Writers_Room/                   <— (Creative sandbox: writing exercises, prose fragments, exploratory drafts)
 │
-📂 03_Ideas_and_Inquiries/
+📂 03_Book_Development/
+│   📂 Outlines_and_Structure/        <— (Root pages, chapter mappings, pitch docs)
+│   📂 Chapters/                      <— (Official technical and popularized book chapters)
+│   📂 Characters/                    <— (Character profiles, actor sheets, development arcs)
+│   📂 Worldbuilding/                 <— (World settings, lore, systems context)
+│   📂 Chronology_and_Timelines/      <— (Historical timelines, event sequencing)
+│   └── Case_Studies_and_Scenarios/    <— (Airlines, nuclear safety, AI governance toy cases)
+│
+📂 04_Ideas_and_Inquiries/
 │   📂 Braindumps/                        <— (Raw dictations & unrefined voice notes)
 │   📂 Inquiries/                         <— (Bookmarked conversation branch points)
 │   └── Unfiled_Ideas/                    <— (Harvested seeds waiting for graduation)
 │
-📂 04_Resources/                          <— (External PDFs, EPUBs, reference material)
+📂 05_Resources/                          <— (External PDFs, EPUBs, reference material)
 │
 📂 copilot/                               <— (SYSTEM MANAGED — DO NOT MOVE OR MODIFY)
 │   ├── 📂 projects/                      <— (Copilot projects workspace)
@@ -77,7 +79,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 ## Migration Principle & Best Practice Rule
 > **"Content Moves, Systems Stay."**
 > 
-> * **Rule 1 (User & Author Content):** All markdown notes, TTL schemas, resources, and human-authored artifacts are migrated into the new semantic hemispheres (`01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Ideas_and_Inquiries`, `04_Resources`).
+> * **Rule 1 (User & Author Content):** All markdown notes, TTL schemas, resources, and human-authored artifacts are migrated into the new semantic hemispheres (`01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Book_Development`, `04_Ideas_and_Inquiries`, `05_Resources`).
 > * **Rule 2 (System, Plugin & AI Folders):** All system-managed, plugin-managed, and AI tool directories (`.obsidian/`, `.claude/`, `copilot/`) remain **strictly untouched** at the vault root. Their internal paths and files are managed exclusively by their respective host applications and must never be manually relocated or restructured.
 
 ---
@@ -96,14 +98,14 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 
 ### Phase 2: Updating System Files, Hooks, and Agent Skills
 - Update `CLAUDE.md` to reflect root structures and new paths.
-- Update `.claude/` rules/hooks (e.g., `unfiled-check.ps1`) to point to `03_Ideas_and_Inquiries/`.
+- Update `.claude/` rules/hooks (e.g., `unfiled-check.ps1`) to point to `04_Ideas_and_Inquiries/`.
 - Inspect and update Copilot custom skills for path consistency.
 
 ### Phase 3: Scaffolding the New Top-Level Topography
-- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Ideas_and_Inquiries`, `04_Resources`).
+- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Book_Development`, `04_Ideas_and_Inquiries`, `05_Resources`).
 
 ### Phase 4: Migrating Content Files (Obsidian-Managed Moves)
-- Relocate admin templates, ontology version branches, writer's room structures (characters, chronology, worldbuilding, chapters), and intake folders. Let Obsidian automatically update incoming/outgoing wikilinks.
+- Relocate admin templates, ontology version branches, book development files (characters, chronology, worldbuilding, chapters), sandbox notes, and intake folders. Let Obsidian automatically update incoming/outgoing wikilinks.
 
 ### Phase 5: Post-Flight Verification
 - Run post-migration grep audit to assert zero stale path strings remain.
