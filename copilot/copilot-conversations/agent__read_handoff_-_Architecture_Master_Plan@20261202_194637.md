@@ -7,7 +7,7 @@ topic: "execute architecture master plan"
 model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":241459,"contextWindow":1000000,"updatedAt":1796288469051}'
+usage: '{"usedTokens":249667,"contextWindow":1000000,"updatedAt":1796288648013}'
 lastAccessedAt: 1796288547400
 ---
 
@@ -1302,6 +1302,15 @@ I haven't moved anything. The pass-3 manifest for `Unfiled Ideas` isn't written 
 **user**: starting new chat. update handoff- architecture master plan (use actual name)
 [Timestamp: 2026/12/03 02:03:24]
 
-**ai**: The handoff is stale in several places: it still shows the 122-row manifest as "awaiting approval" when it was approved, it omits pass 2 and the Peace deletion, and its Next step is out of date. I'll rewrite the Status, Decided, Pending and Next step sections to match the current state, and keep the Cautions and Read first sections (updated for the real plan name).Updated and written. I'll commit it so the next chat starts from a clean state.
+**ai**: The handoff is stale in several places: it still shows the 122-row manifest as "awaiting approval" when it was approved, it omits pass 2 and the Peace deletion, and its Next step is out of date. I'll rewrite the Status, Decided, Pending and Next step sections to match the current state, and keep the Cautions and Read first sections (updated for the real plan name).Updated and written. I'll commit it so the next chat starts from a clean state.The handoff is updated and committed as `93fced8`. The next chat can attach `Handoff - Architecture Master Plan.md` and start from the current state.
+
+What it now says:
+
+- **Done:** pass 1 (engine and Writer's Room, commit `0e0c67a`) and pass 2 (book-development folders, commit `f5300eb`), plus the empty Chapters, Worldbuilding and Chronology folders.
+- **Not started:** pass 3, the ideas folders. The manifest isn't written yet.
+- **Decided:** Unfiled Ideas lives under `03_Ideas_and_Inquiries/` without the underscore; Peace stays deleted; 99 Imported Chat Test is kept.
+- **Open:** the Table B review groups, where Book Development ideas belong, `08_Resources`, `00_Claude_Admin`, and the `00_Methods` and `00_Design_Notes` checkboxes.
+
+I also corrected one thing the old handoff had wrong. It still described the Book Development notes as going to `Outlines_and_Structure/`, which I flagged earlier as a mistake, so the handoff now warns against that move.
 <!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","git log --oneline -12 (execute)","write (edit): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","git add -A 2\u003e&1 | Out-Null git commit -q -m \"update handoff: passes 1 and 2 done, pass 3 pending, decisions recorded\" 2\u003e&1 | Out-Null \"exit: $LASTEXITCODE HEAD: $(git rev-parse --short HEAD)\" git status --short (execute)"]} -->
 [Timestamp: 2026/12/03 02:03:24]
