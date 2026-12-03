@@ -35,7 +35,7 @@ fields:
 
 # Method (fileClass)
 
-This is the **single source of allowed property values for method notes**. A method is a repeatable procedure: it states steps, inputs, outputs and pass criteria. It lives in `01_Harm_Ontology_Engine/_Methods/` and is not an idea, a session or a result.
+This is the **single source of allowed property values for method notes**. A method is a repeatable procedure: it states steps, inputs, outputs and pass criteria. It lives in `00_Methods/` at the vault root, outside every release and outside both hemispheres, and is not an idea, a session or a result.
 
 - `type`: method. A method never takes `type: idea`, `type: inquiry` or `type: design-idea`.
 - `status`: draft → tested → adopted → superseded
@@ -48,7 +48,7 @@ This is the **single source of allowed property values for method notes**. A met
 
 Rules:
 - The reverse direction is not stored. A method note has no `used_in` field; sessions and results link to the method, and backlinks carry the rest.
-- A method note has no `bookmark` and no folder-derived properties: its location is `_Methods/`, and filing is not part of its lifecycle.
+- A method note has no `bookmark` and no folder-derived properties: its location is `00_Methods/`, and filing is not part of its lifecycle.
 - A method note is not a record of one run. The run goes in a session note (or result note), which pins `method: [[<method note>]]` and `method_version:`.
 
 To add or rename a field, edit it here (or through Metadata Menu's fileClass view).

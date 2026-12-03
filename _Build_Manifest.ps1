@@ -137,7 +137,7 @@ function Map-V3Folder {
         return
     }
     if ($name -like 'Harm Categories Causal Chain Methodology*') {
-        Add-Row $path 'Move' "$v3\00_Methods\Causal_Chain_Methodology" '' 'Approved' 'Method notes; index status stays Scratch'
+        Add-Row $path 'Move' '00_Methods\Causal_Chain_Methodology' '' 'Approved' 'Method notes; index status stays Scratch'
         return
     }
     if ($name -like '*.bak') {
@@ -273,7 +273,7 @@ if (Test-Path -LiteralPath $wr) {
 # --- vault root files -----------------------------------------------------
 Add-Row 'Interdisciplinary Harm Ontology.ttl' 'Move+Rename' "$v1\05_Schema_and_Technical\_Pre_Repair" 'Interdisciplinary Harm Ontology v1.0 (original prefixes).ttl' 'Approved' '2026-11-14 pre-repair original; never loaded'
 Add-Row 'Interdisciplinary_Harm_Ontology_Compendium.md' 'Move' "$v1\01_Core_Model" '' 'Approved' 'Readable compendium of the v1 model'
-Add-Row 'Process Working with AI LLM - Problems and Fixes.md' 'Move' "$v3\00_Methods" '' 'Proposed' 'Procedure, not admin; seed-list item'
+Add-Row 'Process Working with AI LLM - Problems and Fixes.md' 'Move' '00_Methods' '' 'Proposed' 'Procedure, not admin; seed-list item'
 Add-Row 'Claude_philosophers.md' 'Move' '04_Resources' '' 'Proposed' 'Reference material'
 Add-Row 'Welcome.md' 'Move' '00_Admin_and_Decisions\Admin' '' 'Pending' 'Decision not taken'
 Add-Row 'agent__new_junk_conversation_test_bookmarking[[agent__new_junk_conversation_test_bookmarking@20261109_143045.md' 'Delete' '' '' 'Pending' 'Junk import; confirm deletion'

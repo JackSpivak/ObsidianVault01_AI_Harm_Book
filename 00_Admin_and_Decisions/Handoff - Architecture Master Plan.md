@@ -26,6 +26,7 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 ## Where we are
 - Target tree: four content tiers plus untouched system roots.
   - `00_Admin_and_Decisions/`
+  - `00_Methods/` — version-agnostic method library, outside every release.
   - `01_Harm_Ontology_Engine/` — `v0.01.00/` (frozen v1.0 archive) and `v0.03.01/` (active line), plus engine-level `_Indexes_and_Ledgers/`.
   - `02_Book_Development/` — `Outlines_and_Structure/` (incl. `Core_Compass/`), `Chapters/`, `Characters/`, `Worldbuilding/`, `Chronology_and_Timelines/`, `Case_Studies_and_Scenarios/`, `The_Writers_Room/`.
   - `03_Ideas_and_Inquiries/` — `Braindumps/`, `Inquiries/`, and `Unfiled Ideas/` (no underscore).
@@ -39,7 +40,7 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 
 ## Decided (2026-12-02 and 2026-12-03)
 - **Session notes stay centralized** in `00_Admin_and_Decisions/Admin/Sessions/`. Only artifacts move to semantic folders. Logged in [[Decisions_Log]].
-- **`00_Methods/`** is created under `v0.03.01/`; method, run and result are kept apart.
+- **`00_Methods/`** lives at the vault root, beside `00_Admin_and_Decisions/` and outside `v0.03.01/` (amended 2026-12-03: the library serves both hemispheres). Method, run and result are kept apart; the five existing method files moved there from `v0.03.01/00_Methods/`.
 - **`v0.01.00/` is a frozen archive** of the v1.0 line, including the nonce suite.
 - **Version reconciliation:** one active line `v0.03.01/`; `v3.1` retired as a branch. PerspectiveStructure `(original)` and `(revised)` coexist. Old names survive as aliases.
 - **Bookmark indices follow the folder they describe**; no redirect-only stubs. The master index stays in admin.
@@ -53,7 +54,7 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 - **Book Development (22 BK-* notes):** all are `fileClass: Idea`, status stub/seed. Table B's High rating (→ `Outlines_and_Structure/`) is **wrong for this content**: they are idea notes, not outline. A destination for book-development ideas has not been chosen. Do not move them to `Outlines_and_Structure/`.
 - **`08_Resources/`** placement, and its 16 citing notes in `_Unfiled Ideas/`.
 - **`00_Claude_Admin/`** placement (holds Decisions_Log and FileClasses; touches more than the book side).
-- **`00_Methods/` seed list** and **`00_Design_Notes/`** folder confirmation (both unticked in Open Decisions).
+- **`00_Methods/` seed list** (the `HO-002` / `HO-002.a` extraction and the council seating procedure) and **`00_Design_Notes/`** folder confirmation (both unticked in Open Decisions).
 - **Layer placement** inside `01_Core_Model` / `02_Judging_Layer` / `03_Perspectives_and_Catalogs` — deferred to post-move review.
 - **Remaining root files:** `Welcome.md` (pending), `Claude_philosophers.md` (proposed), and the junk agent import (pending delete).
 - **Index follow-ups:** extend the topic index's Releases line to a `v0.01.00` iteration index once it is written; update `_Master Bookmark Index.md` paths (Phase 5).
