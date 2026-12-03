@@ -3,8 +3,8 @@
  Press Ctrl+C in the next 10 seconds to stop.
 =============================================
  Vault:  C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
- Mode:   DRY RUN
- When:   2026-12-03 02:33:54
+ Mode:   REAL
+ When:   2026-12-03 02:35:34
 
 == 1. Preflight (nothing has been touched yet)
 [OK   ] Recognised the vault root
@@ -14,5 +14,56 @@
 [OK   ] No destination file exists yet
 [OK   ] Source folder holds exactly 22 files, all in the manifest
 [OK   ] All 1 patches findable and unambiguous
+[OK   ] Git repository at 7d5ca82 on main
+[INFO ] Obsidian is running (5 processes); it will be closed
 
-== Dry run complete
+== 2. Closing Obsidian
+[OK   ] Obsidian fully closed: zero processes
+
+== 3. Checkpoint commit
+[OK   ] Checkpoint 24798759 recorded
+[INFO ] Rollback: git reset --hard 24798759f8f168db58a3337741f6e2afa81951ce
+
+== 4. Scaffolding destinations
+[OK   ] 2 destination folders present (0 created)
+
+== 5. Moving files
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-000 Book Development Root.md  ->  02_Book_Development\Book Ideas\BK-000 Book Development Root.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-001 Individuated Worlds Disappear Chapter by Chapter.md  ->  02_Book_Development\Book Ideas\BK-001 Individuated Worlds Disappear Chapter by Chapter.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-002.a Epilogue - Harm Ends When Only an Omnipotent AI Holds Value.md  ->  02_Book_Development\Book Ideas\BK-002.a Epilogue - Harm Ends When Only an Omnipotent AI Holds Value.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-002.b Epilogue - Cosmic Dispersal and Merger into the Whole.md  ->  02_Book_Development\Book Ideas\BK-002.b Epilogue - Cosmic Dispersal and Merger into the Whole.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-003 Authorship, Voice and Style Guide.md  ->  02_Book_Development\Book Ideas\BK-003 Authorship, Voice and Style Guide.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-004 Stakes of the Inquiry.md  ->  02_Book_Development\Book Ideas\BK-004 Stakes of the Inquiry.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-005 Situating the Conversation - Where This Inquiry Lives.md  ->  02_Book_Development\Book Ideas\BK-005 Situating the Conversation - Where This Inquiry Lives.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-006 Communication Ladder - Elevator Pitch, Crowdfunding Pitch and Wisdom Pyramid.md  ->  02_Book_Development\Book Ideas\BK-006 Communication Ladder - Elevator Pitch, Crowdfunding Pitch and Wisdom Pyramid.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-007 Parables as Teaching Form - Farmers and Native American Stories.md  ->  02_Book_Development\Book Ideas\BK-007 Parables as Teaching Form - Farmers and Native American Stories.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-008 What Does Love Intend - Council of Love.md  ->  02_Book_Development\Book Ideas\BK-008 What Does Love Intend - Council of Love.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-009 Urgency, Priorities and Who Cares.md  ->  02_Book_Development\Book Ideas\BK-009 Urgency, Priorities and Who Cares.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-010 Council Roster Expansion.md  ->  01_Harm_Ontology_Engine\Ontology Ideas\BK-010 Council Roster Expansion.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-011 Council Dialogue Mechanics - Question-Led Councils.md  ->  01_Harm_Ontology_Engine\Ontology Ideas\BK-011 Council Dialogue Mechanics - Question-Led Councils.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-012 Questions Over Answers and the Book as Prompt.md  ->  02_Book_Development\Book Ideas\BK-012 Questions Over Answers and the Book as Prompt.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-013 Cross-Model Questioning - AI Asks AI the Important Questions.md  ->  02_Book_Development\Book Ideas\BK-013 Cross-Model Questioning - AI Asks AI the Important Questions.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-014 Human-AI Complementary Strengths.md  ->  02_Book_Development\Book Ideas\BK-014 Human-AI Complementary Strengths.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-015 Wisdom Pyramid - Levels and Their Competency Questions.md  ->  02_Book_Development\Book Ideas\BK-015 Wisdom Pyramid - Levels and Their Competency Questions.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-016 Working Title and Subtitle.md  ->  02_Book_Development\Book Ideas\BK-016 Working Title and Subtitle.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line.md  ->  02_Book_Development\Book Ideas\BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-018 Context Limits - What AI Is Never Given.md  ->  02_Book_Development\Book Ideas\BK-018 Context Limits - What AI Is Never Given.md
+  MOVE  02_Ideas Topics Concepts\Book Development\BK-019 Would Should Could - Three Modal Lenses.md  ->  02_Book_Development\Book Ideas\BK-019 Would Should Could - Three Modal Lenses.md
+  MOVE  02_Ideas Topics Concepts\Book Development\_Book Development Bookmark Index.md  ->  02_Book_Development\Book Ideas\_Book Development Bookmark Index.md
+[OK   ] 22 files moved, 0.07 MB
+
+== 6. Patching in-place references
+  PATCH 00_Claude_Admin\_Master Bookmark Index.md  (master index: where BK pages live)
+[OK   ] 1 of 1 in-place files patched
+
+== 7. Removing the empty source folder
+[OK   ] Removed 02_Ideas Topics Concepts\Book Development
+
+== 8. Verification
+[OK   ] All 22 moves verified; no source left behind
+
+== 9. Commit and log
+[OK   ] Committed as 91aaf0b
+
+Checkpoint: 24798759f8f168db58a3337741f6e2afa81951ce
+MIGRATED - 0 failures. 22 moved, 1 patched.
