@@ -16,7 +16,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 - **Time-Versioned Ontology Releases:** Structure the ontology branch to support immutable version snapshots (`v0.03.01`, `v3.1`, etc.) so historical models and schema-vocabulary layers remain intact and referenceable.
 
 ## What This Will Enable
-1. **Frictionless Engineering:** A dedicated zone (`01_Harm_Ontology_Engine/`) for TTL files, SHACL shapes, SKOS catalogs (`hovoc:`), and formal decisions without cluttering prose.
+1. **Frictionless Engineering:** A dedicated zone (`01_Harm_Ontology_Engine/`) for TTL files, SHACL shapes, SKOS catalogs (`hovoc:`), formal decisions, and structured ontology testing laboratories.
 2. **Creative Sandbox:** A dedicated space (`02_The_Writers_Room/`) for exploratory prose samples, writing exercises, and narrative fragments that aren't yet formal manuscript chapters.
 3. **Structured Manuscript Production:** A dedicated space (`03_Book_Development/`) housing all official outlines, chapters, characters, worldbuilding, chronology, and case studies.
 4. **Structured Intake & Resources:** A clean capture point (`04_Ideas_and_Inquiries/`) for raw braindumps, and `05_Resources/` for external reference material.
@@ -38,7 +38,11 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   │   ├── 📂 02_Judging_Layer/          <— (Assessments, HarmDeterminations, Horizons, Standards)
 │   │   ├── 📂 03_Perspectives_and_Catalogs/<— (PerspectiveTypes, Council Schemes, hovoc: Vocabularies)
 │   │   ├── 📂 04_Remedies_and_Procedures/  <— (AssessmentProcedure, Remedies, Enforcement, Obligations)
-│   │   └── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, Migration plans)
+│   │   ├── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, Migration plans)
+│   │   └── 📂 06_Testing_and_Stress_Tests/ <— (Ontology testing laboratory)
+│   │       ├── 📂 01_Test_Proposals_and_Plans/     <— (Planned test suites, competency questions)
+│   │       ├── 📂 02_Test_Results_and_Runlogs/     <— (Completed test runs, nonce results, gap analyses)
+│   │       └── 📂 03_Test_Corpus_and_Artifacts/    <— (Poems, news articles, historical accounts, post-mortem cases)
 │   📂 v3.1_Current/                      <— (Active Development Version mirroring the layers above)
 │   └── _Harm Ontology Bookmark Index.md
 │
