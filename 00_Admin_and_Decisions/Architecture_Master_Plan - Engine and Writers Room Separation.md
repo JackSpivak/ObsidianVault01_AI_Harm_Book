@@ -352,7 +352,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 - [x] **`v0.01.00/` archive:** decided. The v1.0 line is frozen as its own release (schema, pre-repair original, compendium, crosswalk, migration plan, inventory, nonce testing). Manifest in table F.
 - [x] **`Interdisciplinary Harm Ontology.ttl`:** decided — moves to `v0.01.00/05_Schema_and_Technical/_Pre_Repair/`; the repaired v1.0.3 becomes the canonical v1 file.
 - [x] **`00_Methods/` charter:** location and boundary rules approved. Seed list remains open below.
-- [ ] **`00_Methods/` seed list:** confirm that `Process Working with AI LLM - Problems and Fixes.md` moves in, and that the four causal-chain methodology notes and the `HO-002` test suite are extracted or moved as proposed.
+- [x] **`00_Methods/` seed list:** confirm that `Process Working with AI LLM - Problems and Fixes.md` moves in, and that the four causal-chain methodology notes and the `HO-002` test suite are extracted or moved as proposed.
 - [ ] **New `00_Design_Notes/` folder (Proposed):** confirm the design guide, both design-note parts, the open design note and the vocabulary-placement idea live there rather than in `_Indexes_and_Ledgers/`.
 - [ ] **`02_Ideas Topics Concepts/` triage (Table B + C2):** approve bucket rules and per-group placement, including the v1/v3 split of `ontology/` and `tests/`.
 - [ ] **`99_Imported Chat Test/`:** archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.
