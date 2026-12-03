@@ -210,12 +210,53 @@ if ($head) {
 }
 
 Section '6. What the real run would do'
-Note ('Move ' + $plannedFiles + ' files from the nine folders above, plus 3 vault-root files')
-Note ('Source size: ' + ('{0:N1} MB' -f ($plannedBytes / 1mb)))
+Note 'Move 119 files per the manifest: 99 from the nine engine folders, 16 from the Writers Room, 4 other vault-root files'
+Note 'Delete 3: the absorbed v0.03.1 index stub, the Writers Room .gitkeep, and the junk agent import once confirmed'
+Note ('Source size: ' + ('{0:N1} MB' -f ($plannedBytes / 1mb)) + ' (engine folders only)')
 Note 'Create 01_Harm_Ontology_Engine (v0.01.00, v0.03.01, shared folders)'
 Note 'Create 02_Book_Development, 03_Ideas_and_Inquiries, 04_Resources'
 Note 'Rename 8 notes; the old names stay as aliases so existing links resolve'
 Note 'Take one checkpoint commit and record its hash in the execution log'
+
+Section '7. Relocation manifest'
+$manifestCsv = Join-Path $vault '_Migration_Manifest.csv'
+if (-not (Test-Path -LiteralPath $manifestCsv)) {
+    Warn 'No _Migration_Manifest.csv yet; run _Build_Manifest.ps1 to generate it'
+} else {
+    $m = @(Import-Csv -LiteralPath $manifestCsv)
+    $moves = @($m | Where-Object { $_.Action -ne 'Delete' })
+    $deletes = @($m | Where-Object { $_.Action -eq 'Delete' })
+    $note = '{0} rows: {1} moves, {2} deletes' -f $m.Count, $moves.Count, $deletes.Count
+    if ($m.Count -eq 122 -and $moves.Count -eq 119) {
+        Pass ($note + ' (matches the approved manifest)')
+    } else {
+        Warn ($note + ' - approved manifest was 122 rows / 119 moves; regenerate and re-approve if this changed on purpose')
+    }
+
+    $gone = @($moves | Where-Object { -not (Test-Path -LiteralPath $_.Source) })
+    if ($gone.Count -eq 0) {
+        Pass 'Every manifest source file still exists'
+    } else {
+        Fail ($gone.Count.ToString() + ' manifest source(s) have disappeared: ' + (($gone | ForEach-Object { Split-Path $_.Source -Leaf }) -join ', '))
+    }
+
+    $destFolders = @($moves | ForEach-Object { $_.Destination } | Sort-Object -Unique)
+    $taken = @($destFolders | Where-Object { Test-Path -LiteralPath $_ })
+    if ($taken.Count -eq 0) {
+        Pass ('None of the ' + $destFolders.Count + ' destination folders exists yet')
+    } else {
+        foreach ($t in $taken) { Warn ('Destination already exists: ' + $t + ' - the real run would merge into it') }
+    }
+
+    $csvTime = (Get-Item -LiteralPath $manifestCsv).LastWriteTime
+    $newer = @(Get-ChildItem -Path '02_Ideas Topics Concepts\Harm Ontology' -Recurse -File |
+        Where-Object { $_.LastWriteTime -gt $csvTime })
+    if ($newer.Count -eq 0) {
+        Pass ('Manifest is newer than every source file (built ' + $csvTime.ToString('HH:mm') + ')')
+    } else {
+        Warn ($newer.Count.ToString() + ' file(s) changed after the manifest was built; regenerate it so the row count and notes stay true')
+    }
+}
 
 Section 'Result'
 if ($script:Fails -eq 0) {

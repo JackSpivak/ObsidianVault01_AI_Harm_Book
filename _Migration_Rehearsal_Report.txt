@@ -3,7 +3,7 @@
  Nothing is moved, renamed or edited.
 =============================================
  Vault: C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
- When:  2026-12-03 00:03:58
+ When:  2026-12-03 00:18:20
 
 -- 0. Vault root
 [PASS ] Recognised the vault root (.obsidian and CLAUDE.md found)
@@ -30,16 +30,23 @@
 [PASS ] None of the new tier folders exist yet, so nothing can collide
 
 -- 5. Git (the rollback point)
-[PASS ] Repository on main at cb3d6f8
-[WARN ] 1 uncommitted change(s); the real run takes its own checkpoint commit first
+[PASS ] Repository on main at f04914a
+[WARN ] 8 uncommitted change(s); the real run takes its own checkpoint commit first
 
 -- 6. What the real run would do
-[INFO ] Move 99 files from the nine folders above, plus 3 vault-root files
-[INFO ] Source size: 1.9 MB
+[INFO ] Move 119 files per the manifest: 99 from the nine engine folders, 16 from the Writers Room, 4 other vault-root files
+[INFO ] Delete 3: the absorbed v0.03.1 index stub, the Writers Room .gitkeep, and the junk agent import once confirmed
+[INFO ] Source size: 1.9 MB (engine folders only)
 [INFO ] Create 01_Harm_Ontology_Engine (v0.01.00, v0.03.01, shared folders)
 [INFO ] Create 02_Book_Development, 03_Ideas_and_Inquiries, 04_Resources
 [INFO ] Rename 8 notes; the old names stay as aliases so existing links resolve
 [INFO ] Take one checkpoint commit and record its hash in the execution log
+
+-- 7. Relocation manifest
+[PASS ] 122 rows: 119 moves, 3 deletes (matches the approved manifest)
+[PASS ] Every manifest source file still exists
+[PASS ] None of the 32 destination folders exists yet
+[PASS ] Manifest is newer than every source file (built 00:18)
 
 -- Result
 

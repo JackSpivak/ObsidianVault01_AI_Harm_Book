@@ -15,8 +15,11 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 
 ## Status
 - The blueprint is complete in [[Architecture_Master_Plan - Engine and Writers Room Separation]].
-- The **Relocation Manifest is proposed, not approved** (Tables A–E in the plan).
-- **Nothing has been moved, renamed, deleted, or rewritten outside the plan note.** No migration script has been run.
+- **Phase 1 is finished.** Both inventories exist as read-only artifacts:
+  - `_Migration_Rehearsal.ps1` (+ `CHECK - Migration Rehearsal.cmd`, Desktop and Start-menu shortcuts) — checks the vault against the plan. Last run: `READY - 0 failures`, 99 files across nine folders, all critical files present. Moves nothing.
+  - `_Build_Manifest.ps1` → `_Migration_Manifest.csv` + **[[_Migration_Manifest]]** (the same 122 rows, readable in Obsidian) — **119 moves, 3 deletes, 2.3 MB, `CLEAN`**. Moves nothing.
+  - Dependency scan: 382 files scanned, **64 carriers**, sorted into patch-in-place / moves-with-references / intentional citations (plan table E).
+- **Nothing has been moved, renamed, deleted, or rewritten outside the plan, the handoff and the decisions log.** No migration script has been run.
 - The vault is still in its pre-restructure layout.
 
 ## Where we are
@@ -48,11 +51,10 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 - Final confirmation of the scripted execution method.
 
 ## Next step
-1. Author resolves the Open Decisions checklist in the plan.
-2. Generate the **row-per-file Relocation Manifest** from plan Tables A–F (read-only) and review it.
-3. Run the exhaustive Phase 1 dependency inventory across `.md`, `.ps1`, `.json`, `.base`, `.canvas` (including `.obsidian/plugins/*/data.json`).
-4. Produce the executable package (commands, script, post-migration verification) for review.
-5. Only after sign-off: git checkpoint, close Obsidian, execute, verify, log in [[Decisions_Log]].
+1. **Author reviews [[_Migration_Manifest]]** (122 rows, sorted by destination) and approves or corrects it. This is the gate for the real launcher.
+2. Author resolves the remaining Open Decisions in the plan — `00_Methods/` seed list, `00_Design_Notes/`, and the `02_Ideas Topics Concepts/` triage (Table B, 105 files not yet in the manifest).
+3. Build `RUN - Vault Migration.cmd` + its own Desktop icon: closes Obsidian, waits for zero processes, takes the checkpoint commit, executes the CSV, applies the table E2 patches, writes the execution log.
+4. Only after sign-off: run it, verify (Phase 5), log in [[Decisions_Log]].
 
 ## Cautions
 - Do not start a move before the manifest and dependency inventory are approved.
@@ -61,7 +63,8 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 - Do not rely on Obsidian's "Automatically update internal links" as the primary method.
 - Do not move the root `.ttl` until the author decides; the handoff in the Writer's Room says it awaits an archive decision.
 - Do not edit vendor/example strings such as the `Daily Notes` sample in `copilot/skills/obsidian-bases/`; they are not vault paths.
-- The plan note itself intentionally cites old paths. Post-flight verification must exclude it (and git internals) from "zero stale hits".
+- Do not patch `.obsidian/workspace.json`. It is an open-files/backlink cache that Obsidian rewrites on exit; patching it is either overwritten or pointless.
+- The plan note itself intentionally cites old paths. Post-flight verification must exclude it (and git internals) from "zero stale hits"; the exact exclusion list is plan table E5.
 
 ## Read first
 - [[Architecture_Master_Plan - Engine and Writers Room Separation]] — blueprint, target tree, manifest, open decisions, execution prompt.
