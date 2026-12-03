@@ -22,7 +22,7 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 ## Where we are
 - Target: **four content tiers** plus untouched system roots.
   - `00_Admin_and_Decisions/`
-  - `01_Harm_Ontology_Engine/` — one active line, `v0.03.01/` (now including `00_Methods/`), with `06_Testing_and_Stress_Tests/` (proposals, results, corpus). `v3.1_Current/` is retired from the tree: `v3.1` is a November direction label, not a release branch.
+  - `01_Harm_Ontology_Engine/` — two releases: `v0.01.00/` (frozen v1.0 archive: schema, compendium, inventory, nonce testing) and the active line `v0.03.01/` (now including `00_Methods/` and `00_Design_Notes/`), with `06_Testing_and_Stress_Tests/` (proposals, results, corpus) and an engine-level `_Indexes_and_Ledgers/`. `v3.1_Current/` is retired from the tree: `v3.1` is a November direction label, not a release branch.
   - `02_Book_Development/` — includes `The_Writers_Room/` as a sibling of Outlines, Chapters, Characters, Worldbuilding, Chronology, and Case Studies.
   - `03_Ideas_and_Inquiries/`
   - `04_Resources/`
@@ -32,19 +32,22 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 ## Decided (2026-12-02)
 - **Session notes stay centralized** in `00_Admin_and_Decisions/Admin/Sessions/` (Table C). Only artifacts move to semantic folders. Logged in [[Decisions_Log]].
 - **`00_Methods/` is created** under `v0.03.01/` for technique and skill development; method, run and result are kept apart. Logged in [[Decisions_Log]].
+- **`v0.01.00/` is a frozen archive**, not a twin of the active line. The v1.0.3 TTL (the file all early tests used), the pre-repair original, the compendium, the Meta-Category V crosswalk, the migration plan, the inventory scripts and the nonce suite all move there. Manifest: plan table F.
+- **Version reconciliation settled:** one line `v0.03.01/`; `v3.1` retired as a branch and the roadmap renamed. PerspectiveStructure `(original)` and `(revised)` coexist; both design-note sets are kept as Part 1 and Part 2 (different content, checked). Old names survive as aliases so existing links still resolve.
+- **Compendium and root `.ttl` reassigned:** the compendium is v1 documentation, not a book outline, so both go to `v0.01.00/`.
 
 ## Pending (proposed, not decided)
-- Version consolidation `v0.03.01` vs `v3.1` — merge rule drafted; five discrepancy calls (a–e) await the author. Evidence shows `v0.03.01` is the active line: `Harm Ontology v0.03.01 Draft Model.md` (2026-12-02) and the `status: current` v0.03.01 index (2026-12-01) are newer than any v3.1-named note (2026-11-22).
+- Layer placement inside `01_Core_Model` / `02_Judging_Layer` / `03_Perspectives_and_Catalogs` — deliberately deferred to the post-move review (plan decision e), when the index and backlinks are visible together.
+- `00_Design_Notes/` as a new folder (Proposed) — confirm the design guide, Part 1, Part 2, the open design note and the vocabulary-placement idea live there.
 - `00_Methods/` seed list — which files move or are extracted (process note, causal-chain methodology, test suite, session-derived method notes).
-- `02_Ideas Topics Concepts/` triage (plan Tables B + C2) — which Harm Ontology files go to which `v0.03.01/` layer, `_Superseded_v3_Drafts/`, or `_Indexes_and_Ledgers/`; where the research and Global Structural Harm folders land.
-- `Interdisciplinary Harm Ontology.ttl` — stay at vault root, or move to `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/`?
+- `02_Ideas Topics Concepts/` triage (plan Tables B + C2) — including the v1/v3 split of `ontology/` and `tests/`; where the research and Global Structural Harm folders land.
 - `99_Imported Chat Test/` — archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or delete?
-- Root-file triage: compendium, process note, welcome, philosophers, and the junk agent import.
+- Remaining root files: `Welcome.md`, `Claude_philosophers.md`, and the junk agent import.
 - Final confirmation of the scripted execution method.
 
 ## Next step
 1. Author resolves the Open Decisions checklist in the plan.
-2. Generate the **row-per-file Relocation Manifest** from plan Tables A–E (read-only) and review it.
+2. Generate the **row-per-file Relocation Manifest** from plan Tables A–F (read-only) and review it.
 3. Run the exhaustive Phase 1 dependency inventory across `.md`, `.ps1`, `.json`, `.base`, `.canvas` (including `.obsidian/plugins/*/data.json`).
 4. Produce the executable package (commands, script, post-migration verification) for review.
 5. Only after sign-off: git checkpoint, close Obsidian, execute, verify, log in [[Decisions_Log]].

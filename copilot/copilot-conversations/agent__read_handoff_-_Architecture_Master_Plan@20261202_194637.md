@@ -7,7 +7,7 @@ topic: "execute architecture master plan"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":85398,"contextWindow":200000,"updatedAt":1796272889557}'
+usage: '{"usedTokens":135228,"contextWindow":200000,"updatedAt":1796274992435}'
 ---
 
 **user**: read  handoff - Architecture Master Plan
@@ -141,6 +141,61 @@ It is now `01_Harm_Ontology_Engine/v0.03.01/00_Methods/`, with a charter and bou
 1e. ok.  we will need to check where these belong.  maybe after the move?
 [Timestamp: 2026/12/02 22:06:58]
 
-**ai**: 
-<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md","read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md","$files = @('Interdisciplinary Harm Ontology.ttl','02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Interdisciplinary Harm Ontology v1.ttl'); foreach ($f in $files) { if (Test-Path $f) { $i = Get-Item $f; $h = (Get-FileHash $f -Algorithm SHA256).Hash.Substring(0,16); \"{0} | {1:yyyy-MM-dd HH:mm} | {2} bytes | {3}\" -f $f, $i.LastWriteTime, $i.Length, $h } else { \"MISSING: $f\" } } (execute)","Get-Content \"Interdisciplinary Harm Ontology.ttl\" -TotalCount 25; Write-Output '=== v1 in ontology ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Interdisciplinary Harm Ontology v1.ttl\" -TotalCount 25 (execute)","Write-Output '=== Migration Plan ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Harm Ontology Migration Plan.md\" -TotalCount 18; Write-Output '=== Crosswalk ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Harm Ontology Crosswalk - Pilot Meta-Category V.md\" -TotalCount 14; Write-Output '=== toy_branch_ledger_A ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\tests\\toy_branch_ledger_A.ttl\" -TotalCount 12; Write-Output '=== inventory csv ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\scripts\\inventory_v1_v2a.csv\" -TotalCount 6 (execute)","Get-ChildItem -File | Select-Object @{n='Date';e={$_.LastWriteTime.ToString('yyyy-MM-dd')}}, @{n='KB';e={[math]::Round($_.Length/1kb,0)}}, Name | Format-Table -AutoSize -Wrap (execute)","Get-Content \"Interdisciplinary_Harm_Ontology_Compendium.md\" -TotalCount 20 (execute)","foreach ($f in @('Nonce Test - Initial.md','Nonce Test - Graph Queries (for review).md','NONCE build report.txt')) { $p = \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\tests\\nonce\\$f\"; Write-Output \"=== $f ===\"; Get-Content $p -TotalCount 8 } (execute)","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit)"]} -->
+**ai**: Recorded — all four are now in the plan, and no file has been renamed or moved yet (the manifest gate still holds).
+
+## 1a — coexist: no objection
+The two documents are a type-level design and its revised proposal, not duplicates, so keeping both is safe. The only cost is that numbers disappear from filenames, so I added aliases and a convention:
+
+- `PerspectiveStructure 0.01` → **`PerspectiveStructure (original)`**, alias `PerspectiveStructure 0.01`
+- `PerspectiveStructure Proposal Draft 3.1` → **`PerspectiveStructure (revised)`**, aliases `PerspectiveStructure Proposal Draft 3.1` and `PerspectiveStructure 0.02`
+- The seven council review files keep their names — they record *what was reviewed*, and their links resolve through the alias.
+- Convention noted: if a third generation appears, switch all three to dated names rather than "(latest)".
+
+One small thing to be aware of: because the numbers leave the filenames but stay in the reviews' names, file-name search for "0.01" will find the reviews rather than the structure note. Aliases cover link resolution, not visual scanning.
+
+## 1b — they are genuinely different; kept as Part 1 / Part 2
+I compared both. No section overlaps:
+
+| Part | Covers |
+|---|---|
+| **Part 1 — Assessment Architecture and Core Realizations** | ontology as resource not judge; PerspectiveType vs PerspectiveSpecification (photographic analogy); assessment structure |
+| **Part 2 — Harmfulness, Imagined Harm and Causal Chains** | temporal split (AssessedHarm vs AssessedImaginedHarm); grounding and vetting; causal chains as occurrent structures |
+
+Both are retitled `Harm Ontology v0.03.01 Design Notes - Part 1/2 - …`, with H1 rewritten and old titles kept as aliases. `canonical_id` values deliberately unchanged because ledger rows cite them.
+
+## 1c — roadmap renamed
+`v0.03.01 — Feature Roadmap and Change Ledger`, with `Harm Ontology v3.1 Roadmap`, `Schema Change Ledger` and `Feature Roadmap` as aliases.
+
+## 1d — `v0.01.00/` proposed and mapped
+Evidence confirmed your recollection, and it also caught a real classification error in the old plan:
+
+- Repaired v1: `ontology/Interdisciplinary Harm Ontology v1.ttl`, 2026-11-15, 84,358 bytes, `owl:versionInfo "1.0.3"` — **canonical**.
+- Root `Interdisciplinary Harm Ontology.ttl`: 2026-11-14, 82,600 bytes, prefixes truncated to `http://w3.org` — the pre-repair original.
+- The nonce suite explicitly records `ontology_tested: Interdisciplinary Harm Ontology v1.ttl (version 1.0.3)`, so **all nonce material moves to v0.01.00**, not to `v0.03.01/06…` as previously planned.
+- Conversely, `toy_branch_ledger_A/B.ttl` and the `three_layer_mini` / `editor_first_mini` builds are **v3-era** (`v3-test` namespace) and stay in `v0.03.01/06…/03_…`. `__pycache__` is excluded.
+
+Proposed tree (only populated layers, no empty folders):
+
+```text
+📂 v0.01.00/                    <— FROZEN: v1.0 line; all early testing ran on it
+│   📂 01_Core_Model/           <— Compendium, Meta-Category V crosswalk
+│   📂 05_Schema_and_Technical/ <— v1.0.3 TTL, _Pre_Repair/, inventory + validator, migration plan
+│   └── 📂 06_Testing_and_Stress_Tests/
+│       ├── 📂 01_Test_Proposals_and_Plans/   <— nonce protocols
+│       ├── 📂 02_Test_Results_and_Runlogs/   <— nonce results, build report
+│       └── 📂 03_Test_Corpus_and_Artifacts/  <— 5 nonce TTL variants, answer key
+```
+
+The full row-per-file mapping is **table F** in [[Architecture_Master_Plan - Engine and Writers Room Separation]]. It also resolves two root-file rows: the compendium is v1 documentation (not a book outline) and joins `01_Core_Model/`; the root `.ttl` joins `_Pre_Repair/`.
+
+## 1e — deferred, with a place to defer to
+Placement inside `01_Core_Model` / `02_Judging_Layer` / `03_Perspectives_and_Catalogs` is now decision **(e)**, checked in the Phase 5 post-move review when the index and backlinks render together. I added explicit Phase 5 checks for it, plus v1-archive checks (re-run `validate_ttl.py` on the archived v1) and alias-resolution checks.
+
+## Files changed
+- [[Architecture_Master_Plan - Engine and Writers Room Separation]] — tree (`v0.01.00`, `00_Design_Notes`, `_Indexes_and_Ledgers`), *Resolved 2026-12-02*, *Rename set*, **table C3** (the 13 files inside `v0.03.01/`), **table F** (v1 archive), Tables B/D/E, Phase 3 and Phase 5, Open Decisions.
+- [[Handoff - Architecture Master Plan]] — decided vs pending, next step now references Tables A–F.
+- [[Decisions_Log]] — two new 2026-12-02 entries (version naming and design-note split; v0.01.00 archive).
+
+**Do you want the renames executed now** (git checkpoint, rename + alias in one pass, links verified), or held with the moves in Phase 4? Doing them now is safe and makes the index readable while you review, but it breaks the current "nothing changed" status line.
+<!-- copilot-message {"tools":["read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md","read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md","$files = @('Interdisciplinary Harm Ontology.ttl','02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Interdisciplinary Harm Ontology v1.ttl'); foreach ($f in $files) { if (Test-Path $f) { $i = Get-Item $f; $h = (Get-FileHash $f -Algorithm SHA256).Hash.Substring(0,16); \"{0} | {1:yyyy-MM-dd HH:mm} | {2} bytes | {3}\" -f $f, $i.LastWriteTime, $i.Length, $h } else { \"MISSING: $f\" } } (execute)","Get-Content \"Interdisciplinary Harm Ontology.ttl\" -TotalCount 25; Write-Output '=== v1 in ontology ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Interdisciplinary Harm Ontology v1.ttl\" -TotalCount 25 (execute)","Write-Output '=== Migration Plan ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Harm Ontology Migration Plan.md\" -TotalCount 18; Write-Output '=== Crosswalk ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\Harm Ontology Crosswalk - Pilot Meta-Category V.md\" -TotalCount 14; Write-Output '=== toy_branch_ledger_A ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\tests\\toy_branch_ledger_A.ttl\" -TotalCount 12; Write-Output '=== inventory csv ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\scripts\\inventory_v1_v2a.csv\" -TotalCount 6 (execute)","Get-ChildItem -File | Select-Object @{n='Date';e={$_.LastWriteTime.ToString('yyyy-MM-dd')}}, @{n='KB';e={[math]::Round($_.Length/1kb,0)}}, Name | Format-Table -AutoSize -Wrap (execute)","Get-Content \"Interdisciplinary_Harm_Ontology_Compendium.md\" -TotalCount 20 (execute)","foreach ($f in @('Nonce Test - Initial.md','Nonce Test - Graph Queries (for review).md','NONCE build report.txt')) { $p = \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\tests\\nonce\\$f\"; Write-Output \"=== $f ===\"; Get-Content $p -TotalCount 8 } (execute)","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","edit (edit): 00_Claude_Admin/Decisions_Log.md","grep (search): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","read (read): 00_Claude_Admin/Decisions_Log.md"]} -->
 [Timestamp: 2026/12/02 22:06:58]
