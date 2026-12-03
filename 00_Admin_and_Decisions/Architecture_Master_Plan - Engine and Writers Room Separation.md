@@ -1,4 +1,4 @@
----
+﻿---
 fileClass: DesignIdea
 type: design-idea
 status: decided
@@ -72,7 +72,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 📂 03_Ideas_and_Inquiries/
 │   📂 Braindumps/                        <— (Raw dictations & unrefined voice notes)
 │   📂 Inquiries/                         <— (Bookmarked conversation branch points)
-│   └── Unfiled_Ideas/                    <— (Harvested seeds waiting for graduation)
+│   └── Unfiled Ideas/                    <— (Harvested seeds waiting for graduation; no underscore, decided 2026-12-03)
 │
 📂 04_Resources/                          <— (External PDFs, EPUBs, reference material)
 │
@@ -283,12 +283,12 @@ Rules that follow, and why:
 | `ontology/tests/nonce/` (13) | `v0.01.00/06_Testing_and_Stress_Tests/` — these were run on v1.0.3; protocols → `01_…`, results → `02_…`, TTL variants and key → `03_…` | High |
 | `ontology/tests/toy_branch_ledger_A/B.ttl` (2), `tests/editor_first_mini/` (3), `tests/three_layer_mini/` (6) | `v0.03.01/06_Testing_and_Stress_Tests/03_Test_Corpus_and_Artifacts/` — v3-era `v3-test` namespace and builds, not v1 | High |
 | `Harm Ontology/Perspective Scopes/` (9) | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | Medium |
-| `_Unfiled Ideas/` (43) | `03_Ideas_and_Inquiries/Unfiled_Ideas/` | High |
+| `_Unfiled Ideas/` (43) | `03_Ideas_and_Inquiries/Unfiled Ideas/` | High (name decided 2026-12-03: no underscore) |
 | `Book Development/` (22, BK-* notes + index) | `02_Book_Development/Outlines_and_Structure/` | High |
 | `Global Structural Harm/` (8) + `Global Structural Harm/Research/` (19) | `02_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm/`; `GSH Status.base` filter must be rewritten | Medium — review |
 | `AI Governance & Safety/` (9), `AI Governance & Safety/Research/` (1), `Anthropic S-1 Risks/` (11), `Corpus Governance/` (2), `Research/` (1) | `04_Resources/Research/<current-subfolder>/` — ontology-relevant notes may be promoted to `01_Harm_Ontology_Engine/` on review | Medium — review |
 | `Narrative Architecture/`-adjacent or book-scenario notes (if present in the above) | `02_Book_Development/Case_Studies_and_Scenarios/` | Review |
-| Root files `Gourmet Cuisine Analogy.md`, `Peace Can Be Built Intentionally.md` | `03_Ideas_and_Inquiries/Unfiled_Ideas/` | Medium |
+| Root files `Gourmet Cuisine Analogy.md`, `Peace Can Be Built Intentionally.md` | `03_Ideas_and_Inquiries/Unfiled Ideas/` | Medium (Peace deleted 2026-12-03; Gourmet pending) |
 
 **C. `03_The_Writers_Room/` per-file decisions** (sandbox is part of Book Development; ontology/project artifacts split out). **Convention:** dated session and conversation notes go to `00_Admin_and_Decisions/Admin/Sessions/`; only artifacts travel with their subject.
 
@@ -334,7 +334,7 @@ Rules that follow, and why:
 | File | Old string | New string |
 |---|---|---|
 | `CLAUDE.md`, `.claude/rules/*.md` | `02_Ideas Topics Concepts/` | destination-specific per tables B/C/D |
-| `.claude/hooks/unfiled-check.ps1` | `..\..\02_Ideas Topics Concepts` | recalculate relative traversal to `..\..\03_Ideas_and_Inquiries\Unfiled_Ideas` from the hook's location |
+| `.claude/hooks/unfiled-check.ps1` | `..\..\02_Ideas Topics Concepts` | recalculate relative traversal to `..\..\03_Ideas_and_Inquiries\Unfiled Ideas` from the hook's location |
 | `02_Ideas Topics Concepts/Global Structural Harm/GSH Status.base` | `file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")` | `file.inFolder("02_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm")` |
 | `01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base` | `file.inFolder("01_Core Compass - Vision, Questions, Frameworks")` | `file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")` |
 | `03_The Writer's Room/Handoff - Harm Ontology.md` and sibling handoffs | relative ontology paths | updated to the per-file destinations in table C |
@@ -352,7 +352,7 @@ Rules that follow, and why:
 | `.claude/rules/obsidian-conventions.md` | `00_Claude_Admin`, `02_Ideas Topics Concepts`, `03_The Writer` | destination-specific |
 | `.claude/rules/research-and-editing.md` | `00_Claude_Admin`, `02_Ideas Topics Concepts` | destination-specific |
 | `.claude/skills/bookmark-index-maintainer/SKILL.md` | `00_Claude_Admin`, `02_Ideas Topics Concepts` | teach it the 2026-12-02 index convention (one index per subject root, per release) |
-| `.claude/skills/idea-harvester/SKILL.md` | `02_Ideas Topics Concepts`, `08_Resources` | intake → `03_Ideas_and_Inquiries/Unfiled_Ideas/`; sources → `04_Resources/` |
+| `.claude/skills/idea-harvester/SKILL.md` | `02_Ideas Topics Concepts`, `08_Resources` | intake → `03_Ideas_and_Inquiries/Unfiled Ideas/`; sources → `04_Resources/` |
 | `.claude/hooks/unfiled-check.ps1` | `..\..\02_Ideas Topics Concepts` | recalculate traversal (`Join-Path` from `$PSScriptRoot`) |
 | `copilot/skills/perspective-scope-finder/SKILL.md`, `intakes/_TEMPLATE.md`, `intakes/Legal.md` | `02_Ideas Topics Concepts` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Perspective_Scopes/` |
 | `.obsidian/templates.json` | `00_Claude_Admin` | template folder → `00_Admin_and_Decisions/Templates` |
@@ -432,6 +432,7 @@ Rewritten after they land, against their own final depth, not before. 17 are ins
 - [ ] **New `00_Design_Notes/` folder (Proposed):** confirm the design guide, both design-note parts, the open design note and the vocabulary-placement idea live there rather than in `_Indexes_and_Ledgers/`.
 - [x] **Bookmark index placement (2026-12-02):** decided. Every index except the master lives inside the folder it describes: one topic index per subject folder, one iteration index per release folder, no stub that only redirects. `_Harm Ontology Bookmark Index.md` is therefore the topic index (moves to `01_Harm_Ontology_Engine/`, stays live), `v0.03.1` is absorbed, and a v0.01.00 iteration index is to be written.
 - [ ] **`02_Ideas Topics Concepts/` triage (Table B + C2):** approve bucket rules and per-group placement, including the v1/v3 split of `ontology/` and `tests/`.
+- [x] **`Unfiled Ideas` placement (decided 2026-12-03, author):** lives under `03_Ideas_and_Inquiries/`, not at vault root, and the folder name drops the underscore (`Unfiled Ideas`, not `_Unfiled Ideas` or `Unfiled_Ideas`). Source `02_Ideas Topics Concepts/_Unfiled Ideas/` (43 files) moves there in pass 3 (manifest not yet written).
 - [x] **`Peace Can Be Built Intentionally.md` (deleted 2026-12-03):** stays deleted; author declined restore. Recoverable from git (last content commit `0b1625d`) if ever needed. Four live links in `Global Structural Harm` (`GSH-003 Cultural Basis of War`, `_GSH Bookmark Index`, `Schuman Declaration`, `Wajir Peace and Development Committee`) now point at it and will show as unresolved. Whether to repoint or remove those links is **open**; the author decides, nothing is edited until then.
 - [x] **`99_Imported Chat Test/`:** keep (decided 2026-12-03, author: "keep the 99 imported chat"). The six notes are kept, not deleted, and file under `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/` (pass 3 manifest, not yet written).
 - [x] **Remaining root files:** confirm `Welcome.md`, `Claude_philosophers.md`, and `agent__new_junk_conversation_test_bookmarking…md` (the compendium, TTL and process note are now decided).
