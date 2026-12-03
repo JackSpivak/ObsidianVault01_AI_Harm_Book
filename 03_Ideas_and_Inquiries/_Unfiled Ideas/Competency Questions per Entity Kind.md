@@ -4,6 +4,8 @@ type: design-idea
 status: seed
 decision_ref:
 bookmark: draft
+kind: ontology
+kind_status: provisional
 canonical_id:
 territory: new
 revisits:

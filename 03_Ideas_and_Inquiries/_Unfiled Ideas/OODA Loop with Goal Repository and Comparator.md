@@ -3,6 +3,8 @@ fileClass: CoreCompass
 type: framing
 status: evolving
 bookmark: draft
+kind: core-compass
+kind_status: provisional
 cicq_status: untested
 tags: [meta/compass, architecture, feedback-loop]
 created: 2026-12-01

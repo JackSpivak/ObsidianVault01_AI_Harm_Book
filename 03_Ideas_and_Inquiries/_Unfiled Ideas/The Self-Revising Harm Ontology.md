@@ -3,6 +3,8 @@ fileClass: Idea
 type: idea
 status: seed
 bookmark: draft
+kind: book
+kind_status: provisional
 canonical_id:
 territory: new
 tags:

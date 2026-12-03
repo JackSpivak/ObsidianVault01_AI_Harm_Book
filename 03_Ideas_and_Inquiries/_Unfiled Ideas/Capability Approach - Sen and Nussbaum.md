@@ -3,6 +3,8 @@ fileClass: Idea
 type: idea
 status: seed
 bookmark: draft
+kind: ontology
+kind_status: provisional
 canonical_id:
 territory: revisited
 revisits: "[[Interdisciplinary_Harm_Ontology_Compendium v2a]]"

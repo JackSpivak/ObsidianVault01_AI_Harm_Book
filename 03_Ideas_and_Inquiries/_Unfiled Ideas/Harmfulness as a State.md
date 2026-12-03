@@ -3,6 +3,8 @@ fileClass: Idea
 type: idea
 status: seed
 bookmark: draft
+kind: ontology
+kind_status: provisional
 canonical_id:
 territory: new
 tags: [ontology/harm, harmfulness, state]

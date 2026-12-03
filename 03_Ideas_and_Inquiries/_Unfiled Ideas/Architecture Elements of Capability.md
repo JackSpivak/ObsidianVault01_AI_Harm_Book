@@ -3,8 +3,13 @@ fileClass: CoreCompass
 type: framing
 status: evolving
 bookmark: draft
+kind: core-compass
+kind_status: confirmed
 cicq_status: untested
-tags: [meta/compass, architecture, capability]
+tags:
+  - meta/compass
+  - architecture
+  - capability
 created: 2026-12-01
 ---
 

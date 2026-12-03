@@ -3,6 +3,8 @@ fileClass: Inquiry
 type: inquiry
 status: seed
 bookmark: draft
+kind: ontology
+kind_status: provisional
 spawned_by: "[[2026-12-01 Harmfulness, Webs and Architecture]]"
 tags: [inquiry, threat-detection]
 aliases: []

@@ -3,10 +3,14 @@ fileClass: Idea
 type: idea
 status: seed
 bookmark: draft
+kind: ontology
+kind_status: confirmed
 canonical_id:
 territory: new
 tags: []
-aliases: [Ontology vs LLM, Why a Harm Ontology]
+aliases:
+  - Ontology vs LLM
+  - Why a Harm Ontology
 created: 2026-11-16
 ---
 
