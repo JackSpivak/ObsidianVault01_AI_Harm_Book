@@ -7,7 +7,7 @@ topic: "execute architecture master plan"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":135228,"contextWindow":200000,"updatedAt":1796274992435}'
+usage: '{"usedTokens":81312,"contextWindow":200000,"updatedAt":1796277011892}'
 ---
 
 **user**: read  handoff - Architecture Master Plan
@@ -203,6 +203,43 @@ Placement inside `01_Core_Model` / `02_Judging_Layer` / `03_Perspectives_and_Cat
 **user**: table b.   shouldnt all bookmark indices (except master index) be located inside the respective idea folder or subfolder?  to be consistent with current convention
 [Timestamp: 2026/12/02 22:37:54]
 
-**ai**: The convention is sound, and it exposed that the two Harm Ontology indices are **not** duplicates — they sit at different levels. Let me encode that.Now the convention block, right after the tree:Now the C2 "old indexes" row — the old plan had this wrong:
-<!-- copilot-message {"tools":["Get-ChildItem -Recurse -File -Filter \"*Bookmark Index*.md\" | Select-Object @{n='Date';e={$_.LastWriteTime.ToString('yyyy-MM-dd')}}, @{n='Path';e={$_.FullName.Replace((Get-Location).Path + '\\','')}} | Sort-Object Path | Format-Table -AutoSize -Wrap (execute)","read (read): 00_Claude_Admin/_Master Bookmark Index.md","Get-ChildItem -Recurse -File -Filter \"*Bookmark Index*.md\" | Select-Object FullName, LastWriteTime | Sort-Object FullName (execute)","Select-String -Path \"00_Admin_and_Decisions\\Architecture_Master_Plan - Engine and Writers Room Separation.md\" -Pattern \"_Harm Ontology Bookmark Index|engine-level _Harm|old indexes|bookmark index\" | Select-Object -First 40 LineNumber, Line (execute)","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","Write-Output '=== old root index ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\_Harm Ontology Bookmark Index.md\" -TotalCount 40; Write-Output ''; Write-Output '=== v0.03.1 stub ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\_Harm Ontology v0.03.1 Bookmark Index.md\" -TotalCount 40 (execute)","Write-Output '=== v0.03.01 index (head) ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\_Harm Ontology v0.03.01 Bookmark Index.md\" -TotalCount 60 (execute)","Get-ChildItem -Recurse -File -Filter \"*Index*.md\" | Where-Object { $_.Name -notmatch \"Bookmark\" } | Select-Object @{n='Path';e={$_.FullName.Replace((Get-Location).Path + '\\','')}} | Sort-Object Path | Format-Table -AutoSize -Wrap (execute)","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md"]} -->
+**ai**: The convention is sound, and it exposed that the two Harm Ontology indices are **not** duplicates — they sit at different levels. Let me encode that.Now the convention block, right after the tree:Now the C2 "old indexes" row — the old plan had this wrong:Now table C3 — the iteration index row says "Master index for the active line", which is the wording that caused the confusion:Now the Phase 5 checks and the master-index path note:Now the Decisions_Log entry:Now the handoff:Two small content fixes in the live indices, since one contains a statement that's factually wrong:Yes — and the check turned up a real error in the plan. The convention is already in force; the plan had wrongly treated two different levels of index as duplicates.
+
+## What the vault actually does
+
+Nine bookmark indices exist, and every one sits inside the folder it describes:
+
+| Level | Example | Rule |
+|---|---|---|
+| Subject / topic | `Global Structural Harm/_GSH Bookmark Index.md` | One per subject folder, at its root |
+| Release / iteration | `Harm Ontology v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md` | One per release folder, inside it |
+| Vault | `00_Claude_Admin/_Master Bookmark Index.md` | The only exception — indices only, never bookmarks; it routes the bookmark-index-maintainer skill |
+
+So the answer is yes, with one refinement: it is **not** "one index per idea" but **one index per level**. A release folder is its own subject for its own notes, so it carries its own index.
+
+## The error this exposed
+
+Table C2 said to retire *both* Harm Ontology indices as redirect stubs. That was wrong:
+
+- `Harm Ontology/_Harm Ontology Bookmark Index.md` is the **topic index** — it owns the `HO-000` … `HO-III.b` numbering across all releases (23 entries, still `developing`). Moving it into `v0.03.01/` would bury the numbering inside one release and leave the subject folder unindexed.
+- `Harm Ontology v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md` is the **iteration index** — working notes of the active line only, `status: current`.
+- Only `Harm Ontology/_Harm Ontology v0.03.1 Bookmark Index.md` is a pure redirect stub. That one is absorbed.
+
+They also contradict each other in prose: the v0.03.01 index claims "the older index in the parent folder now points here", but the parent index has never pointed anywhere — it is a full index. I corrected that sentence and added a **Releases** line to the topic index, since a topic index should link down to its releases. No paths changed.
+
+## Corrections made to the plan
+
+- New section **Bookmark Index Placement** with the three levels and the rules: no index above a subject, release index never replaces topic index, redirect stubs are defects, topic index links down.
+- Table C2: the topic index now moves to `01_Harm_Ontology_Engine/` **and stays maintained**; the stub is deleted after its alias is carried.
+- Tree: engine-root topic index, release-root iteration indices for `v0.03.01/` and a proposed new `v0.01.00/`, and `_Master Bookmark Index.md` shown in `00_Admin_and_Decisions/` (post-merge).
+- Table F: the topic index is explicitly *not* part of the v1 archive, plus a new archive iteration index to write.
+- Phase 5 gains an index-placement check and a master-index path update.
+- Logged as three decisions in [[Decisions_Log]].
+
+**Book Development needs nothing:** its index already sits at the tier root (`Book Development/_Book Development Bookmark Index.md`), which is correct — the tier *is* the subject. I only annotated it in the tree so it doesn't get relocated into `Outlines_and_Structure/`.
+
+The v0.01.00 archive index is proposed rather than assumed: an archive still benefits from a table of contents, and it keeps frozen v1 material out of the live topic index. Say if you'd rather the archive carry no index.
+
+Still no files moved or renamed — the manifest gate holds, and the earlier question stands: execute the renames now, or hold them to Phase 4?
+<!-- copilot-message {"tools":["Get-ChildItem -Recurse -File -Filter \"*Bookmark Index*.md\" | Select-Object @{n='Date';e={$_.LastWriteTime.ToString('yyyy-MM-dd')}}, @{n='Path';e={$_.FullName.Replace((Get-Location).Path + '\\','')}} | Sort-Object Path | Format-Table -AutoSize -Wrap (execute)","read (read): 00_Claude_Admin/_Master Bookmark Index.md","Get-ChildItem -Recurse -File -Filter \"*Bookmark Index*.md\" | Select-Object FullName, LastWriteTime | Sort-Object FullName (execute)","Select-String -Path \"00_Admin_and_Decisions\\Architecture_Master_Plan - Engine and Writers Room Separation.md\" -Pattern \"_Harm Ontology Bookmark Index|engine-level _Harm|old indexes|bookmark index\" | Select-Object -First 40 LineNumber, Line (execute)","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","Write-Output '=== old root index ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\_Harm Ontology Bookmark Index.md\" -TotalCount 40; Write-Output ''; Write-Output '=== v0.03.1 stub ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\_Harm Ontology v0.03.1 Bookmark Index.md\" -TotalCount 40 (execute)","Write-Output '=== v0.03.01 index (head) ==='; Get-Content \"02_Ideas Topics Concepts\\Harm Ontology\\Harm Ontology v0.03.01\\_Harm Ontology v0.03.01 Bookmark Index.md\" -TotalCount 60 (execute)","Get-ChildItem -Recurse -File -Filter \"*Index*.md\" | Where-Object { $_.Name -notmatch \"Bookmark\" } | Select-Object @{n='Path';e={$_.FullName.Replace((Get-Location).Path + '\\','')}} | Sort-Object Path | Format-Table -AutoSize -Wrap (execute)","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","$files = Get-ChildItem \"02_Ideas Topics Concepts\\Harm Ontology\" -File; \"count: $($files.Count)\"; $files | Select-Object -ExpandProperty Name | Sort-Object (execute)","Select-String -Path \"00_Claude_Admin\\Decisions_Log.md\" -Pattern \"^## |^---\" | Select-Object LineNumber, Line | Select-Object -Last 8; \"----\"; Get-Content \"00_Claude_Admin\\Decisions_Log.md\" -TotalCount 12 (execute)","edit (edit): 00_Claude_Admin/Decisions_Log.md","edit (edit): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","Select-String -Path \"00_Admin_and_Decisions\\Architecture_Master_Plan - Engine and Writers Room Separation.md\" -Pattern \"00_Claude_Admin\" | Select-Object LineNumber, Line | Format-Table -AutoSize -Wrap (execute)","Get-ChildItem \"00_Claude_Admin\" | Select-Object Mode, Name; \"---- subfolders ----\"; Get-ChildItem \"00_Claude_Admin\" -Directory | ForEach-Object { \"$($_.Name): $((Get-ChildItem $_.FullName -File).Count) files\" } (execute)","Select-String -Path \"00_Claude_Admin\\_Master Bookmark Index.md\" -Pattern \"Harm Ontology\" | Select-Object LineNumber, Line | Format-Table -AutoSize -Wrap (execute)","Select-String -Path \"02_Ideas Topics Concepts\\Harm Ontology\\_Harm Ontology Bookmark Index.md\" -Pattern \"v0.03.01 Bookmark Index|v0.03.1 Bookmark Index|Version\" | Select-Object LineNumber, Line | Format-Table -AutoSize -Wrap (execute)","Select-String -Path \"00_Admin_and_Decisions\\Architecture_Master_Plan - Engine and Writers Room Separation.md\",\"00_Admin_and_Decisions\\Handoff - Architecture Master Plan.md\" -Pattern \"[Mm]aster index|single bookmark index|one index\" | Select-Object Path, LineNumber, Line | Format-Table -AutoSize -Wrap (execute)","Select-String -Path \"00_Admin_and_Decisions\\Architecture_Master_Plan - Engine and Writers Room Separation.md\" -Pattern \"master index\" -CaseSensitive:$false | Select-Object LineNumber, Line | Format-Table -AutoSize -Wrap (execute)","[6 more tool calls]"]} -->
 [Timestamp: 2026/12/02 22:37:54]

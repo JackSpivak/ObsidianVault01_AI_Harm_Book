@@ -35,12 +35,14 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 - **`v0.01.00/` is a frozen archive**, not a twin of the active line. The v1.0.3 TTL (the file all early tests used), the pre-repair original, the compendium, the Meta-Category V crosswalk, the migration plan, the inventory scripts and the nonce suite all move there. Manifest: plan table F.
 - **Version reconciliation settled:** one line `v0.03.01/`; `v3.1` retired as a branch and the roadmap renamed. PerspectiveStructure `(original)` and `(revised)` coexist; both design-note sets are kept as Part 1 and Part 2 (different content, checked). Old names survive as aliases so existing links still resolve.
 - **Compendium and root `.ttl` reassigned:** the compendium is v1 documentation, not a book outline, so both go to `v0.01.00/`.
+- **Bookmark indices follow the folder they describe.** Topic index at the subject root (`01_Harm_Ontology_Engine/_Harm Ontology Bookmark Index.md`, `02_Book_Development/_Book Development Bookmark Index.md`), iteration index inside each release (`v0.03.01/`, proposed `v0.01.00/`), and the `_Master Bookmark Index.md` stays in admin as the only exception. No redirect-only stubs. Logged in [[Decisions_Log]].
 
 ## Pending (proposed, not decided)
 - Layer placement inside `01_Core_Model` / `02_Judging_Layer` / `03_Perspectives_and_Catalogs` — deliberately deferred to the post-move review (plan decision e), when the index and backlinks are visible together.
 - `00_Design_Notes/` as a new folder (Proposed) — confirm the design guide, Part 1, Part 2, the open design note and the vocabulary-placement idea live there.
 - `00_Methods/` seed list — which files move or are extracted (process note, causal-chain methodology, test suite, session-derived method notes).
 - `02_Ideas Topics Concepts/` triage (plan Tables B + C2) — including the v1/v3 split of `ontology/` and `tests/`; where the research and Global Structural Harm folders land.
+- Index follow-up: extend the topic index's new Releases line to the `v0.01.00` index once that index is written.
 - `99_Imported Chat Test/` — archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or delete?
 - Remaining root files: `Welcome.md`, `Claude_philosophers.md`, and the junk agent import.
 - Final confirmation of the scripted execution method.

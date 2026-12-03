@@ -9,7 +9,7 @@ aliases: [Harm Ontology v0.03.1 Master Index, Harm Ontology v0.03.01 Master Inde
 
 # Harm Ontology v0.03.01: Bookmark Index
 
-The single bookmark index for v0.03.01 work. Every v0.03.01 note is listed here. The older index in the parent `Harm Ontology` folder now points here.
+The iteration index for v0.03.01 work. Every v0.03.01 note is listed here. The `Harm Ontology` folder's own index (`_Harm Ontology Bookmark Index`) is the **topic index**: it owns the `HO-*` numbering across all releases. This index scopes v0.03.01 only.
 
 Status key: **Settled** = logged in the decisions log · **Proposed** = drafted, awaiting author confirmation · **Scratch** = working file, not part of the design.
 

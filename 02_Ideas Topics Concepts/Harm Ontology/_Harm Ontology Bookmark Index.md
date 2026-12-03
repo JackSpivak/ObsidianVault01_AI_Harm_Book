@@ -11,6 +11,8 @@ created: 2026-11-14
 
 *A living table of contents for designing the perspective-relative harm ontology. It describes what has been found. It doesn't limit what can be found next.* Maintained under the bookmark-index-maintainer rules (`.claude/skills/bookmark-index-maintainer/SKILL.md`). Registered in the [[_Master Bookmark Index]]. Prefix `HO-`.
 
+**Releases:** [[_Harm Ontology v0.03.01 Bookmark Index|v0.03.01]] (active). The frozen v1.0 archive (`v0.01.00/`) gets its own iteration index when the archive is created.
+
 ## Bookmarks
 Click the arrow beside an item to open or close its branch.
 
