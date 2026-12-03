@@ -3,7 +3,7 @@ type: chapter
 status: seed
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 pov:
 timeline:
 word_target:

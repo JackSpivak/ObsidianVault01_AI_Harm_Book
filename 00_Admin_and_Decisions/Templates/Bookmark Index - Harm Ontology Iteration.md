@@ -5,7 +5,7 @@ iteration: "0.03.00"
 status: current
 design_folder: "Design Ideas 0.03.00"
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 ---
 
 # Harm Ontology {{iteration}}: Bookmark Index

@@ -3,7 +3,7 @@ type: research
 status: seed
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 source_author:
 source_title:
 source_date:

@@ -3,8 +3,8 @@ type: session
 status: seed
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
-session_date: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
+session_date: {{date:YYYY-MM-DD h:mm a}}
 participants: [Author, "Claude: <model, version>"]
 source: <chat file path / conversation name>
 workstream: <name; links to its Handoff note>

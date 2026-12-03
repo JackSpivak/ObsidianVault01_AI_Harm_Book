@@ -3,7 +3,7 @@ type: character
 status: seed
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 reference_profiles: []
 ---
 

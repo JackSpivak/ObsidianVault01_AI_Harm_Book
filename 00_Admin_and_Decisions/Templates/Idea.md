@@ -7,7 +7,7 @@ canonical_id:
 territory: new
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 ---
 
 # {{title}}
@@ -41,3 +41,9 @@ created: {{date:YYYY-MM-DD}}
 
 ## Related
 -
+
+## Confirmation
+- **Kind:** (set by the harvester as provisional; confirmed by the author only)
+- **kind_status:** provisional → confirmed (move on the author's instruction only)
+- **Author's words:** "<exact words the author typed to confirm, in quotation marks>"
+- **Date confirmed:** <YYYY-MM-DD>

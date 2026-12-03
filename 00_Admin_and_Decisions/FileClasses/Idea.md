@@ -76,6 +76,6 @@ This is the **single source of allowed property values for idea notes**. Metadat
 - `territory`: new | revisited
 - `revisits`: link to the page being revisited (only when `territory: revisited`)
 - `kind`: ontology | book | core-compass | method. Routes the note to its bookmark index. Set by the harvester as a guess, then confirmed by the author.
-- `kind_status`: provisional | confirmed. The harvester sets `provisional` and never sets `confirmed`; only the author does. The filer routes only on `confirmed`.
+- `kind_status`: provisional | confirmed. The harvester sets `provisional` and never sets `confirmed`; only the author does. The filer routes only on `confirmed`. To confirm: the author says "Confirm 'provisional'", kind_status moves to `confirmed`, and the author's exact words go in the note's `## Confirmation` section.
 
 To add or rename a field, edit it here (or through Metadata Menu's fileClass view). To rename a property across all notes, use Obsidian's **All properties** view, then update the name here too.

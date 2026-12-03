@@ -3,8 +3,8 @@ type: session
 status: developing
 tags: [handoff]
 aliases: []
-created: {{date:YYYY-MM-DD}}
-updated: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
+updated: {{date:YYYY-MM-DD h:mm a}}
 workstream: <name>
 latest_session: <link to latest session note>
 ---

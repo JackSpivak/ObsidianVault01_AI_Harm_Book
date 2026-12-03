@@ -37,3 +37,7 @@ An architecture is defined by the function it is meant to accomplish. The elemen
 ## Related
 - [[Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[OODA Loop with Goal Repository and Comparator]]
+
+
+## Confirmation
+this is confirmed kind status

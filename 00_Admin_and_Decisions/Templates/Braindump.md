@@ -2,14 +2,14 @@
 fileClass: Braindump
 type: braindump
 status: raw
-captured: {{date:YYYY-MM-DD}}
+captured: {{date:YYYY-MM-DD h:mm a}}
 source:
 verbatim: true
 harvested_to: []
 tags:
   - meta/braindump
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 ---
 
 # {{title}}

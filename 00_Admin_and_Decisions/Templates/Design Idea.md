@@ -12,7 +12,7 @@ territory: new
 revisits:
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 ---
 
 # {{title}}

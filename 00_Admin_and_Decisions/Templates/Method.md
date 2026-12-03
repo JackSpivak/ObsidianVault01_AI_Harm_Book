@@ -6,7 +6,7 @@ method_version: "1.0"
 supersedes:
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 ---
 
 # {{title}}

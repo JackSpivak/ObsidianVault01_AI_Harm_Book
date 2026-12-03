@@ -8,7 +8,7 @@ territory: new
 spawned_by: 
 tags: []
 aliases: []
-created: {{date:YYYY-MM-DD}}
+created: {{date:YYYY-MM-DD h:mm a}}
 ---
 
 # {{title}}
