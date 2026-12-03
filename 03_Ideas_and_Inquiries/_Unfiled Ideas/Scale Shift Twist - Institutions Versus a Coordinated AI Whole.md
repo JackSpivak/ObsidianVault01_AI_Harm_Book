@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: book
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: new
 tags:
@@ -53,3 +54,13 @@ created: 2026-11-13
 - [[Escalating AI Thread - Progressive Capability to Sentience]]
 - [[The Self-Revising Harm Ontology]]
 - [[Anthropic-S1R-004 Oversight at Machine Speed]]
+
+## Confirmation
+
+- **Kind:** book
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 35 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

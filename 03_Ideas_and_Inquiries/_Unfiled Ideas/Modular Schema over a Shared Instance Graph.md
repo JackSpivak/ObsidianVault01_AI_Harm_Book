@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: ontology
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: new
 tags: [ontology/harm, modular-ontology, namespaces, abox, tbox, commitment/proposed]
@@ -51,3 +52,13 @@ It shows how the harm ontology can represent one person's harm through several l
 - [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]] (S40)
 - [[Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains]]
+
+## Confirmation
+
+- **Kind:** ontology
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 28 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

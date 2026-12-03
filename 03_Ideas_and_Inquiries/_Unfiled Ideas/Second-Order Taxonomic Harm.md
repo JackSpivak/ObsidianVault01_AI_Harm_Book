@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: ontology
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: new
 tags:
@@ -84,3 +85,13 @@ Harm ontology and taxonomy design; iatrogenic effects of measurement and classif
 - [[Classical Philosophy Harm Taxonomy]] - the taxonomy this class both belongs to and audits.
 - [[Cascading and Secondary Harms]] - adjacent concept, different sense of "second-order".
 - [[The Self-Revising Harm Ontology]] - the governance counterpart to this critique.
+
+## Confirmation
+
+- **Kind:** ontology
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 38 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

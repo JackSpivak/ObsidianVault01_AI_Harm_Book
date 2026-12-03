@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: ontology
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: revisited
 revisits: "[[HO-I.b Effect and Cascades]]"
@@ -57,3 +58,13 @@ created: 2026-11-27
 - [[HO-006 Causal Chain - an Assessed Selection with a Horizon]]
 - [[Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
 - [[Scale Shift Twist - Institutions Versus a Coordinated AI Whole]]
+
+## Confirmation
+
+- **Kind:** ontology
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 4 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

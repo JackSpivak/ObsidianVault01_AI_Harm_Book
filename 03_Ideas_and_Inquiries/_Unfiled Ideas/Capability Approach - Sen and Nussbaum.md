@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: ontology
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: revisited
 revisits: "[[Interdisciplinary_Harm_Ontology_Compendium v2a]]"
@@ -132,3 +133,13 @@ Sen vs. Nussbaum
 While Amartya Sen deliberately left the list of important capabilities open-ended to allow for democratic and participatory local valuation, his frequent collaborator, philosopher Martha Nussbaum, developed a concrete list of **ten central human capabilities** (including life, health, bodily integrity, and practical reason) meant to be guaranteed by constitutional design. [[1](https://iep.utm.edu/sen-cap/), [2](https://commonweb.unifr.ch/artsdean/pub/gestens/f/as/files/4760/24995_105422.pdf), [3](https://en.wikipedia.org/wiki/Capability_approach), [4](https://www.youtube.com/watch?v=WWEGvW0Irq0)]
 
 Would you like to explore how the capability approach is applied to a specific area, such as **education**, **poverty measurement**, or **gender justice**?
+
+## Confirmation
+
+- **Kind:** ontology
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 3 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

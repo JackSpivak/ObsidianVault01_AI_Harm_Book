@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: ontology
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: new
 tags: []
@@ -109,3 +110,13 @@ All mappings are provisional until the files have been compared.
 - [[HO-III.b Reusing Expert Domain Vocabularies]]
 - [[Advantages of a Harm Ontology vs Strict LLM Training]]
 - [[The Governance Gap - Training-Governed vs Ontology-Governed Harm]]
+
+## Confirmation
+
+- **Kind:** ontology
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 17 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

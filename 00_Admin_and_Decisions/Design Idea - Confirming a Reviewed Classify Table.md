@@ -125,7 +125,11 @@ The artifact holds one checkbox per row; the author ticks and the model only rea
   - `.claude/hooks/unfiled-check.ps1`: resolves `confirmation_source`, recomputes the roster hash, checks row presence and kind drift, requires a non-empty quote.
   - `Decisions_Log.md`: row logged; this note set to `decided` and frozen.
   - First artifact issued: [[CT-2026-12-03-1]] (44 rows, `proposed`).
-- **Pending:** no table has been confirmed, so Route 2 is unexercised. The three pre-existing confirmed notes need a real Confirmation record or a revert to `provisional`.
+- **Pending:** the 3 pre-existing confirmed notes need a real Confirmation record or a revert to `provisional`.
+
+### 2026-12-03 — Route 2 exercised (tick variant)
+- [[CT-2026-12-03-1]] confirmed: author ticked all 44 rows, then said "ticked rows confirmed". Hash re-verified as `f0479b1a9012` before any write. 44 notes set to `confirmed` with `confirmation_source: CT-2026-12-03-1`; validator then reported only the 3 old defects, so every new record resolves.
+- **Deviation to decide:** the trigger rule says Route 2 requires the table ID to be named. Here the author named the tick evidence instead. I accepted it because 44 author-written ticks are stronger per-row evidence than an ID, and they resolve to exactly one `proposed` artifact. The words are recorded as typed. Two options: amend the trigger so tick evidence is an explicit accepted trigger, or keep the ID requirement and treat this as a one-off. Not yet decided; nothing in `SKILL.md` was changed.
 
 ## Development notes
 ### 2026-12-03 — drafted

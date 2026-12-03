@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: method
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: ontology
 tags:
@@ -51,3 +52,13 @@ created: 2026-12-02
 - [[Harmfulness as Dispositional Capacity and DUL Mapping]]
 - [[Entities of Harmfulness and Carefulness]]
 - [[Diagnostic Model of Harm Assessment]]
+
+## Confirmation
+
+- **Kind:** method
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 37 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

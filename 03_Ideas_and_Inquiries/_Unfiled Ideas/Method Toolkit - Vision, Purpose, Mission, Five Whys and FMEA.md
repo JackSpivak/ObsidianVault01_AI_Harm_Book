@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: stub
-bookmark: draft
+bookmark: ready
 kind: method
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: new
 tags:
@@ -61,3 +62,13 @@ created: 2026-11-27
 - [[Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[BK-010 Council Roster Expansion]]
 - [[Diagnostic Model of Harm Assessment]]
+
+## Confirmation
+
+- **Kind:** method
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 26 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

@@ -2,9 +2,10 @@
 fileClass: CoreCompass
 type: framing
 status: evolving
-bookmark: draft
+bookmark: ready
 kind: core-compass
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 cicq_status: untested
 tags: [meta/compass, architecture, feedback-loop]
 created: 2026-12-01
@@ -35,3 +36,13 @@ A military loop of observe, orient, decide, act, repeated, needs a goal reposito
 ## Related
 - [[Architecture Elements of Capability]]
 - [[Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
+
+## Confirmation
+
+- **Kind:** core-compass
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 31 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: method
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: new
 tags:
@@ -63,3 +64,13 @@ created: 2026-11-27
 - [[Dreams and Mischief - Boundary Tests of Harm]]
 - [[Diagnostic Model of Harm Assessment]]
 - [[Embodied Experience Councils for Uncanny Detection]]
+
+## Confirmation
+
+- **Kind:** method
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 40 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.

@@ -2,9 +2,10 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: draft
+bookmark: ready
 kind: ontology
-kind_status: provisional
+kind_status: confirmed
+confirmation_source: CT-2026-12-03-1
 canonical_id:
 territory: new
 tags:
@@ -285,3 +286,13 @@ Four of the dropped harms have no counterpart anywhere in the 48 - Perversion of
 - [[Second-Order Taxonomic Harm]] - the one harm carried unchanged through all three taxonomy layers.
 - [[Classical Philosophy scope (legacy run, pre-revision)]] - the vault's existing Classical perspective material.
 - [[The Self-Revising Harm Ontology]] - the governance problem this taxonomy illustrates.
+
+## Confirmation
+
+- **Kind:** ontology
+- **kind_status:** confirmed
+- **Source:** classify table [[CT-2026-12-03-1]], row 7 (tick variant)
+- **Author's words:** "ticked rows confirmed"
+- **Date confirmed:** 2026-12-03
+
+> One row of a reviewed classify table, not an individual review. The author ticked this row in the artifact; the tick is the per-row evidence, and the words above are the table's attestation.
