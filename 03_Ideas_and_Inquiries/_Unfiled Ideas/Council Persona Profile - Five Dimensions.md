@@ -65,7 +65,7 @@ The five dimensions, as worded in the prompt:
 > Because the AI already "knows" everything about how a CFO or bootstrapped operator thinks, asking those pointed questions acts like a spotlight—forcing the model to dig past its surface-level summary and retrieve concrete frameworks, metrics, and speech patterns.
 
 - **Attribution:** Gemini: model and version not recorded (the transcript's final turn refers to the Gemini desktop app).
-- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 2–3 — [[How to get deeper expert personas— Verbatim Transcript (Part 1 of 3)]]
+- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 2–3 — [[Classical Philosophy Harm Taxonomy Council - Verbatim Transcript]]
 - **External references:** none in the source.
 
 ## Real-world examples

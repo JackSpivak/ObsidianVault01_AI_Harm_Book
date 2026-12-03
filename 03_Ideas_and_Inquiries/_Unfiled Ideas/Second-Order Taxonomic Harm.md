@@ -58,7 +58,7 @@ Harm ontology and taxonomy design; iatrogenic effects of measurement and classif
 > The Daoist Naturalist: "All three of you are still designing cleaner cages, better courts, and nobler rituals—and none of you measure the living battery inside the organism or the blowback of your own rules! Super-Class VII (Depletion of Vital Essence) is pure physiological and rhythmic reality: 24/7 schedules and sensory overload exhaust qi regardless of whether your laws are just or your rituals polite. And Super-Class VIII (Second-Order Taxonomic Harm) stands as the permanent check on all seven of your categories—reminding us that when any system over-classifies and over-optimizes, it destroys the slack and spontaneity that keep living systems alive."
 
 - **Attribution:** Gemini: model and version not recorded (the transcript's final turn refers to the Gemini desktop app).
-- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 5–13 — [[How to get deeper expert personas— Verbatim Transcript (Part 1 of 3)]]
+- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 5–13 — [[Classical Philosophy Harm Taxonomy Council - Verbatim Transcript]]
 - **External references:** none in the source.
 
 ## Real-world examples

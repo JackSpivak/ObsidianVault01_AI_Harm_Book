@@ -217,7 +217,7 @@ Eight super-classes, five harms each. Titles below; full text is in the transcri
 **VIII. Coercive Over-Control & Second-Order Taxonomic Harm** (Daoist, macro): 36 Second-Order Classification Harm · 37 Procrustean Standardization ("Carved Wood" Harm) · 38 Meddlesome Benevolence (Iatrogenic Intervention) · 39 Ecological Extraction & River-Damming · 40 Hyper-Optimization Brittleness (Fan Reversal)
 
 - **Attribution:** Gemini: model and version not recorded (the transcript's final turn refers to the Gemini desktop app).
-- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 5–14 — [[How to get deeper expert personas— Verbatim Transcript (Part 1 of 3)]]
+- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 5–14 — [[Classical Philosophy Harm Taxonomy Council - Verbatim Transcript]]
 - **External references:** none in the source.
 
 ## Harvest audit
