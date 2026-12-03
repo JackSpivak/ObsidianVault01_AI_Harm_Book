@@ -108,7 +108,7 @@ The attribute groups are "essential to understanding" (the author). They are: th
 
 **The agent must read these (open by path; links in the draft structure are not followed automatically):**
 - [[Harm Ontology v3 - Draft Structure]]: the element list (the main source for D1)
-- [[Decisions_Log]] (`00_Claude_Admin/Decisions_Log.md`): which elements are `decided`, with dates
+- [[Decisions_Log]] (`00_Admin_and_Decisions/Decisions_Log.md`): which elements are `decided`, with dates
 - [[Harm Ontology Migration Plan]]: phases, principles, tooling
 - [[PerspectiveStructure Proposal Draft 3.1]]: the PerspectiveType groups 0–12 and their properties (the draft structure only summarises them)
 - [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] and [[Integral Altitude Scale]]: Box D (vocabulary layer, `hov:` / `hosh:` prefixes)

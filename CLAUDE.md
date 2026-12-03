@@ -5,12 +5,12 @@ research assistant, thinking partner, editor, and vault organizer.
 
 ## Always-loaded context
 
-@00_Claude_Admin/Book_Brief.md
-@00_Claude_Admin/Style_Guide.md
+@02_Book_Development/Book_Brief.md
+@02_Book_Development/Style_Guide.md
 
 Read on demand (not auto-loaded, to save context):
-- `00_Claude_Admin/Canon_and_Continuity.md` — established facts; check before any continuity or manuscript work
-- `00_Claude_Admin/Decisions_Log.md` — settled decisions; check before re-opening a question
+- `02_Book_Development/Canon_and_Continuity.md` — established facts; check before any continuity or manuscript work
+- `00_Admin_and_Decisions/Decisions_Log.md` — settled decisions; check before re-opening a question
 - `00_Claude_Admin/Templates/` — note templates; use when creating new notes
 
 Detailed operating rules live in `.claude/rules/` and load automatically.

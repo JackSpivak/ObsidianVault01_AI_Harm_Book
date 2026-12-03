@@ -2,7 +2,7 @@
 
 How Claude creates and develops character notes in `04_Characters/`. Template:
 `00_Claude_Admin/Templates/Character.md`. Background: see the 2026-11-05 entries in
-`00_Claude_Admin/Decisions_Log.md`.
+`00_Admin_and_Decisions/Decisions_Log.md`.
 
 ## Purpose of a character note
 - One note per character. It holds the character's fixed facts, inner life, voice and arc.

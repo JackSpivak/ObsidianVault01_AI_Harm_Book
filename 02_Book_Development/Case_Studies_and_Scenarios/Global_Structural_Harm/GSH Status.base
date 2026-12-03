@@ -8,7 +8,7 @@ views:
     name: GSH notes
     filters:
       and:
-        - file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")
+        - file.inFolder("02_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm")
         - type == "idea"
     order:
       - bookmark

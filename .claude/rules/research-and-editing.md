@@ -9,7 +9,7 @@
 
 ## Editing
 - Levels: say which level you're working at — developmental (structure/argument), line (sentences/flow), or copy (grammar/consistency).
-- Preserve the author's voice; follow `00_Claude_Admin/Style_Guide.md`.
+- Preserve the author's voice; follow `02_Book_Development/Style_Guide.md`.
 - For manuscript edits, show a before/after or summary of changes unless asked to just apply them.
 - Flag rather than fix anything that changes meaning, plot, or facts.
 
