@@ -7,7 +7,7 @@ topic: "execute architecture master plan"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":92382,"contextWindow":200000,"updatedAt":1796278098058}'
+usage: '{"usedTokens":94736,"contextWindow":200000,"updatedAt":1796278474222}'
 ---
 
 **user**: read  handoff - Architecture Master Plan
@@ -378,3 +378,80 @@ One consequence to plan for: the moment it closes Obsidian, this chat disappears
 Want me to write that launcher (quit → verify → checkpoint → stop) so you can watch it fail harmlessly a few times before it's allowed to move anything?
 <!-- copilot-message {"tools":["Write-Output '=== app.json keys mentioning tray/window ==='; if (Test-Path \".obsidian\\app.json\") { (Get-Content \".obsidian\\app.json\" -Raw | ConvertFrom-Json) | Get-Member -MemberType NoteProperty | Where-Object { $_.Name -match 'tray|window|close|minimiz' } | Select-Object -ExpandProperty Name } ; Write-Output '=== raw grep ==='; Select-String -Path \".obsidian\\app.json\",\".obsidian\\appearance.json\" -Pattern \"tray|minimiz\" -ErrorAction SilentlyContinue | Select-Object Path, Line; Write-Output '=== processes now ==='; Get-Process Obsidian | Select-Object Id, ProcessName, MainWindowTitle | Format-Table -AutoSize (execute)"]} -->
 [Timestamp: 2026/12/02 23:07:35]
+
+**user**: you keep talking about doubleclicking.  is that a mouse left button doubleclick?  what am i doubleclicking on?  where will i see it?  how do i find it?
+[Timestamp: 2026/12/02 23:12:31]
+
+**ai**: Yes — **left mouse button, twice, quickly**, on a file. And the file doesn't exist yet; I'd create it when you say go. So let me answer the "where" concretely, because this is the part that trips people up.
+
+## What the thing is
+
+A `.cmd` file — a plain text file of Windows commands. Double-clicking it runs it like a small program. It's not a note, so **Obsidian will never show it** in the file list. You won't find it by searching in Obsidian.
+
+Name it something you can't mistake: `RUN - Vault Migration.cmd`.
+
+## Where it lives
+
+In the vault folder on disk:
+
+```
+C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
+```
+
+## How to get there
+
+1. Press **Win + E** (opens File Explorer).
+2. Click the address bar at the top.
+3. Paste that path, press **Enter**.
+4. You're looking at the same folder Obsidian has open. The `.cmd` file sits in the list, near `CLAUDE.md`.
+
+If Windows is hiding file extensions (the default), it will appear as `RUN - Vault Migration` with a gear-ish icon and no `.cmd` on the end. Same file.
+
+## What you'll see when you run it
+
+A black console window opens and stays open. It prints numbered checks — Obsidian processes found, checkpoint made, 47 source paths verified — then pauses with `Press any key to close`. Nothing vanishes before you can read it. It also writes a report file into the vault, which is what we review afterwards.
+
+Closing that black window in the first few seconds cancels the run. That's the only "countdown" in the whole design.
+
+## Two easier alternatives, if Explorer feels like a scavenger hunt
+
+- **Put a copy on your Desktop.** Then it's just sitting there on screen — double-click, done. Same file, different location.
+- **Run it from the Obsidian Terminal plugin** (you have it installed) by typing one line. I'd rather not, though: that shell is a child of Obsidian, so when the launcher closes Obsidian it may take its own process down with it. Explorer or Desktop is safer.
+
+One caution: once the file exists, don't double-click it out of curiosity to "see what it does." Its first action is to close Obsidian. I can build it in two stages instead — a read-only rehearsal version that checks everything and exits without touching a file, and the real one only after you've watched the rehearsal pass. That's the version I'd suggest you get familiar with first.
+[Timestamp: 2026/12/02 23:12:31]
+
+**user**: you say name it something you cant mistake.  i am not making the file.  is this the launcher?  i thought you said you were making it?
+[Timestamp: 2026/12/02 23:14:23]
+
+**ai**: Yes — the launcher **is** that file. One thing, three words I've been sloppily swapping: launcher = script = `RUN - Vault Migration.cmd`.
+
+And no, you are not making it. My sentence was badly worded: "name it something you can't mistake" meant "when I create it, I'll call it that so you can't pick the wrong file." It read as an instruction to you. That's my fault.
+
+To be unambiguous:
+
+| Thing | Who does it |
+|---|---|
+| Creating the `.cmd` file | me |
+| Naming it `RUN - Vault Migration.cmd` | me |
+| Copying a shortcut to your Desktop | me, if you want |
+| Deciding the move list, the checks, the report | me, written into the file |
+| **Double-clicking the one file** | you |
+| Typing commands | nobody |
+
+It doesn't exist because you said not to execute anything, and creating it was something I offered at the end of the last two replies rather than did. So right now there is no `RUN - Vault Migration.cmd` anywhere on your machine.
+
+So the only open question is whether I create it. Two options:
+
+1. **Rehearsal file first** — read-only. It checks every path and count, prints what it *would* move, exits without touching anything and without closing Obsidian. You watch it run, get comfortable with the black window, and we fix any mismatch. Then I make the real one.
+2. **Both at once** — rehearsal and real file side by side, clearly named, and you use only the rehearsal until you say otherwise.
+
+I'd pick 1. Whichever you choose, the file creation itself changes nothing in the vault — it's a new file at the root that Obsidian won't even display.
+[Timestamp: 2026/12/02 23:14:23]
+
+**user**: shortcut to the desktop would be great.  definitely do that
+[Timestamp: 2026/12/02 23:16:35]
+
+**ai**: Creating it now: a read-only rehearsal, a `.cmd` wrapper, and the Desktop shortcut.Now the self-test — this runs the read-only script so you're not the first person to try it:
+<!-- copilot-message {"tools":["$root = \"02_Ideas Topics Concepts\\Harm Ontology\" $folders = @( \"$root\", \"$root\\Harm Ontology v0.03.01\", \"$root\\ontology\", \"$root\\ontology\\scripts\", \"$root\\ontology\\tests\", \"$root\\ontology\\tests\\nonce\", \"$root\\ontology\\tests\\three_layer_mini\", \"$root\\ontology\\tests\\editor_first_mini\", \"$root\\Perspective Scopes\" ) foreach ($f in $folders) { if (Test-Path $f) { \"$((Get-ChildItem $f -File -Force | Where-Object { $_.Name -ne '__pycache__' }).Count) files | $f\" } else { \"MISSING | $f\" } } \"--- v0.03.01 names ---\" Get-ChildItem \"$root\\Harm Ontology v0.03.01\" -File | Select-Object -ExpandProperty Name \"--- ontology root names ---\" Get-ChildItem \"$root\\ontology\" -File | Select-Object -ExpandProperty Name \"--- scripts names ---\" Get-ChildItem \"$root\\ontology\\scripts\" -File | Select-Object -ExpandProperty Name \"--- Perspective Scopes names ---\" Get-ChildItem \"$root\\Perspective Scopes\" -File | Select-Object -ExpandProperty Name (execute)","\"engine exists: $(Test-Path '01_Harm_Ontology_Engine')\" \"v0.01.00 exists: $(Test-Path '01_Harm_Ontology_Engine\\v0.01.00')\" \"unfiled: $((Get-ChildItem '02_Ideas Topics Concepts\\_Unfiled Ideas' -File -ErrorAction SilentlyContinue).Count)\" \"wc folder: $((Get-ChildItem '02_Ideas Topics Concepts\\Book Development' -File).Count)\" \"desktop user: $env:USERPROFILE\\Desktop -\u003e $(Test-Path \"$env:USERPROFILE\\Desktop\")\" \"desktop onedrive: $env:USERPROFILE\\OneDrive\\Desktop -\u003e $(Test-Path \"$env:USERPROFILE\\OneDrive\\Desktop\")\" \"desktop shell: $([Environment]::GetFolderPath('Desktop')) -\u003e $(Test-Path ([Environment]::GetFolderPath('Desktop')))\" \"git: $(git rev-parse --abbrev-ref HEAD) @ $(git rev-parse --short HEAD)\" \"dirty: $((git status --porcelain | Measure-Object -Line).Lines) line(s)\" (execute)","Get-ChildItem \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\tests\\nonce\" -File | Select-Object -ExpandProperty Name; \"--- tests root ---\"; Get-ChildItem \"02_Ideas Topics Concepts\\Harm Ontology\\ontology\\tests\" -File | Select-Object -ExpandProperty Name; \"--- root files ---\"; Get-ChildItem -File | Select-Object -ExpandProperty Name (execute)","write (edit): _Migration_Rehearsal.ps1","write (edit): CHECK - Migration Rehearsal.cmd","$vault = \"ObsidianVault01_AI_Harm_Book\" $desktop = [Environment]::GetFolderPath('Desktop') $target = Join-Path $vault 'CHECK - Migration Rehearsal.cmd' \"desktop: $desktop\" \"target exists: $(Test-Path -LiteralPath $target)\" $ws = New-Object -ComObject WScript.Shell $lnkPath = Join-Path $desktop 'Check Migration (read-only).lnk' $lnk = $ws.CreateShortcut($lnkPath) $lnk.TargetPath = $target $lnk.WorkingDirectory = $vault $lnk.Description = 'Read-only rehearsal of the vault migration: checks paths, counts and git state. Moves nothing.' $lnk.IconLocation = \"$env:SystemRoot\\System32\\WindowsPowerShell\\v1.0\\powershell.exe,0\" $lnk.Save() \"shortcut written: $(Test-Path -LiteralPath $lnkPath)\" $check = $ws.CreateShortcut($lnkPath) \" target: $($check.TargetPath)\" \" workdir: $($check.WorkingDirectory)\" (execute)","powershell.exe -NoProfile -ExecutionPolicy Bypass -File \".\\_Migration_Rehearsal.ps1\"; \"EXITCODE=$LASTEXITCODE\" (execute)"]} -->
+[Timestamp: 2026/12/02 23:16:35]
