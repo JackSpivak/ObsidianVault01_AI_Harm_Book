@@ -35,7 +35,8 @@ A living index of specialized skills available to Copilot in this vault. Since O
 
 ## Other Registered Vault Skills
 *(Reference list of standard built-in or plug-in skills available in the environment)*
-* `bookmark-index-maintainer` — Maintains and extends numbered bookmark taxonomies.
+* `bookmark-index-maintainer` — Maintains and extends numbered bookmark taxonomies. *(Still in `.claude/skills` as of 2026-12-03, so Copilot does not load it; see the note below.)*
+* `idea-harvester` — Harvests candidate idea, design-idea, core-compass and inquiry stubs from a transcript or braindump and proposes them for approval. Moved to `copilot/skills/idea-harvester/` on 2026-12-03 so Copilot can load it.
 * `deep_person_research` — Exhaustive background research brief on a named person.
 * `harm-ontology-gap-analyst` — Focused inquiry into the adequacy of a harm ontology.
 * `json-canvas` — Creates and edits JSON Canvas (`.canvas`) files.
