@@ -34,7 +34,7 @@ Council and panel design; persona prompting; the tension between specifying an a
 ## Summary
 
 - The source starts from an existing three-dimension persona prompt (perspective, style, rules). Asked whether to add dimensions or add detail, it answers: both, and adds two dimensions - Mental Models, and Blind Spots & Friction.
-- The reason given is failure mode, not completeness: telling a model to "write more" about perspective or style produces fluff, while the two new dimensions give the expert analytical tools and force it to clash instead of politely agreeing.
+- The reason given is failure mode, not completeness: asking a model to write more about perspective or style produces fluff, while the two new dimensions give the expert analytical tools and force it to clash instead of politely agreeing.
 - Each dimension carries pointed sub-questions. These act as a spotlight: the model already holds the expert knowledge, and the specific question forces retrieval of concrete frameworks, metrics and speech patterns instead of a safe summary.
 - A consequence the source draws explicitly: detail appearing in a generated example is not evidence that the prompt contained it. Detail only belongs in the prompt when you want to steer toward a particular flavour of expert.
 
@@ -44,7 +44,7 @@ Council and panel design; persona prompting; the tension between specifying an a
 
 > Simply telling an AI to "write more" about a persona's Perspective or Style usually results in fluff. Adding Mental Models gives the expert actual analytical tools to use during a debate, while Blind Spots & Friction forces them to clash with other council members instead of politely agreeing.
 
-> Design a council of [INSERT NUMBER, e.g., 4] distinct experts. Do NOT summarize them in short blurbs. For each expert, generate a deep, comprehensive profile in Markdown format using the exact five dimensions below. Write at least 3-4 substantive bullet points or a dense paragraph per dimension.
+> Design a council of [INSERT NUMBER, e.g., 4] distinct experts. Do NOT summarize them in short blurbs. For each expert, generate a deep, comprehensive profile in Markdown format using the exact five dimensions below. Write at least 3–4 substantive bullet points or a dense paragraph per dimension.
 
 The five dimensions, as worded in the prompt:
 
