@@ -64,6 +64,11 @@ fields:
         "2": confirmed
     path: ""
     id: kStat1
+  - name: confirmation_source
+    type: Input
+    options: {}
+    path: ""
+    id: cSrc2
 ---
 
 # Idea (fileClass)
@@ -76,6 +81,12 @@ This is the **single source of allowed property values for idea notes**. Metadat
 - `territory`: new | revisited
 - `revisits`: link to the page being revisited (only when `territory: revisited`)
 - `kind`: ontology | book | core-compass | method. Routes the note to its bookmark index. Set by the harvester as a guess, then confirmed by the author.
-- `kind_status`: provisional | confirmed. The harvester sets `provisional` and never sets `confirmed`; only the author does. The filer routes only on `confirmed`. To confirm: the author says "Confirm 'provisional'", kind_status moves to `confirmed`, and the author's exact words go in the note's `## Confirmation` section.
+- `kind_status`: provisional | confirmed. The harvester sets `provisional` and never sets `confirmed`; only the author does. The filer routes only on `confirmed`.
+- `confirmation_source`: which author act confirmed the kind. Two routes, and only two:
+  1. `per-note` — the author's instruction names this note and restates the kind. Recorded as `per-note`; the note's `Confirmation` section carries that instruction verbatim.
+  2. `CT-<date>-<n>` — the author named a classify table, e.g. `CT-2026-12-03-1`. The table is a frozen artifact in `00_Admin_and_Decisions/Classify_Tables/`; the note's `Confirmation` section records the table's words, attributed to the table and to the row, never as an individual review.
+  - Empty while `provisional`. A table confirmation covers only the rows hashed into that artifact; if the note's `kind` later changes, the confirmation is stale and the note reverts to `provisional`.
+  - To confirm: the author says "Confirm '[note]' as [kind]" (route 1) or "confirm CT-[date]-[n]" (route 2). A bare "yes", "confirm all" or plan approval is neither, and writes `provisional` only.
+  - The author's exact words go in the note's `## Confirmation` section under every route. A `confirmed` note with no such record is a defect; the session-start validator (`.claude/hooks/unfiled-check.ps1`) reports it.
 
 To add or rename a field, edit it here (or through Metadata Menu's fileClass view). To rename a property across all notes, use Obsidian's **All properties** view, then update the name here too.

@@ -45,5 +45,6 @@ created: {{date:YYYY-MM-DD h:mm a}}
 ## Confirmation
 - **Kind:** (set by the harvester as provisional; confirmed by the author only)
 - **kind_status:** provisional → confirmed (move on the author's instruction only)
+- **Source:** (per-note | classify table CT-<date>-<n>, with the row number when a table)
 - **Author's words:** "<exact words the author typed to confirm, in quotation marks>"
 - **Date confirmed:** <YYYY-MM-DD>

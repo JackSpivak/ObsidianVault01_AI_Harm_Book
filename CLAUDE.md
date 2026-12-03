@@ -63,6 +63,7 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 
 ## Note creation rules
 - New idea notes use `00_Admin_and_Decisions/Templates/Idea.md`, start at `status: seed`, go in `03_Ideas_and_Inquiries/_Unfiled Ideas/` with `bookmark: draft`, and are filed via the bookmark-index-maintainer skill. Every idea note carries a `kind` (ontology, book, core-compass or method) and a `kind_status`: the harvester proposes `kind` as `provisional`, the author confirms it, and the filer routes only `confirmed` notes. The allowed values are defined in `00_Admin_and_Decisions/FileClasses/Idea.md`. See `Decisions_Log.md` 2026-11-13 and 2026-12-01.
+- Kind confirmation has exactly two routes, and the model never sets `confirmed` on its own judgment: a per-note instruction naming the note and the kind (`confirmation_source: per-note`), or an instruction naming a frozen classify table (`confirmation_source: CT-<date>-<n>`), whose hashed roster fixes what that one act covered. Both record the author's exact words in the note's Confirmation section. Bare "yes", "confirm all" and plan approval write `provisional` only. See `Decisions_Log.md` 2026-12-03.
 - When creating any note from conversation content (ideas, research, characters, world building), include two sections: 
 	- Summary (your paraphrase) and 
 	- Original wording immediately below it, containing:

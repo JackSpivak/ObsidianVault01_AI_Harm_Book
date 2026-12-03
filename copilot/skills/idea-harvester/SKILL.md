@@ -2,7 +2,7 @@
 name: idea-harvester
 description: Harvests candidate ideas, design ideas, core compass notes and inquiry stubs from a Copilot transcript (archived or live), an attached transcript file, or a braindump, and proposes stubs for approval. Creates notes only in the intake folder; filing is done by bookmark-index-maintainer. Use when the user says "harvest", "braindump", or asks what is new in a conversation.
 metadata:
-  version: "0.3-draft"
+  version: "0.4-draft"
   status: draft, migrated to copilot/skills 2026-12-03
 ---
 
@@ -158,27 +158,74 @@ This mode is the only one that edits notes which already exist. It does not crea
 2. For each note, read its title, `Summary`, and `Original wording`. Propose one `kind` from the four allowed values, using only what the note says. Do not infer from the filename alone.
 3. Give a one-line reason per proposal, quoting the phrase from the note that supports it.
 4. If the note does not support any kind, propose nothing: leave `kind` empty and add `> [!todo] needs kind`.
-5. Present one review table: note, proposed `kind`, reason, and any note marked `needs kind`. Wait for the user's answer. Accept "yes", "adjust" or "cancel", and per-row changes.
+5. Write the table as an artifact before showing it: `00_Admin_and_Decisions/Classify_Tables/CT-<YYYY-MM-DD>-<n>.md`, `status: proposed`, with the row table, a canonical roster block and its hash (format in § Table confirmation). `<n>` is the next free number for that date. Excluded notes are listed in an `excluded` block, never silently dropped.
+6. Present the table with its ID, and wait. Accept "yes", "adjust" or "cancel", and per-row changes.
 
 **Writing:**
 - Only after approval, set `kind` to the approved value and `kind_status: provisional`. This holds whether the value is the harvester's proposal or one the user typed in.
-- Classify mode writes `provisional` only. It never writes `confirmed`. Confirmation is a separate action (see "Confirm mode"), so classify cannot reach it, even by misreading this procedure.
+- Classify mode writes `provisional` only. It never writes `confirmed`, and never sets `confirmation_source`. Confirmation is a separate action (see "Confirm mode"), so classify cannot reach it, even by misreading this procedure. If the table artifact's row set or any `kind` changes after the artifact was issued, issue a new artifact with a new ID; the old one covers nothing.
 - Re-running on a note that is `provisional` re-proposes it. Its previous proposal is replaced, not kept as a second value.
 
-**Report:** notes classified, notes left as `needs kind`, notes skipped as confirmed, and that nothing is filed. Filing remains the bookmark skill's job, and the filer routes only `confirmed` notes.
+**Report:** notes classified, notes left as `needs kind`, notes skipped as confirmed, the table artifact's ID, and that nothing is filed. Filing remains the bookmark skill's job, and the filer routes only `confirmed` notes.
 
 ## Confirm mode (separate from classify)
 
 Confirmation is the only action that sets `kind_status: confirmed`. It is deliberately a different procedure from classify, so a classify run cannot confirm anything.
 
-**Trigger:** only an explicit per-note instruction, naming the note, for example "confirm [note name] as ontology". A bulk instruction ("confirm all", "yes to all", "looks good") is refused. Ask for one note at a time.
+Two routes exist, and only two. Both are the author's act; the harvester records it and never supplies it. Neither route lets the model decide a kind.
 
-**Procedure:**
+### Route 1: per-note
+
+**Trigger:** an instruction that names the note and restates the kind, for example "confirm [note name] as ontology".
+
 1. Name the note and the `kind` being confirmed, and wait for the user to restate it.
-2. Only then set `kind_status: confirmed` on that one note.
-3. Record the confirmation with the user's exact words, in the note's `Confirmation` section (see below). A confirmation with no quote is not made.
+2. Only then set `kind_status: confirmed` and `confirmation_source: per-note` on that one note.
+3. Record the instruction verbatim in the note's `Confirmation` section.
 
-**Confirmation record:** each confirmed note carries a `Confirmation` section containing the user's words verbatim, the date, and the confirmed `kind`. The same rule as the quote rule in CLAUDE.md applies: never reconstructed, and attributed to the user. A `confirmed` note with no such record is a defect, and the validator reports it.
+An instruction that does not name the note is not a trigger: ask for the note to be named.
+
+### Route 2: classify table
+
+**Trigger:** an instruction that names a table ID, for example "confirm CT-2026-12-03-1". A bare "yes", "looks good" or "confirm all" is not a trigger, even directly under a table: ask for the ID.
+
+1. Resolve `00_Admin_and_Decisions/Classify_Tables/<table_id>.md`. Missing → refuse. `status:` not `proposed` → refuse and report its state (already `confirmed`, or `superseded`).
+2. Recompute the hash from the roster block and compare it with `hash:`. On a mismatch, refuse, report which lines drifted, and reissue as a new ID. Never repair silently, and never confirm around a bad hash.
+3. For every roster row whose note is still `provisional` and whose `kind` matches the roster line, set `kind_status: confirmed` and `confirmation_source: <table_id>`.
+4. List any note whose current `kind` differs from its roster line. It is not confirmed; the author confirms it separately.
+5. Append one dated entry to the artifact's Attestation block: the author's exact words, `status: confirmed`, the number of rows confirmed, and the evidence (`attestation`, or `ticks <n> of <m>`).
+6. Record in every confirmed note: the author's exact words, attributed to the table and its row number, and marked as not an individual review.
+
+### Table confirmation: artifact format
+
+The artifact is the reason a single act can be honest. It is written by classify mode and frozen before the author sees it. Frontmatter: `type: classify-table`, `table_id`, `status: proposed → confirmed → superseded`, `rows`, `excluded`, `hash`, `created`.
+
+Two blocks carry the scope, and only these two are hashed:
+
+- An `excluded` fenced block listing notes deliberately outside the table (already confirmed), so a reader can see what one "yes" does not cover.
+- A `roster` fenced block, one line per row, `exact note filename|kind`, in the order written and kept alphabetical. The hash is SHA-256 over those lines exactly as written, joined with a single newline and no trailing newline, UTF-8, first 12 hex characters, written as `sha256:<12 hex>`. Display titles and reasons are excluded on purpose: fixing prose must not invalidate a confirmation, but changing a kind or the row set must. The hash is taken over the block, never over the whole file, so later attestation notes cannot disturb it.
+
+### Refusals (all routes)
+
+- Approval of a classify plan, before an artifact exists. That is a `provisional` write, nothing more.
+- "Yes", "confirm all", "looks good", or any approval that does not name the note or the table ID.
+- A table that has not been shown to the author.
+- A hash mismatch, or rows added after the hash was taken.
+- Any instruction that asks the harvester to decide the kinds, sample them, or confirm its own confidence.
+- Never tick a checkbox in the artifact. Ticks are the author's; the harvester reads them.
+
+### The tick variant
+
+For a contentious batch the author may tick the row boxes in the artifact instead of relying on one attestation for the whole table.
+
+- Only ticked rows are confirmed; the evidence line reads `ticks <n> of <m>`, and unticked rows stay `provisional`.
+- The attestation sentence still supplies the quote, because a tick is evidence of per-row review, not words.
+- A tick outside the roster, or a ticked row whose `kind` no longer matches, is refused.
+
+### Withdrawal
+
+"Revert [note] to provisional": set `kind_status: provisional`, clear `confirmation_source`, append a dated entry to the note and to the artifact. Append-only; nothing is deleted, and the artifact is never reverted to `proposed`.
+
+**Confirmation record:** each confirmed note carries a `Confirmation` section with the confirmed `kind`, `kind_status`, the **Source** (`per-note` or the table ID with its row number), the author's words verbatim, and the date. The CLAUDE.md quote rule applies unchanged: never reconstructed, always attributed. A table-sourced record must say it was one row of a reviewed table, not an individual review. A `confirmed` note with no such record is a defect; `.claude/hooks/unfiled-check.ps1` reports it at session start, including a `confirmation_source` that does not resolve or no longer matches.
 
 ## Inquiry stubs
 
