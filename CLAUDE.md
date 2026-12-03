@@ -57,7 +57,7 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 - **Additive Rigor & Preservation (Treating Frameworks as Versioned Artifacts):** When updating existing frameworks, design notes, or multi-point lists, always read the current file first and preserve all previously established points/constraints. *(Rationale: Combat the natural AI bias toward recency over structural integrity—avoiding "synthesis amnesia" where recent conversational novelty silently drops older, hard-won consensus.)*
 
 ## Note creation rules
-- New idea notes use `00_Claude_Admin/Templates/Idea.md` (stubs too: `status: stub`), go in `02_Ideas Topics Concepts/_Unfiled Ideas/` with `bookmark: draft`, and are filed via the bookmark-index-maintainer skill. See `Decisions_Log.md` 2026-11-13.
+- New idea notes use `00_Claude_Admin/Templates/Idea.md`, start at `status: seed`, go in `03_Ideas_and_Inquiries/_Unfiled Ideas/` with `bookmark: draft`, and are filed via the bookmark-index-maintainer skill. See `Decisions_Log.md` 2026-11-13 and 2026-12-01.
 - When creating any note from conversation content (ideas, research, characters, world building), include two sections: 
 	- Summary (your paraphrase) and 
 	- Original wording immediately below it, containing:
@@ -69,3 +69,4 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 - Never reconstruct or polish the quotes.
 - If you can't locate the exact wording, say so.
 - Design ideas (naming rules, class design, governance commitments, open choices between options) use the `DesignIdea` fileClass (`00_Claude_Admin/FileClasses/DesignIdea.md`) and `Templates/Design Idea.md`. They are never `type: idea`. Ideas use `Idea.md`. Decisions are logged only in `Decisions_Log.md`; a design idea becomes `status: decided` (frozen) with a `decision_ref` link once its row exists.
+- Methods (repeatable procedures: steps, inputs, outputs, pass criteria) use the `Method` fileClass (`00_Claude_Admin/FileClasses/Method.md`) and `Templates/Method.md`. They live in `01_Harm_Ontology_Engine/_Methods/`, outside the version folders, and are never `type: idea`. Status is `draft` → `tested` → `adopted` → `superseded`; a material change creates a new edition linked by `supersedes` instead of editing an adopted note. A run records itself in a session or result note that links to the method; the method note does not list its runs.
