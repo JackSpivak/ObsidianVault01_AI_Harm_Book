@@ -13,7 +13,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 ## High-Level Intent
 - **Separation of Concerns:** Separate the rigorous, formal engineering of the Interdisciplinary Harm Ontology (the "Engine") from book development (outlines, chapters, characters, chronology, case studies, and the Writer's Room sandbox).
 - **Co-evolution:** Keep both hemispheres in a single Obsidian vault so they continuously inform each other (ontology informs narrative scenarios; narrative cases test the ontology).
-- **Time-Versioned Ontology Releases:** Structure the ontology branch to support immutable version snapshots (`v0.03.01`, `v3.1`, etc.) so historical models and schema-vocabulary layers remain intact and referenceable.
+- **Time-Versioned Ontology Releases:** One active release line (`v0.03.01`), with immutable dated snapshots when a release closes, so historical models and schema-vocabulary layers remain intact and referenceable. `v3.1` is a direction label from the November schema work, **not** a second release branch; see the version reconciliation section below.
 
 ## What This Will Enable
 1. **Frictionless Engineering:** A dedicated zone (`01_Harm_Ontology_Engine/`) for TTL files, SHACL shapes, SKOS catalogs (`hovoc:`), formal decisions, and structured ontology testing laboratories.
@@ -32,17 +32,17 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   └── Decisions_Log.md                  <— (Centralized settled decisions log)
 │
 📂 01_Harm_Ontology_Engine/
-│   📂 v0.03.01/                          <— (Historical / Draft Snapshot Version)
+│   📂 v0.03.01/                          <— (Active Development / Snapshot Version, uniting v0.03.01 and v3.1 proposals)
+│   │   ├── 📂 00_Methods/                <— (Techniques, procedures, and skill development e.g., "Council of Experts", rich narrative gathering)
 │   │   ├── 📂 01_Core_Model/             <— (Factors, CausalRoles, Effects, Chains, AffectedEntities)
 │   │   ├── 📂 02_Judging_Layer/          <— (Assessments, HarmDeterminations, Horizons, Standards)
-│   │   ├── 📂 03_Perspectives_and_Catalogs/<— (PerspectiveTypes, Council Schemes, hovoc: Vocabularies)
+│   │   ├── 📂 03_Perspectives_and_Catalogs/<— (PerspectiveTypes, Council Schemes, hovoc: Vocabularies, v3.1 perspective proposals)
 │   │   ├── 📂 04_Remedies_and_Procedures/  <— (AssessmentProcedure, Remedies, Enforcement, Obligations)
-│   │   ├── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, Migration plans)
+│   │   ├── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, v3.1 skeleton schemas & migration plans)
 │   │   └── 📂 06_Testing_and_Stress_Tests/ <— (Ontology testing laboratory)
 │   │       ├── 📂 01_Test_Proposals_and_Plans/     <— (Planned test suites, competency questions)
 │   │       ├── 📂 02_Test_Results_and_Runlogs/     <— (Completed test runs, nonce results, gap analyses)
 │   │       └── 📂 03_Test_Corpus_and_Artifacts/    <— (Poems, news articles, historical accounts, post-mortem cases)
-│   📂 v3.1_Current/                      <— (Active Development Version mirroring the layers above)
 │   └── _Harm Ontology Bookmark Index.md
 │
 📂 02_Book_Development/
@@ -76,6 +76,65 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 ├── CLAUDE.md                             <— (General agent instructions & vault guidelines)
 └── Interdisciplinary Harm Ontology.ttl   <— (Master TTL file)
 ```
+
+---
+
+## Version Reconciliation: `v0.03.01` vs `v3.1` (evidence gathered 2026-12-02)
+
+**Finding: there is one active line, not two.** `Harm Ontology v0.03.01/` is the live, documented folder. `v3.1` is a direction label carried by a handful of older (November 22 and earlier) notes. **No `v3.1_Current/` folder exists in the vault today** — it only existed in this plan's proposed tree.
+
+| Signal | `v0.03.01` | `v3.1` |
+|---|---|---|
+| Newest file | `Harm Ontology v0.03.01 Draft Model.md` — written 2026-12-02 14:18, body revised 2026-11-26, status Proposed | No folder. Newest v3.1-named note is `Harm Ontology v3.1 - Skeleton Schema (proposed).md` — 2026-11-22 |
+| Master index | `_Harm Ontology v0.03.01 Bookmark Index.md` — 2026-12-01, `status: current` | Root `_Harm Ontology Bookmark Index.md` — last modified 2026-11-22, `status: developing` |
+| Roadmap / ledger | `Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md` **already sits inside** `Harm Ontology v0.03.01/`; the v0.03.01 index says its items were "Inherited from v3.1; new v0.03.01 items should be added here" | — |
+| Old naming | Root `_Harm Ontology v0.03.1 Bookmark Index.md` is only a redirect stub to the v0.03.01 index | — |
+
+### Proposed merge rule (relocation + labelling only; no content merged)
+1. **One version folder:** `01_Harm_Ontology_Engine/v0.03.01/` with the layer subfolders, the testing laboratory, and the new `00_Methods/`. `v3.1_Current/` is removed from the tree.
+2. **v3.1-named artifacts do not get a branch.** They land by type:
+   - `Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md` → `_Indexes_and_Ledgers/` (it is a ledger spanning all layers, not schema output). Rename to `v0.03.01 — Feature Roadmap and Change Ledger` and keep `Harm Ontology v3.1 Roadmap` as an alias so existing links resolve.
+   - v3 schema drafts — `Harm Ontology v3 - Draft Structure.md`, `… (rev 2026-11-20).md`, `Harm Ontology v3.1 - Skeleton Schema (proposed).md`, `Harm Ontology v3 Harm Assessment Schema Extensions (Proposed).md`, `Harm Ontology v3 Provisional Release Brief.md`, `Harm Ontology v3 Three-Layer Mini Example Brief.md` → `v0.03.01/05_Schema_and_Technical/_Superseded_v3_Drafts/`. Kept, clearly marked, never mixed into live schema.
+   - `Harm Ontology v3 Test Summary.md` → `v0.03.01/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/_Legacy/`.
+   - `Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md` → held for review (discrepancy b below).
+   - PerspectiveStructure family → `v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/`: `PerspectiveStructure 0.01.md`, `PerspectiveStructure Proposal Draft 3.1.md` (the index calls this **0.02**, not 3.1), and `Handoff - PerspectiveStructure 0.02.md` side by side as generations.
+
+### Discrepancies needing author review before execution
+- **a. Two "current" PerspectiveStructure numbers.** `PerspectiveStructure 0.01` is indexed as the base state "under seven-council review"; `PerspectiveStructure Proposal Draft 3.1` is indexed as **0.02**, "placed in v3". Decide whether 0.02 supersedes 0.01, or they are different objects (type vs specification).
+- **b. Two design-note sets dated 2026-11-23.** `Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md` (v3 label) and `Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md`. Confirm the v3 note is absorbed, or keep it in `_Superseded_v3_Drafts/`.
+- **c. Roadmap title.** Rename to v0.03.01 (recommended) or keep "v3.1" as a visible direction marker, accepting that future searches for a version will return two numbers for one line.
+- **d. TTL numbering.** The only TTL lineage is `Interdisciplinary Harm Ontology v1.ttl` (+ root `.ttl`), while the model is documented as v0.03.01. Confirm whether the TTL is the v1 realisation of the v0.03.01 model and record that mapping in `05_Schema_and_Technical/`.
+- **e. Plan defect.** Table B sends the 37 `Harm Ontology/` root files to "table D", but table D is vault-root files. Table C2 below replaces that pointer.
+
+### C2. `Harm Ontology/` root files (37) — grouped destinations
+| Group | Files | Destination |
+|---|---|---|
+| Layer series HO-I / HO-II / HO-III | `HO-I.a`–`HO-I.c`, `HO-II.a`–`HO-II.e`, `HO-II.d.3`, `HO-III.a`, `HO-III.b`, `HO-006`, `HO-premise No Intrinsic Harmfulness` | Split by layer: HO-I → `01_Core_Model/`; HO-II → `02_Judging_Layer/`; HO-III + crosswalks → `03_Perspectives_and_Catalogs/` |
+| Framing essays | `HO-000`, `HO-001`, `HO-002`, `HO-002.a`, `HO-003`, `HO-004`, `HO-005`, `Classes and Concepts - How Elements Are Represented` | `01_Core_Model/` (HO-002 / HO-002.a also seed `00_Methods/`, see charter) |
+| Perspective / council material | `PerspectiveStructure 0.01`, `PerspectiveStructure Proposal Draft 3.1`, seven `v-0.01 *Council Review of - PerspectiveStructure 0.01` files, `HO-II.d.3 Hub and Spoke Pattern`, `Vocabulary Crosswalk`, `Integral Altitude Scale`, `Harm Ontology - Explanations from 2026-11-19 (Agents and Instance Properties)` | `03_Perspectives_and_Catalogs/` (+ `PerspectiveStructure/` and `Council_Reviews/` subfolders) |
+| v3-lineage drafts | see merge rule item 2 | `05_Schema_and_Technical/_Superseded_v3_Drafts/` or `06_Testing…/02_…/_Legacy/` |
+| Old indexes | `_Harm Ontology Bookmark Index.md`, `_Harm Ontology v0.03.1 Bookmark Index.md` | Retire as redirect stubs pointing at `v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md` (keep filenames so old links resolve) |
+
+---
+
+## `00_Methods/` — charter and seed list
+
+**Purpose:** how the work is done, not what the model says. Techniques, methods, procedures, and skill development: seating and briefing a "council of experts", synthesising council reviews, gathering rich narrative content, extracting cases from news/history, designing stress tests and competency-question matrices, and AI collaboration patterns.
+
+**Boundary rules (so Methods does not compete with Sessions or Results):**
+- A **method note** states repeatable steps, inputs, outputs, and pass criteria. It lives in `00_Methods/`.
+- A **session note** records one run or one conversation, including its reasoning. It lives in `00_Admin_and_Decisions/Admin/Sessions/` (Table C convention).
+- A **result note** records output — reviews, runlogs, gap tables. It lives in `06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/`.
+- Methods are linked from the sessions that used them; sessions are not copied into Methods.
+
+**Seed candidates:**
+| Source | Content | Action |
+|---|---|---|
+| `Process Working with AI LLM - Problems and Fixes.md` (vault root) | AI collaboration procedure | Move here instead of `00_Admin_and_Decisions/Admin/` |
+| `HO-002 Ontology Stress-Test Suite.md`, `HO-002.a Assessment-Everywhere Test Strategy.md` (vault root of `Harm Ontology/`) | Test method and competency-question strategy | Copy the method text here as a Methods note; originals stay with the core model |
+| `Harm Categories Causal Chain Methodology Part 1–4` | Causal-chain construction method, currently marked Scratch | Review: promote the repeatable procedure to `00_Methods/`, keep the scratch reasoning in `01_Core_Model/` |
+| `2026-11-20 Harm Ontology Sample Review and Methodology` (session) | Council review procedure | Stays in Sessions; extract a stable method note here |
+| `Perspective Scopes/` runs (nine files) | Council seating and scope-derivation practice | Sessions and results stay in `03`/`06`; the seating procedure becomes a Methods note |
 
 ---
 
@@ -128,7 +187,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 
 | Current subpath (file count) | Proposed destination | Confidence |
 |---|---|---|
-| `Harm Ontology/` root files (37) | `01_Harm_Ontology_Engine/` — v0.03.01 material to `v0.03.01/…`, v3 material to `v3.1_Current/…`, indexes to `_Indexes_and_Ledgers/`; see table D | Mixed — review |
+| `Harm Ontology/` root files (37) | `01_Harm_Ontology_Engine/v0.03.01/` — one active line; per-group destinations in table C2 above | Mixed — review |
 | `Harm Ontology/Harm Ontology v0.03.01/` (13) | `01_Harm_Ontology_Engine/v0.03.01/` (preserve internal layer structure) | High |
 | `Harm Ontology/ontology/` (9) + `ontology/scripts/` (7) | `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/` | Medium |
 | `Harm Ontology/ontology/tests/` (2), `tests/nonce/` (13), `tests/editor_first_mini/` (3), `tests/three_layer_mini/` (6) | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/` — nonce/results → `02_Test_Results_and_Runlogs/`, suites and plans → `01_Test_Proposals_and_Plans/`, source texts → `03_Test_Corpus_and_Artifacts/` | High |
