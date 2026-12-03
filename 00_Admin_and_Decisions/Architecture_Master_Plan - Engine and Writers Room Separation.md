@@ -32,17 +32,25 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   └── Decisions_Log.md                  <— (Centralized settled decisions log)
 │
 📂 01_Harm_Ontology_Engine/
+│   ├── 📂 v0.01.00/                      <— (FROZEN ARCHIVE: the v1.0 line; all early testing ran on it. No new work)
+│   │   ├── 📂 01_Core_Model/             <— (Compendium, Meta-Category V crosswalk)
+│   │   ├── 📂 05_Schema_and_Technical/   <— (v1.0.3 TTL, pre-repair original, inventory + validator, migration plan)
+│   │   └── 📂 06_Testing_and_Stress_Tests/ <— (Nonce experiments: protocols, results, TTL variants)
+│   │       ├── 📂 01_Test_Proposals_and_Plans/
+│   │       ├── 📂 02_Test_Results_and_Runlogs/
+│   │       └── 📂 03_Test_Corpus_and_Artifacts/
 │   📂 v0.03.01/                          <— (Active line. v3.1 is a retired label, not a second branch)
 │   │   ├── 📂 00_Methods/                <— (Techniques, procedures, and skill development e.g., "Council of Experts", rich narrative gathering)
+│   │   ├── 📂 00_Design_Notes/           <— (Design guide, design notes Part 1 and Part 2, open design questions)
 │   │   ├── 📂 01_Core_Model/             <— (Factors, CausalRoles, Effects, Chains, AffectedEntities)
 │   │   ├── 📂 02_Judging_Layer/          <— (Assessments, HarmDeterminations, Horizons, Standards)
 │   │   ├── 📂 03_Perspectives_and_Catalogs/<— (PerspectiveTypes, Council Schemes, hovoc: Vocabularies, PerspectiveStructure generations)
 │   │   ├── 📂 04_Remedies_and_Procedures/  <— (AssessmentProcedure, Remedies, Enforcement, Obligations)
-│   │   ├── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, migration plans, _Superseded_v3_Drafts/)
+│   │   ├── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, migration plans, _Superseded_v3_Drafts/, _Scripts/)
 │   │   └── 📂 06_Testing_and_Stress_Tests/ <— (Ontology testing laboratory)
 │   │       ├── 📂 01_Test_Proposals_and_Plans/     <— (Planned test suites, competency questions)
-│   │       ├── 📂 02_Test_Results_and_Runlogs/     <— (Completed test runs, nonce results, gap analyses)
-│   │       └── 📂 03_Test_Corpus_and_Artifacts/    <— (Poems, news articles, historical accounts, post-mortem cases)
+│   │       ├── 📂 02_Test_Results_and_Runlogs/     <— (Completed test runs, gap analyses; _Legacy/)
+│   │       └── 📂 03_Test_Corpus_and_Artifacts/    <— (Poems, news articles, historical accounts, post-mortem cases, v3 toy ledgers)
 │   └── _Harm Ontology Bookmark Index.md
 │
 📂 02_Book_Development/
@@ -99,12 +107,35 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
    - `Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md` → held for review (discrepancy b below).
    - PerspectiveStructure family → `v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/`: `PerspectiveStructure 0.01.md`, `PerspectiveStructure Proposal Draft 3.1.md` (the index calls this **0.02**, not 3.1), and `Handoff - PerspectiveStructure 0.02.md` side by side as generations.
 
-### Discrepancies needing author review before execution
-- **a. Two "current" PerspectiveStructure numbers.** `PerspectiveStructure 0.01` is indexed as the base state "under seven-council review"; `PerspectiveStructure Proposal Draft 3.1` is indexed as **0.02**, "placed in v3". Decide whether 0.02 supersedes 0.01, or they are different objects (type vs specification).
-- **b. Two design-note sets dated 2026-11-23.** `Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md` (v3 label) and `Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md`. Confirm the v3 note is absorbed, or keep it in `_Superseded_v3_Drafts/`.
-- **c. Roadmap title.** Rename to v0.03.01 (recommended) or keep "v3.1" as a visible direction marker, accepting that future searches for a version will return two numbers for one line.
-- **d. TTL numbering.** The only TTL lineage is `Interdisciplinary Harm Ontology v1.ttl` (+ root `.ttl`), while the model is documented as v0.03.01. Confirm whether the TTL is the v1 realisation of the v0.03.01 model and record that mapping in `05_Schema_and_Technical/`.
-- **e. Plan defect.** Table B sends the 37 `Harm Ontology/` root files to "table D", but table D is vault-root files. Table C2 below replaces that pointer.
+### Resolved 2026-12-02 (author decisions)
+- **a. PerspectiveStructure generations coexist.** Both keep their content; they are renamed by generation, not by number:
+  - `PerspectiveStructure 0.01.md` → **`PerspectiveStructure (original).md`**
+  - `PerspectiveStructure Proposal Draft 3.1.md` → **`PerspectiveStructure (revised).md`**
+  - Aliases carry the old names (`PerspectiveStructure 0.01`, `PerspectiveStructure Proposal Draft 3.1`, `PerspectiveStructure 0.02`) so every existing link, including the decisions-log citations of 2026-11-17, still resolves.
+  - The seven `v-0.01 *Council Review of - PerspectiveStructure 0.01` files keep their filenames: they are dated records of what was reviewed, and their target link resolves through the alias.
+  - **Convention:** "(original)" and "(revised)" are labels for two generations. When a third appears, switch all three to dated names rather than "(latest)", so the sequence cannot be misread.
+- **b. The two design notes are different content; both are kept.** Cross-checked 2026-12-02: `Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md` (sessions 2026-11-22 to 11-23) covers the ontology's role, the PerspectiveType/Specification split and assessment structure. `Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md` (session 2026-11-23) covers the temporal split, AssessedImaginedHarm, grounding and causal chains. No section overlaps. Retitled:
+  - `Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md`
+  - `Harm Ontology v0.03.01 Design Notes - Part 2 - Harmfulness, Imagined Harm and Causal Chains.md`
+  - Both H1 headings change from "Harm Ontology v3 Design Notes" to "Harm Ontology v0.03.01 Design Notes — Part 1/2". `canonical_id` values stay unchanged (they are referenced by ledger rows); only filename, H1 and aliases change.
+- **c. Roadmap renamed.** `Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md` → **`v0.03.01 — Feature Roadmap and Change Ledger.md`**, aliases `Harm Ontology v3.1 — Feature Roadmap and Change Ledger`, `Harm Ontology v3.1 Roadmap`, `Schema Change Ledger`, `Feature Roadmap`.
+- **d. `v1.0` is a separate, frozen release.** See `v0.01.00/` below. It is the version all early testing ran on (confirmed: the nonce tests record `ontology_tested: "Interdisciplinary Harm Ontology v1.ttl (version 1.0.3)"`), so its test material is archived with it, not mixed into `v0.03.01/06_…`.
+- **e. Deferred.** The exact group-to-file landing inside `01_Core_Model` / `02_Judging_Layer` / `03_Perspectives_and_Catalogs` is checked against the notes **after** the move, in the Phase 5 link-integrity pass, when the index and backlinks can be seen together. The move only guarantees the correct version folder; the layer choice stays revisable without rewriting links.
+
+### Rename set (executed in Phase 4; no file is renamed before sign-off)
+| Current name | New name | Alias to keep |
+|---|---|---|
+| `PerspectiveStructure 0.01.md` | `PerspectiveStructure (original).md` | `PerspectiveStructure 0.01` |
+| `PerspectiveStructure Proposal Draft 3.1.md` | `PerspectiveStructure (revised).md` | `PerspectiveStructure Proposal Draft 3.1`; `PerspectiveStructure 0.02` |
+| `Handoff - PerspectiveStructure 0.02.md` | `Handoff - PerspectiveStructure (revised).md` | `Handoff - PerspectiveStructure 0.02` |
+| `Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md` | `Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md` | old title; `HO design notes part 1` |
+| `Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md` | `Harm Ontology v0.03.01 Design Notes - Part 2 - Harmfulness, Imagined Harm and Causal Chains.md` | old title; `HO design notes part 2` |
+| `Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md` | `v0.03.01 — Feature Roadmap and Change Ledger.md` | `Harm Ontology v3.1 Roadmap`; `Schema Change Ledger` |
+| `Interdisciplinary Harm Ontology v1.ttl` | `Interdisciplinary Harm Ontology v1.0.3.ttl` | (non-note; rewrite script and README paths) |
+| `Interdisciplinary Harm Ontology.ttl` (vault root, 2026-11-14) | `_Pre_Repair/Interdisciplinary Harm Ontology v1.0 (original prefixes).ttl` | — |
+
+**Why aliases, not just renames:** Obsidian resolves `[[Old Name]]` through frontmatter aliases, so historical notes and log entries keep working without editing every citation. Aliases are added in the same edit as the rename.
+
 
 ### C2. `Harm Ontology/` root files (37) — grouped destinations
 | Group | Files | Destination |
