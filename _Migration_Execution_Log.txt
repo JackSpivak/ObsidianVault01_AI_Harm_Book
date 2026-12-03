@@ -1,0 +1,186 @@
+﻿=============================================
+ VAULT MIGRATION - EXECUTION
+ Press Ctrl+C in the next 10 seconds to stop.
+=============================================
+ Vault:  C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
+ Mode:   REAL
+ When:   2026-12-03 00:54:45
+
+== 1. Preflight (nothing has been touched yet)
+[OK   ] Recognised the vault root
+[OK   ] Manifest: 122 rows, 119 moves, 3 deletes (the approved manifest)
+[OK   ] Every source file exists
+[OK   ] None of the destination files exists yet
+[OK   ] All 6 path patches are findable and unambiguous
+[OK   ] Git repository at 2503f13 on main
+[INFO ] Obsidian is running (5 processes); it will be closed after the countdown
+
+== 2. Closing Obsidian
+[OK   ] Obsidian fully closed: zero processes
+
+== 3. Checkpoint commit
+[OK   ] Checkpoint 66b3ec12 recorded
+[INFO ] Rollback: git reset --hard 66b3ec12008068bc9e81581d3ef82c3658024931
+
+== 4. Scaffolding destinations
+[OK   ] 32 destination folders present (32 created)
+
+== 5. Moving files
+  TRASH 02_Ideas Topics Concepts\Harm Ontology\_Harm Ontology v0.03.1 Bookmark Index.md  ->  .trash\_migration_20261203_005445\_Harm Ontology v0.03.1 Bookmark Index.md
+  TRASH 03_The Writer's Room\.gitkeep  ->  .trash\_migration_20261203_005445\.gitkeep
+  TRASH agent__new_junk_conversation_test_bookmarking[[agent__new_junk_conversation_test_bookmarking@20261109_143045.md  ->  .trash\_migration_20261203_005445\agent__new_junk_conversation_test_bookmarking[[agent__new_junk_conversation_test_bookmarking@20261109_143045.md
+  MOVE  Welcome.md  ->  00_Admin_and_Decisions\Admin\Welcome.md
+  MOVE  03_The Writer's Room\2026-11-14 Harm Ontology Redesign.md  ->  00_Admin_and_Decisions\Admin\Sessions\2026-11-14 Harm Ontology Redesign.md
+  MOVE  03_The Writer's Room\2026-11-20 Harm Ontology Sample Review and Methodology.md  ->  00_Admin_and_Decisions\Admin\Sessions\2026-11-20 Harm Ontology Sample Review and Methodology.md
+  MOVE  03_The Writer's Room\2026-11-21 Harm Ontology Searchlight and Gap Session.md  ->  00_Admin_and_Decisions\Admin\Sessions\2026-11-21 Harm Ontology Searchlight and Gap Session.md
+  MOVE  03_The Writer's Room\2026-11-22 Harm Ontology Ledger and Assessment Session.md  ->  00_Admin_and_Decisions\Admin\Sessions\2026-11-22 Harm Ontology Ledger and Assessment Session.md
+  MOVE  03_The Writer's Room\2026-11-24 Harm Ontology Common Schema and DUL Alignment Session.md  ->  00_Admin_and_Decisions\Admin\Sessions\2026-11-24 Harm Ontology Common Schema and DUL Alignment Session.md
+  MOVE  03_The Writer's Room\2026-11-25 Nonce Test Session.md  ->  00_Admin_and_Decisions\Admin\Sessions\2026-11-25 Nonce Test Session.md
+  MOVE  03_The Writer's Room\2026-11-28 Harm Ontology Membership and Vocabulary Session.md  ->  00_Admin_and_Decisions\Admin\Sessions\2026-11-28 Harm Ontology Membership and Vocabulary Session.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\_Harm Ontology Bookmark Index.md  ->  01_Harm_Ontology_Engine\_Harm Ontology Bookmark Index.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md  ->  01_Harm_Ontology_Engine\_Indexes_and_Ledgers\v0.03.01 — Feature Roadmap and Change Ledger.md
+  MOVE  03_The Writer's Room\Handoff - Harm Ontology.md  ->  01_Harm_Ontology_Engine\_Indexes_and_Ledgers\Handoff - Harm Ontology.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology Crosswalk - Pilot Meta-Category V.md  ->  01_Harm_Ontology_Engine\v0.01.00\01_Core_Model\Harm Ontology Crosswalk - Pilot Meta-Category V.md
+  MOVE  Interdisciplinary_Harm_Ontology_Compendium.md  ->  01_Harm_Ontology_Engine\v0.01.00\01_Core_Model\Interdisciplinary_Harm_Ontology_Compendium.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology Migration Plan.md  ->  01_Harm_Ontology_Engine\v0.01.00\05_Schema_and_Technical\Harm Ontology Migration Plan.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Interdisciplinary Harm Ontology v1.ttl  ->  01_Harm_Ontology_Engine\v0.01.00\05_Schema_and_Technical\Interdisciplinary Harm Ontology v1.0.3.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\scripts\inventory.py  ->  01_Harm_Ontology_Engine\v0.01.00\05_Schema_and_Technical\inventory.py
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\scripts\inventory_v1_v2a.csv  ->  01_Harm_Ontology_Engine\v0.01.00\05_Schema_and_Technical\inventory_v1_v2a.csv
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\scripts\README.md.txt  ->  01_Harm_Ontology_Engine\v0.01.00\05_Schema_and_Technical\README.md.txt
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\scripts\validate_ttl.py  ->  01_Harm_Ontology_Engine\v0.01.00\05_Schema_and_Technical\validate_ttl.py
+  MOVE  Interdisciplinary Harm Ontology.ttl  ->  01_Harm_Ontology_Engine\v0.01.00\05_Schema_and_Technical\_Pre_Repair\Interdisciplinary Harm Ontology v1.0 (original prefixes).ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Nonce Test - Structured Prompt - Baseline and Control.md  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\01_Test_Proposals_and_Plans\Nonce Test - Structured Prompt - Baseline and Control.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Nonce Test - Structured Prompt.md  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\01_Test_Proposals_and_Plans\Nonce Test - Structured Prompt.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\NONCE build report.txt  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\02_Test_Results_and_Runlogs\NONCE build report.txt
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Nonce Test - Graph Queries (for review).md  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\02_Test_Results_and_Runlogs\Nonce Test - Graph Queries (for review).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Nonce Test - Graph Traversal.md  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\02_Test_Results_and_Runlogs\Nonce Test - Graph Traversal.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Nonce Test - Initial.md  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\02_Test_Results_and_Runlogs\Nonce Test - Initial.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Nonce Test - Relational.md  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\02_Test_Results_and_Runlogs\Nonce Test - Relational.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Interdisciplinary Harm Ontology v1 - CONTROL C (names kept, definitions only).ttl  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\Interdisciplinary Harm Ontology v1 - CONTROL C (names kept, definitions only).ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Interdisciplinary Harm Ontology v1 - CONTROL C2 (names and labels kept, definitions only).ttl  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\Interdisciplinary Harm Ontology v1 - CONTROL C2 (names and labels kept, definitions only).ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Interdisciplinary Harm Ontology v1 - NONCE A (names coded, narrative kept).ttl  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\Interdisciplinary Harm Ontology v1 - NONCE A (names coded, narrative kept).ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Interdisciplinary Harm Ontology v1 - NONCE B (names coded, definitions only).ttl  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\Interdisciplinary Harm Ontology v1 - NONCE B (names coded, definitions only).ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\Interdisciplinary Harm Ontology v1 - NONCE B FLAT (no subclass links).ttl  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\Interdisciplinary Harm Ontology v1 - NONCE B FLAT (no subclass links).ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce\KEY - do not load for the test.csv  ->  01_Harm_Ontology_Engine\v0.01.00\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\KEY - do not load for the test.csv
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\_Harm Ontology v0.03.01 Bookmark Index.md  ->  01_Harm_Ontology_Engine\v0.03.01\_Harm Ontology v0.03.01 Bookmark Index.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v0.03.01 Draft Model.md  ->  01_Harm_Ontology_Engine\v0.03.01\Harm Ontology v0.03.01 Draft Model.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Design_Notes\Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Design Note - Perspectives, Disciplines, Traditions and Agency (open).md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Design_Notes\Design Note - Perspectives, Disciplines, Traditions and Agency (open).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Design_Notes\Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Design_Notes\Harm Ontology v0.03.01 Design Notes - Part 2 - Harmfulness, Imagined Harm and Causal Chains.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v3 Design Notes - Assessment Architecture and Core Realizations.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Design_Notes\Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md
+  MOVE  Process Working with AI LLM - Problems and Fixes.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Methods\Process Working with AI LLM - Problems and Fixes.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Categories Causal Chain Methodology Part 1.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Methods\Causal_Chain_Methodology\Harm Categories Causal Chain Methodology Part 1.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Categories Causal Chain Methodology Part 2.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Methods\Causal_Chain_Methodology\Harm Categories Causal Chain Methodology Part 2.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Categories Causal Chain Methodology Part 3.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Methods\Causal_Chain_Methodology\Harm Categories Causal Chain Methodology Part 3.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Harm Categories Causal Chain Methodology Part 4 philosophy.md  ->  01_Harm_Ontology_Engine\v0.03.01\00_Methods\Causal_Chain_Methodology\Harm Categories Causal Chain Methodology Part 4 philosophy.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Classes and Concepts - How Elements Are Represented.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\Classes and Concepts - How Elements Are Represented.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-000 Harm as Perspective-Relative Assessment.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-000 Harm as Perspective-Relative Assessment.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-001 Harm by Habituation and Captured Assent.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-001 Harm by Habituation and Captured Assent.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-002 Ontology Stress-Test Suite.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-002 Ontology Stress-Test Suite.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-002.a Assessment-Everywhere Test Strategy.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-002.a Assessment-Everywhere Test Strategy.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-003 Causal Assembly - the Perfect Storm.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-003 Causal Assembly - the Perfect Storm.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-004 Criticality, Leverage and the Limits of Scope.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-004 Criticality, Leverage and the Limits of Scope.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-005 Assessed Membership and Systematic Omission.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-005 Assessed Membership and Systematic Omission.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-006 Causal Chain - an Assessed Selection with a Horizon.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-006 Causal Chain - an Assessed Selection with a Horizon.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-I.a Factor and CausalRole.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-I.a Factor and CausalRole.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-I.b Effect and Cascades.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-I.b Effect and Cascades.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-I.c Phenomenality - Observability and Experienceability.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-I.c Phenomenality - Observability and Experienceability.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-premise No Intrinsic Harmfulness.md  ->  01_Harm_Ontology_Engine\v0.03.01\01_Core_Model\HO-premise No Intrinsic Harmfulness.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-II.a Assessment and Evaluative Standard.md  ->  01_Harm_Ontology_Engine\v0.03.01\02_Judging_Layer\HO-II.a Assessment and Evaluative Standard.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-II.b Assessment Horizon - the Sai Weng Trap.md  ->  01_Harm_Ontology_Engine\v0.03.01\02_Judging_Layer\HO-II.b Assessment Horizon - the Sai Weng Trap.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-II.c Judgment as Assessment - Reasoning over Precedent.md  ->  01_Harm_Ontology_Engine\v0.03.01\02_Judging_Layer\HO-II.c Judgment as Assessment - Reasoning over Precedent.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-II.d Perspective - Ten Optional Properties.md  ->  01_Harm_Ontology_Engine\v0.03.01\02_Judging_Layer\HO-II.d Perspective - Ten Optional Properties.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-II.e Missingness Statuses and Domain Profiles.md  ->  01_Harm_Ontology_Engine\v0.03.01\02_Judging_Layer\HO-II.e Missingness Statuses and Domain Profiles.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology - Explanations from 2026-11-19 (Agents and Instance Properties).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Harm Ontology - Explanations from 2026-11-19 (Agents and Instance Properties).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-II.d.3 Hub and Spoke Pattern.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\HO-II.d.3 Hub and Spoke Pattern.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-III.a Divergence and Integration - True but Partial.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\HO-III.a Divergence and Integration - True but Partial.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\HO-III.b Reusing Expert Domain Vocabularies.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\HO-III.b Reusing Expert Domain Vocabularies.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Integral Altitude Scale.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Integral Altitude Scale.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md
+  MOVE  03_The Writer's Room\Handoff - Perspective Vocabulary and v3 Follow-ups.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Handoff - Perspective Vocabulary and v3 Follow-ups.md
+  MOVE  03_The Writer's Room\Handoff - PerspectiveStructure 0.02.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Handoff - PerspectiveStructure (revised).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Council_Reviews\v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Council_Reviews\v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Council_Reviews\v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Council_Reviews\v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Council_Reviews\v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Council_Reviews\v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Council_Reviews\v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Applied Physics & Lateral Engineering scope (legacy run, pre-revision).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Applied Physics & Lateral Engineering scope (legacy run, pre-revision).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Classical Philosophy scope (legacy run, pre-revision).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Classical Philosophy scope (legacy run, pre-revision).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Cognitive Science scope (legacy run, pre-revision).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Cognitive Science scope (legacy run, pre-revision).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Cognitive science scope (run 2026-11-29).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Cognitive science scope (run 2026-11-29).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Epistemology, Logic & Truth scope (legacy run, pre-revision).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Epistemology, Logic & Truth scope (legacy run, pre-revision).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Ethics & Moral Philosophy scope (legacy run, pre-revision).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Ethics & Moral Philosophy scope (legacy run, pre-revision).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Legal Theory & Jurisprudence scope (run 2026-11-29, member contributions).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Legal Theory & Jurisprudence scope (run 2026-11-29, member contributions).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Moral philosophy scope (run 2026-11-29).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Moral philosophy scope (run 2026-11-29).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes\Speculative Futures & Science Fiction scope (legacy run, pre-revision).md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\Perspective_Scopes\Speculative Futures & Science Fiction scope (legacy run, pre-revision).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\PerspectiveStructure 0.01.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\PerspectiveStructure\PerspectiveStructure (original).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\PerspectiveStructure Proposal Draft 3.1.md  ->  01_Harm_Ontology_Engine\v0.03.01\03_Perspectives_and_Catalogs\PerspectiveStructure\PerspectiveStructure (revised).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\scripts\build_editor_first_mini.py  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Scripts\build_editor_first_mini.py
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\scripts\build_three_layer_mini.py  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Scripts\build_three_layer_mini.py
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\scripts\toy_status.py  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Scripts\toy_status.py
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology v3 - Draft Structure (rev 2026-11-20).md  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Superseded_v3_Drafts\Harm Ontology v3 - Draft Structure (rev 2026-11-20).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology v3 - Draft Structure.md  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Superseded_v3_Drafts\Harm Ontology v3 - Draft Structure.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology v3 Harm Assessment Schema Extensions (Proposed).md  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Superseded_v3_Drafts\Harm Ontology v3 Harm Assessment Schema Extensions (Proposed).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology v3 Provisional Release Brief.md  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Superseded_v3_Drafts\Harm Ontology v3 Provisional Release Brief.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology v3 Three-Layer Mini Example Brief.md  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Superseded_v3_Drafts\Harm Ontology v3 Three-Layer Mini Example Brief.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\Harm Ontology v3.1 - Skeleton Schema (proposed).md  ->  01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\_Superseded_v3_Drafts\Harm Ontology v3.1 - Skeleton Schema (proposed).md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Model Structure Test Note - Competency Questions and Coverage.md  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\01_Test_Proposals_and_Plans\Model Structure Test Note - Competency Questions and Coverage.md
+  MOVE  03_The Writer's Room\2026-11-18 Harm Ontology v3 Toy Case Results.md  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\02_Test_Results_and_Runlogs\2026-11-18 Harm Ontology v3 Toy Case Results.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v3 Test Summary.md  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\02_Test_Results_and_Runlogs\_Legacy\Harm Ontology v3 Test Summary.md
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01\Scratch - 2008 Crisis Extraction Test Sketch.md.bak  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\Scratch - 2008 Crisis Extraction Test Sketch.md.bak
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\toy_branch_ledger_A.ttl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\toy_branch_ledger_A.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\toy_branch_ledger_B.ttl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\toy_branch_ledger_B.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\editor_first_mini\ho-editor-mini.owl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\editor_first_mini\ho-editor-mini.owl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\editor_first_mini\ho-editor-mini.ttl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\editor_first_mini\ho-editor-mini.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\editor_first_mini\README.md.txt  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\editor_first_mini\README.md.txt
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\three_layer_mini\catalog-v001.xml  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\three_layer_mini\catalog-v001.xml
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\three_layer_mini\ho-all-mini.ttl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\three_layer_mini\ho-all-mini.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\three_layer_mini\ho-profiles-mini.ttl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\three_layer_mini\ho-profiles-mini.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\three_layer_mini\ho-schema-mini.ttl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\three_layer_mini\ho-schema-mini.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\three_layer_mini\ho-vocabulary-mini.ttl  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\three_layer_mini\ho-vocabulary-mini.ttl
+  MOVE  02_Ideas Topics Concepts\Harm Ontology\ontology\tests\three_layer_mini\README.md.txt  ->  01_Harm_Ontology_Engine\v0.03.01\06_Testing_and_Stress_Tests\03_Test_Corpus_and_Artifacts\three_layer_mini\README.md.txt
+  MOVE  03_The Writer's Room\Structured Inquiry Synthesis - Real-World Situation Representation.md  ->  02_Book_Development\Case_Studies_and_Scenarios\Structured Inquiry Synthesis - Real-World Situation Representation.md
+  MOVE  03_The Writer's Room\2026-11-29 Exploration of Care as Foundational Principle.md  ->  02_Book_Development\The_Writers_Room\Exploratory_Essays\2026-11-29 Exploration of Care as Foundational Principle.md
+  MOVE  03_The Writer's Room\Handoff - Exploration of Care as Foundational Principle.md  ->  02_Book_Development\The_Writers_Room\Exploratory_Essays\Handoff - Exploration of Care as Foundational Principle.md
+  MOVE  03_The Writer's Room\The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md  ->  02_Book_Development\The_Writers_Room\Exploratory_Essays\The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md
+  MOVE  03_The Writer's Room\2026-11-27 Uncategorized Brain Dump Fragments.md  ->  03_Ideas_and_Inquiries\Braindumps\2026-11-27 Uncategorized Brain Dump Fragments.md
+  MOVE  Claude_philosophers.md  ->  04_Resources\Claude_philosophers.md
+[OK   ] 119 files moved, 3 trashed, 2.3 MB
+
+== 6. Aliases and H1s on renamed notes
+[INFO ] No alias needed for Interdisciplinary Harm Ontology v1.0.3.ttl
+[INFO ] No alias needed for Interdisciplinary Harm Ontology v1.0 (original prefixes).ttl
+[INFO ] PerspectiveStructure (original).md: alias already present
+[OK   ] 5 alias line(s) added across 8 renamed files
+
+== 7. Patching in-place references
+  PATCH CLAUDE.md  (folder table: the Writers Room dissolves into a sandbox plus a session archive)
+  PATCH .claude/rules/obsidian-conventions.md  (rule 39 names the folder that disappears)
+  PATCH copilot/skills/perspective-scope-finder/SKILL.md  (skill writes its run output to the Perspective Scopes folder)
+  PATCH copilot/skills/perspective-scope-finder/intakes/_TEMPLATE.md  (intake template states the output folder)
+  PATCH copilot/skills/perspective-scope-finder/intakes/Legal.md  (intake names one run file by its folder)
+  PATCH 00_Claude_Admin/_Master Bookmark Index.md  (the topic index moves to the engine root)
+[OK   ] 6 of 6 in-place files patched
+
+== 8. Removing empty source folders
+  RMDIR 02_Ideas Topics Concepts\Harm Ontology\ontology\tests\editor_first_mini
+  RMDIR 02_Ideas Topics Concepts\Harm Ontology\ontology\tests\three_layer_mini
+  RMDIR 02_Ideas Topics Concepts\Harm Ontology\Harm Ontology v0.03.01
+  RMDIR 02_Ideas Topics Concepts\Harm Ontology\ontology\tests\nonce
+  RMDIR 02_Ideas Topics Concepts\Harm Ontology\Perspective Scopes
+  RMDIR 02_Ideas Topics Concepts\Harm Ontology\ontology\tests
+  RMDIR 03_The Writer's Room
+[OK   ] 7 empty folder(s) removed; folders still holding unmigrated files were kept
+
+== 9. Verification
+[OK   ] All 119 moves verified at destination, sizes intact, no source left behind
+[OK   ] All 3 delete rows are in .trash\_migration_20261203_005445
+
+== 10. Commit and log
+[OK   ] Committed as 0e0c67a
+
+Checkpoint: 66b3ec12008068bc9e81581d3ef82c3658024931
+MIGRATED - 0 failures. 119 moved, 3 trashed, 6 patched.
