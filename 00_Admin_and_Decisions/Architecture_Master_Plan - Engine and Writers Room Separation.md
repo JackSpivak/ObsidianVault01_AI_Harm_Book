@@ -47,6 +47,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │
 📂 02_Book_Development/
 │   📂 The_Writers_Room/                  <— (Creative sandbox: writing exercises, prose fragments, exploratory drafts)
+│   │   └── 📂 Exploratory_Essays/        <— (Care essays, architectural prose, scene experiments)
 │   📂 Outlines_and_Structure/            <— (Root pages, chapter mappings, pitch docs)
 │   📂 Chapters/                          <— (Official technical and popularized book chapters)
 │   📂 Characters/                        <— (Character profiles, actor sheets, development arcs)
@@ -61,15 +62,15 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │
 📂 04_Resources/                          <— (External PDFs, EPUBs, reference material)
 │
-📂 copilot/                               <— (SYSTEM MANAGED — DO NOT MOVE OR MODIFY)
+📂 copilot/                               <— (SYSTEM MANAGED — DO NOT RELOCATE)
 │   ├── 📂 projects/                      <— (Copilot projects workspace)
 │   ├── 📂 copilot-conversations/         <— (Auto-saved chat transcripts)
 │   └── 📂 skills/                        <— (Copilot skills: harm-ontology-gap-analyst, etc.)
 │
-📂 .claude/                               <— (SYSTEM MANAGED — DO NOT MOVE OR MODIFY)
+📂 .claude/                               <— (SYSTEM MANAGED — DO NOT RELOCATE)
 │   └── 📂 skills/                        <— (Claude agent tooling & skill instructions)
 │
-📂 .obsidian/                             <— (SYSTEM MANAGED — DO NOT MOVE OR MODIFY)
+📂 .obsidian/                             <— (SYSTEM MANAGED — DO NOT RELOCATE)
 │   └── (Core app settings, community plugins, hotkeys)
 │
 ├── CLAUDE.md                             <— (General agent instructions & vault guidelines)
@@ -100,26 +101,26 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
   4. **Handoffs & Guides:** `03_The Writer's Room/Handoff - Harm Ontology.md` and related notes cite relative paths to ontology directories.
   5. **Copilot skill docs** (`copilot/skills/obsidian-bases/SKILL.md`, `references/EXAMPLES.md`) and Copilot's bundled `main.js` contain generic `file.inFolder("Daily Notes")` examples — these are documentation/vendor copies, not vault-path references; leave them alone unless an actual vault path is present.
 - Materialize the row-per-file version of the manifest from the rules below (read-only) and review it.
-- **Sign-off gate:** neither inventory is edited and no file is moved until the author approves both.
+- **Sign-off gate:** no path string is edited and no file is moved until the author approves both inventories.
 
 ### Relocation Manifest (Proposed — review before execution)
 
-**How to read this:** every content file is covered either by an explicit per-file row or by a pattern rule in the bucket table. The companion catalog [[Relocation Manifest - Proposed]] is the machine-materialized, one-row-per-file expansion of these rules; it is a planning artifact only.
+**How to read this:** every content file is covered either by an explicit per-file row or by a pattern rule in the bucket table. The machine-materialized, one-row-per-file expansion of these rules is generated as a separate planning artifact during Phase 1; it changes no files by itself.
 
 **A. Top-level roots**
 
 | Current path | Proposed destination | Status |
 |---|---|---|
-| `00_Claude_Admin/` | Merge into `00_Admin_and_Decisions/` (`FileClasses/`, `Templates/`, `Admin/`, `Admin/Tasks/`; Nexus imports → `05_Resources/Imported_Attachments/` and `04_Ideas_and_Inquiries/Inquiries/`) | Proposed |
-| `01_Core Compass - Vision, Questions, Frameworks/` | `03_Book_Development/Outlines_and_Structure/Core_Compass/` (update its `.base` filter) | Proposed |
-| `02_Ideas Topics Concepts/` | **Split** — see bucket table B and explicit tables C/D | Proposed |
-| `03_The Writer's Room/` | **Split per file** — see explicit table C | Proposed |
-| `04_Outline/` | `03_Book_Development/Outlines_and_Structure/` | Clear |
-| `05_Manuscript/` | `03_Book_Development/Chapters/` | Clear |
-| `06_Worldbuilding/` | `03_Book_Development/Worldbuilding/` | Clear |
-| `07_Characters/` | `03_Book_Development/Characters/` | Clear |
-| `08_Resources/` | `05_Resources/` (retain internal subfolders) | Clear |
-| `99_Imported Chat Test/` | `04_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/` (or delete if confirmed test junk) | Needs decision |
+| `00_Claude_Admin/` | Merge into `00_Admin_and_Decisions/` (`FileClasses/`, `Templates/`, `Admin/`, `Admin/Tasks/`; Nexus imports → `04_Resources/Imported_Attachments/` and `03_Ideas_and_Inquiries/Inquiries/`) | Proposed |
+| `01_Core Compass - Vision, Questions, Frameworks/` | `02_Book_Development/Outlines_and_Structure/Core_Compass/` (update its `.base` filter) | Proposed |
+| `02_Ideas Topics Concepts/` | **Split** — see bucket table B and explicit table D | Proposed |
+| `03_The Writer's Room/` | **Split per file** — see explicit table C. Sandbox remainder consolidates into `02_Book_Development/The_Writers_Room/`; ontology/project artifacts go to the engine; the old folder itself dissolves | Proposed |
+| `04_Outline/` | `02_Book_Development/Outlines_and_Structure/` | Clear |
+| `05_Manuscript/` | `02_Book_Development/Chapters/` | Clear |
+| `06_Worldbuilding/` | `02_Book_Development/Worldbuilding/` | Clear |
+| `07_Characters/` | `02_Book_Development/Characters/` | Clear |
+| `08_Resources/` | `04_Resources/` (retain any internal subfolders) | Clear |
+| `99_Imported Chat Test/` | `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/` (or delete if confirmed test junk) | Needs decision |
 | `00_Admin_and_Decisions/` | Stays; existing master plan and decisions log remain in place | Clear |
 | `.obsidian/`, `.claude/`, `.copilot/`, `copilot/`, `.agents/`, `.opencode/`, `.trash/`, `.git/` | **Stay at vault root — never relocated or restructured** (Rule 2) | Fixed |
 
@@ -132,14 +133,14 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | `Harm Ontology/ontology/` (9) + `ontology/scripts/` (7) | `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/` | Medium |
 | `Harm Ontology/ontology/tests/` (2), `tests/nonce/` (13), `tests/editor_first_mini/` (3), `tests/three_layer_mini/` (6) | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/` — nonce/results → `02_Test_Results_and_Runlogs/`, suites and plans → `01_Test_Proposals_and_Plans/`, source texts → `03_Test_Corpus_and_Artifacts/` | High |
 | `Harm Ontology/Perspective Scopes/` (9) | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | Medium |
-| `_Unfiled Ideas/` (43) | `04_Ideas_and_Inquiries/Unfiled_Ideas/` | High |
-| `Book Development/` (22, BK-* notes + index) | `03_Book_Development/Outlines_and_Structure/` | High |
-| `Global Structural Harm/` (8) + `Global Structural Harm/Research/` (19) | `03_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm/`; `GSH Status.base` filter must be rewritten | Medium — review |
-| `AI Governance & Safety/` (9), `AI Governance & Safety/Research/` (1), `Anthropic S-1 Risks/` (11), `Corpus Governance/` (2), `Research/` (1) | `05_Resources/Research/<current-subfolder>/` — ontology-relevant notes may be promoted to `01_Harm_Ontology_Engine/` on review | Medium — review |
-| `Narrative Architecture/`-adjacent or book-scenario notes (if present in the above) | `03_Book_Development/Case_Studies_and_Scenarios/` | Review |
-| Root files `Gourmet Cuisine Analogy.md`, `Peace Can Be Built Intentionally.md` | `04_Ideas_and_Inquiries/Unfiled_Ideas/` | Medium |
+| `_Unfiled Ideas/` (43) | `03_Ideas_and_Inquiries/Unfiled_Ideas/` | High |
+| `Book Development/` (22, BK-* notes + index) | `02_Book_Development/Outlines_and_Structure/` | High |
+| `Global Structural Harm/` (8) + `Global Structural Harm/Research/` (19) | `02_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm/`; `GSH Status.base` filter must be rewritten | Medium — review |
+| `AI Governance & Safety/` (9), `AI Governance & Safety/Research/` (1), `Anthropic S-1 Risks/` (11), `Corpus Governance/` (2), `Research/` (1) | `04_Resources/Research/<current-subfolder>/` — ontology-relevant notes may be promoted to `01_Harm_Ontology_Engine/` on review | Medium — review |
+| `Narrative Architecture/`-adjacent or book-scenario notes (if present in the above) | `02_Book_Development/Case_Studies_and_Scenarios/` | Review |
+| Root files `Gourmet Cuisine Analogy.md`, `Peace Can Be Built Intentionally.md` | `03_Ideas_and_Inquiries/Unfiled_Ideas/` | Medium |
 
-**C. `03_The_Writers_Room/` per-file decisions** (the sandbox/engineering split)
+**C. `03_The_Writers_Room/` per-file decisions** (sandbox is part of Book Development; ontology/project artifacts split out)
 
 | Current file | Proposed destination | Rationale |
 |---|---|---|
@@ -150,16 +151,16 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | `2026-11-22 Harm Ontology Ledger and Assessment Session.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Session ledger |
 | `2026-11-24 Harm Ontology Common Schema and DUL Alignment Session.md` | `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/` | Schema/DUL work |
 | `2026-11-25 Nonce Test Session.md` | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Nonce test runlog |
-| `2026-11-27 Uncategorized Brain Dump Fragments.md` | `04_Ideas_and_Inquiries/Braindumps/` | Raw intake |
+| `2026-11-27 Uncategorized Brain Dump Fragments.md` | `03_Ideas_and_Inquiries/Braindumps/` | Raw intake |
 | `2026-11-28 Harm Ontology Membership and Vocabulary Session.md` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | Vocabulary work |
-| `2026-11-29 Exploration of Care as Foundational Principle.md` | `02_The_Writers_Room/Exploratory_Essays/` | Sandbox exploration |
-| `Handoff - Exploration of Care as Foundational Principle.md` | `02_The_Writers_Room/Exploratory_Essays/` | Travels with its subject |
+| `2026-11-29 Exploration of Care as Foundational Principle.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Sandbox exploration (book dev) |
+| `Handoff - Exploration of Care as Foundational Principle.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Travels with its subject |
 | `Handoff - Harm Ontology.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Engineering handoff (known path dependency) |
 | `Handoff - Perspective Vocabulary and v3 Follow-ups.md` | `01_Harm_Ontology_Engine/v3.1_Current/03_Perspectives_and_Catalogs/` | Vocabulary follow-ups |
 | `Handoff - PerspectiveStructure 0.02.md` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | PerspectiveStructure artifact |
-| `Structured Inquiry Synthesis - Real-World Situation Representation.md` | `03_Book_Development/Case_Studies_and_Scenarios/` | Scenario synthesis |
-| `The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md` | `02_The_Writers_Room/Exploratory_Essays/` | Exploratory prose, not a chapter |
-| `.gitkeep` | Leave in place (empty-folder placeholder) | Not content |
+| `Structured Inquiry Synthesis - Real-World Situation Representation.md` | `02_Book_Development/Case_Studies_and_Scenarios/` | Scenario synthesis (book dev) |
+| `The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Exploratory prose, not a chapter |
+| `.gitkeep` | Remove after migration (folder absorbed into `02_Book_Development/The_Writers_Room/`) | Placeholder |
 
 **D. Root-file decisions**
 
@@ -168,10 +169,10 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | `CLAUDE.md` | Stays at vault root; text updated in Phase 2 | Clear |
 | `.gitignore` | Stays at vault root | Clear |
 | `Interdisciplinary Harm Ontology.ttl` | **Decision needed:** stay at root (as drawn in the tree) *or* move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/` | Open |
-| `Interdisciplinary_Harm_Ontology_Compendium.md` | `03_Book_Development/Outlines_and_Structure/` (or ontology engine if it is a formal spec) | Review |
+| `Interdisciplinary_Harm_Ontology_Compendium.md` | `02_Book_Development/Outlines_and_Structure/` (or ontology engine if it is a formal spec) | Review |
 | `Process Working with AI LLM - Problems and Fixes.md` | `00_Admin_and_Decisions/Admin/` | Proposed |
 | `Welcome.md` | Stays at vault root (or `00_Admin_and_Decisions/Admin/`) | Review |
-| `Claude_philosophers.md` | `05_Resources/` | Proposed |
+| `Claude_philosophers.md` | `04_Resources/` | Proposed |
 | `agent__new_junk_conversation_test_bookmarking…md` | Exclude from migration / delete after confirmation | Needs decision |
 
 **E. Known individual dependency rewrites (text edits, not moves)**
@@ -179,19 +180,19 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | File | Old string | New string |
 |---|---|---|
 | `CLAUDE.md`, `.claude/rules/*.md` | `02_Ideas Topics Concepts/` | destination-specific per tables B/C/D |
-| `.claude/hooks/unfiled-check.ps1` | `..\..\02_Ideas Topics Concepts` | recalculate relative traversal to `..\..\04_Ideas_and_Inquiries\Unfiled_Ideas` from the hook's location |
-| `02_Ideas Topics Concepts/Global Structural Harm/GSH Status.base` | `file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")` | `file.inFolder("03_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm")` |
-| `01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base` | `file.inFolder("01_Core Compass - Vision, Questions, Frameworks")` | `file.inFolder("03_Book_Development/Outlines_and_Structure/Core_Compass")` |
+| `.claude/hooks/unfiled-check.ps1` | `..\..\02_Ideas Topics Concepts` | recalculate relative traversal to `..\..\03_Ideas_and_Inquiries\Unfiled_Ideas` from the hook's location |
+| `02_Ideas Topics Concepts/Global Structural Harm/GSH Status.base` | `file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")` | `file.inFolder("02_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm")` |
+| `01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base` | `file.inFolder("01_Core Compass - Vision, Questions, Frameworks")` | `file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")` |
 | `03_The Writer's Room/Handoff - Harm Ontology.md` and sibling handoffs | relative ontology paths | updated to the per-file destinations in table C |
 
 ### Phase 2: Updating System Files, Hooks, and Agent Skills
 - Update `CLAUDE.md` to reflect root structures and new paths.
-- Update `.claude/` rules/hooks (e.g., `unfiled-check.ps1`) to point to `04_Ideas_and_Inquiries/` and recalculate any relative traversals.
+- Update `.claude/` rules/hooks (e.g., `unfiled-check.ps1`) to point to `03_Ideas_and_Inquiries/` and recalculate any relative traversals.
 - Patch `.base` filters and any other text-based path references identified in the dependency inventory (including plugin `data.json` or `.canvas` files, if any are found to contain vault-content paths).
 - Inspect Copilot custom skills for actual vault-path references; do **not** edit vendor/example strings like the `Daily Notes` sample in `obsidian-bases` docs unless they reference a real vault path.
 
 ### Phase 3: Scaffolding the New Top-Level Topography
-- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Book_Development`, `04_Ideas_and_Inquiries`, `05_Resources`), including versioned ontology subfolders and testing laboratories.
+- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_Book_Development` including `The_Writers_Room/`, `03_Ideas_and_Inquiries`, `04_Resources`), including versioned ontology subfolders and testing laboratories.
 
 ### Phase 4: Scripted Migration with Verification (Recommended)
 - **Precondition:** Obsidian closed; git checkpoint commit created; approved relocation manifest and dependency inventory in hand.
@@ -212,7 +213,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 - [ ] **Writers Room split (Table C):** approve per-file destinations, especially ontology handoffs/ledgers vs sandbox essays vs intake.
 - [ ] **`02_Ideas Topics Concepts/` triage (Table B/D):** approve bucket rules and per-file placement for Harm Ontology v0.03.01 vs `v3.1_Current` vs `_Indexes_and_Ledgers/`, and for research/case-study folders.
 - [ ] **`Interdisciplinary Harm Ontology.ttl`:** stay at vault root (current tree) or move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/`?
-- [ ] **`99_Imported Chat Test/`:** archive into `04_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.
+- [ ] **`99_Imported Chat Test/`:** archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.
 - [ ] **Root files:** confirm destinations for `Interdisciplinary_Harm_Ontology_Compendium.md`, `Process Working with AI LLM - Problems and Fixes.md`, `Welcome.md`, `Claude_philosophers.md`, and `agent__new_junk_conversation_test_bookmarking…md`.
 - [ ] **Execution method:** scripted PowerShell migration + git checkpoint + Obsidian closed (recommended, reflected in Phase 4), or manual Obsidian drag with scripted rewrite/verify.
 

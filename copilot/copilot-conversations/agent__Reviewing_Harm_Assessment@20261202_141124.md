@@ -6,7 +6,7 @@ sessionId: "ses_dc76ef610ffeCiPQmlya8t6mSc"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":38728,"contextWindow":200000,"updatedAt":1796264082096}'
+usage: '{"usedTokens":79173,"contextWindow":200000,"updatedAt":1796265229320}'
 topic: "Harm assessment review"
 lastAccessedAt: 1796257750763
 ---
@@ -1718,6 +1718,22 @@ Once you approve/adjust those, the next step is to materialize the full row-per-
 **user**: caught a mistake.  writers room belongs in book development.  it is a sibling to the other subfolders.  writing sandbox is part of what it takes to develop a book
 [Timestamp: 2026/12/02 19:27:06]
 
-**ai**: 
-<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","(Get-Content \"00_Admin_and_Decisions\\Architecture_Master_Plan - Engine and Writers Room Separation.md\")[104..200] | ForEach-Object -Begin { $i=105 } -Process { \"{0}: {1}\" -f $i, $_; $i++ } (execute)"]} -->
+**ai**: Correct — that was a real structural error, and it's now fixed. The Writer's Room is no longer a root hemisphere; it sits **inside Book Development** as a sibling of Outlines, Chapters, Characters, Worldbuilding, Chronology, and Case Studies.
+
+## What changed in [[Architecture_Master_Plan - Engine and Writers Room Separation]]
+
+- **Root structure reduced to four content tiers:**
+  - `00_Admin_and_Decisions/`
+  - `01_Harm_Ontology_Engine/`
+  - `02_Book_Development/` (includes `The_Writers_Room/`)
+  - `03_Ideas_and_Inquiries/`
+  - `04_Resources/`
+- **Tree updated:** `02_Book_Development/The_Writers_Room/` now sits alongside the other book subfolders, with `Exploratory_Essays/` under it.
+- **Title/intent updated:** “Separating Ontology Engine from Book Development,” with the sandbox explicitly described as part of book development rather than a separate hemisphere.
+- **Renumbering propagated everywhere:** manifest Table A, bucket Table B, per-file Table C, root-file Table D, dependency rewrites Table E, Phase 2/3 references, Open Decisions, and the execution prompt.
+- **Old Writer's Room status clarified:** the `03_The Writer's Room/` folder itself dissolves. Sandbox pieces consolidate into `02_Book_Development/The_Writers_Room/`; ontology ledgers/handoffs/testing artifacts still go to `01_Harm_Ontology_Engine/`; raw intake goes to `03_Ideas_and_Inquiries/`.
+- **Tree annotations fixed:** system folders now read “DO NOT RELOCATE” rather than “DO NOT MOVE OR MODIFY,” matching Rule 2’s allowance for in-place path-string patches.
+
+No files were moved or rewritten outside the plan note. The only substantive decision still open from before is whether `Interdisciplinary Harm Ontology.ttl` stays at the root or moves into `01_Harm_Ontology_Engine/05_Schema_and_Technical/`; the rest of the manifest is proposed and awaiting your review.
+<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","(Get-Content \"00_Admin_and_Decisions\\Architecture_Master_Plan - Engine and Writers Room Separation.md\")[104..200] | ForEach-Object -Begin { $i=105 } -Process { \"{0}: {1}\" -f $i, $_; $i++ } (execute)","grep (search): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md"]} -->
 [Timestamp: 2026/12/02 19:27:06]
