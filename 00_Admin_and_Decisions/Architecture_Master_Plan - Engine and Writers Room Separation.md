@@ -84,48 +84,150 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 > **"Content Moves, Systems Stay."**
 > 
 > * **Rule 1 (User & Author Content):** All markdown notes, TTL schemas, resources, and human-authored artifacts are migrated into the new semantic hemispheres (`01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Book_Development`, `04_Ideas_and_Inquiries`, `05_Resources`).
-> * **Rule 2 (System, Plugin & AI Folders):** All system-managed, plugin-managed, and AI tool directories (`.obsidian/`, `.claude/`, `copilot/`) remain **strictly untouched** at the vault root. Their internal paths and files are managed exclusively by their respective host applications and must never be manually relocated or restructured.
+> * **Rule 2 (System, Plugin & AI Folders):** System-managed directories (`.obsidian/`, `.claude/`, `copilot/`, `.copilot/`, `.agents/`, `.opencode/`) stay **at the vault root and are never relocated or restructured**. If a file inside one of those directories is identified in the Phase 1 dependency inventory as containing a stale vault-content path, patch only that specific string in place and record the edit in the dependency inventory. No other files inside those directories are touched.
 
 ---
 
 ## Narrative Migration Plan
 
 ### Phase 1: The Dependency Discovery & Inventory (Pre-Flight Audit)
-- Run comprehensive grep scans across all `.md`, `.ps1`, `.json`, and skill configuration files for old path strings.
+- **Two distinct inventories are required (do not confuse them):**
+  1. **Dependency Inventory** — every file that *contains a stale path string* (hooks, rules, `.base` filters, plugin configs, canvas JSON, prose backticks).
+  2. **Relocation Manifest** — every file that *physically moves*, with its exact old path and proposed new path (below).
+- Run comprehensive grep scans across all `.md`, `.ps1`, `.json`, `.base`, and `.canvas` files for old path strings.
 - **Known Pre-Flight Dependencies (Discovered via initial grep):**
   1. **Master Instruction / Rules:** `CLAUDE.md` and `.claude/rules/*.md` reference `02_Ideas Topics Concepts/`.
   2. **Automation Hooks:** `.claude/hooks/unfiled-check.ps1` has a hardcoded path navigation (`..\..\02_Ideas Topics Concepts`).
-  3. **Obsidian Bases:** `02_Ideas Topics Concepts/Global Structural Harm/GSH Status.base` uses `file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")`.
+  3. **Obsidian Bases:** `01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base` uses `file.inFolder("01_Core Compass - Vision, Questions, Frameworks")`; `02_Ideas Topics Concepts/Global Structural Harm/GSH Status.base` uses `file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")`.
   4. **Handoffs & Guides:** `03_The Writer's Room/Handoff - Harm Ontology.md` and related notes cite relative paths to ontology directories.
-- Compile a pre-flight report listing every file, script, hook, and skill containing hardcoded paths and their exact before/after mapping.
-- Review and approve the inventory report before execution.
+  5. **Copilot skill docs** (`copilot/skills/obsidian-bases/SKILL.md`, `references/EXAMPLES.md`) and Copilot's bundled `main.js` contain generic `file.inFolder("Daily Notes")` examples — these are documentation/vendor copies, not vault-path references; leave them alone unless an actual vault path is present.
+- Materialize the row-per-file version of the manifest from the rules below (read-only) and review it.
+- **Sign-off gate:** neither inventory is edited and no file is moved until the author approves both.
+
+### Relocation Manifest (Proposed — review before execution)
+
+**How to read this:** every content file is covered either by an explicit per-file row or by a pattern rule in the bucket table. The companion catalog [[Relocation Manifest - Proposed]] is the machine-materialized, one-row-per-file expansion of these rules; it is a planning artifact only.
+
+**A. Top-level roots**
+
+| Current path | Proposed destination | Status |
+|---|---|---|
+| `00_Claude_Admin/` | Merge into `00_Admin_and_Decisions/` (`FileClasses/`, `Templates/`, `Admin/`, `Admin/Tasks/`; Nexus imports → `05_Resources/Imported_Attachments/` and `04_Ideas_and_Inquiries/Inquiries/`) | Proposed |
+| `01_Core Compass - Vision, Questions, Frameworks/` | `03_Book_Development/Outlines_and_Structure/Core_Compass/` (update its `.base` filter) | Proposed |
+| `02_Ideas Topics Concepts/` | **Split** — see bucket table B and explicit tables C/D | Proposed |
+| `03_The Writer's Room/` | **Split per file** — see explicit table C | Proposed |
+| `04_Outline/` | `03_Book_Development/Outlines_and_Structure/` | Clear |
+| `05_Manuscript/` | `03_Book_Development/Chapters/` | Clear |
+| `06_Worldbuilding/` | `03_Book_Development/Worldbuilding/` | Clear |
+| `07_Characters/` | `03_Book_Development/Characters/` | Clear |
+| `08_Resources/` | `05_Resources/` (retain internal subfolders) | Clear |
+| `99_Imported Chat Test/` | `04_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/` (or delete if confirmed test junk) | Needs decision |
+| `00_Admin_and_Decisions/` | Stays; existing master plan and decisions log remain in place | Clear |
+| `.obsidian/`, `.claude/`, `.copilot/`, `copilot/`, `.agents/`, `.opencode/`, `.trash/`, `.git/` | **Stay at vault root — never relocated or restructured** (Rule 2) | Fixed |
+
+**B. `02_Ideas Topics Concepts/` bucket rules** (counts from the current scan)
+
+| Current subpath (file count) | Proposed destination | Confidence |
+|---|---|---|
+| `Harm Ontology/` root files (37) | `01_Harm_Ontology_Engine/` — v0.03.01 material to `v0.03.01/…`, v3 material to `v3.1_Current/…`, indexes to `_Indexes_and_Ledgers/`; see table D | Mixed — review |
+| `Harm Ontology/Harm Ontology v0.03.01/` (13) | `01_Harm_Ontology_Engine/v0.03.01/` (preserve internal layer structure) | High |
+| `Harm Ontology/ontology/` (9) + `ontology/scripts/` (7) | `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/` | Medium |
+| `Harm Ontology/ontology/tests/` (2), `tests/nonce/` (13), `tests/editor_first_mini/` (3), `tests/three_layer_mini/` (6) | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/` — nonce/results → `02_Test_Results_and_Runlogs/`, suites and plans → `01_Test_Proposals_and_Plans/`, source texts → `03_Test_Corpus_and_Artifacts/` | High |
+| `Harm Ontology/Perspective Scopes/` (9) | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | Medium |
+| `_Unfiled Ideas/` (43) | `04_Ideas_and_Inquiries/Unfiled_Ideas/` | High |
+| `Book Development/` (22, BK-* notes + index) | `03_Book_Development/Outlines_and_Structure/` | High |
+| `Global Structural Harm/` (8) + `Global Structural Harm/Research/` (19) | `03_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm/`; `GSH Status.base` filter must be rewritten | Medium — review |
+| `AI Governance & Safety/` (9), `AI Governance & Safety/Research/` (1), `Anthropic S-1 Risks/` (11), `Corpus Governance/` (2), `Research/` (1) | `05_Resources/Research/<current-subfolder>/` — ontology-relevant notes may be promoted to `01_Harm_Ontology_Engine/` on review | Medium — review |
+| `Narrative Architecture/`-adjacent or book-scenario notes (if present in the above) | `03_Book_Development/Case_Studies_and_Scenarios/` | Review |
+| Root files `Gourmet Cuisine Analogy.md`, `Peace Can Be Built Intentionally.md` | `04_Ideas_and_Inquiries/Unfiled_Ideas/` | Medium |
+
+**C. `03_The_Writers_Room/` per-file decisions** (the sandbox/engineering split)
+
+| Current file | Proposed destination | Rationale |
+|---|---|---|
+| `2026-11-14 Harm Ontology Redesign.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Ontology design ledger |
+| `2026-11-18 Harm Ontology v3 Toy Case Results.md` | `01_Harm_Ontology_Engine/v3.1_Current/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Completed test results |
+| `2026-11-20 Harm Ontology Sample Review and Methodology.md` | `01_Harm_Ontology_Engine/v3.1_Current/06_Testing_and_Stress_Tests/01_Test_Proposals_and_Plans/` | Test methodology/plan |
+| `2026-11-21 Harm Ontology Searchlight and Gap Session.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Gap-analysis session |
+| `2026-11-22 Harm Ontology Ledger and Assessment Session.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Session ledger |
+| `2026-11-24 Harm Ontology Common Schema and DUL Alignment Session.md` | `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/` | Schema/DUL work |
+| `2026-11-25 Nonce Test Session.md` | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Nonce test runlog |
+| `2026-11-27 Uncategorized Brain Dump Fragments.md` | `04_Ideas_and_Inquiries/Braindumps/` | Raw intake |
+| `2026-11-28 Harm Ontology Membership and Vocabulary Session.md` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | Vocabulary work |
+| `2026-11-29 Exploration of Care as Foundational Principle.md` | `02_The_Writers_Room/Exploratory_Essays/` | Sandbox exploration |
+| `Handoff - Exploration of Care as Foundational Principle.md` | `02_The_Writers_Room/Exploratory_Essays/` | Travels with its subject |
+| `Handoff - Harm Ontology.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Engineering handoff (known path dependency) |
+| `Handoff - Perspective Vocabulary and v3 Follow-ups.md` | `01_Harm_Ontology_Engine/v3.1_Current/03_Perspectives_and_Catalogs/` | Vocabulary follow-ups |
+| `Handoff - PerspectiveStructure 0.02.md` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | PerspectiveStructure artifact |
+| `Structured Inquiry Synthesis - Real-World Situation Representation.md` | `03_Book_Development/Case_Studies_and_Scenarios/` | Scenario synthesis |
+| `The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md` | `02_The_Writers_Room/Exploratory_Essays/` | Exploratory prose, not a chapter |
+| `.gitkeep` | Leave in place (empty-folder placeholder) | Not content |
+
+**D. Root-file decisions**
+
+| Current file | Proposed destination | Status |
+|---|---|---|
+| `CLAUDE.md` | Stays at vault root; text updated in Phase 2 | Clear |
+| `.gitignore` | Stays at vault root | Clear |
+| `Interdisciplinary Harm Ontology.ttl` | **Decision needed:** stay at root (as drawn in the tree) *or* move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/` | Open |
+| `Interdisciplinary_Harm_Ontology_Compendium.md` | `03_Book_Development/Outlines_and_Structure/` (or ontology engine if it is a formal spec) | Review |
+| `Process Working with AI LLM - Problems and Fixes.md` | `00_Admin_and_Decisions/Admin/` | Proposed |
+| `Welcome.md` | Stays at vault root (or `00_Admin_and_Decisions/Admin/`) | Review |
+| `Claude_philosophers.md` | `05_Resources/` | Proposed |
+| `agent__new_junk_conversation_test_bookmarking…md` | Exclude from migration / delete after confirmation | Needs decision |
+
+**E. Known individual dependency rewrites (text edits, not moves)**
+
+| File | Old string | New string |
+|---|---|---|
+| `CLAUDE.md`, `.claude/rules/*.md` | `02_Ideas Topics Concepts/` | destination-specific per tables B/C/D |
+| `.claude/hooks/unfiled-check.ps1` | `..\..\02_Ideas Topics Concepts` | recalculate relative traversal to `..\..\04_Ideas_and_Inquiries\Unfiled_Ideas` from the hook's location |
+| `02_Ideas Topics Concepts/Global Structural Harm/GSH Status.base` | `file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")` | `file.inFolder("03_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm")` |
+| `01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base` | `file.inFolder("01_Core Compass - Vision, Questions, Frameworks")` | `file.inFolder("03_Book_Development/Outlines_and_Structure/Core_Compass")` |
+| `03_The Writer's Room/Handoff - Harm Ontology.md` and sibling handoffs | relative ontology paths | updated to the per-file destinations in table C |
 
 ### Phase 2: Updating System Files, Hooks, and Agent Skills
 - Update `CLAUDE.md` to reflect root structures and new paths.
-- Update `.claude/` rules/hooks (e.g., `unfiled-check.ps1`) to point to `04_Ideas_and_Inquiries/`.
-- Inspect and update Copilot custom skills for path consistency.
+- Update `.claude/` rules/hooks (e.g., `unfiled-check.ps1`) to point to `04_Ideas_and_Inquiries/` and recalculate any relative traversals.
+- Patch `.base` filters and any other text-based path references identified in the dependency inventory (including plugin `data.json` or `.canvas` files, if any are found to contain vault-content paths).
+- Inspect Copilot custom skills for actual vault-path references; do **not** edit vendor/example strings like the `Daily Notes` sample in `obsidian-bases` docs unless they reference a real vault path.
 
 ### Phase 3: Scaffolding the New Top-Level Topography
-- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Book_Development`, `04_Ideas_and_Inquiries`, `05_Resources`).
+- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Book_Development`, `04_Ideas_and_Inquiries`, `05_Resources`), including versioned ontology subfolders and testing laboratories.
 
-### Phase 4: Migrating Content Files (Obsidian-Managed Moves)
-- Relocate admin templates, ontology version branches, book development files (characters, chronology, worldbuilding, chapters), sandbox notes, and intake folders. Let Obsidian automatically update incoming/outgoing wikilinks.
+### Phase 4: Scripted Migration with Verification (Recommended)
+- **Precondition:** Obsidian closed; git checkpoint commit created; approved relocation manifest and dependency inventory in hand.
+- **Method:** Scripted `Move-Item`/copy+verify operations (PowerShell) per the approved manifest, followed by scripted text rewrites for every path string in the dependency inventory. Do **not** rely on Obsidian's "Automatically update internal links" UI for this migration; use it only as a manual fallback for a small subset if explicitly chosen.
+- **Order:** scaffold → rewrite path strings in files that will move (or record their post-move targets) → move content → patch remaining in-place system/config files per Rule 2 → verify.
+- **Auditability:** capture a before/after file list and a `git diff --stat` / `git status` snapshot for review. Because moves are performed via shell, list every moved path in the execution log.
 
 ### Phase 5: Post-Flight Verification
-- Run post-migration grep audit to assert zero stale path strings remain.
-- Run Obsidian internal link integrity check.
-- Log final migration completion in [[Decisions_Log]].
+- Run post-migration grep audit to assert zero stale path strings remain (search for every old root path: `00_Claude_Admin/`, `01_Core Compass - Vision, Questions, Frameworks/`, `02_Ideas Topics Concepts/`, `03_The Writer's Room/`, `04_Outline/`, `05_Manuscript/`, `06_Worldbuilding/`, `07_Characters/`, `08_Resources/`, `99_Imported Chat Test/`).
+- Run Obsidian internal link integrity check after reopening the vault.
+- Confirm `.base` filters, hooks, and `CLAUDE.md` resolve to existing paths.
+- Log final migration completion in [[Decisions_Log]] and record the git checkpoint/commit hash used for rollback.
 
 ---
+
+## Open Decisions (Sign-off Required Before Execution)
+
+- [ ] **Writers Room split (Table C):** approve per-file destinations, especially ontology handoffs/ledgers vs sandbox essays vs intake.
+- [ ] **`02_Ideas Topics Concepts/` triage (Table B/D):** approve bucket rules and per-file placement for Harm Ontology v0.03.01 vs `v3.1_Current` vs `_Indexes_and_Ledgers/`, and for research/case-study folders.
+- [ ] **`Interdisciplinary Harm Ontology.ttl`:** stay at vault root (current tree) or move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/`?
+- [ ] **`99_Imported Chat Test/`:** archive into `04_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.
+- [ ] **Root files:** confirm destinations for `Interdisciplinary_Harm_Ontology_Compendium.md`, `Process Working with AI LLM - Problems and Fixes.md`, `Welcome.md`, `Claude_philosophers.md`, and `agent__new_junk_conversation_test_bookmarking…md`.
+- [ ] **Execution method:** scripted PowerShell migration + git checkpoint + Obsidian closed (recommended, reflected in Phase 4), or manual Obsidian drag with scripted rewrite/verify.
 
 ## Rigorous Execution Prompt
 *(To be used to generate the precise executable script and audit report when ready to migrate)*
 
 > "Act as a rigorous Principal Systems Architect and Automated Migration Engineer. We are about to execute the vault restructuring plan for our Obsidian vault. Do not give me high-level summaries or conversational pleasantries. Generate a comprehensive, 100% complete, executable operational migration plan that includes:
 > 
-> 1. **Exhaustive Inventory of Every Artifact:** A complete catalog of every system config, PowerShell hook (`.ps1`), Claude rule (`.md`), Copilot skill (`SKILL.md`), TTL file, and markdown index that references old paths, along with their exact old path and precise new target path.
-> 2. **The Exact Executable Execution Sequence:** Provide step-by-step shell commands, PowerShell scripts (using robust path-handling like `Join-Path`) or atomic file-moving operations that can be programmatically verified rather than relying on manual drag-and-drop.
-> 3. **Link & Dependency Integrity Safeguards:** Specific checks to ensure relative path assumptions in scripts (like `unfiled-check.ps1` navigating parent directories with `..\..\`) are precisely recalculated so scripts don't break upon relocation.
-> 4. **Post-Migration Automated Verification Script:** A PowerShell or regex-based audit script that runs at the very end to programmatically assert that zero stale path strings remain anywhere in the vault.
+> 1. **Two Exhaustive Inventories:**
+>    - **Dependency Inventory:** every system config, PowerShell hook (`.ps1`), Claude rule (`.md`), Copilot skill (`SKILL.md`), `.base`, `.canvas`, `.json`, TTL, and markdown file that references old paths, with exact old string and new string.
+>    - **Relocation Manifest:** every content file that moves, with exact old path and new path, derived from the approved manifest in `[[Architecture_Master_Plan - Engine and Writers Room Separation]]`.
+> 2. **The Exact Executable Execution Sequence:** step-by-step PowerShell commands using robust path-handling (`Join-Path`, `Move-Item`, `Test-Path`, quoted literals), gated by a git checkpoint and an Obsidian-closed precondition. Do not rely on Obsidian's automatic link-update UI.
+> 3. **Link & Dependency Integrity Safeguards:** recalculate relative traversals (e.g. `.claude/hooks/unfiled-check.ps1` `..\..\`), update `.base` `file.inFolder(...)` filters, and handle any `.canvas`/plugin `data.json` path references found in the inventory. Patch system-managed dirs only per Rule 2.
+> 4. **Post-Migration Automated Verification Script:** a PowerShell script that greps for every old root path, asserts zero stale hits (excluding git internals and the approved plan/log if they intentionally cite old paths), validates moved files exist at destinations, and emits a pass/fail report.
 > 
 > Review the current vault state, audit all dependencies, and output this complete operational package for my final code review before any execution begins."
