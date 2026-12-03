@@ -1,7 +1,7 @@
 ﻿---
 fileClass: DesignIdea
 type: design-idea
-status: decided
+status: implemented
 bookmark: draft
 created: 2026-12-02
 tags: [admin, vault-architecture, migration]
