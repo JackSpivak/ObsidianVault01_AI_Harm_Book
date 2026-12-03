@@ -23,10 +23,10 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 | `02_Book_Development/The_Writers_Room/` | Creative sandbox: prose fragments, exploratory drafts, exercises |
 | `00_Admin_and_Decisions/Admin/Sessions/` | Dated session and conversation notes, kept apart from artifacts |
 | `02_Ideas Topics Concepts/` | Ideas, themes, concepts; research notes in `Research/` |
-| `05_Manuscript/` | Actual book text — chapters/scenes |
-| `07_Characters/` | One note per character |
-| `06_Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |
-| `04_Outline/` | Structure: acts, chapter order, plot/argument arcs |
+| `02_Book_Development/Chapters/` | Actual book text - chapters/scenes |
+| `02_Book_Development/Characters/` | One note per character |
+| `02_Book_Development/Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |
+| `02_Book_Development/Outlines_and_Structure/` | Structure: acts, chapter order, plot/argument arcs |
 | `08_Resources/` | Research notes, excerpts, design notes |
 
 ## How to help

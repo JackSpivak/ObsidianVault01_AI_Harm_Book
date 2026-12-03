@@ -8,8 +8,8 @@ views:
     name: All compass notes
     filters:
       and:
-        - file.inFolder("01_Core Compass - Vision, Questions, Frameworks")
-        - '!file.inFolder("01_Core Compass - Vision, Questions, Frameworks/Templates")'
+        - file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")
+        - '!file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass/Templates")'
         - "!/^_README$/.matches(file.basename)"
         - "!/^Essay - /.matches(file.basename)"
         - "!/^Framework - /.matches(file.basename)"
@@ -31,8 +31,8 @@ views:
     name: Problems
     filters:
       and:
-        - file.inFolder("01_Core Compass - Vision, Questions, Frameworks")
-        - '!file.inFolder("01_Core Compass - Vision, Questions, Frameworks/Templates")'
+        - file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")
+        - '!file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass/Templates")'
         - "!/^_README$/.matches(file.basename)"
         - "!/^Essay - /.matches(file.basename)"
         - "!/^Framework - /.matches(file.basename)"

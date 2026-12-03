@@ -47,4 +47,4 @@ fields:
 
 # CoreCompass (fileClass)
 
-Single source of allowed property values for core compass, vision, principle, and framing notes in [[01_Core Compass - Vision, Questions, Frameworks/]]. Metadata Menu reads this to power form selections and validate note types against the Core Idea Competency Questions (CICQ) framework.
+Single source of allowed property values for core compass, vision, principle, and framing notes in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]]. Metadata Menu reads this to power form selections and validate note types against the Core Idea Competency Questions (CICQ) framework.
