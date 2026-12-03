@@ -1,4 +1,4 @@
-<#
+﻿<#
   VAULT MIGRATION - EXECUTION (PHASE 1)
 
   Executes _Migration_Manifest.csv: 119 moves, 3 files moved to trash.
@@ -277,12 +277,15 @@ if ($script:IsDry) {
     Info 'Dry run: no git operations'
     $checkpoint = '(dry run)'
 } else {
-    git add -A 2>&1 | Out-Null
+    $r1 = GitText -GitArgs @('add','-A')
+    if ($r1.Code -ne 0) { Warn2 ('git add reported: ' + $r1.Text) }
     $msg = 'migration checkpoint: before engine/writers-room split (' + $moves.Count + ' moves)'
-    git commit -q -m $msg 2>&1 | Out-Null
-    $checkpoint = (git rev-parse HEAD).Trim()
+    $r2 = GitText -GitArgs @('commit','-q','-m',$msg)
+    if ($r2.Code -ne 0) { Bad ('git commit failed: ' + $r2.Text) }
+    $r3 = GitText -GitArgs @('rev-parse','HEAD')
+    $checkpoint = $r3.Text.Trim()
     Ok ('Checkpoint ' + $checkpoint.Substring(0,8) + ' recorded')
-    Info 'Rollback: git reset --hard ' + $checkpoint
+    Info ('Rollback: git reset --hard ' + $checkpoint)
 }
 
 # ---------------------------------------------------------------- scaffold
@@ -457,11 +460,13 @@ Step '10. Commit and log'
 if ($script:IsDry) {
     Info 'Dry run: no commit'
 } else {
-    git add -A 2>$null | Out-Null
+    $r1 = GitText -GitArgs @('add','-A')
+    if ($r1.Code -ne 0) { Warn2 ('git add reported: ' + $r1.Text) }
     $msg = 'migration phase 1: ' + $moved + ' files moved, ' + $trashed + ' trashed, 6 references patched'
-    git commit -q -m $msg 2>$null | Out-Null
-    $after = (git rev-parse --short HEAD).Trim()
-    Ok ('Committed as ' + $after)
+    $r2 = GitText -GitArgs @('commit','-q','-m',$msg)
+    if ($r2.Code -ne 0) { Bad ('git commit failed: ' + $r2.Text) }
+    $r3 = GitText -GitArgs @('rev-parse','--short','HEAD')
+    Ok ('Committed as ' + $r3.Text.Trim())
 }
 
 $verdict = if ($script:Fails -eq 0) {
@@ -479,7 +484,7 @@ if ($script:Fails -eq 0) { Write-Host $verdict -ForegroundColor Green } else { W
 Write-Host ''
 if (-not $script:IsDry) {
     Write-Host (' Checkpoint: ' + $checkpoint) -ForegroundColor Cyan
-    Write-Host  ' Undo everything:  git reset --hard ' + $checkpoint -ForegroundColor DarkGray
+    Write-Host (' Undo everything:  git reset --hard ' + $checkpoint) -ForegroundColor DarkGray
 }
 Write-Host (' Log: ' + $logPath)
 if (-not $script:IsDry) {
