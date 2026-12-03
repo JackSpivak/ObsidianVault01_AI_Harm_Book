@@ -1,9 +1,10 @@
 ---
 name: bookmark-index-maintainer
+description: >-
+  Maintains and extends a numbered "bookmark" taxonomy index (e.g. 001, 002, lettered a/b sub-framings, tiered I/II/III structures, standalone -premise tags) tracking branches of an ongoing exploration. Use whenever a new tension, question or subtopic arises that may not fit the existing index; when asked to bookmark, track, extend, reorganize or revisit part of a conversation; or to check whether the taxonomy still holds. Trigger even without the word "bookmark" — "this feels like its own thing", "where does this fit", "should we track this separately" — and proactively when a new branch emerges. Also use to file notes into an index or move them to a better-fitting one ("file this note", "sweep unfiled notes", "file uncategorized", "process the inbox", "this belongs elsewhere"), or for session-start reminders about _Unfiled Ideas.
 metadata:
   version: "1.6"
-description: >-
-  Maintains and extends a numbered "bookmark" taxonomy index (e.g., 001, 002, lettered a/b sub-framings, tiered I/II/III structures, standalone -premise tags) tracking branches of an ongoing exploration. Use whenever a new tension, question, or subtopic arises that may not fit the existing index, when asked to bookmark, track, extend, reorganize, or revisit part of a conversation, or to check if the taxonomy still holds. Trigger even without "bookmark" — e.g., "this feels like its own thing," "where does this fit," "should we track this separately," or a new line of inquiry within a tracked exploration — and proactively when a new branch emerges. Also use to file notes into an index or move them to a better-fitting one (match by meaning: "file this note", "sweep unfiled notes", "file uncategorized", "process the inbox", "this belongs elsewhere", "move this note", or session-start reminders about _Unfiled Ideas).
+  status: migrated to copilot/skills 2026-12-03
 ---
 
 # Bookmark Index Maintainer
@@ -44,9 +45,9 @@ When creating this index for the first time, or recreating it from scratch, in a
 
 Every confirmed bookmark gets a page immediately — never left page-less, and never left as a placeholder whose content has to be invented later. The required content is already produced by the placement step itself: a bookmark can't legitimately be proposed without already being able to say why it's distinct and where it's headed, so writing the stub is recording that justification, not inventing new content on top of it.
 
-Stub structure: use the single idea template, `00_Claude_Admin/Templates/Idea.md` — there is no separate stub template. A stub is an idea note with `status: stub`; maturity lives in `status`, never in a different template or `type`. Fill in:
+Stub structure: use the single idea template, `00_Claude_Admin/Templates/Idea.md` — there is no separate stub template. A new page starts at `status: seed`; the `stub` status was retired on 2026-12-01 (see `Decisions_Log.md`). Maturity lives in `status`, never in a different template or `type`. Fill in:
 
-- Frontmatter: `fileClass: Idea`, `type: idea`, `status: stub`, (allowed values for every field: `00_Claude_Admin/FileClasses/Idea.md`, the single source), `bookmark: <e.g. CG-002>`, `canonical_id: <unique slug>`, `territory: new | revisited`, plus `revisits: [[<page>]]` only if revisited.
+- Frontmatter: `fileClass: Idea`, `type: idea`, `status: seed`, (allowed values for every field: `00_Claude_Admin/FileClasses/Idea.md`, the single source), `bookmark: <e.g. CG-002>`, `canonical_id: <unique slug>`, `territory: new | revisited`, plus `revisits: [[<page>]]` only if revisited.
 - **Why this is distinct** (1–2 sentences), **Anticipated direction**, **Conceptual territory** (new ground, or previously-entered territory approached differently — and how).
 - **Summary** and **Original wording**, as required by the note creation rules in `CLAUDE.md`: verbatim quotes, each with its own attribution, plus source and external references. If the exact wording can't be located, say so in the section rather than reconstructing it.
 - Leave the remaining sections empty; they fill in as the idea develops.
@@ -59,7 +60,7 @@ Before creating a new idea or topic page, check whether one already exists for t
 
 ### Filing an existing note (the inverse process)
 
-A note written by hand or created by Claude from conversation — from the `Idea` template, at any status (a bare stub or a fully developed idea), in `02_Ideas Topics Concepts/_Unfiled Ideas/` — goes through the same pipeline in reverse: note first, then bookmark. The end state must be indistinguishable from a skill-created stub.
+A note written by hand or created by Claude or Copilot from conversation — from the `Idea` template, at any status (a bare seed or a fully developed idea), in `03_Ideas_and_Inquiries/_Unfiled Ideas/` — goes through the same pipeline in reverse: note first, then bookmark. The end state must be indistinguishable from a skill-created stub.
 
 **The inbox and the completion marker:**
 - `_Unfiled Ideas/` is the inbox: *where* waiting notes live. Filing moves them out; an empty folder means everything is filed.
@@ -79,7 +80,7 @@ A note written by hand or created by Claude from conversation — from the `Idea
    - Worthy, no index fits → the note becomes `<PREFIX>-000`, the root stub of a new index; propose the prefix and register the index in the master index.
    - Not a topic idea → case 4a/4b; don't bookmark.
 5. **One confirmation covers everything.** Present the full plan in one message — ID, new file name, destination folder, index entries, master-index change, links to be rewritten. Approval of that plan *is* approval of the rename and move; don't ask again per step. Never execute without it.
-6. **Execute** (see "Rename and move mechanics" below): set `bookmark`, `canonical_id`, and `status: stub` only if the note has no status yet (never downgrade an existing status); rename to the index's naming convention (`<ID> <Title>.md`); move into the index's folder; add to the index; update the master index if needed.
+6. **Execute** (see "Rename and move mechanics" below): set `bookmark`, `canonical_id`, and `status: seed` only if the note has no status yet (never downgrade an existing status); rename to the index's naming convention (`<ID> <Title>.md`); move into the index's folder; add to the index; update the master index if needed.
 
 ### Incremental harvest from a conversation
 
@@ -123,7 +124,7 @@ This skill is written to be portable across accounts, so it deliberately does no
 Instead, find it each time by a **recognizable identifying pattern**, not a fixed address:
 
 1. **On claude.ai:** use the Artifact tool's list action and match by title (e.g., containing "Bookmark Index," or whatever name the user has established in this context).
-2. **In a filesystem context (e.g. an Obsidian vault via Claude Code):** the canonical document carries a unique marker in its own YAML frontmatter — a block of `key: value` pairs between two `---` lines at the very top of the file, e.g. `canonical_id: <a unique slug or generated id>`. Find it with an **exact** search (e.g. `grep -rl "canonical_id: <value>"`), not a title search and not a semantic/vector-similarity search, even if one is available in the environment. A semantic or vector-search tool answers "what content is relevant to this topic" with ranked, probabilistic matches — useful for searching across a large body of content, but not a reliable way to resolve the identity of one specific canonical document, where an exact, deterministic match is required. Keep these two jobs separate even when one tool happens to be capable of both.
+2. **In a filesystem context (an Obsidian vault via Copilot or Claude Code):** the canonical document carries a unique marker in its own YAML frontmatter — a block of `key: value` pairs between two `---` lines at the very top of the file, e.g. `canonical_id: <a unique slug or generated id>`. Find it with an **exact** search (e.g. `grep -rl "canonical_id: <value>"`), not a title search and not a semantic/vector-similarity search, even if one is available in the environment. A semantic or vector-search tool answers "what content is relevant to this topic" with ranked, probabilistic matches — useful for searching across a large body of content, but not a reliable way to resolve the identity of one specific canonical document, where an exact, deterministic match is required. Keep these two jobs separate even when one tool happens to be capable of both.
 3. Exactly one match → use it.
 4. No match, or more than one plausible match (e.g., an old version alongside a newer one, or a missing/duplicated marker) → say so explicitly and ask the user which is canonical. Don't guess silently.
 5. When creating a new canonical marker, choose a sufficiently distinctive value (not a generic word like "index") — the multiple-match check above is a safety net for collisions, not a substitute for a reasonably unique value in the first place.
