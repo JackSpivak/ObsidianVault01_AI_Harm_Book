@@ -44,7 +44,7 @@ There is no `stub` status. A new page starts at `seed`.
 
 | User says | Context | Behaviour |
 |---|---|---|
-| "harvest" | No file, no paste | Offer three options; suggest live chat. |
+| "harvest" (or "harvester", "run the harvester") | No file, no paste, no note name | **Hard stop: show the menu below and wait. Do not choose a mode.** |
 | "harvest" | File attached or named | Mode T on that file. |
 | "harvest" | Text pasted | Mode B, capture first. |
 | "harvest [name]" | Name given | Fuzzy file match (see below). |
@@ -53,6 +53,21 @@ There is no `stub` status. A new page starts at `seed`.
 | "classify [note name]" | Note named | Classify mode on that one note. |
 | "harvest" + "braindump" | Any | Mode B. |
 | Called by bookmark skill | Source known | Skip resolution. Run the mode given. |
+
+### Bare invocation: required menu
+
+When the user invokes the harvester with nothing else (no file, no paste, no note name), do not guess a mode and do not run anything. Reply with exactly this menu, then stop and wait for a choice:
+
+> The harvester can do four things. Which do you want? (Reply with a number, or the example in brackets.)
+>
+> 1. **Harvest a live chat**: pick up new ideas from this conversation. (e.g. "1" or "harvest this chat")
+> 2. **Harvest a transcript file**: pick up ideas from a saved chat file in the vault. (e.g. "2 copilot/copilot-conversations/…" or name the file)
+> 3. **Braindump**: structure a raw paste you give me into topic groups. (e.g. "3" then paste the text)
+> 4. **Classify inbox**: propose a `kind` for unclassified notes in `_Unfiled Ideas`. Nothing is written until you approve the table. (e.g. "4" or "classify inbox")
+>
+> Also available: **classify [note name]** to classify one named note. (e.g. "classify Ecospiritualism")
+
+Each option maps to one mode above. Once a number is chosen, run only that mode and follow its rules. A reply that is not a number or a clear option name is not a choice: show the menu again.
 
 Fuzzy match: search by filename only, not semantically. One close match: suggest it and wait. Several: list them. None: ask for a path. Nothing is read until the user confirms.
 
