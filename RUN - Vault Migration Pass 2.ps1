@@ -102,48 +102,75 @@ if ($script:Fails -eq 0) {
 # ---- in-place patches (six live references) --------------------------------
 # The Writers Room essay's "Created:" provenance lines are NOT patched: they
 # record where a note was born, not a link that must resolve.
+# Each patch is ONE exact line, so no multi-line join can fail to match.
+# Every patch must match exactly once in its file.
+# The Writers Room essay's "Created:" provenance lines are NOT patched: they
+# record where a note was born, not a link that must resolve.
 $patches = @(
     @{ File = 'CLAUDE.md';
-       Old  = @('| `05_Manuscript/` | Actual book text - chapters/scenes |',
-                '| `07_Characters/` | One note per character |',
-                '| `06_Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |',
-                '| `04_Outline/` | Structure: acts, chapter order, plot/argument arcs |');
-       New  = @('| `02_Book_Development/Chapters/` | Actual book text - chapters/scenes |',
-                '| `02_Book_Development/Characters/` | One note per character |',
-                '| `02_Book_Development/Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |',
-                '| `02_Book_Development/Outlines_and_Structure/` | Structure: acts, chapter order, plot/argument arcs |');
-       Why  = 'folder table names the four book folders' },
+       Old  = '| `05_Manuscript/` | Actual book text — chapters/scenes |';
+       New  = '| `02_Book_Development/Chapters/` | Actual book text - chapters/scenes |';
+       Why  = 'folder table: Chapters' },
+    @{ File = 'CLAUDE.md';
+       Old  = '| `07_Characters/` | One note per character |';
+       New  = '| `02_Book_Development/Characters/` | One note per character |';
+       Why  = 'folder table: Characters' },
+    @{ File = 'CLAUDE.md';
+       Old  = '| `06_Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |';
+       New  = '| `02_Book_Development/Worldbuilding/` | Settings, organizations, technologies, history, rules of the world |';
+       Why  = 'folder table: Worldbuilding' },
+    @{ File = 'CLAUDE.md';
+       Old  = '| `04_Outline/` | Structure: acts, chapter order, plot/argument arcs |';
+       New  = '| `02_Book_Development/Outlines_and_Structure/` | Structure: acts, chapter order, plot/argument arcs |';
+       Why  = 'folder table: Outline' },
     @{ File = '01_Core Compass - Vision, Questions, Frameworks\CoreCompass Status.base';
-       Old  = @('        - file.inFolder("01_Core Compass - Vision, Questions, Frameworks")',
-                '        - ''!file.inFolder("01_Core Compass - Vision, Questions, Frameworks/Templates")''');
-       New  = @('        - file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")',
-                '        - ''!file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass/Templates")''');
-       Why  = 'the dashboard filter; without this it would show zero notes' },
+       Old  = '        - file.inFolder("01_Core Compass - Vision, Questions, Frameworks")';
+       New  = '        - file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")';
+       Expect = 2; Why  = 'dashboard filter, Compass notes' },
+    @{ File = '01_Core Compass - Vision, Questions, Frameworks\CoreCompass Status.base';
+       Old  = '        - ''!file.inFolder("01_Core Compass - Vision, Questions, Frameworks/Templates")''';
+       New  = '        - ''!file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass/Templates")''';
+       Expect = 2; Why  = 'dashboard filter, exclude Templates' },
     @{ File = '00_Claude_Admin\FileClasses\CoreCompass.md';
-       Old  = @('in [[01_Core Compass - Vision, Questions, Frameworks/]]');
-       New  = @('in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]]');
-       Why  = 'FileClass scope link (Metadata Menu)' },
+       Old  = 'in [[01_Core Compass - Vision, Questions, Frameworks/]]';
+       New  = 'in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]]';
+       Why  = 'FileClass scope link' },
     @{ File = '01_Core Compass - Vision, Questions, Frameworks\Templates\Template - Core Compass Idea.md';
-       Old  = @('in [[01_Core Compass - Vision, Questions, Frameworks/]]');
-       New  = @('in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]]');
-       Why  = 'template scope link; the file moves to Core_Compass/Templates' },
+       Old  = 'in [[01_Core Compass - Vision, Questions, Frameworks/]]';
+       New  = 'in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]]';
+       Why  = 'template scope link' },
     @{ File = '01_Core Compass - Vision, Questions, Frameworks\Framework - Core Idea Competency Questions (CICQ).md';
-       Old  = @('in [[01_Core Compass - Vision, Questions, Frameworks/]]',
-                '- Governing folder: [[01_Core Compass - Vision, Questions, Frameworks/_README]]');
-       New  = @('in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]]',
-                '- Governing folder: [[02_Book_Development/Outlines_and_Structure/Core_Compass/_README]]');
-       Why  = 'framework governing-folder links' }
+       Old  = 'in [[01_Core Compass - Vision, Questions, Frameworks/]] rather than';
+       New  = 'in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]] rather than';
+       Why  = 'scope sentence' },
+    @{ File = '01_Core Compass - Vision, Questions, Frameworks\Framework - Core Idea Competency Questions (CICQ).md';
+       Old  = '- Governing folder: [[01_Core Compass - Vision, Questions, Frameworks/_README]]';
+       New  = '- Governing folder: [[02_Book_Development/Outlines_and_Structure/Core_Compass/_README]]';
+       Why  = 'governing-folder link' }
 )
-
+# Where does a patch target live after the moves? Moved files are followed to
+# their destination; everything else stays put. Keyed by the manifest source path.
+function Resolve-PatchPath {
+    param([string]$File)
+    foreach ($r in $rows) {
+        if ($r.Action -eq 'Delete') { continue }
+        if ($r.Source -eq $File) {
+            $leaf = if ($r.NewName) { $r.NewName } else { Split-Path $r.Source -Leaf }
+            return ($r.Destination + '\' + $leaf)
+        }
+    }
+    return $File
+}
 function Test-Patch {
     param([hashtable]$P)
-    $full = Join-Path $vault $P.File
+    $full = Join-Path $vault (Resolve-PatchPath $P.File)
     if (-not (Test-Path -LiteralPath $full)) { return @{ ok = $false; why = 'file missing (is it in the manifest?)' } }
     $raw = [System.IO.File]::ReadAllText($full)
     $eol = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $expect = if ($P.ContainsKey('Expect')) { [int]$P.Expect } else { 1 }
     $n = ([regex]::Matches($raw, [regex]::Escape(($P.Old -join $eol)))).Count
-    if ($n -eq 1) { return @{ ok = $true; why = 'found once' } }
-    return @{ ok = $false; why = ('found ' + $n + ' times, expected 1') }
+    if ($n -eq $expect) { return @{ ok = $true; why = ('found ' + $n) } }
+    return @{ ok = $false; why = ('found ' + $n + ' times, expected ' + $expect) }
 }
 
 if ($script:Fails -eq 0) {
@@ -265,7 +292,7 @@ $patched = 0
 foreach ($p in $patches) {
     $r = Test-Patch $p
     if (-not $r.ok) { Warn2 ('Skipped ' + $p.File + ': ' + $r.why); continue }
-    $full = Join-Path $vault $p.File
+    $full = Join-Path $vault (Resolve-PatchPath $p.File)
     $raw = [System.IO.File]::ReadAllText($full)
     $eol = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
     $raw = $raw.Replace(($p.Old -join $eol), ($p.New -join $eol))
