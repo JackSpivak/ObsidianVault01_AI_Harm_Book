@@ -8,18 +8,17 @@ tags: [admin, vault-architecture, migration]
 aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 ---
 
-# Vault Architecture Migration: Separating Ontology Engine from Book Development and Sandbox
+# Vault Architecture Migration: Separating Ontology Engine from Book Development
 
 ## High-Level Intent
-- **Separation of Concerns:** Separate the rigorous, formal engineering of the Interdisciplinary Harm Ontology (the "Engine") from structured book work (outlines, chapters, characters, chronology) and creative writing exercises (the Sandbox).
-- **Co-evolution:** Keep all hemispheres in a single Obsidian vault so they continuously inform each other (ontology informs narrative scenarios; narrative cases test the ontology).
+- **Separation of Concerns:** Separate the rigorous, formal engineering of the Interdisciplinary Harm Ontology (the "Engine") from book development (outlines, chapters, characters, chronology, case studies, and the Writer's Room sandbox).
+- **Co-evolution:** Keep both hemispheres in a single Obsidian vault so they continuously inform each other (ontology informs narrative scenarios; narrative cases test the ontology).
 - **Time-Versioned Ontology Releases:** Structure the ontology branch to support immutable version snapshots (`v0.03.01`, `v3.1`, etc.) so historical models and schema-vocabulary layers remain intact and referenceable.
 
 ## What This Will Enable
 1. **Frictionless Engineering:** A dedicated zone (`01_Harm_Ontology_Engine/`) for TTL files, SHACL shapes, SKOS catalogs (`hovoc:`), formal decisions, and structured ontology testing laboratories.
-2. **Creative Sandbox:** A dedicated space (`02_The_Writers_Room/`) for exploratory prose samples, writing exercises, and narrative fragments that aren't yet formal manuscript chapters.
-3. **Structured Manuscript Production:** A dedicated space (`03_Book_Development/`) housing all official outlines, chapters, characters, worldbuilding, chronology, and case studies.
-4. **Structured Intake & Resources:** A clean capture point (`04_Ideas_and_Inquiries/`) for raw braindumps, and `05_Resources/` for external reference material.
+2. **Unified Book Development:** A dedicated space (`02_Book_Development/`) housing structured manuscript work and the Writer's Room sandbox as siblings — outlines, chapters, characters, worldbuilding, chronology, case studies, and exploratory writing exercises/prose fragments that aren't yet formal chapters.
+3. **Structured Intake & Resources:** A clean capture point (`03_Ideas_and_Inquiries/`) for raw braindumps, and `04_Resources/` for external reference material.
 
 ---
 
@@ -46,22 +45,21 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   📂 v3.1_Current/                      <— (Active Development Version mirroring the layers above)
 │   └── _Harm Ontology Bookmark Index.md
 │
-📂 02_The_Writers_Room/                   <— (Creative sandbox: writing exercises, prose fragments, exploratory drafts)
+📂 02_Book_Development/
+│   📂 The_Writers_Room/                  <— (Creative sandbox: writing exercises, prose fragments, exploratory drafts)
+│   📂 Outlines_and_Structure/            <— (Root pages, chapter mappings, pitch docs)
+│   📂 Chapters/                          <— (Official technical and popularized book chapters)
+│   📂 Characters/                        <— (Character profiles, actor sheets, development arcs)
+│   📂 Worldbuilding/                     <— (World settings, lore, systems context)
+│   📂 Chronology_and_Timelines/          <— (Historical timelines, event sequencing)
+│   └── Case_Studies_and_Scenarios/       <— (Airlines, nuclear safety, AI governance toy cases)
 │
-📂 03_Book_Development/
-│   📂 Outlines_and_Structure/        <— (Root pages, chapter mappings, pitch docs)
-│   📂 Chapters/                      <— (Official technical and popularized book chapters)
-│   📂 Characters/                    <— (Character profiles, actor sheets, development arcs)
-│   📂 Worldbuilding/                 <— (World settings, lore, systems context)
-│   📂 Chronology_and_Timelines/      <— (Historical timelines, event sequencing)
-│   └── Case_Studies_and_Scenarios/    <— (Airlines, nuclear safety, AI governance toy cases)
-│
-📂 04_Ideas_and_Inquiries/
+📂 03_Ideas_and_Inquiries/
 │   📂 Braindumps/                        <— (Raw dictations & unrefined voice notes)
 │   📂 Inquiries/                         <— (Bookmarked conversation branch points)
 │   └── Unfiled_Ideas/                    <— (Harvested seeds waiting for graduation)
 │
-📂 05_Resources/                          <— (External PDFs, EPUBs, reference material)
+📂 04_Resources/                          <— (External PDFs, EPUBs, reference material)
 │
 📂 copilot/                               <— (SYSTEM MANAGED — DO NOT MOVE OR MODIFY)
 │   ├── 📂 projects/                      <— (Copilot projects workspace)
@@ -83,7 +81,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 ## Migration Principle & Best Practice Rule
 > **"Content Moves, Systems Stay."**
 > 
-> * **Rule 1 (User & Author Content):** All markdown notes, TTL schemas, resources, and human-authored artifacts are migrated into the new semantic hemispheres (`01_Harm_Ontology_Engine`, `02_The_Writers_Room`, `03_Book_Development`, `04_Ideas_and_Inquiries`, `05_Resources`).
+> * **Rule 1 (User & Author Content):** All markdown notes, TTL schemas, resources, and human-authored artifacts are migrated into the new semantic hemispheres (`01_Harm_Ontology_Engine`, `02_Book_Development`, `03_Ideas_and_Inquiries`, `04_Resources`).
 > * **Rule 2 (System, Plugin & AI Folders):** System-managed directories (`.obsidian/`, `.claude/`, `copilot/`, `.copilot/`, `.agents/`, `.opencode/`) stay **at the vault root and are never relocated or restructured**. If a file inside one of those directories is identified in the Phase 1 dependency inventory as containing a stale vault-content path, patch only that specific string in place and record the edit in the dependency inventory. No other files inside those directories are touched.
 
 ---
