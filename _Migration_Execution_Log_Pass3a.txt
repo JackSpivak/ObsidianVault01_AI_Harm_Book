@@ -1,0 +1,18 @@
+﻿=============================================
+ VAULT MIGRATION - PASS 3a (BOOK IDEAS)
+ Press Ctrl+C in the next 10 seconds to stop.
+=============================================
+ Vault:  C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
+ Mode:   DRY RUN
+ When:   2026-12-03 02:33:54
+
+== 1. Preflight (nothing has been touched yet)
+[OK   ] Recognised the vault root
+[OK   ] Pass 3a manifest: 22 moves (20 to Book Ideas, 2 to Ontology Ideas)
+[OK   ] Every manifest row is Approved
+[OK   ] Every source file exists
+[OK   ] No destination file exists yet
+[OK   ] Source folder holds exactly 22 files, all in the manifest
+[OK   ] All 1 patches findable and unambiguous
+
+== Dry run complete
