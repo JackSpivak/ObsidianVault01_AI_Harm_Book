@@ -32,8 +32,10 @@ function Add-Row {
         [string]$Note = ''
     )
     $item = Get-Item -LiteralPath $Source -ErrorAction SilentlyContinue
+    $relSource = $Source
+    if ($item) { $relSource = $item.FullName.Substring($vault.Length + 1) }
     $rows.Add([pscustomobject]@{
-        Source      = $Source
+        Source      = $relSource
         SizeBytes   = if ($item) { $item.Length } else { 0 }
         Action      = $Action
         Destination = $Destination

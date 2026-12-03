@@ -3,7 +3,7 @@
  Nothing is moved, renamed or edited.
 =============================================
  Vault: C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
- When:  2026-12-03 00:18:20
+ When:  2026-12-03 00:21:58
 
 -- 0. Vault root
 [PASS ] Recognised the vault root (.obsidian and CLAUDE.md found)
@@ -30,8 +30,8 @@
 [PASS ] None of the new tier folders exist yet, so nothing can collide
 
 -- 5. Git (the rollback point)
-[PASS ] Repository on main at f04914a
-[WARN ] 8 uncommitted change(s); the real run takes its own checkpoint commit first
+[PASS ] Repository on main at 73e3d5e
+[PASS ] Working tree clean
 
 -- 6. What the real run would do
 [INFO ] Move 119 files per the manifest: 99 from the nine engine folders, 16 from the Writers Room, 4 other vault-root files
@@ -50,4 +50,4 @@
 
 -- Result
 
-READY - 0 failures, 1 warning(s). Nothing was moved.
+READY - 0 failures, 0 warning(s). Nothing was moved.
