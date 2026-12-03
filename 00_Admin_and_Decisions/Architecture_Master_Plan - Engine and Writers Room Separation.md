@@ -172,7 +172,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 |---|---|---|
 | `00_Claude_Admin/` | Merge into `00_Admin_and_Decisions/` (`FileClasses/`, `Templates/`, `Admin/`, `Admin/Tasks/`; Nexus imports → `04_Resources/Imported_Attachments/` and `03_Ideas_and_Inquiries/Inquiries/`) | Proposed |
 | `01_Core Compass - Vision, Questions, Frameworks/` | `02_Book_Development/Outlines_and_Structure/Core_Compass/` (update its `.base` filter) | Proposed |
-| `02_Ideas Topics Concepts/` | **Split** — see bucket table B and explicit table D | Proposed |
+| `02_Ideas Topics Concepts/` | **Split** — see bucket table B and grouped table C2 | Proposed |
 | `03_The Writer's Room/` | **Split per file** — see explicit table C. Sandbox remainder consolidates into `02_Book_Development/The_Writers_Room/`; ontology/project artifacts go to the engine; the old folder itself dissolves | Proposed |
 | `04_Outline/` | `02_Book_Development/Outlines_and_Structure/` | Clear |
 | `05_Manuscript/` | `02_Book_Development/Chapters/` | Clear |
@@ -199,11 +199,11 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | `Narrative Architecture/`-adjacent or book-scenario notes (if present in the above) | `02_Book_Development/Case_Studies_and_Scenarios/` | Review |
 | Root files `Gourmet Cuisine Analogy.md`, `Peace Can Be Built Intentionally.md` | `03_Ideas_and_Inquiries/Unfiled_Ideas/` | Medium |
 
-**C. `03_The_Writers_Room/` per-file decisions** (sandbox is part of Book Development; ontology/project artifacts split out)
+**C. `03_The_Writers_Room/` per-file decisions** (sandbox is part of Book Development; ontology/project artifacts split out). **Convention:** dated session and conversation notes go to `00_Admin_and_Decisions/Admin/Sessions/`; only artifacts travel with their subject.
 
 | Current file | Proposed destination | Rationale |
 |---|---|---|
-| `2026-11-14 Harm Ontology Redesign.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Ontology design ledger |
+| `2026-11-14 Harm Ontology Redesign.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Session note; its settled decisions are already in [[Decisions_Log]] |
 | `2026-11-18 Harm Ontology v3 Toy Case Results.md` | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Completed test results |
 | `2026-11-20 Harm Ontology Sample Review and Methodology.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Session record; extract the method into `v0.03.01/00_Methods/` |
 | `2026-11-21 Harm Ontology Searchlight and Gap Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |

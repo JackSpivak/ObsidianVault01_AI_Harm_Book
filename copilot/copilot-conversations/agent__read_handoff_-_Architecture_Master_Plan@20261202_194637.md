@@ -7,7 +7,7 @@ topic: "execute architecture master plan"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":21125,"updatedAt":1796270985838}'
+usage: '{"usedTokens":85398,"contextWindow":200000,"updatedAt":1796272889557}'
 ---
 
 **user**: read  handoff - Architecture Master Plan
@@ -95,6 +95,37 @@ Please retry in 56.997443423s.
 **user**: resume
 [Timestamp: 2026/12/02 21:25:14]
 
-**ai**: I have the evidence I need. Now updating the plan with the version finding, the merge proposal, the discrepancy list, and the `00_Methods/` folder.Now the Table C rows that still cite `v3.1_Current`, and the open decisions.
+**ai**: I have the evidence I need. Now updating the plan with the version finding, the merge proposal, the discrepancy list, and the `00_Methods/` folder.Now the Table C rows that still cite `v3.1_Current`, and the open decisions.Both requests are done. Here is what the evidence showed and what I changed.
+
+## 1. `v0.03.01` vs `v3.1` — which is actually newer
+
+**`v0.03.01` is the active line.** `v3.1` is a November direction label, not a competing release, and **no `v3.1_Current/` folder exists in the vault** — it only existed in the plan's proposed tree.
+
+| Signal | `v0.03.01` | `v3.1` |
+|---|---|---|
+| Newest content | [[Harm Ontology v0.03.01 Draft Model]] — written 2026-12-02 14:18 (body revised 2026-11-26) | Newest v3.1-named note is [[Harm Ontology v3.1 - Skeleton Schema (proposed)]] — 2026-11-22 |
+| Index | [[_Harm Ontology v0.03.01 Bookmark Index]] — 2026-12-01, `status: current` | Root [[_Harm Ontology Bookmark Index]] — 2026-11-22, `status: developing` |
+| Roadmap | [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]] **already lives inside** `Harm Ontology v0.03.01/`, and the v0.03.01 index says its items were inherited from v3.1 | — |
+| Naming | Root [[_Harm Ontology v0.03.1 Bookmark Index]] is only a redirect stub to the v0.03.01 index | — |
+
+**Merge rule proposed** (relocation and labelling only, no content merged): one folder, `01_Harm_Ontology_Engine/v0.03.01/`; delete `v3.1_Current/` from the tree; v3.1-named artifacts land by type instead of by branch — schema drafts to `05_Schema_and_Technical/_Superseded_v3_Drafts/`, the v3 test summary to `06_Testing…/02_…/_Legacy/`, the roadmap to `_Indexes_and_Ledgers/` renamed `v0.03.01 — Feature Roadmap…` with the old title kept as an alias, and the PerspectiveStructure family filed side by side as generations.
+
+**Five discrepancies flagged for your call** (plan section *Version Reconciliation*):
+- **a.** Two "current" PerspectiveStructure numbers: `0.01` is indexed as the base state, while `PerspectiveStructure Proposal Draft 3.1` is indexed as **0.02** — not 3.1. Supersede or coexist?
+- **b.** Two design-note sets both dated 2026-11-23 (the v3 one and the v0.03.01 one).
+- **c.** Rename the roadmap title to v0.03.01, or keep "v3.1" visible?
+- **d.** TTL numbering: the only TTL is `Interdisciplinary Harm Ontology v1.ttl` while the model is v0.03.01 — is the TTL the v1 realisation of this model?
+- **e.** A real plan defect: Table B sent 37 root files to "table D", but Table D is vault-root files. I replaced that pointer with a new grouped **Table C2** covering all 37 `Harm Ontology/` root files.
+
+## 2. `00_Methods/` added
+
+It is now `01_Harm_Ontology_Engine/v0.03.01/00_Methods/`, with a charter and boundary rules: a **method** note (steps and pass criteria) lives there; a **session** note stays in `Admin/Sessions/`; a **result** note stays in `06_Testing…/02_…`. Seed candidates listed: the AI process note at root, `HO-002` / `HO-002.a`, the causal-chain methodology parts, and method extractions from the 2026-11-20 methodology session and the council scope runs.
+
+## Files changed
+- [[Architecture_Master_Plan - Engine and Writers Room Separation]] — tree, Version Reconciliation section, Table C2, `00_Methods/` charter, Table C rows, Phase 3, open decisions.
+- [[Handoff - Architecture Master Plan]] — decided vs pending, new cautions.
+- [[Decisions_Log]] — two 2026-12-02 entries (session-note centralization; `00_Methods/` location and boundary).
+
+**One correction worth your attention:** [[2026-11-14 Harm Ontology Redesign]] was headed to `_Indexes_and_Ledgers/` as a "design ledger", but it is a dated session note and its settled decisions are already in the log — so under your convention I moved it to `Admin/Sessions/`. Say if you want it kept as a ledger instead.
 <!-- copilot-message {"tools":["Get-ChildItem -Path \"02_Ideas Topics Concepts\\Harm Ontology\" -Recurse -File | Sort-Object LastWriteTime -Descending | Select-Object -First 45 LastWriteTime, @{n='Path';e={$_.FullName.Replace((Get-Location).Path + '\\','')}} | Format-Table -AutoSize -Wrap (execute)","read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v0.03.01 Draft Model.md","read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/Harm Ontology v3.1 — Feature Roadmap and Change Ledger.md","read (read): 02_Ideas Topics Concepts/Harm Ontology/_Harm Ontology v0.03.1 Bookmark Index.md","read (read): 02_Ideas Topics Concepts/Harm Ontology/Harm Ontology v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","Get-ChildItem -Path \"02_Ideas Topics Concepts\\Harm Ontology\" -File | Sort-Object Name | Select-Object @{n='Date';e={$_.LastWriteTime.ToString('yyyy-MM-dd')}}, Name | Format-Table -AutoSize -Wrap (execute)","git log --oneline -12; Write-Output '---'; git log -6 --format='%h %ad %s' --date=short -- \"02_Ideas Topics Concepts/Harm Ontology\" (execute)","read (read): 02_Ideas Topics Concepts/Harm Ontology/_Harm Ontology Bookmark Index.md","grep (search): 02_Ideas Topics Concepts/Harm Ontology/ontology","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","grep (search): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","Get-Content \"00_Admin_and_Decisions\\Decisions_Log.md\" -TotalCount 30; Write-Output '...'; Get-Content \"00_Admin_and_Decisions\\Decisions_Log.md\" -Tail 30 (execute)","glob (search)","Get-Content \"00_Claude_Admin\\Decisions_Log.md\" -TotalCount 40; Write-Output '=== TAIL ==='; Get-Content \"00_Claude_Admin\\Decisions_Log.md\" -Tail 35 (execute)","read (read): 00_Claude_Admin/Decisions_Log.md","edit (edit): 00_Claude_Admin/Decisions_Log.md","read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md"]} -->
 [Timestamp: 2026/12/02 21:25:14]
