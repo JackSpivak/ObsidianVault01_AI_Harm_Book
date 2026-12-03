@@ -32,6 +32,14 @@ created: 2026-11-10
 	- `canonical_id: harm-ontology-bookmark-index` · prefix `HO-`
 	- Scope: design of the perspective-relative harm ontology: its layers (Factor, CausalRole, Effect), the judging layer (Assessment, Perspective, horizon), divergence, and vocabulary reuse.
 	- Pages live in `01_Harm_Ontology_Engine/`. Created from [[2026-11-14 Harm Ontology Redesign]].
+- [[_Core Compass Bookmark Index|Core Compass]]: **planned** (registered 2026-12-03; no entries yet)
+	- `canonical_id: core-compass-index` · prefix: none yet
+	- Scope: the core compass: the vision, principles, values and framings that orient the book and the ontology.
+	- Pages will live in `02_Book_Development/Outlines_and_Structure/Core_Compass/`.
+- [[_Method Bookmark Index|Method]]: **planned** (registered 2026-12-03; no entries yet)
+	- `canonical_id: method-index` · prefix: none yet
+	- Scope: repeatable procedures with steps, inputs, outputs and pass criteria. Version-agnostic, outside every release.
+	- Pages will live in `00_Methods/`.
 - [[_Book Development Bookmark Index|Book Development]]: **live** (registered 2026-11-27)
 	- `canonical_id: book-development-index` · prefix `BK-`
 	- Scope: developing the book itself: narrative devices and structure, voice and audience, framing, editorial councils and method. Ontology and AI-safety ideas stay in their own indices.

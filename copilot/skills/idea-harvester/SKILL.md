@@ -49,6 +49,8 @@ There is no `stub` status. A new page starts at `seed`.
 | "harvest" | Text pasted | Mode B, capture first. |
 | "harvest [name]" | Name given | Fuzzy file match (see below). |
 | "braindump" | Any | Mode B. |
+| "classify inbox", "classify unfiled", "propose kinds" | Any | Classify mode over `_Unfiled Ideas` (see below). Not a harvest. |
+| "classify [note name]" | Note named | Classify mode on that one note. |
 | "harvest" + "braindump" | Any | Mode B. |
 | Called by bookmark skill | Source known | Skip resolution. Run the mode given. |
 
@@ -119,10 +121,49 @@ Wait for the user's answer. Accept "yes", "adjust" or "cancel". Do not write bef
 - Create every approved candidate from its template in `03_Ideas_and_Inquiries/_Unfiled Ideas/`, with `bookmark: draft`. (The folder gains its final name, `Unfiled Ideas`, without the underscore, when the architecture migration reaches it; until then use the existing folder so drafts sit with the other drafts.) Idea and inquiry notes follow `CLAUDE.md`'s source and external-references rules.
 - Fill the routing sections (Why this is distinct, Anticipated direction, Conceptual territory) from the source. Leave the rest empty, and mark judgment calls with `> [!todo]`.
 - Core compass: fill the CICQ table's harvester columns. For each of the five criteria (Generative Power, Generative Illumination, Boundary & Definition, Anchor & Compass, Cross-Domain Resonance), record Yes, No or Unclear, plus a rationale quoted from the source. A Yes must name a concrete, checkable consequence (for example, a schema, note, task or design choice that would change). A Yes without one is recorded as Unclear. Leave the author columns (Pass/Fail and author rationale) blank. Set `cicq_status: untested`.
+- Kind marker: for every candidate, propose a `kind` (`ontology`, `book`, `core-compass` or `method`) from the source, and set `kind_status: provisional`. The harvester never sets `kind_status: confirmed`; only the author does, after review. If the source does not support a kind, leave `kind` empty and mark it with `> [!todo] needs kind`. The filer ignores notes that are not `confirmed`.
 - Candidate rule: any single strong Yes makes the group a core compass candidate. The verdict (Include / Reject) is always the author's. The harvester never sets it.
 - Design idea: `Design Idea` template and `DesignIdea` fileclass. Never `type: idea`. Decisions are logged only in `Decisions_Log`.
 - Every type (idea, design idea, core compass, inquiry) goes to the inbox with `bookmark: draft`. Braindump notes are the exception: they stay in `03_Ideas_and_Inquiries/Braindumps/`.
 - Do not file the notes. They are filed later by `bookmark-index-maintainer`, after the author marks them `ready`. The harvest plan's single confirmation covers creating the notes, not filing them.
+
+## Classify mode (existing notes, not sources)
+
+This mode is the only one that edits notes which already exist. It does not create notes, it does not file them, and it does not change any property except `kind`, `kind_status`, and the `> [!todo] needs kind` marker.
+
+**Trigger:** "classify inbox", "classify unfiled", or "propose kinds". Also "classify [note name]" for one named note.
+
+**Scope:**
+- Default: every note in `03_Ideas_and_Inquiries/_Unfiled Ideas/` whose `kind` is missing or empty, or whose `kind_status` is `provisional`.
+- A note whose `kind_status` is `confirmed` is never touched, regardless of its `kind`. A confirmed value is the author's decision.
+- Manually created notes outside the inbox are out of scope unless the user names them.
+
+**Procedure:**
+1. List the in-scope notes. Report the count and the skipped count (confirmed notes), so the scope is visible before any proposal.
+2. For each note, read its title, `Summary`, and `Original wording`. Propose one `kind` from the four allowed values, using only what the note says. Do not infer from the filename alone.
+3. Give a one-line reason per proposal, quoting the phrase from the note that supports it.
+4. If the note does not support any kind, propose nothing: leave `kind` empty and add `> [!todo] needs kind`.
+5. Present one review table: note, proposed `kind`, reason, and any note marked `needs kind`. Wait for the user's answer. Accept "yes", "adjust" or "cancel", and per-row changes.
+
+**Writing:**
+- Only after approval, set `kind` to the approved value and `kind_status: provisional`. This holds whether the value is the harvester's proposal or one the user typed in.
+- Classify mode writes `provisional` only. It never writes `confirmed`. Confirmation is a separate action (see "Confirm mode"), so classify cannot reach it, even by misreading this procedure.
+- Re-running on a note that is `provisional` re-proposes it. Its previous proposal is replaced, not kept as a second value.
+
+**Report:** notes classified, notes left as `needs kind`, notes skipped as confirmed, and that nothing is filed. Filing remains the bookmark skill's job, and the filer routes only `confirmed` notes.
+
+## Confirm mode (separate from classify)
+
+Confirmation is the only action that sets `kind_status: confirmed`. It is deliberately a different procedure from classify, so a classify run cannot confirm anything.
+
+**Trigger:** only an explicit per-note instruction, naming the note, for example "confirm [note name] as ontology". A bulk instruction ("confirm all", "yes to all", "looks good") is refused. Ask for one note at a time.
+
+**Procedure:**
+1. Name the note and the `kind` being confirmed, and wait for the user to restate it.
+2. Only then set `kind_status: confirmed` on that one note.
+3. Record the confirmation with the user's exact words, in the note's `Confirmation` section (see below). A confirmation with no quote is not made.
+
+**Confirmation record:** each confirmed note carries a `Confirmation` section containing the user's words verbatim, the date, and the confirmed `kind`. The same rule as the quote rule in CLAUDE.md applies: never reconstructed, and attributed to the user. A `confirmed` note with no such record is a defect, and the validator reports it.
 
 ## Inquiry stubs
 

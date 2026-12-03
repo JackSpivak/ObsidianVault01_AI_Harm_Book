@@ -167,6 +167,22 @@ Decide which shape a new item takes by asking what its relationship is to what a
 
 ## Routing: right idea, wrong index
 
+### Step 0: kind gate (applies to every note in the inbox)
+
+Before any routing, read the note's frontmatter:
+
+- **`kind_status` is not `confirmed`** (missing, `provisional`, or `kind` empty): do not file. Leave the note in `_Unfiled Ideas` and list it in the report as "awaiting kind confirmation". Never file a provisional note on a guess.
+- **`kind_status: confirmed`**: route by `kind` using the table below. Only then apply the subject and routing steps that follow.
+
+| `kind` | Destination index | Status |
+|---|---|---|
+| `ontology` | Harm Ontology bookmark index, under the matching version (`v0.03.01`) | Exists: `01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md` |
+| `book` | `_Book Development Bookmark Index` | Exists: `02_Book_Development/Book Ideas/` |
+| `core-compass` | Core Compass bookmark index, in `02_Book_Development/Outlines_and_Structure/Core_Compass/` | **Does not exist yet.** Hold the note until it is created (see the proposal, step 4). |
+| `method` | Method bookmark index, in `00_Methods/` | **Does not exist yet.** Hold the note until it is created (see the proposal, step 4). |
+
+A note whose kind has no index yet stays in `_Unfiled Ideas` and is reported as "waiting for index". It is not forced into a nearby index.
+
 Before placing a possible branch, ask *which* index it belongs to, not just *where* in the current one. Classify by **where the idea should end up**, not by what it's about:
 
 1. **Fits the current index** — place it here per the conventions above.

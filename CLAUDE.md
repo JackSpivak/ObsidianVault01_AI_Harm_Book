@@ -62,7 +62,7 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 - **Additive Rigor & Preservation (Treating Frameworks as Versioned Artifacts):** When updating existing frameworks, design notes, or multi-point lists, always read the current file first and preserve all previously established points/constraints. *(Rationale: Combat the natural AI bias toward recency over structural integrity—avoiding "synthesis amnesia" where recent conversational novelty silently drops older, hard-won consensus.)*
 
 ## Note creation rules
-- New idea notes use `00_Admin_and_Decisions/Templates/Idea.md`, start at `status: seed`, go in `03_Ideas_and_Inquiries/_Unfiled Ideas/` with `bookmark: draft`, and are filed via the bookmark-index-maintainer skill. See `Decisions_Log.md` 2026-11-13 and 2026-12-01.
+- New idea notes use `00_Admin_and_Decisions/Templates/Idea.md`, start at `status: seed`, go in `03_Ideas_and_Inquiries/_Unfiled Ideas/` with `bookmark: draft`, and are filed via the bookmark-index-maintainer skill. Every idea note carries a `kind` (ontology, book, core-compass or method) and a `kind_status`: the harvester proposes `kind` as `provisional`, the author confirms it, and the filer routes only `confirmed` notes. The allowed values are defined in `00_Admin_and_Decisions/FileClasses/Idea.md`. See `Decisions_Log.md` 2026-11-13 and 2026-12-01.
 - When creating any note from conversation content (ideas, research, characters, world building), include two sections: 
 	- Summary (your paraphrase) and 
 	- Original wording immediately below it, containing:
