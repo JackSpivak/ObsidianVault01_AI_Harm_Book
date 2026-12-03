@@ -1,0 +1,80 @@
+﻿=============================================
+ VAULT MIGRATION - PASS 2 (BOOK DEVELOPMENT)
+ Press Ctrl+C in the next 10 seconds to stop.
+=============================================
+ Vault:  C:\Users\conta\Documents\Obsidian_PKM\ObsidianVault01_AI_Harm_Book
+ Mode:   REAL
+ When:   2026-12-03 01:25:49
+
+== 1. Preflight (nothing has been touched yet)
+[OK   ] Recognised the vault root
+[OK   ] Pass 2 manifest: 25 rows, 21 moves, 4 deletes (the approved manifest)
+[OK   ] Every source file exists
+[OK   ] No destination file exists yet
+[OK   ] All 10 patches findable and unambiguous
+[OK   ] Git repository at e737135 on main
+[INFO ] Obsidian is running (5 processes); it will be closed
+
+== 2. Closing Obsidian
+[OK   ] Obsidian fully closed: zero processes
+
+== 3. Checkpoint commit
+[OK   ] Checkpoint 774cb2fd recorded
+[INFO ] Rollback: git reset --hard 774cb2fd5fda354a27bed3b7ee317547486f208e
+
+== 4. Scaffolding destinations
+[OK   ] 3 destination folders present (3 created)
+
+== 5. Moving files
+  TRASH 04_Outline\.gitkeep
+  TRASH 05_Manuscript\.gitkeep
+  TRASH 06_Worldbuilding\.gitkeep
+  TRASH 07_Characters\.gitkeep
+  MOVE  07_Characters\Corwin Hale.md  ->  02_Book_Development\Characters\Corwin Hale.md
+  MOVE  07_Characters\Elias Rourke.md  ->  02_Book_Development\Characters\Elias Rourke.md
+  MOVE  07_Characters\Ishani Gunaratne.md  ->  02_Book_Development\Characters\Ishani Gunaratne.md
+  MOVE  07_Characters\Marit Vogel.md  ->  02_Book_Development\Characters\Marit Vogel.md
+  MOVE  07_Characters\Noa Kessler.md  ->  02_Book_Development\Characters\Noa Kessler.md
+  MOVE  07_Characters\Sylvie Darrow.md  ->  02_Book_Development\Characters\Sylvie Darrow.md
+  MOVE  07_Characters\Theo Marchetti.md  ->  02_Book_Development\Characters\Theo Marchetti.md
+  MOVE  07_Characters\Wren Halloway.md  ->  02_Book_Development\Characters\Wren Halloway.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\_README.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\_README.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Consideration - Defining Enough Care and Legal Precedent.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Consideration - Defining Enough Care and Legal Precedent.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Core - Harms of Restraint or Its Absence in General (Prompt 10).md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Core - Harms of Restraint or Its Absence in General (Prompt 10).md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9).md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9).md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\CoreCompass Status.base  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\CoreCompass Status.base
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Essay - Ontology-Supported Inquiry of Care.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Essay - Ontology-Supported Inquiry of Care.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Framework - Core Idea Competency Questions (CICQ).md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Framework - Core Idea Competency Questions (CICQ).md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Framing - Webs of Harm and the Expanding Circle of Care.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Framing - Webs of Harm and the Expanding Circle of Care.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Inquiry - Ontology Competency for Care and the Character of Builders.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Inquiry - Ontology Competency for Care and the Character of Builders.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Principle - Ontology-Supported Inquiry of Care.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Principle - Ontology-Supported Inquiry of Care.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Verbatim Author Musings & Inquiries — Chronological Capture.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Verbatim Author Musings & Inquiries — Chronological Capture.md
+  MOVE  01_Core Compass - Vision, Questions, Frameworks\Templates\Template - Core Compass Idea.md  ->  02_Book_Development\Outlines_and_Structure\Core_Compass\Templates\Template - Core Compass Idea.md
+[OK   ] 21 files moved, 4 placeholders trashed, 0.16 MB
+
+== 6. Patching in-place references
+  PATCH CLAUDE.md  (folder table: Chapters)
+  PATCH CLAUDE.md  (folder table: Characters)
+  PATCH CLAUDE.md  (folder table: Worldbuilding)
+  PATCH CLAUDE.md  (folder table: Outline)
+  PATCH 01_Core Compass - Vision, Questions, Frameworks\CoreCompass Status.base  (dashboard filter, Compass notes)
+  PATCH 01_Core Compass - Vision, Questions, Frameworks\CoreCompass Status.base  (dashboard filter, exclude Templates)
+  PATCH 00_Claude_Admin\FileClasses\CoreCompass.md  (FileClass scope link)
+  PATCH 01_Core Compass - Vision, Questions, Frameworks\Templates\Template - Core Compass Idea.md  (template scope link)
+  PATCH 01_Core Compass - Vision, Questions, Frameworks\Framework - Core Idea Competency Questions (CICQ).md  (scope sentence)
+  PATCH 01_Core Compass - Vision, Questions, Frameworks\Framework - Core Idea Competency Questions (CICQ).md  (governing-folder link)
+[OK   ] 10 of 10 in-place files patched
+
+== 7. Removing empty source folders
+[OK   ] 6 empty folder(s) removed
+
+== 8. Verification
+[OK   ] All 21 moves verified; no source left behind
+[INFO ] Core_Compass tree now holds 13 files (12 top-level + 1 template = 13 notes, plus the .base and _README)
+
+== 9. Commit and log
+[OK   ] Committed as f5300eb
+
+Checkpoint: 774cb2fd5fda354a27bed3b7ee317547486f208e
+MIGRATED - 0 failures. 21 moved, 4 trashed, 10 patched.
