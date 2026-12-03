@@ -1,0 +1,60 @@
+---
+type: session
+status: developing
+tags: [handoff, vault-architecture, migration]
+aliases: [Architecture Master Plan Handoff, Vault Migration Handoff]
+created: 2026-12-02
+updated: 2026-12-02
+workstream: Architecture Master Plan
+latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
+---
+
+# Handoff — Architecture Master Plan
+
+*Rolling, forward-facing note. Overwrite it at each session close; history lives in the session notes and in git. Attach this note to start a new chat.*
+
+## Status
+- The blueprint is complete in [[Architecture_Master_Plan - Engine and Writers Room Separation]].
+- The **Relocation Manifest is proposed, not approved** (Tables A–E in the plan).
+- **Nothing has been moved, renamed, deleted, or rewritten outside the plan note.** No migration script has been run.
+- The vault is still in its pre-restructure layout.
+
+## Where we are
+- Target: **four content tiers** plus untouched system roots.
+  - `00_Admin_and_Decisions/`
+  - `01_Harm_Ontology_Engine/` — versioned `v0.03.01/` and `v3.1_Current/`, each with `06_Testing_and_Stress_Tests/` (proposals, results, corpus).
+  - `02_Book_Development/` — includes `The_Writers_Room/` as a sibling of Outlines, Chapters, Characters, Worldbuilding, Chronology, and Case Studies.
+  - `03_Ideas_and_Inquiries/`
+  - `04_Resources/`
+- System roots (`.obsidian/`, `.claude/`, `copilot/`, `.copilot/`, `.agents/`, `.opencode/`) stay at the vault root. They are never relocated or restructured; only an inventoried path string may be patched in place.
+- Migration method chosen: **scripted PowerShell moves + scripted text rewrites**, gated by a git checkpoint and Obsidian being closed. Obsidian's automatic link-update UI is only a fallback.
+
+## Pending (proposed, not decided)
+- Writers Room per-file split (plan Table C) — some files are ontology engineering artifacts that belong in the engine, not the sandbox.
+- `02_Ideas Topics Concepts/` triage (plan Tables B/D) — which Harm Ontology files go to `v0.03.01/`, `v3.1_Current/`, or `_Indexes_and_Ledgers/`; where the research and Global Structural Harm folders land.
+- `Interdisciplinary Harm Ontology.ttl` — stay at vault root, or move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/`?
+- `99_Imported Chat Test/` — archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or delete?
+- Root-file triage: compendium, process note, welcome, philosophers, and the junk agent import.
+- Final confirmation of the scripted execution method.
+
+## Next step
+1. Author resolves the Open Decisions checklist in the plan.
+2. Generate the **row-per-file Relocation Manifest** from plan Tables A–E (read-only) and review it.
+3. Run the exhaustive Phase 1 dependency inventory across `.md`, `.ps1`, `.json`, `.base`, `.canvas` (including `.obsidian/plugins/*/data.json`).
+4. Produce the executable package (commands, script, post-migration verification) for review.
+5. Only after sign-off: git checkpoint, close Obsidian, execute, verify, log in [[Decisions_Log]].
+
+## Cautions
+- Do not start a move before the manifest and dependency inventory are approved.
+- Do not rely on Obsidian's "Automatically update internal links" as the primary method.
+- Do not move the root `.ttl` until the author decides; the handoff in the Writer's Room says it awaits an archive decision.
+- Do not edit vendor/example strings such as the `Daily Notes` sample in `copilot/skills/obsidian-bases/`; they are not vault paths.
+- The plan note itself intentionally cites old paths. Post-flight verification must exclude it (and git internals) from "zero stale hits".
+
+## Read first
+- [[Architecture_Master_Plan - Engine and Writers Room Separation]] — blueprint, target tree, manifest, open decisions, execution prompt.
+- [[2026-12-02 Architecture Master Plan Session]] — how the design got here, including the Writer's Room correction.
+- [[Decisions_Log]] — settled decisions only; the migration is not logged there yet.
+
+## Previous sessions
+- [[2026-12-02 Architecture Master Plan Session]] — plan consolidation, Writer's Room correction, manifest and Phase 4 rewrite.
