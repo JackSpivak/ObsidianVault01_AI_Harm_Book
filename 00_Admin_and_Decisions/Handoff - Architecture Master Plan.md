@@ -22,17 +22,22 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 ## Where we are
 - Target: **four content tiers** plus untouched system roots.
   - `00_Admin_and_Decisions/`
-  - `01_Harm_Ontology_Engine/` — versioned `v0.03.01/` and `v3.1_Current/`, each with `06_Testing_and_Stress_Tests/` (proposals, results, corpus).
+  - `01_Harm_Ontology_Engine/` — one active line, `v0.03.01/` (now including `00_Methods/`), with `06_Testing_and_Stress_Tests/` (proposals, results, corpus). `v3.1_Current/` is retired from the tree: `v3.1` is a November direction label, not a release branch.
   - `02_Book_Development/` — includes `The_Writers_Room/` as a sibling of Outlines, Chapters, Characters, Worldbuilding, Chronology, and Case Studies.
   - `03_Ideas_and_Inquiries/`
   - `04_Resources/`
 - System roots (`.obsidian/`, `.claude/`, `copilot/`, `.copilot/`, `.agents/`, `.opencode/`) stay at the vault root. They are never relocated or restructured; only an inventoried path string may be patched in place.
 - Migration method chosen: **scripted PowerShell moves + scripted text rewrites**, gated by a git checkpoint and Obsidian being closed. Obsidian's automatic link-update UI is only a fallback.
 
+## Decided (2026-12-02)
+- **Session notes stay centralized** in `00_Admin_and_Decisions/Admin/Sessions/` (Table C). Only artifacts move to semantic folders. Logged in [[Decisions_Log]].
+- **`00_Methods/` is created** under `v0.03.01/` for technique and skill development; method, run and result are kept apart. Logged in [[Decisions_Log]].
+
 ## Pending (proposed, not decided)
-- Writers Room per-file split (plan Table C) — some files are ontology engineering artifacts that belong in the engine, not the sandbox.
-- `02_Ideas Topics Concepts/` triage (plan Tables B/D) — which Harm Ontology files go to `v0.03.01/`, `v3.1_Current/`, or `_Indexes_and_Ledgers/`; where the research and Global Structural Harm folders land.
-- `Interdisciplinary Harm Ontology.ttl` — stay at vault root, or move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/`?
+- Version consolidation `v0.03.01` vs `v3.1` — merge rule drafted; five discrepancy calls (a–e) await the author. Evidence shows `v0.03.01` is the active line: `Harm Ontology v0.03.01 Draft Model.md` (2026-12-02) and the `status: current` v0.03.01 index (2026-12-01) are newer than any v3.1-named note (2026-11-22).
+- `00_Methods/` seed list — which files move or are extracted (process note, causal-chain methodology, test suite, session-derived method notes).
+- `02_Ideas Topics Concepts/` triage (plan Tables B + C2) — which Harm Ontology files go to which `v0.03.01/` layer, `_Superseded_v3_Drafts/`, or `_Indexes_and_Ledgers/`; where the research and Global Structural Harm folders land.
+- `Interdisciplinary Harm Ontology.ttl` — stay at vault root, or move to `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/`?
 - `99_Imported Chat Test/` — archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or delete?
 - Root-file triage: compendium, process note, welcome, philosophers, and the junk agent import.
 - Final confirmation of the scripted execution method.
@@ -46,6 +51,8 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 
 ## Cautions
 - Do not start a move before the manifest and dependency inventory are approved.
+- Do not scaffold `v3.1_Current/`: the active line is `v0.03.01/`. v3.1-named notes land in `05_Schema_and_Technical/_Superseded_v3_Drafts/`, not in a second branch.
+- Do not duplicate session notes into `00_Methods/`; Methods holds the repeatable procedure, Sessions holds the run.
 - Do not rely on Obsidian's "Automatically update internal links" as the primary method.
 - Do not move the root `.ttl` until the author decides; the handoff in the Writer's Room says it awaits an archive decision.
 - Do not edit vendor/example strings such as the `Daily Notes` sample in `copilot/skills/obsidian-bases/`; they are not vault paths.
@@ -54,7 +61,7 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
 ## Read first
 - [[Architecture_Master_Plan - Engine and Writers Room Separation]] — blueprint, target tree, manifest, open decisions, execution prompt.
 - [[2026-12-02 Architecture Master Plan Session]] — how the design got here, including the Writer's Room correction.
-- [[Decisions_Log]] — settled decisions only; the migration is not logged there yet.
+- [[Decisions_Log]] — settled decisions only; the two 2026-12-02 architecture decisions are logged, the rest of the migration is not.
 
 ## Previous sessions
 - [[2026-12-02 Architecture Master Plan Session]] — plan consolidation, Writer's Room correction, manifest and Phase 4 rewrite.

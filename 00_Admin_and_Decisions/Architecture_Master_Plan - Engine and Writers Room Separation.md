@@ -32,13 +32,13 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 │   └── Decisions_Log.md                  <— (Centralized settled decisions log)
 │
 📂 01_Harm_Ontology_Engine/
-│   📂 v0.03.01/                          <— (Active Development / Snapshot Version, uniting v0.03.01 and v3.1 proposals)
+│   📂 v0.03.01/                          <— (Active line. v3.1 is a retired label, not a second branch)
 │   │   ├── 📂 00_Methods/                <— (Techniques, procedures, and skill development e.g., "Council of Experts", rich narrative gathering)
 │   │   ├── 📂 01_Core_Model/             <— (Factors, CausalRoles, Effects, Chains, AffectedEntities)
 │   │   ├── 📂 02_Judging_Layer/          <— (Assessments, HarmDeterminations, Horizons, Standards)
-│   │   ├── 📂 03_Perspectives_and_Catalogs/<— (PerspectiveTypes, Council Schemes, hovoc: Vocabularies, v3.1 perspective proposals)
+│   │   ├── 📂 03_Perspectives_and_Catalogs/<— (PerspectiveTypes, Council Schemes, hovoc: Vocabularies, PerspectiveStructure generations)
 │   │   ├── 📂 04_Remedies_and_Procedures/  <— (AssessmentProcedure, Remedies, Enforcement, Obligations)
-│   │   ├── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, v3.1 skeleton schemas & migration plans)
+│   │   ├── 📂 05_Schema_and_Technical/   <— (TTL files, SHACL shapes, DUL mappings, migration plans, _Superseded_v3_Drafts/)
 │   │   └── 📂 06_Testing_and_Stress_Tests/ <— (Ontology testing laboratory)
 │   │       ├── 📂 01_Test_Proposals_and_Plans/     <— (Planned test suites, competency questions)
 │   │       ├── 📂 02_Test_Results_and_Runlogs/     <— (Completed test runs, nonce results, gap analyses)
@@ -131,7 +131,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | Source | Content | Action |
 |---|---|---|
 | `Process Working with AI LLM - Problems and Fixes.md` (vault root) | AI collaboration procedure | Move here instead of `00_Admin_and_Decisions/Admin/` |
-| `HO-002 Ontology Stress-Test Suite.md`, `HO-002.a Assessment-Everywhere Test Strategy.md` (vault root of `Harm Ontology/`) | Test method and competency-question strategy | Copy the method text here as a Methods note; originals stay with the core model |
+| `HO-002 Ontology Stress-Test Suite.md`, `HO-002.a Assessment-Everywhere Test Strategy.md` (in the `Harm Ontology/` root) | Test method and competency-question strategy | Copy the method text here as a Methods note; originals stay with the core model |
 | `Harm Categories Causal Chain Methodology Part 1–4` | Causal-chain construction method, currently marked Scratch | Review: promote the repeatable procedure to `00_Methods/`, keep the scratch reasoning in `01_Core_Model/` |
 | `2026-11-20 Harm Ontology Sample Review and Methodology` (session) | Council review procedure | Stays in Sessions; extract a stable method note here |
 | `Perspective Scopes/` runs (nine files) | Council seating and scope-derivation practice | Sessions and results stay in `03`/`06`; the seating procedure becomes a Methods note |
@@ -204,8 +204,8 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | Current file | Proposed destination | Rationale |
 |---|---|---|
 | `2026-11-14 Harm Ontology Redesign.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Ontology design ledger |
-| `2026-11-18 Harm Ontology v3 Toy Case Results.md` | `01_Harm_Ontology_Engine/v3.1_Current/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Completed test results |
-| `2026-11-20 Harm Ontology Sample Review and Methodology.md` | `01_Harm_Ontology_Engine/v3.1_Current/06_Testing_and_Stress_Tests/01_Test_Proposals_and_Plans/` | Test methodology/plan |
+| `2026-11-18 Harm Ontology v3 Toy Case Results.md` | `01_Harm_Ontology_Engine/v0.03.01/06_Testing_and_Stress_Tests/02_Test_Results_and_Runlogs/` | Completed test results |
+| `2026-11-20 Harm Ontology Sample Review and Methodology.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Session record; extract the method into `v0.03.01/00_Methods/` |
 | `2026-11-21 Harm Ontology Searchlight and Gap Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
 | `2026-11-22 Harm Ontology Ledger and Assessment Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
 | `2026-11-24 Harm Ontology Common Schema and DUL Alignment Session.md` | `00_Admin_and_Decisions/Admin/Sessions/` | Centralized session archive (user convention) |
@@ -215,7 +215,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 | `2026-11-29 Exploration of Care as Foundational Principle.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Sandbox exploration (book dev) |
 | `Handoff - Exploration of Care as Foundational Principle.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Travels with its subject |
 | `Handoff - Harm Ontology.md` | `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` | Engineering handoff (known path dependency) |
-| `Handoff - Perspective Vocabulary and v3 Follow-ups.md` | `01_Harm_Ontology_Engine/v3.1_Current/03_Perspectives_and_Catalogs/` | Vocabulary follow-ups |
+| `Handoff - Perspective Vocabulary and v3 Follow-ups.md` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | Vocabulary follow-ups (v3.1 label retired) |
 | `Handoff - PerspectiveStructure 0.02.md` | `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/` | PerspectiveStructure artifact |
 | `Structured Inquiry Synthesis - Real-World Situation Representation.md` | `02_Book_Development/Case_Studies_and_Scenarios/` | Scenario synthesis (book dev) |
 | `The Architecture of Care - Navigating Webs of Harm in the Rise of AI.md` | `02_Book_Development/The_Writers_Room/Exploratory_Essays/` | Exploratory prose, not a chapter |
@@ -227,9 +227,9 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 |---|---|---|
 | `CLAUDE.md` | Stays at vault root; text updated in Phase 2 | Clear |
 | `.gitignore` | Stays at vault root | Clear |
-| `Interdisciplinary Harm Ontology.ttl` | **Decision needed:** stay at root (as drawn in the tree) *or* move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/` | Open |
+| `Interdisciplinary Harm Ontology.ttl` | **Decision needed:** stay at root (as drawn in the tree) *or* move to `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/` | Open |
 | `Interdisciplinary_Harm_Ontology_Compendium.md` | `02_Book_Development/Outlines_and_Structure/` (or ontology engine if it is a formal spec) | Review |
-| `Process Working with AI LLM - Problems and Fixes.md` | `00_Admin_and_Decisions/Admin/` | Proposed |
+| `Process Working with AI LLM - Problems and Fixes.md` | `01_Harm_Ontology_Engine/v0.03.01/00_Methods/` (procedure, not admin) | Proposed |
 | `Welcome.md` | Stays at vault root (or `00_Admin_and_Decisions/Admin/`) | Review |
 | `Claude_philosophers.md` | `04_Resources/` | Proposed |
 | `agent__new_junk_conversation_test_bookmarking…md` | Exclude from migration / delete after confirmation | Needs decision |
@@ -251,7 +251,7 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 - Inspect Copilot custom skills for actual vault-path references; do **not** edit vendor/example strings like the `Daily Notes` sample in `obsidian-bases` docs unless they reference a real vault path.
 
 ### Phase 3: Scaffolding the New Top-Level Topography
-- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_Book_Development` including `The_Writers_Room/`, `03_Ideas_and_Inquiries`, `04_Resources`), including versioned ontology subfolders and testing laboratories.
+- Create all core content folders and subfolders (`00_Admin_and_Decisions`, `01_Harm_Ontology_Engine`, `02_Book_Development` including `The_Writers_Room/`, `03_Ideas_and_Inquiries`, `04_Resources`), including the single active ontology release folder `01_Harm_Ontology_Engine/v0.03.01/` with `00_Methods/` and its layer subfolders, plus the testing laboratory. Do **not** scaffold `v3.1_Current/`.
 
 ### Phase 4: Scripted Migration with Verification (Recommended)
 - **Precondition:** Obsidian closed; git checkpoint commit created; approved relocation manifest and dependency inventory in hand.
@@ -270,8 +270,10 @@ aliases: [Vault Migration Master Plan, Schema and Narrative Separation Plan]
 ## Open Decisions (Sign-off Required Before Execution)
 
 - [x] **Writers Room split (Table C):** approved per-file destinations — keeping dated session notes centralized in `00_Admin_and_Decisions/Admin/Sessions/` per user convention, while moving core technical/ontology artifacts and sandbox essays to their respective semantic hemispheres.
-- [ ] **`02_Ideas Topics Concepts/` triage (Table B/D):** approve bucket rules and per-file placement for Harm Ontology v0.03.01 vs `v3.1_Current` vs `_Indexes_and_Ledgers/`, and for research/case-study folders.
-- [ ] **`Interdisciplinary Harm Ontology.ttl`:** stay at vault root (current tree) or move to `01_Harm_Ontology_Engine/05_Schema_and_Technical/`?
+- [ ] **`02_Ideas Topics Concepts/` triage (Table B + C2):** approve bucket rules and per-group placement into the single `v0.03.01/` line, `_Superseded_v3_Drafts/`, `_Indexes_and_Ledgers/`, and the research/case-study folders.
+- [ ] **Version consolidation (v0.03.01 vs v3.1):** approve the merge rule and the retirement of `v3.1_Current/`, plus the five discrepancy calls (a–e) in *Version Reconciliation* above. Newest evidence favours v0.03.01 as the active line.
+- [ ] **`00_Methods/` charter:** approve the purpose and boundary rules, and the seed list (notably whether `Process Working with AI LLM - Problems and Fixes.md` and the causal-chain methodology parts land here).
+- [ ] **`Interdisciplinary Harm Ontology.ttl`:** stay at vault root (current tree) or move to `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/`?
 - [ ] **`99_Imported Chat Test/`:** archive into `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/`, or confirm deletion.
 - [ ] **Root files:** confirm destinations for `Interdisciplinary_Harm_Ontology_Compendium.md`, `Process Working with AI LLM - Problems and Fixes.md`, `Welcome.md`, `Claude_philosophers.md`, and `agent__new_junk_conversation_test_bookmarking…md`.
 - [ ] **Execution method:** scripted PowerShell migration + git checkpoint + Obsidian closed (recommended, reflected in Phase 4), or manual Obsidian drag with scripted rewrite/verify.
