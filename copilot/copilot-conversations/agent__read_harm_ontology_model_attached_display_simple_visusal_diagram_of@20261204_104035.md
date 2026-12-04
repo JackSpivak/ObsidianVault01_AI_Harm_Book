@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm ontology perspective diagram"
-usage: '{"usedTokens":96089,"contextWindow":200000,"updatedAt":1796413239897}'
+usage: '{"usedTokens":113774,"contextWindow":200000,"updatedAt":1796413639127}'
 ---
 
 **user**: read harm ontology model attached
@@ -935,6 +935,41 @@ Nothing above is decided or logged: the five families, the sixth-family question
 **user**: did we previously distinguish whether these were to be carried by type or specification?
 [Timestamp: 2026/12/04 12:46:38]
 
-**ai**: 
-<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","grep (search)"]} -->
+**ai**: Partly. The vault has a rule for the type/specification split, an explicit precedent for exactly one property pair, and a placement test that was settled for the assessment side but never actually run over the perspective groups. It has never assigned our property list individually.
+
+### What was decided
+
+- **The general rule** (2026-11-17): type-level values are defaults that a specification may override. [[PerspectiveStructure (original)]] states "PerspectiveType (tradition) and Perspective (shot). Type-level values act as defaults a shot may override", and [[_Harm Ontology Bookmark Index]] line 93 repeats it: "Type-level values are defaults the shot may override." [[CognitiveCouncil Review of - PerspectiveStructure 0.01]] identifies this as Minsky's frame-with-defaults pattern.
+- **One property pair was split explicitly:** `defaultEvaluativeStandard` on the type, `appliedEvaluativeStandard` on the specification, inherited when absent, and "a differing applied standard is a queryable departure" ([[PerspectiveStructure (revised)]] open questions; [[HO-II.d Perspective - Ten Optional Properties]] revision note).
+- **Two concrete placements were made later:** `enablesAssessment` was put in Group 9 of `PerspectiveType` for display consistency, while judgment-level provenance and epistemic status were put on `HarmAssessment` ([[Decisions_Log]] 2026-11-28). And `horizon` was explicitly demoted off the perspective: "A perspective may assess the same chain at several horizons, so the horizon belongs on the assessment, not only on the perspective" ([[HO-006 Causal Chain - an Assessed Selection with a Horizon]]).
+- **The draft model narrows it further:** in [[Harm Ontology v0.03.01 Draft Model]], `PerspectiveSpecification` carries only holders and use with dates, "because they are facts about a particular use". Its tree lists no scopes, standards or thresholds on the specification at all.
+
+### What was never done
+
+- The placement test exists (categories: tradition, act of assessment, thing assessed, output) and ledger S28 records it as "settled for the assessment side (2026-11-28)", but the follow-ups are open: **"(a) tie-break rule for elements that cannot be split; (b) run the test on PerspectiveType groups 0 to 12"** ([[v0.03.01 — Feature Roadmap and Change Ledger]], row S28). Follow-up (b) "gates the PerspectiveType groups".
+- [[PerspectiveStructure (revised)]] is explicitly the structure of **PerspectiveType**, not of the specification. Groups 0 to 12 are therefore type-side by construction.
+
+### The consequence for the tables in this chat
+
+We silently slid a type-side structure onto the specification. Every table I produced placed scopes, thresholds, blind spots, altitudes and standards on `PerspectiveSpecification` without arguing placement, when the vault treats them as tradition attributes that the shot may narrow. That is the exact category slide Minsky's note warns about, and it is the reason the list kept growing without a boundary.
+
+### The discriminator the vault already gives us
+
+Two tests from [[PerspectiveStructure (revised)]] do the work:
+
+1. **Pragmatic test** (Peirce): an attribute stays only if some query, decision or `Divergence` changes when its value changes.
+2. **Frame-default test** (Minsky): if a tradition can hold the value and a case can narrow or widen it, it is a type default plus a specification override; if it cannot sensibly vary per case, it belongs on the type only; if it varies for every shot and has no tradition-level meaning, it is specification-only.
+
+Applied to our set, the buckets come out roughly like this:
+
+| Placement | Properties |
+| :--- | :--- |
+| **Type default, specification override** (the Minsky pattern) | `temporalHorizon` (exposure), `geographicScope`, `relationalScope` (socialScope/whoseInterests), `appliedEvaluativeStandard`, `salienceThreshold` (instrumentResponse), `developmentalAltitude`, `moralStandingCriteria` (moralCircle), `primaryHarmFamily` (`usesHarmCategory`) |
+| **Type-only** (dispositions of the tradition) | identity, lineage, `normativeForm`, `epistemicBlindSpot`, `falsificationConditions`, `agenticAttributionBias`, `autonomyRespectLevel`, `flourishingCapacityIndex`, `domainStandardProfile` |
+| **Specification-only** (facts about one use) | `heldBy`, `transmittedBy`, `usedBy`, dates, `assessorPositionality`, `observationalAperture` (which instruments this study actually used), `statutoryBurdenOfProof` (which standard this forum applies) |
+| **Assessment-level, not perspective at all** | horizon per chain, provenance and epistemic status, `cascadeDepthLimit`, `temporalStatusFilter` (actual vs projected), `reversibilityTolerance` (a property of the `Effect`) |
+| **Undecided, needs the tie-break rule** | `normativeBaseline`, `admissibleBearerDomain`, `governingAssessmentProcedure`, `remedialJurisdiction`, `dutyBearerAllocation`, `causalAttributionModel` (the model may be tradition-level while the test applied is forum-level) |
+
+So the honest answer: the distinction was designed and named, was applied to one property pair and two later placements, and has not been applied to the perspective groups at all. Our list needs the S28 follow-up (b) run over it before any of it can be asserted as specification-carried.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","grep (search): 01_Harm_Ontology_Engine/v0.03.01","grep (search): 00_Admin_and_Decisions"]} -->
 [Timestamp: 2026/12/04 12:46:38]
