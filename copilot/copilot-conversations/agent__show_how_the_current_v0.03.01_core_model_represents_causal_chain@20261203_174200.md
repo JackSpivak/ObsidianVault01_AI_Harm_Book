@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":108021,"contextWindow":200000,"updatedAt":1796361772099}'
+usage: '{"usedTokens":91810,"contextWindow":200000,"updatedAt":1796362359361}'
 lastAccessedAt: 1796360217596
 ---
 
@@ -743,3 +743,101 @@ There is no single universal naming, but several common patterns recur:
 **Caveat:** The ontology’s design deliberately avoids treating any of these as complete or objective by default. Harm category application, causal assembly membership, causal role attribution, and omission are **assessed claims** with perspective, procedure, evidence, and horizon ([[HO-002.a Assessment-Everywhere Test Strategy]], [[Decisions_Log]]).
 <!-- copilot-message {"tools":["read (read): 04_Resources/Research/AI Governance & Safety/Interdisciplinary_Harm_Ontology_Compendium v2.md","read (read): 00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 2.md"]} -->
 [Timestamp: 2026/12/03 22:21:44]
+
+**user**: please redo this with two additional explicit requirements
+
+Use LLM background and training to find additional framing perspectives
+Use web search to find additional framing perspectives
+keep track of which perspectives and framings are from particular perspectives/tradition/schools of thought and create a column containing one or more of these for each category
+[Timestamp: 2026/12/03 22:26:02]
+
+**ai**: Yes — but the convergence is real only once you separate two things that most “harm taxonomies” quietly mix:
+
+- an **axis of value** — what kind of thing is set back (experience, welfare, rights, relationships, system, ecology);
+- an **axis of substrate** — what bearer is damaged (body, mind, property, reputation, institution, environment).
+
+Frameworks that look incompatible are mostly different cuts across those two axes. The Compendium’s five meta-categories are value-axis ([[Interdisciplinary_Harm_Ontology_Compendium v2]]); AIAAIC’s nine and Langham’s seven are substrate-axis.
+
+**Source legend:** `V` = vault note; `W` = web source fetched below; `B` = model background/training, **not yet verified against a citation**. Treat `B` rows as leads, not authority.
+
+## 1. High-level harm categorisations
+
+| Tier | Harm family | What it covers | Named frameworks that use it | Perspectives / traditions / schools | Source |
+|---|---|---|---|---|---|
+| Core | **Physical / bodily** | Injury, death, disease, impairment, property damage | ISO 14971 “harm”; AIAAIC *Physical*; Langham *health*; human security *health* | Hippocratic medicine; public health; tort law; just-war bodily immunity; Aristotelian privation | V W B |
+| Core | **Psychological / emotional** | Pain, distress, trauma, addiction, alienation, moral injury | AIAAIC *Psychological*; Langham *emotional/psychological*; Lorenc & Oliver *psychological harms*; Shay/Litz moral injury | Benthamite/Millian hedonism; Buddhism (*dukkha*); Stoicism; psychoanalysis; clinical psychology | V W B |
+| Core | **Material / economic / welfare** | Property, income, livelihood, opportunity cost, risk imposition | AIAAIC *Financial & Business*; Langham *financial*; Lorenc *opportunity cost*; Feinberg interest-setback; tort pecuniary loss | Welfarism/utilitarianism; political economy; Marxian exploitation; Roman *damnum*; *maqāṣid al-māl* | V W B |
+| Core | **Relational / social / community** | Relationships, trust, stigma, cohesion, group harm | Langham *relationship*; Lorenc *group/social*; AIAAIC *societal & cultural*; restorative justice | Confucian *wǔ lún*; Ubuntu; ethics of care; Durkheimian solidarity; communitarianism | V W B |
+| Core | **Normative / rights / dignity** | Wronging without felt loss, privacy, discrimination, due process | AIAAIC *Human Rights & Civil Liberties*; Hohfeld; UDHR/ECHR; *injuria sine damno* | Kantian deontology; natural law; legal positivism; human-rights law; republican non-domination | V W B |
+| Widespread | **Epistemic / informational** | Misinformation, opacity, testimonial injustice, denial of information | AIAAIC *information degradation* / right to information; Fricker epistemic injustice; informed consent | Virtue epistemology; critical theory; postcolonial epistemic violence; pragmatism | V W B |
+| Widespread | **Environmental / ecological** | Pollution, biodiversity loss, resource depletion, climate | AIAAIC *Environmental*; ISO 14971 environmental damage; environmental justice; One Health | Deep ecology (Næss); Indigenous relational ontologies; Abrahamic stewardship; Bullard EJ; Buddhist interdependence | V W B |
+| Widespread | **Structural / systemic / distributive** | Inequity, discrimination, institutional failure, externalities | Lorenc *equity harms*; Galtung structural violence; social determinants of health; Crenshaw intersectionality | Marxian/critical political economy; critical race theory; public health; critical realism | V W B |
+| Widespread | **Autonomy / agency** | Coercion, manipulation, paternalism, deskilling, domination | AIAAIC *Autonomy*; capability approach; Pettit non-domination; Kant | Kantian autonomy; republicanism; capability ethics (Sen/Nussbaum); disability studies | W B |
+| Tradition-specific | **Reputational** | Defamation, loss of confidence/trust, honour | AIAAIC *Reputational*; common-law defamation; Roman *iniuria* | Honour/shame cultures; Confucian *miànzi*; common law; Roman law | W B |
+| Tradition-specific | **Political / institutional** | Electoral interference, instability, power concentration, loss of institutional trust | AIAAIC *Political & Economic*; human security *political/community*; democratic theory | Civic republicanism; Habermasian public sphere; political economy | W B |
+| Tradition-specific | **Cultural / spiritual / sacred** | Heritage loss, dispossession, religious offence, meaning loss | Langham *cultural*; AIAAIC *cultural dispossession* / *historical revisionism*; UNESCO heritage | Confucian *lǐ*; Islamic sacred law; Hindu *dharma*; Indigenous ontologies; Durkheim sacred/profane | W B |
+| Tradition-specific | **Existential / future-generational** | Extinction, catastrophic risk, non-identity, future generations | Parfit non-identity; Bostrom/Ord existential risk; longtermism | Consequentialism; intergenerational justice; Buddhist/Franciscan creation ethics | V B |
+
+The **core five** — physical, psychological, material, relational, normative — are the closest thing to a genuine cross-tradition intersection. Epistemic, environmental and structural are 20th-century additions. Cultural/spiritual is often folded into “relational” in Western frameworks but is a separate top-level category in Langham, AIAAIC, Confucian, Islamic and Indigenous framings.
+
+## 2. High-level cause / causal-chain categorisations
+
+| Tier | Causal framing | Structure | Named frameworks that use it | Perspectives / traditions / schools | Source |
+|---|---|---|---|---|---|
+| Core | **Efficient / hazard–threat chain** | Source → trigger → mechanism → event → exposure → consequence | NIST SP 800-30; ISO/IEC 27005; ISO 14971; IEC 31010 Bowtie; kill chain; RCA | Aristotelian efficient cause; Humean regularity; safety engineering; epidemiology | V W B |
+| Core | **Conjunctive multi-factor assembly** | Individually non-sufficient factors jointly sufficient | `ho:FactorAssembly`; Rothman sufficient-component cause; Swiss cheese; Bowtie escalation factors | Mill’s methods; pragmatism; systems safety; epidemiology | V B |
+| Core | **Causal role typology** | Trigger / enabler / amplifier / conduit / proximate / distal / contributing | `ho:CausalRole` (*Source, Trigger, Predisposition* in the tree); STPA context; Bowtie threats vs escalation factors | Legal factor-based reasoning (HYPO/CATO); safety engineering; common-law causation | V B |
+| Core | **Counterfactual / but-for** | Cause = difference-maker against a baseline | But-for test; potential-outcomes framework (Rubin); Pearl SCM; Lewis counterfactuals; Mackie INUS | Analytic philosophy; statistics; law | W B |
+| Core | **Legal-normative attribution** | But-for + proximate cause + foreseeability + policy | Hart & Honoré; NESS test (Wright); material contribution; loss of chance | Common law; civil law; legal realism; corrective justice | V W B |
+| Widespread | **Probabilistic / risk** | Cause raises probability; attribution by attributable fraction | Bradford Hill; attributable risk; loss of chance; Thomson risk imposition | Epidemiology; public health; tort law; decision theory | B |
+| Widespread | **Mechanistic / constitutive** | Organised mechanism produces the effect | Machamer–Darden–Craver mechanisms; biological pathway; root-cause analysis | Philosophy of biology; critical realism (generative mechanisms); Aristotle material/formal | B |
+| Widespread | **Systems / control-loop** | Unsafe control action in a system, not a bad part | STAMP/STPA (Leveson); FRAM (Hollnagel); normal accident theory (Perrow); HRO | Systems theory; cybernetics; resilience engineering | V B |
+| Widespread | **Structural / systemic** | Enduring structure rather than an event | Galtung structural violence; social determinants of health; critical realism; CRT | Marxian political economy; critical theory; sociology; public health | V W B |
+| Tradition-specific | **Interventionist / manipulative** | Cause = what changes the effect under intervention | Woodward; Pearl do-calculus; RCT | Pragmatism; experimental science; causal inference | B |
+| Tradition-specific | **Distributed / many hands** | Cause spread across agents; no single locus | Thompson many hands; Matthias responsibility gap; actor-network theory | Moral philosophy; STS; organizational sociology; law | V B |
+| Tradition-specific | **Performative / reflexive** | Causal loop where the model produces the world it describes | MacKenzie performativity; Merton self-fulfilling prophecy; Goodhart’s law; predictive policing | STS; sociology of knowledge; cybernetics | V B |
+| Tradition-specific | **Cumulative / latent / slow** | Sub-threshold accumulation; delayed onset | Nixon *slow violence*; cumulative exposure; toxic tort; latency models | Environmental justice; public health; epidemiology | B |
+| Tradition-specific | **Four causes / teleological / karmic** | Material, formal, efficient, final; or dependent origination | Aristotelian aetiology; Thomistic; *paṭiccasamuppāda*; karma | Aristotelian–Thomistic; Buddhist; Hindu; Abrahamic providence | V B |
+
+Note the asymmetry with Table 1: the **hazard–threat chain** and **conjunctive assembly** are near-universal in applied fields, but the **legal**, **structural** and **performative** framings disagree precisely about whether “cause” is a physical relation or a normative selection. That disagreement is not a gap to be closed; it is the reason v0.03.01 makes causal membership an assessed claim rather than a fact ([[HO-005 Assessed Membership and Systematic Omission]], [[HO-002.a Assessment-Everywhere Test Strategy]]).
+
+## 3. What to call them
+
+I would use five distinct names, because “harm category” and “cause category” are doing different work:
+
+1. **Harm domain** — the substrate axis: physical, psychological, material, relational, reputational, epistemic, environmental, political, cultural.
+2. **Harm meta-category** (or **harm grammar**) — the value axis: experiential, welfare/interest, deontological/rights, teleological/deprivation, systemic/cybernetic. This is what the Compendium’s five top-level categories are.
+3. **Harm modality** — actual/potential, acute/chronic/latent, individual/collective, perceived/unperceived, reversible/irreversible. These cut across every domain.
+4. **Causal role typology** — what part a factor plays: trigger, enabler, amplifier, conduit, proximate, distal, contributing, omission.
+5. **Causal architecture** — how factors combine: linear chain, conjunctive assembly, feedback loop, cascade, structural field.
+6. **Attribution standard** — how a causal claim is warranted: counterfactual, probabilistic, mechanistic, interventionist, legal-normative.
+
+Umbrella terms: **harm taxonomy** for the categories, **harm aetiology** for the causes, and **harm grammar** if you want one phrase for the combined scheme.
+
+## 4. The actual cross-tradition common core
+
+The strongest convergence is not a list of categories but a **five-slot schema** that almost every tradition fills differently:
+
+| Slot | Question | v0.03.01 property |
+|---|---|---|
+| Bearer | Who or what is affected? | `ho:hasBearer` |
+| Judged state | What is set back, and how? | `ho:judgesState` |
+| Mechanism | By what causal pathway? | `ho:Factor` → `ho:CausalRole` → `ho:FactorAssembly` |
+| Standard + perspective | Counted as harm by whose warrant? | `ho:assessedBy`, `ho:perspective`, `ho:standard` |
+| Horizon | Over what time scale? | `ho:atHorizon` |
+
+That signature is already on `HarmDetermination` in the draft model ([[Harm Ontology v0.03.01 Draft Model]], lines 70–74 and 233). In other words, the ontology’s real cross-perspective claim is not “these are the universal harm categories” but “these are the universal **questions** any harm category answers.”
+
+## 5. Where v0.03.01 already has this — and where it doesn’t
+
+**Harm side: yes, first-class.** `hovoc:PerspectivalHarmCategory` individuals live in `skos:ConceptScheme` catalogs, with seven council vocabularies and `hovoc:V1HarmCatalog` rooted at `hovoc:HarmCategory`. The model also already carries a substrate taxonomy in `SubstrateHarm` — somatic, psychological, pecuniary, normative status — plus `FunctionalHarmDetermination` for impaired function ([[Harm Ontology v0.03.01 Draft Model]], lines 70–72).
+
+**Cause side: only partly.** `ho:Factor` has a substrate list (Act, Process, Omission, Condition, Structure, Risk). But causal roles appear only as *Source, Trigger, Predisposition* in the tree (line 52), with a longer open list in [[HO-I.a Factor and CausalRole]] (*Trigger, Enabler, Amplifier, Conduit, ProximateCause, DistalCause, ContributingCause*) marked as anticipated direction. There is **no `skos:ConceptScheme` for causal roles**, and no `usesCausalRole` counterpart to `usesHarmCategory`. [[HO-002.a Assessment-Everywhere Test Strategy]] even proposes folding `CausalRole` into `CausalAssessment`.
+
+So if you want the causal namings to be as portable and contestable as the harm categories, the missing piece is a **`hovoc:`-style causal-role and causal-pattern vocabulary**, linked to perspectives the same way `usesHarmCategory` links them. That would let a Legal perspective say “proximate cause” and a Physics perspective say “amplifier” about the same factor without either being the default.
+
+**Caveats.** The `B` rows are training-derived and should be verified before citation — particularly the exact category counts for human security (seven dimensions, UNDP 1994), the *maqāṣid* list, and the Buddhist *dukkha* triad. And convergence here means **family resemblance**, not identity: “harm” in tort law, in Buddhism and in AIAAIC are related but not the same concept. The vault’s perspective-relative design is the right response to that, not a defect.
+
+**Web sources used:** Abercrombie et al., *A Collaborative, Human-Centred Taxonomy of AI, Algorithmic, and Automation Harms* (arXiv:2407.01294) — nine harm types and the explicit decision to separate harms from causes; Langham et al., *Understanding gambling related harm* (BMC Public Health 2016) — seven categories; Glover et al., *A framework for identifying and mitigating the equity harms of COVID-19 policy interventions* (J Clin Epidemiol 2020), applying Lorenc & Oliver’s five categories; and the statistical-vs-legal causation literature (Statistical Science 2007) on the two-limb legal test.
+<!-- copilot-message {"tools":["websearch (other)","webfetch (fetch)","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","read (read): 04_Resources/Research/AI Governance & Safety/Interdisciplinary_Harm_Ontology_Compendium v2.md","read (read): 00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 2.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/HO-I.a Factor and CausalRole.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/HO-006 Causal Chain - an Assessed Selection with a Horizon.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01"]} -->
+[Timestamp: 2026/12/03 22:26:02]
