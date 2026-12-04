@@ -441,6 +441,15 @@
       },
       "configuredModelId": "9b73fb64-82ac-400a-9a1a-f229196bc713",
       "configuredAt": 1796057793385
+    },
+    {
+      "providerId": "f43ab59c-66b7-4d4d-8dfe-1cec701c3abd",
+      "info": {
+        "id": "opencode/subq-savant-1.4-free",
+        "displayName": "opencode/SubQ Savant 1.4 Free"
+      },
+      "configuredModelId": "0f304efb-fc29-400c-814a-599ea71c25dd",
+      "configuredAt": 1796418255319
     }
   ],
   "backends": {

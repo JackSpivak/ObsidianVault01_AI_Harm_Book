@@ -7,7 +7,8 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm ontology perspective diagram"
-usage: '{"usedTokens":113774,"contextWindow":200000,"updatedAt":1796413639127}'
+usage: '{"usedTokens":118776,"contextWindow":200000,"updatedAt":1796418713219}'
+lastAccessedAt: 1796418260549
 ---
 
 **user**: read harm ontology model attached
@@ -364,7 +365,7 @@ The assessment is the *event* (`dul:Action`), but the standards, procedures, and
 there must be necessary and/or sufficient conditions within which governance becomes possible.  and more narrowly governance within a narrower lens.
 [Timestamp: 2026/12/04 12:01:45]
 
-**ai**: 
+**ai**: Building on your photographic analogy—where the **`PerspectiveType`** is the master camera
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)"]} -->
 [Timestamp: 2026/12/04 12:01:45]
 
@@ -468,13 +469,6 @@ Here is the **complete, consolidated, and fully comprehensive master table**. It
 | **Epistemic Rigor & Refutability** | `causalAttributionModel` | `dul:Description` or `dul:Process` | Defines the rules of agency, directness, and intervening cause accepted by the perspective for establishing liability. | Dictates how a neutral causal chain is parsed into culprits and victims. | Normative and institutional rules of imputation bridging neutral events to responsibility. | **Law vs Systems:** Requiring proximate human agency (tort law) versus distributed system feedback loops (cybernetics). |
 | **Epistemic Rigor & Refutability** | `reversibilityTolerance` | `dul:Quality` or `dul:Abstract` | Sets the weighting applied to irreversible versus reversible outcomes within the assessment framework. | Heavily penalizes irreversible states (extinction, permanent data loss) versus temporary economic frictions. | Explicitly targets the temporal permanence and fixity of the resulting harm state. | **Environmental/Tech:** Evaluating permanent genetic or irreversible data training alterations versus temporary service outages. |
 | **Epistemic Rigor & Refutability** | `agenticAttributionBias` |
-
-**Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 35.556015249s.
-more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 35.556015249s.
 [Timestamp: 2026/12/04 12:09:41]
 
 **user**: now show this as a simplified visual tree diagram
@@ -809,13 +803,6 @@ Here is a breakdown of what already exists in the vault versus what this analysi
 ### 1. What the Vault Already Includes (Foundational Precedents)
 The vault's existing notes—specifically **[[HO-II.d Perspective - Ten Optional Properties]]**, **[[PerspectiveStructure (revised)]]**, and the **Seven Council Reviews**—already established the core concepts behind lens properties. They recognized:
 * **The Photographic Anal
-
-**Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 53.974227228s.
-more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 53.974227228s.
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)"]} -->
 [Timestamp: 2026/12/04 12:32:54]
 
@@ -850,24 +837,9 @@ While the vault established individual attributes (like `developmentalAltitude` 
 | :--- | :--- | :--- | :--- |
 | **Position** (Standpoint, Direction) | Explicit HO-II.d group focusing on physical/social location of the camera. | **1. Optics & Epistemic Stance** | Broadened beyond physical position to include *assessor positionality*, *blind spots*, and *observational apertures*. |
 | **Optics** (Framing/Scope, Resolution, Sensitivity/Threshold) | Explicit HO-II.d group governing how much of the scene is captured and at what detail. | **1. Optics & Epistemic Stance** & **3. Temporal & Spatial Perimeters** | Split cleanly: optical aperture and blind spots stay in *Optics*, while scope and horizon scale move into dedicated
-
-**Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 46.596576309s.
-more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 46.596576309s.
 [Timestamp: 2026/12/04 12:38:58]
 
 **user**: please complete the output
-[Timestamp: 2026/12/04 12:39:24]
-
-**ai**: **Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 32.533134201s.
-more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 32.533134201s.
 [Timestamp: 2026/12/04 12:39:24]
 
 **user**: repeat last prompt
@@ -973,3 +945,72 @@ Applied to our set, the buckets come out roughly like this:
 So the honest answer: the distinction was designed and named, was applied to one property pair and two later placements, and has not been applied to the perspective groups at all. Our list needs the S28 follow-up (b) run over it before any of it can be asserted as specification-carried.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","grep (search): 01_Harm_Ontology_Engine/v0.03.01","grep (search): 00_Admin_and_Decisions"]} -->
 [Timestamp: 2026/12/04 12:46:38]
+
+**user**: this latest grouped list of properties looks larger and different than the ones we were discussing and classifying earlier
+[Timestamp: 2026/12/04 14:07:51]
+
+**ai**: You are right, and the error is mine. That table imported names straight out of [[PerspectiveStructure (revised)]] — `identity`, `lineage`, `normativeForm`, `heldBy`, and the parent labels `whoseInterests`, `socialScope`, `instrumentResponse`, `moralCircle`, `usesHarmCategory` — none of which were in our discussion. It was the same category slide I had just warned about, committed one message later.
+
+Here is the inventory we actually built, 29 items, canonical names only:
+
+1 `primaryHarmFamily` · 2 `normativeBaseline` · 3 `salienceThreshold` · 4 `temporalHorizon` · 5 `vulnerabilityProfile` · 6 `relationalScope` · 7 `epistemicBlindSpot` · 8 `geographicScope` · 9 `developmentalAltitude` · 10 `causalAttributionModel` · 11 `reversibilityTolerance` · 12 `agenticAttributionBias` · 13 `appliedEvaluativeStandard` · 14 `governingAssessmentProcedure` · 15 `statutoryBurdenOfProof` · 16 `domainStandardProfile` · 17 `remedialJurisdiction` · 18 `falsificationConditions` · 19 `objectOfAttention` · 20 `observationalAperture` · 21 `epistemicConfidenceModel` · 22 `assessorPositionality` · 23 `admissibleBearerDomain` · 24 `cascadeDepthLimit` · 25 `temporalStatusFilter` · 26 `moralStandingCriteria` · 27 `autonomyRespectLevel` · 28 `flourishingCapacityIndex` · 29 `dutyBearerAllocation`
+
+### Re-bucketed, 29 only
+
+| Placement | Properties |
+| :--- | :--- |
+| **A. Type default, specification override** (tradition holds the value, the case narrows or widens it) | `primaryHarmFamily`, `temporalHorizon`, `geographicScope`, `relationalScope`, `salienceThreshold`, `developmentalAltitude`, `appliedEvaluativeStandard`, `moralStandingCriteria` |
+| **B. Type-only** (a disposition of the tradition, not a per-case setting) | `objectOfAttention`, `epistemicBlindSpot`, `falsificationConditions`, `domainStandardProfile`, `epistemicConfidenceModel`, `agenticAttributionBias`, `autonomyRespectLevel`, `flourishingCapacityIndex` |
+| **C. Specification-only** (facts about this one use) | `assessorPositionality`, `observationalAperture`, `vulnerabilityProfile`, `statutoryBurdenOfProof` |
+| **D. Neither — assessment- or effect-level** | `temporalStatusFilter`, `cascadeDepthLimit`, `reversibilityTolerance` |
+| **E. Undecided, needs S28's tie-break rule** | `normativeBaseline`, `admissibleBearerDomain`, `causalAttributionModel`, `governingAssessmentProcedure`, `remedialJurisdiction`, `dutyBearerAllocation` |
+
+Two further things that comparison exposes, both about the history of this conversation rather than the ontology:
+
+- **Four names were retired or absorbed rather than dropped:** `activeStandpoint` became `assessorPositionality`, `remedialMandate` became `remedialJurisdiction`, `jurisdictionalFramework` was folded into `remedialJurisdiction` and `geographicScope`.
+- **One item was genuinely lost.** `analyticalResolution` appeared in the first small table (grain size of aggregation) and never appeared again in any later table. It should be reinstated beside `relationalScope`, and it is a strong candidate for bucket A.
+[Timestamp: 2026/12/04 14:07:51]
+
+**user**: '
+[Timestamp: 2026/12/04 14:08:21]
+
+**ai**: Your message came through as just an apostrophe, so I'm not sure what you intended.
+
+Did you mean to:
+
+1. **Reinstate `analyticalResolution`** beside `relationalScope` and re-bucket the 29 as 30, or
+2. **Write the inventory and buckets into a note** (for example a new note under `03_Perspectives_and_Catalogs/` alongside [[PerspectiveStructure (revised)]]), or
+3. **Run the S28 placement test properly** over all 30, one property at a time with a stated reason for each placement?
+
+Or just say again what you had in mind and I'll pick it up from there.
+[Timestamp: 2026/12/04 14:08:21]
+
+**user**: when you say dropped or absorbed is it correct you mean that with respect to the table in the last categorization only?  we can still find all thee properties. correct?
+[Timestamp: 2026/12/04 14:11:39]
+
+**ai**: Yes, with two caveats, and I should correct a miscount.
+
+**"Absorbed" means the concept survives under another name**, and only the name was lost:
+
+- `activeStandpoint` → `assessorPositionality`
+- `remedialMandate` → `remedialJurisdiction`
+
+That is two, not the four I said. My "four names were retired or absorbed" was simply wrong; I listed three items under it and miscounted.
+
+**"Folded" is weaker than absorbed**, and `jurisdictionalFramework` is the case to look at. I said it was folded into `remedialJurisdiction` and `geographicScope`, but that may have destroyed a real distinction: the jurisdiction *whose standard applies* and the jurisdiction *whose authority can enforce* are not the same thing, and a case can sit in different ones (a US firm assessed against EU rules by a national regulator). So it is findable as content, but not necessarily still represented.
+
+**"Dropped" means genuinely absent from every later table**: `analyticalResolution` only. It survives in the first table in this conversation and nowhere else.
+
+The larger caveat: **none of these 30 properties exist in any vault note.** The whole inventory lives only in this chat, so "findable" means findable in the transcript (Copilot saves it under `copilot/copilot-conversations/`), not in the ontology. [[PerspectiveStructure (revised)]] and [[HO-II.d Perspective - Ten Optional Properties]] contain their own, older attribute sets; nothing from our list has been written down.
+
+Two things follow, and I would do either on your word:
+
+1. Write the full inventory to a note — 30 properties with name, range, definition, rationale, distinctiveness, placement bucket, and the ancestor each descends from in PerspectiveStructure 0.02 — so it stops depending on the transcript.
+2. Restore `jurisdictionalFramework` as its own property, split into `standardJurisdiction` and `enforcementJurisdiction`, before it quietly disappears.
+[Timestamp: 2026/12/04 14:11:39]
+
+**user**: the reason i want to know is that we need to do a naming exercise and examine tensions like these and also tension with the meaning and intention of what the actual relationship is that the property intends to represent
+[Timestamp: 2026/12/04 14:13:56]
+
+**ai**: 
+[Timestamp: 2026/12/04 14:13:56]
