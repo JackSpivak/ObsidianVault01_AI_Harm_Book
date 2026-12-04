@@ -7,7 +7,8 @@ model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":35395,"contextWindow":1048576,"updatedAt":1796345345590}'
+usage: '{"usedTokens":41953,"contextWindow":1048576,"updatedAt":1796360344868}'
+lastAccessedAt: 1796360217596
 ---
 
 **user**: show how the current v0.03.01 core model represents causal chain
@@ -280,3 +281,50 @@ graph TD
 ```
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01"]} -->
 [Timestamp: 2026/12/03 17:49:01]
+
+**user**: where is DUL entities and properties in this diagram
+[Timestamp: 2026/12/03 21:58:59]
+
+**ai**: Here is the complete architectural model incorporating the foundational **DOLCE+DnS Ultralite (DUL)** backbone classes (`dul:Entity`, `dul:Object`, `dul:Event`, `dul:Situation`, `dul:Description`), the core harm entities (`ho:Factor`, `ho:FactorAssembly`, `ho:CausalAssessment`), and the vocabulary layer (`hovoc:PerspectivalHarmCategory`):
+
+```mermaid
+graph TD
+    subgraph DUL Backbone Layer
+        E[dul:Entity] --> O[dul:Object]
+        E --> EV[dul:Event]
+        E --> S[dul:Situation]
+        E --> D[dul:Description]
+    end
+
+    subgraph Core Harm Model Layer 1 - Factors & Assemblies
+        O -. subclass of / aligned to .-> F[ho:Factor <br/><i>dul:Object / dul:Action</i>]
+        F -->|ho:hasRole| CR[ho:CausalRole <br/><i>dul:Role</i>]
+        CR -->|ho:participatesIn| FA[ho:FactorAssembly <br/><i>dul:Collection / Thin Container</i>]
+    end
+
+    subgraph Causal Assessment Layer
+        EV -. subclass of / aligned to .-> CA[ho:CausalAssessment <br/><i>dul:Action / dul:SocialObject</i>]
+        CA -->|ho:assesses| FA
+        CA -->|ho:attributedCause| F
+        CA -->|ho:assessmentHorizon| H[ho:Horizon / dul:TimeInterval]
+    end
+
+    subgraph Effects and Cascades Layer
+        EV -. subclass of / aligned to .-> Eff[ho:Effect <br/><i>dul:Event</i>]
+        FA -->|ho:sufficientFor| Eff
+        Eff -->|ho:leadsTo| Out[ho:Outcome / dul:Situation]
+    end
+
+    subgraph Perspective & Evaluative Layer
+        D -. subclass of / aligned to .-> PS[ho:PerspectiveSpecification <br/><i>dul:Description</i>]
+        PS -->|ho:usesProcedure| HA[ho:HarmAssessment <br/><i>dul:Action</i>]
+        HA -->|ho:assesses| Eff
+        HA -->|ho:hasValence| Val[ho:Valence / ho:Harmfulness]
+        HA -->|ho:categorizedBy| Cat[hovoc:PerspectivalHarmCategory <br/><i>skos:Concept</i>]
+    end
+
+    Cat -.->|skos:inScheme| Voc[hovoc:V1HarmCatalog / EthicsPerspectiveVocab]
+    CA -.->|informs context| HA
+```
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01"]} -->
+[Timestamp: 2026/12/03 21:58:59]
