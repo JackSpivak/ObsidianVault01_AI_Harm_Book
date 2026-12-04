@@ -90,12 +90,25 @@ foreach ($file in $notes) {
     if ($text -match '(?m)^\s*-\s*\*\*Author''s words:\*\*\s*(.*)$') { $quote = $Matches[1].Trim().Trim('"').Trim() }
     if (-not $hasSection -or $quote -eq '' -or $quote -eq '-') { $unrecorded += $file.BaseName; continue }
 
+    # A roster keys on the note's filename at confirmation time. Filing renames the
+    # file, so a confirmed note records that filename in confirmation_row. Fall back
+    # to the current basename, then to any alias, for records made before the field.
+    $rowKey = Get-Field $fm 'confirmation_row'
+    if ($rowKey -eq '') { $rowKey = $file.BaseName }
+
     if ($source -match '^CT-') {
         if (-not $tables.ContainsKey($source)) { $badSource += "$($file.BaseName) -> $source (artifact missing)"; continue }
         $table = $tables[$source]
         if ($table.Status -ne 'confirmed') { $badSource += "$($file.BaseName) -> $source (table is '$($table.Status)', not confirmed)"; continue }
-        if (-not $table.Roster.ContainsKey($file.BaseName)) { $badSource += "$($file.BaseName) -> $source (row absent from roster)"; continue }
-        if ($table.Roster[$file.BaseName] -ne $kind) { $stale += "$($file.BaseName) (roster says $($table.Roster[$file.BaseName]), note says $kind)" }
+        if (-not $table.Roster.ContainsKey($rowKey)) {
+            $aliasLines = @()
+            if ($fm -match '(?ms)^aliases:[ \t]*\r?\n((?:[ \t]+-[ \t]*.*(?:\r?\n|$))*)') {
+                $aliasLines = ($Matches[1] -split "\r?\n" | ForEach-Object { ($_ -replace '^[ \t]+-[ \t]*', '').Trim() } | Where-Object { $_ -ne '' })
+            }
+            foreach ($a in $aliasLines) { if ($table.Roster.ContainsKey($a)) { $rowKey = $a; break } }
+        }
+        if (-not $table.Roster.ContainsKey($rowKey)) { $badSource += "$($file.BaseName) -> $source (row '$rowKey' absent from roster)"; continue }
+        if ($table.Roster[$rowKey] -ne $kind) { $stale += "$($file.BaseName) (roster row '$rowKey' says $($table.Roster[$rowKey]), note says $kind)" }
     }
     elseif ($source -ne '' -and $source -ne 'per-note') {
         $badSource += "$($file.BaseName) -> '$source' (unknown route)"

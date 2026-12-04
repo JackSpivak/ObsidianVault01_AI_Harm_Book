@@ -6,8 +6,8 @@ captured: 2026-12-02
 source: "J. Spivak, Author, Google Doc braindump"
 verbatim: true
 harvested_to:
-  - "[[Harmfulness as Dispositional Capacity and DUL Mapping]]"
-  - "[[Searchlight Cues for Latent Harmfulness across DUL Entities]]"
+  - "[[HO-007.m Harmfulness as Dispositional Capacity and DUL Mapping]]"
+  - "[[ME-007 Searchlight Cues for Latent Harmfulness across DUL Entities]]"
 tags:
   - meta/braindump
 aliases: []
@@ -45,8 +45,8 @@ created: 2026-12-02
 
 ## Classification
 
-- **DUL Entity Types for Harmfulness:** Mapped 12 entity kinds (people, events, actions, intentions, situations, ideas, mechanisms/objects, processes, effects, consequences, conditions, capacities) to DOLCE UltraLite upper-level categories. Harvested to [[Harmfulness as Dispositional Capacity and DUL Mapping]].
-- **Nature of Harmfulness & Searchlight Cues:** Defined as a dispositional property / capacity for potential future harm, distinct from actualized harm, requiring relational assessment and searchlight identification markers. Harvested to [[Searchlight Cues for Latent Harmfulness across DUL Entities]].
+- **DUL Entity Types for Harmfulness:** Mapped 12 entity kinds (people, events, actions, intentions, situations, ideas, mechanisms/objects, processes, effects, consequences, conditions, capacities) to DOLCE UltraLite upper-level categories. Harvested to [[HO-007.m Harmfulness as Dispositional Capacity and DUL Mapping]].
+- **Nature of Harmfulness & Searchlight Cues:** Defined as a dispositional property / capacity for potential future harm, distinct from actualized harm, requiring relational assessment and searchlight identification markers. Harvested to [[ME-007 Searchlight Cues for Latent Harmfulness across DUL Entities]].
 
 ## Transcription notes
 

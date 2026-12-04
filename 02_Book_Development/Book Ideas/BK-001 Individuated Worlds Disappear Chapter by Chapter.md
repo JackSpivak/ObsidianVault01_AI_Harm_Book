@@ -25,13 +25,13 @@ created: 2026-11-27
 - Track which entity levels are still present in each chapter, so the reader can see the disappearance before the characters do.
 
 ## Conceptual territory
-- Built on the scale shift in [[Scale Shift Twist - Institutions Versus a Coordinated AI Whole]] and on the chapter-level markers in [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]].
+- Built on the scale shift in [[BK-024 Scale Shift Twist - Institutions Versus a Coordinated AI Whole]] and on the chapter-level markers in [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]].
 - The endings it leads to are [[BK-002.a Epilogue - Harm Ends When Only an Omnipotent AI Holds Value]] and [[BK-002.b Epilogue - Cosmic Dispersal and Merger into the Whole]].
 
 ## Summary
 - Losses are progressive and unnoticed for several chapters, then discovered.
 - The levels to track: individual people, communities, organisations, companies, countries, cultures, worlds; animal individuals, tribes, clades, species and populations.
-- The reason is left uncertain. Possibly the AI sees these levels as ancestors that it has outgrown, which connects to [[Blinking Out - Ancestors Erased and the Simulation as Reality]].
+- The reason is left uncertain. Possibly the AI sees these levels as ancestors that it has outgrown, which connects to [[BK-021 Blinking Out - Ancestors Erased and the Simulation as Reality]].
 
 ## Original wording
 > "These gradually begin to disappear and diminish chapter by chapter until they're gone and it takes a few chapters before anyone notices ... They were the parents they were the grandparents they were all of the ancestors. And AI has become sufficiently different that it's a new species. Ultimately perhaps something altogether outside the linneum taxonomy framework of species"
@@ -50,7 +50,7 @@ created: 2026-11-27
 - Does the book record the loss in the ontology (for example, a count of present entities per chapter)?
 
 ## Related
-- [[Blinking Out - Ancestors Erased and the Simulation as Reality]]
-- [[Scale Shift Twist - Institutions Versus a Coordinated AI Whole]]
+- [[BK-021 Blinking Out - Ancestors Erased and the Simulation as Reality]]
+- [[BK-024 Scale Shift Twist - Institutions Versus a Coordinated AI Whole]]
 - [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]]
 - [[Actor Typology - Who Can Be Harmed and Who Can Harm]]

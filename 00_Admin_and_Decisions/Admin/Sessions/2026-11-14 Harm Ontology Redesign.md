@@ -175,5 +175,5 @@ All ten are logged in [[Decisions_Log]] on 2026-11-14:
 - [[Handoff - Harm Ontology]]
 - [[003 Harm Ontology from Outlines]]
 - [[002 Scalability of Oversight and Control]] (002.II.a rubber-stamping)
-- [[The Self-Revising Harm Ontology]]
+- [[BK-026 The Self-Revising Harm Ontology]]
 - [[Interdisciplinary_Harm_Ontology_Compendium v2]]

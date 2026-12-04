@@ -25,7 +25,7 @@ created: 2026-11-27
 - Assign each council a question set and a role (weighing in on types of harm, or checking uncanny narrative).
 
 ## Conceptual territory
-- Extends the council sections of [[structured-inquiry-book-notes]] and the editorial-council idea in [[Embodied Experience Councils for Uncanny Detection]].
+- Extends the council sections of [[structured-inquiry-book-notes]] and the editorial-council idea in [[ME-004 Embodied Experience Councils for Uncanny Detection]].
 
 ## Summary
 The list below is in the author's original wording, one council per bullet, in the order given.
@@ -103,7 +103,7 @@ The list below is in the author's original wording, one council per bullet, in t
 > "...Build ancient wisdom group with lineage as advisors ... Council of the most successful trial advocates in American history Council of the framers of the Constitution and declaration of Independence ... How about creating a AI council of writers and editors?"
 > "The wood should could and other comparable perspective questions"
 - **Attribution:** the author
-- **Source:** Obsidian Copilot chat, 2026-11-27 (the author's brainstorm dump, "please read the following and make notes"). The "Women, Feminist" and "Elders, Grandmothers" items come from the original wording in [[Embodied Experience Councils for Uncanny Detection]].
+- **Source:** Obsidian Copilot chat, 2026-11-27 (the author's brainstorm dump, "please read the following and make notes"). The "Women, Feminist" and "Elders, Grandmothers" items come from the original wording in [[ME-004 Embodied Experience Councils for Uncanny Detection]].
 - **External references:** none checked. Council membership would need to be drawn from real traditions, and each tradition's voice should be checked by someone within it.
 
 ## Real-world examples
@@ -120,7 +120,7 @@ The list below is in the author's original wording, one council per bullet, in t
 
 ## Related
 - [[BK-011 Council Dialogue Mechanics - Question-Led Councils]]
-- [[Embodied Experience Councils for Uncanny Detection]]
-- [[Ecospiritualism]]
+- [[ME-004 Embodied Experience Councils for Uncanny Detection]]
+- [[CC-001 Ecospiritualism]]
 - [[structured-inquiry-book-notes]]
-- [[Ignorance, Blind Spots and the Naive Perspective]]
+- [[ME-005 Ignorance, Blind Spots and the Naive Perspective]]

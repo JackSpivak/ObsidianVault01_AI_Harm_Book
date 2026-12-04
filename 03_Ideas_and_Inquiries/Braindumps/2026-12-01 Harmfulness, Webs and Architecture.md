@@ -6,20 +6,20 @@ captured: 2026-12-01
 source: typed in chat, 2026-12-01
 verbatim: true
 harvested_to:
-  - "[[Causal Chains - Occurrents, Participants and Completeness Validation]] (refinement R1)"
-  - "[[Harmfulness Is an Assessment - Storm, Gun and Reified Class]] (refinement R2)"
-  - "[[Test Case Corpus for Harm Detection]] (refinement R4)"
-  - "[[Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]] (refinement R5)"
-  - "[[Entities of Harmfulness and Carefulness]]"
-  - "[[Harmfulness as a State]]"
-  - "[[Competency Questions per Entity Kind]]"
-  - "[[Webs of Causation and Emergent Causation]]"
+  - "[[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]] (refinement R1)"
+  - "[[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class]] (refinement R2)"
+  - "[[ME-008 Test Case Corpus for Harm Detection]] (refinement R4)"
+  - "[[HO-007.r Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]] (refinement R5)"
+  - "[[HO-007.i Entities of Harmfulness and Carefulness]]"
+  - "[[HO-007.l Harmfulness as a State]]"
+  - "[[HO-007.g Competency Questions per Entity Kind]]"
+  - "[[CC-003 Webs of Causation and Emergent Causation]]"
   - "[[Architecture Elements of Capability]]"
-  - "[[OODA Loop with Goal Repository and Comparator]]"
-  - "[[Threat-Detection Ontologies and MITRE ATT&CK]]"
-  - "[[Intervention Stages]]"
-  - "[[Synonyms for Harm]]"
-  - "[[Scale Vocabulary]]"
+  - "[[CC-002 OODA Loop with Goal Repository and Comparator]]"
+  - "[[HO-007.aa Threat-Detection Ontologies and MITRE ATT&CK]]"
+  - "[[HO-007.q Intervention Stages]]"
+  - "[[HO-007.z Synonyms for Harm]]"
+  - "[[HO-007.x Scale Vocabulary]]"
 tags:
   - meta/braindump
 aliases: []
@@ -61,19 +61,19 @@ There is also a vocabulary and collection of words and synonyms that describe th
 
 | Group | Type | Result |
 |---|---|---|
-| G1 Entities of harmfulness and carefulness | Idea | [[Entities of Harmfulness and Carefulness]] |
-| G2 Cascade and legal conditions | Idea | Refines [[Causal Chains - Occurrents, Participants and Completeness Validation]] (R1) |
-| G3 Harmfulness as state | Idea | [[Harmfulness as a State]]; refines [[Harmfulness Is an Assessment - Storm, Gun and Reified Class]] (R2) |
-| G4 Competency questions per entity kind | Design idea | [[Competency Questions per Entity Kind]] |
-| G5 Webs of causation | Core compass | [[Webs of Causation and Emergent Causation]] |
-| G6 Threat-detection ontologies | Inquiry | [[Threat-Detection Ontologies and MITRE ATT&CK]] |
-| G7 Democracy Now transcripts | Idea | Refines [[Test Case Corpus for Harm Detection]] (R4) |
+| G1 Entities of harmfulness and carefulness | Idea | [[HO-007.i Entities of Harmfulness and Carefulness]] |
+| G2 Cascade and legal conditions | Idea | Refines [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]] (R1) |
+| G3 Harmfulness as state | Idea | [[HO-007.l Harmfulness as a State]]; refines [[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class]] (R2) |
+| G4 Competency questions per entity kind | Design idea | [[HO-007.g Competency Questions per Entity Kind]] |
+| G5 Webs of causation | Core compass | [[CC-003 Webs of Causation and Emergent Causation]] |
+| G6 Threat-detection ontologies | Inquiry | [[HO-007.aa Threat-Detection Ontologies and MITRE ATT&CK]] |
+| G7 Democracy Now transcripts | Idea | Refines [[ME-008 Test Case Corpus for Harm Detection]] (R4) |
 | G8 Architecture elements of capability | Core compass | [[Architecture Elements of Capability]] |
-| G9 OODA loop | Core compass | [[OODA Loop with Goal Repository and Comparator]] |
-| G10 Roles of action and cause | Idea | Refines [[Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]] (R5) |
-| G11a Intervention stages | Idea | [[Intervention Stages]] |
-| G11b Synonyms for harm | Idea | [[Synonyms for Harm]] |
-| G11c Scale vocabulary | Idea | [[Scale Vocabulary]] |
+| G9 OODA loop | Core compass | [[CC-002 OODA Loop with Goal Repository and Comparator]] |
+| G10 Roles of action and cause | Idea | Refines [[HO-007.r Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]] (R5) |
+| G11a Intervention stages | Idea | [[HO-007.q Intervention Stages]] |
+| G11b Synonyms for harm | Idea | [[HO-007.z Synonyms for Harm]] |
+| G11c Scale vocabulary | Idea | [[HO-007.x Scale Vocabulary]] |
 
 ## Transcription notes
 

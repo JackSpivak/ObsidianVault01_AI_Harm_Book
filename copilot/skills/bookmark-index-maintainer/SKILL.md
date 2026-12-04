@@ -80,7 +80,7 @@ A note written by hand or created by Claude or Copilot from conversation — fro
    - Worthy, no index fits → the note becomes `<PREFIX>-000`, the root stub of a new index; propose the prefix and register the index in the master index.
    - Not a topic idea → case 4a/4b; don't bookmark.
 5. **One confirmation covers everything.** Present the full plan in one message — ID, new file name, destination folder, index entries, master-index change, links to be rewritten. Approval of that plan *is* approval of the rename and move; don't ask again per step. Never execute without it.
-6. **Execute** (see "Rename and move mechanics" below): set `bookmark`, `canonical_id`, and `status: seed` only if the note has no status yet (never downgrade an existing status); rename to the index's naming convention (`<ID> <Title>.md`); move into the index's folder; add to the index; update the master index if needed.
+6. **Execute** (see "Rename and move mechanics" below): set `bookmark`, `canonical_id`, and `status: seed` only if the note has no status yet (never downgrade an existing status); rename to the index's naming convention (`<ID> <Title>.md`); move into the index's folder; add to the index; update the master index if needed. **If the note was confirmed by a classify table** (`confirmation_source: CT-…`), copy its current filename into `confirmation_row` before the rename: the artifact's roster keys on that name, and the rename would otherwise sever the link the validator checks.
 
 ### Incremental harvest from a conversation
 

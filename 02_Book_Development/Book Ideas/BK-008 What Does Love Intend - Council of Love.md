@@ -25,7 +25,7 @@ created: 2026-11-27
 - Let the Council of Love and the Council of Happiness test this question against the cases.
 
 ## Conceptual territory
-- Connects to intention in [[Dreams and Mischief - Boundary Tests of Harm]] and to the Council of Happiness in [[BK-010 Council Roster Expansion]].
+- Connects to intention in [[HO-007.h Dreams and Mischief - Boundary Tests of Harm]] and to the Council of Happiness in [[BK-010 Council Roster Expansion]].
 
 ## Summary
 - Love is a perspective with its own values and intentions. An act that causes pain can still be an act of love, and an act that causes no visible harm can still betray.
@@ -49,6 +49,6 @@ created: 2026-11-27
 - Does the Council of Love have a different standard for harm, or the same standard with different questions?
 
 ## Related
-- [[Dreams and Mischief - Boundary Tests of Harm]]
+- [[HO-007.h Dreams and Mischief - Boundary Tests of Harm]]
 - [[BK-010 Council Roster Expansion]]
 - [[BK-009 Urgency, Priorities and Who Cares]]

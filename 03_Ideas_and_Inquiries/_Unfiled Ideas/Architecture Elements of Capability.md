@@ -35,8 +35,8 @@ An architecture is defined by the function it is meant to accomplish. The elemen
 - **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 
 ## Related
-- [[Causal Chains - Occurrents, Participants and Completeness Validation]]
-- [[OODA Loop with Goal Repository and Comparator]]
+- [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]]
+- [[CC-002 OODA Loop with Goal Repository and Comparator]]
 
 
 ## Confirmation

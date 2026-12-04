@@ -55,5 +55,5 @@ created: 2026-11-27
 ## Related
 - [[BK-010 Council Roster Expansion]]
 - [[structured-inquiry-book-notes]]
-- [[Ignorance, Blind Spots and the Naive Perspective]]
+- [[ME-005 Ignorance, Blind Spots and the Naive Perspective]]
 - [[BK-012 Questions Over Answers and the Book as Prompt]]

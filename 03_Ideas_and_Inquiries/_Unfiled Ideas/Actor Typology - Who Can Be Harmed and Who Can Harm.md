@@ -26,7 +26,7 @@ created: 2026-11-27
 - Map each kind to what it can value, what it can be harmed through, and what it can answer for.
 
 ## Conceptual territory
-- Feeds the actor and standing questions in [[Participation Threshold and Distance from Harm]] and [[HO-I.a Factor and CausalRole]].
+- Feeds the actor and standing questions in [[HO-007.w Participation Threshold and Distance from Harm]] and [[HO-I.a Factor and CausalRole]].
 - Overlaps with the agent-classes work in [[Harm Ontology - Explanations from 2026-11-19 (Agents and Instance Properties)]]. That note already separates causal capacity, purposive action and capacity to answer for an act. This card adds the entity kinds.
 
 ## Summary
@@ -37,7 +37,7 @@ created: 2026-11-27
   - Collective: tribes, disciplines, organizations, armies, police forces, fire companies.
   - Regulatory: regulatory bodies, standards bodies.
 - Some kinds may be both harmed and harmers. A herd can be harmed, and a corporation can both cause and suffer harm.
-- Some kinds may need new categories, which fits the open-category thesis in [[Open Harm Categories - Harm Beyond Human Experience]].
+- Some kinds may need new categories, which fits the open-category thesis in [[HO-007.v Open Harm Categories - Harm Beyond Human Experience]].
 
 ## Original wording
 > "Actor assessedAs HarmfulActorEntiity hasSitiationRole Actor Natural Entity Flock herd colony erc Legal entity CyberEntityActor IndividualActor Collective individual organization tribe discipline Natural Artificial corp, llc Bot swarmAgentAgentAssembly army, police force, fire companyRegulatoryBodyStandards,Organuzation"
@@ -50,7 +50,7 @@ created: 2026-11-27
 - A corporation held to account for harm, and a standards body whose rules cause harm by omission.
 
 ## Why it matters to the book
-- The book's escalating AI story moves from individuals to institutions to a coordinated AI whole. The typology is what lets the story represent that change in scale. See [[Scale Shift Twist - Institutions Versus a Coordinated AI Whole]].
+- The book's escalating AI story moves from individuals to institutions to a coordinated AI whole. The typology is what lets the story represent that change in scale. See [[BK-024 Scale Shift Twist - Institutions Versus a Coordinated AI Whole]].
 
 ## Open questions
 - Is "swarm" a collective of bots, a single actor, or both?
@@ -58,10 +58,10 @@ created: 2026-11-27
 - How do collective and individual kinds nest (a discipline made of individuals)?
 
 ## Related
-- [[Participation Threshold and Distance from Harm]]
+- [[HO-007.w Participation Threshold and Distance from Harm]]
 - [[HO-I.a Factor and CausalRole]]
 - [[Harm Ontology - Explanations from 2026-11-19 (Agents and Instance Properties)]]
-- [[Scale Shift Twist - Institutions Versus a Coordinated AI Whole]]
+- [[BK-024 Scale Shift Twist - Institutions Versus a Coordinated AI Whole]]
 
 ## Confirmation
 this is confirmed kind status

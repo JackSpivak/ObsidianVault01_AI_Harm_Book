@@ -202,7 +202,7 @@ The artifact is the reason a single act can be honest. It is written by classify
 Two blocks carry the scope, and only these two are hashed:
 
 - An `excluded` fenced block listing notes deliberately outside the table (already confirmed), so a reader can see what one "yes" does not cover.
-- A `roster` fenced block, one line per row, `exact note filename|kind`, in the order written and kept alphabetical. The hash is SHA-256 over those lines exactly as written, joined with a single newline and no trailing newline, UTF-8, first 12 hex characters, written as `sha256:<12 hex>`. Display titles and reasons are excluded on purpose: fixing prose must not invalidate a confirmation, but changing a kind or the row set must. The hash is taken over the block, never over the whole file, so later attestation notes cannot disturb it.
+- A `roster` fenced block, one line per row, `exact note filename|kind`, in the order written and kept alphabetical. The hash is SHA-256 over those lines exactly as written, joined with a single newline and no trailing newline, UTF-8, first 12 hex characters, written as `sha256:<12 hex>`. Display titles and reasons are excluded on purpose: fixing prose must not invalidate a confirmation, but changing a kind or the row set must. The hash is taken over the block, never over the whole file, so later attestation notes cannot disturb it. The roster is keyed on each note's **filename at confirmation time**; filing renames the file, so the filer copies that name into the note's `confirmation_row` field before moving it, and the validator resolves the row through that field, then the basename, then any alias. Never rewrite a roster line to follow a rename.
 
 ### Refusals (all routes)
 

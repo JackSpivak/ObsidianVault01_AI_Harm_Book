@@ -69,6 +69,11 @@ fields:
     options: {}
     path: ""
     id: cSrc2
+  - name: confirmation_row
+    type: Input
+    options: {}
+    path: ""
+    id: cRow3
 ---
 
 # Idea (fileClass)
@@ -88,5 +93,6 @@ This is the **single source of allowed property values for idea notes**. Metadat
   - Empty while `provisional`. A table confirmation covers only the rows hashed into that artifact; if the note's `kind` later changes, the confirmation is stale and the note reverts to `provisional`.
   - To confirm: the author says "Confirm '[note]' as [kind]" (route 1) or "confirm CT-[date]-[n]" (route 2). A bare "yes", "confirm all" or plan approval is neither, and writes `provisional` only.
   - The author's exact words go in the note's `## Confirmation` section under every route. A `confirmed` note with no such record is a defect; the session-start validator (`.claude/hooks/unfiled-check.ps1`) reports it.
+- `confirmation_row`: the note's filename at the moment a classify table confirmed it, taken verbatim from the left side of its roster line. A roster keys on filenames and filing renames the file, so the filer copies the name here **before** the rename. The validator resolves a table confirmation through this field first, then the current basename, then any alias. Empty on per-note confirmations, and on table confirmations made before the field existed. Never satisfy it by editing the roster: the roster is frozen at issue.
 
 To add or rename a field, edit it here (or through Metadata Menu's fileClass view). To rename a property across all notes, use Obsidian's **All properties** view, then update the name here too.

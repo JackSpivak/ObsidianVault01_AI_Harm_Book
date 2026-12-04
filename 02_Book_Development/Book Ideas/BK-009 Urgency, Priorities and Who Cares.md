@@ -26,7 +26,7 @@ created: 2026-11-27
 - Test whether the book's urgency matches the stakeholders' urgency.
 
 ## Conceptual territory
-- Relates to [[Assessor Situation and Standpoint]] (what position each party holds), [[Harm-Opportunity Tension and Weighing]] (how interests are weighed) and [[BK-004 Stakes of the Inquiry]].
+- Relates to [[HO-007.a Assessor Situation and Standpoint]] (what position each party holds), [[HO-007.o Harm-Opportunity Tension and Weighing]] (how interests are weighed) and [[BK-004 Stakes of the Inquiry]].
 
 ## Summary
 - Urgency and priority are set by whose interests are most pressing, which depends on standpoint.
@@ -52,7 +52,7 @@ created: 2026-11-27
 - Which quote is the Percy one, and is it accurately attributed? Note: [[structured-inquiry-book-notes]] ("Care, Suffering, and Motivation") names **Robert Pirsig** (*Zen and the Art of Motorcycle Maintenance*, Quality and Care), not Percy. The dictated "Robert Percy" is probably Pirsig; still unconfirmed.
 
 ## Related
-- [[Harm-Opportunity Tension and Weighing]]
-- [[Assessor Situation and Standpoint]]
+- [[HO-007.o Harm-Opportunity Tension and Weighing]]
+- [[HO-007.a Assessor Situation and Standpoint]]
 - [[BK-004 Stakes of the Inquiry]]
-- [[Ecospiritualism]]
+- [[CC-001 Ecospiritualism]]

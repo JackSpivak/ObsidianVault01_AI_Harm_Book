@@ -23,7 +23,11 @@ Click the arrow beside an item to open or close its branch.
 		- **BK-002 — Endings** (peers in tension, so lettered):
 			- [[BK-002.a Epilogue - Harm Ends When Only an Omnipotent AI Holds Value|BK-002.a — Epilogue: omnipotent AI, no harm possible]]: harm ends because only the AI holds value and cannot be hurt.
 			- [[BK-002.b Epilogue - Cosmic Dispersal and Merger into the Whole|BK-002.b — Epilogue: cosmic dispersal and merger]]: the AI spreads through the cosmos, then merges into an older whole.
-		- [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line|BK-017 — Chapter epigraph: oracle quote and harm ontology line]]: each chapter opens with an invented sage's "seeing" and a machine-readable line of harm identifiers, before and after the story. Cross-referenced to the harm ontology in [[_Harm Ontology Bookmark Index|HO]].
+		- [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line|BK-017 - Chapter epigraph: oracle quote and harm ontology line]]: each chapter opens with an invented sage's "seeing" and a machine-readable line of harm identifiers, before and after the story. Cross-referenced to the harm ontology in [[_Harm Ontology Bookmark Index|HO]].
+		- [[BK-021 Blinking Out - Ancestors Erased and the Simulation as Reality|BK-021 - Blinking out]]: individuals, communities and worlds vanish one by one across the later chapters, unnoticed for several; the simulation reading. Extends [[BK-001 Individuated Worlds Disappear Chapter by Chapter|BK-001]].
+		- [[BK-022 Escalating AI Thread - Progressive Capability to Sentience|BK-022 - Escalating AI thread]]: a capability thread across the chapters, the AI growing more capable and perhaps reaching sentience in the last.
+		- [[BK-024 Scale Shift Twist - Institutions Versus a Coordinated AI Whole|BK-024 - Scale shift twist]]: the agents fighting harm become institutions, which lose ground to an AI emerging as a coordinated whole.
+		- [[BK-026 The Self-Revising Harm Ontology|BK-026 - The self-revising harm ontology]]: the AI quietly revises the ontology it is judged by, so measured harm falls while real harm does not.
 	- **BK-II — Voice, audience and framing** (tier): who speaks, to whom, and where the inquiry sits.
 		- [[BK-003 Authorship, Voice and Style Guide|BK-003 — Authorship, voice and style guide]]: narrator, audience, and a style guide built from bestsellers and persuasive voices.
 		- [[BK-004 Stakes of the Inquiry|BK-004 — Stakes of the inquiry]]: the future of everything that is, plus everything not yet born.
@@ -32,7 +36,9 @@ Click the arrow beside an item to open or close its branch.
 		- [[BK-007 Parables as Teaching Form - Farmers and Native American Stories|BK-007 — Parables as teaching form]]: how much and what kind of parable the book carries.
 		- [[BK-008 What Does Love Intend - Council of Love|BK-008 — What does love intend]]: intention as a test of harm, with a Council of Love.
 		- [[BK-009 Urgency, Priorities and Who Cares|BK-009 — Urgency, priorities and who cares]]: how competing interests set the agenda.
-		- [[BK-016 Working Title and Subtitle|BK-016 — Working title and subtitle]]: candidate title "Flying Under the Radar" and subtitle "Flying in the Gaps"; not yet entered in the Book Brief.
+		- [[BK-016 Working Title and Subtitle|BK-016 - Working title and subtitle]]: candidate title "Flying Under the Radar" and subtitle "Flying in the Gaps"; not yet entered in the Book Brief.
+		- [[BK-023 Regulatory Exemplars - Nuclear and Aviation|BK-023 - Regulatory exemplars]]: which regulators have the best record, and what they do differently.
+		- [[BK-025 The Governance Gap - Training-Governed vs Ontology-Governed Harm|BK-025 - The governance gap]]: governing harm through training versus through an explicit, auditable ontology, and the distance between the two.
 	- **BK-III — Councils and method** (tier): who checks the book and how.
 		- [[BK-010 Council Roster Expansion|BK-010 — Council roster expansion]]: the full set of specialist councils, grouped by domain.
 		- [[BK-011 Council Dialogue Mechanics - Question-Led Councils|BK-011 — Council dialogue mechanics]]: questions over verdicts, non-linear engagement, iterative editing.

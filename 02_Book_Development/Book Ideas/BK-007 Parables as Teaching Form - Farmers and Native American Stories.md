@@ -25,7 +25,7 @@ created: 2026-11-27
 - Use parables as test cases for the ontology, which is already done for the Chinese farmer in [[HO-002 Ontology Stress-Test Suite]].
 
 ## Conceptual territory
-- Connects to the Chinese farmer parable in [[HO-002 Ontology Stress-Test Suite]] and to the Mencius and classical sources in [[Test Case Corpus for Harm Detection]].
+- Connects to the Chinese farmer parable in [[HO-002 Ontology Stress-Test Suite]] and to the Mencius and classical sources in [[ME-008 Test Case Corpus for Harm Detection]].
 
 ## Summary
 - Parables teach through situations rather than rules. They leave the moral open for the listener.
@@ -51,5 +51,5 @@ created: 2026-11-27
 ## Related
 - [[HO-002 Ontology Stress-Test Suite]]
 - [[BK-012 Questions Over Answers and the Book as Prompt]]
-- [[Test Case Corpus for Harm Detection]]
+- [[ME-008 Test Case Corpus for Harm Detection]]
 - [[BK-003 Authorship, Voice and Style Guide]]

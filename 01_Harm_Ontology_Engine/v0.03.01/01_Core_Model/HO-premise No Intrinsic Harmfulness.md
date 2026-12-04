@@ -50,4 +50,4 @@ Index: [[_Harm Ontology Bookmark Index]] · Premise
 ## Related
 - [[HO-II.b Assessment Horizon - the Sai Weng Trap]]
 - [[HO-III.a Divergence and Integration - True but Partial]]
-- [[The Self-Revising Harm Ontology]]
+- [[BK-026 The Self-Revising Harm Ontology]]

@@ -18,7 +18,7 @@ created: 2026-12-01
 
 ## Why this is distinct
 - No idea note holds this point on its own. It says AI works only inside the context it is given, and that context is a narrow slice of what a person knows: unspoken knowledge, lived experience and tacit understanding.
-- It differs from [[Ignorance, Blind Spots and the Naive Perspective]], which is about what an assessor does not know. This one is about what cannot be handed to the AI at all.
+- It differs from [[ME-005 Ignorance, Blind Spots and the Naive Perspective]], which is about what an assessor does not know. This one is about what cannot be handed to the AI at all.
 
 ## Anticipated direction
 - List kinds of knowledge that are rarely or never written down: tacit practice, lived stakes, bodily experience, local custom.
@@ -27,7 +27,7 @@ created: 2026-12-01
 
 ## Conceptual territory
 - Connects to the tacit-practice and form-of-life findings in the v-0.01 Classical and Logic Council reviews: a system trained on text inherits the written residue of a lens, not its practice.
-- Relates to [[BK-013 Cross-Model Questioning - AI Asks AI the Important Questions]] (can a tool that cannot reason help us out) and [[Embodied Experience Councils for Uncanny Detection]].
+- Relates to [[BK-013 Cross-Model Questioning - AI Asks AI the Important Questions]] (can a tool that cannot reason help us out) and [[ME-004 Embodied Experience Councils for Uncanny Detection]].
 
 ## Summary
 - Provided context is a small subset of what humans know and need.
@@ -54,4 +54,4 @@ created: 2026-12-01
 - [[structured-inquiry-book-notes]]
 - [[BK-014 Human-AI Complementary Strengths]]
 - [[BK-013 Cross-Model Questioning - AI Asks AI the Important Questions]]
-- [[Ignorance, Blind Spots and the Naive Perspective]]
+- [[ME-005 Ignorance, Blind Spots and the Naive Perspective]]

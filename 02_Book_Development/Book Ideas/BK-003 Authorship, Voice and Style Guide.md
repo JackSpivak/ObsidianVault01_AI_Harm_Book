@@ -35,7 +35,7 @@ created: 2026-11-27
 - Audience: which age group, and what reading level? Plain language is the default, to keep the book accessible.
 - Style: the author asks whose voice and persuasive power created the most culture-changing ideas, and how those voices should inform this book.
 - A style guide built from bestsellers can make the voice concrete and testable.
-- Folk voice: vivid Southern expressions (Emma Bains' style, "dumber than a sack of hammers") can state foolishness plainly and make warnings relatable. Listed in [[structured-inquiry-book-notes]] as a voice device; also noted as an idiom source in [[Test Case Corpus for Harm Detection]].
+- Folk voice: vivid Southern expressions (Emma Bains' style, "dumber than a sack of hammers") can state foolishness plainly and make warnings relatable. Listed in [[structured-inquiry-book-notes]] as a voice device; also noted as an idiom source in [[ME-008 Test Case Corpus for Harm Detection]].
 
 ## Original wording
 > "Who writes this book what perspective and style? What age audience? Build a style guide for the most successful books by analyzing New York times bestsellers Whose voice and persuasive power and style have created, expressed, and disseminated some of the most world changing and culture changing ideas in history? How about creating a AI council of writers and editors? How about creating a council of the most successful trial advocates in American history Council of the framers of the Constitution and declaration of Independence"
@@ -59,4 +59,4 @@ created: 2026-11-27
 - [[structured-inquiry-book-notes]]
 - [[BK-011 Council Dialogue Mechanics - Question-Led Councils]]
 - [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]]
-- [[Embodied Experience Councils for Uncanny Detection]]
+- [[ME-004 Embodied Experience Councils for Uncanny Detection]]

@@ -26,7 +26,7 @@ created: 2026-12-01
 - Ask each council to answer in one mode only, then compare.
 
 ## Conceptual territory
-- Relates to [[Harm-Opportunity Tension and Weighing]], [[Assessor Situation and Standpoint]] and [[BK-011 Council Dialogue Mechanics - Question-Led Councils]].
+- Relates to [[HO-007.o Harm-Opportunity Tension and Weighing]], [[HO-007.a Assessor Situation and Standpoint]] and [[BK-011 Council Dialogue Mechanics - Question-Led Councils]].
 - Echoes the wisdom-pyramid levels in [[BK-015 Wisdom Pyramid - Levels and Their Competency Questions]].
 
 ## Summary
@@ -53,5 +53,5 @@ created: 2026-12-01
 
 ## Related
 - [[structured-inquiry-book-notes]]
-- [[Harm-Opportunity Tension and Weighing]]
+- [[HO-007.o Harm-Opportunity Tension and Weighing]]
 - [[BK-011 Council Dialogue Mechanics - Question-Led Councils]]

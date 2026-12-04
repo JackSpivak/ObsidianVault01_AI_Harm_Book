@@ -70,8 +70,8 @@ kind_status: confirmed
 - > [!todo] needs author review: How should the ontology formally model the bridge between individual tissue harm and community-level school bus driver shortages?
 
 ## Related
-- [[Test Case Corpus for Harm Detection]]
-- [[Cascading and Secondary Harms]]
+- [[ME-008 Test Case Corpus for Harm Detection]]
+- [[HO-007.c Cascading and Secondary Harms]]
 
 ## Confirmation
 - **Kind:** book

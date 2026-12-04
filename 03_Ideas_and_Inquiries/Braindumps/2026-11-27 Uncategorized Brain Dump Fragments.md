@@ -18,7 +18,7 @@ This is not a complete line-by-line audit of the brain dump. The fragments below
 ### 1. Categorizing harmfulness
 > "Categorizing harmfulness can help to enable identification, identifiability, and requires or enables it to be both learnable and teachable"
 - **Place in dump:** between the actor list and the optimist/pessimist paragraph.
-- **Possible home:** [[Diagnostic Model of Harm Assessment]] or [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]] (teachable instances).
+- **Possible home:** [[ME-003 Diagnostic Model of Harm Assessment]] or [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]] (teachable instances).
 
 ### 2. Context and what we carry
 > "Only has the context that we provide. That's a subset of what we carry and need"
@@ -38,7 +38,7 @@ This is not a complete line-by-line audit of the brain dump. The fragments below
 ### 5. Optimist and pessimist
 > "Maybe this is an optimist / pessimist perspective rather than a discipline perspective. But if there's an opportunity in every harm and a harm in every opportunity how do we discern what to do or what not to do"
 - **Place in dump:** the tension paragraph.
-- **Possible home:** [[Harm-Opportunity Tension and Weighing]] (paraphrased there; verbatim wording should be added).
+- **Possible home:** [[HO-007.o Harm-Opportunity Tension and Weighing]] (paraphrased there; verbatim wording should be added).
 
 ### 6. Psychological harms heading
 > "Psychological harms"
