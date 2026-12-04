@@ -8,6 +8,8 @@ territory: new
 tags: []
 aliases: []
 created: 2026-12-04 10:09 am
+kind: provisional
+kind_status: provisional
 ---
 
 # Perspective Refines Perspective
@@ -22,9 +24,10 @@ created: 2026-12-04 10:09 am
 -
 
 ## Summary
--create prompt for an expert council that invites debate and pushback and exploration of gaps and propose specific improvements with consensus deliverable as a new pers
+-create prompt for an expert council that invites debate and pushback and exploration of gaps and propose specific improvements with consensus deliverable as a new improved more insightful and comprehensive and capable perspective that retains the same form as the original so it can be directly used in a version upgrade of the expert council skill.
 ## Original wording
-> ""
+> "create prompt for an expert council that invites debate and pushback and exploration of gaps and propose specific improvements with consensus deliverable as a new improved more insightful and comprehensive and capable perspective that retains the same form as the original so it can be directly used in a version upgrade of the expert council skill."
+> 
 - **Attribution:** Author | Claude: <model, version>
 - **Source:** <session, conversation or braindump, with date> — [[<vault note holding it>]]
 - **External references:**
