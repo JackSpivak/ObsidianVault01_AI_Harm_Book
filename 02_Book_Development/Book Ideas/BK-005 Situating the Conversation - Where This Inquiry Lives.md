@@ -25,7 +25,7 @@ created: 2026-11-27
 - Keep a list of situations that people deny. These are the places where the inquiry is most likely to be blind.
 
 ## Conceptual territory
-- Connects to [[HO-007.e Circumstance, Situation, Description and Networks]] (situation as a subset of circumstances) and to [[ME-005 Ignorance, Blind Spots and the Naive Perspective]].
+- Connects to [[HO-011 Circumstance, Situation, Description and Networks]] (situation as a subset of circumstances) and to [[ME-005 Ignorance, Blind Spots and the Naive Perspective]].
 
 ## Summary
 - Every conversation has a situation: its participants, its tools, its time and its stakes. The book must state its own.
@@ -51,7 +51,7 @@ created: 2026-11-27
 - Can the book's own situation be stated without ending up as one more frame?
 
 ## Related
-- [[HO-007.e Circumstance, Situation, Description and Networks]]
+- [[HO-011 Circumstance, Situation, Description and Networks]]
 - [[ME-005 Ignorance, Blind Spots and the Naive Perspective]]
 - [[BK-006 Communication Ladder - Elevator Pitch, Crowdfunding Pitch and Wisdom Pyramid]]
 - [[BK-004 Stakes of the Inquiry]]

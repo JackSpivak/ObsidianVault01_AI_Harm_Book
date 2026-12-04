@@ -2,25 +2,26 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.c
+bookmark: HO-009
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Cascading and Secondary Harms
-canonical_id: ho-007-c-cascading-and-secondary-harms
+canonical_id: ho-009-cascading-and-secondary-harms
 territory: revisited
 revisits: "[[HO-I.b Effect and Cascades]]"
 tags:
   - ontology/cascade
   - ontology/secondary-harm
 aliases:
+  - HO-007.c
   - Follow-on harms
   - Secondary harms
   - Cascading and Secondary Harms
 created: 2026-11-27
 ---
 
-# HO-007.c Cascading and Secondary Harms
+# HO-009 Cascading and Secondary Harms
 ## Why this is distinct
 - It revisits the cascade concept in [[HO-I.b Effect and Cascades]] and asks for an explicit class of follow-on harms: harms that arise from an earlier harm, rather than directly from the act.
 
@@ -34,7 +35,7 @@ created: 2026-11-27
 ## Summary
 - Harms can cascade: a lost job leads to missed rent, eviction, and then ill health.
 - A follow-on harm may be more serious than the primary harm, and may appear long after it.
-- The ontology must say where a cascade ends, which depends on horizon and on participation ([[HO-007.w Participation Threshold and Distance from Harm]]).
+- The ontology must say where a cascade ends, which depends on horizon and on participation ([[HO-029 Participation Threshold and Distance from Harm]]).
 
 ## Original wording
 > "Also need the concept of secondary or cascading or follow on harms"
@@ -57,7 +58,7 @@ created: 2026-11-27
 ## Related
 - [[HO-I.b Effect and Cascades]]
 - [[HO-006 Causal Chain - an Assessed Selection with a Horizon]]
-- [[HO-007.r Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
+- [[HO-024 Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
 - [[BK-024 Scale Shift Twist - Institutions Versus a Coordinated AI Whole]]
 
 ## Confirmation

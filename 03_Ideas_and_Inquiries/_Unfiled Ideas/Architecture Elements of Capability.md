@@ -32,10 +32,10 @@ An architecture is defined by the function it is meant to accomplish. The elemen
 ## Original wording
 > "What would the elements of an architecture be if an architecture is intended to accomplish a function? There would be elements of capability that contribute to the accomplishment of that function"
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 
 ## Related
-- [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]]
+- [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[CC-002 OODA Loop with Goal Repository and Comparator]]
 
 

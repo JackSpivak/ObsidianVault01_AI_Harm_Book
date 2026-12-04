@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.o
+bookmark: HO-021
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Harm-Opportunity Tension and Weighing
-canonical_id: ho-007-o-harm-opportunity-tension-and-weighing
+canonical_id: ho-021-harm-opportunity-tension-and-weighing
 territory: new
 tags:
   - ontology/weighing
   - perspective/optimism
 aliases:
+  - HO-007.o
   - Every harm is an opportunity
   - Weighing benefits against harms
   - Harm-Opportunity Tension and Weighing
 created: 2026-11-27
 ---
 
-# HO-007.o Harm-Opportunity Tension and Weighing
+# HO-021 Harm-Opportunity Tension and Weighing
 ## Why this is distinct
 - It names the oscillation between seeing everything as a problem and seeing everything as an opportunity, and proposes weighing harms and benefits against values to decide what to mitigate. It also raises the case where a severe harm to one person is minor at societal scale, unless that person was giving a major benefit.
 
@@ -29,14 +30,14 @@ created: 2026-11-27
 - Account for scale asymmetry: harm to one person may be large for them and small for society, unless that person's loss removes a major benefit from society.
 
 ## Conceptual territory
-- Depends on [[HO-007.k Harm as Setback to What Is Valued - Perspective Value Articulation]] for the value side.
+- Depends on [[HO-017 Harm as Setback to What Is Valued - Perspective Value Articulation]] for the value side.
 - Links to the benefit side in [[Advantages of a Harm Ontology vs Strict LLM Training]] and the benefit mirror in [[Interdisciplinary_Harm_Ontology_Compendium v2a]].
 
 ## Summary
 - If every harm is an opportunity and every opportunity a harm, the author asks how to decide what to do. The proposed answer is to weigh both against values.
 - Intensity matters. A small benefit and a large harm can still be compared once both are measured against the same values.
 - Scale matters too. A severe harm to an individual may be minor for society, unless that individual was providing a major benefit whose loss is large.
-- The optimism-pessimism split may be a perspective, not a discipline, and should be treated as an assessor trait ([[HO-007.a Assessor Situation and Standpoint]]).
+- The optimism-pessimism split may be a perspective, not a discipline, and should be treated as an assessor trait ([[HO-007 Assessor Situation and Standpoint]]).
 
 ## Original wording
 > "if there's an opportunity in every harm and a harm in every opportunity how do we discern what to do or what not to do at some point maybe we need to weigh both the arms and the benefits against our values ... sometimes the benefits have an intensity or strength that are low and the harm seven intensity or strength that's high ... a very high harm to an individual maybe a minor harm at the societal level unless that individual was providing A major benefit to the society"
@@ -57,8 +58,8 @@ created: 2026-11-27
 - Who holds the weighing authority, and does it sit with a council or an AI?
 
 ## Related
-- [[HO-007.k Harm as Setback to What Is Valued - Perspective Value Articulation]]
-- [[HO-007.a Assessor Situation and Standpoint]]
+- [[HO-017 Harm as Setback to What Is Valued - Perspective Value Articulation]]
+- [[HO-007 Assessor Situation and Standpoint]]
 - [[Advantages of a Harm Ontology vs Strict LLM Training]]
 - [[BK-009 Urgency, Priorities and Who Cares]]
 

@@ -1,7 +1,7 @@
 ---
 fileClass: Idea
 type: idea
-status: stub
+status: seed
 bookmark: BK-000
 canonical_id: bk-000-book-development-root
 territory: new

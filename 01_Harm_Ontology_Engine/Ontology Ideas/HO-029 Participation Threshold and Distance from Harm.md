@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.w
+bookmark: HO-029
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Participation Threshold and Distance from Harm
-canonical_id: ho-007-w-participation-threshold-and-distance-from-harm
+canonical_id: ho-029-participation-threshold-and-distance-from-harm
 territory: new
 tags:
   - ontology/participation
   - network/distance
 aliases:
+  - HO-007.w
   - How close must an agent be to count
   - Perceptive and effective distance
   - Participation Threshold and Distance from Harm
 created: 2026-11-27
 ---
 
-# HO-007.w Participation Threshold and Distance from Harm
+# HO-029 Participation Threshold and Distance from Harm
 ## Why this is distinct
 - It asks how close an agent must be to a harm, along some axis or dimension, to count as a participant. The author calls this "a really critical decision". No existing card sets a threshold for participation.
 
@@ -29,7 +30,7 @@ created: 2026-11-27
 - Decide a threshold rule for participation and test it on edge cases.
 
 ## Conceptual territory
-- Builds on [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]] and [[HO-I.a Factor and CausalRole]]. It adds distance and horizon as dimensions of participation.
+- Builds on [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation]] and [[HO-I.a Factor and CausalRole]]. It adds distance and horizon as dimensions of participation.
 - Uses network measures (centrality, density, small-world structure) as candidate metrics.
 
 ## Summary
@@ -56,9 +57,9 @@ created: 2026-11-27
 - How does a network centrality score translate into responsibility?
 
 ## Related
-- [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]]
+- [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[HO-I.a Factor and CausalRole]]
-- [[HO-007.a Assessor Situation and Standpoint]]
+- [[HO-007 Assessor Situation and Standpoint]]
 - [[Actor Typology - Who Can Be Harmed and Who Can Harm]]
 
 ## Confirmation

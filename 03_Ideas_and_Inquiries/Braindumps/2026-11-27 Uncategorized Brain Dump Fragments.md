@@ -38,7 +38,7 @@ This is not a complete line-by-line audit of the brain dump. The fragments below
 ### 5. Optimist and pessimist
 > "Maybe this is an optimist / pessimist perspective rather than a discipline perspective. But if there's an opportunity in every harm and a harm in every opportunity how do we discern what to do or what not to do"
 - **Place in dump:** the tension paragraph.
-- **Possible home:** [[HO-007.o Harm-Opportunity Tension and Weighing]] (paraphrased there; verbatim wording should be added).
+- **Possible home:** [[HO-021 Harm-Opportunity Tension and Weighing]] (paraphrased there; verbatim wording should be added).
 
 ### 6. Psychological harms heading
 > "Psychological harms"

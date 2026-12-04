@@ -71,7 +71,7 @@ kind_status: confirmed
 
 ## Related
 - [[ME-008 Test Case Corpus for Harm Detection]]
-- [[HO-007.c Cascading and Secondary Harms]]
+- [[HO-009 Cascading and Secondary Harms]]
 
 ## Confirmation
 - **Kind:** book

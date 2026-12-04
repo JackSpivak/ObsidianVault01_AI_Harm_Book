@@ -86,7 +86,7 @@ The trigger sentence itself:
 ## Related
 
 - [[ME-002 Council Persona Profile - Five Dimensions]] - the companion idea: how each selected member is then described.
-- [[HO-007.f Classical Philosophy Harm Taxonomy]] - the council whose composition this rule produced.
+- [[HO-012 Classical Philosophy Harm Taxonomy]] - the council whose composition this rule produced.
 
 ## Confirmation
 

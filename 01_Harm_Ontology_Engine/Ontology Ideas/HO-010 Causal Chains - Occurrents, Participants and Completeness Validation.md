@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.d
+bookmark: HO-010
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Causal Chains - Occurrents, Participants and Completeness Validation
-canonical_id: ho-007-d-causal-chains-occurrents-participants-and-completeness-validation
+canonical_id: ho-010-causal-chains-occurrents-participants-and-completeness-validation
 territory: new
 tags: [ontology/harm, causal-chain, dul, shacl, participants]
 aliases: [Causal Chain Schema, Participants and Agents]
@@ -15,7 +15,7 @@ aliases: [Causal Chain Schema, Participants and Agents]
 created: 2026-11-23
 ---
 
-# HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation
+# HO-010 Causal Chains - Occurrents, Participants and Completeness Validation
 ## Why this is distinct
 It models a causal chain as an occurrent structure linked by object properties, and keeps the judgment of completeness in a separate constraint layer. It also separates agents from participants, so storms and witness error fit in the same schema.
 
@@ -55,7 +55,7 @@ Occurrents and participants (DOLCE+DnS Ultralite); agency versus causal origin; 
 
 > "What are all of the ways in which the harm Cascade unfolds the causal chain at each step in the causal chain we identify harmfulness at each step in the unfolding of harm we identify harm so at some point harmfulness transitions into actual harm there are all of the conditions found in law for example is somebody capable of the crime did they have motive did they have a method did they have a device what contributes to capability? Did they have the intent when things come together in the right way that transition happens."
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** DOLCE+DnS Ultralite (DUL), the upper ontology used as the basis for the schema. Its classes and properties were not verified against the published file during this session. Event-Model-F was mentioned in search results as a DUL-based event model, not checked.
 
 ## Real-world examples
@@ -71,7 +71,7 @@ It gives the book a precise way to show that harm can arise without a villain, a
 
 ## Related
 - [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]] (S41)
-- [[HO-007.s Modular Schema over a Shared Instance Graph]]
+- [[HO-025 Modular Schema over a Shared Instance Graph]]
 - [[Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains]]
 
 ## Confirmation

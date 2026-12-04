@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.x
+bookmark: HO-030
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Scale Vocabulary
-canonical_id: ho-007-x-scale-vocabulary
+canonical_id: ho-030-scale-vocabulary
 territory: new
 tags: [vocabulary, scale]
 aliases: []
@@ -15,7 +15,7 @@ aliases: []
 created: 2026-12-01
 ---
 
-# HO-007.x Scale Vocabulary
+# HO-030 Scale Vocabulary
 ## Why this is distinct
 - It asks for a shared vocabulary for the scale of harm.
 
@@ -23,7 +23,7 @@ created: 2026-12-01
 - Collect the words used for scale (for example, negligible, severe, catastrophic) and map them to the ontology's magnitude classes.
 
 ## Conceptual territory
-- Relates to the magnitude class in the Compendium and to [[HO-007.o Harm-Opportunity Tension and Weighing]].
+- Relates to the magnitude class in the Compendium and to [[HO-021 Harm-Opportunity Tension and Weighing]].
 
 ## Summary
 - Scale needs its own words so that magnitude and reach can be compared.
@@ -31,7 +31,7 @@ created: 2026-12-01
 ## Original wording
 > "There is also a vocabulary and collection of words and synonyms that describe the scale"
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 
 ## Real-world examples
 - Insurance and legal damage bands.
@@ -43,8 +43,8 @@ created: 2026-12-01
 - Is scale one dimension or several (magnitude, reach, duration)?
 
 ## Related
-- [[HO-007.o Harm-Opportunity Tension and Weighing]]
-- [[HO-007.z Synonyms for Harm]]
+- [[HO-021 Harm-Opportunity Tension and Weighing]]
+- [[HO-032 Synonyms for Harm]]
 
 ## Confirmation
 

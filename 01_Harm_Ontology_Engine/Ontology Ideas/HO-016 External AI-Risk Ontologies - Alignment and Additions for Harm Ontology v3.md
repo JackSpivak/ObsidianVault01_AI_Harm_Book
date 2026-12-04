@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.j
+bookmark: HO-016
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: External AI-Risk Ontologies - Alignment and Additions for Harm Ontology v3
-canonical_id: ho-007-j-external-ai-risk-ontologies-alignment-and-additions-for-harm-ontology-v3
+canonical_id: ho-016-external-ai-risk-ontologies-alignment-and-additions-for-harm-ontology-v3
 territory: new
 tags: []
 aliases: [AIRO Alignment, External Ontologies Landscape, AIRO vs Harm Ontology]
@@ -15,7 +15,7 @@ aliases: [AIRO Alignment, External Ontologies Landscape, AIRO vs Harm Ontology]
 created: 2026-11-16
 ---
 
-# HO-007.j External AI-Risk Ontologies - Alignment and Additions for Harm Ontology v3
+# HO-016 External AI-Risk Ontologies - Alignment and Additions for Harm Ontology v3
 > [!todo] Feeds the migration plan
 > Phase 2 crosswalk and the AIRO/VAIR to-do in [[Harm Ontology Migration Plan#Open to-dos]]. The comparison so far rests on search summaries, not on loading the files.
 
@@ -46,7 +46,7 @@ created: 2026-11-16
 
 ### Potential additions (what v3 offers that AIRO lacks)
 Likely, pending a real comparison of the files:
-1. **Theories of what harm is**: hedonic, interest-based, rights-based, flourishing/capabilities ([[HO-007.b Capability Approach - Sen and Nussbaum]]), Kantian, held as evaluative standards (HO-II.a).
+1. **Theories of what harm is**: hedonic, interest-based, rights-based, flourishing/capabilities ([[HO-008 Capability Approach - Sen and Nussbaum]]), Kantian, held as evaluative standards (HO-II.a).
 2. **Legal doctrine inside the model**: *injuria sine damno*, *damnum absque injuria*, tort vs crime, remedial duty-bearers, judgment as assessment (HO-II.c). LKIF-Core leaves tort as future work.
 3. **Fact separated from verdict**: no intrinsic harmfulness ([[HO-premise No Intrinsic Harmfulness]]); assessments from perspectives (HO-II.d) with horizons (HO-II.b); divergence as part of the record (HO-III.a). AIRO assumes consequences are negative.
 4. **AI-specific mechanisms**: habituation and captured assent (HO-001), causal assemblies (HO-003), criticality and leverage (HO-004), phenomenality (HO-I.c), near-zero-cost replication.

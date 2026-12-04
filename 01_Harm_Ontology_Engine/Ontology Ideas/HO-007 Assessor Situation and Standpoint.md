@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.a
+bookmark: HO-007
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Assessor Situation and Standpoint
-canonical_id: ho-007-a-assessor-situation-and-standpoint
+canonical_id: ho-007-assessor-situation-and-standpoint
 territory: new
 tags:
   - perspective/standpoint
   - ontology/assessment
 aliases:
+  - HO-007.a
   - Who is assessing matters
   - Situated harm
   - Assessor Situation and Standpoint
 created: 2026-11-27
 ---
 
-# HO-007.a Assessor Situation and Standpoint
+# HO-007 Assessor Situation and Standpoint
 ## Why this is distinct
 - Earlier cards say harm is assessed from a perspective, and the value card says perspectives must articulate values. This card adds the assessor's situation (material position, capacity, horizon) as a separate factor that shapes what looks like harm.
 
@@ -28,7 +29,7 @@ created: 2026-11-27
 - Test the same event from assessors in very different positions.
 
 ## Conceptual territory
-- Extends [[HO-007.k Harm as Setback to What Is Valued - Perspective Value Articulation]] by adding standpoint as well as values.
+- Extends [[HO-017 Harm as Setback to What Is Valued - Perspective Value Articulation]] by adding standpoint as well as values.
 - Relates to [[ME-003 Diagnostic Model of Harm Assessment]], where the assessor is part of the diagnosis.
 
 ## Summary
@@ -55,9 +56,9 @@ created: 2026-11-27
 - Can a well-placed assessor ever make a fair assessment of harm to someone poorly placed?
 
 ## Related
-- [[HO-007.k Harm as Setback to What Is Valued - Perspective Value Articulation]]
+- [[HO-017 Harm as Setback to What Is Valued - Perspective Value Articulation]]
 - [[ME-003 Diagnostic Model of Harm Assessment]]
-- [[HO-007.w Participation Threshold and Distance from Harm]]
+- [[HO-029 Participation Threshold and Distance from Harm]]
 - [[ME-005 Ignorance, Blind Spots and the Naive Perspective]]
 
 ## Confirmation

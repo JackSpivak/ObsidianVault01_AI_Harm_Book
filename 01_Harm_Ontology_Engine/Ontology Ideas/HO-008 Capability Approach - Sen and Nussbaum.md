@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.b
+bookmark: HO-008
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Capability Approach - Sen and Nussbaum
-canonical_id: ho-007-b-capability-approach-sen-and-nussbaum
+canonical_id: ho-008-capability-approach-sen-and-nussbaum
 territory: revisited
 revisits: "[[Interdisciplinary_Harm_Ontology_Compendium v2a]]"
 tags: []
@@ -16,7 +16,7 @@ aliases: [Capability Approach, Capabilities Approach, Sen's capability approach]
 created: 2026-11-16
 ---
 
-# HO-007.b Capability Approach - Sen and Nussbaum
+# HO-008 Capability Approach - Sen and Nussbaum
 > [!todo] High priority
 > Resolve this against the [[Harm Ontology v3 - Draft Structure|v3 skeleton]] before content migration (Phase 3). Tracked in [[Harm Ontology Migration Plan#Open to-dos]].
 
@@ -27,7 +27,7 @@ created: 2026-11-16
 - Use it as an **evaluative standard** in the v3 model, where harm is judged from a perspective ([[HO-000 Harm as Perspective-Relative Assessment]]). In capability terms, harm means shrinking someone's capability set, not reducing their resources or their satisfaction.
 - **Conversion factors** look like a ready-made vocabulary for AffectedEntity-specific effect properties ([[HO-I.b Effect and Cascades]]): the same factor can affect two people differently.
 - Its rejection of welfarism, because preferences **adapt to deprivation**, fits closely with [[HO-001 Harm by Habituation and Captured Assent]]. A person trained into deference may report being satisfied while their capabilities have shrunk.
-- Sen left the list of capabilities open and Nussbaum fixed one. That echoes [[HO-007.v Open Harm Categories - Harm Beyond Human Experience]]: an open list leaves room for capabilities, and harms, that nobody has named yet.
+- Sen left the list of capabilities open and Nussbaum fixed one. That echoes [[HO-028 Open Harm Categories - Harm Beyond Human Experience]]: an open list leaves room for capabilities, and harms, that nobody has named yet.
 
 ## Conceptual territory
 - Revisited. The Capabilities Approach already appears in [[Interdisciplinary_Harm_Ontology_Compendium v2a]] (historyNote: "Amartya Sen & Martha Nussbaum formalized the Capabilities Approach"). This note works it out as a perspective/standard rather than a sibling category.
@@ -89,7 +89,7 @@ created: 2026-11-16
 - [[Interdisciplinary_Harm_Ontology_Compendium v2a]]
 - [[HO-000 Harm as Perspective-Relative Assessment]]
 - [[HO-001 Harm by Habituation and Captured Assent]]
-- [[HO-007.v Open Harm Categories - Harm Beyond Human Experience]]
+- [[HO-028 Open Harm Categories - Harm Beyond Human Experience]]
 
 
 # From Google Search

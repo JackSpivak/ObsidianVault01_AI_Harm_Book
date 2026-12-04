@@ -31,7 +31,7 @@ created: 2026-11-27
 
 ## Conceptual territory
 - FMEA is the basis of the "Council of FMEA failure mode and effect analysts" in [[BK-010 Council Roster Expansion]].
-- Five-whys links to [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]].
+- Five-whys links to [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation]].
 
 ## Summary
 - Vision: the long-run state the inquiry hopes to bring about.
@@ -55,12 +55,12 @@ created: 2026-11-27
 
 ## Open questions
 - Does five-whys stop too early on harms with many interacting causes?
-- How are FMEA severity scores set for harms that the ontology cannot yet name (see [[HO-007.v Open Harm Categories - Harm Beyond Human Experience]])?
+- How are FMEA severity scores set for harms that the ontology cannot yet name (see [[HO-028 Open Harm Categories - Harm Beyond Human Experience]])?
 - Which of the three is the book's default?
 
 ## Related
 - [[BK-023 Regulatory Exemplars - Nuclear and Aviation]]
-- [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]]
+- [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[BK-010 Council Roster Expansion]]
 - [[ME-003 Diagnostic Model of Harm Assessment]]
 

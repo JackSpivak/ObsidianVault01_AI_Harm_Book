@@ -2,23 +2,24 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.u
+bookmark: HO-027
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Object Properties and Annotation Properties
-canonical_id: ho-007-u-object-properties-and-annotation-properties
+canonical_id: ho-027-object-properties-and-annotation-properties
 territory: new
 tags:
   - ontology/modelling
   - ontology/properties
 aliases:
+  - HO-007.u
   - Object vs annotation properties
   - Object Properties and Annotation Properties
 created: 2026-11-27
 ---
 
-# HO-007.u Object Properties and Annotation Properties
+# HO-027 Object Properties and Annotation Properties
 ## Why this is distinct
 - It is a modelling decision. Object properties link one thing to another (a harm has a victim), while annotation properties attach information that does not affect the logic (a note about certainty or source). The author wants this split made explicit in the harm ontology.
 
@@ -52,8 +53,8 @@ created: 2026-11-27
 
 ## Related
 - [[Harm Ontology - Explanations from 2026-11-19 (Agents and Instance Properties)]]
-- [[HO-007.r Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
-- [[HO-007.s Modular Schema over a Shared Instance Graph]]
+- [[HO-024 Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
+- [[HO-025 Modular Schema over a Shared Instance Graph]]
 
 ## Confirmation
 

@@ -29,7 +29,7 @@ created: 2026-11-27
 - Run each source through the ontology and log what it detects, what it misses, and what it classifies wrongly.
 
 ## Conceptual territory
-- Complements [[HO-002 Ontology Stress-Test Suite]] and [[HO-007.h Dreams and Mischief - Boundary Tests of Harm]].
+- Complements [[HO-002 Ontology Stress-Test Suite]] and [[HO-014 Dreams and Mischief - Boundary Tests of Harm]].
 - Uses the same procedure as [[ME-003 Diagnostic Model of Harm Assessment]].
 
 ## Summary
@@ -45,7 +45,7 @@ created: 2026-11-27
 - **Source:** Obsidian Copilot chat, 2026-11-27, the author's brainstorm dump.
 > "Could the transcripts from Amy Goodman's national public radio show democracy now be perfect test cases?"
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** Dodd-Frank Act (2010), as cited in [[Interdisciplinary_Harm_Ontology_Compendium v2a]] for the benefit side. Lyric and literary sources are not yet checked or quoted; the rights and exact text of each would need confirming before use in the book.
 
 ## Real-world examples
@@ -62,7 +62,7 @@ created: 2026-11-27
 
 ## Related
 - [[HO-002 Ontology Stress-Test Suite]]
-- [[HO-007.h Dreams and Mischief - Boundary Tests of Harm]]
+- [[HO-014 Dreams and Mischief - Boundary Tests of Harm]]
 - [[ME-003 Diagnostic Model of Harm Assessment]]
 - [[ME-004 Embodied Experience Councils for Uncanny Detection]]
 

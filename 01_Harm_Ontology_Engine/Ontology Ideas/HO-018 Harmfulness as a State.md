@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.l
+bookmark: HO-018
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Harmfulness as a State
-canonical_id: ho-007-l-harmfulness-as-a-state
+canonical_id: ho-018-harmfulness-as-a-state
 territory: new
 tags: [ontology/harm, harmfulness, state]
 aliases: [State-dependent harm, Binary weapons]
@@ -15,7 +15,7 @@ aliases: [State-dependent harm, Binary weapons]
 created: 2026-12-01
 ---
 
-# HO-007.l Harmfulness as a State
+# HO-018 Harmfulness as a State
 ## Why this is distinct
 - It says some things are harmless alone and harmful only in a particular state or combination. Harmfulness is not always a property of a single part.
 
@@ -23,7 +23,7 @@ created: 2026-12-01
 - Model a harmful state as a condition that holds only when parts meet under specified conditions.
 
 ## Conceptual territory
-- Relates to [[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class]] and to the causal assembly in [[HO-003 Causal Assembly - the Perfect Storm]].
+- Relates to [[HO-020 Harmfulness Is an Assessment - Storm, Gun and Reified Class]] and to the causal assembly in [[HO-003 Causal Assembly - the Perfect Storm]].
 
 ## Summary
 - Two harmless parts can be harmful together under the right conditions, as with binary and chemical weapons.
@@ -31,7 +31,7 @@ created: 2026-12-01
 ## Original wording
 > "harmful depending on the state harmful States great example would be in military weaponry there are binary weapons example or chemical weapons possibly biological weapons where two parts of a weapon that are absolutely harmless in their independent state when brought together in a certain way under the right conditions create a harmful substance or a harmful actual effect"
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** none checked. Binary weapons need a source before use in the book.
 
 ## Real-world examples
@@ -45,8 +45,8 @@ created: 2026-12-01
 
 ## Related
 - [[HO-003 Causal Assembly - the Perfect Storm]]
-- [[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class]]
-- [[HO-007.m Harmfulness as Dispositional Capacity and DUL Mapping|Harmfulness as Dispositional Capacity]]
+- [[HO-020 Harmfulness Is an Assessment - Storm, Gun and Reified Class]]
+- [[HO-019 Harmfulness as Dispositional Capacity and DUL Mapping|Harmfulness as Dispositional Capacity]]
 
 ## Confirmation
 

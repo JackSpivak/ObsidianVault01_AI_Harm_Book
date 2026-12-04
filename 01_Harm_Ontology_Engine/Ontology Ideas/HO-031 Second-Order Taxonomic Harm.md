@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.y
+bookmark: HO-031
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Second-Order Taxonomic Harm
-canonical_id: ho-007-y-second-order-taxonomic-harm
+canonical_id: ho-031-second-order-taxonomic-harm
 territory: new
 tags:
   - ontology/second-order
   - method/taxonomy
 aliases:
+  - HO-007.y
   - Second-Order Classification Harm
   - Iatrogenic taxonomy harm
   - Second-Order Taxonomic Harm
 created: 2026-12-03
 ---
 
-# HO-007.y Second-Order Taxonomic Harm
+# HO-031 Second-Order Taxonomic Harm
 ## Why this is distinct
 
 - It makes the act of classifying itself a candidate harm, not a neutral instrument. A taxonomy of harm that omits it is exposed to its own subject matter.
@@ -78,13 +79,13 @@ Harm ontology and taxonomy design; iatrogenic effects of measurement and classif
 - Is this one harm or a family? The source names at least three distinct mechanisms under one label: rigid categories that misdescribe variation, categories deliberately weaponised against people, and enforcement that is disproportionate to the category. These have different victims and different remedies.
 - If the class is mandatory in every taxonomy, what audits it? A meta-class that must appear in every list is itself a rule about lists, and the source's own warning - that over-enforcement of definitions is how tyrants are born - applies to it.
 - Does the harm require an enforcer, or does the label alone suffice? "Weaponized to police" implies an agent; "iatrogenic" implies a side effect with no agent. The source uses both without choosing.
-- What distinguishes this from [[HO-007.c Cascading and Secondary Harms]]? That note treats second-order harm as downstream causation; this one treats it as harm from the classification act. The shared word hides two different structures.
+- What distinguishes this from [[HO-009 Cascading and Secondary Harms]]? That note treats second-order harm as downstream causation; this one treats it as harm from the classification act. The shared word hides two different structures.
 - Where does it sit relative to [[BK-026 The Self-Revising Harm Ontology]]? One says the taxonomy must be able to indict itself; the other says the ontology must be able to revise itself. They may be the same requirement stated at different levels.
 
 ## Related
 
-- [[HO-007.f Classical Philosophy Harm Taxonomy]] - the taxonomy this class both belongs to and audits.
-- [[HO-007.c Cascading and Secondary Harms]] - adjacent concept, different sense of "second-order".
+- [[HO-012 Classical Philosophy Harm Taxonomy]] - the taxonomy this class both belongs to and audits.
+- [[HO-009 Cascading and Secondary Harms]] - adjacent concept, different sense of "second-order".
 - [[BK-026 The Self-Revising Harm Ontology]] - the governance counterpart to this critique.
 
 ## Confirmation

@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.f
+bookmark: HO-012
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Classical Philosophy Harm Taxonomy
-canonical_id: ho-007-f-classical-philosophy-harm-taxonomy
+canonical_id: ho-012-classical-philosophy-harm-taxonomy
 territory: new
 tags:
   - ontology/harm
   - perspective/classical
 aliases:
+  - HO-007.f
   - Classical Harm Taxonomy
   - Eight-Domain Harm Taxonomy
   - Classical Philosophy Harm Taxonomy
 created: 2026-12-03
 ---
 
-# HO-007.f Classical Philosophy Harm Taxonomy
+# HO-012 Classical Philosophy Harm Taxonomy
 ## Why this is distinct
 
 - It is a complete harm taxonomy built from classical Greek, Roman and Chinese philosophy, with every harm tagged to the school that diagnoses it. The tag layer is what the vault's own ontology lacks: not "a classical view of harm" but eight named traditions each claiming specific harms.
@@ -284,7 +285,7 @@ Four of the dropped harms have no counterpart anywhere in the 48 - Perversion of
 
 ## Related
 
-- [[HO-007.y Second-Order Taxonomic Harm]] - the one harm carried unchanged through all three taxonomy layers.
+- [[HO-031 Second-Order Taxonomic Harm]] - the one harm carried unchanged through all three taxonomy layers.
 - [[Classical Philosophy scope (legacy run, pre-revision)]] - the vault's existing Classical perspective material.
 - [[BK-026 The Self-Revising Harm Ontology]] - the governance problem this taxonomy illustrates.
 

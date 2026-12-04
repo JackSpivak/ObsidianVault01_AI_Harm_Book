@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.m
+bookmark: HO-019
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Harmfulness as Dispositional Capacity and DUL Mapping
-canonical_id: ho-007-m-harmfulness-as-dispositional-capacity-and-dul-mapping
+canonical_id: ho-019-harmfulness-as-dispositional-capacity-and-dul-mapping
 territory: ontology
 tags:
   - harm-ontology
@@ -15,12 +15,13 @@ tags:
   - harmfulness
   - disposition
 aliases:
+  - HO-007.m
   - "Harmfulness as Dispositional Capacity"
   - Harmfulness as Dispositional Capacity and DUL Mapping
 created: 2026-12-02
 ---
 
-# HO-007.m Harmfulness as Dispositional Capacity and DUL Mapping
+# HO-019 Harmfulness as Dispositional Capacity and DUL Mapping
 ## Why this is distinct
 - It defines harmfulness not as an actualized event or outcome, but as a dispositional property—specifically, the capacity for potential future harm—mapped across DOLCE UltraLite (DUL) upper-level categories.
 
@@ -29,7 +30,7 @@ created: 2026-12-02
 - Formulate searchlight identification cues for detecting latent harmfulness before harm actualizes.
 
 ## Conceptual territory
-- Relates to [[HO-premise No Intrinsic Harmfulness]], [[HO-007.i Entities of Harmfulness and Carefulness]], and [[HO-007.q Intervention Stages]].
+- Relates to [[HO-premise No Intrinsic Harmfulness]], [[HO-015 Entities of Harmfulness and Carefulness]], and [[HO-023 Intervention Stages]].
 
 ## Summary
 - Harmfulness is the condition of possessing the capacity for potential future harm. While actual harm is a setback to what is valued, harmfulness is the disposition or propensity inherent in entities, objects, situations, or processes to produce such outcomes under trigger conditions.
@@ -37,7 +38,7 @@ created: 2026-12-02
 ## Original wording
 > "Need to explore the notion of harmfulness. In particular what entities were possibly entity types in dulce ultralight might be required to represent the notion of harmfulness... Is harmfulness as simple possibly as the condition of having the capacity for potential future harm?"
 - **Attribution:** Author | Claude: gemini-3.5-flash-lite
-- **Source:** [[08_Resources/Braindumps/2026-12-02 Exploring Harmfulness and DUL Entities|Braindump 2026-12-02]]
+- **Source:** [[03_Ideas_and_Inquiries/Braindumps/2026-12-02 Exploring Harmfulness and DUL Entities|Braindump 2026-12-02]]
 - **External references:** DOLCE UltraLite (DUL) upper ontology.
 
 ## Real-world examples
@@ -51,9 +52,9 @@ created: 2026-12-02
 - How do we measure the probability threshold where a "capacity" crosses into an active "threat"?
 
 ## Related
-- [[HO-007.i Entities of Harmfulness and Carefulness]]
-- [[HO-007.g Competency Questions per Entity Kind]]
-- [[HO-007.q Intervention Stages]]
+- [[HO-015 Entities of Harmfulness and Carefulness]]
+- [[HO-013 Competency Questions per Entity Kind]]
+- [[HO-023 Intervention Stages]]
 
 ## Backlink to Original
 - braindump  [[2026-12-02 Exploring Harmfulness and DUL Entities]]

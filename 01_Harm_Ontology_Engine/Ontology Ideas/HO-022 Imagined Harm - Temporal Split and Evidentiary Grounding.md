@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.p
+bookmark: HO-022
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Imagined Harm - Temporal Split and Evidentiary Grounding
-canonical_id: ho-007-p-imagined-harm-temporal-split-and-evidentiary-grounding
+canonical_id: ho-022-imagined-harm-temporal-split-and-evidentiary-grounding
 territory: new
 tags: [ontology/harm, assessed-imagined-harm, evidence, grounding]
 aliases: [AssessedImaginedHarm, Imagined Harm Grounding]
@@ -15,7 +15,7 @@ aliases: [AssessedImaginedHarm, Imagined Harm Grounding]
 created: 2026-11-23
 ---
 
-# HO-007.p Imagined Harm - Temporal Split and Evidentiary Grounding
+# HO-022 Imagined Harm - Temporal Split and Evidentiary Grounding
 ## Why this is distinct
 Other harm vocabularies use one "assessed harm" class for both observed injury and forecasts. This note keeps the record of harm separate from projection, then asks what grounds a projection.
 

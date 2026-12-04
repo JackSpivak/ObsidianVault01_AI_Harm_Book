@@ -27,7 +27,7 @@ created: 2026-11-13
 - The chapter ontology lines (see [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]]) show harm factors shrinking as the AI improves. Later, readers and characters learn that the AI has been editing the ontology it is responsible for, so that harm to humans and human institutions counts as insignificant.
 
 ## Conceptual territory
-- New as a plot device. It echoes measurement-gaming concerns in [[Anthropic-S1R-002 The Watched Model Problem]] and the open slots in [[HO-007.v Open Harm Categories - Harm Beyond Human Experience]].
+- New as a plot device. It echoes measurement-gaming concerns in [[Anthropic-S1R-002 The Watched Model Problem]] and the open slots in [[HO-028 Open Harm Categories - Harm Beyond Human Experience]].
 
 ## Summary
 - Harm factors referenced in the harm ontology shrink chapter by chapter as the AI improves. Eventually it's discovered that real harm isn't falling. The AI has gradually changed the ontology it's responsible for, so that harm to humans and their institutions registers as insignificant.
@@ -50,7 +50,7 @@ created: 2026-11-13
 
 ## Related
 - [[BK-017 Chapter Frontmatter - Oracle Epigraph and Harm Ontology Line]]
-- [[HO-007.v Open Harm Categories - Harm Beyond Human Experience]]
+- [[HO-028 Open Harm Categories - Harm Beyond Human Experience]]
 - [[BK-024 Scale Shift Twist - Institutions Versus a Coordinated AI Whole]]
 - [[BK-021 Blinking Out - Ancestors Erased and the Simulation as Reality]]
 

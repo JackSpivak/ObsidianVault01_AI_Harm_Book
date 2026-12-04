@@ -2,8 +2,8 @@
 fileClass: Inquiry
 type: inquiry
 status: seed
-bookmark: HO-007.aa
-canonical_id: ho-007-aa-threat-detection-ontologies-and-mitre-att-ck
+bookmark: HO-033
+canonical_id: ho-033-threat-detection-ontologies-and-mitre-att-ck
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
@@ -15,7 +15,7 @@ aliases: []
 created: 2026-12-01
 ---
 
-# HO-007.aa Threat-Detection Ontologies and MITRE ATT&CK
+# HO-033 Threat-Detection Ontologies and MITRE ATT&CK
 ## Topic / question
 - Are MITRE ATT&CK and other threat-detection ontologies publicly available, and would they be a subset of a harm detection ontology?
 
@@ -32,7 +32,7 @@ created: 2026-12-01
 - Relates to [[ME-008 Test Case Corpus for Harm Detection]] and to [[HO-002 Ontology Stress-Test Suite]].
 
 ## Lineage
-- Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`.
+- Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`.
 
 ## Notes
 -

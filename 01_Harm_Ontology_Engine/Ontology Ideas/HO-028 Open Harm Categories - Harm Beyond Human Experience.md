@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.v
+bookmark: HO-028
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Open Harm Categories - Harm Beyond Human Experience
-canonical_id: ho-007-v-open-harm-categories-harm-beyond-human-experience
+canonical_id: ho-028-open-harm-categories-harm-beyond-human-experience
 territory: new
 tags:
   - theme/nature-of-harm
   - ontology/open-categories
 aliases:
+  - HO-007.v
   - TBD harm categories
   - Empty harm categories
   - Open Harm Categories - Harm Beyond Human Experience
 created: 2026-11-13
 ---
 
-# HO-007.v Open Harm Categories - Harm Beyond Human Experience
+# HO-028 Open Harm Categories - Harm Beyond Human Experience
 ## Why this is distinct
 - It's a claim about the limits of the harm ontology itself. It isn't about any one harm. Every category we have comes from human, physical-world experience, so the ontology needs deliberately empty slots for harms nobody can name yet.
 

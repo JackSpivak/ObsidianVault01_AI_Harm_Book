@@ -28,13 +28,13 @@ created: 2026-11-27
 - Ask which characteristics are necessary and which are sufficient for each class of assessment, and expect the answer to vary by type.
 
 ## Conceptual territory
-- Extends [[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class]] by adding a procedure, not only a claim that harm is assessed.
+- Extends [[HO-020 Harmfulness Is an Assessment - Storm, Gun and Reified Class]] by adding a procedure, not only a claim that harm is assessed.
 - Overlaps with [[HO-II.a Assessment and Evaluative Standard]] on the standard; this card is about the procedure.
 
 ## Summary
 - Harm assessment should follow a diagnostic process, as medicine does. The question is what characteristics are necessary and sufficient to conclude that harm is present, and this probably depends on the assessment type.
-- The assessor's situation (wealth, position, horizon) is part of the diagnosis and must be recorded, not treated as neutral. See [[HO-007.a Assessor Situation and Standpoint]].
-- Boundary cases such as dreams and mischief are the differential diagnoses that tell the procedure where its limits lie. See [[HO-007.h Dreams and Mischief - Boundary Tests of Harm]].
+- The assessor's situation (wealth, position, horizon) is part of the diagnosis and must be recorded, not treated as neutral. See [[HO-007 Assessor Situation and Standpoint]].
+- Boundary cases such as dreams and mischief are the differential diagnoses that tell the procedure where its limits lie. See [[HO-014 Dreams and Mischief - Boundary Tests of Harm]].
 
 ## Original wording
 > "Is there a diagnostic process associated with an assessment when trying to determine if there is harm. Model for this would be medicine. How is harm assessed? What characteristics are necessary and or sufficient for an assessment. Probably varies by type of assessment"
@@ -55,10 +55,10 @@ created: 2026-11-27
 - What counts as a "false positive" for harm, and who pays for it?
 
 ## Related
-- [[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class]]
+- [[HO-020 Harmfulness Is an Assessment - Storm, Gun and Reified Class]]
 - [[HO-II.a Assessment and Evaluative Standard]]
-- [[HO-007.h Dreams and Mischief - Boundary Tests of Harm]]
-- [[HO-007.a Assessor Situation and Standpoint]]
+- [[HO-014 Dreams and Mischief - Boundary Tests of Harm]]
+- [[HO-007 Assessor Situation and Standpoint]]
 - [[HO-002 Ontology Stress-Test Suite]]
 
 ## Confirmation

@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.t
+bookmark: HO-026
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services
-canonical_id: ho-007-t-non-reasoning-intelligence-forests-coral-reefs-and-ecosystem-services
+canonical_id: ho-026-non-reasoning-intelligence-forests-coral-reefs-and-ecosystem-services
 territory: new
 tags:
   - ecology/intelligence
   - ecology/ecosystem-services
 aliases:
+  - HO-007.t
   - Intelligence without reasoning
   - Questions a forest answers
   - Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services
 created: 2026-11-27
 ---
 
-# HO-007.t Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services
+# HO-026 Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services
 ## Why this is distinct
 - It asks whether something that does not reason can still be intelligent, using forests and coral reefs as cases. It also asks which questions can be answered without arguing about human intelligence at all, and what value a forest provides, using the discipline of ecosystem services.
 
@@ -30,7 +31,7 @@ created: 2026-11-27
 
 ## Conceptual territory
 - Relates to [[CC-001 Ecospiritualism]] and to the "Council of Ecology" and "Council that speaks for the trees" in [[BK-010 Council Roster Expansion]].
-- Links to the benefit side of the ontology in [[HO-007.o Harm-Opportunity Tension and Weighing]].
+- Links to the benefit side of the ontology in [[HO-021 Harm-Opportunity Tension and Weighing]].
 
 ## Summary
 - Is it possible for something that does not reason to be intelligent? A forest adapts, distributes resources and recovers from damage.
@@ -59,7 +60,7 @@ created: 2026-11-27
 ## Related
 - [[CC-001 Ecospiritualism]]
 - [[BK-010 Council Roster Expansion]]
-- [[HO-007.o Harm-Opportunity Tension and Weighing]]
+- [[HO-021 Harm-Opportunity Tension and Weighing]]
 - [[Actor Typology - Who Can Be Harmed and Who Can Harm]]
 
 ## Confirmation

@@ -33,12 +33,12 @@ A military loop of observe, orient, decide, act, repeated, needs a goal reposito
 ## Original wording
 > "If the functionality were described by the acronym UDA military in the fifties o o d a observe, orient, decide, act, repeat? Probably there needs to be a goal repository or a goal setting functionality. And a comparator to know if and when repeat is needed."
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** the OODA loop, John Boyd, US military, 1950s–60s. Not checked here.
 
 ## Related
 - [[Architecture Elements of Capability]]
-- [[HO-007.r Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
+- [[HO-024 Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary]]
 
 ## Confirmation
 

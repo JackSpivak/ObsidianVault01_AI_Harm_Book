@@ -51,34 +51,34 @@ Click the arrow beside an item to open or close its branch.
 	- [[HO-002.a Assessment-Everywhere Test Strategy|HO-002.a — Assessment-everywhere test strategy]] (also under HO-002): tests HO-005's pending items.
 - [[HO-006 Causal Chain - an Assessed Selection with a Horizon|HO-006 — Causal chain: an assessed selection with a horizon]] (**v4 proposed**, not decided): v3 has CausalRole "in one chain" but no Chain class. A thin Chain, bounded by a horizon (finite `maxHorizon`), with horizon part of the claim key. (also under HO-I.a)
 
-- **HO-007 - Ontology notes from the 2026-12-03 sweep** (batch branch, no page of its own): 27 notes confirmed out of the inbox by classify table [[CT-2026-12-03-1]]. Held as one branch so the batch stays visible; re-place into the tiers above as each is reviewed.
-	- [[HO-007.a Assessor Situation and Standpoint|HO-007.a - Assessor situation and standpoint]]: harm looks different from a billionaire's position and a destitute one, and values alone do not explain the gap.
-	- [[HO-007.b Capability Approach - Sen and Nussbaum|HO-007.b - Capability approach]]: Sen and Nussbaum judge well-being by what people can do and be, not by income or reported happiness.
-	- [[HO-007.c Cascading and Secondary Harms|HO-007.c - Cascading and secondary harms]]: a lost job leads to missed rent, eviction and ill health; the ontology must say where a cascade ends.
-	- [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation|HO-007.d - Causal chains]]: a chain is a structure whose members are linked by object properties; completeness is a separate, SHACL-layered judgment.
-	- [[HO-007.e Circumstance, Situation, Description and Networks|HO-007.e - Circumstance and situation]]: a circumstance is a collection of events; a situation is the subset of circumstances that satisfies some description.
-	- [[HO-007.f Classical Philosophy Harm Taxonomy|HO-007.f - Classical philosophy taxonomy]]: 20 harms from four schools, four per council member, under four super-classes.
-	- [[HO-007.g Competency Questions per Entity Kind|HO-007.g - Competency questions per entity kind]]: each kind of entity may be harmful for different reasons, which one shared question set would hide.
-	- [[HO-007.h Dreams and Mischief - Boundary Tests of Harm|HO-007.h - Dreams and mischief]]: boundary tests asking whether a dream can harm, and whether the ontology holds harm carried by experience alone.
-	- [[HO-007.i Entities of Harmfulness and Carefulness|HO-007.i - Entities of harmfulness]]: what are all the entities involved in harmfulness, and all those involved in carefulness.
-	- [[HO-007.j External AI-Risk Ontologies - Alignment and Additions for Harm Ontology v3|HO-007.j - External AI-risk ontologies]]: the AIRO-family work models risk management, not harm the way this project does; what to borrow and what to add.
-	- [[HO-007.k Harm as Setback to What Is Valued - Perspective Value Articulation|HO-007.k - Harm as setback]]: harm is a setback to something valued, so it looks different from each perspective's values.
-	- [[HO-007.l Harmfulness as a State|HO-007.l - Harmfulness as a state]]: two harmless parts can be harmful together under the right conditions, as with binary and chemical weapons.
-	- [[HO-007.m Harmfulness as Dispositional Capacity and DUL Mapping|HO-007.m - Dispositional capacity]]: harmfulness is the disposition or propensity for future harm, mapped to DUL.
-	- [[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class|HO-007.n - Harmfulness is an assessment]]: calling a storm or a gun harmful is always a judgment about a mechanism, never a property.
-	- [[HO-007.o Harm-Opportunity Tension and Weighing|HO-007.o - Harm-opportunity tension]]: if every harm is an opportunity and every opportunity a harm, weigh both against values.
-	- [[HO-007.p Imagined Harm - Temporal Split and Evidentiary Grounding|HO-007.p - Imagined harm]]: forecasts are not records, so `AssessedHarm` is limited to past and present harm.
-	- [[HO-007.q Intervention Stages|HO-007.q - Intervention stages]]: interventions before harm alter states to prevent, limit or lessen it, and after harm address its effects.
-	- [[HO-007.r Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary|HO-007.r - Mirror roles]]: object of harm, means of harm, perpetrator and victim, plus rescuer, mitigator, beneficiary and intermediary as separate attributes.
-	- [[HO-007.s Modular Schema over a Shared Instance Graph|HO-007.s - Modular schema]]: domain modules such as `psych:` and `legal:` extend a shared core over one instance graph.
-	- [[HO-007.t Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services|HO-007.t - Non-reasoning intelligence]]: can a forest, reef or ecosystem service be intelligent without reasoning.
-	- [[HO-007.u Object Properties and Annotation Properties|HO-007.u - Object vs annotation properties]]: object properties connect entities; annotation properties carry metadata.
-	- [[HO-007.v Open Harm Categories - Harm Beyond Human Experience|HO-007.v - Open harm categories]]: keep empty, TBD categories for kinds of harm AI development may produce later.
-	- [[HO-007.w Participation Threshold and Distance from Harm|HO-007.w - Participation threshold]]: participation is distance along one or more axes, and a harm needs a rule for which nearby agents count.
-	- [[HO-007.x Scale Vocabulary|HO-007.x - Scale vocabulary]]: scale needs its own words so that magnitude and reach can be compared.
-	- [[HO-007.y Second-Order Taxonomic Harm|HO-007.y - Second-order taxonomic harm]]: classifying, policing or moralizing can itself harm, as the Daoist Naturalist's standing audit assumes.
-	- [[HO-007.z Synonyms for Harm|HO-007.z - Synonyms for harm]]: which words mean the same thing to which perspective.
-	- [[HO-007.aa Threat-Detection Ontologies and MITRE ATT&CK|HO-007.aa - Threat-detection ontologies]]: whether threat-detection ontologies such as MITRE ATT&CK would be a subset of a harm detection ontology.
+- **Ontology notes from the 2026-12-03 sweep** (batch branch, no page of its own; HO-007 to HO-033): 27 notes confirmed out of the inbox by classify table [[CT-2026-12-03-1]]. Held as one branch so the batch stays visible; re-place into the tiers above as each is reviewed.
+	- [[HO-007 Assessor Situation and Standpoint|HO-007 - Assessor situation and standpoint]]: harm looks different from a billionaire's position and a destitute one, and values alone do not explain the gap.
+	- [[HO-008 Capability Approach - Sen and Nussbaum|HO-008 - Capability approach]]: Sen and Nussbaum judge well-being by what people can do and be, not by income or reported happiness.
+	- [[HO-009 Cascading and Secondary Harms|HO-009 - Cascading and secondary harms]]: a lost job leads to missed rent, eviction and ill health; the ontology must say where a cascade ends.
+	- [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation|HO-010 - Causal chains]]: a chain is a structure whose members are linked by object properties; completeness is a separate, SHACL-layered judgment.
+	- [[HO-011 Circumstance, Situation, Description and Networks|HO-011 - Circumstance and situation]]: a circumstance is a collection of events; a situation is the subset of circumstances that satisfies some description.
+	- [[HO-012 Classical Philosophy Harm Taxonomy|HO-012 - Classical philosophy taxonomy]]: 20 harms from four schools, four per council member, under four super-classes.
+	- [[HO-013 Competency Questions per Entity Kind|HO-013 - Competency questions per entity kind]]: each kind of entity may be harmful for different reasons, which one shared question set would hide.
+	- [[HO-014 Dreams and Mischief - Boundary Tests of Harm|HO-014 - Dreams and mischief]]: boundary tests asking whether a dream can harm, and whether the ontology holds harm carried by experience alone.
+	- [[HO-015 Entities of Harmfulness and Carefulness|HO-015 - Entities of harmfulness]]: what are all the entities involved in harmfulness, and all those involved in carefulness.
+	- [[HO-016 External AI-Risk Ontologies - Alignment and Additions for Harm Ontology v3|HO-016 - External AI-risk ontologies]]: the AIRO-family work models risk management, not harm the way this project does; what to borrow and what to add.
+	- [[HO-017 Harm as Setback to What Is Valued - Perspective Value Articulation|HO-017 - Harm as setback]]: harm is a setback to something valued, so it looks different from each perspective's values.
+	- [[HO-018 Harmfulness as a State|HO-018 - Harmfulness as a state]]: two harmless parts can be harmful together under the right conditions, as with binary and chemical weapons.
+	- [[HO-019 Harmfulness as Dispositional Capacity and DUL Mapping|HO-019 - Dispositional capacity]]: harmfulness is the disposition or propensity for future harm, mapped to DUL.
+	- [[HO-020 Harmfulness Is an Assessment - Storm, Gun and Reified Class|HO-020 - Harmfulness is an assessment]]: calling a storm or a gun harmful is always a judgment about a mechanism, never a property.
+	- [[HO-021 Harm-Opportunity Tension and Weighing|HO-021 - Harm-opportunity tension]]: if every harm is an opportunity and every opportunity a harm, weigh both against values.
+	- [[HO-022 Imagined Harm - Temporal Split and Evidentiary Grounding|HO-022 - Imagined harm]]: forecasts are not records, so `AssessedHarm` is limited to past and present harm.
+	- [[HO-023 Intervention Stages|HO-023 - Intervention stages]]: interventions before harm alter states to prevent, limit or lessen it, and after harm address its effects.
+	- [[HO-024 Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary|HO-024 - Mirror roles]]: object of harm, means of harm, perpetrator and victim, plus rescuer, mitigator, beneficiary and intermediary as separate attributes.
+	- [[HO-025 Modular Schema over a Shared Instance Graph|HO-025 - Modular schema]]: domain modules such as `psych:` and `legal:` extend a shared core over one instance graph.
+	- [[HO-026 Non-Reasoning Intelligence - Forests, Coral Reefs and Ecosystem Services|HO-026 - Non-reasoning intelligence]]: can a forest, reef or ecosystem service be intelligent without reasoning.
+	- [[HO-027 Object Properties and Annotation Properties|HO-027 - Object vs annotation properties]]: object properties connect entities; annotation properties carry metadata.
+	- [[HO-028 Open Harm Categories - Harm Beyond Human Experience|HO-028 - Open harm categories]]: keep empty, TBD categories for kinds of harm AI development may produce later.
+	- [[HO-029 Participation Threshold and Distance from Harm|HO-029 - Participation threshold]]: participation is distance along one or more axes, and a harm needs a rule for which nearby agents count.
+	- [[HO-030 Scale Vocabulary|HO-030 - Scale vocabulary]]: scale needs its own words so that magnitude and reach can be compared.
+	- [[HO-031 Second-Order Taxonomic Harm|HO-031 - Second-order taxonomic harm]]: classifying, policing or moralizing can itself harm, as the Daoist Naturalist's standing audit assumes.
+	- [[HO-032 Synonyms for Harm|HO-032 - Synonyms for harm]]: which words mean the same thing to which perspective.
+	- [[HO-033 Threat-Detection Ontologies and MITRE ATT&CK|HO-033 - Threat-detection ontologies]]: whether threat-detection ontologies such as MITRE ATT&CK would be a subset of a harm detection ontology.
 
 ## Ontology files
 - [[Harm Ontology v3 - Draft Structure]]: the consolidated v3 model.

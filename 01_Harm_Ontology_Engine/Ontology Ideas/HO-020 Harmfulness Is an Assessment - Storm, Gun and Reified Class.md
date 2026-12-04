@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.n
+bookmark: HO-020
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Harmfulness Is an Assessment - Storm, Gun and Reified Class
-canonical_id: ho-007-n-harmfulness-is-an-assessment-storm-gun-and-reified-class
+canonical_id: ho-020-harmfulness-is-an-assessment-storm-gun-and-reified-class
 territory: new
 tags: [ontology/harm, harmfulness, assessment, reification, decision/pending]
 aliases: [Harmfulness as Assessment, Reified Harmfulness]
@@ -15,7 +15,7 @@ aliases: [Harmfulness as Assessment, Reified Harmfulness]
 created: 2026-11-23
 ---
 
-# HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class
+# HO-020 Harmfulness Is an Assessment - Storm, Gun and Reified Class
 ## Why this is distinct
 It challenges the idea that harmfulness is a physical property of an object. It treats harm as always a judgment, and asks whether harmfulness should itself become a class that can be reasoned over.
 
@@ -43,7 +43,7 @@ Capability versus harm; relational versus intrinsic properties; the gun-rights d
 
 > "We know already that harmfulness is going to require an assessment just like harm does... harmful depending on the state harmful States great example would be in military weaponry there are binary weapons example or chemical weapons possibly biological weapons where two parts of a weapon that are absolutely harmless in their independent state when brought together in a certain way under the right conditions create a harmful substance or a harmful actual effect"
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** None checked in this session. The gun-rights argument is referred to as the author framed it.
 
 ## Real-world examples

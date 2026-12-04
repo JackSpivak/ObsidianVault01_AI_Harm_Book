@@ -33,11 +33,11 @@ Causation may form a web, not only a chain. A chain is a one-dimensional path th
 ## Original wording
 > "What if the causal chains were not only causal chains but a chain as a one-dimensional subset of a two or three dimensional web of causation?" ... "emergent causation could be either intentionally directed for example in a cyber attack, or completely unintentional."
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 
 ## Related
-- [[HO-007.c Cascading and Secondary Harms]] (linked, not refined: this is about webs, not follow-on harms)
-- [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]]
+- [[HO-009 Cascading and Secondary Harms]] (linked, not refined: this is about webs, not follow-on harms)
+- [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[HO-003 Causal Assembly - the Perfect Storm]]
 
 ## Confirmation

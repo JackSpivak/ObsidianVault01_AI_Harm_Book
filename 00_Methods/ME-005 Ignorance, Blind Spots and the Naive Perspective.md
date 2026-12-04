@@ -30,7 +30,7 @@ created: 2026-11-27
 
 ## Conceptual territory
 - Relates to the council of children and innocence in [[BK-010 Council Roster Expansion]].
-- Pairs with [[HO-007.a Assessor Situation and Standpoint]], since blind spots depend on position.
+- Pairs with [[HO-007 Assessor Situation and Standpoint]], since blind spots depend on position.
 
 ## Summary
 - The author asks: what do I know that I don't know, and what do I not know that I don't know?
@@ -56,7 +56,7 @@ created: 2026-11-27
 - Which blind spots are the most dangerous for AI assessments?
 
 ## Related
-- [[HO-007.a Assessor Situation and Standpoint]]
+- [[HO-007 Assessor Situation and Standpoint]]
 - [[BK-026 The Self-Revising Harm Ontology]]
 - [[BK-011 Council Dialogue Mechanics - Question-Led Councils]]
 

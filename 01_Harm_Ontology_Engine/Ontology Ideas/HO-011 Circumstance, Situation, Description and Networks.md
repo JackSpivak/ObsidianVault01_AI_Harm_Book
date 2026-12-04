@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.e
+bookmark: HO-011
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Circumstance, Situation, Description and Networks
-canonical_id: ho-007-e-circumstance-situation-description-and-networks
+canonical_id: ho-011-circumstance-situation-description-and-networks
 territory: new
 tags:
   - ontology/situation
   - ontology/network
 aliases:
+  - HO-007.e
   - Circumstance as collections of events
   - Schema for ordinary reality
   - Circumstance, Situation, Description and Networks
 created: 2026-11-27
 ---
 
-# HO-007.e Circumstance, Situation, Description and Networks
+# HO-011 Circumstance, Situation, Description and Networks
 ## Why this is distinct
 - It gives a formal chain: circumstance is a collection of events, a situation is a subset of circumstances that satisfies a description, and the description is itself part of a network. It also asks which schema should represent ordinary reality.
 
@@ -28,7 +29,7 @@ created: 2026-11-27
 - Represent the networks that connect descriptions, and test whether a standard schema (such as schema.org) can carry them.
 
 ## Conceptual territory
-- Feeds the situation and horizon work in [[HO-007.w Participation Threshold and Distance from Harm]] and the originating circumstance placeholder in the Harm Ontology's Event class.
+- Feeds the situation and horizon work in [[HO-029 Participation Threshold and Distance from Harm]] and the originating circumstance placeholder in the Harm Ontology's Event class.
 - Related to [[BK-005 Situating the Conversation - Where This Inquiry Lives]].
 
 ## Summary
@@ -56,8 +57,8 @@ created: 2026-11-27
 
 ## Related
 - [[BK-005 Situating the Conversation - Where This Inquiry Lives]]
-- [[HO-007.w Participation Threshold and Distance from Harm]]
-- [[HO-007.s Modular Schema over a Shared Instance Graph]]
+- [[HO-029 Participation Threshold and Distance from Harm]]
+- [[HO-025 Modular Schema over a Shared Instance Graph]]
 
 ## Confirmation
 

@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.r
+bookmark: HO-024
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary
-canonical_id: ho-007-r-mirror-roles-rescuer-mitigator-beneficiary-and-intermediary
+canonical_id: ho-024-mirror-roles-rescuer-mitigator-beneficiary-and-intermediary
 territory: new
 tags:
   - ontology/roles
   - ontology/mirror
 aliases:
+  - HO-007.r
   - Mirror image hats for harm
   - Beneficiary and intermediary roles
   - Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary
 created: 2026-11-27
 ---
 
-# HO-007.r Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary
+# HO-024 Mirror Roles - Rescuer, Mitigator, Beneficiary and Intermediary
 ## Why this is distinct
 - It proposes a set of mirror roles for each harm role. For every role in harm (object, means, perpetrator), there is a counterpart on the rescue and benefit side (rescuer, mitigator, beneficiary), with intermediaries in between. The author is unsure whether the mirror is for the rescuer or the beneficiary and intermediary, and this card keeps both.
 
@@ -29,7 +30,7 @@ created: 2026-11-27
 
 ## Conceptual territory
 - The benefit side already has a mirror structure in the "Benefit Mirror" in [[Interdisciplinary_Harm_Ontology_Compendium v2a]] (`harm:ValueCapture` and the B14–B23 mirrored attributes). This card adds the role names and the intermediary.
-- Pairs with [[HO-007.u Object Properties and Annotation Properties]].
+- Pairs with [[HO-027 Object Properties and Annotation Properties]].
 
 ## Summary
 - Harm roles: object of harm, means of harm, perpetrator, victim.
@@ -42,7 +43,7 @@ created: 2026-11-27
 - **Source:** Obsidian Copilot chat, 2026-11-27, the author's brainstorm dump.
 > "There are probably a collection of roles associated with action just as there are a variety of roles associated with cause. All of this is important for mitigation or remediation or change management... Interventions can happen at any stage of the game."
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** the existing benefit mirror in [[Interdisciplinary_Harm_Ontology_Compendium v2a]].
 
 ## Real-world examples
@@ -58,8 +59,8 @@ created: 2026-11-27
 
 ## Related
 - [[Interdisciplinary_Harm_Ontology_Compendium v2a]]
-- [[HO-007.u Object Properties and Annotation Properties]]
-- [[HO-007.c Cascading and Secondary Harms]]
+- [[HO-027 Object Properties and Annotation Properties]]
+- [[HO-009 Cascading and Secondary Harms]]
 - [[HO-I.a Factor and CausalRole]]
 
 ## Confirmation

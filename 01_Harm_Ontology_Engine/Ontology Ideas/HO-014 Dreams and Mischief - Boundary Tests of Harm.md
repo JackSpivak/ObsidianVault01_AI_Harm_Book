@@ -2,24 +2,25 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.h
+bookmark: HO-014
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Dreams and Mischief - Boundary Tests of Harm
-canonical_id: ho-007-h-dreams-and-mischief-boundary-tests-of-harm
+canonical_id: ho-014-dreams-and-mischief-boundary-tests-of-harm
 territory: new
 tags:
   - ontology/boundary
   - test-case
 aliases:
+  - HO-007.h
   - Can dreams harm
   - Is mischief lower-level harm
   - Dreams and Mischief - Boundary Tests of Harm
 created: 2026-11-27
 ---
 
-# HO-007.h Dreams and Mischief - Boundary Tests of Harm
+# HO-014 Dreams and Mischief - Boundary Tests of Harm
 ## Why this is distinct
 - These are boundary test cases, not harms in the usual sense. They test where the definition of harm stops: whether a dream can harm, and whether mischief is a small harm or only the attitude that makes harm possible.
 

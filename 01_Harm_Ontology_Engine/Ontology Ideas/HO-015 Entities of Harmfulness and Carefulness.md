@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.i
+bookmark: HO-015
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Entities of Harmfulness and Carefulness
-canonical_id: ho-007-i-entities-of-harmfulness-and-carefulness
+canonical_id: ho-015-entities-of-harmfulness-and-carefulness
 territory: new
 tags: [ontology/harm, harmfulness, carefulness]
 aliases: []
@@ -15,7 +15,7 @@ aliases: []
 created: 2026-12-01
 ---
 
-# HO-007.i Entities of Harmfulness and Carefulness
+# HO-015 Entities of Harmfulness and Carefulness
 ## Why this is distinct
 - It asks which entities can be harmful and which can be careful, as a question separate from harm itself.
 
@@ -31,7 +31,7 @@ created: 2026-12-01
 ## Original wording
 > "What are all of the entities involved in harmfulness? What are all the entities involved in carefulness?"
 - **Attribution:** Author
-- **Source:** Braindump 2026-12-01, `08_Resources/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
+- **Source:** Braindump 2026-12-01, `03_Ideas_and_Inquiries/Braindumps/2026-12-01 Harmfulness, Webs and Architecture.md`
 - **External references:** none.
 
 ## Real-world examples
@@ -45,8 +45,8 @@ created: 2026-12-01
 
 ## Related
 - [[HO-premise No Intrinsic Harmfulness]]
-- [[HO-007.n Harmfulness Is an Assessment - Storm, Gun and Reified Class]]
-- [[HO-007.g Competency Questions per Entity Kind]]
+- [[HO-020 Harmfulness Is an Assessment - Storm, Gun and Reified Class]]
+- [[HO-013 Competency Questions per Entity Kind]]
 
 ## Confirmation
 

@@ -89,7 +89,7 @@ The five dimensions, as worded in the prompt:
 ## Related
 
 - [[ME-001 Council Composition by Competing Priorities]] - the companion idea: how the members are chosen, given this profile grammar.
-- [[HO-007.f Classical Philosophy Harm Taxonomy]] - the council this prompt was pointed at.
+- [[HO-012 Classical Philosophy Harm Taxonomy]] - the council this prompt was pointed at.
 - [[ME-004 Embodied Experience Councils for Uncanny Detection]] - an existing council in the vault that could be re-profiled with these five dimensions.
 
 ## Confirmation

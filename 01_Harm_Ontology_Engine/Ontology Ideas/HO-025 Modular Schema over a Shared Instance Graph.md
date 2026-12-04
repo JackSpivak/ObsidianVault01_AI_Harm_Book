@@ -2,12 +2,12 @@
 fileClass: Idea
 type: idea
 status: seed
-bookmark: HO-007.s
+bookmark: HO-025
 kind: ontology
 kind_status: confirmed
 confirmation_source: CT-2026-12-03-1
 confirmation_row: Modular Schema over a Shared Instance Graph
-canonical_id: ho-007-s-modular-schema-over-a-shared-instance-graph
+canonical_id: ho-025-modular-schema-over-a-shared-instance-graph
 territory: new
 tags: [ontology/harm, modular-ontology, namespaces, abox, tbox, commitment/proposed]
 aliases: [Ontological Commitment 01, Modular TBox Shared ABox]
@@ -15,7 +15,7 @@ aliases: [Ontological Commitment 01, Modular TBox Shared ABox]
 created: 2026-11-23
 ---
 
-# HO-007.s Modular Schema over a Shared Instance Graph
+# HO-025 Modular Schema over a Shared Instance Graph
 ## Why this is distinct
 It answers a design question about where namespaces belong. Domain modules define vocabulary, and individuals keep one identity across all of them.
 
@@ -51,7 +51,7 @@ It shows how the harm ontology can represent one person's harm through several l
 
 ## Related
 - [[Harm Ontology v3.1 — Feature Roadmap and Change Ledger]] (S40)
-- [[HO-007.d Causal Chains - Occurrents, Participants and Completeness Validation]]
+- [[HO-010 Causal Chains - Occurrents, Participants and Completeness Validation]]
 - [[Harm Ontology v0.03.01 Design Notes - Harmfulness, Imagined Harm and Causal Chains]]
 
 ## Confirmation
