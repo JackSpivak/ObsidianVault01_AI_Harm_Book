@@ -2,12 +2,12 @@
 epoch: 1796344920840
 mode: agent
 backendId: opencode
-sessionId: ses_dc180959dffe9DR8g5tdDOwcXs
+sessionId: "ses_dc180959dffe9DR8g5tdDOwcXs"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-topic: v0.03.01 core model causal chain
-usage: '{"usedTokens":116344,"contextWindow":200000,"updatedAt":1796363938277}'
+topic: "v0.03.01 core model causal chain"
+usage: '{"usedTokens":68253,"contextWindow":200000,"updatedAt":1796403286215}'
 lastAccessedAt: 1796402133436
 ---
 
@@ -698,12 +698,7 @@ what do each of these perspectives have to say about cauasation
 **user**: are there really good high level namings or categorizations of harm and their causes that are reasonably common across major perspectives or traditions. what would these be called
 [Timestamp: 2026/12/03 22:21:23]
 
-**ai**: **Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 30.260997576s.
-more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
-* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
-Please retry in 30.260997576s.
+**ai**: 
 <!-- copilot-message {"tools":["miyo_search (other)","obsidian-copilot_miyo_search (other)"]} -->
 [Timestamp: 2026/12/03 22:21:23]
 
@@ -945,3 +940,88 @@ That signature is already on `HarmDetermination` ([[Harm Ontology v0.03.01 Draft
 - **AIAAIC deliberately separates harms from causes.** The paper’s future-work section says the taxonomy “could be expanded to categorise associated causes and risks.” That is exactly the gap Table 2 fills.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
 [Timestamp: 2026/12/03 22:56:34]
+
+**user**: where did core principles, framings, commitments end up in the new architecture masterplan for the vault
+[Timestamp: 2026/12/04 09:46:56]
+
+**ai**: Per [[Architecture_Master_Plan - Engine and Writers Room Separation]] (and the 2026-12-02 session note [[2026-12-02 Architecture Master Plan Session]]), they were split by *scope* into two homes:
+
+- **Vault-wide framings / principles / commitments / values / vision (the “compass”)** → `02_Book_Development/Outlines_and_Structure/Core_Compass/` (Table D: moved from `01_Core Compass - Vision, Questions, Frameworks/`; its `.base` filter was updated to `file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")`).  
+  - Folder purpose ([[02_Book_Development/Outlines_and_Structure/Core_Compass/_README.md|Core Compass README]]): “Vision; Principles & Commitments; Core Questions & Inquiries; Framings.”  
+  - Current contents there include e.g. [[CC-012 Principle - Ontology-Supported Inquiry of Care]], [[CC-010 Framing - Webs of Harm and the Expanding Circle of Care]], [[CC-009 Framework - Core Idea Competency Questions (CICQ)]], plus the vision/questions/values/commitments notes (CC-000–CC-013) and [[02_Book_Development/Outlines_and_Structure/Core_Compass/Templates/Template - Core Compass Idea|the Core Compass template]].
+
+- **Ontology-engine vision / principles / commitments / rationale (model-specific)** → `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/` (Table A): [[01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale|Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale]] (“Guide, not a layer”).
+
+Related but distinct (also in the plan): reusable *methods* were given their own vault-root library `00_Methods/` (serving both hemispheres, outside `v0.03.01/`), not folded into Core Compass or into the engine design notes. The masterplan’s Open Decisions don’t record a separate “principles/commitments” bucket beyond these placements.
+<!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)","grep (search): .","glob (search)","grep (search): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","read (read): 02_Book_Development/Outlines_and_Structure/Core_Compass/_README.md","read (read): 00_Admin_and_Decisions/2026-12-02 Architecture Master Plan Session.md"]} -->
+[Timestamp: 2026/12/04 09:46:56]
+
+**user**: are there any dependencies, for example but not limited to skills, that are impacted if i simply use obsidian file navigator to move Core Compass to the vault root?
+[Timestamp: 2026/12/04 09:50:15]
+
+**ai**: Yes — but only one thing actually **breaks**. The rest is stale text. Here is the dependency inventory.
+
+## What the file navigator does and doesn't do
+
+| Action | Handles it? |
+|---|---|
+| Move the folder and its files | ✅ |
+| Rewrite `[[wikilinks]]` to moved notes (if Settings → Files & Links → *Automatically update internal links* is on) | ✅ |
+| Rewrite `.base` filter strings | ❌ |
+| Rewrite backticked/plain-text paths in notes, skill files, docs | ❌ |
+| Rewrite JSON/scripts/plugin config | ❌ |
+
+## The one hard break
+
+`CoreCompass Status.base` filters on its own folder by literal string, twice per view (lines 11–12 and 34–35):
+
+```
+file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")
+'!file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass/Templates")'
+```
+
+Move the folder and both views — *All compass notes* and *Problems* — return zero rows. Nothing errors; the dashboard just goes silently blank, which is the worse failure mode. Fix: four string replacements to the new path, e.g. `file.inFolder("Core Compass")` and `'!file.inFolder("Core Compass/Templates")'`. Keep the `Templates` exclusion or the template note starts showing up as a compass entry.
+
+No `.base` embeds exist elsewhere, so this is the only filter to patch.
+
+## Soft breaks — stale text, no functional loss
+
+| File | What's stale |
+|---|---|
+| [[_Master Bookmark Index]] line 38 | Master row says pages live in `02_Book_Development/Outlines_and_Structure/Core_Compass/`. The routing lookup itself is unaffected — the skill resolves indices by exact `canonical_id: core-compass-index`, not by path. |
+| `copilot/skills/bookmark-index-maintainer/SKILL.md` line 181 | The `core-compass` routing table gives the old folder. Also already says "Exists but empty", which is false (13 entries). Worth fixing both in one edit. |
+| `00_Admin_and_Decisions/FileClasses/CoreCompass.md` line 50 | Plain-text path in the fileClass description. The frontmatter `path:` values are all empty, so Metadata Menu is **not** folder-scoped — no config break. |
+| `00_Admin_and_Decisions/Handoff - Architecture Master Plan.md` line 31 | Describes the tree with `Core_Compass/` under `Outlines_and_Structure/`. |
+| `00_Admin_and_Decisions/Proposal - Kind Marker for Harvester and Filer.md` line 28 | Historical proposal; leave it. |
+| `2026-11-29 Exploration of Care…` (Writers Room essay) | Cites the pre-migration `01_Core Compass…` path already; already historical. Leave. |
+
+## What will *not* break
+
+- **Every `[[CC-00x …]]` link.** Name-based resolution means a folder change is invisible to them. All 13 notes, the index, and the master index stay linked.
+- **`_Core Compass Bookmark Index.md`** — lives inside the folder, carries no path strings, moves intact.
+- **The filer's index lookup.** `canonical_id` exact match is path-independent, so routing still finds Core Compass after the move.
+- **`.claude/hooks/unfiled-check.ps1`** — scans the whole vault recursively; its `$skip` regex excludes `Templates`/`FileClasses` by folder *name*, not full path. Nothing to recalculate.
+- **`.obsidian/`** — grepped, zero Core Compass path references today. `workspace.json` is a cache and regenerates. No `.canvas` file references the folder.
+- **`CLAUDE.md`** — only mentions the parent as "structure: acts, chapter order, plot/argument arcs" and the `core-compass` kind. No path to fix.
+
+One nuance on the three path-style wikilinks inside the folder: `[[02_Book_Development/…/Core_Compass/_README]]` in [[CC-009 Framework - Core Idea Competency Questions (CICQ)]] is a real note link and Obsidian will rewrite it on the move. The other two — `[[02_Book_Development/…/Core_Compass/]]` with a trailing slash in that same note and in the template — point at a *folder*, not a note, so they are already non-resolving and the navigator won't touch them. Cosmetic either way.
+
+## The governance dependency
+
+This is the one people forget. The move reverses a recorded, `status: implemented` decision: Table D of [[Architecture_Master_Plan - Engine and Writers Room Separation]] assigns Core Compass to `02_Book_Development/Outlines_and_Structure/Core_Compass/`, and line 342 pins the `.base` string as its post-migration state. Phase 5's verification step greps for exactly these paths. Move the folder and the master plan, the execution log and that row all describe a vault that no longer exists.
+
+Minimal honest fix: a dated entry in [[Decisions_Log]] ("Core Compass promoted to vault root; supersedes Table D row, `.base` filter at root"), plus updating that one Table D cell and the line 342 row so the audit trail doesn't read false. Otherwise a future dependency scan flags a root folder nobody claims to have created.
+
+## Minimum worklist
+
+1. `CoreCompass Status.base` — 4 filter strings (the only functional fix).
+2. [[_Master Bookmark Index]] line 38 — path.
+3. `bookmark-index-maintainer/SKILL.md` line 181 — path, and the stale "empty" claim.
+4. `FileClasses/CoreCompass.md` line 50 — path.
+5. Decisions log + master plan row (record the promotion).
+
+Worth noting the move is arguably a *correction* rather than a whim: `Outlines_and_Structure` is scoped to "acts, chapter order, plot/argument arcs", and a vault-wide compass never belonged inside the book's structure folder. Root placement matches what [[_Core Compass Bookmark Index]] already says its scope is.
+
+Want me to do the move and land all five fixes in one pass, or just prepare the edits so you can move it yourself and I patch afterwards?
+<!-- copilot-message {"tools":["grep (search): .","grep (search): .claude","grep (search): .obsidian","grep (search): CLAUDE.md","grep (search): copilot/skills","grep (search): 00_Admin_and_Decisions","read (read): 02_Book_Development/Outlines_and_Structure/Core_Compass/_Core Compass Bookmark Index.md","read (read): 02_Book_Development/Outlines_and_Structure/Core_Compass/CoreCompass Status.base","read (read): copilot/skills/bookmark-index-maintainer/SKILL.md","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","read (read): .claude/hooks/unfiled-check.ps1","read (read): 00_Admin_and_Decisions/_Master Bookmark Index.md","glob (search)","cd /d \"ObsidianVault01_AI_Harm_Book\" && rg -n \"02_Book_Development/Outlines_and_Structure/Core_Compass|02_Book_Development\\\\\\\\Outlines_and_Structure\\\\\\\\Core_Compass\" --glob \"!copilot/copilot-conversations/**\" --glob \"!.git/**\" (execute)","Set-Location \"ObsidianVault01_AI_Harm_Book\"; rg -n \"Core_Compass\" --glob \"!copilot/copilot-conversations/**\" --glob \"!.git/**\" (execute)","read (read): 02_Book_Development/Outlines_and_Structure/Core_Compass/_README.md","read (read): 00_Admin_and_Decisions/FileClasses/CoreCompass.md"]} -->
+[Timestamp: 2026/12/04 09:50:15]
