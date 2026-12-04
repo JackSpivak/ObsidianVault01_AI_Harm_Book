@@ -3,11 +3,11 @@ epoch: 1796344920840
 mode: agent
 backendId: opencode
 sessionId: "ses_dc180959dffe9DR8g5tdDOwcXs"
-model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
+model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":47086,"contextWindow":1048576,"updatedAt":1796361081140}'
+usage: '{"usedTokens":108021,"contextWindow":200000,"updatedAt":1796361772099}'
 lastAccessedAt: 1796360217596
 ---
 
@@ -632,3 +632,114 @@ The top-level DUL branch (`dul:Entity`) divides into several major sub-branches,
 
 So rather than just 4 entity types, the ontology utilizes nearly the full breadth of the DUL upper ontology—spanning physical objects, social agents, actions, processes, qualities, situations, times, and social/information objects—to model how a causal chain is constructed and assessed.
 [Timestamp: 2026/12/03 22:11:18]
+
+**user**: is this already true of v0.03.01 specified in Harm Ontology v0.03.01 Draft Model or does the model need to be extended to actually connect with all types of dul:Entities required to represent real world causative factors
+[Timestamp: 2026/12/03 22:14:52]
+
+**ai**: In **v0.03.01**, the draft model (`Harm Ontology v0.03.01 Draft Model.md`) explicitly specifies these alignments and extensions as part of its design. 
+
+As noted in the header of the draft model:
+> *"The DUL links are IRI references only, permitted for testing by Decisions_Log (2026-11-25). Nothing is imported or copied from DUL."*
+
+The model **does not need to be extended** from scratch to handle real-world causative factors; the v0.03.01 draft explicitly builds in the necessary extensions (such as `ho:Omission`, which has no DUL home, `AffectedEntity`, `FactorAssembly`, `HarmDetermination`, and specialized subclasses of `dul:Object`, `dul:Event`, and `dul:SocialObject`) precisely so that complex, multi-actor, real-world causative chains can be represented natively within the ontology.
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
+[Timestamp: 2026/12/03 22:14:52]
+
+**user**: are there any obvious gaps
+[Timestamp: 2026/12/03 22:15:42]
+
+**ai**: Yes, the design notes, test results, and gap assessments for v0.03.01 highlight several **obvious structural and conceptual gaps** that are actively being addressed or tested across the test suites and design notes (e.g., `[[design-note-harm-ontology-v0.03.01-gap-assessment]]` and `[[Model Structure Test Note - Competency Questions and Coverage]]`):
+
+1. **Latency, Delayed Onset, and Cumulative Exposure**:
+   - Real-world harms often build up over time from many small, sub-threshold exposures or surface long after deployment (e.g., months or years later when conditions change). The model needs robust temporal tracking (origin time vs. onset time vs. discovery time) rather than a single incident timestamp.
+2. **Distributed Causation & Multi-Actor Attribution**:
+   - Real-world AI harms span training data providers, model fine-tuners, system integrators, deployers, and end-users. The model must handle multi-party contributions, diffusion of responsibility, and systemic interaction effects where no single component is faulty.
+3. **Normative Incongruence (Name vs. Practice)**:
+   - The gap between what a system or perspective *claims* to do (e.g., "fairness", "safety", "content moderation") and what it *actually* does in practice (operational congruence/euphemism).
+4. **Enforcement Reality vs. Law in Books**:
+   - The gap between de jure rules/policies and de facto enforcement patterns (who is actually targeted, selective enforcement, resource limits).
+5. **Epistemic Gaps (Silence and Missingness)**:
+   - Distinguishing between an item being truly absent versus unknown, undisclosed, or systematically omitted. Opacity is often a strategic shield rather than a neutral data gap.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01"]} -->
+[Timestamp: 2026/12/03 22:15:42]
+
+**user**: we have mostly been discussing categories of harm from various perspectives
+what do each of these perspectives have to say about cauasation
+[Timestamp: 2026/12/03 22:17:47]
+
+**ai**: The council reviews in the harm ontology project (`[[v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01]]`, `[[v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01]]`, `[[v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01]]`, `[[v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01]]`, `[[v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01]]`, `[[v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01]]`, `[[v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01]]`) examine how different traditions and intellectual frameworks conceptualize causation and attribution:
+
+1. **Classical / Aristotelian Perspective**:
+   - Analyzes causation through the **four causes** (Material, Formal, Efficient, and Final causes).
+   - In this view, a "cause" is not just a billiard-ball collision (efficient cause); it includes the *material cause* (what the lens works on), the *formal cause* (the structure of its reasoning), and the *final cause* (its *telos* or purpose).
+
+2. **Legal Perspective**:
+   - Treats causation as a **policy and normative choice** rather than a pure physical fact (e.g., *but-for causation, proximate cause, material contribution, and foreseeability limits*).
+   - Law enforces rules on who has *standing* and what *standard of proof* is required, which systematically filters or blocks diffuse, probabilistic, or multi-actor AI harms from being recognized.
+
+3. **Ethics Perspective**:
+   - Focuses on **displacement, responsibility, and distributive burdens**.
+   - Emphasizes that many harms are not innocent technical accidents but *displacements*—costs moved onto vulnerable populations (e.g., low-paid content labellers, uncompensated data sources) by actors who reap the benefits. It connects causation to duty, consent, and who bears the costs.
+
+4. **Logic / Epistemological Perspective**:
+   - Focuses on the **Problem of Many Hands** and the **Responsibility Gap** (`accountabilityLocus`).
+   - When automated systems or complex institutional pipelines spread responsibility across data providers, model developers, deployers, and operators, causal attribution dissolves into "the rule of Nobody" unless explicit locus tracking is applied.
+
+5. **Physics / Systems Perspective**:
+   - Highlights **feedback loops, performativity, translation loss, and noise floors**.
+   - Views causation dynamically: a lens or system doesn't merely observe an inert world; through *performativity* and self-fulfilling feedback loops (such as predictive policing), the lens actively helps generate and reinforce the very conditions it measures.
+
+6. **Cognitive / Science of Mind Perspective**:
+   - Focuses on **explicit causal models vs. correlational pattern-matching** (drawing on Judea Pearl and Alison Gopnik).
+   - Notes that many machine learning systems rely entirely on correlational pattern-matching rather than causal graphs, which causes them to fail predictably when environmental conditions change or when reproducing historical bias.
+<!-- copilot-message {"tools":["glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews"]} -->
+[Timestamp: 2026/12/03 22:17:47]
+
+**user**: are there really good high level namings or categorizations of harm and their causes that are reasonably common across major perspectives or traditions. what would these be called
+[Timestamp: 2026/12/03 22:21:23]
+
+**ai**: **Error:** Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 30.260997576s.
+more message: Internal error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 30.260997576s.
+<!-- copilot-message {"tools":["miyo_search (other)","obsidian-copilot_miyo_search (other)"]} -->
+[Timestamp: 2026/12/03 22:21:23]
+
+**user**: resume
+[Timestamp: 2026/12/03 22:21:44]
+
+**ai**: Yes - there are recurring high-level framings, but they are not fully universal. In this vault’s v0.03.01 model, they are treated as **perspective-relative vocabularies/catalogs** or **reusable structural patterns**, not objective facts baked into reality ([[Harm Ontology v0.03.01 Draft Model]], [[HO-000 Harm as Perspective-Relative Assessment]]).
+
+## High-level harm categorizations
+
+The strongest cross-disciplinary catalog in the vault is the **Interdisciplinary Harm Ontology Compendium** ([[Interdisciplinary_Harm_Ontology_Compendium v2]]), compiled by joint Philosophy, Law, Economics/Game Theory, Tech/AI Safety, and Psychology/Behavioral Science councils. It organizes harm into **5 top-level meta-categories** (26+ subcategories):
+
+| Meta-category | What it captures | v0.03.01 category |
+|---|---|---|
+| **Experiential & Subjective Harm** | Conscious suffering, pain, distress, trauma, offense | `hovoc:ExperientialCategory` |
+| **Welfare & Interest-Based Harm** | Counterfactual setbacks to interests/welfare, risk, opportunity cost | `hovoc:WelfareInterestCategory` |
+| **Deontological & Rights-Based Harm** | Normative wrongs, rights violations, epistemic/fiduciary wrongs | `hovoc:DeontologicalRightsCategory` |
+| **Teleological & Deprivation Harm** | Privation of flourishing, capabilities, development, goods | `hovoc:TeleologicalDeprivationCategory` |
+| **Systemic, Emergent & Cybernetic Harm** | Network/equilibrium failures, externalities, alignment, epistemic pollution | `hovoc:SystemicCyberneticCategory` |
+
+In v0.03.01, these are called **`PerspectivalHarmCategory`** individuals inside a **`skos:ConceptScheme`** catalog (e.g., `hovoc:V1HarmCatalog`). The key shift: they are *categories held/used by perspectives*, not intrinsic harm classes.
+
+## High-level cause/causal categorizations
+
+There is no single universal naming, but several common patterns recur:
+
+| Framing | Common name / structure | Where it appears |
+|---|---|---|
+| **Factor + Causal Role** | Separate *what something is* (`ho:Factor`: Act, Process, Omission, Condition, Structure, Risk) from *the part it plays* (`ho:CausalRole`: Trigger, Enabler, Amplifier, Conduit, Proximate/Distal/Contributing cause) | [[HO-I.a Factor and CausalRole]] |
+| **Causal / Factor Assembly** | Convergent multi-factor causation; “perfect storm”; jointly sufficient assembly with individually innocuous parts; membership is assessed | [[HO-003 Causal Assembly - the Perfect Storm]], [[HO-005 Assessed Membership and Systematic Omission]] |
+| **Hazard / Threat causal chain** | Source/Actor → Action/Trigger → Condition/Vulnerability → Event/Top Event → Hazardous Situation/Exposure → Harm/Consequence | [[Harm Categories Causal Chain Methodology Part 2]]; ISO/IEC 27005, NIST SP 800-30, ISO 14971, IEC 31010 Bowtie, STPA, Diamond Model |
+| **Four Causes** | Material, Formal, Efficient, Final cause | [[v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01]] (Aristotelian lens) |
+| **Legal causation tests** | But-for, proximate cause, material contribution, foreseeability; attribution as a policy/normative choice | [[v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01]] |
+| **Responsibility gap / many hands** | Causal contribution distributed across actors; accountability locus can dissolve into “rule of Nobody” | [[v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01]], [[HO-005 Assessed Membership and Systematic Omission]] |
+| **Causal model vs. correlation** | Explicit causal graph/intervention model vs. correlational pattern-matching; feedback/performativity loops | [[v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01]], [[v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01]] |
+
+**Caveat:** The ontology’s design deliberately avoids treating any of these as complete or objective by default. Harm category application, causal assembly membership, causal role attribution, and omission are **assessed claims** with perspective, procedure, evidence, and horizon ([[HO-002.a Assessment-Everywhere Test Strategy]], [[Decisions_Log]]).
+<!-- copilot-message {"tools":["read (read): 04_Resources/Research/AI Governance & Safety/Interdisciplinary_Harm_Ontology_Compendium v2.md","read (read): 00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 2.md"]} -->
+[Timestamp: 2026/12/03 22:21:44]
