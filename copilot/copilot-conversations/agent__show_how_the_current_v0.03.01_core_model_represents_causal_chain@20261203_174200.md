@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":68253,"contextWindow":200000,"updatedAt":1796403286215}'
+usage: '{"usedTokens":69488,"contextWindow":200000,"updatedAt":1796403800514}'
 lastAccessedAt: 1796402133436
 ---
 
@@ -1025,3 +1025,18 @@ Worth noting the move is arguably a *correction* rather than a whim: `Outlines_a
 Want me to do the move and land all five fixes in one pass, or just prepare the edits so you can move it yourself and I patch afterwards?
 <!-- copilot-message {"tools":["grep (search): .","grep (search): .claude","grep (search): .obsidian","grep (search): CLAUDE.md","grep (search): copilot/skills","grep (search): 00_Admin_and_Decisions","read (read): 02_Book_Development/Outlines_and_Structure/Core_Compass/_Core Compass Bookmark Index.md","read (read): 02_Book_Development/Outlines_and_Structure/Core_Compass/CoreCompass Status.base","read (read): copilot/skills/bookmark-index-maintainer/SKILL.md","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","read (read): .claude/hooks/unfiled-check.ps1","read (read): 00_Admin_and_Decisions/_Master Bookmark Index.md","glob (search)","cd /d \"ObsidianVault01_AI_Harm_Book\" && rg -n \"02_Book_Development/Outlines_and_Structure/Core_Compass|02_Book_Development\\\\\\\\Outlines_and_Structure\\\\\\\\Core_Compass\" --glob \"!copilot/copilot-conversations/**\" --glob \"!.git/**\" (execute)","Set-Location \"ObsidianVault01_AI_Harm_Book\"; rg -n \"Core_Compass\" --glob \"!copilot/copilot-conversations/**\" --glob \"!.git/**\" (execute)","read (read): 02_Book_Development/Outlines_and_Structure/Core_Compass/_README.md","read (read): 00_Admin_and_Decisions/FileClasses/CoreCompass.md"]} -->
 [Timestamp: 2026/12/04 09:50:15]
+
+**user**: also thinking it should be 00_Core_Compass
+Yes. 
+1. do the rename to 00_ move
+[Timestamp: 2026/12/04 10:02:30]
+
+**ai**: 
+[Timestamp: 2026/12/04 10:02:30]
+
+**user**: quit last command
+[Timestamp: 2026/12/04 10:03:00]
+
+**ai**: 
+<!-- copilot-message {"tools":["read (read): CLAUDE.md","Set-Location \"ObsidianVault01_AI_Harm_Book\"; \"Obsidian:\"; (Get-Process Obsidian -ErrorAction SilentlyContinue | Measure-Object).Count; \"git:\"; git status --short | Select-Object -First 20 (execute)"]} -->
+[Timestamp: 2026/12/04 10:03:00]
