@@ -1,5 +1,5 @@
 ---
-title: "Principle - Ontology-Supported Inquiry of Care"
+title: "CC-012 Principle - Ontology-Supported Inquiry of Care"
 fileClass: CoreCompass
 type: principle
 status: evolving
@@ -10,9 +10,13 @@ tags:
   - harm-ontology
   - care
 created: 2026-11-27
+bookmark: CC-012
+canonical_id: cc-012-principle-ontology-supported-inquiry-of-care
+aliases:
+  - "Principle - Ontology-Supported Inquiry of Care"
 ---
 
-# Principle: Ontology-Supported Inquiry of Care
+# CC-012 Principle: Ontology-Supported Inquiry of Care
 
 ## 2. Core Statement / Thesis
 An interdisciplinary harm ontology must do more than catalogue static categories of harm; it must provide the structural scaffolding necessary to elicit and support a **rigorous, structured inquiry of care** around every discovered harm.
@@ -56,6 +60,6 @@ Furthermore, we must rigorously test whether a formal ontology can support this 
 ---
 ## Linked Notes & References
 - Part of the originating thought process: 
-  - [[Framing - Webs of Harm and the Expanding Circle of Care]]
-  - [[Inquiry - Ontology Competency for Care and the Character of Builders]]
-  - [[Consideration - Defining Enough Care and Legal Precedent]]
+  - [[CC-010 Framing - Webs of Harm and the Expanding Circle of Care]]
+  - [[CC-011 Inquiry - Ontology Competency for Care and the Character of Builders]]
+  - [[CC-004 Consideration - Defining Enough Care and Legal Precedent]]

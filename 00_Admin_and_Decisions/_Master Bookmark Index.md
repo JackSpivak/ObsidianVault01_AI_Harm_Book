@@ -32,11 +32,11 @@ created: 2026-11-10
 	- `canonical_id: harm-ontology-bookmark-index` · prefix `HO-`
 	- Scope: design of the perspective-relative harm ontology: its layers (Factor, CausalRole, Effect), the judging layer (Assessment, Perspective, horizon), divergence, and vocabulary reuse.
 	- Pages live in `01_Harm_Ontology_Engine/`. Created from [[2026-11-14 Harm Ontology Redesign]].
-- [[_Core Compass Bookmark Index|Core Compass]]: **live** (registered 2026-12-03; first entries 2026-12-03, 4 entries)
+- [[_Core Compass Bookmark Index|Core Compass]]: **live** (registered 2026-12-03; first entries 2026-12-03, 14 entries)
 	- `canonical_id: core-compass-index` · prefix `CC-`
 	- Scope: the core compass: the vision, principles, values and framings that orient the book and the ontology.
 	- Pages live in `02_Book_Development/Outlines_and_Structure/Core_Compass/`. Root page: `CC-000 Core Compass Root`.
-- [[_Method Bookmark Index|Method]]: **live** (registered 2026-12-03; first entries 2026-12-03, 9 entries)
+- [[_Method Bookmark Index|Method]]: **live** (registered 2026-12-03; first entries 2026-12-03, 10 entries)
 	- `canonical_id: method-index` · prefix `ME-`
 	- Scope: repeatable procedures with steps, inputs, outputs and pass criteria. Version-agnostic, outside every release.
 	- Pages live in `00_Methods/`. Root page: `ME-000 Method Root`.

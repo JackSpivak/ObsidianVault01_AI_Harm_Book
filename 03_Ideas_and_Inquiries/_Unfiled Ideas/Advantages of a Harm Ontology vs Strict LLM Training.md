@@ -4,7 +4,7 @@ type: idea
 status: seed
 bookmark: draft
 kind: ontology
-kind_status: confirmed
+kind_status: provisional
 canonical_id:
 territory: new
 tags: []
@@ -169,4 +169,7 @@ Beyond the core structural benefits already discussed (eliminating drift, standa
 
 
 ## Confirmation
-this is confirmed kind status
+
+- **Status:** none on record. Reverted to `provisional` on 2026-12-03.
+- **Reason:** the previous entry, "this is confirmed kind status", asserted a status rather than recording the author's words, so it never met the confirmation rule. The note awaits a real confirmation.
+- **Author's words:** (none)

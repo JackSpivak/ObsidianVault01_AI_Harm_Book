@@ -1,12 +1,15 @@
 ---
-tags: [process, llm, problems-fixes, unfiled]
+tags: [process, llm, problems-fixes]
 status: draft
+bookmark: ME-009
+canonical_id: me-009-process-working-with-ai-llm-problems-and-fixes
+aliases:
+  - "Process Working with AI LLM - Problems and Fixes"
 ---
 
-# Process Working with AI LLM: Problems and Fixes
+# ME-009 Process Working with AI LLM: Problems and Fixes
 
-> Unfiled for now. Home not yet decided.
-
+> Filed to the [[_Method Bookmark Index|Method index]] as `ME-009` on 2026-12-03.
 ## Problem 1: LLM recycles the earlier draft instead of producing a fresh revision
 
 *Case: revising [[The Architecture of Care - Navigating Webs of Harm in the Rise of AI]] after the 10-author Science Writers Council roundtable.*

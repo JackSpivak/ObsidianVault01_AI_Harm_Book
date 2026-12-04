@@ -4,7 +4,7 @@ type: framing
 status: evolving
 bookmark: draft
 kind: core-compass
-kind_status: confirmed
+kind_status: provisional
 cicq_status: untested
 tags:
   - meta/compass
@@ -40,4 +40,7 @@ An architecture is defined by the function it is meant to accomplish. The elemen
 
 
 ## Confirmation
-this is confirmed kind status
+
+- **Status:** none on record. Reverted to `provisional` on 2026-12-03.
+- **Reason:** the previous entry, "this is confirmed kind status", asserted a status rather than recording the author's words, so it never met the confirmation rule. The note awaits a real confirmation.
+- **Author's words:** (none)

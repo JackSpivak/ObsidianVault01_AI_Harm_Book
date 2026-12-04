@@ -1,5 +1,5 @@
 ---
-title: "Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI"
+title: "CC-008 Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI"
 type: essay
 status: evolving
 source: "[[The Architecture of Care - Navigating Webs of Harm in the Rise of AI]]"
@@ -10,9 +10,13 @@ tags:
   - care
   - ai
 created: 2026-11-27
+bookmark: CC-008
+canonical_id: cc-008-essay-the-architecture-of-care-navigating-webs-of-harm-in-the-rise-of-ai
+aliases:
+  - "Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI"
 ---
 
-# The Architecture of Care: Navigating Webs of Harm in the Rise of AI
+# CC-008 The Architecture of Care: Navigating Webs of Harm in the Rise of AI
 
 ## I. The Clean Lie Inside the Closed Box
 

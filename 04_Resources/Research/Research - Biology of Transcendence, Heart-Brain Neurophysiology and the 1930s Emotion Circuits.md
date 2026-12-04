@@ -39,7 +39,7 @@ The historical core is sound. Cannon and Papez are real figures, and the 1937 Pa
 ## How it could be used in the book
 - Background for any passage on the biology of care: how emotion and visceral signals reach cognition.
 - A cautionary example of how a historically real finding can be stretched into a broader claim, which is relevant to the book's discussion of evidence and standpoint.
-- A possible link between "the heart" and the care-ethics material in [[Verbatim Author Musings & Inquiries — Chronological Capture]].
+- A possible link between "the heart" and the care-ethics material in [[CC-013 Verbatim Author Musings & Inquiries — Chronological Capture]].
 
 ## Verification to do before use
 - Confirm Papez (1937) and Cannon's 1931 and 1932 claims against primary sources or reviews.
@@ -48,4 +48,4 @@ The historical core is sound. Cannon and Papez are real figures, and the 1937 Pa
 
 ## Related
 - [[Research - Ethics of Care, Restraint and the Pathology of Un-caring AI]]
-- [[Core - Harms of Restraint or Its Absence in General (Prompt 10)]]
+- [[CC-005 Core - Harms of Restraint or Its Absence in General (Prompt 10)]]

@@ -44,8 +44,8 @@ Restraint in AI cannot be solved by negative constraints or rule-based prohibiti
 - Frame the epilogue or introductory philosophical inquiry regarding the stakes of the inquiry.
 
 ## Related
-- [[Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
-- [[Core - Harms of Restraint or Its Absence in General (Prompt 10)]]
-- [[Principle - Ontology-Supported Inquiry of Care]]
-- [[Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI]]
+- [[CC-006 Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
+- [[CC-005 Core - Harms of Restraint or Its Absence in General (Prompt 10)]]
+- [[CC-012 Principle - Ontology-Supported Inquiry of Care]]
+- [[CC-008 Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI]]
 - [[BK-009 Urgency, Priorities and Who Cares]]

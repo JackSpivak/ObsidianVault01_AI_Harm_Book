@@ -1,5 +1,5 @@
 ---
-title: Framing - Webs of Harm and the Expanding Circle of Care
+title: "CC-010 Framing - Webs of Harm and the Expanding Circle of Care"
 fileClass: CoreCompass
 type: framing
 status: evolving
@@ -9,9 +9,13 @@ tags:
   - ethics
   - ontology
 created: 2026-11-27
+bookmark: CC-010
+canonical_id: cc-010-framing-webs-of-harm-and-the-expanding-circle-of-care
+aliases:
+  - "Framing - Webs of Harm and the Expanding Circle of Care"
 ---
 
-# Framing: Webs of Harm and the Expanding Circle of Care
+# CC-010 Framing: Webs of Harm and the Expanding Circle of Care
 
 ## Core Statement / Thesis
 Every harm involves a setback to a valued situation, person, object, consideration, right, or privilege, unfolding across interconnected webs of causes and outcomes rather than isolated events.
@@ -32,5 +36,5 @@ Every harm involves a setback to a valued situation, person, object, considerati
 
 ---
 ## Linked Notes & References
-- Part of the originating thought process: [[Principle - Ontology-Supported Inquiry of Care]]
-- Related inquiry: [[Inquiry - Ontology Competency for Care and the Character of Builders]]
+- Part of the originating thought process: [[CC-012 Principle - Ontology-Supported Inquiry of Care]]
+- Related inquiry: [[CC-011 Inquiry - Ontology Competency for Care and the Character of Builders]]

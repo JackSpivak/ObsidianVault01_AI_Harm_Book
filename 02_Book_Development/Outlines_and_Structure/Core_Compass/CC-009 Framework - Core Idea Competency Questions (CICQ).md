@@ -1,5 +1,5 @@
 ---
-title: "Framework - Core Idea Competency Questions (CICQ)"
+title: "CC-009 Framework - Core Idea Competency Questions (CICQ)"
 type: framework
 status: active
 tags:
@@ -7,9 +7,13 @@ tags:
   - meta/compass
   - methodology
 created: 2026-11-27
+bookmark: CC-009
+canonical_id: cc-009-framework-core-idea-competency-questions-cicq
+aliases:
+  - "Framework - Core Idea Competency Questions (CICQ)"
 ---
 
-# Framework: Core Idea Competency Questions (CICQ)
+# CC-009 Framework: Core Idea Competency Questions (CICQ)
 
 > [!info] Purpose
 > Use this framework as a definitive operational filter when deciding whether a new concept, insight, or framing qualifies as a permanent core compass note in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]] rather than an unfiled working note or dead-end thought.

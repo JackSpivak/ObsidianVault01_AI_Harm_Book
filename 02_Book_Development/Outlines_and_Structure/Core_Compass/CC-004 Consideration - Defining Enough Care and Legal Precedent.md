@@ -1,5 +1,5 @@
 ---
-title: Consideration - Defining Enough Care and Legal Precedent
+title: "CC-004 Consideration - Defining Enough Care and Legal Precedent"
 fileClass: CoreCompass
 type: inquiry
 status: evolving
@@ -10,9 +10,13 @@ tags:
   - legal
   - care
 created: 2026-11-27
+bookmark: CC-004
+canonical_id: cc-004-consideration-defining-enough-care-and-legal-precedent
+aliases:
+  - "Consideration - Defining Enough Care and Legal Precedent"
 ---
 
-# Consideration: Defining Care, Enough Care and Legal Precedent
+# CC-004 Consideration: Defining Care, Enough Care and Legal Precedent
 
 ## Core Statement / Thesis
 Determining whether "enough care" has been taken requires examining legal standards, peer judgment, historical precedents, and the motivational roots of care.
@@ -31,5 +35,5 @@ Determining whether "enough care" has been taken requires examining legal standa
 
 ---
 ## Linked Notes & References
-- Part of the originating thought process: [[Principle - Ontology-Supported Inquiry of Care]]
-- Related inquiry: [[Inquiry - Ontology Competency for Care and the Character of Builders]]
+- Part of the originating thought process: [[CC-012 Principle - Ontology-Supported Inquiry of Care]]
+- Related inquiry: [[CC-011 Inquiry - Ontology Competency for Care and the Character of Builders]]

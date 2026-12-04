@@ -1,4 +1,20 @@
-# Care: Verbatim Author Musings & Inquiries — Chronological Capture
+---
+title: "CC-013 Verbatim Author Musings & Inquiries — Chronological Capture"
+fileClass: CoreCompass
+type: inquiry
+status: evolving
+cicq_status: untested
+tags:
+  - meta/inquiry
+  - capture
+created: 2026-11-29
+bookmark: CC-013
+canonical_id: cc-013-verbatim-author-musings-inquiries-chronological-capture
+aliases:
+  - "Verbatim Author Musings & Inquiries — Chronological Capture"
+---
+
+# CC-013 Care: Verbatim Author Musings & Inquiries — Chronological Capture
 
 *Status: Active Capture Note*  
 *Classification:* **Core (Core Compass Idea)** — *Captures the foundational inquiries, framing, and ontological assertions about care, leverage, and the architecture of the book.*

@@ -186,7 +186,11 @@ An instruction that does not name the note is not a trigger: ask for the note to
 
 ### Route 2: classify table
 
-**Trigger:** an instruction that names a table ID, for example "confirm CT-2026-12-03-1". A bare "yes", "looks good" or "confirm all" is not a trigger, even directly under a table: ask for the ID.
+**Trigger:** an instruction that names a table ID, for example "confirm CT-2026-12-03-1", **or** a set of author ticks inside exactly one `proposed` artifact. Ticking the rows is enough; the author does not also have to type the ID. A bare "yes", "looks good" or "confirm all" is still not a trigger, even directly under a table: ask for the ID or for the ticks.
+
+Resolving without an ID: when the instruction names no ID but ticks are present, take the only artifact at `status: proposed`. None → refuse. More than one → stop and ask which, naming them: ticks cannot disambiguate two tables.
+
+**Default ID:** every table gets `CT-<YYYY-MM-DD>-<n>` when it is issued, where `<n>` is the lowest free positive integer for that date. The ID is the filename stem, the H1, and `table_id`, and it is stated in the message that presents the table, so the author always has one to name. A table reissued after a hash mismatch takes the next `<n>`; an ID is never reused.
 
 1. Resolve `00_Admin_and_Decisions/Classify_Tables/<table_id>.md`. Missing → refuse. `status:` not `proposed` → refuse and report its state (already `confirmed`, or `superseded`).
 2. Recompute the hash from the roster block and compare it with `hash:`. On a mismatch, refuse, report which lines drifted, and reissue as a new ID. Never repair silently, and never confirm around a bad hash.
@@ -207,7 +211,7 @@ Two blocks carry the scope, and only these two are hashed:
 ### Refusals (all routes)
 
 - Approval of a classify plan, before an artifact exists. That is a `provisional` write, nothing more.
-- "Yes", "confirm all", "looks good", or any approval that does not name the note or the table ID.
+- "Yes", "confirm all", "looks good", or any approval that names neither the note, the table ID, nor the ticked rows.
 - A table that has not been shown to the author.
 - A hash mismatch, or rows added after the hash was taken.
 - Any instruction that asks the harvester to decide the kinds, sample them, or confirm its own confidence.
@@ -215,11 +219,12 @@ Two blocks carry the scope, and only these two are hashed:
 
 ### The tick variant
 
-For a contentious batch the author may tick the row boxes in the artifact instead of relying on one attestation for the whole table.
+Ticks are both a way to review a contentious batch and, on their own, a Route 2 trigger. The author may tick the row boxes in the artifact instead of naming the table or relying on one attestation for the whole table.
 
-- Only ticked rows are confirmed; the evidence line reads `ticks <n> of <m>`, and unticked rows stay `provisional`.
+- Ticks are read as evidence per row: only ticked rows are confirmed, the evidence line reads `ticks <n> of <m>`, and unticked rows stay `provisional`.
 - The attestation sentence still supplies the quote, because a tick is evidence of per-row review, not words.
 - A tick outside the roster, or a ticked row whose `kind` no longer matches, is refused.
+- The model never ticks a box, and never confirms from ticks it wrote.
 
 ### Withdrawal
 

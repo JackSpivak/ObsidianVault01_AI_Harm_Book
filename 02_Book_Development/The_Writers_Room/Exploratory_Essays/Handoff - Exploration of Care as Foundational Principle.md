@@ -47,11 +47,11 @@ latest_session: "[[2026-11-29 Exploration of Care as Foundational Principle]]"
 
 ## Read first
 - [[2026-11-29 Exploration of Care as Foundational Principle]] (session note, with the list of artifacts touched)
-- [[Verbatim Author Musings & Inquiries — Chronological Capture]]
-- [[Core - Harms of Restraint or Its Absence in General (Prompt 10)]] (Part III, Cain passage)
-- [[Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
+- [[CC-013 Verbatim Author Musings & Inquiries — Chronological Capture]]
+- [[CC-005 Core - Harms of Restraint or Its Absence in General (Prompt 10)]] (Part III, Cain passage)
+- [[CC-006 Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
 - [[Research - Ethics of Care, Restraint and the Pathology of Un-caring AI]]
-- [[Principle - Ontology-Supported Inquiry of Care]]
+- [[CC-012 Principle - Ontology-Supported Inquiry of Care]]
 
 ## Previous sessions
 - [[2026-11-29 Exploration of Care as Foundational Principle]]

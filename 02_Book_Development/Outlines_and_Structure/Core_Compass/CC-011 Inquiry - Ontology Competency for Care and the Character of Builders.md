@@ -1,5 +1,5 @@
 ---
-title: "Inquiry - Ontology Competency for Care and the Character of Builders"
+title: "CC-011 Inquiry - Ontology Competency for Care and the Character of Builders"
 fileClass: CoreCompass
 type: inquiry
 status: evolving
@@ -9,9 +9,13 @@ tags:
   - meta/core-question
   - ethics
 created: 2026-11-27
+bookmark: CC-011
+canonical_id: cc-011-inquiry-ontology-competency-for-care-and-the-character-of-builders
+aliases:
+  - "Inquiry - Ontology Competency for Care and the Character of Builders"
 ---
 
-# Inquiry: Ontology Competency for Care and the Character of Builders
+# CC-011 Inquiry: Ontology Competency for Care and the Character of Builders
 
 ## Core Statement / Thesis
 Evaluating whether an ontology can support an inquiry of care forces us to confront not only technical competency questions, but fundamental questions about our own ethical responsibility, character, and the cultural role of creation.
@@ -33,5 +37,5 @@ Evaluating whether an ontology can support an inquiry of care forces us to confr
 
 ---
 ## Linked Notes & References
-- Part of the originating thought process: [[Principle - Ontology-Supported Inquiry of Care]]
-- Related consideration: [[Consideration - Defining Enough Care and Legal Precedent]]
+- Part of the originating thought process: [[CC-012 Principle - Ontology-Supported Inquiry of Care]]
+- Related consideration: [[CC-004 Consideration - Defining Enough Care and Legal Precedent]]

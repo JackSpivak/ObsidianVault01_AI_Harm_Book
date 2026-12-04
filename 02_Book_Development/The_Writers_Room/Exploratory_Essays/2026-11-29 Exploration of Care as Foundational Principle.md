@@ -96,8 +96,8 @@ topics: [care, restraint, silence, Cain, heart-brain neurophysiology, session-ca
 
 ## Related
 - [[Handoff - Exploration of Care as Foundational Principle]]
-- [[Verbatim Author Musings & Inquiries — Chronological Capture]]
-- [[Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
-- [[Core - Harms of Restraint or Its Absence in General (Prompt 10)]]
+- [[CC-013 Verbatim Author Musings & Inquiries — Chronological Capture]]
+- [[CC-006 Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
+- [[CC-005 Core - Harms of Restraint or Its Absence in General (Prompt 10)]]
 - [[Research - Ethics of Care, Restraint and the Pathology of Un-caring AI]]
 - [[Research - Biology of Transcendence, Heart-Brain Neurophysiology and the 1930s Emotion Circuits]]

@@ -44,7 +44,7 @@ created: 2026-11-27
 
 **Levels without questions yet**
 - **Data, information:** no questions have been given by the author. The questions "what is it?" and "who, when, where?" were drafted in [[BK-006 Communication Ladder - Elevator Pitch, Crowdfunding Pitch and Wisdom Pyramid]] as placeholders. They have not been confirmed and should not be treated as the author's.
-- **Enlightenment:** no questions given. The vault has "wondering is the first step of enlightenment" in [[Principle - Ontology-Supported Inquiry of Care]]. Whether that is the enlightenment-level question is open.
+- **Enlightenment:** no questions given. The vault has "wondering is the first step of enlightenment" in [[CC-012 Principle - Ontology-Supported Inquiry of Care]]. Whether that is the enlightenment-level question is open.
 
 ## Connection to altitude representation
 - **Likely relation:** the pyramid's higher levels ask from a wider frame, first practical goals, then moral and ethical framing. That resembles developmental altitude, which the Harm Ontology uses for how widely a value structure extends concern ([[Integral Altitude Scale]], [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]]).
@@ -84,7 +84,7 @@ created: 2026-11-27
 - [[BK-010 Council Roster Expansion]]
 - [[BK-011 Council Dialogue Mechanics - Question-Led Councils]]
 - [[Harm Ontology v3 Test Summary]]
-- [[Principle - Ontology-Supported Inquiry of Care]]
+- [[CC-012 Principle - Ontology-Supported Inquiry of Care]]
 - [[Integral Altitude Scale]]
 - [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]]
 - [[HO-II.d.3 Hub and Spoke Pattern]]

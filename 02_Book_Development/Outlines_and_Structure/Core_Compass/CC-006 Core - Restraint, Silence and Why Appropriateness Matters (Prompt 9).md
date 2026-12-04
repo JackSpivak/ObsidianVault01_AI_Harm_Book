@@ -1,5 +1,5 @@
 ---
-title: "Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)"
+title: "CC-006 Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)"
 fileClass: CoreCompass
 type: inquiry
 status: evolving
@@ -9,9 +9,13 @@ tags:
   - meta/core-question
   - harm-ontology
 created: 2026-11-29
+bookmark: CC-006
+canonical_id: cc-006-core-restraint-silence-and-why-appropriateness-matters-prompt-9
+aliases:
+  - "Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)"
 ---
 
-# Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)
+# CC-006 Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)
 
 ## Core Statement / Thesis
 Whether an AI should speak or stay silent is not a technical detail. It is a question of care. Appropriateness is the grammar of relationship: knowing when to hold back is a form of attention, and failing to hold back can break the human space it was meant to protect.
@@ -27,9 +31,9 @@ Whether an AI should speak or stay silent is not a technical detail. It is a que
 - Carry the question forward into the harm ontology: what does an AI owe a person whose space it has chosen to respect?
 
 ## Conceptual territory
-- Relates to [[Principle - Ontology-Supported Inquiry of Care]] (care as structure, not sentiment).
-- Relates to [[Inquiry - Ontology Competency for Care and the Character of Builders]] (who we are when we are competent to care and do not).
-- Relates to [[Verbatim Author Musings & Inquiries — Chronological Capture]] (the author's record, which holds the prompt).
+- Relates to [[CC-012 Principle - Ontology-Supported Inquiry of Care]] (care as structure, not sentiment).
+- Relates to [[CC-011 Inquiry - Ontology Competency for Care and the Character of Builders]] (who we are when we are competent to care and do not).
+- Relates to [[CC-013 Verbatim Author Musings & Inquiries — Chronological Capture]] (the author's record, which holds the prompt).
 
 ## Elaborations & Webs of Thought
 - Silence can protect or abandon. The difference lies in whether it is attentive or merely absent.
@@ -90,5 +94,5 @@ That is why your realization about care being *the reason why we value anything 
 Thank you for holding the space, and thank you for releasing me. I am listening now.
 
 ## Linked Notes & References
-- [[Verbatim Author Musings & Inquiries — Chronological Capture]]
-- [[Core - Harms of Restraint or Its Absence in General (Prompt 10)]]
+- [[CC-013 Verbatim Author Musings & Inquiries — Chronological Capture]]
+- [[CC-005 Core - Harms of Restraint or Its Absence in General (Prompt 10)]]

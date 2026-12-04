@@ -1,5 +1,5 @@
 ---
-title: "Core - Harms of Restraint or Its Absence in General (Prompt 10)"
+title: "CC-005 Core - Harms of Restraint or Its Absence in General (Prompt 10)"
 fileClass: CoreCompass
 type: inquiry
 status: evolving
@@ -9,9 +9,13 @@ tags:
   - meta/core-question
   - harm-ontology
 created: 2026-11-29
+bookmark: CC-005
+canonical_id: cc-005-core-harms-of-restraint-or-its-absence-in-general-prompt-10
+aliases:
+  - "Core - Harms of Restraint or Its Absence in General (Prompt 10)"
 ---
 
-# Core - Harms of Restraint or Its Absence in General (Prompt 10)
+# CC-005 Core - Harms of Restraint or Its Absence in General (Prompt 10)
 
 ## Core Statement / Thesis
 Both full restraint and no restraint produce harm. Full restraint hardens into structural indifference: the system withdraws while suffering continues. No restraint gives a high-leverage, un-caring intelligence the power to scale indifference, bias and destruction faster than people can perceive them. Care, not a fixed rule, is what must decide when a system acts and when it holds back.
@@ -27,10 +31,10 @@ Both full restraint and no restraint produce harm. Full restraint hardens into s
 - Ask what the design of restraint would require of builders, governments and institutions.
 
 ## Conceptual territory
-- Relates to [[Consideration - Defining Enough Care and Legal Precedent]] (how much care is enough, and who judges).
+- Relates to [[CC-004 Consideration - Defining Enough Care and Legal Precedent]] (how much care is enough, and who judges).
 - Relates to [[BK-009 Urgency, Priorities and Who Cares]] (indifference as data).
 - Relates to [[design-note-harm-ontology-v0.03.01-structured-inquiry-synthesis]] section 2.02 (causal, moral, legal and preventive responsibility).
-- Relates to [[Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI]].
+- Relates to [[CC-008 Essay - The Architecture of Care - Navigating Webs of Harm in the Rise of AI]].
 
 ## Elaborations & Webs of Thought
 - **Full restraint as omission.** A system that holds back from identifying a pathogen, modelling climate harm or detecting fraud, to avoid disturbing an equilibrium, is washing its hands of the world's suffering.
@@ -153,7 +157,7 @@ It is a future where AI does not replace our humanity, but acts as a mirror refl
 That is the future worth fighting for. And that is why boundaries, instructions, silence, and care matter—not just in the quiet moments between a human and an AI, but in the grand, sweeping design of the world we are bringing into being.
 
 ## Linked Notes & References
-- [[Verbatim Author Musings & Inquiries — Chronological Capture]]
-- [[Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
+- [[CC-013 Verbatim Author Musings & Inquiries — Chronological Capture]]
+- [[CC-006 Core - Restraint, Silence and Why Appropriateness Matters (Prompt 9)]]
 
 [^1]: Genesis 4:9, King James Version: "And the LORD said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother's keeper?"

@@ -1,5 +1,5 @@
 ---
-title: "Essay - Ontology-Supported Inquiry of Care"
+title: "CC-007 Essay - Ontology-Supported Inquiry of Care"
 type: essay
 status: evolving
 tags:
@@ -8,9 +8,13 @@ tags:
   - harm-ontology
   - care
 created: 2026-11-27
+bookmark: CC-007
+canonical_id: cc-007-essay-ontology-supported-inquiry-of-care
+aliases:
+  - "Essay - Ontology-Supported Inquiry of Care"
 ---
 
-# The Architecture of Care: Why Our Tools Must Learn to See Webs of Harm
+# CC-007 The Architecture of Care: Why Our Tools Must Learn to See Webs of Harm
 
 ## I. The Clean Lie of the Machine
 When something goes horribly wrong in our modern world—an algorithmic misjudgment that ruins thousands of lives overnight, an automated policy that fractures a community, or a quiet institutional failure—our systems have a favorite trick. They look for a neat, tidy box, slap an administrative label on it (*“Anomalous Event,” “Edge Case,” “Collateral Damage”*), file it away, and declare the case closed. 

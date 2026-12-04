@@ -25,3 +25,4 @@ Click the arrow beside an item to open or close its branch.
 	- [[ME-006 Method Toolkit - Vision, Purpose, Mission, Five Whys and FMEA|ME-006 - Method toolkit]]: vision, purpose, mission, five whys and FMEA as the standing set.
 	- [[ME-007 Searchlight Cues for Latent Harmfulness across DUL Entities|ME-007 - Searchlight cues]]: scanning for structural and behavioral cues of latent harmfulness across DUL entities.
 	- [[ME-008 Test Case Corpus for Harm Detection|ME-008 - Test case corpus]]: Dodd-Frank, court filings and insurance claims run through the ontology, logging what it detects.
+	- [[ME-009 Process Working with AI LLM - Problems and Fixes|ME-009 - Working with an LLM]]: recurring failures in long revision work, with the fix for each, recorded as they were hit.
