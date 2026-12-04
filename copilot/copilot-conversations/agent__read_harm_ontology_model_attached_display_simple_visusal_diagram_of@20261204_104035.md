@@ -7,7 +7,7 @@ model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Harm ontology perspective diagram"
-usage: '{"usedTokens":26633,"contextWindow":1048576,"updatedAt":1796407401248}'
+usage: '{"usedTokens":27338,"contextWindow":1048576,"updatedAt":1796407681947}'
 ---
 
 **user**: read harm ontology model attached
@@ -192,3 +192,37 @@ By making `PerspectiveSpecification` the domain for these operational and contex
 * The **`PerspectiveType`** remains the stable, permanent blueprint (the tradition, school of thought, or master vocabulary).
 * The **`PerspectiveSpecification`** acts as the fully configured, domain-bound instrument used in the trenches of an actual assessment.
 [Timestamp: 2026/12/04 11:03:13]
+
+**user**: in that case how do we determain whether to put perspectivetype or perspectivespecification in the rdfs:domain of a vocabulary for example   LegalPerspectiveVocabulary a skos:ConceptScheme
+
+having PerspectivalHarmCategory a skos:Concept as a member
+[Timestamp: 2026/12/04 11:07:58]
+
+**ai**: To determine whether `PerspectiveType` or `PerspectiveSpecification` should be in the `rdfs:domain` when linking to a SKOS vocabulary (like `skos:ConceptScheme` or `skos:Concept`), we have to look at the architectural boundary established in the model: **the strict separation between the DUL (Upper Ontology) Layer and the SKOS (Vocabulary) Layer.**
+
+In the draft model, this is explicitly addressed under **"Attachment Rule (DUL Layer vs. Vocabulary Layer)"**:
+> *Do concept schemes or skos:Concepts attach/subclass to dul:Description?* **No.** 
+> The *Perspective itself* (`PerspectiveType`) is a DUL class instance residing under `dul:Description`. The *catalogs and concept schemes* (`skos:ConceptScheme` and `skos:Concept`) exist purely in the SKOS vocabulary layer.
+
+Here is how you decide which goes into the `rdfs:domain` for a vocabulary property:
+
+### 1. For Structural / Definitional Links $\rightarrow$ `PerspectiveType`
+If the property defines what a master perspective *inherently consists of* as a body of thought or catalog of concepts, the domain is **`PerspectiveType`**.
+* **Example Property:** `hovoc:usesHarmCategory` (or a property linking a perspective to a concept scheme / catalog).
+* **Why:** A legal perspective as an intellectual tradition (`PerspectiveType`) *inherently* utilizes the `LegalPerspectiveVocabulary` and its harm categories. You don't reinvent the vocabulary for every single case snapshot (`PerspectiveSpecification`); the master type owns the master catalog relationship.
+* **Turtle Representation:**
+  ```turtle
+  hovoc:usesHarmCategory a owl:ObjectProperty ;
+      rdfs:domain hovoc:PerspectiveType ;
+      rdfs:range hovoc:PerspectivalHarmCategory .
+  ```
+
+### 2. For Operational / Application Links $\rightarrow$ `PerspectiveSpecification`
+If the property defines how a concept or catalog subset is *activated, constrained, or filtered* for a specific assessment, the domain is **`PerspectiveSpecification`**.
+* **Example Property:** `hovoc:activeCategoryFocus` or `hovoc:appliesCategory` (linking a case-specific lens to a subset of categories).
+* **Why:** When assessing Case #2026-001, the investigator doesn't use every single category in the legal vocabulary; their `PerspectiveSpecification` might select only a specific subset (e.g., tortious harm and breach of contract) to focus on. 
+
+### Rule of Thumb for Your Vocabulary:
+* **The Catalog / Concept Scheme Level (`skos:ConceptScheme`):** Attached to the **`PerspectiveType`** because the master vocabulary belongs to the master framework.
+* **The Case-Specific Application Level (`skos:Concept` usage):** Bound to the **`PerspectiveSpecification`** (via properties like `claimsCategory` or case-specific filtering) because the active subset of concepts used in an assessment belongs to the snapshot.
+[Timestamp: 2026/12/04 11:07:58]
