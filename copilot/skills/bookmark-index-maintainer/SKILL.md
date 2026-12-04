@@ -176,12 +176,12 @@ Before any routing, read the note's frontmatter:
 
 | `kind` | Destination index | Status |
 |---|---|---|
-| `ontology` | Harm Ontology bookmark index, under the matching version (`v0.03.01`) | Exists: `01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md` |
+| `ontology` | `_Harm Ontology Bookmark Index` — the **topic** index, which owns `HO-*` numbering across all releases | Exists: `01_Harm_Ontology_Engine/_Harm Ontology Bookmark Index.md`. Pages live in `01_Harm_Ontology_Engine/Ontology Ideas/`. The `v0.03.01` index is an **iteration** index and is not a destination for new topic notes. |
 | `book` | `_Book Development Bookmark Index` | Exists: `02_Book_Development/Book Ideas/` |
-| `core-compass` | Core Compass bookmark index, in `02_Book_Development/Outlines_and_Structure/Core_Compass/` | **Does not exist yet.** Hold the note until it is created (see the proposal, step 4). |
-| `method` | Method bookmark index, in `00_Methods/` | **Does not exist yet.** Hold the note until it is created (see the proposal, step 4). |
+| `core-compass` | `_Core Compass Bookmark Index` | Exists but empty: `02_Book_Development/Outlines_and_Structure/Core_Compass/`. Prefix unset — propose one with the first entry. |
+| `method` | `_Method Bookmark Index` | Exists but empty: `00_Methods/`. Prefix unset — propose one with the first entry. |
 
-A note whose kind has no index yet stays in `_Unfiled Ideas` and is reported as "waiting for index". It is not forced into a nearby index.
+A note whose kind has no index at all stays in `_Unfiled Ideas` and is reported as "waiting for index". It is not forced into a nearby index. An index that exists but has no prefix yet is usable: propose the prefix and the first entries together, and register the prefix in the master index in the same step.
 
 Before placing a possible branch, ask *which* index it belongs to, not just *where* in the current one. Classify by **where the idea should end up**, not by what it's about:
 

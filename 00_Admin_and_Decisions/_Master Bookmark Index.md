@@ -43,7 +43,7 @@ created: 2026-11-10
 - [[_Book Development Bookmark Index|Book Development]]: **live** (registered 2026-11-27)
 	- `canonical_id: book-development-index` · prefix `BK-`
 	- Scope: developing the book itself: narrative devices and structure, voice and audience, framing, editorial councils and method. Ontology and AI-safety ideas stay in their own indices.
-	- Pages live in `02_Book_Development/Book Ideas/` (BK-010 and BK-011 in `01_Harm_Ontology_Engine/Ontology Ideas/`). Root page: `BK-000 Book Development Root`.
+	- Pages live in `02_Book_Development/Book Ideas/`. Root page: `BK-000 Book Development Root`.
 
 ## Summary
 The master index was created so the routing check in bookmark-index-maintainer v1.3 has one place to find all indices.
