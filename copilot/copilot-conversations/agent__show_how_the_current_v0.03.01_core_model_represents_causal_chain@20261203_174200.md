@@ -1040,3 +1040,15 @@ Yes.
 **ai**: 
 <!-- copilot-message {"tools":["read (read): CLAUDE.md","Set-Location \"ObsidianVault01_AI_Harm_Book\"; \"Obsidian:\"; (Get-Process Obsidian -ErrorAction SilentlyContinue | Measure-Object).Count; \"git:\"; git status --short | Select-Object -First 20 (execute)"]} -->
 [Timestamp: 2026/12/04 10:03:00]
+
+**user**: last command was incomplete and aborted
+execute the rename and move, folder and contents specifically:
+1. rename folder to 00_Core_Compass
+2. move to vault root
+3. fix all functional and governance issues mentioned above
+4. fix any additional issues that the rename causes
+[Timestamp: 2026/12/04 10:06:19]
+
+**ai**: Obsidian is running (5 processes), but a same-volume folder rename is quick; I'll attempt it and verify immediately.Moved intact: 18 files. Now the fixes.
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Decisions_Log.md","Set-Location \"ObsidianVault01_AI_Harm_Book\"; \"--- Obsidian processes ---\"; @(Get-Process Obsidian -ErrorAction SilentlyContinue).Count; \"--- Outlines_and_Structure ---\"; Get-ChildItem \"02_Book_Development\\Outlines_and_Structure\" -Force | Select-Object Mode,Name; \"--- root dirs ---\"; Get-ChildItem -Directory -Force | Select-Object -ExpandProperty Name (execute)","Set-Location \"ObsidianVault01_AI_Harm_Book\" $src = \"02_Book_Development\\Outlines_and_Structure\\Core_Compass\" $dst = \"00_Core_Compass\" \"before: \" + (Get-ChildItem -LiteralPath $src -Recurse -File | Measure-Object).Count + \" files\" try { Move-Item -LiteralPath $src -Destination $dst -ErrorAction Stop \"MOVE ok\" } catch { \"MOVE FAILED: \" + $_.Exception.Message } \"after: \" + (Get-ChildItem -LiteralPath $dst -Recurse -File -ErrorAction SilentlyContinue | Measure-Object).Count + \" files under 00_Core_Compass\" \"src exists: \" + (Test-Path -LiteralPath $src) \"tree:\" Get-ChildItem -LiteralPath $dst -Recurse | ForEach-Object { \" \" + $_.FullName.Replace((Get-Location).Path + '\\','') } (execute)","edit (edit): 00_Core_Compass/CoreCompass Status.base","edit (edit): 00_Admin_and_Decisions/_Master Bookmark Index.md","edit (edit): 00_Admin_and_Decisions/FileClasses/CoreCompass.md"]} -->
+[Timestamp: 2026/12/04 10:06:19]
