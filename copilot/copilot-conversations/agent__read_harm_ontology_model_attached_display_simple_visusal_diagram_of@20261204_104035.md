@@ -7,7 +7,7 @@ model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Harm ontology perspective diagram"
-usage: '{"usedTokens":36197,"contextWindow":1048576,"updatedAt":1796409193498}'
+usage: '{"usedTokens":45226,"contextWindow":1048576,"updatedAt":1796409700739}'
 ---
 
 **user**: read harm ontology model attached
@@ -249,3 +249,47 @@ I want the table to include columns for:
 | `vulnerabilityProfile` | `dul:AffectedEntity` or `dul:Object` | Characterizes the specific susceptibilities, pre-existing conditions, or path-dependencies of the affected entity under review. | An impact that is harmless to a robust, resilient entity can be catastrophic to a vulnerable or fragile entity (e.g., mild data exposure for an average user versus a targeted digital leak for a protected whistleblower or endangered system). This property allows the specification to tune its evaluation of harm relative to the specific capacities and vulnerabilities of the affected party. | Unlike general properties of the target entity, `vulnerabilityProfile` is defined *relative to the perspective*, capturing which dimensions of fragility the perspective's framework is sensitized to detect. |
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)"]} -->
 [Timestamp: 2026/12/04 11:32:51]
+
+**user**: this is a very small sample output but definitely has the flavor i am seeking.
+for example i know we have discussed a lot about an assessment determiining impacts like
+1. geographic scope and scale of harm
+2. social or relational scope and scale of harm
+3. moral or integral "altitude" of scope and scale of harm
+4. blind spots (intentional or unintentional)
+5. high level (conceptual) types of harm examined
+
+potentially many more.  do you see a pattern based in our vault conversations?
+I don't know how many to specifically ask for but i am sure there are many
+[Timestamp: 2026/12/04 11:41:25]
+
+**ai**: Yes, absolutely! Reviewing our vault notes—particularly [[HO-II.d Perspective - Ten Optional Properties]], [[PerspectiveStructure Proposal Draft 3.1]], [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]], and our recent conversation on **Moral/Developmental Altitude** and **Trade-off Tracking**—reveals a very clear, robust pattern. 
+
+The pattern is that a **`PerspectiveSpecification`** acts as a multi-dimensional **camera rig**. To evaluate harm rigorously without hiding political or ethical trade-offs behind a single "greater good" label, the specification must capture several independent structural axes:
+
+1. **Spatial & Geographic Scale** (Where is the impact felt?)
+2. **Social & Relational Scope** (Who is inside or outside the circle of concern?)
+3. **Moral & Developmental Altitude** (What level of consciousness, maturity, or systemic complexity is the perspective operating from?)
+4. **Epistemic Optic & Blind Spots** (What is intentionally/unintentionally excluded from view?)
+5. **Conceptual Harm Taxonomy** (Which high-level category of harm does the lens prioritize?)
+
+Here is an expanded table capturing these structural dimensions as proposed properties for `PerspectiveSpecification`:
+
+| 1. Proposed Name (CamelCase) | 2. Entity Range (`dul:Entity` or Subclass) | 3. One-Sentence Definition | 4. Rationale (Situational Richness) | 5. Distinctiveness (Uniqueness) |
+| :--- | :--- | :--- | :--- | :--- |
+| `geographicScope` | `dul:Region` or `dul:SpaceRegion` | Specifies the spatial or territorial boundary (local, regional, national, global) within which effects and harms are tracked. | A policy or corporate action might yield net-positive utility locally while exporting catastrophic toxic or economic externalities across national borders. Unless the geographic scope is explicitly declared on the specification, an assessment can falsely claim "no harm detected" simply by drawing its perimeter too narrowly around the primary beneficiary. | Unlike general spatial location, `geographicScope` defines the explicit **perimeter of accountability** for outward-radiating consequences. |
+| `relationalScope` | `dul:Collection` or `dul:SocialAgent` | Defines the boundaries of the social, organizational, or ecological network whose interests are factored into the evaluation. | Different traditions draw the line of who "counts" differently—some perspectives evaluate harm strictly for direct contract holders or shareholders, while others include supply-chain workers, future generations, or non-human ecological participants. Declaring the relational scope makes explicit whether a perspective operates on narrow tribal/commercial lines or expands its circle of consideration. | Unlike abstract moral circles, `relationalScope` anchors the concrete structural network or stakeholder groups actively mapped during the assessment. |
+| `developmentalAltitude` | `dul:Abstract` or `dul:Concept` | Represents the hierarchical level of cognitive, cultural, or moral complexity (e.g., egocentric, ethnocentric, worldcentric, or integral) from which the assessment is conducted. | As noted in our vault discussions on [[Integral Altitude Scale]], identical events are interpreted entirely differently depending on the maturity altitude of the observer (e.g., viewing rules as absolute decrees versus systemic emergent contracts). Tracking altitude prevents flattening multi-layered philosophical or societal critiques into a single flattened score. | Unlike traditional demographic or institutional roles, `developmentalAltitude` captures the structural complexity and worldview maturity of the interpretive framework itself. |
+| `epistemicBlindSpot` | `dul:Description` or `dul:Concept` | Explicitly records what the perspective deliberately excludes, filters out, or is structurally incapable of seeing due to its foundational commitments. | No single perspective is omniscient; every lens achieves focus by ignoring vast fields of data (e.g., an economic lens ignoring somatic trauma; a strictly short-term legal lens ignoring systemic feedback loops). Naming blind spots directly prevents false claims of neutrality and prepares the system to pair complementary lenses. | Unlike general scope limits, `epistemicBlindSpot` models the *active structural omission*—what the lens is blind to precisely because of how its core optics are tuned. |
+| `primaryHarmFamily` | `dul:Concept` (`hovoc:PerspectivalHarmCategory`) | Identifies the top-level catalog branch or category family (e.g., Experiential, Welfare, Deontological, Teleological, Systemic) that anchors the perspective's evaluative vocabulary. | Different disciplines conceptualize the ultimate nature of harm differently—some treat harm strictly as subjective suffering, others as rights violations, and others as structural equilibrium failures. Declaring the primary harm family anchors the evaluation in its correct philosophical genealogy so that trade-offs between competing definitions of harm can be explicitly surfaced. | Unlike specific case verdicts or point determinations, `primaryHarmFamily` names the foundational *axiological pillar* the perspective uses to define what counts as damage. |
+<!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)"]} -->
+[Timestamp: 2026/12/04 11:41:25]
+
+**user**: thank you.  you captured my specific guidance but not the core requirement to perform an open-ended exhaustive creative search for these exact sorts of properties that would be relevant to discovery or assessment of harm across dul:Entity subclasses and types.
+
+Please repeat the exact same exercise from scratch/beginning preserving and extending
+1. perform an open-ended exhaustive creative search for these exact sorts of properties that would be relevant to discovery or assessment of harm across dul:Entity subclasses and types.
+2. sort the output table by descending relevance to discovery or assessment of harm
+[Timestamp: 2026/12/04 11:46:17]
+
+**ai**: 
+[Timestamp: 2026/12/04 11:46:17]
