@@ -2,13 +2,13 @@
 epoch: 1796344920840
 mode: agent
 backendId: opencode
-sessionId: "ses_dc180959dffe9DR8g5tdDOwcXs"
+sessionId: ses_dc180959dffe9DR8g5tdDOwcXs
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-topic: "v0.03.01 core model causal chain"
+topic: v0.03.01 core model causal chain
 usage: '{"usedTokens":116344,"contextWindow":200000,"updatedAt":1796363938277}'
-lastAccessedAt: 1796360217596
+lastAccessedAt: 1796402133436
 ---
 
 **user**: show how the current v0.03.01 core model represents causal chain
