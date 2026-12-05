@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm ontology perspective diagram"
-usage: '{"usedTokens":118776,"contextWindow":200000,"updatedAt":1796418713219}'
+usage: '{"usedTokens":68092,"contextWindow":200000,"updatedAt":1796419350671}'
 lastAccessedAt: 1796418260549
 ---
 
@@ -1012,5 +1012,168 @@ Two things follow, and I would do either on your word:
 **user**: the reason i want to know is that we need to do a naming exercise and examine tensions like these and also tension with the meaning and intention of what the actual relationship is that the property intends to represent
 [Timestamp: 2026/12/04 14:13:56]
 
-**ai**: 
+**ai**: Right — this is the part where naming is doing ontology work rather than labelling. Three different kinds of tension are tangled together in the list, and only the third kind changes the model.
+
+1. **Cosmetic** — the name is fine, the style is inconsistent (noun vs verb vs `has`-prefix).
+2. **Structural** — the name hides direction, cardinality or inheritance, so a reader cannot tell what relation it is.
+3. **Substantive** — the name asserts something the ontology says must be *assessed*, or merges two different relations that need splitting.
+
+The vault already has three governing precedents to name against:
+
+- **Direction is fixed by the name:** "The perspective is the domain, the category is the range... Not to be confused with `heldBy`, which runs from a holder to a perspective" ([[Harm Ontology v0.03.01 Draft Model]], Relations).
+- **Levels and thresholds are individuals, not literals:** `confidenceLevel` points to `ConfidenceLevel` individuals, `atHorizon` to a `Horizon` individual with `horizonKind`, `horizonReference`, `horizonStart`, `horizonEnd` ([[Decisions_Log]] 2026-11-28, S26 item 5).
+- **Evaluative attributes are Assessments with `assessedBy`, not flat facts** ([[PerspectiveStructure (revised)]], consolidation rule from Hart).
+
+### Substantive tensions — the name misdescribes the relation
+
+| Property | Tension | What the name asserts vs. what the relation is | Proposed |
+| :--- | :--- | :--- | :--- |
+| `epistemicBlindSpot` | Evaluative | Asserts the lens *has* a blind spot; the vault models blind spots as omission assessments (`blindSpot › negligent · suppressed` under group 11), i.e. a claim *about* the lens | `assessedOmission` with `omissionKind = blindSpot` |
+| `falsificationConditions` | Evaluative + cardinality | Plural conditions read as a fixed list; in OWL a property needs one range, and each falsifier is an assessment of the lens | `falsifiedBy` → `Observation` or `Falsifier` individual |
+| `developmentalAltitude` | Evaluative + literal | Reads as a value; the vault requires an Assessment carrying scale and `assessedBy` | `assessedAltitude` → `Altitude` individual (scale + assessedBy) |
+| `agenticAttributionBias` | Presupposition | "Bias" presupposes a correct attribution exists, which the ontology denies; intent is a *default tendency* | `defaultAgencyLocus` |
+| `autonomyRespectLevel` | Presupposition | "Level" implies a graded scale; the Kantian distinction is categorical (end vs. means) with degrees of violation | `respectForAgencyCriterion` |
+| `flourishingCapacityIndex` | Presupposition | "Index" implies aggregation, which Nussbaum explicitly refuses for incommensurable capabilities; also "capacity" vs. her term, capability | `valuedCapabilitySet` → `Collection` of SKOS concepts (matches [[HO-017 Harm as Setback to What Is Valued - Perspective Value Articulation]]) |
+| `reversibilityTolerance` | Wrong holder | Reads as the lens tolerating irreversibility; reversibility is a neutral property of an `Effect` ([[HO-I.b Effect and Cascades]]), so only a *weight* can live on the lens | `irreversibilityWeight` (data value) |
+| `salienceThreshold` | Two relations, one name | Conflates *detection* threshold (instrument sensitivity, already `instrumentResponse` in group 6) with *materiality* threshold (de minimis, a normative cutoff) | `detectionThreshold` and `materialityThreshold` |
+| `causalAttributionModel` | Description vs. evaluation | Merges the description of a mechanism (`causalModel`, group 6) with the legal test for assigning responsibility (`causationTest`, Legal profile) | `causalModel` and `imputationTest` |
+| `remedialJurisdiction` | Direction + authority | "Jurisdiction" covers both whose *standard* applies and whose *authority* can enforce; folding them hides that a case can sit in different ones | `standardJurisdiction` and `enforcementAuthority` |
+| `statutoryBurdenOfProof` | Over-restriction | "Statutory" excludes engineering safety cases and clinical diagnosis, which have burdens that are not statutory; duplicates the Legal profile's existing `standardOfProof` | `standardOfProof` (reuse vault name) |
+| `domainStandardProfile` | Three collisions | "Domain" is reserved for OWL meaning by the 2026-11-17 decision; "standard" carries the benchmark/codified-specification ambiguity the design notes warn about; "profile" already means a SHACL profile | `referencedSpecificationSet` |
+| `governingAssessmentProcedure` | Direction | The ledger models `AssessmentProcedure` as a class with rules; "governing" hides whether the lens *requires* a procedure or the assessment *followed* one | `requiresProcedure` (lens → procedure) or `followsProcedure` (assessment → procedure) |
+| `primaryHarmFamily` | Cardinality + wrong metaphor | "Family" implies kinship; "primary" implies the others are secondary, but the model expects several catalogs to apply at once | `recognisedCatalog` (repeatable) |
+| `normativeBaseline` | Wrong adjective | The baseline is counterfactual/comparative, not normative; the normative part is the standard, a different property | `comparisonBaseline` |
+| `observationalAperture` | Duplicate | Names physical intake, but group 6 already has `method` + `instrumentResponse`; "aperture" is analogy leaking into the schema | `observationMethod` (or fold into `method`) |
+| `assessorPositionality` | Collides with a type-level claim | Conflicts with the Ethics review's `assumedPositionality`, which is what a *tradition* presupposes; also three holder-ish names now exist (`heldBy`, `usedBy`, `assessorPositionality`) | `assessorStandpoint` |
+| `cascadeDepthLimit` | Data vs. object | A limit is a number; per the 2026-11-28 decision such values point to individuals (cf. `maxHorizon` in ledger H3) | `maxCascadeDepth` → `DepthLimit` individual |
+| `temporalStatusFilter` | Invents vocabulary | The vault already split realised from projected harm and has `temporalStatus: Realised | Projected`; "filter" names a device, not a distinction | `admitsTemporalStatus` (or drop; reuse existing terms) |
+| `admissibleBearerDomain` | Duplicate of `moralStandingCriteria` | Criteria (conditions) and Domain (set) express one relation twice | keep one: `admitsBearerKind` (repeatable, range `dul:Entity` subclass) |
+
+### The clusters that are not naming problems
+
+These will not be fixed by renaming; they need a split or merge decision first.
+
+- **The "who counts" cluster.** `relationalScope`, `geographicScope`, `admissibleBearerDomain` and `moralStandingCriteria` all answer a version of "who or what is inside". [[PerspectiveStructure (revised)]] already separates three axes — `socialScope` (size), `moralCircle` (which beings count), `whoseInterests` (whose interests are served) — while our `relationalScope` collapses all three into one name. Recommendation: delete `relationalScope` and adopt the three vault axes; keep `geographicScope` (or `spatialScope`, which also covers orbital, maritime and digital space).
+- **The "rules" cluster.** `appliedEvaluativeStandard`, `governingAssessmentProcedure`, `domainStandardProfile`, `statutoryBurdenOfProof`, `remedialJurisdiction` and `dutyBearerAllocation` are six names for standard, procedure, referenced specifications, evidentiary rule, authority and obligation. The vault's own distinction is the guide: a standard is a benchmark of conduct, a specification is a codified test method, a procedure is a workflow with rules. Name each to only one of those.
+- **The "evidence" cluster.** `falsificationConditions`, `epistemicConfidenceModel`, `salienceThreshold`, `reversibilityTolerance` and `temporalStatusFilter` mix refutation, belief-update, detection sensitivity, weighting and admissibility. The Logic Council's own pair is cleaner: `priors` + `updateRule` + `falsifiers`. Adopt those three names and carry the rest as values.
+
+### Naming policy to settle, so this stops recurring
+
+1. **Object properties read as verbs with a stated direction** (`usesHarmCategory`, `admitsBearerKind`, `followsProcedure`); **value properties take `has`- or a measured noun** (`hasMaterialityThreshold`, `assessedAltitude`).
+2. **Singular range per property.** If a lens can hold two baselines for two bearer kinds, the answer is a reified `Baseline` individual qualified by bearer kind, not a plural property name.
+3. **Repeatable and time-indexed unless proven otherwise**, matching `heldBy`/`usedBy`.
+4. **Reuse an existing vault name before inventing a synonym** (`standardOfProof`, `spatialScope`, `temporalScope`, `falsifiers`, `updateRule`, `moralCircle`, `objectOfAttention`).
+5. **No evaluative name on the lens.** If a human must judge it, the name belongs on an assessment or determination, not on `PerspectiveSpecification`.
+6. **No word that already has a reserved sense:** domain, profile, standard (unqualified), model.
+
+Two of these renames would change what the ontology represents rather than how it reads: splitting `salienceThreshold` into detection versus materiality, and splitting `remedialJurisdiction` into standard jurisdiction versus enforcement authority. `jurisdictionalFramework` was pointing at the second one all along, which is why it felt lost when folded.
+
+Shall I write this as a naming-review note next to [[PerspectiveStructure (revised)]], with the 30-row inventory, these tensions, and the six policy rules as proposals?
 [Timestamp: 2026/12/04 14:13:56]
+
+**user**: thanks.  i am not ready to do this right now but record it as an open item and a blocker for creating a full turtle representation or compendium
+[Timestamp: 2026/12/04 14:15:51]
+
+**ai**: Recorded as **S42** in [[v0.03.01 — Feature Roadmap and Change Ledger]], section 1. Schema and structure, directly under S41.
+
+**What the row says**
+
+- **Type** `Open Issue` · **Status** `Open` · **Date** 2026-12-04 · **Pri** `H`.
+- **Item:** the 29-property list gathered in today's chat, with the explicit note that none of it exists in a vault note; the type-vs-specification placement being unresolved (rule and one precedent pair exist, but S28's test has never been run over groups 0–12); the naming tensions grouped by kind (evaluative names that should be Assessments, two-relations-in-one-name, wrong holder, duplicate relation, collapsed vault axes); and the six naming-policy questions.
+- **Also carried:** `jurisdictionalFramework` should come back as `standardJurisdiction` + `enforcementJurisdiction`, and `analyticalResolution` needs reinstating.
+- **Blocks:** full Turtle representation, compendium build.
+- **Relates to / blocked by:** S25 (naming test), S28 follow-up (b) (placement test on PerspectiveType groups 0–12), S6 (representation of the display groups), HD28 (vocabulary placement).
+- **Why:** names currently hide direction, cardinality, inheritance and the description/evaluation split, so a Turtle rendering would harden the wrong relations; placement decides tradition-default vs per-use setting before anything can be built.
+
+I also bumped the note's `updated:` frontmatter to 2026-12-04. Nothing else was written — no inventory note, no naming-review note, and the naming exercise is untouched.
+
+One flag: S28's follow-up (b) is the real gate on the placement half of S42, so when you do come back to this, S42 can only close after (b) runs. If you'd rather keep them strictly ordered, I can note S42 as explicitly "blocked by S28 (b)" rather than "relates to".
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/12/04 14:15:51]
+
+**user**: another open question is how to capture the rich narrative about the intention and use of each of these properties.  i think we have touched this conversation before without decision..  i believe that we can capture this narrative in a concept structure much like we are doing for perspectivalHarmCategories and attach somehow to the properties but i am less sure how. owl and rdfs dont permit properties on properties.  do we have to reify or is there an alternative way to do this?
+[Timestamp: 2026/12/04 14:20:35]
+
+**ai**: Your memory is right — this has come up three times without a decision, and the vault records all three:
+
+- [[Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed]] (HD28): "Where should the richness of harm-type language live… **Open.** Not yet chosen."
+- [[HO-II.d.3 Hub and Spoke Pattern]], open question 3: "Where should the narrative for a hub live: on the schema property, on the hub concept, or split?"
+- [[Harm Ontology Migration Plan]], phase 4: "Every v3 element gets definition, scope note, example, history note and citations," with the rule that the Compendium is *generated* from the `.ttl`, never hand-edited.
+
+So this is not a new decision family. It is HD28 — the narrative-versus-reasoning question — asked at the property level.
+
+## 1. The premise needs one correction, and the correction is the answer
+
+OWL and RDFS **do** permit annotations on properties. `rdfs:label`, `rdfs:comment`, `skos:definition`, `skos:scopeNote`, `rdfs:isDefinedBy` all routinely take a property IRI as subject. Without that, a property could not even have a label.
+
+What OWL 2 DL forbids is using a **logical** property on a property IRI. You cannot write `:salienceThreshold :hasIntent :X` where `:hasIntent` is an object property, because that makes `:salienceThreshold` both an object property and an individual. OWL 2's punning allowance covers class↔individual and object-property↔annotation-property; it does not cover object-property↔individual.
+
+So the real constraint is narrow: **you may attach annotations, and you may attach a link that is itself an annotation, but you may not reason over properties as individuals.** Everything else — intent, use, boundary, provenance, disciplinary disagreement, supersession — can be carried richly, one hop away, by a first-class resource.
+
+That first-class resource is exactly what you already built for `perspectivalHarmCategories`: an individual that carries SKOS annotations, with the schema slot pointing at it.
+
+## 2. Five routes, and what each one actually costs
+
+| Route | Where the narrative lives | OWL 2 DL | Reasoner sees it | Completeness checkable | Vault precedent | Good for |
+|---|---|---|---|---|---|---|
+| **1. Annotation on the property** | `skos:definition`, `skos:scopeNote`, `skos:example`, `skos:historyNote`, `dcterms:source` on `ho:…` | Legal (annotation assertions) | No | Yes (SHACL on the property IRI) | Draft Model: every class carries `skos:definition` + `skos:scopeNote`; `.owl` already carries an untyped `rdf:Description` on `developmentalAltitude` ([[HO-II.d.3 Hub and Spoke Pattern]], item 40) | The one-line definition. Nothing comparative. |
+| **2. Hub concept per property** | A `skos:Concept` in `hov:` (definition, scope note, example, explanation, history note, status, discipline spokes with mapping grades), linked by `rdfs:isDefinedBy` | Legal (one annotation triple) | No | Yes (SHACL: every `owl:ObjectProperty` must have one) | [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] — the hub table already has a **`Documents`** field naming the property it documents | Intent, use, boundaries, convergence, disagreement. This is the compendium chapter. |
+| **3. Axiom annotation** (`owl:Axiom` reification) | `owl:annotatedSource` / `annotatedProperty` / `annotatedTarget` + `rdfs:comment` | Legal, standard | No | Possible but awkward | Not yet used | *Why this particular axiom* — e.g. the S42 argument for why `salienceThreshold` sits on the specification and not the type |
+| **4. Value reification** (property → individual of a class) | The *class* of the value carries the narrative and can be reasoned over | Legal | Yes | Yes | Decided 2026-11-28: `confidenceLevel` → `ConfidenceLevel` individuals; `atHorizon` → `Horizon` individual with `horizonKind`, `horizonReference`, `horizonStart/End` | When the *kind of thing recorded* has structure — threshold, horizon, baseline, model. Not the property's own documentation. |
+| **5. OWL Full / punning the property as an individual** | Anything, anywhere | **No** — DL profile lost | Yes in OWL Full only | No | None, deliberately | Nothing here. It would forfeit reasoner checking and Protégé validation, which the vault relies on. |
+
+Route 5 is the tempting one and the one to refuse. Route 3 is genuinely useful but only for single axioms; it is not a general narrative mechanism.
+
+## 3. The shape I would propose (as a proposal, not a decision)
+
+Do 1 + 2 as the general mechanism, 3 for placement justifications, 4 where the value is structured. Never 5.
+
+```turtle
+ho:salienceThreshold a owl:ObjectProperty ;
+    rdfs:isDefinedBy hov:salienceThresholdHub ;   # the only link; an annotation property
+    rdfs:label "salience threshold"@en .
+
+hov:salienceThresholdHub a skos:Concept ;
+    skos:inScheme hov:perspectivePropertyHubs ;
+    skos:prefLabel "salience threshold"@en ;
+    skos:definition "..."@en ;   # intention: the design problem it solves
+    skos:scopeNote  "..."@en ;   # boundary: what it is not, and what it must not merge with
+    skos:example    "..."@en ;   # use: what a user writes, in a real case
+    skos:historyNote "..."@en ;  # why added, what it absorbed, what superseded what
+    dcterms:source <…session-2026-12-04> ;
+    ho:changesQuery "..."@en ;   # the pragmatic test: which query or Divergence flips?
+    skos:narrower hov:detectionThreshold , hov:materialityThreshold .  # the split, visible
+```
+
+Three properties of this arrangement matter:
+
+- **The link is one annotation triple.** `rdfs:isDefinedBy` already exists; the naming rule says reuse before inventing, so a new `hov:documentedBy` needs an argument.
+- **The documentation lives in `hov:`, the schema in `ho:`.** Keeping them in separate namespaces preserves the three-layer table in the crosswalk, and stops `PropertySpecification`-style classes leaking into the reasoning TBox.
+- **The split rule from the hub paper applies unchanged:** anything true of the property as a whole goes to the hub; anything about one discipline's reading of it goes to its spoke, with a mapping grade and a one-line reason. That is how "intention and use" gets pluralised honestly — legal reading of "burden of proof" is not the engineering reading, and the scheme can hold both without the property changing.
+
+## 4. What goes where — the design question behind the mechanism
+
+The conflation to avoid is between four different narratives that all sound like "about this property":
+
+| Narrative | About | Home | Mechanism |
+|---|---|---|---|
+| **Intention** — why the slot exists, what design problem it solves | the property, across all uses | Hub concept (`skos:definition`, explanation) | Route 2 |
+| **Use** — what you write in it, which query or verdict changes | the property, across all uses | Hub concept (`skos:example`, `changesQuery`) | Route 2 |
+| **Boundary** — what it must not be confused with (the S42 naming exercise) | the property, its neighbours | Hub (`skos:scopeNote`) plus, for a contested axiom, an axiom annotation | Route 2 + 3 |
+| **Application** — why *this* assessment set the value here, on whose authority, contested by whom | one assertion in one case | The assessment or the value individual, with provenance | Route 4 + PROV (and S30 if statements need their own source) |
+
+The fourth one is where reification is genuinely unavoidable, and it is already decided: `confidenceLevel` is an object property to `ConfidenceLevel` individuals *"distinct from epistemicStatus"* ([[Decisions_Log]] 2026-11-28). Narrative about a use belongs to the use, not to the slot — the same reason `horizon` was demoted off the perspective in [[HO-006 Causal Chain - an Assessed Selection with a Horizon]].
+
+## 5. What this costs
+
+- **One home for the definition.** If the text sits on both the property and the hub, they drift. [[HO-II.d.3 Hub and Spoke Pattern]] question 3 is precisely this unresolved choice; pick one (I'd put the terse definition on the property, everything explanatory on the hub) and record it.
+- **The link cannot be inferred over.** No domain/range, no subclass inference. Mitigation: a SHACL completeness shape — "every `owl:ObjectProperty` in `ho:` has `rdfs:isDefinedBy` exactly one hub in `hov:`" — which is enforceable and is the same tactic already proposed for missing annotations in the Migration Plan.
+- **Scheme naming is already congested.** V1 (`hov:hubs` reads like a concept) and the scheme-versus-member confusion in [[HO-II.d.3 Hub and Spoke Pattern]] have to be settled before a *second* hub scheme is created, or the confusion doubles.
+- **The hubs must reach Turtle, not stop at Obsidian.** Given that the Compendium is generated from the `.ttl`, a hub that exists only as a note cannot appear in it. The crosswalk's own promise — "the note formats are designed so the export is mechanical" — is the bridge.
+- **Scale is friendly here.** The 29 prospective properties, even at 40, are a bounded hub set — unlike trade terms, which are unbounded. This is the cheapest hub programme in the vault, and V10's backlog (accountability locus, consent to be seen) is already a subset of it.
+
+## 6. Ledger
+
+I have not written anything. If you want it captured, the row would be **S43**, `Open Issue`, Pri `H`: *"Narrative carriage for properties: how intent and use are attached to a property when OWL 2 DL forbids object-property assertions on property IRIs"* — blocks the compendium half of S42; relates to HD28, [[Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed]], [[HO-II.d.3 Hub and Spoke Pattern]] question 3, S4 (narrative placement), S30 (statement-level provenance), V1 and V10. Say the word and I'll add it, either as a standalone row or folded into S42's item text as its second head.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","glob (search)","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","read (read): 01_Harm_Ontology_Engine/Ontology Ideas/HO-027 Object Properties and Annotation Properties.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/Classes and Concepts - How Elements Are Represented.md"]} -->
+[Timestamp: 2026/12/04 14:20:35]
