@@ -11,7 +11,7 @@ created: 2026-11-27
 # Template: Core Compass Idea
 
 > [!info] Purpose
-> Use this template for notes in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]] that capture high-level framings, core inquiries, principles, commitments, values, or vision. Every note here must be evaluated against the Core Idea Competency Questions (CICQ).
+> Use this template for notes in [[00_Core_Compass/_README|00_Core_Compass/]] that capture high-level framings, core inquiries, principles, commitments, values, or vision. Every note here must be evaluated against the Core Idea Competency Questions (CICQ).
 
 ---
 

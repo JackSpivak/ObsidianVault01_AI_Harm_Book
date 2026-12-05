@@ -16,7 +16,7 @@ aliases:
 # CC-009 Framework: Core Idea Competency Questions (CICQ)
 
 > [!info] Purpose
-> Use this framework as a definitive operational filter when deciding whether a new concept, insight, or framing qualifies as a permanent core compass note in [[02_Book_Development/Outlines_and_Structure/Core_Compass/]] rather than an unfiled working note or dead-end thought.
+> Use this framework as a definitive operational filter when deciding whether a new concept, insight, or framing qualifies as a permanent core compass note in [[00_Core_Compass/_README|00_Core_Compass/]] rather than an unfiled working note or dead-end thought.
 
 ---
 
@@ -44,5 +44,5 @@ aliases:
 
 ---
 ## Linked Notes & References
-- Governing folder: [[02_Book_Development/Outlines_and_Structure/Core_Compass/_README]]
+- Governing folder: [[00_Core_Compass/_README]]
 - Template standard: [[Template - Core Compass Idea]]

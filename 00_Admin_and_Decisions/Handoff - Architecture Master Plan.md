@@ -28,7 +28,8 @@ latest_session: "[[2026-12-02 Architecture Master Plan Session]]"
   - `00_Admin_and_Decisions/`
   - `00_Methods/` — version-agnostic method library, outside every release.
   - `01_Harm_Ontology_Engine/` — `v0.01.00/` (frozen v1.0 archive) and `v0.03.01/` (active line), plus engine-level `_Indexes_and_Ledgers/`.
-  - `02_Book_Development/` — `Outlines_and_Structure/` (incl. `Core_Compass/`), `Chapters/`, `Characters/`, `Worldbuilding/`, `Chronology_and_Timelines/`, `Case_Studies_and_Scenarios/`, `The_Writers_Room/`.
+  - `00_Core_Compass/` — vault-wide vision, principles, commitments, values and framings (promoted to the root on 2026-12-05; previously `02_Book_Development/Outlines_and_Structure/Core_Compass/`).
+  - `02_Book_Development/` — `Outlines_and_Structure/`, `Chapters/`, `Characters/`, `Worldbuilding/`, `Chronology_and_Timelines/`, `Case_Studies_and_Scenarios/`, `The_Writers_Room/`.
   - `03_Ideas_and_Inquiries/` — `Braindumps/`, `Inquiries/`, and `Unfiled Ideas/` (no underscore).
   - `04_Resources/`.
 - System roots (`.obsidian/`, `.claude/`, `copilot/`, `.agents/`, `.opencode/`, `.trash/`) stay at vault root and are never restructured; only inventoried path strings are patched in place.

@@ -1,4 +1,4 @@
-# Core - Vision, Questions, Frameworks
+# Core Compass — Vision, Questions, Frameworks
 
 This folder houses the foundational compass of the vault: our high-level framings, core inquiries, principles, commitments, values, and long-term vision.
 

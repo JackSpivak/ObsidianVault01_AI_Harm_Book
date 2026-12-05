@@ -21,6 +21,7 @@ Detailed operating rules live in `.claude/rules/` and load automatically.
 |---|---|
 | `00_Admin_and_Decisions/` | Decisions log, master indices, `Templates/`, `FileClasses/` — the vault's "source of truth" |
 | `00_Admin_and_Decisions/Admin/Sessions/` | Dated session and conversation notes, kept apart from artifacts |
+| `00_Core_Compass/` | Vault-wide vision, principles, commitments, values and framings — the compass both hemispheres orient to |
 | `00_Methods/` | Repeatable procedures: council seating, stress tests, causal chains, AI collaboration |
 | `01_Harm_Ontology_Engine/` | The ontology: `v0.01.00/` frozen archive, `v0.03.01/` active line, `_Indexes_and_Ledgers/` |
 | `02_Book_Development/` | Brief, canon, style guide, plus the book's subfolders |

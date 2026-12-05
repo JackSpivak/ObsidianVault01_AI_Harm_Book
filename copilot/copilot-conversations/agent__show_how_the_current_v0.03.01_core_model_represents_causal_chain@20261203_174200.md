@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":116217,"contextWindow":200000,"updatedAt":1796454492017}'
+usage: '{"usedTokens":40671,"contextWindow":200000,"updatedAt":1796454894918}'
 lastAccessedAt: 1796453970919
 ---
 
@@ -1108,6 +1108,127 @@ Say the word and I'll finish those seven edits in one pass.
 **user**: please finish the 7 edits still open on the core compass relocate
 [Timestamp: 2026/12/05 00:08:53]
 
-**ai**: 
-<!-- copilot-message {"tools":["edit (edit): 00_Core_Compass/CoreCompass Status.base","edit (edit): 00_Admin_and_Decisions/_Master Bookmark Index.md","edit (edit): 00_Admin_and_Decisions/FileClasses/CoreCompass.md","read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): copilot/skills/bookmark-index-maintainer/SKILL.md","edit (edit): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md"]} -->
+**ai**: Done. The move itself was already committed by obsidian-git (`93cf463`, 23:59); everything below is now in place, with the newest commit `50a3b4a` catching the first three.
+
+## Fixed
+
+**Functional (the only break)**
+
+- `00_Core_Compass/CoreCompass Status.base` — all four filter lines in both views now read `file.inFolder("00_Core_Compass")` and `'!file.inFolder("00_Core_Compass/Templates")'`. Verified: 4 `inFolder` lines, 2 per view.
+
+**Live configuration and prose**
+
+- [[_Master Bookmark Index]] — Core Compass row now says `00_Core_Compass/` at the vault root, with the promotion date.
+- `00_Admin_and_Decisions/FileClasses/CoreCompass.md` — path updated; the old text was a `[[wikilink]]` to the folder, which never resolved, so it is now a plain path.
+- `copilot/skills/bookmark-index-maintainer/SKILL.md` — routing row corrected on all three points: path, "empty" (it holds 14 entries), and "prefix unset" (it has been `CC-` since 2026-12-03).
+- [[Handoff - Architecture Master Plan]] — `00_Core_Compass/` added as its own root line; `Outlines_and_Structure/` no longer claims it.
+- `CLAUDE.md` — vault map gains a `00_Core_Compass/` row, between Admin and Methods. The map would otherwise have omitted a top-level folder.
+
+**Governance**
+
+- [[Architecture_Master_Plan - Engine and Writers Room Separation]] — table A row and table E1 row both amended in place, plus a new **Amendment 2026-12-05** block after the top-level roots table explaining the move, what was patched, and what was deliberately left as historical record.
+- [[Decisions_Log]] — new top row dated 2026-12-05, keyed to the same convention as the `00_Methods/` decision: shared cross-hemisphere work sits at the root, a subject folder holds only its own content.
+
+**Caused by the rename**
+
+- `00_Core_Compass/CC-009 … (CICQ).md` — two path-style links to the old folder; the "Governing folder" one now resolves to `[[00_Core_Compass/_README]]`.
+- `00_Core_Compass/Templates/Template - Core Compass Idea.md` — same folder link.
+- `00_Core_Compass/_README.md` — H1 was still `Core - Vision, Questions, Frameworks`; now `Core Compass — Vision, Questions, Frameworks`.
+
+## Verified
+
+Grep for `Outlines_and_Structure/Core_Compass` now returns only four intentional categories: the plan's own amendment text, `_Migration_Execution_Log_Pass2.txt`, the copilot transcripts, and the 2026-12-03 kind-marker proposal. The last is already stale for an unrelated reason ("none exists yet" — the index was created the same day), and it is a frozen proposal, so it should not be edited.
+
+`02_Book_Development/Outlines_and_Structure/` is now an empty folder. It stays: it is where outlines will go, and `CLAUDE.md` correctly still describes it that way.
+
+## Two things to know
+
+- **Reload Obsidian** (or close and reopen the `.base`). The Bases view was live while the filter string changed, and it caches its query until the file is re-read. The five open Obsidian processes won't corrupt anything, but the dashboard may show "no results" until reload.
+- **Uncommitted:** the plan, decisions log, handoff, CC-009, template, README, `CLAUDE.md` and the skill table are pending; obsidian-git will pick them up on its next backup.
+
+The AIAAIC-to-harm-families comparison is still unwritten — say the word and I'll build it against the 12-family table.
+<!-- copilot-message {"tools":["edit (edit): 00_Core_Compass/CoreCompass Status.base","edit (edit): 00_Admin_and_Decisions/_Master Bookmark Index.md","edit (edit): 00_Admin_and_Decisions/FileClasses/CoreCompass.md","read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): copilot/skills/bookmark-index-maintainer/SKILL.md","edit (edit): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): CLAUDE.md","edit (edit): 00_Core_Compass/CC-009 Framework - Core Idea Competency Questions (CICQ).md","edit (edit): 00_Core_Compass/Templates/Template - Core Compass Idea.md","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md","edit (edit): 00_Core_Compass/_README.md","grep (search): .","Set-Location \"ObsidianVault01_AI_Harm_Book\"; \"--- .base ---\"; Get-Content \"00_Core_Compass\\CoreCompass Status.base\" | Select-String -Pattern 'inFolder'; \"--- Outlines_and_Structure now ---\"; @(Get-ChildItem \"02_Book_Development\\Outlines_and_Structure\" -Force).Count; \"--- git ---\"; git status --short (execute)","Set-Location \"ObsidianVault01_AI_Harm_Book\"; git log -3 --oneline; \"--- last commit files (names only) ---\"; git show --stat --name-status --oneline HEAD | Select-Object -First 25 (execute)"]} -->
 [Timestamp: 2026/12/05 00:08:53]
+
+**user**: now compare the AIAAIC harm families with those identified above
+[Timestamp: 2026/12/05 00:12:52]
+
+**ai**: 
+
+# AIAAIC's nine vs. the 13 cross-perspective families
+
+## 1. They are not the same kind of list
+
+The earlier table cut harm by **value axis** — what kind of thing is set back (experience, welfare, rights, relationship, system, ecology). AIAAIC cuts by **substrate** — what bearer is damaged (body, mind, property, reputation, business, rights-holding person, society, polity, environment). That is what the paper itself says it did: a harm is "physical, psychological or other form of damage to third-parties," organised as nine **harm types** and 69 **specific harms** (Abercrombie et al., [arXiv:2407.01294v2](https://arxiv.org/abs/2407.01294) §4, Appendix A).
+
+Two consequences follow before any row-by-row mapping:
+
+- **The nine are not meant to partition.** The paper says the specific harms are "not intended to be mutually exclusive" (§4). But the overlap is worse at the type level than at the specific level: *Societal and Cultural* is defined as "harms affecting the functioning of societies, communities and economies" — which is also *Financial and Business* and also *Political and Economic*. The disclaimer is at the wrong level.
+- **The distribution is lopsided in a way that reveals the design intent.** Human Rights (11) and Societal & Cultural (15) hold 26 of 69 specific harms; Reputational holds 2. AIAAIC is a **rights-and-society incident vocabulary** with a physical/psychological floor, not an even partition of harm space.
+
+Also note the label: the earlier table is usually called "the 12-family table" in this vault, but it has **13 rows** (core 5, widespread 4, tradition-specific 4). I use 13 below, because the count matters for coverage.
+
+## 2. Family by family
+
+| Harm family | AIAAIC home | Coverage | What actually carries it | The seam |
+|---|---|---|---|---|
+| **Physical / bodily** | *Physical* | **Direct** | Bodily injury, Loss of life, Personal health deterioration (+ Property damage) | Property damage is not bodily; and "Loss of life … including extinction" welds individual death to existential risk in one definition |
+| **Psychological / emotional** | *Psychological* | **Direct** | Addiction, Alienation, Anxiety/depression, Trauma, Harassment, Self-harm, Sexualisation, Dehumanisation | 3 of its 11 entries are mechanisms or epistemic states, not emotional states (Coercion/manipulation, Over-reliance, Radicalisation) |
+| **Material / economic / welfare** | *Financial & Business* + *Autonomy* + *Human Rights* + *Societal* | **Split across four** | Financial/earnings loss, Livelihood loss, Opportunity loss, Business ops damage, IP/copyright, Personality rights, Benefits/entitlements, Loss of social rights, Job loss, Property damage | The economic substrate is cut by *bearer* (business vs. person vs. state) rather than by value, so no single type owns it |
+| **Relational / social / community** | none | **Fragmented** | Alienation (Psych), Loss of confidence/trust (Reputational), Dignity loss → "loss of connections" (HR), Societal inequality → "loss of cohesion" (Societal) | Relationships appear only as a **consequence clause** inside four other harms — never as the harm named |
+| **Normative / rights / dignity** | *Human Rights & Civil Liberties* | **Direct — strongest** | 11 enumerated rights: benefits, dignity, discrimination, speech, assembly, social rights, information, elections, liberty, due process, privacy | Rights are treated as a bearer bucket ("compromises fundamental human rights"), so it spills into Autonomy (IP, personality) and Psych (dehumanisation) |
+| **Epistemic / informational** | none | **Fragmented across five types** | Information degradation, Historical revisionism, Cheating/plagiarism, Right to information (HR), Over-reliance + Coercion (Psych), Political manipulation + Electoral interference (Pol), Confidentiality loss (Fin), Loss of creativity/critical thinking (Soc) | The largest family with **no type of its own**; AIAAIC names symptoms, never the substrate |
+| **Environmental / ecological** | *Environmental* | **Direct** | Biodiversity loss, Carbon emissions, E-waste, Energy, Landfill, Water, Resource depletion, Pollution | A resources-and-emissions list: no ecological justice, no sacred land, no intergenerational frame |
+| **Structural / systemic / distributive** | none | **Fused into two** | Societal inequality, Power concentration, Discrimination, Monopolisation, Labour exploitation, Critical infrastructure damage, Public service deterioration | Galtung's structural violence has no home; distributive harm is reduced to "increased difference in status or wealth" |
+| **Autonomy / agency** | *Autonomy* | **Named, but split in content** | Autonomy/agency loss, Impersonation/identity theft, IP/copyright loss, Personality rights loss | Its own definition is "control their identity and/or output" — 3 of 4 specifics are property and identity rights, not agency |
+| **Reputational** | *Reputational* | **Direct** | Defamation/libel/slander, Loss of confidence/trust | Only two specifics; "trust" also appears under Political (institutional), so the value is split by bearer |
+| **Political / institutional** | *Political & Economic* | **Direct** | Critical infrastructure, Economic instability, Power concentration, Electoral interference, Institutional trust loss, Political instability, Political manipulation | "Economic" is bundled here while business is separate — the economic substrate is cut twice within one taxonomy |
+| **Cultural / spiritual / sacred** | *Societal & Cultural* | **Fused** | Cultural dispossession, Historical revisionism, Breach of ethics/values/norms, Stereotyping | No religious offence, no sacred site, no ritual/meaning loss — and it shares a bucket with job loss and inequality |
+| **Existential / future-generational** | none | **Absent** | — (only the phrase "including extinction" inside Physical) | The only family with **no specific harm at all** |
+
+**Coverage tally — two honest numbers:**
+
+- **By named top-level type: 7 of 13** (physical, psychological, normative, environmental, autonomy, reputational, political).
+- **By presence somewhere among the 69 specifics: 12 of 13** — missing only existential.
+
+The earlier shorthand "11 of 12" corresponds to the second measure, with cultural folded into Societal & Cultural. Both numbers are true; they answer different questions, and the gap between 7 and 12 is exactly the "fragmented" column.
+
+## 3. Reverse crosswalk
+
+| AIAAIC type | Primary family | Second home / spill |
+|---|---|---|
+| Autonomy | Autonomy / agency | Material (IP, personality rights), Reputational (impersonation) |
+| Physical | Physical / bodily | Material (property damage), Existential (extinction phrase) |
+| Psychological | Psychological / emotional | Normative (dehumanisation), Epistemic (over-reliance), Autonomy (coercion) |
+| Reputational | Reputational | Political (institutional trust) |
+| Financial and Business | Material / economic | Structural (monopolisation), Epistemic (confidentiality) |
+| Human Rights and Civil Liberties | Normative / rights / dignity | Material (benefits, social rights), Epistemic (right to information), Cultural (dignity) |
+| Societal and Cultural | Structural / systemic | Cultural (dispossession, revisionism), Epistemic (information degradation), Material (job loss) |
+| Political and Economic | Political / institutional | Structural (power concentration), Epistemic (manipulation, electoral interference) |
+| Environmental | Environmental / ecological | Material (livelihood clauses inside landfill and water) |
+
+## 4. Structural differences that matter more than the row mapping
+
+1. **A hidden scale axis.** "Personal health deterioration" (individual) vs. "Damage to public health" (community) is AIAAIC's own worked example of the same harm at two grains. That is a **bearer-scale** axis sitting inside a **damage-kind** axis. The 13-family table keeps bearer as a separate slot; AIAAIC cannot.
+2. **A mechanism leak.** Three specifics are causes wearing harm labels: *Coercion/manipulation*, *Over-reliance*, *Increased competition*. The paper explicitly frames the taxonomy as harms "as distinguished from causes or risks" (§4), so this is a live inconsistency, not a reading.
+3. **Bearer scope wobbles.** Harm is defined as damage to **third parties**, yet *Self-harm* is a specific harm and *Business operations damage* covers the operator. For the ontology this matters: AIAAIC's bearer is sometimes the victim, sometimes any affected entity.
+4. **No causal layer.** No role typology, no assembly, no attribution standard, no horizon. AIAAIC can tag an incident; it cannot say how the harm was produced or by whom. That is a deliberate scope choice, not a defect — but it means the taxonomy can only ever populate the *category* slot of v0.03.01, never the causal chain.
+5. **Modality is prose, not structure.** "Actual or potential" appears inside definitions (Over-reliance, Pollution) with no field. v0.03.01 already has the slots: `AssessedHarm` vs. `AssessedImaginedHarm`, plus `ho:atHorizon` ([[HO-006 Causal Chain - an Assessed Selection with a Horizon]]).
+6. **One taxonomy, not one of many.** AIAAIC presents its nine as reasonably comprehensive and expects growth only at the specific-harm level (§4). v0.03.01 makes every category a `hovoc:PerspectivalHarmCategory` in a `skos:ConceptScheme` — so AIAAIC is **one catalog among catalogs**, not the spine ([[Harm Ontology v0.03.01 Draft Model]]). This is also why it works: as a flat catalog it never has to survive an OWL reasoner, which is precisely the trap the design guide describes for intrinsic harm trees ([[Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale]]).
+
+## 5. What this means for v0.03.01
+
+- **Import as a catalog, not a class tree.** One `skos:ConceptScheme` (`aiaaic-harm-taxonomy`), nine top concepts typed `hovoc:PerspectivalHarmCategory`, 69 `skos:narrower`. Perspective line: "human-centred AI incident annotation, 2024."
+- **Grade the mappings, don't force them.** `exactMatch` only where the value axis genuinely coincides (Physical, Environmental, Reputational). `broadMatch` for the four overloaded types (Autonomy, Psychological, Societal & Cultural, Human Rights). `narrowMatch` where the family is wider (Material, Epistemic, Structural). **No match** for Existential.
+- **Re-home the three mechanisms** to `ho:CausalRole` rather than to a harm category — they are better evidence for the causal chain than for the harm catalog.
+- **Keep five hubs that AIAAIC under-institutionalises** — epistemic, structural, relational, cultural/sacred, existential. These are exactly the families where the 13-family table earns its keep, and they need targets in the crosswalk or AIAAIC's fragments will silently define the ontology's scope.
+- **Borrow AIAAIC's operational grain where it is stronger.** Its 11 enumerated rights and 9 environmental specifics are real content the 13-family table lacks; they belong as specific-harm rows under the normative and environmental families.
+- **Annotate bearer and modality on every mapped row**, because AIAAIC leaves both implicit: `AffectedEntity` for the victim/business/society switch, `AssessedHarm` vs. `AssessedImaginedHarm` for "actual or potential."
+
+## Bottom line
+
+AIAAIC and the 13 families are **complementary cuts, not rival lists**. AIAAIC is a strong substrate vocabulary for incident annotation — richest exactly where it enumerates rights (11) and society (15) — and weakest where harm is a *value* rather than a *thing*: it has no epistemic type, no structural type, no relational type, and no existential type, and it files cultural harm as a sub-bucket of societal. Mapped at graded SKOS strength, it supplies the specific-harm grain; the 13-family table supplies the hub layer AIAAIC never built.
+
+Based on: [[Interdisciplinary_Harm_Ontology_Compendium v2]] (the five value-axis meta-categories), the 13-family table in [[agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200]] (lines 760–776), [[Harm Ontology v0.03.01 Draft Model]], and Appendix A of the AIAAIC paper for all 69 specific-harm definitions.
+<!-- copilot-message {"tools":["read (read): copilot/copilot-conversations/agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200.md","read (read): 04_Resources/Research/AI Governance & Safety/Interdisciplinary_Harm_Ontology_Compendium v2.md","Test-Path \"C:\\Users\\conta\\.local\\share\\opencode\\tool-output\\tool_24506b8a6001oXDwjdCxcNNz9R\" (execute)","grep (search)","read (read)"]} -->
+[Timestamp: 2026/12/05 00:12:52]

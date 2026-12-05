@@ -263,7 +263,7 @@ Rules that follow, and why:
 | Current path | Proposed destination | Status |
 |---|---|---|
 | `00_Claude_Admin/` | Merge into `00_Admin_and_Decisions/` (`FileClasses/`, `Templates/`, `Admin/`, `Admin/Tasks/`; Nexus imports → `04_Resources/Imported_Attachments/` and `03_Ideas_and_Inquiries/Inquiries/`) | Proposed |
-| `01_Core Compass - Vision, Questions, Frameworks/` | `02_Book_Development/Outlines_and_Structure/Core_Compass/` (update its `.base` filter) | Proposed |
+| `01_Core Compass - Vision, Questions, Frameworks/` | `00_Core_Compass/` at the vault root — **amended 2026-12-05**; originally `02_Book_Development/Outlines_and_Structure/Core_Compass/`. Update its `.base` filter | Executed 2026-12-05 |
 | `02_Ideas Topics Concepts/` | **Split** — see bucket table B and grouped table C2 | Proposed |
 | `03_The Writer's Room/` | **Split per file** — see explicit table C. Sandbox remainder consolidates into `02_Book_Development/The_Writers_Room/`; ontology/project artifacts go to the engine; the old folder itself dissolves | Proposed |
 | `04_Outline/` | `02_Book_Development/Outlines_and_Structure/` | Clear |
@@ -274,6 +274,17 @@ Rules that follow, and why:
 | `99_Imported Chat Test/` | `03_Ideas_and_Inquiries/Inquiries/Imported_Chat_Tests/` (or delete if confirmed test junk) | Needs decision |
 | `00_Admin_and_Decisions/` | Stays; existing master plan and decisions log remain in place | Clear |
 | `.obsidian/`, `.claude/`, `.copilot/`, `copilot/`, `.agents/`, `.opencode/`, `.trash/`, `.git/` | **Stay at vault root — never relocated or restructured** (Rule 2) | Fixed |
+
+### Amendment 2026-12-05 — Core Compass promoted to the vault root
+
+The author moved `01_Core Compass - Vision, Questions, Frameworks/` out of Book Development entirely. Its final home is **`00_Core_Compass/` at the vault root**, not `02_Book_Development/Outlines_and_Structure/Core_Compass/` as this table proposed and as pass 1 and pass 2 executed on 2026-12-02.
+
+- **Why:** `Outlines_and_Structure/` is scoped to acts, chapter order, plot/argument arcs. The compass is vault-wide — it orients both hemispheres — so nesting it inside the book's structure folder was a category error, visible the moment the folder was described in `CLAUDE.md`.
+- **Convention it follows:** the same one as `00_Methods/` (2026-12-03). A shared, cross-hemisphere body of work sits at the root beside `00_Admin_and_Decisions/`; a release or a book folder holds only its own content. `00_Core_Compass/` and `00_Methods/` are now the two root-level shared libraries.
+- **What changed:** 18 files (16 notes incl. the index and `_README`, `CoreCompass Status.base`, `Templates/Template - Core Compass Idea.md`). No note was renamed; `CC-*` numbering and all `[[wikilink]]` targets are unchanged, so the move is invisible to name-based links.
+- **What was patched:** the `.base` filter (both views, plus the `Templates` exclusion); the master index row; the `CoreCompass` fileClass description; the `bookmark-index-maintainer` routing table; the `CLAUDE.md` vault map; three path-style wikilinks inside `00_Core_Compass/` (`CC-009`, the template); rows A and E1 of this plan; this handoff's tree; `Decisions_Log.md`.
+- **What was deliberately not patched:** `_Migration_Execution_Log_Pass2.txt`, `_Migration_Manifest*`, and the 2026-12-02 session notes still record the pass-2 destination. They are records of what ran, not live configuration, and are corrected by this amendment rather than rewritten.
+- **Follow-on for a future dependency scan:** `00_Core_Compass` is a legal top-level root now. A "zero stale paths" audit must not treat it as an unexpected folder, and must not resurrect `02_Book_Development/Outlines_and_Structure/Core_Compass/` as the expected destination.
 
 **B. `02_Ideas Topics Concepts/` bucket rules** (counts from the current scan)
 
@@ -339,7 +350,7 @@ Rules that follow, and why:
 | `CLAUDE.md`, `.claude/rules/*.md` | `02_Ideas Topics Concepts/` | destination-specific per tables B/C/D |
 | `.claude/hooks/unfiled-check.ps1` | `..\..\02_Ideas Topics Concepts` | recalculate relative traversal to `..\..\03_Ideas_and_Inquiries\Unfiled Ideas` from the hook's location |
 | `02_Ideas Topics Concepts/Global Structural Harm/GSH Status.base` | `file.inFolder("02_Ideas Topics Concepts/Global Structural Harm")` | `file.inFolder("02_Book_Development/Case_Studies_and_Scenarios/Global_Structural_Harm")` |
-| `01_Core Compass - Vision, Questions, Frameworks/CoreCompass Status.base` | `file.inFolder("01_Core Compass - Vision, Questions, Frameworks")` | `file.inFolder("02_Book_Development/Outlines_and_Structure/Core_Compass")` |
+| `00_Core_Compass/CoreCompass Status.base` (was `01_Core Compass - Vision, Questions, Frameworks/…`) | `file.inFolder("01_Core Compass - Vision, Questions, Frameworks")` | `file.inFolder("00_Core_Compass")`, exclusion `!file.inFolder("00_Core_Compass/Templates")` — **amended 2026-12-05**; the 2026-12-02 value was `…/02_Book_Development/Outlines_and_Structure/Core_Compass` |
 | `03_The Writer's Room/Handoff - Harm Ontology.md` and sibling handoffs | relative ontology paths | updated to the per-file destinations in table C |
 | The 8 renamed notes in the Rename set | filename and H1 | new name plus frontmatter alias (see Rename set); H1 rewritten to match |
 | `v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md`, the topic `_Harm Ontology Bookmark Index.md`, `Decisions_Log` citations of 2026-11-17 | `[[PerspectiveStructure 0.01]]`, `[[PerspectiveStructure Proposal Draft 3.1]]` | unchanged links; they resolve through aliases. No bulk rewrite, so history stays readable |

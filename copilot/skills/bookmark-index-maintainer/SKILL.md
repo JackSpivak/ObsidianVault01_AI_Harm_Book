@@ -178,7 +178,7 @@ Before any routing, read the note's frontmatter:
 |---|---|---|
 | `ontology` | `_Harm Ontology Bookmark Index` — the **topic** index, which owns `HO-*` numbering across all releases | Exists: `01_Harm_Ontology_Engine/_Harm Ontology Bookmark Index.md`. Pages live in `01_Harm_Ontology_Engine/Ontology Ideas/`. The `v0.03.01` index is an **iteration** index and is not a destination for new topic notes. |
 | `book` | `_Book Development Bookmark Index` | Exists: `02_Book_Development/Book Ideas/` |
-| `core-compass` | `_Core Compass Bookmark Index` | Exists but empty: `02_Book_Development/Outlines_and_Structure/Core_Compass/`. Prefix unset — propose one with the first entry. |
+| `core-compass` | `_Core Compass Bookmark Index` | Exists: `00_Core_Compass/` at the vault root (promoted out of `02_Book_Development/Outlines_and_Structure/` on 2026-12-05). Prefix `CC-`, root page `CC-000 Core Compass Root`, 14 entries. |
 | `method` | `_Method Bookmark Index` | Exists but empty: `00_Methods/`. Prefix unset — propose one with the first entry. |
 
 A note whose kind has no index at all stays in `_Unfiled Ideas` and is reported as "waiting for index". It is not forced into a nearby index. An index that exists but has no prefix yet is usable: propose the prefix and the first entries together, and register the prefix in the master index in the same step.
