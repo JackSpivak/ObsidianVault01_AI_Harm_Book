@@ -7,8 +7,8 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":69488,"contextWindow":200000,"updatedAt":1796403800514}'
-lastAccessedAt: 1796402133436
+usage: '{"usedTokens":116217,"contextWindow":200000,"updatedAt":1796454492017}'
+lastAccessedAt: 1796453970919
 ---
 
 **user**: show how the current v0.03.01 core model represents causal chain
@@ -1052,3 +1052,62 @@ execute the rename and move, folder and contents specifically:
 **ai**: Obsidian is running (5 processes), but a same-volume folder rename is quick; I'll attempt it and verify immediately.Moved intact: 18 files. Now the fixes.
 <!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Decisions_Log.md","Set-Location \"ObsidianVault01_AI_Harm_Book\"; \"--- Obsidian processes ---\"; @(Get-Process Obsidian -ErrorAction SilentlyContinue).Count; \"--- Outlines_and_Structure ---\"; Get-ChildItem \"02_Book_Development\\Outlines_and_Structure\" -Force | Select-Object Mode,Name; \"--- root dirs ---\"; Get-ChildItem -Directory -Force | Select-Object -ExpandProperty Name (execute)","Set-Location \"ObsidianVault01_AI_Harm_Book\" $src = \"02_Book_Development\\Outlines_and_Structure\\Core_Compass\" $dst = \"00_Core_Compass\" \"before: \" + (Get-ChildItem -LiteralPath $src -Recurse -File | Measure-Object).Count + \" files\" try { Move-Item -LiteralPath $src -Destination $dst -ErrorAction Stop \"MOVE ok\" } catch { \"MOVE FAILED: \" + $_.Exception.Message } \"after: \" + (Get-ChildItem -LiteralPath $dst -Recurse -File -ErrorAction SilentlyContinue | Measure-Object).Count + \" files under 00_Core_Compass\" \"src exists: \" + (Test-Path -LiteralPath $src) \"tree:\" Get-ChildItem -LiteralPath $dst -Recurse | ForEach-Object { \" \" + $_.FullName.Replace((Get-Location).Path + '\\','') } (execute)","edit (edit): 00_Core_Compass/CoreCompass Status.base","edit (edit): 00_Admin_and_Decisions/_Master Bookmark Index.md","edit (edit): 00_Admin_and_Decisions/FileClasses/CoreCompass.md"]} -->
 [Timestamp: 2026/12/04 10:06:19]
+
+**user**: AIAAIC harm families:
+[Timestamp: 2026/12/05 00:06:21]
+
+**ai**: 
+
+## AIAAIC harm types — the nine top-level categories
+
+Source: Abercrombie, Benbouzid, Giudici, Golpayegani, Hernandez, Noro, Pandit, Paraschou, Pownall, Prajapati, Sayre, Sengupta, Suriyawongkul, Thelot, Vei & Waltersdorfer, *A Collaborative, Human-Centred Taxonomy of AI, Algorithmic, and Automation Harms*, arXiv:2407.01294v2 (9 Nov 2024), §4 and Appendix A — https://arxiv.org/abs/2407.01294
+
+| # | Harm type | Definition (paper's wording, condensed) |
+|---|---|---|
+| 1 | **Autonomy** | Loss of, or restriction to, the ability or rights of an individual, group or entity to make decisions and control their identity and/or output. |
+| 2 | **Physical** | Physical injury to an individual or group, or damage to physical property. |
+| 3 | **Psychological** | Direct or indirect impairment of the emotional and psychological mental health of an individual, organisation, or society. |
+| 4 | **Reputational** | Damage to the reputation of an individual, group or organisation. |
+| 5 | **Financial and Business** | Use or misuse of a system in a manner that damages the financial interests of an individual or group, or causes strategic, operational, legal or financial harm to a business or other organisation. |
+| 6 | **Human Rights and Civil Liberties** | Use or misuse of a system in a manner that compromises fundamental human rights and freedoms. |
+| 7 | **Societal and Cultural** | Harms affecting the functioning of societies, communities and economies, caused directly or indirectly by use or misuse of technology systems. |
+| 8 | **Political and Economic** | Manipulation of political beliefs, damage to political institutions and the effective delivery of government services. |
+| 9 | **Environmental** | Damage to the environment directly or indirectly caused by a technology system or set of systems. |
+
+## How the taxonomy is actually structured
+
+- **Two levels, not three.** "Harm type" (the nine above) is the general category; "specific harms" (69 of them) sit beneath. Their term is *harm type*, not "family".
+- **Harms are separated from causes and risks by design.** The paper's future-work section says the taxonomy "could be expanded to categorise associated causes and risks" — that is the gap a causal layer fills, and it is why the nine are a *substrate* axis, not a value axis.
+- **Specific harms are explicitly non-exclusive and repeat across types.** Personal health deterioration sits under Physical; damage to public health sits under Societal and Cultural. The same label in two types is deliberate: they are distinct concepts at different bearers.
+- **One incident can carry many harms**, including several specific harms within one type. No one-to-one mapping.
+- **Every harm is annotated "actual" or "potential"** relative to the incident: actual when a public source states it occurred, potential when sources indicate it is reasonably likely.
+- **Defining harm:** "physical, psychological or other form of damage to third-parties" resulting from use of an AI, algorithmic or automation system. Note the deliberate third-party framing — it excludes harms to the operator who chose to use the system, which is narrower than the v0.03.01 model, where any bearer under any perspective can be a bearer.
+
+The comparison table in the paper (Table 2) is also useful for provenance: OECD covers seven of the nine (no Autonomy, no Environmental), CSET covers five, the Turing Institute three, EPIC six. Autonomy and Environmental are where AIAAIC is most distinctive as a *top-level* cut.
+
+Want the 69 specific harms enumerated per type? They are in Appendix A and can be pulled exactly.
+
+---
+
+**Meanwhile — the previous batch was interrupted mid-way.** The folder move succeeded: 18 files now sit at `00_Core_Compass/`, and the old path is gone. None of the path fixes landed, so the state right now is:
+
+- `CoreCompass Status.base` still filters `02_Book_Development/Outlines_and_Structure/Core_Compass` → both views render empty.
+- [[_Master Bookmark Index]], the `CoreCompass` fileClass note, the `bookmark-index-maintainer` routing table, the CLAUDE.md vault map, Table D/E1 of the architecture plan and the decisions log all still describe the old location.
+
+Say the word and I'll finish those seven edits in one pass.
+<!-- copilot-message {"tools":["grep (search): .","webfetch (fetch)"]} -->
+[Timestamp: 2026/12/05 00:06:21]
+
+**user**: compare these with the harm families abvoe
+[Timestamp: 2026/12/05 00:07:35]
+
+**ai**: 
+<!-- copilot-message {"tools":["grep (search)","read (read)","read (read): copilot/copilot-conversations/agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200.md"]} -->
+[Timestamp: 2026/12/05 00:07:35]
+
+**user**: please finish the 7 edits still open on the core compass relocate
+[Timestamp: 2026/12/05 00:08:53]
+
+**ai**: 
+<!-- copilot-message {"tools":["edit (edit): 00_Core_Compass/CoreCompass Status.base","edit (edit): 00_Admin_and_Decisions/_Master Bookmark Index.md","edit (edit): 00_Admin_and_Decisions/FileClasses/CoreCompass.md","read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","edit (edit): copilot/skills/bookmark-index-maintainer/SKILL.md","edit (edit): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","edit (edit): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md"]} -->
+[Timestamp: 2026/12/05 00:08:53]

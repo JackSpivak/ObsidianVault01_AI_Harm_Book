@@ -35,7 +35,7 @@ created: 2026-11-10
 - [[_Core Compass Bookmark Index|Core Compass]]: **live** (registered 2026-12-03; first entries 2026-12-03, 14 entries)
 	- `canonical_id: core-compass-index` · prefix `CC-`
 	- Scope: the core compass: the vision, principles, values and framings that orient the book and the ontology.
-	- Pages live in `02_Book_Development/Outlines_and_Structure/Core_Compass/`. Root page: `CC-000 Core Compass Root`.
+	- Pages live in `00_Core_Compass/` at the vault root (promoted from `02_Book_Development/Outlines_and_Structure/Core_Compass/` on 2026-12-05). Root page: `CC-000 Core Compass Root`.
 - [[_Method Bookmark Index|Method]]: **live** (registered 2026-12-03; first entries 2026-12-03, 10 entries)
 	- `canonical_id: method-index` · prefix `ME-`
 	- Scope: repeatable procedures with steps, inputs, outputs and pass criteria. Version-agnostic, outside every release.
