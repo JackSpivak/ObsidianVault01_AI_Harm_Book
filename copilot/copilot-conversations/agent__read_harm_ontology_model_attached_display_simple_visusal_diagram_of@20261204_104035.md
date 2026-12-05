@@ -2,12 +2,12 @@
 epoch: 1796406035987
 mode: agent
 backendId: opencode
-sessionId: ses_dbddce41cffe6pZ9JCixZxOpnq
+sessionId: "ses_dbddce41cffe6pZ9JCixZxOpnq"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-topic: Harm ontology perspective diagram
-usage: '{"usedTokens":68092,"contextWindow":200000,"updatedAt":1796419350671}'
+topic: "Harm ontology perspective diagram"
+usage: '{"usedTokens":68909,"contextWindow":200000,"updatedAt":1796448150230}'
 lastAccessedAt: 1796443504831
 ---
 
@@ -1177,3 +1177,21 @@ The fourth one is where reification is genuinely unavoidable, and it is already 
 I have not written anything. If you want it captured, the row would be **S43**, `Open Issue`, Pri `H`: *"Narrative carriage for properties: how intent and use are attached to a property when OWL 2 DL forbids object-property assertions on property IRIs"* — blocks the compendium half of S42; relates to HD28, [[Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed]], [[HO-II.d.3 Hub and Spoke Pattern]] question 3, S4 (narrative placement), S30 (statement-level provenance), V1 and V10. Say the word and I'll add it, either as a standalone row or folded into S42's item text as its second head.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","glob (search)","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","read (read): 01_Harm_Ontology_Engine/Ontology Ideas/HO-027 Object Properties and Annotation Properties.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/Classes and Concepts - How Elements Are Represented.md"]} -->
 [Timestamp: 2026/12/04 14:20:35]
+
+**user**: how many current upper level family sets for classifying these perspectie properties do we currently have in the valult including conversations that have not been summarized in notes.
+[Timestamp: 2026/12/04 22:21:23]
+
+**ai**: **4 upper-level family/group sets** currently exist for classifying perspective properties (3 in notes, 1 only in conversation). A 5th is only a named boundary candidate, not a worked set.
+
+| # | Set | Where it lives | Scope / level | Upper families/groups |
+|---|---|---|---|---|
+| 1 | **HO-II.d camera-settings groups** | [[HO-II.d Perspective - Ten Optional Properties]] (note, developing) | The 10 `PerspectiveSpecification` shot settings ("camera rig") | 5 groups: **Position** (standpoint, direction), **Time** (timestamp, exposure/horizon), **Optics** (framing/scope, resolution, sensitivity/threshold), **Purpose** (domain of intent, standard, fitness), **Operator** (assessor). |
+| 2 | **PerspectiveStructure 0.01** | [[PerspectiveStructure (original)]] (note, seed, frozen base) | `PerspectiveType` (tradition/lens), type-level defaults a shot may override | 8 groups: **1 Identity**, **2 Aim**, **3 Integral position**, **4 Scope** (type-level defaults), **5 Epistemics**, **6 Relations** (to other PerspectiveTypes), **7 Consequence & power**, **8 Citation & provenance**. |
+| 3 | **PerspectiveStructure 0.02 (revised)** | [[PerspectiveStructure (revised)]] (note, developing; consolidates 0.01 + 7 council reviews) | `PerspectiveType` structure (explicitly type-side; 0.01 frozen) | **Core** (required) + **12 display groups** + **2 profiles** = 15 groupings: 0 CORE, 1 RELATIONS, 2 IDENTITY & LINEAGE, 3 INTEGRAL POSITION, 4 EXTENT, 5 AIM & NORMATIVE CORE, 6 EPISTEMICS, 7 STANCE, 8 SUBJECT'S SIDE, 9 POWER, 10 DYNAMICS & MATERIALITY, 11 ASSESSMENTS, 12 PROVENANCE & TRUST; profiles **LegalInstitutional** and **LearnedModel**. (The note states "minimal core, twelve display groups and two profiles"; groups are numbered 0–12, with 0 as Core.) |
+| 4 | **2026-12-04 "five upper families"** | This chat only (`copilot/copilot-conversations/agent__read_harm_ontology_model_attached_display_simple_visusal_diagram_of@20261204_104035.md`); not summarized in any vault note (recorded as S42 in [[v0.03.01 — Feature Roadmap and Change Ledger]]) | Proposed for the 29-property `PerspectiveSpecification` inventory assembled in that chat (placement later flagged as unresolved / partly category-slid) | 5 families: **1. Optics & Epistemic Stance**, **2. Axiological Grounding**, **3. Temporal & Spatial Perimeters**, **4. Standards, Authority & Enforcement**, **5. Epistemic Rigor & Refutability**. |
+
+**Boundary candidate (not a worked set):** in the same 2026-12-04 chat we identified a possible 6th family, **Identity, Lineage & Trust / Frame Identity, Lineage & Trust**, for type/record attributes (roughly 0.02 groups 0, 2, 12) that fall outside the five; it was not decided, not populated, and not added to the inventory.
+
+**Not counted (different object):** the four gap attribute groups in [[Harm Ontology v3 Harm Assessment Schema Extensions (Proposed)]] / S27 (mandate, metric, trigger, remedy) classify *HarmAssessment* attributes, not perspective properties. Council-review proposals (Stance, Normative core, Institutional, Subject's side, etc.) are inputs that were folded into set #3 rather than separate standing family sets.
+<!-- copilot-message {"tools":["grep (search): .","grep (search): copilot/copilot-conversations","read (read): 01_Harm_Ontology_Engine/v0.03.01/02_Judging_Layer/HO-II.d Perspective - Ten Optional Properties.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (original).md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (revised).md"]} -->
+[Timestamp: 2026/12/04 22:21:23]
