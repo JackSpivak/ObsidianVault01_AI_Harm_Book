@@ -2,13 +2,13 @@
 epoch: 1796406035987
 mode: agent
 backendId: opencode
-sessionId: "ses_dbddce41cffe6pZ9JCixZxOpnq"
+sessionId: ses_dbddce41cffe6pZ9JCixZxOpnq
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-topic: "Harm ontology perspective diagram"
+topic: Harm ontology perspective diagram
 usage: '{"usedTokens":72972,"contextWindow":200000,"updatedAt":1796449594651}'
-lastAccessedAt: 1796443504831
+lastAccessedAt: 1796453372096
 ---
 
 **user**: read harm ontology model attached
