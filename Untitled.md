@@ -10,7 +10,7 @@ Format each expert's header strictly as: `### [Historical Figure] — [Archetype
 
 ### Profile Schema (Use Exact Dimensions Below)
 
-### [Historical Figure] — [Archetype] ([Tradition])
+### [Historical Figure] — Archetype: [Archetype] Tradition: ([Tradition])
 - **1. Core Perspective, Lineage & Worldview (75–140 words):** 
   - *Textual Lineage:* Trace the specific chain of teachers, students, and foundational texts that anchor this thinker within their **Tradition**.
   - *Distinctive Epistemology & Metaphysics:* Identify the baseline claims about reality, causality, and how humans acquire valid knowledge that **most uniquely distinguish this tradition from its immediate historical rivals**. Use precise canonical terminology (with original-language terms where relevant) to establish their primary objective and definition of truth/success without resorting to clichés or exhaustive treatises.
