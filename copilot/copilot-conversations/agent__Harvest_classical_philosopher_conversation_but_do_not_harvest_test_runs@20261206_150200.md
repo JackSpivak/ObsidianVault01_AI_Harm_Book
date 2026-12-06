@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Classical philosopher conversation harvest"
-usage: '{"usedTokens":30133,"contextWindow":200000,"updatedAt":1796594735688}'
+usage: '{"usedTokens":36207,"contextWindow":200000,"updatedAt":1796595565117}'
 ---
 
 **user**: Harvest classical philosopher conversation but do not harvest test runs
@@ -43,6 +43,13 @@ Reply **“yes”** to create this one stub in the inbox, **“adjust”** (with
 **user**: yes
 [Timestamp: 2026/12/06 15:06:02]
 
-**ai**: 
+**ai**: Created (inbox only, not filed):
+
+- `03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/AI Incident Repositories - AIAAIC, AIID and OECD AIM.md` — Idea stub (`status: seed`, `bookmark: draft`, `kind: ontology`, `kind_status: provisional`). Captures the AIAAIC / AIID / OECD AIM comparison from [[Classical Philosopher Conversation]].
+
+Notes:
+- **No test runs harvested.** The only philosopher-named test-run transcript (`copilot/copilot-conversations/agent__philosopher_adverse_stress_test_harm_ontology@20261114_071639.md`) was excluded.
+- **Source was unwatermarked** (no `[Timestamp: …]` lines), so no session note/watermark was written. A re-run could duplicate unless existing notes are checked.
+- `kind` is provisional (a judgment call from the source); confirm or change it before filing. Filing/routing is handled by `bookmark-index-maintainer` after you mark it ready/confirm kind.
 <!-- copilot-message {"tools":["glob (search)","grep (search): 03_Ideas_and_Inquiries/_Unfiled Ideas","Get-ChildItem -Path \"03_Ideas_and_Inquiries\" -Directory | Select-Object Name (execute)","Get-ChildItem -Path \"03_Ideas_and_Inquiries\" -Force | Select-Object Name, Mode (execute)","Get-ChildItem -Path \"ObsidianVault01_AI_Harm_Book\" -Recurse -Directory -Filter \"*Unfiled*\" | Select-Object FullName (execute)","Get-ChildItem -Path \"03_Ideas_and_Inquiries\\Braindumps\\_Unfiled Ideas\" | Select-Object Name | Select-Object -First 10 (execute)","read (read): 00_Admin_and_Decisions/Templates/Idea.md","read (read): 00_Admin_and_Decisions/FileClasses/Idea.md","Get-Content -Path \"03_Ideas_and_Inquiries\\Braindumps\\_Unfiled Ideas\\Actor Typology - Who Can Be Harmed and Who Can Harm.md\" -TotalCount 60 (execute)","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/AI Incident Repositories - AIAAIC, AIID and OECD AIM.md"]} -->
 [Timestamp: 2026/12/06 15:06:02]
