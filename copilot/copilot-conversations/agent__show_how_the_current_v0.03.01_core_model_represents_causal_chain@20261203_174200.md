@@ -7,8 +7,8 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":40671,"contextWindow":200000,"updatedAt":1796454894918}'
-lastAccessedAt: 1796453970919
+usage: '{"usedTokens":117595,"contextWindow":200000,"updatedAt":1796593689015}'
+lastAccessedAt: 1796593391139
 ---
 
 **user**: show how the current v0.03.01 core model represents causal chain
@@ -1232,3 +1232,51 @@ AIAAIC and the 13 families are **complementary cuts, not rival lists**. AIAAIC i
 Based on: [[Interdisciplinary_Harm_Ontology_Compendium v2]] (the five value-axis meta-categories), the 13-family table in [[agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200]] (lines 760–776), [[Harm Ontology v0.03.01 Draft Model]], and Appendix A of the AIAAIC paper for all 69 specific-harm definitions.
 <!-- copilot-message {"tools":["read (read): copilot/copilot-conversations/agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200.md","read (read): 04_Resources/Research/AI Governance & Safety/Interdisciplinary_Harm_Ontology_Compendium v2.md","Test-Path \"C:\\Users\\conta\\.local\\share\\opencode\\tool-output\\tool_24506b8a6001oXDwjdCxcNNz9R\" (execute)","grep (search)","read (read)"]} -->
 [Timestamp: 2026/12/05 00:12:52]
+
+**user**: harvest this conversation
+[Timestamp: 2026/12/06 14:43:47]
+
+**ai**: Harvest run — Mode T, live chat. No session note existed for this transcript, so the scope is the whole conversation: `agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200.md`, 2026-12-03 17:42 → 2026-12-06 14:43 (markdown note, 1,241 lines, this is the live file).
+
+## Groups found
+
+| # | Type | Proposed name | Verbatim source | Dedup |
+|---|---|---|---|---|
+| 1 | Idea | **Harm Grammar - Value Axis, Substrate Axis and Six Working Terms** | 2026-12-03 22:26:02 and 22:56:34 ("please redo this with two additional explicit requirements … create a column containing one or more of these for each category"); 2026-12-05 00:12:52 | **New.** No note uses "harm grammar", "substrate axis" or "value axis". Only the transcript. |
+| 2 | Idea | **The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills** | 2026-12-03 22:21:23 ("what would these be called"); 22:56:34 §"The common core" | **New as a claim.** The five properties exist on `HarmDetermination` ([[Harm Ontology v0.03.01 Draft Model]] lines 175, 233); the claim that they *are* the cross-perspective core, and that categories are answers to it, is not written anywhere. |
+| 3 | Design idea | **Design Idea - Causal-Role Concept Scheme Alongside hovoc:** | 2026-12-03 22:56:34 ("have a column identifying … specific dul:entity subclasses of cause"); AI §5 | **New.** `usesCausalRole` appears nowhere but the transcript. [[HO-I.a Factor and CausalRole]] holds an open prose list; [[HO-002.a Assessment-Everywhere Test Strategy]] proposes folding role into assessment. |
+| 4 | Idea | **AIAAIC Nine Harm Types - Structure, Coverage and Misfit** | 2026-12-05 00:06:21 ("AIAAIC harm families:"); 00:07:35; 00:12:52 §2–§4 | **New.** [[AIID and OECD AIM - Comparison with AIAAIC]] covers the *repository*, not the topology. No note in the vault describes the nine/69 taxonomy. |
+| 5 | Design idea | **Design Idea - Import AIAAIC as a Graded SKOS Catalog** | 2026-12-05 00:12:52 §5 | **New.** No vocabulary note exists for an AIAAIC scheme. |
+| 6 | Idea | **Two Gaps the Gap Assessment Missed - Normative Incongruence and Enforcement Reality** | 2026-12-03 22:15:42 ("are there any obvious gaps") | **Semantic sibling:** [[Design Note - Harm Ontology v0.03.01 Gap Assessment (Section 1.00)]] already carries temporal, distributed, context, non-human bearer and epistemic gaps. It was written blind (`grounding_mode: LLM Parametric Baseline`, "the schema was not read"). This chat is schema-grounded and adds **two gaps that note lacks** (name-vs-practice; de jure vs de facto). Recommend a new note marked `revisits`, not an edit to a design note. |
+| 7 | Inquiry | **Enumerate and Grade the 69 AIAAIC Specific Harms** | 2026-12-05 00:06:21, closing offer ("Want the 69 specific harms enumerated per type?") — unanswered | **New.** *Judgment call:* the deferral is by the user moving on, not an explicit "come back to this". Reject freely. |
+
+## Not candidates
+
+- **Core Compass → `00_Core_Compass`** — already a `status: implemented` decision in [[Decisions_Log]] (2026-12-05) with the plan amendment. Nothing to harvest; harvesting it would duplicate a decision record.
+- **The diagrams** — illustrations of HO-003/005/006, nothing new.
+- **Mermaid `<br/>` failures** — housekeeping; the working convention (plain labels, no `<br/>` or `:` in nodes) is visible in the transcript but not worth a note.
+
+## Flags
+
+1. **#1 and #2 overlap.** Both describe the ontology's conceptual spine: #1 names the axes, #2 claims the common core is a questionnaire. Separate notes are defensible; a merge is also defensible. Your call.
+2. **#4 and #5 overlap by design.** #4 is the evidence (what AIAAIC is, 7-of-13 named vs 12-of-13 present, mechanism leak, bearer wobble); #5 is the decision that follows (graded mapping, re-home the three mechanism-like specifics, keep five hubs). I would keep both and cross-link.
+3. **#3 would be `kind: ontology`, not `method`.** It changes the schema (a concept scheme + `usesCausalRole`), which is what makes it a design idea rather than a filing convention.
+
+## On approval I will write
+
+- 7 stubs into `03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/` (the existing inbox — the skill's `03_Ideas_and_Inquiries/_Unfiled Ideas/` path does not exist yet), each with `bookmark: draft`, `status: seed`, `kind: ontology`, `kind_status: provisional`.
+- The session note `00_Admin_and_Decisions/Admin/Sessions/2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md` from the `Session` template, `source` citing the transcript.
+- `harvested_through: 2026/12/06 14:43:47` in that note, written last.
+
+Nothing is filed; the next step afterwards is a sweep by `bookmark-index-maintainer`.
+
+Reply **yes**, **adjust** (name the rows), or **cancel**.
+<!-- copilot-message {"tools":["grep (search)","obsidian-copilot_miyo_search (other)","read (read): copilot/skills/idea-harvester/SKILL.md","Get-ChildItem \"00_Admin_and_Decisions\\Admin\\Sessions\" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 8 Name, LastWriteTime | Format-Table -AutoSize (execute)","grep (search): 00_Admin_and_Decisions/Admin/Sessions","$f=\"copilot\\copilot-conversations\\agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200.md\"; (Get-Item $f).Length; (Get-Content $f | Measure-Object -Line).Lines; Select-String -Path $f -Pattern '\\[Timestamp: ' | Select-Object -First 3 -ExpandProperty Line; Select-String -Path $f -Pattern '\\[Timestamp: ' | Select-Object -Last 3 -ExpandProperty Line (execute)","read (read): copilot/copilot-conversations/agent__show_how_the_current_v0.03.01_core_model_represents_causal_chain@20261203_174200.md","glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/design-note-harm-ontology-v0.03.01-gap-assessment.md","grep (search): 01_Harm_Ontology_Engine","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/design-note-harm-ontology-v0.03.01-gap-assessment.md","grep (search): .","read (read): 00_Admin_and_Decisions/Templates/Idea.md","Get-ChildItem \"03_Ideas_and_Inquiries\\_Unfiled Ideas\" -File | Select-Object -ExpandProperty Name; \"---\"; Get-ChildItem \"00_Admin_and_Decisions\\Templates\" -File | Select-Object -ExpandProperty Name (execute)","Get-ChildItem \"03_Ideas_and_Inquiries\" -Directory -Recurse | ForEach-Object { $_.FullName.Replace((Get-Location).Path + '\\','') }; \"--- inbox files ---\"; Get-ChildItem \"03_Ideas_and_Inquiries\" -Recurse -File -Filter *.md | Where-Object { $_.DirectoryName -like \"*Unfiled*\" } | Select-Object -ExpandProperty FullName (execute)","read (read): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Actor Typology - Who Can Be Harmed and Who Can Harm.md","read (read): 00_Admin_and_Decisions/Templates/Design Idea.md"]} -->
+[Timestamp: 2026/12/06 14:43:47]
+
+**user**: yes
+[Timestamp: 2026/12/06 14:49:02]
+
+**ai**: 
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Templates/Inquiry.md","read (read): 00_Admin_and_Decisions/Templates/Session.md"]} -->
+[Timestamp: 2026/12/06 14:49:02]
