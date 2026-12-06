@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "v0.03.01 core model causal chain"
-usage: '{"usedTokens":117595,"contextWindow":200000,"updatedAt":1796593689015}'
+usage: '{"usedTokens":35297,"contextWindow":200000,"updatedAt":1796596557921}'
 lastAccessedAt: 1796593391139
 ---
 
@@ -1277,6 +1277,37 @@ Reply **yes**, **adjust** (name the rows), or **cancel**.
 **user**: yes
 [Timestamp: 2026/12/06 14:49:02]
 
-**ai**: Approved. Writing the seven stubs, then the session note and watermark.
-<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Templates/Inquiry.md","read (read): 00_Admin_and_Decisions/Templates/Session.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Harm Grammar - Value Axis, Substrate Axis and Six Working Terms.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Design Idea - Causal-Role Concept Scheme Alongside hovoc.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/AIAAIC Nine Harm Types - Structure, Coverage and Misfit.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Design Idea - Import AIAAIC as a Graded SKOS Catalog.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Two Gaps the Gap Assessment Missed - Normative Incongruence and Enforcement Reality.md"]} -->
+**ai**: Approved. Writing the seven stubs, then the session note and watermark.Harvest complete. Nothing was filed; seven stubs and one session note were created.
+
+## Written
+
+**Seven stubs** in `03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/` — the inbox the harvester actually uses (the skill still names a path that doesn't exist):
+
+| Note | fileClass |
+|---|---|
+| [[Harm Grammar - Value Axis, Substrate Axis and Six Working Terms]] | Idea |
+| [[The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills]] | Idea |
+| [[Design Idea - Causal-Role Concept Scheme Alongside hovoc]] | DesignIdea |
+| [[AIAAIC Nine Harm Types - Structure, Coverage and Misfit]] | Idea |
+| [[Design Idea - Import AIAAIC as a Graded SKOS Catalog]] | DesignIdea |
+| [[Two Gaps the Gap Assessment Missed - Normative Incongruence and Enforcement Reality]] | Idea |
+| [[Enumerate and Grade the 69 AIAAIC Specific Harms]] | Inquiry |
+
+All seven carry `bookmark: draft`, `status: seed`, `kind: ontology`, `kind_status: provisional`. Each has its verbatim original wording with a timestamped source line, external references, and a `Confirmation` block left empty.
+
+**Session note:** [[2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session]] in `00_Admin_and_Decisions/Admin/Sessions/`, `session_date: 2026-12-03 17:42`, `status: seed`, `harvested_through: 2026/12/06 14:43:47` written last. It records the one decision (Core Compass → `00_Core_Compass`) and keeps the rest as open proposals, plus the closing checklist.
+
+## Not written
+
+- **No refinements.** Nothing existing was edited. I did not touch the gap assessment, HO-I.a, the handoff notes or the Compendium — the cross-links from the new stubs point outward, and any change to those source notes is a proposal you approve separately.
+- **No filing, no index entries, no IDs.** `bookmark-index-maintainer` owns the sweep, and it routes only `confirmed` kinds.
+
+## What needs you
+
+1. **Confirm or revert `kind`** on the seven. `kind_status: provisional` is the ceiling the harvester may set.
+2. **Harm Grammar vs Common Core** — keep separate or merge? Both describe the ontology's spine; #1 names the axes, #2 claims the core is a five-question schema.
+3. **The two new gaps** — absorb into [[Design Note - Harm Ontology v0.03.01 Gap Assessment (Section 1.00)]] as items 6 and 7, or leave standalone and cited?
+
+The inbox now holds **13 drafts**: your original four, seven from this harvest, and two that arrived from a concurrent session ([[AI Incident Repositories - AIAAIC, AIID and OECD AIM]] and [[Modular Council Pipeline - Five Skills, Candidate Register and Saturation Gates]]) — neither is mine, and neither has been reviewed here.
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Templates/Inquiry.md","read (read): 00_Admin_and_Decisions/Templates/Session.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Harm Grammar - Value Axis, Substrate Axis and Six Working Terms.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Design Idea - Causal-Role Concept Scheme Alongside hovoc.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/AIAAIC Nine Harm Types - Structure, Coverage and Misfit.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Design Idea - Import AIAAIC as a Graded SKOS Catalog.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Two Gaps the Gap Assessment Missed - Normative Incongruence and Enforcement Reality.md","edit (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Two Gaps the Gap Assessment Missed - Normative Incongruence and Enforcement Reality.md","write (edit): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Enumerate and Grade the 69 AIAAIC Specific Harms.md","write (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md","$p=\"03_Ideas_and_Inquiries\\Braindumps\\_Unfiled Ideas\"; Get-ChildItem $p -File | Select-Object Name, @{n='KB';e={[math]::Round($_.Length/1KB,1)}} | Format-Table -AutoSize; \"--- kind lines ---\"; Select-String -Path \"$p\\*.md\" -Pattern '^kind:|^kind_status:|^bookmark:' | ForEach-Object { $_.Filename + \" : \" + $_.Line } (execute)","edit (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md","Get-Content \"00_Admin_and_Decisions\\Admin\\Sessions\\2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md\" -TotalCount 13 (execute)","[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; (Get-Content \"00_Admin_and_Decisions\\Admin\\Sessions\\2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md\" -Encoding UTF8 -TotalCount 12)[11] (execute)","$p = \"03_Ideas_and_Inquiries\\Braindumps\\_Unfiled Ideas\" \"--- inbox count ---\" (Get-ChildItem $p -File -Filter *.md).Count \"--- new stubs ---\" $names = @( \"Harm Grammar - Value Axis, Substrate Axis and Six Working Terms\", \"The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills\", \"Design Idea - Causal-Role Concept Scheme Alongside hovoc\", \"AIAAIC Nine Harm Types - Structure, Coverage and Misfit\", \"Design Idea - Import AIAAIC as a Graded SKOS Catalog\", \"Two Gaps the Gap Assessment Missed - Normative Incongruence and Enforcement Reality\", \"Enumerate and Grade the 69 AIAAIC Specific Harms\" ) foreach ($n in $names) { $f = Join-Path $p \"$n.md\" $exists = Test-Path $f $kind = if ($exists) { (Select-String -Path $f -Pattern '^kind:' | Select-Object -First 1).Line } else { \"\" } $ks = if ($exists) { (Select-String -Path $f -Pattern '^kind_status:' | Select-Object -First 1).Line } else { \"\" } \"{0,-6} {1} | {2} | {3}\" -f $exists, $n, $kind, $ks } \"--- session note ---\" $s = \"00_Admin_and_Decisions\\Admin\\Sessions\\2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md\" Test-Path $s (Select-String -Path $s -Pattern '^harvested_through:' | Select-Object -First 1).Line (Select-String -Path $s -Pattern '^status:' | Select-Object -First 1).Line (execute)"]} -->
 [Timestamp: 2026/12/06 14:49:02]

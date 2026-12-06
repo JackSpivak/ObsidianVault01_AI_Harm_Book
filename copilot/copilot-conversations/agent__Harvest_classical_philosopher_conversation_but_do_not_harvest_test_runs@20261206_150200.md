@@ -2,12 +2,13 @@
 epoch: 1796594520797
 mode: agent
 backendId: opencode
-sessionId: "ses_db2a26a4fffe0LThhVjJ6WZVIa"
+sessionId: ses_db2a26a4fffe0LThhVjJ6WZVIa
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-topic: "Classical philosopher conversation harvest"
+topic: Classical philosopher conversation harvest
 usage: '{"usedTokens":36207,"contextWindow":200000,"updatedAt":1796595565117}'
+lastAccessedAt: 1796596622845
 ---
 
 **user**: Harvest classical philosopher conversation but do not harvest test runs

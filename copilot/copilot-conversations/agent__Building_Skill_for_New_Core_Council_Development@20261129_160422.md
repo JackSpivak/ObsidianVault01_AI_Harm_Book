@@ -2,12 +2,13 @@
 epoch: 1795993462368
 mode: agent
 backendId: opencode
-sessionId: "ses_dd673a7e1ffeyzjUF3mqyrSA5K"
+sessionId: ses_dd673a7e1ffeyzjUF3mqyrSA5K
 model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
-topic: "New Core Council skill building"
+topic: New Core Council skill building
 usage: '{"usedTokens":145774,"contextWindow":1000000,"updatedAt":1795994597082}'
+lastAccessedAt: 1796596657461
 ---
 
 **user**: Building Skill for New Core Council Development
