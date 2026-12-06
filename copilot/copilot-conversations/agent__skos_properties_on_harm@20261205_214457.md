@@ -6,7 +6,7 @@ sessionId: "ses_db82d1770ffeK5k5R7bvCnwi08"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":42055,"updatedAt":1796532358961}'
+usage: '{"usedTokens":58087,"contextWindow":200000,"updatedAt":1796533550866}'
 topic: "SKOS properties on harm"
 ---
 
@@ -76,3 +76,16 @@ Please retry in 51.083546625s.
 **ai**: 
 <!-- copilot-message {"tools":["glob (search)","read (read): 00_Core_Compass/Templates/Template - Core Compass Idea.md","write (edit): 03_Ideas_and_Inquiries/_Unfiled Ideas/SKOS Properties on Harm (verbatim).md"]} -->
 [Timestamp: 2026/12/05 21:50:23]
+
+**user**: please add any dcterms: properties for these properties discussed in vault notes or conversations without reference to LLM training or web
+[Timestamp: 2026/12/05 22:05:29]
+
+**ai**: From vault notes/conversations (no LLM training, no web), the `dcterms:` properties discussed/used alongside harm-category SKOS annotations are:
+
+- **`dcterms:bibliographicCitation`** — Works cited for a harm category; carried verbatim from v1 (one value per work). Listed as a standard per-concept annotation in [[01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model]] (“Standard SKOS Descriptive Properties per Concept”) and used throughout the per-category v1 carryover section (e.g., `hovoc:ExperientialSufferingCategory` cites Epicurus and Bentham). Also described in vault compendium/materials as the Dublin Core citation property paired with SKOS documentation (e.g., [[04_Resources/Research/AI Governance & Safety/Interdisciplinary_Harm_Ontology_Compendium v2a.md]]; [[04_Resources/Research/AI Governance & Safety/# Master Formal Ontology of Harm (Part 1- Schema, Cross-Cutting Sub-Taxonomies & Axioms)]]).
+
+- **`dcterms:source`** — Mentioned in [[01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model]] as citation/source provenance linking back to original council transcripts or v1 notes (`dcterms:source / prov:wasDerivedFrom`). The same draft also notes a mismatch to record: the draft’s property list includes `dcterms:source` and `prov:wasDerivedFrom`, while the v1 file does not use them (also reflected in [[copilot/copilot-conversations/agent__Build_SKOS_vocab_structure@20261128_204725]]). [[00_Admin_and_Decisions/Decisions_Log]] (2026-11-15 migration decision) likewise records `prov:wasDerivedFrom` / `dcterms:source` as provenance mechanisms for moved annotations.
+
+**Vault-evidence note:** In the inspected harm-ontology vault material, `dcterms:bibliographicCitation` is the concrete dcterms property actually carried on harm-category entries; `dcterms:source` is discussed as a provenance/property-list item but flagged as not present in the v1 TTL.
+<!-- copilot-message {"tools":["grep (search)"]} -->
+[Timestamp: 2026/12/05 22:05:29]
