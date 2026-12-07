@@ -364,7 +364,7 @@ Splitting into five skills solves truncation and role drift **within a turn**, n
 
 - **Attribution:** Gemini (model and version not recorded in the transcript); source text exported from the Gemini desktop app.
 - **Source:** *Council of Experts Setup*, unwatermarked transcript with no timestamps, from the turn beginning "before we do this, would it make sense to have 4 different skills here?" through the batch metadata runs — [[Council of Experts Setup]].
-- **Overlap note:** the same five-skill text also appears in [[Untitled 1]]; that copy stops at Batch 4, so this note follows the more complete attached file.
+- **Overlap note:** the same five-skill text also appears in [[council-of-experts first comprehensive run]]; that copy stops at Batch 4, so this note follows the more complete attached file.
 - **External references:** none in the source.
 
 ## Original wording (anchors)
@@ -403,7 +403,7 @@ Splitting into five skills solves truncation and role drift **within a turn**, n
 - [[ME-005 Ignorance, Blind Spots and the Naive Perspective]] — blind-spot thinking adjacent to Stage 3's sweep.
 - [[HO-012 Classical Philosophy Harm Taxonomy]] — the earlier taxonomy the demonstrated run overlaps.
 - [[Council of Experts Setup]] — the source transcript.
-- [[Untitled 1]] — overlapping larger capture (ends earlier).
+- [[council-of-experts first comprehensive run]] — overlapping larger capture (ends earlier).
 
 # Confirmation
 

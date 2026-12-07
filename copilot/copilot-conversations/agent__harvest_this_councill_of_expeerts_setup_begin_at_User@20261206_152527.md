@@ -21,7 +21,7 @@ harvest the idea to split council creation and operation into multiple skills
 
 **ai**: I'll start by reading the attached note and searching the vault for related context.Let me read the source note in full and the existing harvest pattern used in this vault.Let me read the rest of the source note and the harvester skill instructions.## Harvest plan — [[Council of Experts Setup]]
 
-**Source finding (scope, dedup, part check).** I read from the quoted turn (*"before we do this, would it make sense to have 4 different skills here?"*, line 658) to the end of the file. That segment is one coherent topic — the modular skill architecture and the mechanisms that make it safe — followed by an execution run. The file has **no `[Timestamp: …]` lines**, so this is an unwatermarked export: I harvest it whole, create no session note, and write no watermark. The same five-skill text also appears in [[Untitled 1]], but that copy stops at Batch 4; **the attached file is the more complete source** through Batch 7 and the closing turn, so I use it as the source of record. No note in the vault holds any of the candidates below — the five skill names occur only in these two transcripts.
+**Source finding (scope, dedup, part check).** I read from the quoted turn (*"before we do this, would it make sense to have 4 different skills here?"*, line 658) to the end of the file. That segment is one coherent topic — the modular skill architecture and the mechanisms that make it safe — followed by an execution run. The file has **no `[Timestamp: …]` lines**, so this is an unwatermarked export: I harvest it whole, create no session note, and write no watermark. The same five-skill text also appears in [[council-of-experts first comprehensive run]], but that copy stops at Batch 4; **the attached file is the more complete source** through Batch 7 and the closing turn, so I use it as the source of record. No note in the vault holds any of the candidates below — the five skill names occur only in these two transcripts.
 
 The quote is at [[Council of Experts Setup]] (the file's own text, ≈line 658); the five specs run to ≈line 1008, then implementation to the end.
 
@@ -69,7 +69,7 @@ The connective material is also preserved rather than summarized away: the "why 
 **Note integrity:**
 - Frontmatter: `bookmark: draft`, `kind: method`, `kind_status: provisional` — nothing filed, nothing promoted.
 - The two `> [!todo] needs author review` blocks are still in place: **Real-world examples** and **Why it matters to the book**. Those are the only sections I did not invent content for.
-- Provenance records the Gemini attribution, the source transcript, and the overlap with [[Untitled 1]].
+- Provenance records the Gemini attribution, the source transcript, and the overlap with [[council-of-experts first comprehensive run]].
 - No watermark, per Mode T (the file has no timestamp lines).
 
 **Three flagged items still awaiting your word:**
