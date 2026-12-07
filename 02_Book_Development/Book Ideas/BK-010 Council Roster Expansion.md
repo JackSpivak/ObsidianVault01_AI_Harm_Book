@@ -50,6 +50,9 @@ The list below is in the author's original wording, one council per bullet, in t
 
 **Practice and systems**
 - Council of FMEA failure mode and effect analysts
+-  Council of Risk Analysts
+- Council of Risk Actuaries for Inurance Companies
+- Council of CEO/COO of Insurers (who defines harm and how is it defined - "the Harm")
 - Council of Matrix Leadership
 - Council of psychology
 - Council of systemics
