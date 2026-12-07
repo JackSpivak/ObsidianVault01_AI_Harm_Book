@@ -6,7 +6,7 @@ sessionId: "ses_daea5d488ffemcw4rgQ6CS1i2d"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":49662,"contextWindow":200000,"updatedAt":1796681418908}'
+usage: '{"usedTokens":64997,"contextWindow":200000,"updatedAt":1796681886531}'
 topic: "Hub and Spoke tradition vocab"
 ---
 
@@ -415,3 +415,33 @@ So: **drop council-level ownership; keep the council as a named generation profi
 If you want, I can log this as a decision (superseding any council-as-owner reading) and add the SHACL consequence — `Council` excluded from every holder/agent range, `assertedBy` restricted to real agents — to the ledger.
 <!-- copilot-message {"tools":["read (read): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Modular Council Pipeline - Five Skills, Candidate Register and Saturation Gates.md","grep (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
 [Timestamp: 2026/12/07 15:08:47]
+
+**user**: lets record a session note and a handoff - hub and spoke tradition vocab for a new session
+[Timestamp: 2026/12/07 15:16:19]
+
+**ai**: Created two notes.
+
+**Session note** — [[2026-12-07 Hub and Spoke Catalogs and Council Ownership Session]]
+`00_Admin_and_Decisions/Admin/Sessions/`
+
+Follows the Session template, with one deliberate deviation: a **"Positions reached (not logged)"** block, because nothing in this chat was a decision. `Decisions made` says so explicitly and points at the prior 2026-11-28 and 2026-12-02 decisions as citations only. Contents:
+
+- the six threads in order: scheme attachment → four-object review → "basis perspective" correction → topology mismatch → council fiction → ownership verdict;
+- the five loose points and the origin/home/use split;
+- the mode-of-existence argument and the three integrity failures (holder confusion, evidence laundering, version opacity);
+- the `assertedBy` defect found in [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]];
+- verbatim quotes of your six messages, including the fictitious-council statement, under **Original wording**;
+- open questions and eight follow-ups.
+
+**Handoff** — [[Handoff - Hub and Spoke Tradition Vocabulary]]
+`01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/`, beside [[Handoff - Perspective Vocabulary and v3 Follow-ups]], which it names as `previous_handoff`.
+
+Short and forward-facing, built around the one question the workstream must answer. Its **Next step** is ordered deliberately: topology → one-line council answer → supersession log → `hasVocabulary` → provenance record → reopen S19/V2/O10. **Cautions** carries the traps that would otherwise be rediscovered: don't mint `hasVocabulary` before the topology call; don't put `Council` in an Agent range; HD30 stays closed; fiction is fine, unmarked fiction is not.
+
+Two things I did not do, since you didn't ask:
+- no `Decisions_Log` row — the council verdict is still your call to log;
+- no bookmark-index entry for the new handoff. It's listed as a follow-up in the session note; say the word and I'll add it to [[_Harm Ontology Bookmark Index]].
+
+When you close this chat, the session note's `status` moves to `archived` and `continued_in` gets the next session's link.
+<!-- copilot-message {"tools":["Get-ChildItem -Path \"00_Admin_and_Decisions\" -Recurse -Filter *.md | Select-Object FullName | Format-Table -AutoSize | Out-String -Width 200; Write-Output \"---TEMPLATES---\"; Get-ChildItem -Path \"Templates\" -Filter *.md -ErrorAction SilentlyContinue | Select-Object Name | Format-Table -AutoSize | Out-String -Width 200 (execute)","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md","read (read): 00_Admin_and_Decisions/Templates/Session.md","read (read): 00_Admin_and_Decisions/Templates/Handoff.md","write (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Catalogs and Council Ownership Session.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Catalogs and Council Ownership Session.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md"]} -->
+[Timestamp: 2026/12/07 15:16:19]
