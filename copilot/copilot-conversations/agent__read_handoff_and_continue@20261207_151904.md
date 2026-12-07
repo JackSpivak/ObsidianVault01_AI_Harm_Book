@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":56537,"contextWindow":200000,"updatedAt":1796684019672}'
+usage: '{"usedTokens":61213,"contextWindow":200000,"updatedAt":1796684462941}'
 ---
 
 **user**: read handoff and continue
@@ -211,5 +211,54 @@ So: when you say "hub," do you mean H2 as a *prose label* for the catalog, or ar
 maybe both are hubs in the metaphorical sense but we need to distinguish when we are talking about a vocab hub and when we are talking about a perspectival collection of HarmCategories
 [Timestamp: 2026/12/07 16:00:32]
 
-**ai**: 
+**ai**: Then the split is a recovery, not a new design. Your own session note already states it, in one line:
+
+> "The hub was first described as organizing narratives about one concept, then corrected. **The concept carries the narrative. The collection is a scheme.**" — [[2026-11-20 Harm Ontology Sample Review and Methodology]], line 27
+
+And the correction log in the same note: *"the naming was described poorly. The scheme organizes concepts. The concepts do not organize schemes."* What got lost after 11-20 is that sentence, not a decision.
+
+## The rule
+
+Two words, two mechanisms, one test.
+
+| | **Hub** (H1) | **Catalog** (H2) |
+|---|---|---|
+| What it is | one concept standing for an idea across perspectives | one `skos:ConceptScheme` for one perspective |
+| What it holds | **matches** — `closeMatch`, `narrowMatch`, … | **members** — `skos:inScheme` |
+| Axis | a row: one idea, many perspectives | a column: one perspective, many ideas |
+| Narrative | the cross-discipline explanation lives here | scheme-level metadata only (label, description, provenance) |
+| Example | `hov:congruence` with `law:congruence`, `phil:zhengming` | `hovoc:LegalPerspectiveVocab` holding `hovoc:NegligenceCategory` |
+
+**The test:** ask *does it contain, or is it equivalent-to?* A hub has no members. A catalog has no matches. If a candidate can answer yes to both, you are looking at two objects with one name.
+
+## Why these two words
+
+**"Catalog" is already the model's word for H2.** [[Harm Ontology v0.03.01 Draft Model]] §Catalogs: "A catalog is a `skos:ConceptScheme`, representing the vocabulary layer for a source perspective." So H2 needs no coinage, and "hub" is then free to mean H1 only. That is the smallest change that removes the ambiguity.
+
+"Vocab hub" is weaker than plain "hub" here, because *vocabulary* is itself overloaded three ways — the vocabulary layer (SKOS), a perspective's vocabulary (its catalog), and the hub. Two words that each mean three things make six readings.
+
+## What this fixes without a topology decision
+
+- **`spoke` becomes definable again.** A spoke is a catalog member that also maps to a hub. So a concept is both a member and a spoke, and the two axes never conflict. The crosswalk already said this: *"each spoke belongs to one discipline scheme (column) and maps to one hub (row). Both are indexes over the same records."*
+- **The picture was never a star.** Rows and columns make a crosswalk, not a hub with spokes. The metaphor describes one row as seen from one node. That is why it kept sliding: it is a view of a table, mistaken for the table.
+- **O10 splits and mostly answers itself.** "Where hub narrative lives" was three questions under one word: hub narrative → on the hub concept; catalog narrative → scheme metadata; category narrative → the 15 annotations. Two of the three are already settled.
+- **V1's second branch is structurally rejected, not merely deferred.** "Make each hub its own scheme" *is* the H1/H2 conflation: it makes a concept into a container. The first branch (rename `hov:hubs`, which holds hubs) survives intact and now reads correctly.
+- **H3 dissolves.** A catalog plus its owning `PerspectiveType` is not a third kind of hub. It is a catalog with an anchor — `PerspectiveType hasVocabulary skos:ConceptScheme` — which stays the open edge it was.
+
+## Two naming hazards
+
+- Don't let the scheme be called `LegalHarmCategory`. The convention already separates them: `…PerspectiveVocab` for the catalog, `…Category` for a member.
+- `hov:` and `hovoc:` currently disagree. The crosswalk puts hubs in `hov:` and discipline schemes in `law:`, `psy:`; the 11-28 decision made `hovoc:` the single vocabulary prefix. One prefix for both roles is a third place the distinction can be lost — and the cheapest place to keep it, if you want hubs and catalogs to look different in a query result.
+
+## Proposed wording for the note
+
+> **Hub** — one `skos:Concept` standing for an idea across perspectives. It is related to a perspective's terms by graded mapping; it has no members. Flags: `hov:`.
+> **Catalog** — one `skos:ConceptScheme` per perspective, holding that perspective's `PerspectivalHarmCategory` concepts. Membership is `skos:inScheme`, generated from `usesHarmCategory`; hierarchy is `skos:broader` within the catalog. Flags: `hovoc:*PerspectiveVocab`.
+> **Spoke** — a catalog member that also maps to a hub. Membership and mapping are separate axes; one concept may be both.
+
+Two questions before I write anything:
+
+1. Does **spoke** survive in this rule, or is "mapped category" plainer and less prone to reuse?
+2. Write this as a short terminology note in `03_Perspectives_and_Catalogs/` (not the ledger), so the handoff can cite it?
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-11-20 Harm Ontology Sample Review and Methodology.md"]} -->
 [Timestamp: 2026/12/07 16:00:32]
