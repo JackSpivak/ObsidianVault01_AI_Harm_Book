@@ -97,7 +97,8 @@ The list below is in the author's original wording, one council per bullet, in t
 - Council of Social Satire and Humorous Social Criticism (mark twain, voltaire, jonathan swift, oscar wilde, will rogers, lenny bruce, george carlin, john stewart, stephen Colbert)
 
 **Nature**
-- Council of nature who speaks for the trees
+- Council of nature "Who speaks for the trees?"
+- 
 
 **From the Embodied Experience note (earlier writers' councils)**
 - Women, Feminist
