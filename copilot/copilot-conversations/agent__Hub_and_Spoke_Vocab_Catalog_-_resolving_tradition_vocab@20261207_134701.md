@@ -71,3 +71,16 @@ So the current iteration is underspecified at exactly the point your phrase "cat
 My recommendation is (1), and to log it explicitly, because without it the "hub and spoke catalog" is a vocabulary layer with no anchor in the ontology — which is precisely the failure the hub-and-spoke pattern was meant to prevent. See [[HO-II.d.3 Hub and Spoke Pattern]] and [[Design Idea - Import AIAAIC as a Graded SKOS Catalog]] for how a new catalog (AIAAIC) would enter under that model.
 <!-- copilot-message {"tools":["grep (search)","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-11-28 Harm Ontology Membership and Vocabulary Session.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Perspective Vocabulary and v3 Follow-ups.md","read (read): copilot/copilot-conversations/agent__read_harm_ontology_handoff@20261125_225340.md","Get-ChildItem -Path \"01_Harm_Ontology_Engine\",\"03_Ideas_and_Inquiries\",\"00_Admin_and_Decisions\" -Recurse -Filter *.md | Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-12) } | Sort-Object LastWriteTime -Descending | Select-Object -First 40 LastWriteTime, FullName | Format-Table -AutoSize | Out-String -Width 300 (execute)","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-06 Causal Chain, Harm Grammar and AIAAIC Session.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-III.b Reusing Expert Domain Vocabularies.md","read (read): 00_Admin_and_Decisions/Decisions_Log.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/_Superseded_v3_Drafts/Harm Ontology v3.1 - Skeleton Schema (proposed).md","grep (search): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas","read (read): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/Design Idea - Import AIAAIC as a Graded SKOS Catalog.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Perspectives, Disciplines, Traditions and Agency (open).md"]} -->
 [Timestamp: 2026/12/07 13:50:17]
+
+**user**: please review the meaning, use and rationale with an example for each
+PerspectiveType
+PerspectiveSpecification
+PerspectivalHarmCategory
+Assessment (and presumably subclass HarmAssessment)
+
+specifically with respect to the goal of discovering, classifying and assessing harm in a description of a situation
+[Timestamp: 2026/12/07 14:08:54]
+
+**ai**: 
+<!-- copilot-message {"tools":["glob (search)","grep (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md"]} -->
+[Timestamp: 2026/12/07 14:08:54]
