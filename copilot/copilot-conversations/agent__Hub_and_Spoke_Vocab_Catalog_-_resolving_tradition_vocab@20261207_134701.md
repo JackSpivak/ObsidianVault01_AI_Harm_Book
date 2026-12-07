@@ -6,7 +6,7 @@ sessionId: "ses_daea5d488ffemcw4rgQ6CS1i2d"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":125019,"contextWindow":200000,"updatedAt":1796677836670}'
+usage: '{"usedTokens":128526,"contextWindow":200000,"updatedAt":1796678607144}'
 topic: "Hub and Spoke tradition vocab"
 ---
 
@@ -182,3 +182,77 @@ The same situation now yields a harm determination, a compliance finding and an 
 See [[Harm Ontology v0.03.01 Draft Model]] for the definitions, [[Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations]] for the act/output and type/spec reasoning, and [[HO-II.d.3 Hub and Spoke Pattern]] for the category/hub split.
 <!-- copilot-message {"tools":["glob (search)","grep (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md"]} -->
 [Timestamp: 2026/12/07 14:08:54]
+
+**user**: lets explore #1
+A PerspectivalHarmCategory is a concept that, according to our core principles,  is inherently perspective based.  It's basis perspective is represented by and recorded explicitly by the skos:Concept membership within the skos:ConceptScheme.  is this correct so far?
+[Timestamp: 2026/12/07 14:22:46]
+
+**ai**: 
+
+## Half right — and the half that is wrong is the load-bearing half
+
+What is correct:
+
+- **The category is perspective-relative by principle.** `PerspectivalHarmCategory` is not a property of harm; it is a category *as conceptualised by a perspective*. That is the point of the class and of rule 6 in the draft model ("harm categories are individuals, not classes").
+- **A scheme is the right container for a perspective's vocabulary.** That is what a catalog is in the current design: "a `skos:ConceptScheme`, representing the vocabulary layer for a source perspective."
+- **Membership lives in the vocabulary layer**, via `skos:inScheme` on the concept.
+
+What does not hold, in the current iteration:
+
+### 1. Membership is not the explicit record — it is the generated one
+
+The settled decision ([[Decisions_Log]], 2026-11-28) is the reverse of your sentence:
+
+> `PerspectiveType usesHarmCategory PerspectivalHarmCategory` is the **only stored** membership. `skos:inScheme` is **generated** from it and never hand-edited.
+
+So `skos:inScheme` is a *view* of the ontology assertion, not the source. If someone asks "what is this category's basis perspective?", the authoritative triple is the one on the perspective, not the one in the scheme. Treating `skos:inScheme` as the record would make the generated file authoritative and the source derived — exactly backwards, and it is what the SHACL staleness check exists to prevent.
+
+### 2. Membership does not identify *one* basis perspective
+
+`usesHarmCategory` is many-to-many by design: several perspectives may use one category, and one perspective uses many. So a category's `skos:inScheme` links can be plural. Membership says "this concept appears in this catalog", not "this concept belongs to this perspective". The scheme is a container of concepts a perspective uses, not a declaration of where the concept came from.
+
+### 3. The scheme currently has no modelled owner
+
+Nothing links `hovoc:LegalPerspectiveVocab` to a `PerspectiveType` (or to a `Council`). `hasVocabulary` exists only as a superseded skeleton proposal (S19, Draft, blocked by S21/S22). Until that edge exists, a scheme is identified by its `skos:prefLabel` and by a naming convention in the generator. So "membership in the scheme represents the perspective" is true only by human convention, not by any triple a query can traverse.
+
+### 4. "Basis" is doing three jobs at once
+
+Your sentence uses "basis perspective" as if it were one thing. In the model there are three different relations, and only one is currently recorded:
+
+| Reading of "basis" | Question | What records it today |
+|---|---|---|
+| **Origin** | Which perspective's definition was this category curated from? | Nothing explicit. `assertedBy`, `dcterms:source`, `skos:historyNote` are annotations, not a perspective link |
+| **Home** | Which catalog does it sit in? | `skos:inScheme`, generated; but the scheme→perspective edge is missing |
+| **Use** | Which perspectives apply it? | `usesHarmCategory`, the stored source; `skos:inScheme` generated from it |
+
+The v1 catalog admits the origin gap in its own label: `hovoc:V1HarmCatalog` is `"v1 harm categories (source perspective not yet recorded)"`. Bentham's hedonic category may originate with the Classical/utilitarian perspective, be used by Legal and Ethics, and sit in three schemes. Origin, home and use are not the same, and membership alone cannot tell you which one you mean.
+
+---
+
+## What would make your sentence strictly true
+
+Two coherent designs, with different costs:
+
+**Option A — scheme owned by a perspective, membership exclusive.**
+Add `PerspectiveType hasVocabulary skos:ConceptScheme` and require each category to have exactly one `skos:inScheme`. Then membership *does* name the perspective. Cost: it breaks multi-membership, and therefore breaks the "one concept used by several perspectives" case that the v1 import already has. You would have to mint per-perspective copies, which is the hub-and-spoke spoke design, not a shared concept.
+
+**Option B — separate origin, home and use (my recommendation).**
+- `PerspectiveType hasVocabulary skos:ConceptScheme` — the scheme's owner (restores S19 at the scheme level).
+- `PerspectiveType usesHarmCategory PerspectivalHarmCategory` — use, many-to-many, the stored source.
+- A provenance property for origin, for example `PerspectivalHarmCategory assertedByPerspective PerspectiveType` (or `originatedInPerspective`) — one value, optional, with `dcterms:source` for the text.
+- `skos:inScheme` generated from the pair (`usesHarmCategory` + `hasVocabulary`).
+
+Then your sentence becomes true in a precise form: *membership records where the category is used; a separate provenance edge records where its definition came from; the scheme's owner is modelled, not inferred from its name.*
+
+---
+
+## The decision to make
+
+Which of the three do you mean by "basis perspective"?
+
+- **Origin** — "this category is Bentham's hedonic harm". Needs the provenance edge; membership cannot carry it.
+- **Home** — "this category lives in the Legal catalog". Needs `hasVocabulary`; membership carries it only once the scheme has an owner.
+- **Use** — "the Legal perspective applies this category". Already settled as `usesHarmCategory`.
+
+My reading of your core principle is that you mean **origin plus use**, not home: the category is inherently *someone's* conceptualisation, and other perspectives may adopt it. If so, the missing object is not the membership but the origin edge — and the scheme question is a separate, smaller fix.
+[Timestamp: 2026/12/07 14:22:46]
