@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":53235,"contextWindow":200000,"updatedAt":1796683038364}'
+usage: '{"usedTokens":56537,"contextWindow":200000,"updatedAt":1796684019672}'
 ---
 
 **user**: read handoff and continue
@@ -148,3 +148,68 @@ Your two things are sound and already majority position in the notes: **catalog 
 Do you want to keep `hov:hubs` as a small core-concept scheme (the user-facing name for 12-02's shared core), or fold those ideas into comparison notes and let every category live in exactly one perspective scheme? That is the only question left before the glossary can be fixed.
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)","grep (search)","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","grep (search): 00_Admin_and_Decisions","grep (search): 00_Admin_and_Decisions/Decisions_Log.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/Harm Ontology v0.03.01 Draft Model.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-11-28 Harm Ontology Membership and Vocabulary Session.md","glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md"]} -->
 [Timestamp: 2026/12/07 15:36:18]
+
+**user**: lets get more specific first: something still seems wrong or vague
+fixing "hub" as "the scheme" is ambiguous.  scheme can mean so many abstract things.  
+I believe we originally used hub to describe the vocabulary structure and the recognition that each harmcategory from say a legal perspective would have different vocabulary (definition, explanation, history) than a harmcategory from a philosophy perspective.  are you now confirming the "hub" is actually a HarmCategoryHub in the sense that it is:
+1. a skos:ConceptScheme like LegalHarmCategory that has "leaves" which are individual skos:Concepts which are individual LegalHarmCategories.  so that hub is just a  visual and metaphorical renaming of the legal conceptscheme with the individual harms as spokes
+[Timestamp: 2026/12/07 15:53:11]
+
+**ai**: Partly. The object you describe exists and is correct. But it is not what "hub" originally named, and I don't think renaming the scheme "hub" fixes the vagueness you're sensing. The vagueness is one level down.
+
+## What I can confirm outright
+
+A per-perspective `skos:ConceptScheme` whose members are that perspective's harm categories is exactly what the model has:
+
+- [[Harm Ontology v0.03.01 Draft Model]] §Catalogs: "A catalog is a `skos:ConceptScheme`, representing the vocabulary layer for a source perspective," instantiated as seven schemes (`hovoc:LegalPerspectiveVocab`, `hovoc:ClassicalPerspectiveVocab`, …).
+- Each member is an individual `PerspectivalHarmCategory`, carrying its own 15 annotations.
+- Perspective is recorded by membership (`usesHarmCategory`, stored; `skos:inScheme`, generated).
+
+So yes: `LegalVocab` is a scheme, its members are legal harm categories, each with its own definition, explanation and history. That part is settled and needs no decision.
+
+## What I can't confirm
+
+That this is what "hub" meant. Two problems.
+
+**1. The original hub was the opposite pole.** In [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] the hub is *one cross-cutting idea*, and the spoke is *a perspective's term for it* — `hov:congruence` with `law:congruence` and `phil:zhengming` hanging off it. The value was that no single discipline's name became official. The hub was a **third object** beside the schemes, not one of them. Your reading puts "hub" on the container and "spoke" on the members. That inverts both words.
+
+**2. Your rationale is real but it belongs to a later problem.** "Each harm category from a legal perspective has different vocabulary than one from a philosophy perspective" is the 11-28 per-scheme wording problem — one concept can carry one `prefLabel` per language, so a category read two ways needs a shared concept with per-perspective notes, or a hub with spokes. That is a *correspondence* problem. It is not the 11-17 reconciliation problem, though both got the same metaphor. Your memory has fused the two.
+
+## Why "hub = scheme" stays vague
+
+Because a `skos:ConceptScheme` is an untyped bag, exactly as you say. Nothing inside `LegalVocab` makes it legal:
+
+- the scheme has no owner and no type;
+- the class is shared (`PerspectivalHarmCategory` for all seven);
+- membership is the only signal, and it is generated.
+
+`hovoc:LegalPerspectiveVocab` is legal by *convention* until an edge says so. That absent edge is the real gap — the handoff's "the catalog has no ontology attachment", and the reason `hasVocabulary` is on the table. Renaming the bag "hub" adds no specificity; adding the owner edge does.
+
+## Three more specifics
+
+- **"Leaves" is wrong for SKOS.** A scheme's members include intermediate `broader` nodes. If spokes = leaves only, the internal nodes have no name. Hierarchy and membership are different axes.
+- **`LegalHarmCategory` would be a bad scheme name.** It collides with the class `PerspectivalHarmCategory` and with member local names like `hovoc:NegligenceCategory`. The existing convention already separates them: `…PerspectiveVocab` for the scheme, `…Category` for a member. Keep it.
+- **If every perspective has its own concept, the 15-property problem disappears.** Legal negligence and classical negligence become two concepts with two full narratives. Nothing is shared, so nothing collides. The 11-28 problem only returns if one concept must serve several perspectives.
+
+## The disambiguation you actually need
+
+"Hub" currently points at four different objects, and only one can have it:
+
+| | Object | Status |
+|---|---|---|
+| **H1** | one cross-cutting idea concept (`hov:congruence`), in a small shared scheme | logged 11-17, worked in the crosswalk — **attribute vocabulary**, not harm categories |
+| **H2** | the per-perspective container (`LegalVocab`) | built, your reading; carries no information beyond `inScheme` |
+| **H3** | H2 **plus its owning `PerspectiveType`** | what would make "legal" mean something; the missing edge |
+| **H4** | a computed cluster of categories linked by `closeMatch` across schemes | not stored anywhere |
+
+My reading of the record: **the metaphor was built for H1, and is now being used for H2.** H1 is still live work — the attribute crosswalk — and it has no home under H2.
+
+So: when you say "hub," do you mean H2 as a *prose label* for the catalog, or are you trying to retire H1 as well? If H1 stays, it needs its own name and "hub" should not be spent on H2. If H1 goes, say what happens to the congruence crosswalk.
+[Timestamp: 2026/12/07 15:53:11]
+
+**user**: i agree with your reading.  i think the metaphor "hub" was built for the H1 notion of vocabulary and is getting applied to a "hub" of collected HarmCategories "collected" with respect to having been generated from a given perspective. this is the H2 concept
+maybe both are hubs in the metaphorical sense but we need to distinguish when we are talking about a vocab hub and when we are talking about a perspectival collection of HarmCategories
+[Timestamp: 2026/12/07 16:00:32]
+
+**ai**: 
+[Timestamp: 2026/12/07 16:00:32]
