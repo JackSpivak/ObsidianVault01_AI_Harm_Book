@@ -32,6 +32,7 @@ The list below is in the author's original wording, one council per bullet, in t
 
 **Writers and performance councils**
 - Need several additional writers councils
+- Science fiction writers
 - Cinematographers
 - Concert musicians
 - Athletes
@@ -59,6 +60,7 @@ The list below is in the author's original wording, one council per bullet, in t
 - Council of futurists
 - Council of regulatory affairs
 - Council of Linguists and Semanticists
+- Council of Politicians and Political Theorists
 
 **Religious and wisdom traditions**
 - Council of Buddhism
@@ -88,10 +90,11 @@ The list below is in the author's original wording, one council per bullet, in t
 **Arts, play and storytelling**
 - Council of artists
 - Council of Clowns
+- Council of Jesters (will sommers, Mathurine la folle, till eulenspiegel, archibald Armstrong, Stanczyk, Yu Sze)
 - Council of comedy
 - Council of storytelling
 - AI council of writers and editors
-- Council of Satire and Humorous Social Criticism
+- Council of Social Satire and Humorous Social Criticism (mark twain, voltaire, jonathan swift, oscar wilde, will rogers, lenny bruce, george carlin, john stewart, stephen Colbert)
 
 **Nature**
 - Council of nature who speaks for the trees
