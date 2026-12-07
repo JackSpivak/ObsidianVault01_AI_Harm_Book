@@ -8,7 +8,7 @@ tags:
   - copilot-conversation
 topic: Classical philosopher conversation harvest
 usage: '{"usedTokens":36207,"contextWindow":200000,"updatedAt":1796595565117}'
-lastAccessedAt: 1796626299406
+lastAccessedAt: 1796628402296
 ---
 
 **user**: Harvest classical philosopher conversation but do not harvest test runs
