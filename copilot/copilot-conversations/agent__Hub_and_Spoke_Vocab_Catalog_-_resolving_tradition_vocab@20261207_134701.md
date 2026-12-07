@@ -6,7 +6,7 @@ sessionId: "ses_daea5d488ffemcw4rgQ6CS1i2d"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":109061,"contextWindow":200000,"updatedAt":1796676748022}'
+usage: '{"usedTokens":125019,"contextWindow":200000,"updatedAt":1796677836670}'
 topic: "Hub and Spoke tradition vocab"
 ---
 
@@ -82,5 +82,103 @@ specifically with respect to the goal of discovering, classifying and assessing 
 [Timestamp: 2026/12/07 14:08:54]
 
 **ai**: 
+
+## The four objects answer four different questions
+
+| Object | Question it answers | Layer |
+|---|---|---|
+| `PerspectiveType` | *What frame of standards, scope and defaults is being used?* | `dul:Description` |
+| `PerspectiveSpecification` | *Which dated, held version of that frame — with which standard, jurisdiction and horizon?* | `dul:Description` |
+| `PerspectivalHarmCategory` | *What does that frame call this kind of harm?* | `skos:Concept` / `dul:Concept` (vocabulary) |
+| `Assessment` → `HarmAssessment` | *Who judged, from which frame, under which standard, and what did they conclude?* | `dul:Action` (act), with an output |
+
+The whole design is built so that none of these can do another's job. Most of the confusion in v1 came from letting one object do two: a harm class that was also a verdict; a tradition that was also the person holding it; a category that was treated as a fact about the world.
+
+---
+
+## 1. `PerspectiveType`
+
+**Meaning.** A frame of standards, scope and defaults used to make assessments. It is a first-class `dul:Description`; it exists whether or not anyone holds it. Holders (`heldBy`, `usedBy`) are optional, repeatable, time-indexed relations on it, not part of its identity.
+
+**Use.** It is the anchor for everything a lens brings to a judgment: its principles, what it can see, what it cannot, its defaults. In the vocabulary layer, `PerspectiveType usesHarmCategory PerspectivalHarmCategory` is the only stored statement of which harm categories the lens recognises. It is the thing an assessment is *from*, and it can itself be the target of a meta-assessment (the council reviews are exactly that).
+
+**Rationale.** Harm is assessed, never intrinsic. If the lens were a class of harm, or a person, or an institution, then two people using the same tradition could not be compared, and a tradition could not outlive its holders. Making it a Description makes it reusable and criticisable: you can ask whether *this* frame has a blind spot without asking whether its founder did.
+
+**Example.** `LegalPerspective` and `ClinicalTriagePerspective` are two genres. The Legal lens asks about duty, breach and foreseeable injury; the triage lens asks about sensitivity, time-to-treatment and escalation. Both are Descriptions; neither is a person or a department.
+
+---
+
+## 2. `PerspectiveSpecification`
+
+**Meaning.** The snapshot of a `PerspectiveType` used in one assessment. It `instantiates` the type. Holders and use attach here, with dates, because they are facts about a particular use, not about the frame.
+
+**Use.** It carries what makes one use comparable with another: the chosen standard, jurisdiction, scope, and the `atHorizon` that the assessment will use. The links `Assessment assessedFromPerspective PerspectiveSpecification` and `ClassificationClaim usedPerspective PerspectiveSpecification` point here, never to the type.
+
+**Rationale.** The photographic analogy is the clearest: the type is the genre (landscape, journalistic), the specification is this lens, this distance, this light, this hour. A tradition is not timeless in practice. "Kohlberg's scale" and "Kohlberg's scale as applied by this reviewer in 2026, with these stage labels" are different objects, and the difference is exactly what a dispute turns on. Collapsing them would let a critique of one use look like a critique of the whole tradition.
+
+**Example.** `LegalSpec-2026-Northbridge-Negligence` instantiates `LegalPerspective`, with: standard = duty of care plus the professional-standard test; jurisdiction = England & Wales; holder = the claimant's expert; horizon = triage decision to 30 days post-arrest. The clinical specification of the same case fixes a different standard (local triage protocol v4) and a shorter horizon (0–6 hours). Same event, different specification — and now the divergence can be stated precisely rather than as "they disagree".
+
+---
+
+## 3. `PerspectivalHarmCategory`
+
+**Meaning.** A category of harm as conceptualised *by a perspective*. It is an individual (`dul:Concept` + `skos:Concept`), not a class of harms. Its place in a catalog is a curation fact; applying it to a case is a `ClassificationClaim`.
+
+**Use.** It is the vocabulary a lens uses to name what it sees. Each category sits in a perspective's `skos:ConceptScheme` (membership generated from `usesHarmCategory`), is organised by `skos:broader`, and — in the hub-and-spoke pattern — maps to a cross-perspective hub by `skos:closeMatch` / `narrowMatch` / `broadMatch` / `relatedMatch` with a grade and a reason. It is what a `ClassificationClaim` points at.
+
+**Rationale.** This is the fix for v1's central error. If "negligence" or "epistemic harm" were an OWL class, one event fitting two lenses would produce a contradiction, and one tradition's word would become the official name of the harm. A category is a *word-sense in a catalog*, not a property of the world. It can be narrow, contested, or unique to one perspective (the 2026-12-02 reopening explicitly allows perspective-unique branches). The hub exists so that five perspectives naming one idea do not look like five synonyms, and do not get flattened into one.
+
+**Example.** In the Northbridge case:
+- Legal applies `hovoc:WelfareInterestCategory` — a setback to the patient's health interest, measured counterfactually against earlier treatment.
+- Logic applies `hovoc:InformationAsymmetryCategory` — the model card's 94% sensitivity claim against a measured 71%, i.e. an epistemic dependency not supported by evidence.
+- A Cognitive spoke (a candidate gap, not yet in the catalog) would name *automation bias*: the clinician's over-trust in the tool.
+
+Same description, three categories, three different hubs. None of them is "the harm itself". A category can also apply before any harm is judged: "this is a data-protection incident" is a classification, not yet a verdict.
+
+---
+
+## 4. `Assessment` and `HarmAssessment`
+
+**Meaning.** `Assessment` is the act of judging, made by an agent, from a perspective, under a standard. It is deliberately thin: it does not carry a harm verdict. `HarmAssessment` is the subclass that asks whether and how harm is present; other subclasses (regulatory, forensic, diagnostic, normative critique) ask different questions and own their own outputs.
+
+**Use.** It carries the provenance of the judgment (`assessedBy`, `assessedFromPerspective`, `atHorizon`, evidence, `confidenceLevel`, `epistemicStatus`) and produces an output. A `HarmAssessment` produces a `HarmDetermination` (bearer, `judgesState`, `atHorizon`) and, where a category is applied, a `ClassificationClaim`. Crucially, the assessment is where disagreement lives: two assessments of one situation can reach different conclusions without either being "the ontology's view".
+
+**Rationale.** An assessment is an *act*, not a verdict. A compliance check that returns "non-compliant" is not a harm judgment; the exposure it creates may later feed a separate harm assessment. That modularity is how real investigations work — a failed audit, a causal inquiry, then a harm judgment, each disputable on its own. It is also what makes the ontology neutral: it can record two opposite readings of the same report and show where they part.
+
+**Example.** Three assessments on the Northbridge description:
+
+1. **Claimant's forensic assessment** — from `LegalSpec-2026-...`, standard = negligence, horizon = 30 days. Output: `HarmDetermination` (bearer = patient; judged state = lost treatment window and worsened cardiac outcome) + `ClassificationClaim` → `hovoc:WelfareInterestCategory`, citing the audit and the triage log.
+2. **Regulatory assessment** — from a regulatory specification, standard = post-market surveillance duties. Output: a compliance verdict (not a harm verdict), which then becomes *evidence* in assessment 1.
+3. **Epistemic review** — from the Logic specification, standard = a validation claim must be supported by stratified evidence. Output: `InvestigativeDetermination` that the 94% claim is unsupported, plus `ClassificationClaim` → `hovoc:InformationAsymmetryCategory`.
+
+The same situation now yields a harm determination, a compliance finding and an epistemic finding. That is the point: the ontology does not decide which is the "real" harm; it records who judged what, from where, and on what basis.
+
+---
+
+## How they work together on one description
+
+**Step 0 — the description is not the situation.** The report, model card and audit log are `InformationObject`s/`Description`s. The analyst posits a `Situation` that satisfies a `SituationDescription`: Northbridge, the vendor, the patient, the deployment act, the triage act, the wait, the arrest, and the *omissions* (no sex-stratified validation; no alert in the logs). Omissions are modelled as omissions, relative to a stated expectation, not as events.
+
+**Step 1 — discovery.** This is the least formalised step. The model supplies `Situation`, `CausalChain`, `Factor`, `FactorAssembly` and `CausalAssessment`; the lens supplies the scope that makes some things visible and others not. A legal specification with a 30-day horizon sees the arrest; a specification with a 6-hour horizon may not. Discovery is an analyst activity recorded in descriptions and causal assessments, not a first-class "discovery claim". If discovery is a core goal, that is the gap to name — see below.
+
+**Step 2 — classification.** `ClassificationClaim claimsCategory` picks the category; `usedPerspective` records which specification supplied it; `citesBasis` records the evidence. Classification can be contested without contesting the harm verdict.
+
+**Step 3 — assessment.** `HarmAssessment` judges the bearer's state at a horizon, under a standard, and outputs a `HarmDetermination`. Re-assessment later produces a new determination; the old one is not overwritten.
+
+---
+
+## Review notes — where the current iteration is still loose
+
+1. **The category-to-scheme attachment is missing.** `usesHarmCategory` gives membership, and `skos:inScheme` is generated, but no property says *which scheme belongs to which perspective*. The generator design says it "writes the scheme of that perspective" and "fails if a perspective has no vocabulary scheme", yet the only candidate (`hasVocabulary`, S19) is a superseded skeleton proposal. So `PerspectivalHarmCategory`'s "home" is currently a naming convention, not a modelled fact. This is the gap from the previous answer, and it bites hardest in exactly the case above, where Legal and Logic both classify one situation.
+
+2. **Classification is attached to the determination, not the situation.** `HarmDetermination hasClassificationClaim ClassificationClaim` means you cannot formally classify before you have judged harm. But the example shows classification often comes first ("this is an information-asymmetry incident") and the harm judgment later. Either move the claim to the assessment/situation, or allow it on both and state the difference.
+
+3. **Act versus record.** The draft calls `Assessment` both a `dul:Action` and a `dul:SocialObject`, and separately gives `HarmDetermination` its own `assessedBy` and `perspective`. If the determination repeats the assessment's provenance, the two can drift. Decide whether the determination *inherits* provenance or *carries* it; do not leave both unqualified.
+
+4. **`HarmAssessment` subclasses are functions, not lenses.** Forensic, regulatory, diagnostic and normative-critique are kinds of *assessment*, not kinds of perspective. A Legal lens can be used in a forensic or a regulatory assessment. That orthogonality is right, but it should be stated, or readers will expect a `LegalAssessment` class and reintroduce the lens/function confusion.
+
+5. **Discovery has no first-class object.** The model can describe a situation and record causal candidates, but there is no `DiscoveryClaim` or equivalent: "this passage may describe a harm to this bearer, and here is why we looked". For a project whose stated goal includes *discovering* harm in a description, that missing object is more consequential than any naming question above.
+
+See [[Harm Ontology v0.03.01 Draft Model]] for the definitions, [[Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations]] for the act/output and type/spec reasoning, and [[HO-II.d.3 Hub and Spoke Pattern]] for the category/hub split.
 <!-- copilot-message {"tools":["glob (search)","grep (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md"]} -->
 [Timestamp: 2026/12/07 14:08:54]
