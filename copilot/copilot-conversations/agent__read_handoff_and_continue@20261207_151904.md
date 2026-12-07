@@ -3,11 +3,11 @@ epoch: 1796681944958
 mode: agent
 backendId: opencode
 sessionId: "ses_dad699d31ffe5EVsAJWdRgDzn5"
-model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
+model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":16444,"contextWindow":1000000,"updatedAt":1796681953184}'
+usage: '{"usedTokens":53235,"contextWindow":200000,"updatedAt":1796683038364}'
 ---
 
 **user**: read handoff and continue
@@ -38,3 +38,113 @@ HD30 stays closed throughout, so no `usesHarmCategory` links and no definition e
 Which topology do you choose: (a), (b) or (c)? I can also open the session note and HO-II.d.3 first and draft the ledger entries for your review.
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md"]} -->
 [Timestamp: 2026/12/07 15:19:04]
+
+**user**: don't log anything yet. i and maybe we have gotten lost in the complexity of the language, the named "things" and the functions they serve.
+
+I am thinking that there are (at least) two distinct and related things here:
+1. a hierarchally classified "catalog" of harms which itself is a skos:ConceptScheme and contains many PerspectivalHarmCategories
+2. a rich collection of 15 narrative skos: and dcterms: style annotation properties that describe a particular individual PerspectivalHarmCategories
+
+i am still thinking that the "hub" and skos:ConceptScheme are the same for the descriptive vocbulary.  this may or may not be inconsistant with logged decisions.
+an example of a skos:ConceptScheme would be ClassicalPhilosophyVocab or LegalVocab or LogicVocab
+
+i also remember the notion of a shared-core hub.  and i believe but do not remember if that notion was about observing that all of the perspectives might have certain core vocabulary that might be cross-cutting while other vocab categories might be entirely perspective specific
+
+does this make sense?  i want to nail down the meanings so that we are not using the words interchangably
+[Timestamp: 2026/12/07 15:31:59]
+
+**ai**: Yes, this makes sense, and it cuts the complexity down. I'll go through your points, then propose fixed meanings for the words. Nothing is logged.
+
+## Your two things
+
+1. **Catalog = a `skos:ConceptScheme`.** It is a hierarchical set of `PerspectivalHarmCategory` concepts, linked by `skos:broader` and `skos:narrower`. Examples are `ClassicalPhilosophyVocab`, `LegalVocab` and `LogicVocab`.
+2. **Annotation set = the 15 narrative properties on one concept.** These are the `skos:` and `dcterms:` style properties (definition, scopeNote, example and so on). They describe one category. They are not a container.
+
+These are two different layers: a container of concepts, and the description attached to each concept. The handoff blurred them because it kept saying "vocabulary" for both.
+
+## Hub = scheme
+
+This is consistent with the earlier work, with one caveat. The handoff lists three meanings of "hub": the scheme or catalog, a top `skos:Concept`, and an emergent cluster. If you fix hub = scheme, the other two meanings need new names:
+- **Top concept.** SKOS already has a term for it, `skos:hasTopConcept`.
+- **Emergent cluster.** Call it a *convergence cluster*. It is a computed group of concepts linked across schemes by `closeMatch`.
+
+The caveat is that the logged definition of "hub" is a cross-discipline idea in `hov:hubs`. That is a different thing from a per-perspective scheme. So "hub = scheme" conflicts with the logged definition. It does not conflict with the topology you described in session, which was one hub per perspective.
+
+## Shared core: your memory is plausible, and it is a different question
+
+I couldn't confirm it from the handoff alone. It says the logged shape was "cross-discipline idea in `hov:hubs`" and that per-perspective branches alongside shared core concepts were allowed on 2026-12-02. That fits your recollection: some vocabulary is cross-cutting, and some is perspective-specific.
+
+That is a question about **where a concept lives**, and it is separate from what a scheme is. There are two ways to handle it:
+- **Shared core as its own scheme** (for example `CoreHarmVocab`). Perspective schemes then link to it with `closeMatch` or `broader`. In this case, "hub" is a bad name for it. It is just another scheme.
+- **No shared core.** Every category lives in exactly one perspective scheme. Cross-cutting ideas show up only as convergence clusters, computed from `closeMatch` links.
+
+## Proposed glossary
+
+| Word | Means | Does not mean |
+|---|---|---|
+| **Scheme** (= catalog = hub) | One `skos:ConceptScheme` for one perspective | A concept, a cluster, or a council |
+| **Category** | One `PerspectivalHarmCategory` concept within a scheme | The scheme |
+| **Annotation** | One of the 15 descriptive properties on a category | A category |
+| **Top concept** | A root category of a scheme | A hub |
+| **Convergence cluster** | Computed set of categories linked across schemes by `closeMatch` | Stored anything |
+| **Core scheme** (optional) | A scheme of cross-cutting categories, if you want one | A special kind of thing |
+| **Council** | Generation profile (a method), not an owner | A scheme or a perspective |
+
+I'd suggest retiring "spoke" and "hub" as technical terms. "Hub" would remain as an informal synonym for scheme only if you want it.
+
+## Decision for you
+
+Do you want a **core scheme**, or should every category belong to one perspective scheme, with cross-cutting ideas appearing only as computed clusters? Everything else in the glossary can be settled without that answer.
+[Timestamp: 2026/12/07 15:31:59]
+
+**user**: before we retire hub and spoke i want to understand what it has been and what it has not been because it carries momentum in the conversation and i do not want to "change horses" unnecessarily in this moment.  i am seeking clarity and consistancy.  this is the goal, not change
+[Timestamp: 2026/12/07 15:36:18]
+
+**ai**: Yes, it makes sense — and it is closer to the record than either of us said last turn. Here is what "hub and spoke" has actually been, before any proposal to change it.
+
+## The finding
+
+**The word "hub" moved from one pole of the pattern to the other. The pattern itself did not change.**
+
+| | 11-17 to 11-20 | Your usage |
+|---|---|---|
+| **Hub** | one shared cross-discipline *idea* (`hov:congruence`), a `skos:Concept` in `hov:hubs` | the per-perspective *scheme* (`LegalVocab`) |
+| **Spoke** | one discipline's *term* (`law:congruence`) in the discipline scheme | one *category* in that scheme |
+| **Scheme** | the container of spokes (`law:`, `psy:`) | the hub itself |
+
+The "discipline scheme" of 11-17 and your "hub" are the same object. Both are a `skos:ConceptScheme` holding one perspective's vocabulary. So calling the scheme "the hub" is a relabeling, not a redesign. [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] already says a discipline scheme is "one discipline's vocabulary" and that "spokes belong to it."
+
+## What it has been, dated
+
+- **2026-11-17 — logged.** Three layers. "A hub is a `skos:Concept`, not a class; a discipline scheme is not a separate ontology." Hubs reconcile *attributes*: congruence, omission, altitude. The worked example is `hov:congruence` across law, ethics, philosophy, political theory and philosophy of science. **Councils are provenance only, never domains.**
+- **2026-11-20 — refined, not decided.** [[HO-II.d.3 Hub and Spoke Pattern]] states: hub = one shared idea, spoke = one discipline's version, split rule by scope. It also flags the exact confusion you are now resolving: *"'Hub' names both a collection and its members"* — the `hov:hubs` scheme versus the hub concepts inside it. **V1** in the ledger is literally "rename `hov:hubs`, **or make each hub its own scheme**."
+- **2026-11-28 — transferred.** The pattern is applied to harm categories for the first time, and only as a remedy for a label collision: one concept carries one `prefLabel` per language, so a category read two ways "needs a shared concept with per-perspective notes, or a hub with spokes." Same day: `usesHarmCategory` becomes the single stored membership, `skos:inScheme` generated.
+- **2026-12-02 — "shared core" appears.** The decision says core high-level concepts *span* perspectives while unique branches stay local. Note what it does not say: nothing about a shared scheme or a shared hub. It is a statement about where a *concept* sits.
+- **2026-12-07 — applied to a scheme.** Your opening question in [[2026-12-07 Hub and Spoke Catalogs and Council Ownership Session]]: "a hub and spoke design **for a skos:ConceptScheme** ... to provide a catalog." That sentence is where "hub" becomes the scheme.
+
+So your recollection of a shared core is real, but it is 12-02's "core concepts", and that is a *concept-level* answer, not a scheme-level one.
+
+## What it has never been
+
+- Never a class, an OWL construct, or a separate ontology per discipline.
+- Never an ownership or containment relation. Spokes map to hubs by graded mapping; nothing owns anything.
+- Never a hierarchy. Hierarchy is `skos:broader` *within* a scheme. Hub-and-spoke is mapping *between* schemes. These are orthogonal in SKOS, and merging them is the deepest source of the confusion.
+- Never a claim about harm categories until 11-28, and never about *schemes* until 12-07.
+
+## It has also never been forbidden
+
+Nothing logged says hub ≠ scheme. V1 keeps that as one of two live options, and your usage picks one. What it does displace is the *third* object: `hov:hubs`, the one small scheme that held the cross-cutting ideas. Your two things don't have a slot for it.
+
+## Consequences of settling it as you describe
+
+1. **The 15 properties move cleanly.** They sit on a category, not on a scheme. A scheme keeps only scheme-level metadata: `prefLabel`, `dcterms:description`, provenance. So **O10** ("where hub narrative lives") dissolves rather than needing an answer.
+2. **The cross-discipline narrative loses its home.** The explanation of `hov:congruence` across five traditions is not a harm category and not a scheme. Under hub = scheme it has nowhere to live unless you keep a small core-concept scheme or treat it as a comparison note. That is the one real cost, and it belongs to the *attribute* vocabulary workstream, not to the catalog.
+3. **"Spoke" stops carrying content.** In the original sense a spoke said something: *this discipline's term converges on that idea, at this grade*. If spoke merely means "member of the scheme", `skos:inScheme` already says it. The metaphor survives as a picture but stops doing work. That is worth knowing before you decide whether to keep it, not a reason to drop it today.
+
+## So, to your question
+
+Your two things are sound and already majority position in the notes: **catalog = `skos:ConceptScheme` of `PerspectivalHarmCategory`** (stated verbatim in [[Harm Ontology v0.03.01 Draft Model]], and instantiated as the seven `hovoc:*PerspectiveVocab` schemes), and **the 15 properties annotate one category**. The only wording that is not settled is which pole "hub" names. Fixing it as "the scheme" is consistent with V1 and with the built model, and it costs exactly one thing: the cross-cutting idea needs a new name.
+
+Do you want to keep `hov:hubs` as a small core-concept scheme (the user-facing name for 12-02's shared core), or fold those ideas into comparison notes and let every category live in exactly one perspective scheme? That is the only question left before the glossary can be fixed.
+<!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)","grep (search)","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","grep (search): 00_Admin_and_Decisions","grep (search): 00_Admin_and_Decisions/Decisions_Log.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/Harm Ontology v0.03.01 Draft Model.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-11-28 Harm Ontology Membership and Vocabulary Session.md","glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md"]} -->
+[Timestamp: 2026/12/07 15:36:18]
