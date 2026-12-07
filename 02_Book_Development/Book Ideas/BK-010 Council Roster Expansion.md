@@ -22,7 +22,7 @@ created: 2026-11-27
 
 ## Anticipated direction
 - Group the councils into families once the full list is confirmed (editorial and arts, human experience, religious and wisdom traditions, institutions and governance, science and systems, nature and ecology, storytelling and history).
-- Assign each council a question set and a role (weighing in on types of harm, or checking uncanny narrative).
+- Assign each council a question set and a role (weighing in on types of harm, or checking uncanny narrative, or developing better expansive or competancy questions).
 
 ## Conceptual territory
 - Extends the council sections of [[structured-inquiry-book-notes]] and the editorial-council idea in [[ME-004 Embodied Experience Councils for Uncanny Detection]].
@@ -58,6 +58,7 @@ The list below is in the author's original wording, one council per bullet, in t
 - Council of game theorists
 - Council of futurists
 - Council of regulatory affairs
+- Council of Linguists and Semanticists
 
 **Religious and wisdom traditions**
 - Council of Buddhism
@@ -90,6 +91,7 @@ The list below is in the author's original wording, one council per bullet, in t
 - Council of comedy
 - Council of storytelling
 - AI council of writers and editors
+- Council of Satire and Humorous Social Criticism
 
 **Nature**
 - Council of nature who speaks for the trees
