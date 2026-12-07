@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":61213,"contextWindow":200000,"updatedAt":1796684462941}'
+usage: '{"usedTokens":67300,"contextWindow":200000,"updatedAt":1796687168111}'
 ---
 
 **user**: read handoff and continue
@@ -262,3 +262,58 @@ Two questions before I write anything:
 2. Write this as a short terminology note in `03_Perspectives_and_Catalogs/` (not the ledger), so the handoff can cite it?
 <!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-11-20 Harm Ontology Sample Review and Methodology.md"]} -->
 [Timestamp: 2026/12/07 16:00:32]
+
+**user**: this is a very slippery and challenging conversation.  i think because we are trying to describe and rename things using the names we are trying to clarify and change.
+
+first.  are we talking about
+1. one catalog of perspectivalHarmCategories per perspective or
+2. one unified catalog containing hierarchally classified concepts = perspectivalHarmCategories for each of 7 perspectives
+[Timestamp: 2026/12/07 16:45:28]
+
+**ai**: 
+
+## Direct answer
+
+**As drafted: 1 — one catalog per perspective.** Seven named schemes, `hovoc:LegalPerspectiveVocab` and siblings. [[Harm Ontology v0.03.01 Draft Model]] line 195: "A catalog is a `skos:ConceptScheme`, representing the vocabulary layer for a source perspective."
+
+**As populated: 2 — one unified catalog.** All 31 imported v1 categories live in a single scheme, `hovoc:V1HarmCatalog`, and it is called "a placeholder until decided" (line 552). The seven perspective catalogs hold no concepts yet.
+
+That is the thing that has felt wrong. You have been arguing with a model that declares option 1 and contains option 2, and nothing reconciles them. The word "hub" was only ever a symptom.
+
+## The four shapes, and what each makes carry "perspective"
+
+| | Shape | Perspective carried by | `skos:inScheme` |
+|---|---|---|---|
+| **A** | one catalog per perspective *(drafted)* | membership | informative; 1:1 unless shared |
+| **B** | one catalog, one top-concept branch per perspective | hierarchy | uninformative |
+| **C** | one catalog, flat, per-category property (`framedByPerspective`) | a property | uninformative |
+| **D** | one catalog per perspective, concepts shared by several | membership, many-to-many | ambiguous; no single home |
+
+## What the record already rules out
+
+Two of the model's own principles decide between these, and they are not among the open items:
+
+- **Principle 9:** "Partiality is declared. Each catalog and council states what it can see and what it cannot." A unified catalog cannot state a partial view for seven perspectives at once. That kills **B** and **C**.
+- **Principle 8:** "Hierarchy among categories is recorded (`skos:broader`) **within a catalog**." "Within" presupposes one hierarchy per catalog. A single tree with seven branches makes every parent a possible cross-perspective parent — the 12-02 uniqueness rule survives only by discipline, not by structure.
+
+There is also a plain technical reason. RDF is one graph; a schema cannot fence it. **The scheme is the only boundary you can query.** If perspective is not in the membership, your only filter is a property, and the boundary becomes a convention again.
+
+So the real choice is **A or D**, and it turns on one question: **does a category have one home?** The handoff already names that as origin vs home vs use, and the two settled facts pull opposite ways:
+
+- 11-28: `usesHarmCategory` is many-to-many — one category may be *used* by several perspectives. That permits D.
+- 12-02: perspectives necessarily hold categories others omit — that only needs A.
+
+Use is many. Home can still be one. Those are compatible: one home scheme, many `usesHarmCategory` edges. What is not compatible is **D plus "one home"**; D gives a shared concept several homes and brings back the label-collision problem in full.
+
+## Consequence for the naming
+
+The naming only settles *after* A or D:
+
+- Under **A**, catalog ↔ perspective is 1:1, "catalog" means one thing, and "hub" is free for the cross-cutting idea. The glossary from the last turn works unchanged.
+- Under **D**, "catalog" becomes a fuzzy set, `inScheme` carries no single answer, and the terminology problem reappears one level down — with no words left to fix it.
+
+I would take **A**: one home scheme, multi-membership expressed only as `usesHarmCategory`. It matches the draft, the seven declared schemes, principles 8 and 9, and it keeps the boundary queryable. It also means `hovoc:V1HarmCatalog` should eventually disperse — a migration, not a design.
+
+But that is your call, and it is the only one blocking the glossary. Is a category allowed **one home** (A), or **several homes** (D)?
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
+[Timestamp: 2026/12/07 16:45:28]
