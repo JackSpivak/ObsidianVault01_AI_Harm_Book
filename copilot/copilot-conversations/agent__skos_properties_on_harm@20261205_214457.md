@@ -2,12 +2,13 @@
 epoch: 1796532297945
 mode: agent
 backendId: opencode
-sessionId: "ses_db82d1770ffeK5k5R7bvCnwi08"
+sessionId: ses_db82d1770ffeK5k5R7bvCnwi08
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 usage: '{"usedTokens":58087,"contextWindow":200000,"updatedAt":1796533550866}'
-topic: "SKOS properties on harm"
+topic: SKOS properties on harm
+lastAccessedAt: 1796626262390
 ---
 
 **user**: skos: properties on harm
