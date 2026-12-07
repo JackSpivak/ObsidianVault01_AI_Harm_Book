@@ -6,7 +6,7 @@ sessionId: "ses_daea5d488ffemcw4rgQ6CS1i2d"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":128526,"contextWindow":200000,"updatedAt":1796678607144}'
+usage: '{"usedTokens":136975,"contextWindow":200000,"updatedAt":1796680238167}'
 topic: "Hub and Spoke tradition vocab"
 ---
 
@@ -262,5 +262,75 @@ My reading of your core principle is that you mean **origin plus use**, not home
 the decision above of origin vs home vs use has to do with whether, how and where to attach or anchor the hub. correct?
 [Timestamp: 2026/12/07 14:49:07]
 
-**ai**: 
+**ai**: Directionally yes — but with two corrections: the topology you describe is not quite the one on record, and origin/home/use are three *different edges*, not three settings for one anchor.
+
+## 1. On partial sharing: you are right, and it is already the logged discipline
+
+The mapping grades in [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] already say this: `exactMatch` is "the same idea; terms interchangeable", `closeMatch` is "nearly the same; usable in most contexts". Across traditions, `exactMatch` should be rare and defended; `closeMatch`, `narrowMatch`, `broadMatch` and `relatedMatch` are the normal case.
+
+One SKOS precision worth carrying: `skos:exactMatch` is transitive, `skos:closeMatch` is **not**. So a chain A closeMatch B closeMatch C does not license A closeMatch C, and "convergence" has to be computed as a connected component over the edges, not inferred by a reasoner. That fits the existing rule that convergence is derived, not asserted.
+
+## 2. The topology on record is not "a hub per perspective"
+
+This is where the recollection slips. What is logged (2026-11-17, [[HO-II.d.3 Hub and Spoke Pattern]], and the 2026-11-26 catalog discussion) is:
+
+- **Hub = the cross-discipline idea** (`hov:congruence`, `hov:omission`), a `skos:Concept` in `hov:hubs`.
+- **Spoke = the perspective's own term** (`law:congruence`, `phil:zhengming`), in the perspective's scheme.
+- **The catalog per perspective is the spoke layer**, not the hub.
+- Mappings may run spoke → hub, or spoke → spoke between catalogs.
+
+What you are describing is a different shape: **each perspective has its own hub**, and sharing is lateral `closeMatch` between concepts sitting in *different* hubs. That inverts which level is shared. It is coherent, and it solves the "one `skos:prefLabel` per language" problem outright, because no concept is shared. But it is not the logged design.
+
+The nearest logged decision is 2026-12-02: "catalogs and concept schemes can host perspective-specific category branches **alongside shared core concepts**". Your version goes further: **no shared concepts at all**, only local concepts plus graded links. That is compatible in spirit, but stricter, and it should be logged as superseding the shared-core part if you adopt it.
+
+Also, the question "is the hub the scheme or a concept?" still matters. A `skos:ConceptScheme` is a container; the logged rule is "a hub is a `skos:Concept`, not a class or a scheme". If you mean the *catalog* when you say hub, we agree — but the word should change, or the `hov:hubs` naming confusion returns.
+
+## 3. What the per-perspective design buys
+
+If every concept has exactly one home catalog, and adoption is "mint a local concept and `closeMatch` it to the other perspective's concept", then:
+
+- multi-membership disappears; `skos:inScheme` becomes functional (one scheme per concept);
+- `usesHarmCategory` no longer means "uses another's category" — it means "this perspective's catalog contains this concept", i.e. **home**, not use;
+- cross-perspective "use" is the lateral `closeMatch` edge, not membership;
+- the shared-definition problem disappears, at the price of no single definition of the cross-perspective idea.
+
+That is a clean design. It is also a genuine change from the 2026-11-28 single-record decision, because `usesHarmCategory` and `skos:inScheme` would then state the *same* fact one-to-one rather than many-to-many.
+
+## 4. Yes, the origin/home/use question is about anchoring — but they are three edges
+
+| Edge | What it connects | Candidate property | Is it an anchor? |
+|---|---|---|---|
+| **Home** | concept → its catalog → the perspective or council that owns the catalog | `skos:inScheme` plus `hasVocabulary` / `producesVocabulary` | **Yes** — this is the ontology anchor |
+| **Origin** | concept → the text, thinker or council its definition was curated from | `dcterms:source`, `assertedBy`, `skos:historyNote` | **No** — provenance, and it may point to a different perspective |
+| **Use / recognition** | concept → a near-equivalent concept in another catalog | `skos:closeMatch`, `narrowMatch`, `broadMatch`, `relatedMatch` | **No** — lateral alignment, not an anchor |
+
+So the anchor decision is **home only**. Origin and use are separate edges. The current confusion comes from asking `skos:inScheme` to carry all three: membership as home, membership as origin ("this is the Legal category"), and membership as use ("Legal uses this category"). Once you separate them, "basis perspective" splits into three answerable questions.
+
+## 5. The anchor still needs an owner — and the finest owner is the council
+
+If the hub is "typically generated by a council", then the anchor is not the `PerspectiveType` directly. One perspective can have several councils (classical Freud vs revisionist Freud), so the version-defining collection is the accurate anchor:
+
+- `Council` → `definesVersionOf` → `PerspectiveType`
+- `Council` → `producesVocabulary` → `skos:ConceptScheme`
+- `PerspectivalHarmCategory` → `skos:inScheme` → that scheme (one home)
+
+That answers "which Freud" at the vocabulary layer, and it makes the catalog an artifact of a specific version rather than of a timeless tradition. `Council` is currently only Proposed and unlinked, so this is new modelling, not a rereading of an existing decision.
+
+## 6. What to decide
+
+1. **Topology:** mesh of per-perspective catalogs with lateral graded links (your description), one cross-perspective hub per idea (logged), or a hybrid with a thin derived hub layer for counting and navigation.
+2. **What "hub" names:** the catalog/scheme, a top `skos:Concept` inside it, or an emergent cluster. Do not use it for all three.
+3. **Home anchor:** `PerspectiveType hasVocabulary Scheme`, or `Council producesVocabulary Scheme` (my recommendation if councils generate catalogs).
+4. **Source of membership:** keep `usesHarmCategory` as the stored fact with `maxCount 1` per concept, or store `skos:inScheme` and derive `usesHarmCategory`. One of them must be the source; the 2026-11-28 decision currently makes the ontology triple the source.
+5. **Origin:** add an explicit property only if origin can differ from home. It can (adopted concepts), but `dcterms:source` plus `assertedBy` may be enough.
+
+So: **yes to anchoring, no to "basis perspective is recorded by membership"** until the topology and the scheme's owner are chosen. Your partial-sharing instinct is the stronger half of the argument, and it is what makes a per-perspective design coherent rather than a compromise.
 [Timestamp: 2026/12/07 14:49:07]
+
+**user**: so here is a tension in my view of the world that possibly breaks the integrity of the ontology itself.
+the councils are all fictitious.  they are generative fictional devices used to artificially generate a 
+1. consistent
+[Timestamp: 2026/12/07 14:57:13]
+
+**ai**: 
+[Timestamp: 2026/12/07 14:57:13]
