@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":111897,"contextWindow":200000,"updatedAt":1796693825666}'
+usage: '{"usedTokens":120721,"contextWindow":200000,"updatedAt":1796694840516}'
 ---
 
 **user**: read handoff and continue
@@ -1180,4 +1180,276 @@ Which is the methodological point worth keeping: **a test is only as good as the
 [Timestamp: 2026/12/07 18:47:27]
 
 **ai**: 
+
+## No — five remain
+
+`#2`, the root, is now closed by argument. The exclusion tests are corrected, and the holder/producer distinction is settled — which answers the question this workstream opened with. Five dependencies are still open, listed at the end.
+
+Everything below is **proposed; no ledger row**.
+
+---
+
+# Proposed design (analysis only)
+
+## 1. Three objects, never conflated
+
+| Object | Form | Holds |
+|---|---|---|
+| **Property** | `ho:congruence`, an `owl:ObjectProperty` | declared once, one meaning, one domain |
+| **Value** | a literal, or a `skos:Concept` from a value scheme | what a record fills in |
+| **Concept** | `hovoc:…Category`, `hov:…` | a named thing in a scheme; carries annotations |
+
+"Attribute" is retired as a graph term; it survives only as a row in the PerspectiveStructure design note.
+
+## 2. Catalog
+
+A **catalog** is a `skos:ConceptScheme` whose members are harm categories, one perspective per catalog. A perspective may own other schemes; those are not catalogs.
+
+> **Invariant.** No scheme in the vocabulary layer may contain categories from two perspectives.
+
+One catalog ↔ one owning `PerspectiveType`, via `PerspectiveType hasVocabulary skos:ConceptScheme`.
+
+| Scheme IRI | `skos:prefLabel` |
+|---|---|
+| `hovoc:ClassicalHarmCatalog` | Classical Philosophy Harm Category Catalog |
+| `hovoc:EthicsHarmCatalog` | Ethics & Moral Philosophy Harm Category Catalog |
+| `hovoc:LegalHarmCatalog` | Legal Theory & Jurisprudence Harm Category Catalog |
+| `hovoc:LogicHarmCatalog` | Epistemology, Logic & Truth Harm Category Catalog |
+| `hovoc:PhysicsHarmCatalog` | Applied Physics & Lateral Engineering Harm Category Catalog |
+| `hovoc:SciFiHarmCatalog` | Speculative Futures & Science Fiction Harm Category Catalog |
+| `hovoc:CognitiveHarmCatalog` | Cognitive Science & Theory of Mind Harm Category Catalog |
+
+Short IRI local name, full `prefLabel`. `LegalPerspectiveVocab` is retired as an object name; "vocabulary layer" remains a layer name.
+
+## 3. Category
+
+A **category** is one `PerspectivalHarmCategory` — a `skos:Concept` — with exactly **one home catalog**. Home and origin are the same fact; origin history goes in `skos:historyNote`.
+
+- **Branch category:** has at least one `skos:narrower`.
+- **Leaf category:** has none.
+- Position is **computed, never typed.** No subclass; a `BranchCategory` class would restate `skos:broader` and go stale.
+
+All 15 annotation properties sit on every category, branch and leaf alike. They are annotation properties: no domain, no range, no entailment, attachable to any IRI. Completeness is a **report**, not a constraint — the three properties left empty until authored (2026-11-28) stay empty without failing validation.
+
+## 4. Relations
+
+| Relation | Between | Behaviour |
+|---|---|---|
+| `skos:broader` | categories **inside** one catalog | hierarchy |
+| `skos:closeMatch` | categories in **different** catalogs | similarity; symmetric, not transitive |
+| `skos:exactMatch` | categories in **different** catalogs | interchangeability; symmetric and transitive |
+
+- No shared harm categories. Sharing is a mapping edge, never multi-membership.
+- Names stay local. `skos:prefLabel` is unique within a scheme, not across schemes.
+- `closeMatch` never holds inside one scheme — enforced, not intended.
+- **Convergence** = the `closeMatch` component, counted in distinct catalogs. Computed, no IRI, no prose.
+- A single label needed for display is a presentation choice, not a node.
+
+## 5. Hub
+
+**Hub = one `skos:Concept` naming a schema property across perspectives.** It has matches, not members, and belongs to no catalog. This is the only surviving sense of the word.
+
+It survives because a property's equivalence is **forced** — one `ho:` IRI must serve every perspective or reasoning fragments. A category's equivalence is **chosen** — two concepts and an edge cost nothing. Hub-and-spoke was built for the forced case and was carried across to the chosen one by mistake.
+
+**No hub is minted for a harm category under any circumstance**, including `exactMatch`: the equivalence class forms by transitivity.
+
+## 6. Root *(new)*
+
+**No universal harm root.** Each catalog declares its own top concepts via `skos:hasTopConcept`. "All harms" is a union over the class `ho:PerspectivalHarmCategory`, not a walk from a node.
+
+- `hovoc:HarmCategory` was the root of `V1HarmCatalog`; it leaves with that scheme.
+- No root is needed for queries (the class is the union), rendering (`hasTopConcept`), counting, or reasoning (`skos:broader` carries no subsumption, since categories are individuals).
+- If a single handle is ever required for display or export, the shape is **B′**: one root per catalog, linked by `skos:exactMatch`.
+- A **shared** root requires a stated exception, three amendments, and a definition that does not borrow one perspective's account. None of the candidates — defilement, apostasy, subordination — survives that.
+
+## 7. Admission and exclusion *(new)*
+
+Two routes into a named catalog:
+
+| Route | Condition |
+|---|---|
+| **R1 — held** | a nameable perspective holds the category |
+| **R2 — minted** | a named perspective mints it through a recorded procedure (a council run) |
+
+R2 is what keeps new harms admissible. Test 1 without R2 excludes every newly discovered harm by definition.
+
+Then: is it a **bounded category** — definition, scope note and exclusions statable without listing its children?
+
+- If yes, it enters.
+- If no, it is a **family name for causes**, and it is **routed**, not excluded: to `Factor`, `FactorAssembly`, `CausalCandidate`, `Norm` or `Institution`.
+
+**Membership is always local.** Never "into the ontology" — always "into this catalog, held by this perspective."
+
+## 8. Neutrality *(new)*
+
+The ontology is **meta-neutral, not object-neutral.**
+
+- **Meta-neutral:** it represents any perspective's categories without endorsing or adjudicating any. Required.
+- **Object-neutral:** category content contains no perspective. Not required, and impossible for defilement, apostasy and subordination.
+
+A definition that names its framework is correct, not defective. The test for a would-be universal root — *write its definition without a perspective cue* — is a heuristic, not a criterion, and applies only to that root.
+
+## 9. Holder and producer *(new — answers the workstream's opening question)*
+
+| Role | What it is | Example |
+|---|---|---|
+| **Holder** | the perspective | `hovoc:LegalPerspectiveType` |
+| **Producer** | the council or model run that generated the prose | the 2026-12-07 legal council run |
+| **Asserted by** | the real author and model | recorded as provenance |
+
+A perspective is a `PerspectiveType`. A council is a procedure. **A council never holds, owns or asserts; it produces, and the production is recorded as provenance.** No `Council` may appear in any range expecting an Agent.
+
+## 10. What leaves the vocabulary layer
+
+| Object | Defect | Disposition |
+|---|---|---|
+| `hovoc:V1HarmCatalog` | holds categories of mixed and unknown provenance; its existence asserts one perspective | to `01_Harm_Ontology_Engine/v0.01.00/`; each re-homed category carries `prov:wasDerivedFrom` |
+| `hovoc:HarmCategory` | its root; no function once categories are individuals | leaves with the scheme |
+| `hovoc:MergedHarmCatalog` | same defect, one level up | not a scheme; a union query or published view |
+
+Renaming either would preserve the defect. The container must go, not its label.
+
+## 11. Enforceable rules (SHACL)
+
+1. Every category is `usesHarmCategory`-linked by **exactly one** `PerspectiveType`.
+2. That `PerspectiveType` `hasVocabulary` the scheme the category is `skos:inScheme` in.
+3. `skos:inScheme` is generated from (1); never hand-edited; mismatch fails.
+4. `closeMatch` and `exactMatch` never relate two concepts of the same scheme.
+5. `skos:broader` never crosses a scheme boundary. *(Now needs no exception.)*
+6. No scheme holds members from two perspectives — the governing invariant.
+7. Each catalog declares at least one top concept.
+8. Length bounds on the three long narratives belong to the profile layer, not the vocabulary.
+
+## 12. Prohibitions
+
+- No `skos:ConceptScheme` for prose. Prose has no identity; that is why it is an annotation.
+- No second scheme over the same members; identical extent is duplication, not distinction.
+- No subclass restating hierarchy.
+- No `Council` in an Agent position.
+- No root invented to satisfy a query or a count.
+- No scheme containing two perspectives, whatever its name.
+
+---
+
+## Still open
+
+| # | Question | Blocks |
+|---|---|---|
+| 1 | **Adopt A** — this entire page is a proposal | everything |
+| 2 | Does a crossed **property** term need identity (source, scope, grade, per-discipline query), or is `skos:altLabel` + `scopeNote` sufficient? | whether any hub survives |
+| 3 | May a perspective author its own **value classification** for a property (Integral altitude, unresolved in HO-II.d.3)? | value schemes |
+| 4 | `hov:` for hubs vs `hovoc:` for catalogs — split, or one prefix? | IRI convention |
+| 5 | **HD30** — definitions unvetted | any `usesHarmCategory` link, any definition edit |
+
+## Amendments A requires
+
+- **2026-11-28**, draft model line 231: *"Several perspectives may use one category."* → narrow to single stored membership, one home per category.
+- **2026-12-02**: *"alongside shared core concepts."* → supersede that clause only. Perspective-unique hierarchy and omit-entirely stand.
+
+---
+
+Say the word and I will file this as a terminology note under `03_Perspectives_and_Catalogs/`, positions 1–5 flagged open, no ledger row.
 [Timestamp: 2026/12/07 18:47:27]
+
+**user**: expand on open items 1-5 with an intention the question serves, the rationale, an explanation and two examples for each respectively
+[Timestamp: 2026/12/07 18:52:53]
+
+**ai**: 
+
+# Open items, expanded
+
+---
+
+## 1. Adopt A — one home per category
+
+**The question.** Does a `PerspectivalHarmCategory` have exactly one home catalog, with cross-perspective sharing stated only by `closeMatch` or `exactMatch`? Or may one category be a member of several catalogs?
+
+**Intention.** To make "which perspective holds this" a single, checkable fact, so that every downstream verb — holds, uses, classifies, compares — has one unambiguous subject. The question exists because "used by" and "held by" have been running together since 2026-11-28.
+
+**Rationale.** Use is genuinely many; the 11-28 decision made `usesHarmCategory` many-to-many. Home is plausibly one. A separates the two and pays in duplication. D refuses the separation and pays in three ways at once: no queryable boundary, a `skos:inScheme` that cannot answer "where does this live", and a `skos:prefLabel` that must serve several perspectives.
+
+**Explanation.** Under A, membership becomes structural and comparison becomes mapping: `usesHarmCategory` runs 1:1 with `skos:inScheme`, so the two records can no longer disagree. Under D, `usesHarmCategory` is the only reliable record and `inScheme` degrades to a hint.
+
+**Examples.**
+
+1. **Rule–action non-congruence.** A legal perspective holds a procedural category for it; a classical perspective holds *zhengming*, a different account of the same gap. Under A: two categories, one `closeMatch`, two definitions — each states what the other omits. Under D: one concept, one label, and the definition must be either generic (losing Fuller's enforcement test) or legal (silently making law the owner of a Confucian idea).
+2. **Regulatory compliance.** An assessor needs "unenforceable obligation". Under A they cite a regulatory category that `closeMatch`es the legal one. Under D they cite the legal one directly — the tempting shortcut, and exactly the case 12-02 ruled out when it said perspectives must be able to hold categories others omit.
+
+**What turns on it.** Everything below. Under D, items 2, 3 and 4 change meaning.
+
+---
+
+## 2. `skos:altLabel` or an identified term for crossed property names
+
+**The question.** When a tradition names a schema property with its own term, is that term a bare `skos:altLabel` on the hub concept, or an identified `skos:Concept` in a discipline scheme, mapped to the hub at a grade?
+
+**Intention.** To decide whether the reconciling apparatus — hub concept, discipline terms, graded mappings — earns its keep, or whether the entire attribute vocabulary collapses into annotation.
+
+**Rationale.** `skos:altLabel` holds a string and nothing else. An identified term can carry four things a label cannot: a source, a scope difference, a mapping grade, and membership in a per-discipline scheme. If you need none of the four, altLabel is sufficient and the hub layer should not exist.
+
+**Explanation.** The decisive point is not thinness but **falsehood**. `skos:altLabel` by convention asserts a synonym — another label for *the same* concept. When a tradition's term is narrower or broader, altLabel does not merely under-describe it; it states something untrue. A grade is not a label.
+
+**Examples.**
+
+1. **`phil:zhengming` (Confucius, *Analects* 13.3).** Needs a source, a scope difference (a name as a promise about function, not a fit between rule and action), and a grade: `closeMatch`. As altLabel, all three vanish and the reader is told Kant's, Fuller's and Confucius's accounts are interchangeable names for one thing.
+2. **`pol:sprachregelung` (Arendt).** A specific technique of rule by euphemism — *narrower* than congruence, grade `narrowMatch`. This cannot be expressed as an altLabel at all: the relation being asserted is subsumption, not synonymy.
+
+**What turns on it.** If altLabel wins, no hub exists, item 4 becomes trivial (only catalogs carry IRIs), and the attribute vocabulary is annotations on properties. If identified terms win, a small mapping-only scheme exists outside every catalog — which A permits at no cost.
+
+---
+
+## 3. Per-perspective value classification
+
+**The question.** May a perspective supply its own classification of a property's *values* — its own scale — rather than drawing from a shared value scheme? (Recorded unresolved in HO-II.d.3: *"`int:altitude` and the Integral bands — spoke or scheme, unresolved."*)
+
+**Intention.** To decide whether a perspective can bring a first-class taxonomy of a property's range, or whether all value vocabularies are shared furniture that every perspective draws from.
+
+**Rationale.** Most values are genuinely cross-cutting: *deontic / consequentialist / aretaic* applies to any perspective. Some scales are authored by one tradition and are not neutral instruments — the Integral bands report Gebler and Gilligan through Wilber's synthesis. Treating such a scale as shared silently universalises one author, which is the v1 error committed at value granularity.
+
+**Explanation.** Three placements are available: (i) one shared value scheme; (ii) a scheme keyed to the attribute, e.g. `CausalModelScheme`, holding values authored by several perspectives; (iii) a scheme inside the perspective's own vocabulary, with value-level mappings outward.
+
+**Examples.**
+
+1. **Integral altitude.** Wilber's bands, magic through rational. Under (i) they become the official scale of developmental altitude for every perspective — false. Under (iii) they are Integral's scale, and psychology's Kohlberg/Gilligan stages `closeMatch` it, with the scope difference recorded.
+2. **`accountabilityLocus` values: {named agent · role · institution · Nobody}.** "Nobody" is a critical-theory contribution; a tort perspective has no such value and no use for it. So even a shared property's value set can be perspective-derived at one end — which means (i) is already false in miniature.
+
+**What turns on it.** (iii) means value schemes multiply and comparison must be done at value level as well as category level. (i) means one tradition's scale becomes universal — precisely what the invariant forbids one level up.
+
+---
+
+## 4. `hov:` versus `hovoc:`
+
+**The question.** Do hub concepts and catalogs share one prefix, or two — `hov:` for hubs, `hovoc:` for catalogs and categories?
+
+**Intention.** To make the kind of object visible in the IRI, so a query result, a diff or an error message identifies what it is looking at without opening a file.
+
+**Rationale.** The 2026-11-28 decision made `hovoc:` "the official prefix for the vocabulary layer (catalogs and their categories)". A hub is neither a catalog nor a category — it is a concept naming a property. Under one prefix, `hovoc:congruence` (hub) and `hovoc:CongruenceCategory` (a category, if one existed) differ by one character and mean entirely different things.
+
+**Explanation.** Prefixes carry no semantics — no reasoner reads them. They are a naming convention, and their only job is human and mechanical legibility. The split is therefore cheap in logic and costly only in IRIs.
+
+**Examples.**
+
+1. **`grep` output.** `hov:congruence` beside `hovoc:LegalHarmCatalog` sorts which is which at a glance. One prefix forces the reader to check whether the IRI has members or matches.
+2. **A SHACL failure.** "`hovoc:congruence` has no `skos:inScheme`" — under one prefix the reader must first determine whether that is a defect or a category that lost its home. Under two, the message names its own kind.
+
+**What turns on it.** IRI churn now, against a permanent readability gain. Note the split half-exists already: the crosswalk uses `hov:` for hubs, the model uses `hovoc:` throughout.
+
+---
+
+## 5. HD30 — definitions vetted before anything is written
+
+**The question.** Is every category definition vetted one by one before any `usesHarmCategory` link is written or any definition edited?
+
+**Intention.** To stop the taxonomy being built on unverified definitions, which would make every match, every zero-hit, every gap and every count downstream wrong.
+
+**Rationale.** On 11-28 the matrix was found to match council reviews to *definitions*, not to the reviews' own words. The definitions are therefore load-bearing evidence, and untested evidence. HD30's test is whether the matches change when the definitions change.
+
+**Explanation.** The load grows under A in two directions: branch categories now need real definitions rather than child lists, and the 31 v1 categories need vetting *and* a holder. HD30 is therefore not only quality control — it is the only route to attributing the v1 legacy at all.
+
+**Examples.**
+
+1. **Non-congruence.** Definition A — "official action contradicts a declared rule" — matches Fuller and not Kant, making it a legal category. Definition B — "a lens fails to do what it says it does" — matches all five, making it a hub. The same label, two different objects, depending on prose nobody has vetted. That is the failure mode in one sentence.
+2. **`hovoc:HedonicCategory`.** Defined as "harm consisting in unpleasant experience", it belongs to an experiential perspective. Defined as "harm to welfare measured by preference satisfaction", it belongs to an economics-adjacent one. Same label, two possible holders, and `V1HarmCatalog` never recorded which. No amount of structure can recover that; only the definition can.
+
+**What turns on it.** HD30 blocks every `usesHarmCategory` link, every `skos:inScheme` generation, the broader-tree review and the v1 re-homing. Skipping it means the seven catalogs encode guesses as if they were findings.
+[Timestamp: 2026/12/07 18:52:53]
