@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":100182,"contextWindow":200000,"updatedAt":1796691906242}'
+usage: '{"usedTokens":104243,"contextWindow":200000,"updatedAt":1796692300819}'
 ---
 
 **user**: read handoff and continue
@@ -932,3 +932,101 @@ Renaming either would preserve the defect. The container must go, not its label.
 
 Say the word and I will write this as a terminology note under `03_Perspectives_and_Catalogs/`, with no ledger row, leaving positions 1–6 flagged as open.
 [Timestamp: 2026/12/07 18:04:23]
+
+**user**: please show me a text based vertical hierarchy tree display as an example of #2.  using legal as an example with a 3 level hierarchy
+[Timestamp: 2026/12/07 18:10:51]
+
+**ai**: 
+
+# #2 — the root question, shown on the legal catalog
+
+Illustrative only: categories drawn from the legal council run, none vetted (HD30). Tree is three levels deep, and not uniformly so — SKOS does not require balance, which is why branch/leaf is computed.
+
+```
+hovoc:LegalHarmCatalog                      skos:ConceptScheme
+│
+├── hovoc:BodilyAndDignitaryHarmCategory    L1  branch
+│   ├── hovoc:PhysicalInjuryHarmCategory        L2  leaf
+│   ├── hovoc:DeprivationOfLibertyCategory      L2  leaf
+│   └── hovoc:DefamationHarmCategory            L2  leaf
+│
+├── hovoc:ContractualCommercialHarmCategory L1  branch
+│   ├── hovoc:BadFaithBreachCategory            L2  branch
+│   │   ├── hovoc:OpportunisticBreachCategory       L3  leaf
+│   │   └── hovoc:UnconscionableTermsCategory       L3  leaf
+│   └── hovoc:FiduciaryDisloyaltyCategory       L2  leaf
+│
+├── hovoc:ProceduralHarmCategory            L1  branch
+│   ├── hovoc:NonCongruenceHarmCategory         L2  leaf
+│   ├── hovoc:AccessToJusticeDenialCategory     L2  leaf
+│   └── hovoc:EvidentiaryUnfairnessCategory     L2  leaf
+│
+└── hovoc:StructuralSubordinationCategory   L1  branch
+    ├── hovoc:CoercedConsentCategory             L2  leaf
+    └── hovoc:ExclusionaryClassificationCategory L2  leaf
+```
+
+Every node above, L1 through L3, carries the same 15 annotations. Position changes, kind does not:
+
+```
+hovoc:NonCongruenceHarmCategory  a  skos:Concept ;
+    skos:inScheme   hovoc:LegalHarmCatalog ;
+    skos:broader    hovoc:ProceduralHarmCategory ;
+    skos:prefLabel  "Rule–Action Non-Congruence"@en ;
+    skos:definition "Official action departs from the rule the same authority
+                     declared, so the governed cannot know in advance what
+                     conduct is permitted or punished."@en ;
+    skos:scopeNote  "Covers indifference, misreading and inaccessibility, not
+                     only bad faith. Excludes vagueness at enactment, which is
+                     a notice defect, not an application defect."@en ;
+    … and the remaining eleven .
+```
+
+Note the boundary being kept: this *category* is named after a failure of the property `ho:congruence`. The property is what an assessment records; the category is a harm a legal perspective recognises. Two IRIs, two jobs.
+
+## The three shapes the open decision can take
+
+**A — per-catalog top concepts. No universal root.** *(consistent with the rules as written)*
+
+```
+hovoc:LegalHarmCatalog     skos:hasTopConcept  hovoc:BodilyAndDignitaryHarmCategory
+hovoc:LegalHarmCatalog     skos:hasTopConcept  hovoc:ContractualCommercialHarmCategory
+hovoc:LegalHarmCatalog     skos:hasTopConcept  hovoc:ProceduralHarmCategory
+hovoc:LegalHarmCatalog     skos:hasTopConcept  hovoc:StructuralSubordinationCategory
+hovoc:ClassicalHarmCatalog skos:hasTopConcept  …its own, unrelated…
+```
+
+"All harms" is a union query across the seven catalogs. No concept is shared; catalogue boundaries stay queryable.
+
+**B — one shared root above everything.** *(breaks the invariant)*
+
+```
+hovoc:HarmCategory                       a skos:Concept, in no catalog
+├── hovoc:BodilyAndDignitaryHarmCategory     ← member of LegalHarmCatalog
+├── hovoc:…                                  ← member of LegalHarmCatalog
+└── hovoc:VirtueDeficitHarmCategory          ← member of ClassicalHarmCatalog
+```
+
+Here `skos:broader` crosses scheme boundaries. That contradicts enforceable rules 5 and 6 above, so B is not a variation of the design — it is an exception to it, and must be written as one: a structural node permitted outside every catalog. It also re-imports a concept whose meaning is not relative to any perspective, which is the thing `PerspectivalHarmCategory` exists to deny.
+
+**B′ — one root per catalog, linked by `exactMatch`.** *(consistent, and still gives a "universal" node)*
+
+```
+hovoc:LegalHarmCategory          a skos:Concept, top concept of LegalHarmCatalog
+hovoc:ClassicalHarmCategory      a skos:Concept, top concept of ClassicalHarmCatalog
+hovoc:LogicHarmCategory          a skos:Concept, top concept of LogicHarmCatalog
+        └── all three  skos:exactMatch  each other
+```
+
+Seven separate roots, one equivalence class. Each catalog stays closed, `broader` stays inside, and "the harm domain" exists as a computed class rather than a stored node. The cost is the same one `exactMatch` always has: seven labels for one idea, and no single IRI to point at from outside.
+
+## Which to choose
+
+- **A** if you want the minimum: nothing shared, nothing computed, counts by union.
+- **B′** if you want a notional universal node without breaking the invariant — this is the option that satisfies both wishes, and it is the one I would take if a single "harm" handle is needed for display or export.
+- **B** only if you deliberately want one shared concept, and then it must be logged as the single stated exception, with rules 5 and 6 amended to name it.
+
+The decision is therefore not "is there a root" but **"do you want a single IRI that means harm across all perspectives, and are you willing to write the one exception that gives it a home?"**
+
+For the record: A and B′ require no amendment. B requires three, and each one weakens the invariant that removed the `V1HarmCatalog` problem.
+[Timestamp: 2026/12/07 18:10:51]
