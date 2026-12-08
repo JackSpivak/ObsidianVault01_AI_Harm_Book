@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":90062,"contextWindow":200000,"updatedAt":1796690768358}'
+usage: '{"usedTokens":93956,"contextWindow":200000,"updatedAt":1796691203585}'
 ---
 
 **user**: read handoff and continue
@@ -672,3 +672,87 @@ So, narrowly: **hub-and-spoke belongs to B (and possibly C). The harm catalog be
 The open item worth isolating: can a perspective author its own value classification (the Integral case), and if so, is it a scheme keyed to the attribute, or a scheme inside that perspective's own vocabulary? That is a real decision, and it is separate from everything we have settled about catalogs.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (revised).md","glob (search)"]} -->
 [Timestamp: 2026/12/07 17:45:27]
+
+**user**: what do you mean by slot? attribute?
+[Timestamp: 2026/12/07 17:48:32]
+
+**ai**: Both are loose words, and "slot" was my coinage — badly chosen, in a conversation whose whole point is not to let undefined words in. Here is the precise stack.
+
+| Level | What it is | Example |
+|---|---|---|
+| **1. Property** | the graph element: an `owl:ObjectProperty` or `DatatypeProperty` declared once in the schema, with domain and range | `ho:congruence`, `ho:developmentalAltitude` |
+| **2. Structure entry** | a row in the PerspectiveStructure design: "a perspective records this, at this tier, with these allowed values" | *congruence ★★, values: none — it is assessed* |
+| **3. Value** | what gets filled in on a particular record | *"declared rule ≠ applied rule"* |
+| **4. Hub concept** | the `skos:Concept` that carries the plain-English name of the property, so each discipline's term can hang off it | `hov:congruence` |
+
+The clearest statement is already in [[HO-II.d.3 Hub and Spoke Pattern]], lines 33 to 35:
+
+> `ho:developmentalAltitude` — schema property (`owl:ObjectProperty`) — the recordable thing
+> `hov:developmentalAltitude` — hub (`skos:Concept`) — how widely a lens extends concern
+
+Two IRIs, same local name, different jobs. HO-II.d.3 already lists that as confusion number one.
+
+So:
+
+- **"Slot" = the property.** Use "property". A slot sounds like a position in a data structure; there isn't one. The property is a first-class IRI in `ho:`.
+- **"Attribute" = a PerspectiveStructure entry** — level 2, a design unit, not a graph element. It is the notes' own word from 11-17 ("120+ proposed attributes" pruned to a core), so it can stay there. It should not be used for a triple, a concept or a value.
+- **"Characteristic"** is fine in prose for the thing itself: congruence is a characteristic a perspective may have. No IRI.
+
+That gives the one-line rule:
+
+> A **property** is declared once in `ho:`. Its **values** are recorded per instance. Its **hub concept** is a `skos:Concept` that names it in words the disciplines can argue about. An **attribute** is a row in the structure note — design language, never a graph term.
+
+With that, "we needed hub and spoke for attributes" unpacks to: we needed it because property 1 is single and the *words* for it are plural. It never applied to harm categories because a harm category is not a property.
+[Timestamp: 2026/12/07 17:48:32]
+
+**user**: and we are currently talking specifically about a need (or not) to name a given property on Perspective differently for some perspectives?
+[Timestamp: 2026/12/07 17:52:58]
+
+**ai**: Yes — that is exactly the question, and it is narrower than "attributes differ across perspectives."
+
+## The precise form
+
+**One property, several names for it.**
+
+- The property is declared once: `ho:congruence`, an `owl:ObjectProperty`. One IRI, one domain, one meaning.
+- What varies is the *word* each tradition uses for it: Fuller's congruence, Kant's operative maxim, Confucius's *zhengming*, Arendt's *sprachregelung*.
+- Those words are `skos:Concept`s in each discipline's vocabulary scheme, each mapped to one hub concept (`hov:congruence`) at a graded distance.
+
+(One correction: the properties sit on `PerspectiveType`, and some on `Assessment` / `HarmDetermination` — not on "Perspective", which was renamed.)
+
+## But test whether you need more than `skos:altLabel`
+
+SKOS already holds alternative names for a concept: `skos:altLabel`, repeatable. So the minimal answer to "a given property needs a different name for some perspectives" is one line:
+
+```
+hov:congruence skos:altLabel "operative maxim"@en, "zhengming"@en, "sprachregelung"@en .
+```
+
+No spoke, no discipline scheme, no hub. That may be all you need.
+
+A **spoke earns its keep only if you need one of four things**, because none can attach to an altLabel:
+
+1. **a source** — who said it, in which work, what year;
+2. **a scope difference** — what it covers that the hub does not (Kant: one agent's maxim; Fuller: a rule system and its officials);
+3. **a mapping grade** — close, narrow, broad, with a reason;
+4. **a per-discipline query** — "list every legal term in the vocabulary."
+
+(Technically you can attach annotations to an altLabel by reifying the axiom — `owl:Axiom` with `owl:annotatedSource`/`Property`/`Target`. It is legal OWL and miserable to query. So the honest statement is: possible, impractical.)
+
+## So the need, stated once
+
+Not different properties. Not even different names. **Different *claims about* one name** — where it comes from, how far it reaches, how close it is.
+
+That is the whole of what hub-and-spoke was for. And the decision in front of you is small:
+
+> Does a crossed term need identity, so it can carry source, scope and grade — or is `skos:altLabel` plus a `scopeNote` on the hub enough?
+
+If altLabel is enough, H1 collapses entirely and the vocabulary layer is just catalogs plus annotations. If it is not, H1 survives as a small mapping scheme — and it still touches no harm catalog.
+
+## Two consequences worth noting
+
+- **For harm categories the question never arises.** A category's name *is* its identity: `skos:prefLabel` on the category, its own concept in its own catalog. That is why A needed nothing like a spoke.
+- **The same question recurs one level down, on values.** If a tradition calls the `accountabilityLocus` value "Nobody" something else, you have the identical choose: altLabel, or an identified term with a source. Same test, same answer.
+
+So: one property, and the only open question is whether its cross-tradition *names* are annotations or nodes. Everything else we have settled this session is downstream of that.
+[Timestamp: 2026/12/07 17:52:58]
