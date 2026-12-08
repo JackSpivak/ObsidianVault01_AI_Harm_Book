@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":39910,"contextWindow":200000,"updatedAt":1796697417752}'
+usage: '{"usedTokens":45244,"contextWindow":200000,"updatedAt":1796698015490}'
 ---
 
 **user**: read handoff and continue
@@ -1787,3 +1787,129 @@ Two things I have **not** done: no ledger row, no note filed. Relevant backgroun
 Want me to (a) answer item 2 as *identified terms, disciplines own their bags*, (b) take the `altLabel` route and close the hub layer down to annotations, or (c) hold at the explanation?
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md"]} -->
 [Timestamp: 2026/12/07 19:35:25]
+
+**user**: when you say term, do you mean property?  if not what term are you talking about?
+how would you name this scheme? what is it intended to distinguish?  What are it's member concepts?
+
+when you say one scheme a handfull of fields per term
+do you mean one scheme per term or one scheme total and a handful of fields per term
+[Timestamp: 2026/12/07 19:45:37]
+
+**ai**: 
+
+# 1. No — a term is not a property
+
+That word has been doing two jobs in my replies, and the split is exactly what item 2 decides. Here is the disambiguation, then the fix.
+
+| Word | What it names | IRI example | Kind |
+|---|---|---|---|
+| **property** | the thing an assessment records | `ho:congruence` | `owl:ObjectProperty` |
+| **hub concept** | the plain-English name of a property, owned by no discipline | `hov:congruence` | `skos:Concept`, in no scheme |
+| **discipline concept** | one tradition's name for that property, with its own scope | `law:congruence` | `skos:Concept`, in a discipline terminology scheme |
+| **category** | a harm a perspective recognises | `hovoc:NonCongruenceHarmCategory` | `skos:Concept`, in a catalog |
+| **value** | what a record fills in | `"named agent"` or a value concept | literal or concept |
+
+`ho:congruence` and `law:congruence` are not two spellings of one thing. One is a slot in the structure; the other is a claim about how a tradition uses a word. An assessment writes `ho:congruence`; the reader who asks "what does law mean by that?" is answered by `law:congruence`.
+
+**Where the ambiguity actually lives.** "Term" can mean the *string* ("congruence") or the *node that carries the string*. Under the `altLabel` route there is only a string. Under the identified route there is a node. So the sentence "a term needs a source, a boundary and a grade" is only true if "term" means node. That is item 2 in one sentence.
+
+**Proposed fix.** Retire bare "term" as an object word. Keep it for the string only. Call the node a **discipline concept** — which is also the successor to "spoke", retired earlier. That gives four object kinds in the layer, matching item 4: catalog, category, hub concept, discipline concept.
+
+# 2. What the scheme distinguishes
+
+Four separations, and the third is the one people forget:
+
+1. **This tradition's word from the plain name.** "Doublespeak" ≠ "congruence".
+2. **This tradition's word from another's.** Legal congruence ≠ political doublespeak.
+3. **A tradition's *name for a property* from a tradition's *category of harm*.** Both live with the same owner, in different bags, and never overlap. This is the distinction that stops a terminology scheme being mistaken for a second catalog.
+4. **The scope of the word from the scope of the property.** The property is one thing; five traditions bound it five ways, each recorded.
+
+Separation 3, concretely, inside one perspective:
+
+```
+Legal Theory & Jurisprudence
+├── hovoc:LegalHarmCatalog          bag of categories
+│   └── hovoc:NonCongruenceHarmCategory       a harm law recognises
+└── law:LegalTerminology            bag of discipline concepts
+    └── law:congruence                        law's name for ho:congruence
+```
+
+Two bags, one owner, different member classes. A category says *"this is a harm"*. A discipline concept says *"this is what a tradition calls the thing the property measures"*. No member appears in both.
+
+# 3. Naming it
+
+Following A's convention (`<Perspective>HarmCatalog`, short IRI, full label):
+
+| Scheme IRI | `skos:prefLabel` |
+|---|---|
+| `law:LegalTerminology` | Legal Theory & Jurisprudence Terminology |
+| `pol:PoliticalTerminology` | Political Theory & Rhetoric Terminology |
+| `cog:CognitiveTerminology` | Cognitive Science & Theory of Mind Terminology |
+
+**Not** `law:vocabulary`. We retired `LegalPerspectiveVocab` precisely because "vocabulary" is the **layer** name; reusing it as an object name repeats the error one level down. "Terminology" is the honest English for a body of terms, and it cannot be confused with a catalog.
+
+# 4. Its members
+
+One member per *(property, tradition)* pair where that tradition names the property — sparse, not a matrix:
+
+```
+law:LegalTerminology
+├── law:congruence          → hov:congruence        closeMatch
+├── law:failureToWarn       → hov:omission          narrowMatch
+├── law:piercingTheVeil     → hov:accountabilityLocus  relatedMatch
+├── law:willfulBlindness    → hov:omission          narrowMatch
+└── law:negligence          → hov:omission          relatedMatch
+```
+
+Explicit **non-members**, since these are the likely confusions:
+
+- `ho:congruence` — a property; lives in `ho:`, declared once.
+- `hov:congruence` — a hub concept; belongs to no scheme.
+- `hovoc:NonCongruenceHarmCategory` — a category; lives in the catalog.
+- `hovoc:LegalHarmCatalog` — the other bag.
+
+Read off [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]]: if `law:` and `pol:` are separate bags, each can have a `congruence` member without collision, because `skos:prefLabel` is unique *within* a scheme. One global bag would force those two to be told apart by prose alone — which is the 2026-11-28 label-collision problem, back again.
+
+# 5. One scheme per term, or one scheme total?
+
+**One scheme per discipline. Many concepts per scheme. Fields per concept.**
+
+| Quantity | Count |
+|---|---|
+| Schemes | one per discipline (≈11, not 7) |
+| Concepts | many per scheme, one per *(property, tradition)* pair |
+| Fields | six per concept — label, altLabel, definition, scopeNote, source, mapping grade |
+
+So "a handful of fields per term" was sloppy of me too: it is a handful of fields **per concept**, and the number of schemes is the number of disciplines. Not one scheme per term — that would be thousands of one-member bags.
+
+**Why not one global bag with a `discipline` field on each concept?** Because that is the `V1HarmCatalog` defect one level down: a single container asserting a unity that does not exist, with provenance demoted to a field. It also makes `prefLabel` globally unique, so two traditions' identical words collide. One bag per discipline, exactly as one catalog per perspective.
+
+# 6. The dependency this exposes — and it is sharper than I said
+
+Catalogs are per **perspective** (7). Terminology schemes are per **discipline** (≈11: law, ethics, philosophy, political theory, philosophy of science, cognitive science, physics, literature, sociology, psychology, Integral).
+
+These are not the same partition, and the crosswalk already proves it:
+
+| Discipline concept | Produced by |
+|---|---|
+| `pol:sprachregelung` | Logic Council |
+| `sci:cargoCultScience` | Physics Council |
+| `sci:anomaly` | Physics Council |
+| `sci:agnotology` | Cognitive Council |
+| `lit:omelas` | Sci-Fi Council |
+| `soc:sacrificeZone` | Sci-Fi Council |
+
+`sci:` alone spans two councils. One discipline's bag is filled by several.
+
+So the owner of a terminology scheme cannot be "the perspective that produced it" — a council is a **producer**, and production is provenance, not ownership. Which means:
+
+> **A discipline is not a `PerspectiveType`, and not a council. It needs to be a third kind of owner, or the terminology schemes have no owner at all.**
+
+That is the real price, stated correctly this time. Item 2 does not merely force S21; it reveals that a `Discipline` class is missing from the model, independent of S21. Note the asymmetry with A: a catalog is one-per-perspective and its owner is never in doubt. A terminology scheme is one-per-discipline and has no owner class to point at.
+
+---
+
+So the three answers: **no, a term is not a property** — it is a `skos:Concept` in a discipline terminology scheme, and I should call it a discipline concept; **one scheme per discipline** named `<Discipline>Terminology`, distinguishing the tradition's word from the plain name, from other traditions' words, and from the tradition's own harm categories; members are one concept per *(property, tradition)* pair, sparse.
+
+Still no file change and no ledger row. The open dependency is now explicit: does `Discipline` become an owner class, which is a model addition rather than a naming choice?
+[Timestamp: 2026/12/07 19:45:37]
