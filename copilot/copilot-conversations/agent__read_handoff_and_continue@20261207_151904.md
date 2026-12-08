@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":74109,"contextWindow":200000,"updatedAt":1796701633373}'
+usage: '{"usedTokens":82562,"contextWindow":200000,"updatedAt":1796702239738}'
 ---
 
 **user**: read handoff and continue
@@ -2375,3 +2375,64 @@ The diagram above is clean only because `hov:congruence` has no branches. The mo
 
 No file change.
 [Timestamp: 2026/12/07 20:46:25]
+
+**user**: you say
+	hub concepts — plain names for properties
+
+please show this as a diagram for a hub and five vocabulary entries from 3 DisciplineTerminologySchemes for 5 distinct shared properties
+[Timestamp: 2026/12/07 20:55:30]
+
+**ai**: One correction before the diagram, because it changes what to draw: **one hub concept stands for one property.** So "a hub … for five distinct shared properties" is five hub concepts, all members of the single hub scheme. A hub never gathers several properties.
+
+Here it is, five properties, three terminology schemes, sparse edges:
+
+```
+hov:HubScheme                                   1 scheme · no owner · no members
+│
+├── hov:congruence                    "fit between what a lens says and what it does"
+│      ◀ closeMatch     law:congruence                 [law:LegalTerminology]
+│      ◀ closeMatch     phil:rectificationOfNames      [phil:ClassicalTerminology]
+│      ◀ narrowMatch    pol:doublespeak                [pol:PoliticalTerminology]
+│
+├── hov:accountabilityLocus           "where responsibility comes to rest"
+│      ◀ relatedMatch   law:piercingTheVeil             [law:LegalTerminology]
+│      ◀ narrowMatch    pol:problemOfManyHands          [pol:PoliticalTerminology]
+│
+├── hov:socialScope                   "how many the verdict is meant to cover"
+│      ◀ closeMatch     law:jurisdictionalReach        [law:LegalTerminology]
+│      ◀ narrowMatch    pol:theDemos                    [pol:PoliticalTerminology]
+│      ◀ narrowMatch    phil:theCosmopolis              [phil:ClassicalTerminology]
+│
+├── hov:whoseVoice                    "whose account is admitted into the verdict"
+│      ◀ closeMatch     law:standingToSue               [law:LegalTerminology]
+│      ◀ narrowMatch    pol:silencing                   [pol:PoliticalTerminology]
+│      ◀ closeMatch     phil:exclusionOfTheStranger     [phil:ClassicalTerminology]
+│
+└── hov:moralCircle                   "which kinds of being count at all"
+       ◀ closeMatch     phil:theCapacityToSuffer        [phil:ClassicalTerminology]
+       ◀ relatedMatch   law:legalPersonhood             [law:LegalTerminology]
+```
+
+| Hub | degree | law | phil | pol |
+|---|---|---|---|---|
+| `hov:congruence` | 3 | ✓ | ✓ | ✓ |
+| `hov:accountabilityLocus` | 2 | ✓ | · | ✓ |
+| `hov:socialScope` | 3 | ✓ | ✓ | ✓ |
+| `hov:whoseVoice` | 3 | ✓ | ✓ | ✓ |
+| `hov:moralCircle` | 2 | ✓ | ✓ | · |
+
+13 edges of 15 possible.
+
+**How to read it**
+
+- The right-hand column is a **footnote**, not a target. Nothing points at `law:LegalTerminology`; the edges land on `law:congruence`, which happens to live there.
+- The hub labels are **sentences, not terms**. That is what "plain name" means: a phrasing that belongs to no tradition, so no tradition is the yardstick.
+- **Degree varies, 2 or 3, not 3 always.** Two holes are visible: no classical word for accountability locus, no political word for moral circle. Those are findings, not gaps to fill.
+- **No `broadMatch` appears**, and that is typical. A tradition's word is almost always narrower than the schema property; a word wider than the slot itself is rare.
+
+Illustrative spokes: `socialScope`, `whoseVoice` and `moralCircle` entries are invented for this diagram. `congruence` and `accountabilityLocus` come from [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]], with `phil:zhengming` shown under its English name.
+
+**One deliberate absence.** `hov:omission` is not in the diagram, even though it is the vault's best-worked hub, because its spokes land on `hov:blindSpot`, `hov:negligentBlindSpot` and so on — which are values, not hub concepts. Drawing it here would mix the two levels the diagram is meant to keep apart. That is still undeclared and belongs to item 3.
+
+Want this rendered as Mermaid for a note, or is the monospace version clearer for you to read?
+[Timestamp: 2026/12/07 20:55:30]
