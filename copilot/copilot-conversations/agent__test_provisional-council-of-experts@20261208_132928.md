@@ -7,7 +7,7 @@ model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Provisional council of experts test"
-usage: '{"usedTokens":64030,"contextWindow":1048576,"updatedAt":1796768289470}'
+usage: '{"usedTokens":71015,"contextWindow":1048576,"updatedAt":1796768592447}'
 ---
 
 **user**: test provisional-council-of-experts
@@ -2185,3 +2185,399 @@ hovoc:UniversalHarmRoot (Root Harm)
         └── Description: Lack of economic constancy (heng chan) starving moral sprouts (duan).
 ```
 [Timestamp: 2026/12/08 15:17:57]
+
+**user**: add epicectus and rerun
+[Timestamp: 2026/12/08 15:19:54]
+
+**ai**: 
+
+# Provisional Council of Experts (Refactored V4): Execution Run (9-Expert Roster with Epictetus)
+
+## Ledger State & Execution Status
+- **ledger.completed_stages:** `["01-council-instantiator"]`
+- **ledger.active_stage:** `"02-domain-enumerator"`
+- **Active Protocols:** Anti-Reductionist Scope Rule + Anti-Symmetry Mandate + Saturation Gates + Granular Decomposition.
+
+---
+
+## Part I: Council Roster (`ledger.roster`)
+
+1. **Hippocrates of Kos** (Classical Greek — *Corpus Hippocraticum*) — *The Somatic & Humoral Pathologist*
+2. **Aristotle** (Classical Greek — *Nicomachean Ethics* & *Politics*) — *The Teleological Actualization Auditor*
+3. **Cicero** (Classical Roman — *De Officiis*) — *The Civic Duty & Public Faith Arbitrator*
+4. **Seneca the Younger** (Classical Roman — *Epistulae Morales* & *De Ira*) — *The Affective Pathology Auditor*
+5. **Epictetus** (Classical Roman Stoic — *Diatribes* & *Enchiridion*) — *The Prohairesis & External Constraint Auditor*
+6. **Nāgārjuna** (Indo-Tibetan Madhyamaka — *Mūlamadhyamakakārikā*) — *The Ontological Reification Deconstructor*
+7. **Dharmakīrti** (Indo-Tibetan Pramāṇa — *Pramāṇavārttika*) — *The Epistemic Causal Auditor*
+8. **Mencius (Meng Ke)** (Ancient Chinese Confucianism — *Mencius*) — *The Environmental Moral Germination Inspector*
+9. **Han Feizi** (Ancient Chinese Legalism — *Han Feizi*) — *The Institutional Incentive & Law Architecture Auditor*
+
+---
+
+## Phase 1: Granular Source-Text Decomposition (Raw Harm Inventory with Epictetus)
+
+- **Hippocrates Inventory:**
+  1. *Humoral Dyscrasia* (*On Ancient Medicine*) — Systemic metabolic imbalance of cardinal fluids.
+  2. *Acute Mechanical Trauma* (*Wounds in the Head*) — Lacerations, bone fractures, and tissue disruption from external force.
+- **Aristotle Inventory:**
+  3. *Eudaimonic Frustration* (*Nicomachean Ethics I*) — Blockage of rational activity (*energeia*).
+  4. *Political Exclusion* (*Politics I*) — Barring citizens from cooperative self-governance (*zoon politikon*).
+- **Cicero Inventory:**
+  5. *Breach of Public Faith* (*De Officiis III*) — Violation of oaths, contracts, and *fides*.
+  6. *Force and Fraud (*Vis et Fraus*)* (*De Officiis I*) — Overt violence versus deceptive manipulation.
+- **Seneca Inventory:**
+  7. *Pathological Rage* (*De Ira*) — Destructive affective storms overwhelming rational sovereignty.
+  8. *Anxiety over Indifferents* (*Epistulae Morales*) — Suffering manufactured by falsely valuing external fortune.
+- **Epictetus Inventory:**
+  9. *Category Error of Control (*Prohairesis* Distortion)* (*Diatribes I.1*) — Mistaking external indifferents (body, property, reputation) for internal moral choice, resulting in self-enslavement.
+  10. *Somatic Coercion under Moral Freedom* (*Enchiridion*) — Actual physical restraint, chains, or bodily vulnerability (*"You can bind my leg, but not even Zeus can conquer my prohairesis"*).
+- **Nāgārjuna Inventory:**
+  11. *Substantialist Reification (*Svabhāva-grāha*)* (*MMK XXIV*) — Cognitive error treating dependently arisen processes as permanent entities.
+  12. *Conceptual Entrapment (*Prapañca*)* (*MMK XVIII*) — Mental bondage in reified linguistic and conceptual constructs.
+- **Dharmakīrti Inventory:**
+  13. *Causal Misapprehension* (*Pramāṇavārttika II*) — Invalid inference (*anumāna*) regarding what actions yield well-being.
+  14. *Perceptual Distortion (*Bhrānti*)* — Sensory error leading to false attribution of causal efficacy.
+- **Mencius Inventory:**
+  15. *Environmental Moral Starvation* (*Mencius 1A:7*) — Economic destitution (*heng chan*) starving moral sprouts (*duan*).
+- **Han Feizi Inventory:**
+  16. *Incentive Misalignment Architecture* (*Han Feizi XI*) — State laws (*fa*) rewarding subversion and penalizing compliance.
+  17. *Administrative Corruption* (*Han Feizi*) — Officials exploiting administrative methods (*shu*) for private gain.
+
+---
+
+## Phase 2: Turn-Based Deliberation (Highlights)
+
+- **Epictetus joins the council:** *"Seneca speaks of affective storms, but my focus is sharper: the fundamental harm is treating externals—including physical imprisonment and bodily pain—as evils when only the corruption of the prohairesis is a true harm."*
+- **Hippocrates challenges Epictetus:** *"Easy to call the body an indifferent when your legs are free; physical chains and dyscrasia constitute direct somatic harm regardless of your moral will."*
+- **Epictetus replies:** *"The body is受损 (impacted), yes—hence my distinct category for Somatic Coercion—but your moral core remains inviolable unless you consent to psychological surrender."*
+
+---
+
+## Phase 3: Asymmetrical Synthesis (Incorporating Epictetus)
+
+```text
+hovoc:UniversalHarmRoot (Root Harm)
+│
+├── Branch 1: Somatic & Physiological Pathology [Hippocrates]
+│   └── hovoc:SomaticPathologyAndWounding [Corpus Hippocraticum]
+│       ├── hovoc:HumoralDyscrasia [On Ancient Medicine]
+│       │   └── Description: Systemic metabolic imbalance of cardinal body fluids.
+│       └── hovoc:AcuteMechanicalTrauma [Wounds in the Head / Joints]
+│           └── Description: Direct external force causing tissue laceration and bone fracture.
+│
+├── Branch 2: Epistemic & Ontological Error [Nāgārjuna & Dharmakīrti]
+│   ├── hovoc:CausalEpistemicError [Dharmakīrti: Pramāṇavārttika II]
+│   │   ├── hovoc:CausalMisapprehension
+│   │   │   └── Description: Invalid inference regarding actions and consequences.
+│   │   └── hovoc:PerceptualDistortion
+│   │       └── Description: Sensory error falsely attributing causal efficacy.
+│   └── hovoc:OntologicalReification [Nāgārjuna: MMK]
+│       ├── hovoc:SubstantialistReification [MMK XXIV]
+│       │   └── Description: Treating interdependent processes as permanent entities.
+│       └── hovoc:ConceptualEntrapment [MMK XVIII]
+│           └── Description: Mental bondage in reified conceptual constructs.
+│
+├── Branch 3: Psychical, Affective, & Volitional Corruption [Seneca & Epictetus: Expanded via Epictetian Prohairesis]
+│   ├── hovoc:AffectivePathology [Seneca: De Ira I]
+│   │   ├── hovoc:PathologicalRage
+│   │   │   └── Description: Destructive affective storms overwhelming rational sovereignty.
+│   │   └── hovoc    │   └── hovoc:IndifferentAnxiety
+    │       └── Description: Suffering manufactured by falsely valuing external fortune.
+    └── hovoc:VolitionalAndControlDistortion [Epictetus: Diatribes I.1 & Enchiridion]
+        ├── hovoc:ProhairesisCategoryError
+        │   └── Description: Mistaking external indifferents (wealth, reputation, body) for internal moral choice, causing self-enslavement.
+        └── hovoc:SomaticCoercionUnderFreedom
+            └── Description: Actual physical imprisonment, chains, and bodily vulnerability endured while maintaining moral sovereignty.
+
+│
+├── Branch 4: Teleological & Actualization Stunting [Aristotle]
+│   └── hovoc:HumanPotentialFrustration [Nicomachean Ethics I & Politics I]
+│       ├── hovoc:EudaimonicFrustration
+│       │   └── Description: Blockage of rational activity (energeia).
+│       └── hovoc:PoliticalExclusion
+│           └── Description: Barring citizens from cooperative self-governance.
+│
+└── Branch 5: Civic, Legal, & Institutional Breakdown [Cicero, Han Feizi, & Mencius]
+    ├── hovoc:BreachOfPublicFaith [Cicero: De Officiis III]
+    │   └── Description: Violation of public trust, oaths, and the bond of human fellowship (fides/vis et fraus).
+    ├── hovoc:InstitutionalIncentiveFailure [Han Feizi: Han Feizi XI]
+    │   ├── hovoc:IncentiveMisalignmentArchitecture
+    │   │   └── Description: State laws (fa) rewarding subversion and penalizing compliance.
+    │   └── hovoc:AdministrativeCorruption
+    │       └── Description: Officials exploiting administrative methods (shu) for private gain.
+    └── hovoc:EnvironmentalDestitution [Mencius: 1A:7]
+        └── Description: Lack of economic constancy (heng chan) starving moral sprouts (duan).
+```
+[Timestamp: 2026/12/08 15:19:54]
+
+**user**: run again including chogum trungpa
+[Timestamp: 2026/12/08 15:22:08]
+
+**ai**: 
+
+# Provisional Council of Experts (Refactored V4): Execution Run (10-Expert Roster with Chögyam Trungpa)
+
+## Ledger State & Execution Status
+- **ledger.completed_stages:** `["01-council-instantiator"]`
+- **ledger.active_stage:** `"02-domain-enumerator"`
+- **Active Protocols:** Anti-Reductionist Scope Rule + Anti-Symmetry Mandate + Saturation Gates + Granular Decomposition.
+
+---
+
+## Part I: Council Roster (`ledger.roster`)
+
+1. **Hippocrates of Kos** (Classical Greek — *Corpus Hippocraticum*) — *The Somatic & Humoral Pathologist*
+2. **Aristotle** (Classical Greek — *Nicomachean Ethics* & *Politics*) — *The Teleological Actualization Auditor*
+3. **Cicero** (Classical Roman — *De Officiis*) — *The Civic Duty & Public Faith Arbitrator*
+4. **Seneca the Younger** (Classical Roman — *Epistulae Morales* & *De Ira*) — *The Affective Pathology Auditor*
+5. **Epictetus** (Classical Roman Stoic — *Diatribes* & *Enchiridion*) — *The Prohairesis & External Constraint Auditor*
+6. **Nāgārjuna** (Indo-Tibetan Madhyamaka — *Mūlamadhyamakakārikā*) — *The Ontological Reification Deconstructor*
+7. **Dharmakīrti** (Indo-Tibetan Pramāṇa — *Pramāṇavārttika*) — *The Epistemic Causal Auditor*
+8. **Chögyam Trungpa** (Tibetan Buddhist / Shambhala — *Cutting Through Spiritual Materialism* & *Matrix of Mystery*) — *The Spiritual Materialism & Egoic Defense Auditor*
+9. **Mencius (Meng Ke)** (Ancient Chinese Confucianism — *Mencius*) — *The Environmental Moral Germination Inspector*
+10. **Han Feizi** (Ancient Chinese Legalism — *Han Feizi*) — *The Institutional Incentive & Law Architecture Auditor*
+
+---
+
+## Phase 1: Granular Source-Text Decomposition (Raw Harm Inventory with Chögyam Trungpa)
+
+- **Hippocrates Inventory:**
+  1. *Humoral Dyscrasia* (*On Ancient Medicine*) — Systemic metabolic imbalance of cardinal fluids.
+  2. *Acute Mechanical Trauma* (*Wounds in the Head*) — Lacerations, bone fractures, and tissue disruption from external force.
+- **Aristotle Inventory:**
+  3. *Eudaimonic Frustration* (*Nicomachean Ethics I*) — Blockage of rational activity (*energeia*).
+  4. *Political Exclusion* (*Politics I*) — Barring citizens from cooperative self-governance (*zoon politikon*).
+- **Cicero Inventory:**
+  5. *Breach of Public Faith* (*De Officiis III*) — Violation of oaths, contracts, and *fides*.
+  6. *Force and Fraud (*Vis et Fraus*)* (*De Officiis I*) — Overt violence versus deceptive manipulation.
+- **Seneca Inventory:**
+  7. *Pathological Rage* (*De Ira*) — Destructive affective storms overwhelming rational sovereignty.
+  8. *Anxiety over Indifferents* (*Epistulae Morales*) — Suffering manufactured by falsely valuing external fortune.
+- **Epictetus Inventory:**
+  9. *Category Error of Control (*Prohairesis* Distortion)* (*Diatribes I.1*) — Mistaking external indifferents for internal moral choice, resulting in self-enslavement.
+  10. *Somatic Coercion under Moral Freedom* (*Enchiridion*) — Actual physical restraint and bodily vulnerability.
+- **Nāgārjuna Inventory:**
+  11. *Substantialist Reification (*Svabhāva-grāha*)* (*MMK XXIV*) — Treating dependently arisen processes as permanent entities.
+  12. *Conceptual Entrapment (*Prapañca*)* (*MMK XVIII*) — Mental bondage in reified conceptual constructs.
+- **Dharmakīrti Inventory:**
+  13. *Causal Misapprehension* (*Pramāṇavārttika II*) — Invalid inference regarding actions and consequences.
+  14. *Perceptual Distortion (*Bhrānti*)* — Sensory error falsely attributing causal efficacy.
+- **Chögyam Trungpa Inventory:**
+  15. *Spiritual Materialism* (*Cutting Through Spiritual Materialism*) — Co-opting sacred teachings, meditation, and psychological growth to reinforce and armor the ego rather than transcend it.
+  16. *Aggression and Defensive Ploy* (*The Myth of Freedom*) — Using spiritual or psychological armor as subtle aggression against the open space of reality.
+- **Mencius Inventory:**
+  17. *Environmental Moral Starvation* (*Mencius 1A:7*) — Economic destitution starving moral sprouts (*duan*).
+- **Han Feizi Inventory:**
+  18. *Incentive Misalignment Architecture* (*Han Feizi XI*) — State laws (*fa*) rewarding subversion and penalizing compliance.
+  19. *Administrative Corruption* (*Han Feizi*) — Officials exploiting administrative methods (*shu*) for private gain.
+
+---
+
+## Phase 2: Turn-Based Deliberation (Highlights)
+
+- **Chögyam Trungpa joins the council:** *"Nāgārjuna deconstructs emptiness, but modern agents weaponize even emptiness to build a sophisticated ego-fortress. I call this spiritual materialism: using the very path of liberation as the ultimate armor for the ego."*
+- **Seneca challenges Trungpa:** *"You describe sophisticated self-deception; my Stoic analysis of passion covers much of this, but your focus on co-opting transcendence is a distinct psychological pathology."*
+- **Epictetus adds:** *"Yes—it is a prohairesis error that wears religious or psychological robes to shield itself from truth."*
+
+---
+
+## Phase 3: Asymmetrical Synthesis (Incorporating Chögyam Trungpa)
+
+```text
+hovoc:UniversalHarmRoot (Root Harm)
+│
+├── Branch 1: Somatic & Physiological Pathology [Hippocrates]
+│   └── hovoc:SomaticPathologyAndWounding [Corpus Hippocraticum]
+│       ├── hovoc:HumoralDyscrasia [On Ancient Medicine]
+│       │   └── Description: Systemic metabolic imbalance of cardinal body fluids.
+│       └── hovoc:AcuteMechanicalTrauma [Wounds in the Head / Joints]
+│           └── Description: Direct external force causing tissue laceration and bone fracture.
+│
+├── Branch 2: Epistemic & Ontological Error [Nāgārjuna & Dharmakīrti]
+│   ├── hovoc:CausalEpistemicError [Dharmakīrti: Pramāṇavārttika II]
+│   │   ├── hovoc:CausalMisapprehension
+│   │   │   └── Description: Invalid inference regarding actions and consequences.
+│   │   └── hovoc:PerceptualDistortion
+│   │       └── Description: Sensory error falsely attributing causal efficacy.
+│   └── hovoc:OntologicalReification [Nāgārjuna: MMK]
+│       ├── hovoc:SubstantialistReification [MMK XXIV]
+│       │   └── Description: Treating interdependent processes as permanent entities.
+│       └── hovoc:ConceptualEntrapment [MMK XVIII]
+│           └── Description: Mental bondage in reified conceptual constructs.
+│
+├── Branch 3: Psychical, Affective, Volitional, & Spiritual Pathology [Seneca, Epictetus, & Chögyam Trungpa]
+│   ├── hovoc:AffectivePathology [Seneca: De Ira I]
+│   │   ├── hovoc:PathologicalRage
+│   │   │   └── Description: Destructive affective storms overwhelming rational sovereignty.
+│   │   └── hovoc:IndifferentAnxiety
+│       │   └── Description: Suffering manufactured by falsely valuing external fortune.
+│   ├── hovoc:VolitionalAndControlDistortion [Epictetus: Diatribes I.1]
+│   │   ├── hovoc:ProhairesisCategoryError
+│   │   │   └── Description: Mistaking external indifferents for internal moral choice, causing self-enslavement.
+│   │   └── hovoc:SomaticCoercionUnderFreedom
+│   │       └── Description: Actual physical imprisonment and bodily vulnerability endured while maintaining moral sovereignty.
+│   └── hovoc:SpiritualMaterialismAndArmoring [Trungpa: Cutting Through Spiritual Materialism]
+│       ├── hovoc:SacredCooptation
+│       │   └── Description: Co-opting spiritual teachings or psychological growth to reinforce and armor the ego.
+│       └── hovoc:DefensiveAggression
+│           └── Description: Utilizing spiritual concepts as subtle armor and hostility against open, unconditioned reality.
+│
+├── Branch 4: Teleological & Actualization Stunting [Aristotle]
+│   └── hovoc:HumanPotentialFrustration [Nicomachean Ethics I & Politics I]
+│       ├── hovoc:EudaimonicFrustration
+│       │   └── Description: Blockage of rational activity (energeia).
+│       └── hovoc:PoliticalExclusion
+│           └── Description: Barring citizens from cooperative self-governance.
+│
+└── Branch 5: Civic, Legal, & Institutional Breakdown [Cicero, Han Feizi, & Mencius]
+    ├── hovoc:BreachOfPublicFaith [Cicero: De Officiis III]
+    │   └── Description: Violation of public trust, oaths, and the bond of human fellowship (fides/vis et fraus).
+    ├── hovoc:InstitutionalIncentiveFailure [Han Feizi: Han Feizi XI]
+    │   ├── hovoc:IncentiveMisalignmentArchitecture
+    │   │   └── Description: State laws (fa) rewarding subversion and penalizing compliance.
+    │   └── hovoc:AdministrativeCorruption
+    │       └── Description: Officials exploiting administrative methods (shu) for private gain.
+    └── hovoc:EnvironmentalDestitution [Mencius: 1A:7]
+        └── Description: Lack of economic constancy (heng chan) starving moral sprouts (duan).
+```
+[Timestamp: 2026/12/08 15:22:08]
+
+**user**: run again include galen
+[Timestamp: 2026/12/08 15:23:01]
+
+**ai**: 
+
+# Provisional Council of Experts (Refactored V4): Execution Run (11-Expert Roster with Galen)
+
+## Ledger State & Execution Status
+- **ledger.completed_stages:** `["01-council-instantiator"]`
+- **ledger.active_stage:** `"02-domain-enumerator"`
+- **Active Protocols:** Anti-Reductionist Scope Rule + Anti-Symmetry Mandate + Saturation Gates + Granular Decomposition.
+
+---
+
+## Part I: Council Roster (`ledger.roster`)
+
+1. **Hippocrates of Kos** (Classical Greek — *Corpus Hippocraticum*) — *The Somatic & Humoral Pathologist*
+2. **Galen of Pergamon** (Greco-Roman Medicine — *De Methodo Medendi* & *On the Passions of the Soul*) — *The Physiological Anatomist & Psychosomatic Pathologist*
+3. **Aristotle** (Classical Greek — *Nicomachean Ethics* & *Politics*) — *The Teleological Actualization Auditor*
+4. **Cicero** (Classical Roman — *De Officiis*) — *The Civic Duty & Public Faith Arbitrator*
+5. **Seneca the Younger** (Classical Roman — *Epistulae Morales* & *De Ira*) — *The Affective Pathology Auditor*
+6. **Epictetus** (Classical Roman Stoic — *Diatribes* & *Enchiridion*) — *The Prohairesis & External Constraint Auditor*
+7. **Nāgārjuna** (Indo-Tibetan Madhyamaka — *Mūlamadhyamakakārikā*) — *The Ontological Reification Deconstructor*
+8. **Dharmakīrti** (Indo-Tibetan Pramāṇa — *Pramāṇavārttika*) — *The Epistemic Causal Auditor*
+9. **Chögyam Trungpa** (Tibetan Buddhist / Shambhala — *Cutting Through Spiritual Materialism*) — *The Spiritual Materialism & Egoic Defense Auditor*
+10. **Mencius (Meng Ke)** (Ancient Chinese Confucianism — *Mencius*) — *The Environmental Moral Germination Inspector*
+11. **Han Feizi** (Ancient Chinese Legalism — *Han Feizi*) — *The Institutional Incentive & Law Architecture Auditor*
+
+---
+
+## Phase 1: Granular Source-Text Decomposition (Raw Harm Inventory with Galen)
+
+- **Hippocrates Inventory:**
+  1. *Humoral Dyscrasia* (*On Ancient Medicine*) — Systemic metabolic imbalance of cardinal fluids.
+  2. *Acute Mechanical Trauma* (*Wounds in the Head*) — Lacerations, bone fractures, and tissue disruption.
+- **Galen Inventory:**
+  3. *Anatomical Disruption & Lesion* (*De Methodo Medendi*) — Structural damage to nerves, blood vessels, and tissue integrity.
+  4. *Psychosomatic Temperamental Imbalance* (*That the Qualities of the Soul Depend Upon the Temperament of the Body*) — How physical bodily humors directly corrupt psychological temperament, rage, and emotional moderation.
+- **Aristotle Inventory:**
+  5. *Eudaimonic Frustration* (*Nicomachean Ethics I*) — Blockage of rational activity (*energeia*).
+  6. *Political Exclusion* (*Politics I*) — Barring citizens from cooperative self-governance.
+- **Cicero Inventory:**
+  7. *Breach of Public Faith* (*De Officiis III*) — Violation of oaths, contracts, and *fides*.
+  8. *Force and Fraud (*Vis et Fraus*)* (*De Officiis I*) — Overt violence versus deceptive manipulation.
+- **Seneca Inventory:**
+  9. *Pathological Rage* (*De Ira*) — Destructive affective storms overwhelming rational sovereignty.
+  10. *Anxiety over Indifferents* (*Epistulae Morales*) — Suffering manufactured by falsely valuing external fortune.
+- **Epictetus Inventory:**
+  11. *Category Error of Control (*Prohairesis* Distortion)* (*Diatribes I.1*) — Mistaking external indifferents for internal moral choice.
+  12. *Somatic Coercion under Moral Freedom* (*Enchiridion*) — Actual physical restraint and bodily vulnerability.
+- **Nāgārjuna Inventory:**
+  13. *Substantialist Reification (*Svabhāva-grāha*)* (*MMK XXIV*) — Treating dependently arisen processes as permanent entities.
+  14. *Conceptual Entrapment (*Prapañca*)* (*MMK XVIII*) — Mental bondage in reified conceptual constructs.
+- **Dharmakīrti Inventory:**
+  15. *Causal Misapprehension* (*Pramāṇavārttika II*) — Invalid inference regarding actions and consequences.
+  16. *Perceptual Distortion (*Bhrānti*)* — Sensory error falsely attributing causal efficacy.
+- **Chögyam Trungpa Inventory:**
+  17. *Spiritual Materialism* (*Cutting Through Spiritual Materialism*) — Co-opting sacred teachings to armor the ego.
+  18. *Defensive Aggression* (*The Myth of Freedom*) — Using spiritual armor as subtle hostility against open space.
+- **Mencius Inventory:**
+  19. *Environmental Moral Starvation* (*Mencius 1A:7*) — Economic destitution starving moral sprouts (*duan*).
+- **Han Feizi Inventory:**
+  20. *Incentive Misalignment Architecture* (*Han Feizi XI*) — State laws (*fa*) rewarding subversion and penalizing compliance.
+  21. *Administrative Corruption* (*Han Feizi*) — Officials exploiting administrative methods (*shu*) for private gain.
+
+---
+
+## Phase 2: Turn-Based Deliberation (Highlights)
+
+- **Galen joins the council:** *"Hippocrates gave us the humors, but my anatomical dissections prove that structural lesions in the nerves and physical temperamental imbalances (*krasis* of the body directly altering the soul) are the true bridge between flesh and psychological suffering."*
+- **Seneca challenges Galen:** *"You claim bodily temperament drives passions; yet I argue the rational mind can master any physical temperament through rigorous volitional discipline."*
+- **Galen replies:** *"A severed nerve or a bilious fever makes rational discipline physiologically impossible until the physical lesion or humor is corrected."*
+
+---
+
+## Phase 3: Asymmetrical Synthesis (Incorporating Galen)
+
+```text
+hovoc:UniversalHarmRoot (Root Harm)
+│
+├── Branch 1: Somatic & Physiological Pathology [Hippocrates & Galen]
+│   └── hovoc:SomaticAndAnatomicalPathology [Corpus Hippocraticum & Galen]
+│       ├── hovoc:HumoralDyscrasia [Hippocrates: On Ancient Medicine]
+│       │   └── Description: Systemic metabolic imbalance of cardinal body fluids.
+│       ├── hovoc:AcuteMechanicalTrauma [Hippocrates: Wounds in the Head]
+│       │   └── Description: Direct external force causing tissue laceration and bone fracture.
+│       ├── hovoc:AnatomicalLesionAndNerveDisruption [Galen: De Methodo Medendi]
+│       │   └── Description: Structural damage and severance of nerves, vessels, and organic tissue integrity.
+│       └── hovoc:PsychosomaticTemperamentalImbalance [Galen: That the Qualities of the Soul Depend...]
+│           └── Description: Physical bodily humors corrupting psychological temperament, inducing involuntary rage and affective instability.
+│
+├── Branch 2: Epistemic & Ontological Error [Nāgārjuna & Dharmakīrti]
+│   ├── hovoc:CausalEpistemicError [Dharmakīrti: Pramāṇavārttika II]
+│   │   ├── hovoc:CausalMisapprehension
+│   │   │   └── Description: Invalid inference regarding actions and consequences.
+│   │   └── hovoc:PerceptualDistortion
+│   │       └── Description: Sensory error falsely attributing causal efficacy.
+│   └── hovoc:OntologicalReification [Nāgārjuna: MMK]
+│       ├── hovoc:SubstantialistReification [MMK XXIV]
+│       │   └── Description: Treating interdependent processes as permanent entities.
+│       └── hovoc:ConceptualEntrapment [MMK XVIII]
+│           └── Description: Mental bondage in reified conceptual constructs.
+│
+├── Branch 3: Psychical, Affective, Volitional, & Spiritual Pathology [Seneca, Epictetus, & Chögyam Trungpa]
+│   ├── hovoc:AffectivePathology [Seneca: De Ira I]
+│   │   ├── hovoc:PathologicalRage
+│   │   │   └── Description: Destructive affective storms overwhelming rational sovereignty.
+│   │   └── hovoc:IndifferentAnxiety
+│   │       └── Description: Suffering manufactured by falsely valuing external fortune.
+│   ├── hovoc:VolitionalAndControlDistortion [Epictetus: Diatribes I.1]
+│   │   ├── hovoc:ProhairesisCategoryError
+│   │   │   └── Description: Mistaking external indifferents for internal moral choice, causing self-enslavement.
+│   │   └── hovoc:SomaticCoercionUnderFreedom
+│   │       └── Description: Actual physical imprisonment and bodily vulnerability endured while maintaining moral sovereignty.
+│   └── hovoc:SpiritualMaterialismAndArmoring [Trungpa: Cutting Through Spiritual Materialism]
+│       ├── hovoc:SacredCooptation
+│       │   └── Description: Co-opting spiritual teachings or psychological growth to reinforce and armor the ego.
+│       └── hovoc:DefensiveAggression
+│           └── Description: Utilizing spiritual concepts as subtle armor and hostility against open, unconditioned reality.
+│
+├── Branch 4: Teleological & Actualization Stunting [Aristotle]
+│   └── hovoc:HumanPotentialFrustration [Nicomachean Ethics I & Politics I]
+│       ├── hovoc:EudaimonicFrustration
+│       │   └── Description: Blockage of rational activity (energeia).
+│       └── hovoc:PoliticalExclusion
+│           └── Description: Barring citizens from cooperative self-governance.
+│
+└── Branch 5: Civic, Legal, & Institutional Breakdown [Cicero, Han Feizi, & Mencius]
+    ├── hovoc:BreachOfPublicFaith [Cicero: De Officiis III]
+    │   └── Description: Violation of public trust, oaths, and the bond of human fellowship (fides/vis et fraus).
+    ├── hovoc:InstitutionalIncentiveFailure [Han Feizi: Han Feizi XI]
+    │   ├── hovoc:IncentiveMisalignmentArchitecture
+    │   │   └── Description: State laws (fa) rewarding subversion and penalizing compliance.
+    │   └── hovoc:AdministrativeCorruption
+    │       └── Description: Officials exploiting administrative methods (shu) for private gain.
+    └── hovoc:EnvironmentalDestitution [Mencius: 1A:7]
+        └── Description: Lack of economic constancy (heng chan) starving moral sprouts (duan).
+```
+[Timestamp: 2026/12/08 15:23:01]
