@@ -160,12 +160,12 @@ The second half is about interaction rather than retrieval. The author asks whet
 - **The assistant's cleaned template is not the author's text.** The Turn 11 reply restates a standardized version, and [[Modular Council Pipeline - Five Skills, Candidate Register and Saturation Gates]] holds a later five-skill one. Neither is what Turns 9 and 10 contain.
 - **Turn 6 is a bare "yes"** and is kept because it is the author's acceptance of the definitions block, which is the template the rest of the chat revises.
 - **The chat ends with output, not a question.** Turn 20's reply runs the full protocol and returns six domains, two cross-cut axes, four conditional recommendations, three minority dissents and a text-tree catalog. No prompt after it closes the session.
-- **The test problem was a harm taxonomy.** The council was pointed at "a hierarchically classified taxonomy of types of harm" (Turn 16), and the catalog it produced is the same family as [[HO-012 Classical Philosophy Harm Taxonomy]].
+- **The test problem was a harm taxonomy.** The council was pointed at "a hierarchically classified taxonomy of types of harm" (Turn 16). Turn 20's reply returns six domains, four conditional recommendations and three dissents. That catalog is not the eight-domain taxonomy in [[HO-012 Classical Philosophy Harm Taxonomy]]: both come from classical-philosophy councils, but different runs and different cuts.
 
 ## Related
 
 - [[ME-001 Council Composition by Competing Priorities]] — the composition rule the seed prompt's last sentence carries.
 - [[ME-002 Council Persona Profile - Five Dimensions]] — the profile grammar these prompts revise.
 - [[Modular Council Pipeline - Five Skills, Candidate Register and Saturation Gates]] — the later five-stage formalization.
-- [[HO-012 Classical Philosophy Harm Taxonomy]] — the taxonomy line the closing run belongs to.
+- [[HO-012 Classical Philosophy Harm Taxonomy]] — the other classical-council taxonomy in the vault; a different cut of the same problem, not this chat's output.
 - [[council_of_experts_revised_design_chat|Council-Of-Experts Revised Design Chat]] — the source transcript, both sides.
