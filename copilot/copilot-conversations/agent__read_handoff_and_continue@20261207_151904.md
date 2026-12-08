@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":85891,"contextWindow":200000,"updatedAt":1796702859463}'
+usage: '{"usedTokens":90034,"contextWindow":200000,"updatedAt":1796703554596}'
 ---
 
 **user**: read handoff and continue
@@ -2481,5 +2481,66 @@ Want it recorded as a line in the design note, or still holding?
 **user**: in your example diagram for the 5 HubConcepts above  I don't see a definition and a label on each.  I see what looks like a literal label containing what looks like a definition text.  I see several graded skos: mappings between properties in distinct disciplines and the single concept that is the HubConcept for each
 [Timestamp: 2026/12/07 21:18:26]
 
-**ai**: 
+**ai**: You're right on both counts, and the first one is my error.
+
+## Defect 1: that was a definition wearing a label
+
+I wrote `prefLabel "fit between what a lens says and what it does"`. That is not a label. A `skos:prefLabel` is a **short name**; that sentence is a `skos:definition`. The diagram collapsed the two, which is exactly the kind of conflation this whole exercise is meant to eliminate.
+
+Here is the same hub, correct:
+
+```
+hov:congruence                                   a  skos:Concept
+│  skos:inScheme          hov:HubScheme
+│  skos:prefLabel         "congruence"@en
+│  skos:altLabel          "word–deed fit"@en
+│  skos:definition        "The degree to which what a lens says it is and does
+│                          matches what it actually does in practice."@en
+│  skos:scopeNote         "Neutral by construction: this account belongs to no
+│                          tradition. Each tradition's scope difference is
+│                          recorded on its own discipline concept, not here."@en
+│  hov:documentsProperty  ho:congruence
+│
+├──◀ skos:closeMatch      law:congruence            "congruence"          Fuller 1964
+├──◀ skos:closeMatch      phil:rectificationOfNames "rectification of names" Confucius
+└──◀ skos:narrowMatch     pol:doublespeak           "doublespeak"         Orwell 1946
+```
+
+## Defect 2: the left-hand items are not properties
+
+You read the left column as "properties in distinct disciplines". They are **concepts**:
+
+| | Kind | Example |
+|---|---|---|
+| left column | `skos:Concept`, in a terminology scheme | `law:congruence` |
+| middle | `skos:Concept`, in the hub scheme | `hov:congruence` |
+| the property | `owl:ObjectProperty`, in `ho:` | `ho:congruence` |
+
+`law:congruence` is not a property. It is law's *word* for the property `ho:congruence`, and the property appeared in my diagram exactly zero times — which is why the hub looked like it was merely grouping rows. The edge `hov:documentsProperty ho:congruence` above is the one my diagram omitted, and it is the hub's entire reason for existing.
+
+Note also: all three edges cross scheme boundaries. That isn't layout choice. It is the rule that no mapping edge may relate two concepts of the same scheme.
+
+## The five, with label and definition separated
+
+| Hub | `skos:prefLabel` | `skos:definition` |
+|---|---|---|
+| `hov:congruence` | congruence | The degree to which what a lens says it is and does matches what it actually does in practice |
+| `hov:accountabilityLocus` | accountability locus | Where responsibility comes to rest when an outcome is attributed |
+| `hov:socialScope` | social scope | How many the verdict is meant to cover, independently of how widely concern extends |
+| `hov:whoseVoice` | whose voice | Whose account is admitted into the verdict, and whose is not |
+| `hov:moralCircle` | moral circle | Which kinds of being count at all |
+
+Labels are names. Definitions are sentences. A reader can scan the first column; a machine can quote the second.
+
+## Three things this exposes
+
+**1. `hov:documentsProperty` is invented.** Nothing in the model yet says how a hub points at its property. The crosswalk says a hub "documents one ontology property (or class)" but never names the relation. It needs one, and it is the most important edge in the bag.
+
+**2. The hub's plain name can collide with a tradition's technical term.** The hub is `"congruence"` and law's term is also `"congruence"`. That is legal under SKOS — uniqueness is per scheme — but it makes law the default reader's guess, which is a mild version of the privilege the hub exists to prevent. `altLabel "word–deed fit"` is a partial fix. Whether the rule should be *"a hub's prefLabel may not be any tradition's technical term"* is a live question, and I don't think it has an obvious answer.
+
+**3. A hub carries a smaller set than a category.** Categories carry all 15 annotations, branch and leaf alike. A hub carries only the ones that make sense for it: label, altLabel, definition, scopeNote, history, provenance. It has no bearer, no affected party, no admission route, and belongs to no catalog — because it names a property, not a harm.
+
+---
+
+No file change. If it helps, the standing rule this earns is: **a label is a name; a definition is a sentence; never render one as the other.** That is worth a line when the design note is written.
 [Timestamp: 2026/12/07 21:18:26]
