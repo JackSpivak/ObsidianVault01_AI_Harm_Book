@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":51724,"contextWindow":200000,"updatedAt":1796698605956}'
+usage: '{"usedTokens":66707,"contextWindow":200000,"updatedAt":1796700382184}'
 ---
 
 **user**: read handoff and continue
@@ -2014,3 +2014,209 @@ To state the rule cleanly, as a candidate line for the ledger when you want it:
 
 Still no file change, no ledger row.
 [Timestamp: 2026/12/07 19:55:09]
+
+**user**: ok. still not getting the whole idea
+you are using the word hub again:
+
+P: law:omission narrowMatch hov:omission
+Q: law:omission closeMatch hov:blindSpot, where hov:blindSpot skos:narrower hov:omission
+P does not imply Q. The hub may have no branches at all, in which case Q cannot be written. Narrowness is a claim about two words; it needs nobody's hierarchy.
+
+Q does not imply P. closeMatch is symmetric and says "interchangeable in some applications". A discipline concept can be broader than the branch and still close to it. Then Q is true and P is false. Substituting one for the other would silently reverse the direction.
+
+So the answer to your question is: semantically adjacent, logically independent. They coincide only when the hub has exactly one branch, which is the case where neither is worth writing.
+
+
+
+
+
+
+when you say one concept per property, tradition pair ... is it true that it would only be one per property in a given scheme?  since there is one scheme per tradition?
+[Timestamp: 2026/12/07 20:18:44]
+
+**ai**: 
+
+## First, the map I never laid out
+
+That's probably why it isn't landing. Here are all the bags in the vocabulary layer, side by side:
+
+| Bag | Members | How many | Owner |
+|---|---|---|---|
+| Catalog | harm categories | 7, one per perspective | the perspective |
+| Terminology scheme | discipline concepts — a tradition's name for a property | ~11, one per discipline | unresolved |
+| Hub scheme | hub concepts — plain names for properties | 1, `hov:hubs` | no perspective |
+| Value scheme | value concepts — types, bands, levels | as needed | unresolved |
+| Value classification | one perspective's own scale | per perspective, if item 3 says yes | the perspective |
+
+So "term" was only ever **one row** of this table: a discipline concept, a member of a terminology scheme. Every time I said "hub" I meant row three. And row three is a real scheme — `hov:hubs` — which I had not said out loud. See [[HO-II.d.3 Hub and Spoke Pattern]], line 41.
+
+## Your question: yes, the pair collapses
+
+One scheme per tradition means the tradition is already fixed by the scheme. So:
+
+> "at most one concept per (property, tradition) pair" **is identical to** "at most one concept per property per scheme"
+
+The pair adds no dimension; it names the one the scheme already carries. The count is simply:
+
+$$|\text{members}| = \sum_{\text{tradition}} \bigl(\text{properties that tradition names}\bigr)$$
+
+Upper bound is properties × traditions; in practice sparse, because `standardOfProof` only law names, altitude only some, and so on.
+
+**Why I still write it as a pair.** Because the pair is the rule and the scheme is one way of implementing it. If S21 resolves so that a discipline is not an owner, or if one tradition's words end up spread over two schemes, the pair survives and "(scheme, property)" does not. It is the invariant; the scheme is the current encoding.
+
+**The exception to watch for.** One tradition with *two* words for one property. Two answers, and only one is safe:
+
+- The two words are `skos:narrower` of each other inside the tradition's scheme, and only the more specific one carries the mapping. *(Recommended — it is the tradition's own hierarchy doing the work.)*
+- They are two independent concepts with different scope notes. *(Signal that either the property should be split, or the second word names a different property.)*
+
+The rule to state is therefore: **at most one discipline concept per property per scheme**, and a second word is expressed as a narrower concept inside that scheme, not as a second member mapping to the same hub.
+
+Asymmetry worth noting: the constraint runs *from properties to concepts*, not the other way. A concept may carry one primary mapping plus occasional `relatedMatch` cross-references to other hubs.
+
+## Now the bit I was hiding when I said "hub"
+
+You were right to stop me. Three things.
+
+**1. `hov:hubs` is a scheme, and "hub" names both it and its members.** That is the same defect as `V1HarmCatalog` — one word, two referents — and the note already flags it as an open question (line 41, line 48). The fix is the pattern we already used:
+
+> catalog : category :: hub scheme : hub concept
+
+Scheme named for the set; member named for the thing. Never one word for both.
+
+**2. `hov:blindSpot` is not a hub.** A hub names a **property**. There is no property called blind spot. On the crosswalk's own wording the hub documents `ho:omission` *"typed by branch and kind"* (line 155) — typing is a **value** operation. So `hov:blindSpot` is a value concept, or it should be. There is no property for it to name.
+
+**3. That makes my P/Q comparison compare two different kinds of thing.** `hov:omission` is a hub. `hov:blindSpot` is a value. So:
+
+- **P** — `law:omission narrowMatch hov:omission` — compares a discipline concept to a **property's plain name**. A compositional claim: law's word covers less than the property.
+- **Q** — `law:omission closeMatch hov:blindSpot` — compares a discipline concept to a **value**. Not a compositional claim at all: it says law's word lands on *this particular kind*.
+
+Which is why P does not imply Q, and it's a stronger reason than the one I gave. Not just "logically independent" — **different target kinds**.
+
+And it explains the crosswalk's grades, which had looked inconsistent to me. `law:negligence` is `relatedMatch` to `hov:negligentBlindSpot` not because the match is weak, but because it is a **value-level landing**, and `narrowMatch` would be the wrong vocabulary for that. `narrowMatch` belongs on edges to the hub; `relatedMatch`/`closeMatch` belong on edges to a value.
+
+| Target | Kind of edge | What it says |
+|---|---|---|
+| `hov:omission` | hub, property-level | law's word is close to, or less than, the property |
+| `hov:blindSpot` | value-level | law's word names this kind of omission |
+| `hov:negligentBlindSpot` | value-level, finer | ditto, more specifically |
+
+## What is still undeclared
+
+The crosswalk draws branches under `hov:omission` but never says which of two things they are:
+
+- **values** of `ho:omission` — the reading its own wording supports, or
+- **narrower hubs**, each naming a property — impossible today, because no such properties exist.
+
+Until that is declared, any mapping to a branch has an ambiguous target, and the grade cannot be checked. That is a concrete piece of work, and it sits inside item 3 (value classification) rather than item 2.
+
+---
+
+So, to close the loop on your question: **yes**, one scheme per tradition makes it one concept per property per scheme, and the pair is just the scheme dimension written out explicitly. And the reason the whole picture kept slipping is that the illustrations put a hub and its values in one tree without labelling which node was which.
+
+Want me to draw the whole layer once, with all five bags and one labelled node of each kind, so there is a single reference to point at?
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs"]} -->
+[Timestamp: 2026/12/07 20:18:44]
+
+**user**: not yet.  now i think i understand catalog "bag" well  and the terminology scheme "bag" as well.
+i do not understand yet what the term hub in your table of bags above.   
+what is this hub specifically intended to do?  what problem does it solve? rationale for why its needed? explanation? 2 examples (english)
+[Timestamp: 2026/12/07 20:24:56]
+
+**ai**: 
+
+## What it is, in one sentence
+
+**A hub concept is the concept that stands in for a shared property.**
+
+The property is `ho:congruence`. It is not a concept — it is a slot in the structure. The hub is `hov:congruence`: a `skos:Concept` whose whole job is to *be* the concept version of that slot, so that the property has something concept-shaped to be compared against and written about.
+
+That's the whole object. Everything else follows from that one sentence.
+
+## Why a property needs a stand-in at all
+
+This is the part that isn't obvious, so here are the three reasons, in order of force.
+
+**1. A property cannot be a mapping target.** SKOS declares `closeMatch`, `narrowMatch`, `broadMatch`, `relatedMatch` with `skos:Concept` as both domain and range. Point one at an `owl:ObjectProperty` and nothing errors — which is worse. The reasoner quietly infers that the property *is* a concept, and the two things collapse back into one IRI. That collapse is already recorded as a defect in your own notes:
+
+> "One local name, three elements. `developmentalAltitude` is the schema property (`ho:`), the hub concept (`hov:`), and an untyped `rdf:Description` on the property's IRI… They are different things with the same label." — [[HO-II.d.3 Hub and Spoke Pattern]], line 40
+
+The hub exists so that those two stay apart. `ho:congruence` is the slot; `hov:congruence` is the concept; two IRIs, no punning.
+
+**2. The property is shared, and no tradition's word may name it.** There is exactly one `ho:congruence`, and every perspective's assessment uses it — it cannot be split per perspective without fragmenting the queries and the profiles. But then what is it *called*? Not "congruence", because that is Fuller's word, and naming the shared slot after law silently makes law the owner of a Confucian and a Kantian idea too. So you need a name that is nobody's technical term: a plain-English handle. That handle is the hub.
+
+**3. Prose needs somewhere to live that is not the schema file.** The hub carries the definition, the explanation, the scope note about the whole family. Put that on the property and every edit touches the `.owl` file, which ripples into every profile and every assessment instance. The hub is in the vocabulary layer; the ontology file stays stable.
+
+## The metaphor is literal
+
+The word comes from the wheel in the passage the crosswalk itself quotes — *Daodejing* chapter 11, thirty spokes sharing one hub:
+
+- Many **spokes**: each tradition's discipline concept, `law:congruence`, `pol:doublespeak`, `phil:…`.
+- One **centre**: the hub concept, which every spoke points at.
+- **The centre is empty.** A hub concept has no members. It is a target, not a container. All the content is in the spokes, and all the structure is in their edges.
+
+That's why "hub" was the right word for the *node* and the wrong word for the *scheme* (`hov:hubs`). A hub is the centre of a wheel, not the wheel.
+
+## What it solves, stated as failures
+
+Three ways to do without it. Each breaks differently.
+
+| Without the hub | What goes wrong |
+|---|---|
+| **Name the property after one tradition** (`ho:lawCongruence`) | Law owns a five-tradition idea. The other four must map to a word that isn't theirs, and the definition states Fuller's scope as universal |
+| **Hang the mappings on the property** | SKOS retypes the property as a concept. The separation in line 40 is undone |
+| **Keep only pairwise edges** (`law:congruence closeMatch phil:zhengming`) | No centre, so no place for the shared definition, and no way to say "these five are one family". A clique asserts that every tradition is equally close to every other, which is false — Arendt's term is much closer to Fuller's than Kant's is. And the edges multiply: five traditions need ten instead of five |
+
+The hub replaces a clique with a star. Each tradition is compared to **one** thing — the idea — not to every other tradition.
+
+## What it does not do
+
+Four negatives, because these are the confusions the word invites:
+
+- **Not a class.** Assessments are not `a hov:congruence`. It types nothing.
+- **Not a category.** It carries no harm, is not in any catalog, and has no bearer.
+- **Not a scheme.** `hov:hubs` is the bag; `hov:congruence` is a member.
+- **Not needed for every property.** Mint a hub when a property is *contested* — named differently, or scoped differently, by two or more traditions. `standardOfProof` is law's alone; it needs a good definition, not a hub. Hubs are for the properties where the cross-tradition argument actually exists, which is why the bag is small.
+
+## Example 1 — `ho:congruence` → `hov:congruence`
+
+```
+ho:congruence     owl:ObjectProperty     "how far a lens's official action
+                                          matches its declared rule"
+                  domain PerspectiveType, with assessedBy, a degree
+```
+
+That is all the structure needs, and it is deliberately thin. It cannot say *"law calls this its eighth desideratum; political theory calls the deliberate version doublespeak; that one is narrower"* — a property has no scope note for a family of names, and it cannot receive a `narrowMatch`.
+
+```
+hov:congruence    skos:Concept           "The fit between what a lens says
+                                          it does and what it actually does."
+```
+
+Now five edges land on a concept-shaped centre, each with a grade and a scope note. Without the hub: you either rename the property after law, or you put five similarity edges on a slot and lose its type, or you drop the record that five traditions name one gap. The last is the real loss — it is the finding the whole note exists to state.
+
+## Example 2 — `ho:accountabilityLocus` → `hov:accountabilityLocus`
+
+The property asks *where responsibility comes to rest*: a named agent, a role, an institution — or nowhere. Its value set includes **Nobody**, which is a critical-theory contribution, not a neutral option.
+
+Two traditions approach that locus from opposite ends:
+
+- `law:piercingTheVeil` — a **remedy**. It removes a shield so a named bearer reappears.
+- `pa:problemOfManyHands` — a **diagnosis**. It shows accountability dispersing until no bearer is left.
+
+Both are `relatedMatch` to `hov:accountabilityLocus`, and they sit at opposite ends of it. The hub is what makes that statable: *one locus, two traditions pointing in opposite directions across it.* Remove the hub and the only available edge runs between the two terms, which asserts they are related *to each other* — true but useless, and it loses the thing that matters, namely that they are two answers to the same question. It also orphans the value **Nobody**: with no hub, there is no place to record that the empty case is critical theory's finding rather than a default.
+
+## The reason categories never get one
+
+This is the line that makes the whole design cohere:
+
+> A property's equivalence is **forced** — one `ho:` IRI must serve every perspective.
+> A category's equivalence is **chosen** — two concepts and an edge cost nothing.
+
+The hub exists to repair a forced sharing. Under A, categories are not shared, so there is nothing to repair. `hovoc:NonCongruenceHarmCategory` and its classical counterpart are two concepts with one `closeMatch` between them; no third thing is needed, and minting one would recreate the multi-membership `V1HarmCatalog` was retired for.
+
+**No sharing, no hub.** That is the test.
+
+---
+
+So the bag row means: one scheme, `hov:hubs`, holding a small number of hub concepts, each standing in for one contested property. Still no file change. Say when you want the drawing.
+[Timestamp: 2026/12/07 20:24:56]
