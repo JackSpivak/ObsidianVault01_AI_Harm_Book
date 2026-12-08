@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":67300,"contextWindow":200000,"updatedAt":1796687168111}'
+usage: '{"usedTokens":72160,"contextWindow":200000,"updatedAt":1796688322277}'
 ---
 
 **user**: read handoff and continue
@@ -317,3 +317,81 @@ I would take **A**: one home scheme, multi-membership expressed only as `usesHar
 But that is your call, and it is the only one blocking the glossary. Is a category allowed **one home** (A), or **several homes** (D)?
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md"]} -->
 [Timestamp: 2026/12/07 16:45:28]
+
+**user**: if we agree that we dont need shared harmcategories (and that they would in general be truely rare) and that "shared" harm categories are better described by skos:closeMatch across multiple catalogs (skos:ConceptSchemes) as needed.  then is it true that we only need A?
+[Timestamp: 2026/12/07 17:00:17]
+
+**ai**: Yes. **A is sufficient** — and it is the only one of the four where the words stop moving, because it is the only one where each thing has exactly one home.
+
+## What A collapses
+
+Three distinctions that have been generating work simply disappear:
+
+| Currently open | Under A |
+|---|---|
+| `usesHarmCategory` and `skos:inScheme` are two records that must stay in step | they become the same fact; `inScheme` is generated, `usesHarmCategory` is its source, and the SHACL check has nothing to reconcile |
+| *home* vs *origin*: origin has no edge, home can't be resolved | one home = one origin; "origin" becomes a `skos:historyNote`, not a structural edge |
+| the per-scheme label collision (11-28) | cannot occur; no concept serves two perspectives |
+
+That is three ledger items answered by one decision, and the answer to each is "not needed".
+
+## What A costs
+
+Be clear-eyed; you are buying these:
+
+1. **You cannot classify with another perspective's category.** A legal assessment cites a legal category. Cross-perspective relation is comparison, not reuse. This is consistent with `PerspectivalHarmCategory` being inherently perspective-based and with the 12-02 determination rule, but it is a real semantic commitment: *assess within a perspective, compare across perspectives.*
+2. **No universal harm root.** Seven catalogs have seven sets of top concepts. "All harms" becomes a union query, not a walk up `broader`. `hovoc:HarmCategory` — currently the v1 root — has nowhere to live under A except as one catalog's root.
+3. **The cross-discipline narrative loses its node.** "Five traditions name the same gap" is computable from a `closeMatch` component, but a component cannot carry prose. That cost falls on the *attribute* vocabulary, where H1 was born — not on the harm catalog.
+
+## Two amendments A requires
+
+A does not contradict the settled record wholesale, but two sentences must be narrowed or they will contradict it:
+
+- **2026-11-28**, draft model line 231: *"Several perspectives may use one category."* Under A this becomes false. The rule to keep is the one that actually decided something — single stored membership — not its many-to-many consequence.
+- **2026-12-02**: *"alongside shared core concepts."* Under A that clause is superseded. The two substantive halves of that decision survive untouched: hierarchies may be perspective-unique, and perspectives hold categories others omit. So it is a partial supersession, and it should be logged as one.
+
+## Two fixes worth making while the naming is open
+
+- **Rename the schemes to `…HarmCatalog`.** `LegalPerspectiveVocab` says the scheme holds the perspective's *whole* vocabulary. It doesn't — line 207 scopes it to `PerspectivalHarmCategory` only. The attribute terms from the crosswalk are a different scheme. `…HarmCatalog` is accurate; `Vocab` is the same vagueness you started with.
+- **One SHACL rule:** `closeMatch` must never hold between two concepts in the same scheme. It is cheap, and it mechanically enforces A — any attempt to share a concept inside a catalog fails validation instead of silently recreating D.
+
+## On "truly rare"
+
+Agree in principle, with one caveat: the evidence is not in. The 31 × 7 matrix that would measure it was never finished, because HD30 blocks it. So "rare" is a reasonable bet, not a finding.
+
+That matters for sequencing, not for the decision. Adopt A now; the cost of reversing to D grows with the number of categories written, and the SHACL rule will surface the first genuine pressure to share. If sharing turns out common, that rule fires and you revisit — with evidence.
+
+## Consequence for the glossary
+
+Under A, the words finally hold:
+
+- **Catalog** = one `skos:ConceptScheme` of one perspective's harm categories; one home, one origin.
+- **Category** = one `PerspectivalHarmCategory`; exactly one catalog.
+- **Hub** = the cross-cutting idea in the *attribute* vocabulary. Not in the harm catalog at all.
+- **Spoke** = retired from the harm catalog; `closeMatch` says what it meant.
+
+One question left, and it is the only structural gap A leaves open: **does the harm domain get a universal root, or does each catalog carry its own top concepts?** Under A, a shared root is the one shared concept that is hard to avoid — so if you want one, it is the deliberate single exception and should be logged as such.
+[Timestamp: 2026/12/07 17:00:17]
+
+**user**: in 3 you introduce the word componant and say it cannot carry prose.  what is the componant you are referring to?
+[Timestamp: 2026/12/07 17:05:08]
+
+**ai**: **"Component" was my loose word for a *connected component* in the graph-theoretic sense** — the term the handoff already uses: "`closeMatch` is not transitive, so convergence must be computed as a connected component, not inferred" ([[Handoff - Hub and Spoke Tradition Vocabulary]], line 29).
+
+Concretely:
+
+- Vertices are the `PerspectivalHarmCategory` concepts across all catalogs.
+- Edges are `skos:closeMatch`, treated as undirected because the property is symmetric.
+- A **connected component** is the maximal set of concepts reachable from one another. It is not a claim that every member matches every other member — that is precisely why it is needed, since transitivity does not hold.
+
+So the object is a *set produced by a traversal*. It has no IRI. That is what I meant by "cannot carry prose": `skos:definition` or `skos:editorialNote` must be attached to an identified resource, and a query result set is not one.
+
+The function survives, though. **Component size measured in distinct schemes is exactly the old "number of spokes"**: it tells you how many perspectives converge on an idea, without asserting equivalence among them.
+
+Two corrections to my own wording, since I just violated the rule I was arguing for:
+
+1. Use **"closeMatch component"** or **"convergence cluster"**, never bare "component". "Component" is already overloaded in this vault — software component, model component, DUL element — and that is the species of slippage we are trying to end.
+2. If you ever *want* the cluster to carry prose, you must mint it as a resource (an `skos:OrderedCollection` with `skos:member`, or a hub concept). Then it is stored, and it inherits a staleness problem — worse than generated `inScheme`, because stale prose is silent whereas a stale membership link fails a SHACL check.
+
+Which is the fork in the road: **computed cluster** (no prose, no drift) or **minted node** (prose, but it is H1 again, wearing a new name).
+[Timestamp: 2026/12/07 17:05:08]
