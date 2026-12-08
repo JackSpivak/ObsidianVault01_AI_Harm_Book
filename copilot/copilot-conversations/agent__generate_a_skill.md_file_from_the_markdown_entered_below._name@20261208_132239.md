@@ -2,12 +2,13 @@
 epoch: 1796761359448
 mode: agent
 backendId: opencode
-sessionId: "ses_da8aec9e7ffeOTYzIqUPT7iqDW"
+sessionId: ses_da8aec9e7ffeOTYzIqUPT7iqDW
 model: '{"baseModelId":"google/gemini-3.5-flash-lite","effort":"minimal"}'
 tags:
   - copilot-conversation
-topic: "provisional-council-of-experts skill generation"
+topic: provisional-council-of-experts skill generation
 usage: '{"usedTokens":22636,"contextWindow":1048576,"updatedAt":1796761689699}'
+lastAccessedAt: 1796771396735
 ---
 
 **user**: generate a skill.md file from the markdown entered below.  name it provisional-council-of-experts and save as a copilot skill

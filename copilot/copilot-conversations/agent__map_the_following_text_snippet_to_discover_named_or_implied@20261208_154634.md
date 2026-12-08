@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Whitey on the Moon harms"
-usage: '{"usedTokens":41516,"contextWindow":200000,"updatedAt":1796770558573}'
+usage: '{"usedTokens":53872,"contextWindow":200000,"updatedAt":1796770820885}'
 ---
 
 **user**: map the following text snippet to discover named or implied harms
@@ -375,4 +375,93 @@ hovoc:UniversalHarmRoot (Root Harm)
 [Timestamp: 2026/12/08 15:58:43]
 
 **ai**: 
+
+## Compliance note (read first)
+
+**I recognise this text.** It is a widely circulated recorded poem and I have seen it before. Under your clause I say so and set aside everything I know about its author, date, recording, performance, reception, and the historical event it refers to — none of that appears below.
+
+**This run is not certifiably isolated.** Earlier in this same session I produced a mapping of this exact text, and a vault search returned fragments of another run on it. I cannot unsee either. So I cannot claim independent derivation; what I can do is rebuild the table from the pasted words alone and show the warrant for every row, so you can audit the reasoning even if you discount the independence.
+
+**Mitigation actually applied:** I segmented the snippet into its clauses, then tested each clause against each of the 20 leaf definitions, using only the definition's own words as the test. Every warrant below is a phrase from your pasted taxonomy; every source is a phrase from your pasted snippet. No category is coined.
+
+**One unavoidable prior:** reading English requires knowing what *rat*, *bit*, *rent*, *taxes* mean. That lexicon is not in the taxonomy. What I have excluded is harm doctrine — no external harm theory, no borrowed category, no outside fact.
+
+**Note on the snippet:** the pasted text has no line breaks. When I quote it I insert spaces, and nothing else.
+
+**One structural point before the results:** only the 20 leaf classes carry descriptions. The 8 intermediate nodes (`SomaticAndAnatomicalPathology`, `CausalEpistemicError`, `OntologicalReification`, `AffectivePathology`, `VolitionalAndControlDistortion`, `SpiritualMaterialismAndArmoring`, `HumanPotentialFrustration`, `InstitutionalIncentiveFailure`) and the root have none, so they cannot be tested; a hit on a child does not constitute a hit on an undescribed parent.
+
+---
+
+## A. Harms with a source in the text
+
+| Harm class | Definition warrant | Source in text | Status |
+|---|---|---|---|
+| **hovoc:EnvironmentalDestitution** | "Lack of economic constancy (heng chan)" | "Taxes taking my whole damn check"; "Ten years from now I'll be payin' still"; "The price of food is going up"; "The man just upped my rent last night"; "I was already giving him fifty a week"; "How come I ain't got no money here?" | **First limb stated.** The definition's second limb, "starving moral sprouts (duan)", has no counterpart — the text states no moral consequence. |
+| **hovoc:AcuteMechanicalTrauma** | "tissue laceration" | "A rat done bit my sister Nell" | **Limb only.** "Bone fracture" is absent, and "direct external force" is supplied only if teeth count as force. Requires the definition's "and" to be read as listing effects rather than as a conjunction. |
+| **hovoc:AnatomicalLesionAndNerveDisruption** | "organic tissue integrity" / "structural damage" | "A rat done bit my sister Nell"; "Her face and arms began to swell" | **Limb only.** "Severance of nerves" and "vessels" are not stated. Same "and" problem. |
+| **hovoc:BreachOfPublicFaith** | "bond of human fellowship" | "Taxes taking my whole damn check"; "Was all that money I made last year / For whitey on the moon?"; "I think I'll send these doctor bills / Airmail special / To whitey on the moon" | **Implied.** Premise required: that tax extracted creates an obligation owed to the taxed. "Public trust" and "oaths" are not stated; only the generic fellowship limb is touched. |
+
+That is the whole positive yield: **one stated limb, two partial somatic limbs, one implication.** I flag plainly that under a strict test my earlier answer's other rows (HumoralDyscrasia, IndifferentAnxiety, CausalMisapprehension, SubstantialistReification, ConceptualEntrapment, EudaimonicFrustration, PoliticalExclusion, SomaticCoercion) do not survive — they required premises the text does not supply. Treat the difference as evidence that the strict rule bites, not as a correction you can rely on, since the same session produced both.
+
+---
+
+## B. Full ledger: every clause, the classes tested, and the failed term
+
+| Span (verbatim) | Classes tested | Outcome |
+|---|---|---|
+| "A rat done bit my sister Nell" | AcuteMechanicalTrauma; AnatomicalLesionAndNerveDisruption | Limb each (above) |
+| "Her face and arms began to swell" | **HumoralDyscrasia**; AnatomicalLesionAndNerveDisruption | Fails "metabolic imbalance of cardinal body fluids" — the text states swelling and names no fluid, no metabolism, no humour. AnatomicalLesion: limb. |
+| "I can't pay no doctor bills" | **EnvironmentalDestitution**; **EudaimonicFrustration** | Destitution limb. Fails "rational activity (energeia)" — no activity is described. |
+| "Ten years from now I'll be payin' still" | EnvironmentalDestitution; **SubstantialistReification** | Destitution limb. Fails "treating interdependent processes as permanent entities" — the text states a continuing payment, not a stance about entities. |
+| "The man just upped my rent last night" | EnvironmentalDestitution; **AdministrativeCorruption**; **IncentiveMisalignmentArchitecture** | Destitution limb. Fails "officials" and "administrative methods (shu)" — no office is named. Fails "State laws (fa)" — no law is named. |
+| "No hot water, no toilets, no lights" | all 20 leaf classes | **No definition contains a term for water, sanitation, light, or shelter.** Nearest is "economic constancy", which concerns income over time, not provision of services. |
+| "I wonder why he's upping me? / Cause whitey's on the moon?" | **CausalMisapprehension**; **PerceptualDistortion** | Fails "invalid inference" — the text poses the link as a question and never asserts it invalid. Fails "sensory error" — no sense perception is described. |
+| "I was already giving him fifty a week" | EnvironmentalDestitution; AdministrativeCorruption | Destitution limb. Corruption fails on "officials". |
+| "Taxes taking my whole damn check" | BreachOfPublicFaith; IncentiveMisalignmentArchitecture | Public faith: implied. Fails "State laws (fa)". |
+| "Junkies making me a nervous wreck" | **IndifferentAnxiety**; **PsychosomaticTemperamentalImbalance**; **PathologicalRage** | Fails "falsely valuing external fortune" — the text names the cause as other people. Fails "bodily humors". Fails "affective storms overwhelming rational sovereignty" — "nervous wreck" is not a storm, and no sovereignty is described as overwhelmed. |
+| "The price of food is going up" | EnvironmentalDestitution | Limb. |
+| "Was all that money I made last year / For whitey on the moon?" | BreachOfPublicFaith; CausalMisapprehension | Public faith: implied. Causal: interrogative only. |
+| "How come I ain't got no money here?" | EnvironmentalDestitution | Limb. |
+| "I just 'bout had my fill / Of whitey on the moon" | **ConceptualEntrapment**; PathologicalRage | Fails "mental bondage in reified conceptual constructs" — the text states satiety ("had my fill"), which is the opposite direction. Rage fails as above. |
+| "I think I'll send these doctor bills / Airmail special / To whitey on the moon" | BreachOfPublicFaith; **ProhairesisCategoryError** | Public faith: implied (the demand presupposes an unmet obligation). Fails "internal moral choice" — the addressee is external to the speaker. |
+| Refrain, "whitey's on the moon" (repeated) | SubstantialistReification; ConceptualEntrapment | Fails both: neither "permanent entit[y]" nor "bondage" is stated of it. |
+
+---
+
+## C. Classes no clause of the text approaches
+
+| Harm class | Term in the definition that the text never supplies |
+|---|---|
+| hovoc:PerceptualDistortion | "Sensory error" |
+| hovoc:SacredCooptation | "spiritual teachings or psychological growth" |
+| hovoc:DefensiveAggression | "spiritual concepts" |
+| hovoc:SomaticCoercionUnderFreedom | "Actual physical imprisonment"; also "moral sovereignty" |
+| hovoc:PoliticalExclusion | "citizens"; "cooperative self-governance" — taxation is stated, exclusion from governing is not |
+| hovoc:EudaimonicFrustration | "rational activity (energeia)" |
+| hovoc:ProhairesisCategoryError | "internal moral choice" — the speaker locates cause wholly outside himself, the inverse of the definition's error |
+| hovoc:IncentiveMisalignmentArchitecture | "State laws (fa)" |
+| hovoc:AdministrativeCorruption | "Officials" |
+| hovoc:SubstantialistReification | "permanent entities" |
+| hovoc:ConceptualEntrapment | "bondage" |
+| hovoc:PathologicalRage | "affective storms"; "rational sovereignty" |
+| hovoc:IndifferentAnxiety | "falsely valuing external fortune" |
+| hovoc:PsychosomaticTemperamentalImbalance | "bodily humors" |
+| hovoc:HumoralDyscrasia | "cardinal body fluids"; "metabolic" |
+| hovoc:CausalMisapprehension | "invalid" |
+
+---
+
+## D. What the failed tests reveal about the taxonomy
+
+1. **Conjunctive ambiguity.** Four definitions join their conditions with "and" without saying whether both are required: "tissue laceration **and** bone fracture"; "severance of nerves, vessels, **and** organic tissue integrity"; "actual physical imprisonment **and** bodily vulnerability… while maintaining moral sovereignty"; "Lack of economic constancy **starving** moral sprouts". Read conjunctively, this text instantiates *nothing*. Read as lists of typical effects, it instantiates four limbs. The taxonomy does not decide, so the result depends on a reading choice rather than on the definition.
+
+2. **Vocabulary absence.** No definition contains a term for water, sanitation, shelter, rent, wages, prices, bills, debt, or drugs. The text's most concrete spans are therefore untestable by construction.
+
+3. **Where the residue is largest, the definitions are most abstract.** The text's organising terms — "whitey", "the man" — can only be reached through "bond of human fellowship", the taxonomy's least specific phrase. Every other candidate class requires an institutional or psychological particular (office, statute, oath, humour, *energeia*) that the text never mentions.
+
+4. **Net yield:** one stated definition limb, two partial limbs, one implication, across 20 leaf classes and 15 clauses. The taxonomy's coverage of this text is near zero, and the mapping localises why: not because the text is empty of harm description, but because the descriptions require terms the taxonomy reserves for other objects.
+
+---
+
+If you want this held to the standard you set, the run needs the isolation barrier, not just the clause: a session with no vault mounted, the taxonomy pasted, and no earlier turns. Say the word and I'll draft the exact prompt for that run.
 [Timestamp: 2026/12/08 15:58:43]
