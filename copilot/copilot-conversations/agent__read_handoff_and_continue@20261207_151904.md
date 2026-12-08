@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":128387,"contextWindow":200000,"updatedAt":1796695821990}'
+usage: '{"usedTokens":133570,"contextWindow":200000,"updatedAt":1796696301533}'
 ---
 
 **user**: read handoff and continue
@@ -1521,5 +1521,87 @@ Three things I deliberately did **not** touch:
 **user**: #2.   please show a branch of  2 perspectives (if that is the holder of the properties that concern us) that shows the problem for 3 different examples that don't use non-english names
 [Timestamp: 2026/12/07 19:17:05]
 
-**ai**: 
+**ai**: Three branches, English terms only. Each shows the same property held by two perspectives, and why `skos:altLabel` cannot carry the second term.
+
+## 1. `ho:congruence` — the term is narrower
+
+```
+ho:congruence                      property   (owl:ObjectProperty, on PerspectiveType)
+└── hov:congruence                 hub        (skos:Concept, the plain-English name)
+    ├── law:congruence             Legal Theory & Jurisprudence
+    │     source  Fuller, The Morality of Law (1964)
+    │     scope   rule systems and the officials who run them
+    │     grade   closeMatch
+    └── pol:doublespeak            Political Theory & Rhetoric
+          source  Orwell, "Politics and the English Language" (1946)
+          scope   deliberate concealment only; excludes indifference and misreading
+          grade   narrowMatch
+```
+
+As an altLabel: `hov:congruence skos:altLabel "doublespeak"@en`. That asserts one concept with two names.
+
+What is lost:
+
+- **Direction.** `narrowMatch` says the term covers less than the hub. `altLabel` has no direction — it can only say "same".
+- **Scope.** You can put a `scopeNote` on the hub, but it would then apply to *all* its names. You cannot say "this name is narrower" without narrowing the concept itself.
+- **The exclusion.** Indifference, misreading and inaccessibility are exactly what distinguishes Fuller's congruence from Orwell's doublespeak. As a synonym, they become unstateable.
+
+## 2. `ho:omission` — the terms are different kinds of thing
+
+```
+ho:omission
+└── hov:omission                      hub
+    ├── law:failureToWarn             Legal Theory & Jurisprudence
+    │     source  duty doctrine; Restatement (Second) of Torts §388
+    │     scope   a duty owed to a party who could have been warned
+    │     grade   narrowMatch
+    └── cog:inattentionalBlindness    Cognitive Science & Theory of Mind
+          source  Neisser & Becklen (1975); Simons & Chabris (1999)
+          scope   an empirical limit of attention; no duty, no agent failure
+          grade   relatedMatch
+```
+
+One is a **normative duty** — someone owed something and did not get it. The other is an **empirical limit** — the world was visible and was not seen. Both are omissions; neither is another name for the other.
+
+As altLabels, a legal obligation and a perceptual finding become interchangeable. Nothing in `skos:altLabel` can say "related, not equivalent", so the grade disappears and with it the only record that one is a claim about what is owed and the other a claim about what is possible.
+
+## 3. `ho:accountabilityLocus` — the terms point opposite ways
+
+```
+ho:accountabilityLocus
+└── hov:accountabilityLocus          hub
+    ├── law:piercingTheVeil          Corporate & Commercial Law
+    │     source  doctrine; Salomon v Salomon (1897) to Prest v Petrodel (2013)
+    │     scope   a remedy: removes a shield, restores a named bearer
+    │     grade   relatedMatch
+    └── pa:problemOfManyHands        Public Administration Ethics
+          source  Thompson, "Moral Responsibility of Public Officials" (1980)
+          scope   a diagnosis: accountability disperses until no bearer remains
+          grade   narrowMatch (the "Nobody" value of the locus)
+```
+
+Veil-piercing names the **fix**. Many-hands names the **failure**. They sit at the same property and describe movement in opposite directions.
+
+As altLabels they become two names for one thing — which is the precise inversion of the truth. And note the second consequence: the value "Nobody" in `{named agent · role · institution · Nobody}` exists only because many-hands named it. Flatten the term to a label and the value loses its provenance.
+
+## What each grade carries that a label cannot
+
+| Need | Device |
+|---|---|
+| another name for the same concept | `skos:altLabel` |
+| a name that is **narrower** | `narrowMatch` to an identified term |
+| a name that is **broader** | `broadMatch` |
+| a name for a **different kind** of thing | `relatedMatch` |
+| **where the name comes from** | `dcterms:source` on the identified term |
+| **what the name excludes** | `skos:scopeNote` on the identified term |
+
+All three examples fail for one reason: **`altLabel` carries a string, and none of these terms is only a string.** Each is a claim — with a source, a boundary, and a direction.
+
+## One dependency this display exposes
+
+In examples 1 and 2 the second holder is a **discipline**, and in 3 it is one too. Whether disciplines are `PerspectiveType`s is open — S21 was deferred on 2026-11-26. So item 2 has a hidden prerequisite:
+
+> The holder of a crossed term must be a `PerspectiveType`, or the discipline vocabulary needs a different owner relation.
+
+If disciplines stay outside the model, then `pol:doublespeak` has no holder to point at, and the identified-term route in item 2 fails at its first step — not for lack of need, but for lack of a bearer.
 [Timestamp: 2026/12/07 19:17:05]
