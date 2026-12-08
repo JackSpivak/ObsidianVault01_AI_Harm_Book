@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":81896,"contextWindow":200000,"updatedAt":1796690041873}'
+usage: '{"usedTokens":90062,"contextWindow":200000,"updatedAt":1796690768358}'
 ---
 
 **user**: read handoff and continue
@@ -559,3 +559,116 @@ The 15 properties live **on each category, in the catalog** — branch and leaf 
 
 One check before I write anything: was there something you wanted the "vocab" object to *do* that neither the catalog nor a SHACL completeness report does? If yes, name the query, and we will find the right place for it rather than naming a container and hoping.
 [Timestamp: 2026/12/07 17:33:24]
+
+**user**: ok.  so the 15 properties can live on each category (which themselves are skos:Concepts) because all of these are annotation properties?
+if so, why did we originally say we needed hub and spoke for the vocabularies to be discipline specific?
+[Timestamp: 2026/12/07 17:39:31]
+
+**ai**: 
+
+## Yes — with one correction
+
+They can live on each category because they are annotation properties: no domain, no range, no entailment, attachable to any IRI. `skos:definition`, `prefLabel`, `scopeNote`, `example`, `historyNote`, `editorialNote`, `note` are all declared `owl:AnnotationProperty`. SHACL reads the graph regardless, so your 150–250 word rules still validate.
+
+But the set is not homogeneous:
+
+| Kind | Examples | Behaviour |
+|---|---|---|
+| **Annotation** | `prefLabel`, `definition`, `scopeNote`, `example`, `historyNote`, `editorialNote` | literal values; no identity; no reasoning |
+| **Resource link** | `dcterms:source`, `prov:wasDerivedFrom` | point at *documents*, not at description nodes |
+| **Structural** | `skos:broader`, `skos:inScheme`, `usesHarmCategory` | object properties; these carry the logic |
+
+That third row matters: it is what makes A work, and it is not annotation.
+
+## Why hub and spoke was originally needed
+
+**Because the schema is single and the terminology is plural.**
+
+The units were never harm categories. Read the crosswalk: a hub "documents one ontology property (or class)" — `ho:congruence`, `ho:omission`, `ho:developmentalAltitude`. Those are `owl:ObjectProperty`s in one namespace. You cannot have `law:congruence` and `phil:zhengming` as separate OWL properties: the reasoner, the SHACL profiles and every query fragment. The slot must be one.
+
+But you also must not let Fuller's *congruence* become the official name, because Kant's *operative maxim* is not a synonym for it. So: **one slot, many names.** The hub holds the plain-English name for the slot; each spoke holds one discipline's term, source, example and graded distance from it. Specificity (the spoke keeps its own words) plus comparability (the hub gives the row) without merging the two.
+
+## Why it never applied to harm categories
+
+A `PerspectivalHarmCategory` is not a schema slot. It has no reasoning role, so nothing forces two perspectives to share one. Legal negligence and classical negligence can be two concepts with two full annotation sets and zero collision.
+
+So the two functions the pattern delivered are delivered another way:
+
+| | Hub and spoke | A |
+|---|---|---|
+| Specificity | the spoke keeps its own term | the category lives in its own catalog |
+| Comparability | the hub is the shared row | `closeMatch` is the direct edge |
+| Cost | a third node to maintain | one edge |
+
+Hub-and-spoke is specificity plus comparability **through a third node**. A is specificity plus comparability **through an edge**. The third node was only necessary because the thing compared could not be duplicated.
+
+## The historical accident
+
+It got attached to harm categories on 2026-11-28, and the sentence names its own precondition: a category "seen differently by two councils needs a shared concept with per-perspective notes, or a hub with spokes." That problem presupposes **one node serving two perspectives**. Under A that node never exists.
+
+So the pattern was imported to solve multi-membership — a problem that only arises if you adopt D. Choose A and the imported remedy is unnecessary. That is the whole confusion in one sentence.
+
+## What it genuinely gave that annotations do not
+
+Two things, and they are worth naming because they will come back:
+
+1. **A convergence count.** "Five perspectives see this" was spokes-per-hub. Under A it is the size of a `closeMatch` component in distinct catalogs — same number, but only if the links are actually written. Hand-curated, closed-world, and HD30 blocks it. Until then the count is unanswerable.
+2. **One stable IRI per idea.** For external cross-references — an AIAAIC code, another ontology, a published table — you want a durable target. Under A there is none; the cluster is computed and unaddressable.
+
+If that second need ever becomes real, the honest form is a small **mapping-only scheme**: `skos:Concept`s that exist to be pointed at, never used in an assessment and never a member of a harm catalog. That is H1 surviving in its proper place — the attribute workstream — and it costs A nothing, because it sits outside every catalog.
+
+So the short answer to your question: we needed it for *attributes*, and we carried it over to *categories* by mistake, then spent three sessions arguing with the result.
+[Timestamp: 2026/12/07 17:39:31]
+
+**user**: we needed it for attributes, and we carried it over to categories by mistake...
+which attributes are you referring to?
+I believe at one point we were trying to develop attribute classification that might be different accross perspectives.
+[Timestamp: 2026/12/07 17:45:27]
+
+**ai**: 
+
+## Which attributes
+
+The ones in the PerspectiveStructure tree — `ho:` properties, not harm categories:
+
+- **Hubs already drafted:** `congruence` (stated vs operative), `omission`, `developmentalAltitude`.
+- **Leading tier (★):** `accountabilityLocus` {named agent · role · institution · Nobody}, `moralCircle`, `unitOfMeasure`, `intentWeighting`, `normativeForm` {deontic · consequentialist · aretaic · relational · contractualist}, `effectOnHolder`, `standingOfSubjects`, `performativity`, `causalModel`, `objectOfAttention`, `method` + `instrumentResponse`.
+- **Discipline-specific additions:** `precedentialWeight`, `standardOfProof`, `causationTest`, `jurisdiction`, `limitationPeriod` ([[PerspectiveStructure (revised)]], line 159).
+
+## Three things all got called "attribute"
+
+| | What it is | Example | Per-perspective? |
+|---|---|---|---|
+| **A. The slot** | one `ho:` property, one namespace, one schema | `ho:congruence` | No — must be single, or reasoning and queries fragment |
+| **B. The name for the slot** | each discipline's own term, source, scope | Fuller's congruence · Kant's operative maxim · Confucius's *zhengming* · Arendt's *sprachregelung* · Feynman's cargo-cult science | Yes — five names, one slot |
+| **C. The scale on the slot** | the value vocabulary the slot ranges over | deontic/consequentialist/… ; agent/role/institution/Nobody; the Integral altitude bands | **This is the live question** |
+
+Hub-and-spoke was built for **B**. That is precisely what the crosswalk does: keep each discipline's term in its own scheme, put the shared idea in the hub, record the graded distance. Specificity plus comparability, without letting one discipline's word win.
+
+## Your recollection is right, and it points at C
+
+"Attribute classification that might be different across perspectives" has two versions in the record, and they have different statuses.
+
+**The settled one.** `standardOfProof` is law-only. The resolution, already stated in the crosswalk: "Attributes that a discipline adds (e.g. `standardOfProof`) still live in `ho:`; the discipline's profile selects and requires them." So the *schema* stays single; the *profile* varies. No per-perspective property is ever minted. That is H3 territory — no new hub needed.
+
+**The open one.** A tradition bringing its own *classification of an attribute's values*. HO-II.d.3 records exactly this and leaves it unresolved: *"`int:altitude` and the Integral bands — spoke or scheme, unresolved."* Wilber's altitude scale is one author's classification of developmental altitude. It is not a name for the slot, and it is not a shared value set. Under the current vocabulary it has nowhere clean to sit.
+
+That is the question you remember, and it is still open. It is also **not about harm categories** — which is why carrying the pattern across produced three sessions of circular argument.
+
+## What this exposes: three different keys for a scheme
+
+| Scheme keyed to | Holds | Example |
+|---|---|---|
+| **perspective** | that perspective's harm categories | `LegalHarmCatalog` — this is **A** |
+| **attribute** | the values one slot can take | `CausalModelScheme`, `NormativeFormValueScheme` |
+| **nothing** (a cross-cutting idea) | the shared idea itself | `hov:hubs` — this was **H1** |
+
+"Hub" was used for the first and third, and for the second too. On 2026-11-28 you asked whether "there would be a hub `skos:ConceptScheme` (possibly named `CausalModelScheme`) that included spokes of individual causal models for each perspective" — that is a scheme keyed to an **attribute**, not to a perspective, called a hub.
+
+Three keys, one word. That is the entire slippage, and it explains why every attempt to fix "hub" locally failed: each fix was correct for one key and wrong for the other two.
+
+So, narrowly: **hub-and-spoke belongs to B (and possibly C). The harm catalog belongs to A. They never shared a problem.**
+
+The open item worth isolating: can a perspective author its own value classification (the Integral case), and if so, is it a scheme keyed to the attribute, or a scheme inside that perspective's own vocabulary? That is a real decision, and it is separate from everything we have settled about catalogs.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (revised).md","glob (search)"]} -->
+[Timestamp: 2026/12/07 17:45:27]
