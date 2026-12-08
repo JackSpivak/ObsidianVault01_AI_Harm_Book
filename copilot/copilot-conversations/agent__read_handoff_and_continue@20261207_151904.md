@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":120721,"contextWindow":200000,"updatedAt":1796694840516}'
+usage: '{"usedTokens":128387,"contextWindow":200000,"updatedAt":1796695821990}'
 ---
 
 **user**: read handoff and continue
@@ -1453,3 +1453,73 @@ Say the word and I will file this as a terminology note under `03_Perspectives_a
 
 **What turns on it.** HD30 blocks every `usesHarmCategory` link, every `skos:inScheme` generation, the broader-tree review and the v1 re-homing. Skipping it means the seven catalogs encode guesses as if they were findings.
 [Timestamp: 2026/12/07 18:52:53]
+
+**user**: I think we can go officially confirm #1 adopt A
+
+you said it changes  2,3,4.  please restate 2,3,4
+[Timestamp: 2026/12/07 19:08:50]
+
+**ai**: A is logged. Here is what it does to 2, 3 and 4 — these are now restatements under A, not repeats.
+
+## 2. `skos:altLabel` or an identified term for crossed property names
+
+**What A changes.** The question becomes **property-only**. A removes every category-level need for a name to be identified: names are local, sharing is an edge, and `exactMatch` already forms the equivalence class without a node. So the only crossed names left are the `ho:` properties, whose equivalence is forced.
+
+**The question now.** Does a tradition's term for a property become a bare `skos:altLabel` on the hub, or an identified `skos:Concept` in a discipline vocabulary, mapped at a grade?
+
+**New constraint.** If identified, the terms live in a **non-catalog** scheme. The invariant forbids two perspectives' *categories* in one scheme; a scheme of property terms is a different member class and is permitted. So a perspective owns its catalog, and may additionally own discipline vocabulary schemes. "Catalog" is a role, not a synonym for "scheme".
+
+**Examples.**
+
+1. **`phil:zhengming`.** Needs source (*Analects* 13.3), scope difference (a name as a promise about function), grade (`closeMatch`). As an altLabel all three vanish.
+2. **`pol:sprachregelung`.** `narrowMatch` — narrower than congruence. `skos:altLabel` asserts synonymy, so this is not merely thin, it is false.
+
+**Stakes under A.** Low. Getting this wrong corrupts the mapping layer, not a catalog.
+
+## 3. Per-perspective value classification
+
+**What A changes.** The invariant governs **catalogs only**. A value scheme is keyed to a property, not a perspective, so it sits outside the invariant. But A forces a distinction that was previously invisible: a perspective may own **two kinds of scheme** — its catalog (categories) and one or more value schemes (values). `hasVocabulary` must reach both; "Catalog" names only the first.
+
+**The question now.** May a perspective author its own value classification for a property, and if so, is that scheme keyed to the property, or owned by the perspective as a second scheme alongside its catalog?
+
+**New constraint.** Without that distinction, a perspective's own scale would be dropped into its catalog, and the invariant would be broken by an object that is not a category.
+
+**Examples.**
+
+1. **`int:altitude`.** Wilber's bands. Under A this is a clean case: a value scheme owned by the Integral perspective, linked from the shared `developmentalAltitude` values by value-level `closeMatch`. Not a catalog; not a universal scale.
+2. **`accountabilityLocus` — the value "Nobody".** Critical theory's contribution, sitting inside an otherwise shared value set. Under A you record its authorship as provenance on the value, and need no separate scheme. That is the cheap path, and it shows the gradient: provenance for one value, a whole scheme only when the classification itself is one tradition's.
+
+## 4. `hov:` versus `hovoc:`
+
+**What A changes.** The layer now has exactly **four** object kinds — catalog, category, hub, value scheme/value. The question is no longer "one prefix or two" but **"one prefix per kind, or one prefix plus per-kind naming conventions?"**
+
+A also settles one thing outright: `hovoc:` no longer has to cover "a concept that names a property", because that is a hub. Its scope is exactly catalogs and categories. So giving hubs `hov:` becomes a readability choice, not a semantic rescue.
+
+**New requirement.** Value schemes and values must be distinguishable from catalogs and categories — they share a namespace and obey a *different* invariant.
+
+**Examples.**
+
+1. `hovoc:LegalHarmCatalog` and `hovoc:SanctionValue` — same prefix, different kind, distinguished by suffix and by `a skos:ConceptScheme` versus `a skos:Concept`.
+2. `hov:congruence` — obviously not a catalog, and under A it can no longer be mistaken for one.
+
+---
+
+## What changed in the record
+
+One row added to [[Decisions_Log]] (2026-12-07), newest first. It records: one home per category; no shared categories; the container invariant; `V1HarmCatalog`, `HarmCategory` and `MergedHarmCatalog` leave the vocabulary layer; the narrow of draft-model line 231; the partial supersession of the 12-02 clause; `broader` and `closeMatch` never inside a catalog; `<Perspective>HarmCatalog` naming; no universal root.
+
+Status: **Settled (design); migration blocked by HD30.**
+
+Three things I deliberately did **not** touch:
+
+- **The 12-02 row.** Vault convention is that history is not edited; the new row names the clause it supersedes instead.
+- **The draft model, line 231.** It still reads "several perspectives may use one category". Narrowing it is a content edit, and HD30 bars those until definitions are vetted. The log now governs.
+- **The handoff.** Its Status line still says "No decision was logged on 2026-12-07", which is now false. Want me to update that line and add the row reference?
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/07 19:08:50]
+
+**user**: #2.   please show a branch of  2 perspectives (if that is the holder of the properties that concern us) that shows the problem for 3 different examples that don't use non-english names
+[Timestamp: 2026/12/07 19:17:05]
+
+**ai**: 
+[Timestamp: 2026/12/07 19:17:05]
