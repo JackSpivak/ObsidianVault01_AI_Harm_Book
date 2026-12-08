@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":45244,"contextWindow":200000,"updatedAt":1796698015490}'
+usage: '{"usedTokens":51724,"contextWindow":200000,"updatedAt":1796698605956}'
 ---
 
 **user**: read handoff and continue
@@ -1913,3 +1913,104 @@ So the three answers: **no, a term is not a property** — it is a `skos:Concept
 
 Still no file change and no ledger row. The open dependency is now explicit: does `Discipline` become an owner class, which is a model addition rather than a naming choice?
 [Timestamp: 2026/12/07 19:45:37]
+
+**user**: so law:failureToWarn seems to be a skos:narrower of law:failureOfDuty that could be skos:narrower of law:omission
+law:omission (if it existed) could be skos:narrowMatch of hov:omission
+
+is narrowMatch semanitcally similar to closeMatch to a narrower concept?
+[Timestamp: 2026/12/07 19:55:09]
+
+**ai**: 
+
+# Short answer: no — they are duals, not synonyms
+
+They are the two closest things SKOS has to each other, and they fail in opposite directions.
+
+| | `A narrowMatch B` | `A closeMatch C`, where `C skos:narrower B` |
+|---|---|---|
+| What is compared | A to **the whole** of B | A to **one branch** of B |
+| Direction | asserted: A is the more specific | none — `closeMatch` is symmetric |
+| Does it claim "A is less than B" | **yes** | **no** |
+| Where narrowness comes from | the relation | B's own hierarchy, which is not about A at all |
+| Transitive | no | no |
+| Needs B to have branches | no | yes, by construction |
+
+One carries **direction without structure**. The other carries **structure without direction**. Neither carries both.
+
+## Why they are not interderivable
+
+Take your two statements:
+
+- **P:** `law:omission narrowMatch hov:omission`
+- **Q:** `law:omission closeMatch hov:blindSpot`, where `hov:blindSpot skos:narrower hov:omission`
+
+**P does not imply Q.** The hub may have no branches at all, in which case Q cannot be written. Narrowness is a claim about two words; it needs nobody's hierarchy.
+
+**Q does not imply P.** `closeMatch` is symmetric and says "interchangeable in some applications". A discipline concept can be *broader* than the branch and still close to it. Then Q is true and P is false. Substituting one for the other would silently reverse the direction.
+
+So the answer to your question is: **semantically adjacent, logically independent.** They coincide only when the hub has exactly one branch, which is the case where neither is worth writing.
+
+## What your chain gets right
+
+The shape is correct, and it is already the vault's pattern:
+
+> "each discipline term maps to the branch it fits, not to the hub directly" — [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]], line 41
+
+That note does exactly what you describe, on the law side:
+
+```
+hov:omission
+└── hov:blindSpot                      skos:narrower
+    ├── hov:negligentBlindSpot         skos:narrower
+    └── hov:suppressedBlindSpot        skos:narrower
+
+law:negligence        ── relatedMatch ──▶  hov:negligentBlindSpot
+law:willfulBlindness  ── narrowMatch  ──▶  hov:suppressedBlindSpot
+```
+
+Two law concepts, both about omissions, mapped to **two different branches**. The law hierarchy above them is not walked; each edge attaches where the meaning attaches.
+
+So: yes, a discipline's own taxonomy should exist, and the mapping should attach at whichever of its concepts carries the distinct claim — not at the family head.
+
+## One rule your chain would need
+
+**`narrowMatch` must not be chained onto `skos:broader`.**
+
+```
+law:failureToWarn  skos:broader  law:failureOfDuty  skos:broader  law:omission
+                                                                      │
+                                                             narrowMatch
+                                                                      ▼
+                                                                hov:omission
+```
+
+Nothing may be inferred along that path. Specifically, it does **not** follow that `law:failureToWarn narrowMatch hov:omission`, and it emphatically does not follow that `law:failureToWarn skos:broader hov:omission` — that would put a legal concept inside a hub's hierarchy, which is the category error the whole design exists to prevent.
+
+Children do not inherit their parent's mapping. If a child needs a different comparison, it gets its own edge. SKOS makes `narrowMatch` non-transitive for exactly this reason, and it states that mapping properties are not to be combined with the semantic relations.
+
+## Where I would push back on the middle term
+
+`law:failureToWarn ⊂ law:failureOfDuty ⊂ law:omission` mixes two axes.
+
+- **`omission`** names a kind of **conduct** — nothing done where something was expected.
+- **`failureOfDuty`** names a **breach** — a norm not met.
+- **`failureToWarn`** names a **particular breach**.
+
+A duty is not a narrower omission; it is a different sort of thing that an omission can violate. So `failureOfDuty` is probably not a genus of `failureToWarn` in the way `omission` is. Pick one axis — conduct, or breach — and let the other be a property of the record. This is the taxonomy question HD30 gates, and it is law's to answer, not the ontology's.
+
+## And a grade worth re-checking
+
+Your chain implies `law:omission narrowMatch hov:omission` — i.e. law's word for omission is a *narrower case of* the hub's word for it.
+
+But the crosswalk graded `law:negligence` as **`relatedMatch`**, with the reason: *"a standard for judging conduct, not a property of a lens."* Same objection applies here. The hub's `omission` is *what a lens leaves out of its verdicts*. A legal duty to warn is *what a person failed to disclose to another person*. Those are related, not nested — one is about the frame an assessment uses, the other about a duty a defendant owed.
+
+So `narrowMatch` is probably too strong at the top of the chain, and my earlier display of `law:failureToWarn → hov:omission narrowMatch` was the coarse form. The crosswalk's branch-level, `relatedMatch` habit is the better precedent, and it is the one I would keep.
+
+---
+
+To state the rule cleanly, as a candidate line for the ledger when you want it:
+
+> A mapping edge attaches to the most specific concept whose scope note justifies it. Mapping edges never chain through `skos:broader`, and no discipline concept ever acquires membership in a hub's hierarchy. Where a discipline concept spans several branches, the edge targets the hub concept above them; where it names one branch, the edge targets the branch.
+
+Still no file change, no ledger row.
+[Timestamp: 2026/12/07 19:55:09]
