@@ -1175,3 +1175,9 @@ Nothing here breaks A. What it breaks is my own sloppiness in two places: an exc
 
 Which is the methodological point worth keeping: **a test is only as good as the false negatives you hunt for it.** Asking "what fails?" confirms the test runs. Asking "what fails and should not?" is the only question that improves it.
 [Timestamp: 2026/12/07 18:36:28]
+
+**user**: so.  ok. then have we settled all of the conflicting semantics and open dependencies? If yes, please display the proposed design and naming decisions that we have resolved. use only the specific and expressive language we have just agreed on
+[Timestamp: 2026/12/07 18:47:27]
+
+**ai**: 
+[Timestamp: 2026/12/07 18:47:27]
