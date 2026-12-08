@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":72160,"contextWindow":200000,"updatedAt":1796688322277}'
+usage: '{"usedTokens":78467,"contextWindow":200000,"updatedAt":1796689554265}'
 ---
 
 **user**: read handoff and continue
@@ -395,3 +395,118 @@ Two corrections to my own wording, since I just violated the rule I was arguing 
 
 Which is the fork in the road: **computed cluster** (no prose, no drift) or **minted node** (prose, but it is H1 again, wearing a new name).
 [Timestamp: 2026/12/07 17:05:08]
+
+**user**: i know i want 
+1. all of the 15 skos: prose attributes on each individual PerspectivalHarmCategory in each PerspectivalHarmCategoryCatalog (need better naming)
+2. all of the 15 skos: prose attributes on each individual skos:broader PerspectivalHarmCategory that serves to group its children in each PerspectivalHarmCategoryCatalog (need better naming)
+[Timestamp: 2026/12/07 17:18:22]
+
+**ai**: Both are sound, and the first one settles something the earlier turns left open: **there is no separate kind of node.** "Leaf" and "branch" are positions in a hierarchy, not types. Every category carries the full 15, and `skos:broader` decides its position.
+
+## Naming
+
+| Role | Use | Never use |
+|---|---|---|
+| the scheme | **`LegalHarmCatalog`**, `ClassicalHarmCatalog`, … | `PerspectivalHarmCategoryCatalog`, `LegalPerspectiveVocab` |
+| the class | `PerspectivalHarmCategory` (settled 11-28; leave it) | a new coinage |
+| a category with narrower categories | **branch category** | "hub", "grouping node", "internal node", "parent" |
+| a category with no narrower categories | **leaf category** | "spoke" |
+| either | **category** | "node" |
+
+Why these:
+
+- **`XxxHarmCatalog`.** The model already has `hovoc:V1HarmCatalog`, so this is an existing precedent, not a new convention. And it puts the *perspective* in the container name, where it belongs. "Perspectival" belongs on the categories, not on the catalog — a catalog is not perspectival, it is *the legal one*. Its perspective is recorded by `hasVocabulary`, not by its label.
+- **"branch" and "leaf".** The logged language already says "perspective-specific category **branches**" (2026-12-02). Branch pairs naturally with leaf, and neither is a relational word. "Parent" and "child" are roles in a relationship; using them as types is the same error as using "hub" for a container.
+- **Don't subclass.** A `BranchCategory` class would restate `skos:broader` in the class hierarchy — the same defect as storing `skos:inScheme`, and stale the same way. If you want the distinction queryable, compute it: has `skos:narrower` or doesn't.
+
+## One thing this commits you to
+
+Every branch category needs a real `skos:definition` — the class of harms it covers, why they belong together, and its `skos:scopeNote` exclusions. A definition that merely lists the children is not a definition; it duplicates the hierarchy and goes stale when the children change. This is the discipline SKOS thesauri actually run on, and it is also what makes a branch worth having.
+
+The cost lands on **HD30**, which is already the blocker. You are not vetting 31 definitions; you are vetting 31 plus every branch. That is worth knowing before it is written, not after.
+
+## Worked shape
+
+```
+hovoc:LegalHarmCatalog  a skos:ConceptScheme
+  ├─ hovoc:ContractualHarmCategory     branch category, 15 properties
+  │    └─ hovoc:BadFaithBreachCategory leaf category,   15 properties
+  └─ hovoc:InstitutionalHarmCategory   branch category, 15 properties
+```
+
+`skos:broader` runs downward within the catalog only; `closeMatch` runs outward to other `…HarmCatalog` schemes, never inward.
+
+## Two collisions to clear
+
+- **`hovoc:MergedHarmCatalog`** in the council pipeline notes is a third object: one catalog holding several perspectives' branches. Under A it does not exist as a stored scheme — it is a union query or a published view. Leaving the name in circulation will re-import the H2 ambiguity.
+- **`LegalPerspectiveVocab`** currently scopes to harm categories only (draft model line 207), while the attribute terms live in the crosswalk's `law:` scheme. Renaming to `…HarmCatalog` makes that split visible instead of hiding it inside "Vocab".
+
+Shall I write the naming rule and the worked shape into a short terminology note under `03_Perspectives_and_Catalogs/` — no ledger row, citable from the handoff?
+[Timestamp: 2026/12/07 17:18:22]
+
+**user**: I believe that V1HarmCatalog is causing us enormous semantic harm because it imports a deprecated meaning continuously into our conversation. that entity had harms in it that were generated from multiple perspectives not one.
+
+second, you say a catalog is not perspectival, it is the legal one.  isnt that exactly what makes it perspectival?  i believe we said that there would be a catalog for each of the perspectives. correct?
+i used the word Perspectival in PerspectivalHarmCategoryCatalog as a placeholder.  actually we would have
+LegalHarmCategoryCatalog
+ClassicalPhilosophyHarmCategoryCatalog
+LogicHarmCategoryCatalog
+
+does this clarify?
+[Timestamp: 2026/12/07 17:25:20]
+
+**ai**: Yes, it clarifies — and you are right on the second point. Let me take them in order.
+
+## 1. `V1HarmCatalog` — agreed, and the harm is specific
+
+It is not just a stale name. It is a **container whose very existence asserts a falsehood**: a `skos:ConceptScheme` is, under the rule we are building, the unit "one perspective". This one holds categories of mixed and largely unknown provenance. The 11-28 session already said the partition of those 31 was "assigned from labels and council rosters, not from the reviews. It is not evidence."
+
+So every mention of it silently teaches the reader that a catalog is a bag that may hold any perspective's categories — the H2 assumption, re-imported for free.
+
+Three things follow:
+
+- **It cannot be fixed by renaming.** A wrong container with a better label is still a wrong container. It has to leave the vocabulary layer.
+- **It already has somewhere to go.** The 12-02 decision froze `01_Harm_Ontology_Engine/v0.01.00/` as the v1 archive. `V1HarmCatalog` is a resident of the wrong release. Its presence in v0.03.01 is the leak.
+- **Provenance survives by link, not by container.** Each category that is genuinely re-homed carries `prov:wasDerivedFrom` back to its v1 IRI. The meanings are kept; the scheme is not.
+
+`hovoc:MergedHarmCatalog` in the council pipeline is the same species — a scheme holding several perspectives' branches. One rule kills both:
+
+> **No scheme in the vocabulary layer may contain categories from two perspectives.**
+
+And it is checkable. SHACL: for every member of a scheme, exactly one `PerspectiveType` links it by `usesHarmCategory`, and that `PerspectiveType` links the scheme by `hasVocabulary`. A category with no single owner fails validation.
+
+Note the sequencing: the **invariant** is decidable now. The **dispersal** of those 31 members is not — it needs perspective attribution, which is HD30. So the scheme can be retired before its contents are resolved; the contents wait in the archive, not in the model.
+
+## 2. "A catalog is not perspectival" — I was wrong
+
+That sentence was cosmetic and it did no work. Being the legal one *is* what makes it perspectival. I withdraw it.
+
+The real split is narrower and worth stating once, because it is not redundancy:
+
+- **On the class**, "Perspectival" is a *generic marker*: the meaning of a category is relative to a perspective. No perspective is named.
+- **On the scheme**, the perspective is a *value*: legal, classical, logic. It must be named.
+
+One word family, two different jobs: a marker of kind versus a specific name. That is consistent, and it is why your placeholder was never wrong — it was waiting for its value.
+
+## 3. Your names — better than mine
+
+`…HarmCategoryCatalog` beats `…HarmCatalog` because "harm" and "harm category" are different objects, and the model deals in categories. `HarmCatalog` could read as a catalog of harms.
+
+One adjustment on form, not on wording:
+
+- **IRI local name short, prefLabel full.** `hovoc:ClassicalHarmCatalog` with `skos:prefLabel "Classical Philosophy Harm Category Catalog"@en`. IRIs should be short and stable; labels carry the length. A 40-character local name will be retyped by hand and mistyped.
+
+| Scheme | prefLabel |
+|---|---|
+| `hovoc:ClassicalHarmCatalog` | Classical Philosophy Harm Category Catalog |
+| `hovoc:EthicsHarmCatalog` | Ethics & Moral Philosophy Harm Category Catalog |
+| `hovoc:LegalHarmCatalog` | Legal Theory & Jurisprudence Harm Category Catalog |
+| `hovoc:LogicHarmCatalog` | Epistemology, Logic & Truth Harm Category Catalog |
+| `hovoc:PhysicsHarmCatalog` | Applied Physics & Lateral Engineering Harm Category Catalog |
+| `hovoc:SciFiHarmCatalog` | Speculative Futures & Science Fiction Harm Category Catalog |
+| `hovoc:CognitiveHarmCatalog` | Cognitive Science & Theory of Mind Harm Category Catalog |
+
+And "Catalog" now means something the model already separates cleanly: **Catalog** = harm categories. **Vocabulary** = the attribute terms from the crosswalk. Good split, and it makes `LegalPerspectiveVocab` legible as the wrong name for the wrong scope.
+
+Shall I write the terminology note now — the invariant, the class/scheme naming rule, the branch/leaf rule, and the `V1HarmCatalog` retirement — with no ledger row?
+[Timestamp: 2026/12/07 17:25:20]
