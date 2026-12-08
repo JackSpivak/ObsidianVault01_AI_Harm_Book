@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":105096,"contextWindow":200000,"updatedAt":1796705816439}'
+usage: '{"usedTokens":115496,"contextWindow":200000,"updatedAt":1796706455426}'
 ---
 
 **user**: read handoff and continue
@@ -2839,3 +2839,115 @@ The measuring function is the hub's only non-replaceable justification. Everythi
 
 No file change. If you want, I can lay the two designs side by side with a worked record for `law:congruence` under each, so the difference is visible as data rather than as argument.
 [Timestamp: 2026/12/07 21:55:46]
+
+**user**: why do you say only 11 hub concepts wouldnt there be 1 concept per shared property
+[Timestamp: 2026/12/07 22:04:04]
+
+**ai**: You're right, and it's a clean error on my part: **11 is the discipline count, not the hub count.** I put a number from one slot into another.
+
+## The three cardinalities are independent
+
+| Quantity | Counts | Derived from |
+|---|---|---|
+| Catalogs | 7 | perspectives |
+| Terminology schemes | ~11 | disciplines |
+| **Hub concepts** | **H** | **properties named by two or more traditions** |
+| Discipline concepts | T (terms) | (property, tradition) pairs where that tradition names it |
+
+So H = |{ p : degree(p) ≥ 2 }|, bounded by the schema's property count, which is a different number entirely. `standardOfProof` is law's alone, so it never gets a hub; `congruence` has five, so it always does.
+
+The fact that 11 is *numerically* close to a plausible H is what makes the mistake dangerous — it would have survived review. The derivation was wrong even though the magnitude wasn't absurd.
+
+## Cost, as a formula rather than a figure
+
+Let H = hubs, T = terms, and assume ~7 triples per hub:
+
+| Design | Triples |
+|---|---|
+| Hub scheme | `7H + T` |
+| `namesProperty` | `T + 3` |
+
+The ratio is `(7H + T) / (T + 3)`, so it turns on **average degree, T/H**, not on H alone. At degree 5 the hub is nearly free; at degree 2 it costs around three and a half times the cheap design. My "roughly half" was also off, for the same reason.
+
+Which yields an observation worth keeping: **the hub's cost is amortised by degree.** The properties that most clearly justify a hub — `congruence` with five, `omission` with five — are exactly the ones where the hub is cheapest per edge.
+
+## The limiting case
+
+If no property is named by two or more traditions, **H = 0 and there is no hub scheme at all.** The design collapses into the cheap one: `namesProperty`, one triple per term, done.
+
+That is the honest status of the hub scheme. It is **conditional** — it exists iff H ≥ 1 — whereas the anchor exists unconditionally, because a terminology scheme with no anchor is a thesaurus about nothing. Your question last message was whether the anchor could be cheaper; the answer stands, and this is the reason: the anchor is the constant, the hub is the variable.
+
+## What this does to your decision
+
+The overhead you'd be avoiding is **H neutral definitions**, and H is shaped like the properties, not like the disciplines. So the saving depends on how many properties are genuinely contested — a count nobody has taken yet.
+
+Which means the cheapest next move isn't choosing a design. It's counting: for each schema property, how many traditions name it. That single column decides H, T, the ratio, and whether a hub scheme is worth building at all.
+
+No file change.
+[Timestamp: 2026/12/07 22:04:04]
+
+**user**: how would we discover how many properties are contested
+[Timestamp: 2026/12/07 22:06:33]
+
+**ai**: 
+
+## First, define the quantity or the count is meaningless
+
+You need **two** thresholds per property, not one:
+
+> **H = |{ p : more than one tradition names p, and at least one of those namings differs }|**
+
+- One naming → no hub (nothing to measure).
+- Two or more namings, all identical → no hub (an `exactMatch` class already does the work).
+- Two or more, at least one differing → hub.
+
+Both thresholds matter, and the second one is invisible until definitions are vetted. So a count of *labels* is a **floor**, not the answer: `moralCircle` is named the same everywhere and contested everywhere, because traditions draw the boundary differently.
+
+## The population is much larger than I've been implying
+
+I have been saying "on the order of a dozen". Wrong. The property population is the tree in [[PerspectiveStructure (revised)]], groups 0–12 plus the two profiles — **roughly 85–95 leaves**, some multi-valued (line 51–164). That changes the exercise from a glance to a survey.
+
+## Three passes, increasing cost
+
+| Pass | Scope | Checks | Gives |
+|---|---|---|---|
+| **0 — desk** | existing drafts only | minutes | a lower bound |
+| **1 — ★ tier** | ~23 starred entries × 7 reviews | ~160 row-checks, one sitting | the decision-relevant number |
+| **2 — full** | all ~85 × 7 reviews | ~600 row-checks | exact H and T |
+
+**Pass 0, already done for you.** The crosswalk has three worked hubs — `congruence` (5 spokes), `omission` (8 spokes), `developmentalAltitude` (4 spokes) — and line 23 names `accountability locus` as the third strongest convergence. So **H ≥ 4**, today, with no new work. That is the floor, and it is not zero, which is why the hub scheme can't be dismissed out of hand.
+
+**Pass 1 is the one worth running.** The ★ tier is the population that matters: attributes outside it are thin bookkeeping that few traditions address at all, so they will almost never reach degree 2. Twenty-three properties across seven reviews is one sitting, and it gives H★.
+
+**Pass 2 only if H★ lands near the threshold.**
+
+## What the corpus gives you, and what it doesn't
+
+The reviews are row-indexed by attribute — the crosswalk cites them that way: *"Legal review, `proceduralIntegrity` row"*, *"Ethics review, `normativeForm: deontic` row"*. So for each property you get seven rows, one per council. That yields a matrix:
+
+| property | law | phil | eth | pol | sci | cog | phys | lit | soc | psy | int | degree |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| congruence | ● | ● | ● | ● | ● | | | | | | | 5 |
+| standardOfProof | ● | | | | | | | | | | | 1 |
+| moralCircle | | ● | ● | | | | | | | | ● | 3 |
+
+Two hazards, both already documented:
+
+- **Councils ≠ disciplines.** `pol:sprachregelung` came from the Logic council; `sci:` terms from Physics and Cognitive; `lit:` and `soc:` from Sci-Fi. So a row count measures **perspective coverage**, not discipline degree. You must extract the term from each row and assign its discipline prefix.
+- **The 11-28 finding.** The matrix was found to match reviews to *definitions*, not to the reviews' own words. Some rows may yield no usable term, which means extraction fails and the property's degree is undercounted.
+
+## The output, and the decision it feeds
+
+Pass 1 produces one row per ★ property with a degree and the terms found. Then:
+
+- **H★ ≤ ~12** → author neutral accounts; the hub design is viable, and the properties with the highest degree are also the cheapest per edge.
+- **H★ ≥ ~20** → the editorial cost is 20+ neutral definitions to write and defend, and `namesProperty` is the answer.
+- **In between** → decide per property: hub where degree is high, `namesProperty` where it is 2 and the difference is trivial.
+
+The threshold is your editorial capacity, not a number I can pick.
+
+---
+
+I can run Pass 1 now: pull the ★ list from the structure tree, grep each name across the seven reviews, and hand you the matrix with the terms as they appear, plus the caveats marked per row. It is read-only and produces no file. Want me to?
+<!-- copilot-message {"tools":["glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (revised).md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (revised).md"]} -->
+[Timestamp: 2026/12/07 22:06:33]
