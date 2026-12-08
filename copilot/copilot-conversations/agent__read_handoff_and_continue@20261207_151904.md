@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":115496,"contextWindow":200000,"updatedAt":1796706455426}'
+usage: '{"usedTokens":137903,"contextWindow":200000,"updatedAt":1796706837891}'
 ---
 
 **user**: read handoff and continue
@@ -2951,3 +2951,75 @@ The threshold is your editorial capacity, not a number I can pick.
 I can run Pass 1 now: pull the ★ list from the structure tree, grep each name across the seven reviews, and hand you the matrix with the terms as they appear, plus the caveats marked per row. It is read-only and produces no file. Want me to?
 <!-- copilot-message {"tools":["glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (revised).md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/PerspectiveStructure/PerspectiveStructure (revised).md"]} -->
 [Timestamp: 2026/12/07 22:06:33]
+
+**user**: yes
+[Timestamp: 2026/12/07 22:09:34]
+
+**ai**: Running it. First I need the row inventory per review — the reviews are organised by *proposed attribute*, not by the schema's property names, so a keyword search alone would be misleading.Done — read-only, nothing written. And the pass turned up something that changes the method.
+
+## What the corpus actually is
+
+The reviews are **not** tables of "discipline term for property X". Each is a list of attributes *that council proposed*, in its own vocabulary. The Legal review proposes `recognitionStatus`, `openTexture`, `proceduralIntegrity`; the Logic review proposes `falsifiers`, `immunizingMoves`, `calibration`. Almost none of those are the schema's property names.
+
+So the mapping review-row → schema property is interpretive, one-to-many, and that mapping *is* the work. I built it by hand from the row inventories.
+
+## H★ for the 23 starred properties
+
+`●` = that review proposed a term for the property. Count is **reviews**, not disciplines.
+
+| ★ Property | Cl | Cog | Eth | Leg | Log | Phy | SF | c |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| `foundationalCommitments` | ● | ● | | ● | ● | ● | | **5** |
+| `method` | ● | ● | ● | | ● | ● | | **5** |
+| `congruence` | ● | | | ● | ● | ● | | **4** |
+| `effectOnHolder` | ● | | ● | | | ● | ● | **4** |
+| `omission` | ● | ● | | | | ● | ● | **4** |
+| `divergesFrom/convergesWith` | ● | ● | | | | ● | | 3 |
+| `moralCircle` | | | ● | ● | | | ● | 3 |
+| `whoseVoice` | | ● | ● | ● | | | | 3 |
+| `unitOfMeasure` | | | ● | | | ● | | 2 |
+| `consentToBeSeen` | | | ● | | | | ● | 2 |
+| `costBearer` | | | ● | ● | | | | 2 |
+| `accountabilityLocus` | | | | | ● | | ● | 2 |
+| `canonicalSource` | | | | ● | | | | 1 |
+| `name` | ● | | | | | | | 1 |
+| `objectOfAttention` | ● | | | | | | | 1 |
+| `normativeForm` | | | ● | | | | | 1 |
+| `intentWeighting` | | ● | | | | | | 1 |
+| `standingOfSubjects` | | | ● | | | | | 1 |
+| `performativity` | | | | | ● | | | 1 |
+| `interiority` | | | | | | | | **0** |
+| `collectivity` | | | | | | | | **0** |
+| `statedPurpose` | | | | | | | | **0** |
+| `whoseInterests` | | | | | | | | **0** |
+
+**H★ = 12 candidates; 8 with degree ≥ 3.** Against the threshold I set (≤12 viable, ≥20 not), this lands at the top of the viable band.
+
+## Five things the numbers say
+
+**1. The method reproduces the known result.** `congruence` and `omission` — the two properties the crosswalk already worked up — come out at 4 each, and their mapped rows are exactly the spokes the crosswalk records (`proceduralIntegrity`, `calibration`, `languageRules`, `cargoCult`; `blindSpot`, `suppressors`, `acceptedHarm`, `anomalies`). A sanity check that passed.
+
+**2. Two properties are contested that nobody has noticed.** `foundationalCommitments` and `method` tie for the highest degree, and neither has a drafted hub. Their terms are genuinely different words for one idea:
+
+- `foundationalCommitments`: assumption · priors · principles · invariants · frameDefaults
+- `method`: elenchus · endoxa · reflective equilibrium · methodical doubt · instrumentResponse · active sampling
+
+**3. Four ★ properties have zero coverage — and that is a corpus gap, not agreement.** `interiority` and `collectivity` are the Wilber quadrant axes; no council was ever asked about them. `whoseInterests` and `statedPurpose` appear only inside other rows. Zero here means *unreviewed*, not *uncontested*.
+
+**4. Degree 2 is a filter, not a verdict.** `accountabilityLocus`'s second row is `accountabilityLaundering` — a mechanism acting *on* the locus, not a rival name for it. Same for `moralCircleOverTime`, a variant rather than a contest. Of the four degree-2 candidates, only `unitOfMeasure` (commensurability vs order-of-magnitude) and `costBearer` (cost bearer vs differential burden) look like real naming contests.
+
+**5. `normativeForm` shows why discipline-count and value-count are different numbers.** Ethics proposed it, so degree 1 — but proposed five values for it (deontic, consequentialist, aretaic, relational, contractualist). That is a value-scheme question (item 3), not a hub.
+
+## Caveats that must travel with the table
+
+- **Reviews are not disciplines.** `pol:` terms came from the Logic council, `sci:` from Physics *and* Cognitive, `lit:`/`soc:` from Sci-Fi. Council coverage is a proxy, and in this corpus `pa:` (public administration) has no council at all — which is why `accountabilityLocus` looks weak here despite being one of the crosswalk's three strongest convergences.
+- **Absence is not evidence.** A council that stayed silent may simply have had nothing to add, or been asked the wrong question.
+- **Two slots are bundles.** `divergesFrom/convergesWith` is two relations; `method + instrumentResponse` is two things. Their degrees are inflated by packaging.
+
+## What I'd do next
+
+The count says the hub design is viable at ★ scale — 8 strong candidates, 12 plausible. But the table is **perspective coverage**, and the design needs **discipline degree**. Closing that gap means one term-level pass: for each of the 12, take the rows and write out the actual term each council supplied, then assign a discipline prefix.
+
+That is roughly 46 rows to read, not 600. Want me to do that pass, or stop at this?
+<!-- copilot-message {"tools":["Get-ChildItem \"01_Harm_Ontology_Engine\\v0.03.01\\03_Perspectives_and_Catalogs\\Council_Reviews\\*.md\" | ForEach-Object { \"{0}: {1} lines\" -f $_.Name, (Get-Content $_.FullName | Measure-Object -Line).Lines } (execute)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md","Get-ChildItem \"01_Harm_Ontology_Engine\\v0.03.01\\03_Perspectives_and_Catalogs\\Council_Reviews\\*.md\" | Sort-Object Name | ForEach-Object { $name = $_.Name -replace '^v-0\\.01 ', '' -replace 'Council Review of - PerspectiveStructure 0\\.01\\.md$', '' \"=== $name\" Get-Content $_.FullName -Encoding UTF8 | Where-Object { $_ -match '^\\|\\s*[^|\\-][^|]*\\|' } | ForEach-Object { $cells = $_ -split '\\|' if ($cells.Count -gt 2) { $cells[1].Trim() } } | Where-Object { $_ -ne 'Proposed attribute' -and $_ -ne 'Attribute' -and $_ -ne 'Field' -and $_ -ne '' } | Select-Object -Unique \"\" } (execute)"]} -->
+[Timestamp: 2026/12/07 22:09:34]
