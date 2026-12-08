@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":82562,"contextWindow":200000,"updatedAt":1796702239738}'
+usage: '{"usedTokens":85891,"contextWindow":200000,"updatedAt":1796702859463}'
 ---
 
 **user**: read handoff and continue
@@ -2436,3 +2436,44 @@ Illustrative spokes: `socialScope`, `whoseVoice` and `moralCircle` entries are i
 
 Want this rendered as Mermaid for a note, or is the monospace version clearer for you to read?
 [Timestamp: 2026/12/07 20:55:30]
+
+**user**: so a HubScheme is a collection of member HubConcepts that describe similarity relationships (or none) between how different disciplines define or use shared properties. there would be one HubConcept representing each property shared accross 2 or more disciplines
+[Timestamp: 2026/12/07 21:06:50]
+
+**ai**: Right in outline, four corrections — one of them internal to your own sentence.
+
+## The corrected paragraph
+
+> A **hub scheme** is one scheme holding **hub concepts**, at most one per property that two or more traditions name. Each hub concept carries that property's plain-English account — a sentence, not a term — and is the **target** of graded mapping edges from the discipline concepts that name it. It is owned by no perspective, which is what makes it neutral. It is not a container: it holds no members, and the number of edges into it is computed, never stored.
+
+## Where your version drifts
+
+| You said | Corrected | Why |
+|---|---|---|
+| Hub concepts "describe similarity relationships" | Hub concepts **are the target** of those relationships | The edges live on the discipline concepts (`law:congruence skos:closeMatch hov:congruence`). The hub carries a label and a definition and nothing else. Degree is a query, not a property |
+| "similarity relationships" | **graded mapping** — exchangeability, containment, association | Only `exactMatch` and `closeMatch` are similarity. `narrowMatch` and `broadMatch` are containment; `relatedMatch` is association. "Similarity" flattens five grades into one and loses direction |
+| "between how different disciplines define…" | each tradition compared **to the hub**, never to another tradition | There are no discipline-to-discipline edges in the layer at all. That is the point of the star: `law:` and `pol:` never touch |
+| "shared across 2 or more" **and** "similarity relationships (or none)" | strike "(or none)" | Your two clauses contradict. Zero edges is a node with nothing to measure; one edge is a hub carrying a definition any property could carry itself. Both are *unearned*, not designed-for |
+| "each property shared" | **at most one** hub per property | Guards the real failure mode: two hubs for congruence, each holding half the spokes, neither being the common measure |
+
+## Two things your paragraph gets exactly right
+
+- **"member HubConcepts"** — members belong to the *scheme*, not to the hub. A hub has no members. That was the trap in the old `hov:hubs` naming and you avoided it.
+- **One hub per property, not per discipline-pair.** That is why the graph is a star rather than a mesh: five traditions need five edges, not ten.
+
+## The one thing to add
+
+Ownership. Your paragraph is silent on it, and it is the whole reason the hub works:
+
+> The hub scheme is owned by **no perspective**. A terminology scheme is owned by one discipline; a catalog by one perspective. Neutrality is not a style of writing, it is the absence of an owner.
+
+## What follows, and is worth saying out loud
+
+- **A hub is passive.** Its content is a definition and a plain label. Every judgement — how close, in which direction — is recorded on the other end of an edge, by the tradition that made it.
+- **Convergence is computed.** "Five disciplines name one gap" is `COUNT` over incoming edges. Nothing on the hub asserts it, which is why it cannot go stale.
+- **An unearned hub is a reportable defect**, not an invalid state: a hub with fewer than two spokes means either a tradition's vocabulary was not imported, or the hub should be retired and its definition moved to the property.
+
+So: yes to the shape, no to "describes", no to "similarity", no to "(or none)", and add "no owner". With those five words changed, your sentence is the definition.
+
+Want it recorded as a line in the design note, or still holding?
+[Timestamp: 2026/12/07 21:06:50]
