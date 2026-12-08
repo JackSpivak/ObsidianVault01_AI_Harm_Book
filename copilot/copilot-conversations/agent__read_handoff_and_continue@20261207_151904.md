@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":92526,"contextWindow":200000,"updatedAt":1796704235009}'
+usage: '{"usedTokens":96226,"contextWindow":200000,"updatedAt":1796705012604}'
 ---
 
 **user**: read handoff and continue
@@ -2591,3 +2591,82 @@ The hub's neutrality is real precisely because it **refuses** the merge. It sits
 
 No file change. Still holding on the note.
 [Timestamp: 2026/12/07 21:30:01]
+
+**user**: so im going to try some more expressive naming  
+
+A NeutralLanguageScheme is a collection of NeutralLanguageConcepts that stand for one scheme property that two or more traditions name.  It carries a definition that must be intelligible without opening any tradition's term, and it serves as the common measure to which each tradition's discipline concept maps at a graded closeness. It measures the traditions' meanings; it never reconciles them.
+
+is it fair to say that the function of the hub is to measure and document differences in how tradition disciplines hold/use shared properties.  doess it have/serve any other function?
+[Timestamp: 2026/12/07 21:42:44]
+
+**ai**: 
+
+## The naming: right instinct, wrong axis
+
+Two good moves and one collision.
+
+**Good:** you dropped the wheel metaphor. `hov:hubs` naming both a scheme and a member was a real defect, and "hub" only worked because the metaphor happened to be in the text being modelled. And naming by the invariant — `Neutral…` — is exactly the house style: `PerspectivalHarmCategory` names its own constraint too. If the invariant breaks, the name becomes false, which is useful.
+
+**Collision:** `Language`. The terminology scheme is already the words. Calling the other one "Neutral **Language**" puts two linguistic nouns on two different rows, and a reader has to work out which is which. `law:LegalTerminology` and `hov:NeutralLanguageConcept` sound like siblings; they are not.
+
+**Second collision:** "**scheme** property". `skos:ConceptScheme` owns that word. The thing being stood for is a **schema property** — `ho:congruence`, layer 1.
+
+### What I would use
+
+| Option | Scheme | Member | Trade |
+|---|---|---|---|
+| **Recommended** | `NeutralAccountScheme` | `NeutralAccount` | "Account" says what it is: one description among several, not *the* definition. Keeps your "neutral" |
+| Function-named | `CommonMeasureScheme` | `CommonMeasure` | Names the job rather than the virtue; loses the humility |
+| Continuity | `hov:HubScheme` | hub concept | No IRI churn; keeps a dead metaphor alive |
+
+A caveat the name invites, so state it: **neutral here means "belongs to none of the represented traditions", not "written from nowhere."** The account is authored — by a council run — and that authorship is provenance. If "neutral" is read as objectivity, the first critic wins.
+
+## Also: your paragraph changes subject mid-way
+
+> "A NeutralLanguageScheme **is a collection** of NeutralLanguageConcepts… **It carries a definition**…"
+
+The scheme is a collection. The *concepts* carry definitions. Split them, or the sentence says a bag has a definition.
+
+## The function sentence: two fixes
+
+> "measure and document differences in how tradition disciplines hold/use shared properties"
+
+- **"differences" under-describes.** A hub also records *identity* — `exactMatch` is a hub edge with zero distance. What it measures is **distance, including zero**. Say "how far, and in which direction", not "differences".
+- **"hold/use" → "name".** Properties are not held. Holder is a perspective, and it holds categories. A discipline *names* a property. "Use" is the word that let "hub" drift last time.
+
+Corrected:
+
+> To measure and record how far each tradition's name for a schema property lies from a neutral account of it, and in which direction.
+
+## Does it do anything else?
+
+One justification, four deliverables, six refusals.
+
+| | Function | Independent? |
+|---|---|---|
+| **Justification** | **Common measure** — the point from which every tradition's distance is taken, so grades are comparable and convergence is countable | this is the only one that forces the object to exist |
+| Deliverable | **A plain name for the property** — `ho:congruence` can only be pointed at, never called anything, without it | real, but the definition alone could sit on the property as an annotation; what makes a *concept* necessary is the mapping target |
+| Deliverable | **The anchor from vocabulary back to schema** — `documentsProperty ho:congruence` is the only edge from the words to the thing assessments fill | structural; without it the terminology schemes are thesauri about nothing |
+| Deliverable | **The referent that makes a count possible** — "five disciplines agree" needs a node to count into | consequence of the first, but it is what turns an impression into a claim |
+| Deliverable | **A home for the family-level scope note** — *"these five differ in these ways, and the differences are the finding"* | distinct from any per-tradition note, which is always one tradition speaking |
+
+**What it refuses:** aligning or reconciling; ranking traditions; typing anything; holding members; carrying harms or bearers; deciding which tradition is right.
+
+## The test this leaves you with
+
+> If a hub could be replaced by a `skos:definition` on the property and nothing would be lost, it has not earned existing.
+
+That is why the bag stays small: one member per **contested** property — two or more traditions naming it — never one per property.
+
+---
+
+So: `NeutralAccountScheme` / `NeutralAccount` if you want the naming to state the invariant; `HubScheme` if IRI stability matters more right now. Item 4 was already open on prefixes, and this decision sits inside it.
+
+No file change.
+[Timestamp: 2026/12/07 21:42:44]
+
+**user**: wait.  a discipline doesn't just name a property (with an altLabel) it also defines a property - it is some measure of similarity in both the labeling and defining that is captured in the NeutralAccount correct?
+[Timestamp: 2026/12/07 21:48:24]
+
+**ai**: 
+[Timestamp: 2026/12/07 21:48:24]
