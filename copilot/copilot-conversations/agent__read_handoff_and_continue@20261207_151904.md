@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":137903,"contextWindow":200000,"updatedAt":1796706837891}'
+usage: '{"usedTokens":126679,"contextWindow":200000,"updatedAt":1796707592098}'
 ---
 
 **user**: read handoff and continue
@@ -3023,3 +3023,83 @@ The count says the hub design is viable at ★ scale — 8 strong candidates, 12
 That is roughly 46 rows to read, not 600. Want me to do that pass, or stop at this?
 <!-- copilot-message {"tools":["Get-ChildItem \"01_Harm_Ontology_Engine\\v0.03.01\\03_Perspectives_and_Catalogs\\Council_Reviews\\*.md\" | ForEach-Object { \"{0}: {1} lines\" -f $_.Name, (Get-Content $_.FullName | Measure-Object -Line).Lines } (execute)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md","Get-ChildItem \"01_Harm_Ontology_Engine\\v0.03.01\\03_Perspectives_and_Catalogs\\Council_Reviews\\*.md\" | Sort-Object Name | ForEach-Object { $name = $_.Name -replace '^v-0\\.01 ', '' -replace 'Council Review of - PerspectiveStructure 0\\.01\\.md$', '' \"=== $name\" Get-Content $_.FullName -Encoding UTF8 | Where-Object { $_ -match '^\\|\\s*[^|\\-][^|]*\\|' } | ForEach-Object { $cells = $_ -split '\\|' if ($cells.Count -gt 2) { $cells[1].Trim() } } | Where-Object { $_ -ne 'Proposed attribute' -and $_ -ne 'Attribute' -and $_ -ne 'Field' -and $_ -ne '' } | Select-Object -Unique \"\" } (execute)"]} -->
 [Timestamp: 2026/12/07 22:09:34]
+
+**user**: yes
+[Timestamp: 2026/12/07 22:23:29]
+
+**ai**: I'll run the term-level pass now. Reading all seven reviews in full so the actual terms come from the rows, not from my earlier summary.Ran it — 49 rows read across the seven reviews' gap lists *and* their vocabulary tables, extracting the term each council actually supplied rather than the schema property it was filed under. Discipline is assigned from the term, not from the council that voiced it.
+
+## Corrected discipline degree
+
+| Property | Terms found — `discipline: term` | Degree | Δ vs Pass 1 |
+|---|---|---|:-:|
+| `congruence` | `phil:` rectification of names · `law:` procedural integrity · `pol:` language rules · `phys:` cargo cult · `eth:` operative maxim | **5** | +1 |
+| `effectOnHolder` | `phil:` affective effect · `eth:` character formation · `phys:` observer cost · `lit:` cognitive alteration · `cog:` governing analogies | **5** | +1 |
+| `method` | `phil:` Socratic refutation *and* reputable opinion · `log:` methodical doubt · `phys:` Fermi estimation · `cog:` active sampling | **4** | −1 |
+| `omission` | `phil:` constitutive blind spot · `cog:` suppressors · `lit:` accepted harm · `phys:` anomaly / noise floor | **4** | 0 |
+| `foundationalCommitments` | `phil:` first principles · `law:` principles · `log:` hard core | **3** | **−2** |
+| `divergesFrom/convergesWith` | `phil:` defined-against · `cog:` degeneracy · `phys:` complementarity | **3** | 0 |
+| `accountabilityLocus` | `pol:` rule of Nobody · `pa:` problem of many hands | **2** | 0 (different two) |
+| `whoseVoice` | `eth:` whose voice · `law:` standing | **2** | −1 |
+| `moralCircle` | `eth:` moral circle · `law:` legal personhood | **2** | −1 |
+| `unitOfMeasure` | `eth:` commensurability · `phys:` order of magnitude | **2** | 0 |
+| `consentToBeSeen` | `eth:` informed consent · `lit:` consent under asymmetry | **2** | 0 |
+| `costBearer` | `eth:` cost bearer · `law:` differential burden | **2** | 0 |
+
+## The four corrections
+
+**`congruence` goes up, 4 → 5.** Pass 1 missed the Ethics row because it is filed under `purpose`, not `congruence` — Kant's operative maxim. And the Legal council states the convergence in its own words: *"three councils have now reached the same point"* (Confucius, Kant, Fuller). So the corpus confirms 3 independently; `pol:` and `phys:` are my term-level extraction on top. `sci: calibration` would make a sixth, but it is a *measure* of congruence, not a name for it — I left it out.
+
+**`effectOnHolder` goes up, 4 → 5.** The Cognitive council addresses it in section 3 (analogies and stances shape what holders perceive) and I had not counted it. Five disciplines, five terms.
+
+**`foundationalCommitments` falls, 5 → 3, and this is the most important row.** Two of the five rows are not namings:
+- `cog: frameDefaults` is slot defaulting — a fill-in heuristic, not a commitment about what matters.
+- `phys: invariants` is what *survives* between lenses, which is the opposite of one lens's bedrock.
+
+**`whoseVoice` and `moralCircle` fall to 2** because their third row was a mechanism or a variant, exactly as flagged:
+- `cog: precision weighting` is the Ethics review's own mechanism *for* whose voice — "a lens that assigns low precision to complaints simply doesn't hear them." Mechanism, not rival account.
+- `lit:` on moral circle is *moral circle over time*, a variant, not a second name.
+
+## Your two questions
+
+**Does it confirm the eight strong candidates?** No. It confirms **six at degree ≥3**, and the two that fall are the two whose third row could not survive the term test. That is the filter doing its job: Pass 1 counted *councils that addressed the property*; this counts *traditions that name it*.
+
+**Does `accountabilityLocus` recover?** Yes — and by the opposite route to everything else. Pass 1 gave it 2 (Logic, SciFi), but the SciFi row is explicitly "a specific, deliberate mechanism" for the same locus. At term level it is still 2, but the pair changes: Arendt is `pol:`, Thompson is `pa:`. **One council, two disciplines.** The council count undercounted it; term extraction recovers it. This is the cleanest proof in the corpus that council coverage and discipline degree are different measurements.
+
+## What the numbers now say about cost
+
+- **H = 12** (every candidate still has degree ≥ 2)
+- **T ≈ 37** rival names, excluding the four mechanisms and variants
+- **T/H ≈ 3.1**, so `(7H + T)/(T + 3) ≈ 3.0`
+
+Three times the cheap design, for twelve neutral definitions to author. The editorial cost is unchanged in shape; what changed is that four of the twelve now look *unearned*.
+
+## The finding that matters more than the count
+
+**Degree ≠ coherence, and the two properties at degree 5 are opposite cases.**
+
+- `congruence`'s five names are five attempts at **one idea**. That is a hub.
+- `effectOnHolder`'s five names are **five different things**: an emotion, a trained disposition, an occupational injury, an alteration of memory, and a perceptual frame. That is a family, not a contested concept.
+
+A hub measures distance to one account. It cannot host a family — if you wrote a neutral definition of `effectOnHolder` wide enough to cover all five, the grades would be meaningless; if narrow enough to grade, four traditions would be graded as "narrower" when they are simply talking about something else.
+
+Same problem, smaller, at `foundationalCommitments`: first principles, weighted principles and a hard core are not three names for one thing. That property needs **splitting before it needs a hub**, and it is probably why it scored so high.
+
+So H = 12 is a ceiling, not a target. The properties that survive a coherence check are the real H, and only `congruence` is currently certain.
+
+## The rows that supplied nothing usable
+
+Four of forty-nine, about 9% — far below the 11–28 rate feared:
+- Ethics on `method` (no row)
+- Cognitive on `foundationalCommitments` (`frameDefaults`)
+- Physics on `foundationalCommitments` (`invariants`)
+- Cognitive on `moralCircle` (adjacent)
+
+No file change. Still holding the note.
+
+Two ways forward, and they are different in kind:
+
+1. **Coherence pass** on the top six — for each, decide whether its names denote one concept or several. That converts H from a ceiling into a number, and it is the only thing standing between you and a defensible hub budget.
+2. **Stop counting** and take the result as the answer: twelve contested properties, six strong, one certain — enough to say the hub design is viable and the cost is about three-fold.
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01.md"]} -->
+[Timestamp: 2026/12/07 22:23:29]
