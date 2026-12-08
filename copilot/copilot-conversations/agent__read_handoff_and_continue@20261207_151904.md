@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":133570,"contextWindow":200000,"updatedAt":1796696301533}'
+usage: '{"usedTokens":39910,"contextWindow":200000,"updatedAt":1796697417752}'
 ---
 
 **user**: read handoff and continue
@@ -1605,3 +1605,185 @@ In examples 1 and 2 the second holder is a **discipline**, and in 3 it is one to
 
 If disciplines stay outside the model, then `pol:doublespeak` has no holder to point at, and the identified-term route in item 2 fails at its first step — not for lack of need, but for lack of a bearer.
 [Timestamp: 2026/12/07 19:17:05]
+
+**user**: why do you say that 
+In examples 1 and 2 the second holder is a discipline, and in 3 it is one too. Whether disciplines are PerspectiveTypes is open — S21 was deferred on 2026-11-26. So item 2 has a hidden prerequisite:
+
+The holder of a crossed term must be a PerspectiveType, or the discipline vocabulary needs a different owner relation.
+
+
+who is the holder of "omission" do you mean rdfs:domain?
+who or what is the second holder?  is that the recipient or victim or impacted party of the harmcategory?
+[Timestamp: 2026/12/07 19:30:23]
+
+**ai**: My sentence was wrong, in three ways at once. Answering your questions first.
+
+## Is "holder" = `rdfs:domain`?
+
+No. `rdfs:domain` is a schema constraint: it says the *subject* of a triple must instantiate a class. If `ho:omission` were declared with domain `PerspectiveType`, that means "whoever asserts an omission is a PerspectiveType". A constraint, not a holder.
+
+## Who is "the holder of omission"?
+
+Nobody. `ho:omission` is an `owl:ObjectProperty`. Properties have a domain and values; they are not held. What has a holder is a **perspective** — `heldBy` runs from a community or institution *to* a `PerspectiveType`. That is the only legitimate use of the word, and its domain kinds are open (S15/S22).
+
+## What is "the second holder"?
+
+It was my shorthand for **the second branch in the two-perspective display** — the discipline that coins the term. In example 2 that is `cog:inattentionalBlindness`, a `skos:Concept` in a discipline vocabulary.
+
+It is **not** the recipient, victim or impacted party. That role is `hasBearer` on a `HarmDetermination`, one layer away: it names whose interests were set back in a case. Nothing in the vocabulary layer records a victim.
+
+So the word did three jobs badly: domain, branch, and scheme ownership. Here they are, separated.
+
+| Role | Where it lives | Example |
+|---|---|---|
+| **Domain** | `rdfs:domain` on the property | `ho:omission` — subject must be a `PerspectiveType` |
+| **Subject** | the subject of an assertion | `hovoc:LegalPerspectiveType ho:omission _:o` |
+| **Value** | the object of that assertion | `_:o` — what was left out, in a case type |
+| **Scheme owner** | scheme → owning thing | who owns the `cog:` vocabulary |
+| **Holder** | `heldBy`: holder → perspective | the profession that carries Legal Theory & Jurisprudence |
+| **Affected party** | `hasBearer` on a determination | the person whose interests were set back |
+| **Producer** | provenance | the council run that wrote the prose |
+
+## What the prerequisite should have said
+
+Not *"the holder of a crossed term must be a `PerspectiveType`."* That sentence mixes four of the seven roles.
+
+Correctly:
+
+> A crossed term is a `skos:Concept` in a discipline vocabulary. For the identified-term route in item 2 to work, that vocabulary needs an **owner**, and `hasVocabulary` must range over it as well as over the catalog. If disciplines are not `PerspectiveType`s (S21, deferred 2026-11-26), then the owner cannot be a perspective, and either a second owner relation is needed or the discipline vocabularies have no owner at all.
+
+That is the real dependency: **scheme ownership**, not a property holder. And it is narrower than I made it sound — it bites only if item 2 answers "identified term". If item 2 answers "`skos:altLabel`", no discipline vocabulary exists and the prerequisite disappears.
+
+Which is worth noting, because it puts a price on item 2 that I had not stated: choosing identified terms does not just add a scheme, it forces S21 to be answered.
+[Timestamp: 2026/12/07 19:30:23]
+
+**user**: please explain in more depth but as to an uninitiated newbie.
+what scheme would need to be added? is this a concept scheme? for what purpose? containing what concepts? what does the price of this buy us in plain english
+[Timestamp: 2026/12/07 19:35:25]
+
+**ai**: 
+
+# The scheme behind item 2, explained from scratch
+
+Short answer first: **yes, it is a `skos:ConceptScheme` — but of a second kind.** Not a catalog. It holds *words*, not harms. Adding it breaks nothing that A settled, because A's invariant governs catalogs only.
+
+---
+
+## 1. Start with what a "concept scheme" even is
+
+Forget the ontology for a second. A **concept scheme** is just *a bag of named ideas that are published together and belong together*. That's all SKOS gives you. A bag has:
+
+- an IRI (a name for the bag),
+- a label (what humans call it),
+- members, each a `skos:Concept` with its own IRI, label and notes.
+
+"A bag of the colours in our design system" is a concept scheme. "A bag of the job titles we use" is a concept scheme. There is nothing profound about the container. Everything interesting is in **which bag a thing is in** and **what each member carries**.
+
+So the question "is this a concept scheme?" is easy. The real question is: *what goes in the bag, and what does a member carry that a bare label cannot?*
+
+## 2. Two bags now, doing different jobs
+
+Your layer currently has one kind of bag: the **catalog**. One perspective's harm categories, one perspective per bag.
+
+Item 2 asks for a second kind:
+
+| | Catalog | Discipline vocabulary |
+|---|---|---|
+| Is a `skos:ConceptScheme` | yes | yes |
+| Members are | harm categories (`PerspectivalHarmCategory`) | **terms** — one tradition's name for a schema property |
+| Example IRI | `hovoc:LegalHarmCatalog` | `law:` scheme |
+| How many | one per perspective | one per discipline or tradition, as needed |
+| Governed by the "no two perspectives" invariant | **yes** | **no** — it holds terms, not categories |
+| Owner | the perspective | *open* — this is the price (see §7) |
+
+The second bag does not contain a single harm category. That is why it can exist without touching the invariant you just adopted.
+
+## 3. What is actually inside the second bag
+
+One member, fully written out. This is the whole answer to "containing what concepts?":
+
+```
+law:congruence                        a  skos:Concept
+    skos:inScheme    law:vocabulary
+    skos:prefLabel   "congruence"@en
+    skos:altLabel    "the eighth desideratum"@en
+    skos:definition  "The requirement that officials actually apply
+                      the rules the same authority declared."@en
+    skos:scopeNote   "Rule systems and their officials. Excludes one
+                      agent's private maxim, and excludes deliberate
+                      concealment."@en
+    dcterms:source   Fuller, The Morality of Law (1964)
+    hov:congruence   skos:closeMatch  law:congruence
+```
+
+Read it as a **file card**, not a word:
+
+- the word itself (`prefLabel`),
+- other names it goes by (`altLabel`),
+- what it means (`definition`),
+- what it does *not* cover (`scopeNote`),
+- who said it (`dcterms:source`),
+- how close it is to the plain-English hub, and which direction the difference runs (`closeMatch`, `narrowMatch`, `relatedMatch`).
+
+Six fields. A `skos:altLabel` on the hub can hold **one** of them: the word.
+
+## 4. The one-line reason it cannot just be an `altLabel`
+
+`skos:altLabel` has a fixed meaning in SKOS: *another label for the same concept*. It does not mean "a related word". It means **synonym**.
+
+So if you write:
+
+```
+hov:congruence   skos:altLabel   "doublespeak"@en
+```
+
+you have not under-described doublespeak. You have **asserted something false** — that "doublespeak" and "congruence" are two names for one idea. They are not. Doublespeak is a *deliberate* sub-case; congruence also covers honest drift, indifference and bad drafting. The exclusion is the whole point of Fuller's version, and the `altLabel` erases it.
+
+A grade is not a label. That is the entire argument in six words.
+
+**Analogy.** `altLabel` is a second name on the same door. The discipline scheme is a separate address with a note: *same building, different floor, here's the lease*. If two things really are the same flat, the note is overkill. If they are not, the second name on the door is a lie that visitors will act on.
+
+## 5. What the bag is *for* — four jobs, in plain English
+
+1. **Say "close, not the same" without lying.** The mapping grade carries a direction: narrower, broader, related. SKOS gives you five of these and no way to express any of them in a label.
+2. **Keep each tradition's own words.** The plain-English hub name is nobody's term. It stops any one discipline from owning the idea. The scheme is where each discipline keeps its own wording intact.
+3. **Answer per-discipline questions.** *"Which legal terms name this property?"* is `?t skos:inScheme law:vocabulary`. With labels you can only ask *"does some string somewhere contain this word?"* — which is text search, not knowledge.
+4. **Record provenance and boundary.** Where the term comes from and what it excludes. This is the difference between a vocabulary and a glossary.
+
+Note what the bag does **not** do: it does not reconcile anything, rank anything, or choose a winner. It makes the disagreement *stateable and inspectable*. That is the whole product.
+
+## 6. What it does not contain — worth saying explicitly
+
+- **No harm categories.** Those live in catalogs. If a harm category ended up here, A's invariant would be broken by an object that is not a category.
+- **No case records, no assessments, no victims.** Nothing about a particular harm event.
+- **No second copy of the property.** `ho:congruence` stays in `ho:`, declared once. The bag holds *names for it*, never another property.
+- **No universal scale.** A value scheme (item 3) is a third kind of bag. Do not merge them.
+
+## 7. The price, itemised
+
+Nothing about the price is hidden or large, but it is real:
+
+| Cost | What it means |
+|---|---|
+| **One more bag per discipline** | with its own IRI and namespace (`law:`, `pol:`, `cog:`, `pa:`) |
+| **A mapping edge per term** | plus a grade and a `scopeNote` each; this is authoring work, and grades are judgement calls |
+| **An owner for the bag** | `hasVocabulary` currently runs perspective → catalog. A discipline vocabulary needs an owner too. If disciplines are not `PerspectiveType`s (S21, deferred 2026-11-26), either a second owner relation is needed or the bag has no owner |
+| **Discipline vocabularies become visible as objects** | and item 4's prefix question becomes four kinds, not two |
+
+That third row is the one I overstated last time. It is **not** "the holder of a crossed term must be a `PerspectiveType`." It is: *the bag needs an owner, and only `PerspectiveType` is currently able to be one.* The pressure on S21 is a consequence of the choice, not a premise of it. If you answer item 2 with `altLabel`, the pressure disappears entirely — and so does the bag.
+
+## 8. What the price buys, in one paragraph of plain English
+
+Right now the ontology can say two things about two traditions' words: *"these are the same word"* or *"these are different words."* It has no way to say **"these are nearly the same, and here is precisely where they part."** Nearly-the-same is where almost all real cross-disciplinary work happens. A legal duty to warn and a cognitive limit of attention are both omissions; neither is the other; and if you flatten them into two labels on one concept, you have quietly asserted that a claim about *what is owed* and a claim about *what is possible* are the same claim. Every reader downstream inherits that error and cannot see it.
+
+The bag buys exactly one thing: **the ability to be honest at the point where two traditions almost agree.** You pay one scheme, a handful of fields per term, and a decision about who owns the scheme. You buy the difference between a thesaurus and a record of what people actually meant.
+
+That is the whole trade. It is cheap in structure and expensive in judgement — which is why the grades need a human, and why item 2 is a real decision rather than a formality.
+
+---
+
+Two things I have **not** done: no ledger row, no note filed. Relevant background sits in [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] (the `hov:congruence` and `hov:omission` worked examples) and [[HO-II.d.3 Hub and Spoke Pattern]].
+
+Want me to (a) answer item 2 as *identified terms, disciplines own their bags*, (b) take the `altLabel` route and close the hub layer down to annotations, or (c) hold at the explanation?
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md"]} -->
+[Timestamp: 2026/12/07 19:35:25]
