@@ -2477,3 +2477,9 @@ So: yes to the shape, no to "describes", no to "similarity", no to "(or none)", 
 
 Want it recorded as a line in the design note, or still holding?
 [Timestamp: 2026/12/07 21:06:50]
+
+**user**: in your example diagram for the 5 HubConcepts above  I don't see a definition and a label on each.  I see what looks like a literal label containing what looks like a definition text.  I see several graded skos: mappings between properties in distinct disciplines and the single concept that is the HubConcept for each
+[Timestamp: 2026/12/07 21:18:26]
+
+**ai**: 
+[Timestamp: 2026/12/07 21:18:26]
