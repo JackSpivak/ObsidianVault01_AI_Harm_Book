@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":78467,"contextWindow":200000,"updatedAt":1796689554265}'
+usage: '{"usedTokens":81896,"contextWindow":200000,"updatedAt":1796690041873}'
 ---
 
 **user**: read handoff and continue
@@ -510,3 +510,52 @@ And "Catalog" now means something the model already separates cleanly: **Catalog
 
 Shall I write the terminology note now — the invariant, the class/scheme naming rule, the branch/leaf rule, and the `V1HarmCatalog` retirement — with no ledger row?
 [Timestamp: 2026/12/07 17:25:20]
+
+**user**: almost.  lets talk about LegalPerspectiveVocab first.  i think we need to clarify the intention and specifically the implementation of the entire vocabulary layer here.
+i have been thinking that LegalPerspectiveVocab would be the set/collection of all the rich narrative prose (sets of 15 skos: plus dcterms: values) that apply to each LegalHarmCategory respectively within the hovoc:LegalHarmCatalog.
+
+is this how you and our decisions and featureset currently hold?
+[Timestamp: 2026/12/07 17:33:24]
+
+**ai**: Two readings hide in that sentence, and they have different answers.
+
+## Reading 1: "the legal vocabulary" means *the legal catalog, seen as a body of prose*
+
+Then it is the same object as `hovoc:LegalHarmCatalog`, described rather than duplicated. The 15 properties are attributes *of its members*. Nothing new is minted. This is the correct reading, and it is consistent with everything settled: 11-28 makes `hovoc:` the prefix for "catalogs and their categories"; the draft model line 207 puts the annotation set on every concept in the scheme.
+
+Cost: zero. Rule: one IRI per object — the catalog's. "The legal perspective's vocabulary" stays a phrase in prose, never a second node.
+
+## Reading 2: `LegalPerspectiveVocab` is a *container whose members are the 15-property description-sets*
+
+Then the record does not hold it, and it cannot without reifying prose into nodes. A `skos:ConceptScheme` holds **concepts**. Strings are not concepts. To make descriptions members you would need one node per description — an annotation-set individual per category — and then you are managing a second object with its own lifecycle, versioning and staleness, for no query you cannot already run.
+
+That is the SKOS design choice you would be undoing: annotation properties have no identity *on purpose*, so prose never needs to be tracked as a thing.
+
+## What the "vocabulary layer" actually decomposes into
+
+| | What it is | Is it a container? |
+|---|---|---|
+| **Predicates** | `skos:definition`, `dcterms:source`, … | No — they are terms from published vocabularies. You choose them; you don't mint them. |
+| **Values** | literals attached to a category's IRI | No — not resources, not members |
+| **Scheme** | the set of concepts | Yes — and it holds *concepts only* |
+
+Only the third is a `skos:ConceptScheme`, and this is why `LegalPerspectiveVocab` and `LegalHarmCatalog` would have **exactly the same members**. A second scheme with identical extent is not a distinction; it is a duplicate, and a duplicate membership axis is how `inScheme` stops meaning anything.
+
+## Your instinct is pointing at three real needs
+
+All three are legitimate, and none needs the name:
+
+1. **"Which categories are fully narrated?"** That is a completeness check, not a container: SHACL `sh:minCount 1` on the 15 properties produces a conformance report. The legal categories that fail are the ones with thin prose.
+2. **"Who wrote this prose, and on what basis?"** Provenance rides on the same node — `hovoc:framedByPerspective`, `hovoc:ontologyHistoryNote`, `dcterms:source`, `prov:wasDerivedFrom`. This is the council pipeline's design, and it needs no wrapper.
+3. **"Where do the legal *attribute* terms live?"** This is the crosswalk's `law:` scheme — a different scheme with a different member class. It was never the same object, and giving it its own name is the one place "vocabulary" still earns its keep. But it belongs to H1, not to the harm catalog.
+
+Note where the word-count rules land too: 150–250 words per narrative is a **profile** constraint (`sh:minLength` / `sh:maxLength`), not a vocabulary fact. Three-layer separation doing its job.
+
+## So
+
+The 15 properties live **on each category, in the catalog** — branch and leaf alike, as you said last turn. There is no third container.
+
+`LegalPerspectiveVocab` should be retired as an object name. "Vocabulary layer" survives as a *layer* name, which is what the 11-17 and 11-28 decisions actually made it.
+
+One check before I write anything: was there something you wanted the "vocab" object to *do* that neither the catalog nor a SHACL completeness report does? If yes, name the query, and we will find the right place for it rather than naming a container and hoping.
+[Timestamp: 2026/12/07 17:33:24]
