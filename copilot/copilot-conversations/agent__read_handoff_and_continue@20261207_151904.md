@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hub and spoke handoff"
-usage: '{"usedTokens":126679,"contextWindow":200000,"updatedAt":1796707592098}'
+usage: '{"usedTokens":130506,"contextWindow":200000,"updatedAt":1796708251362}'
 ---
 
 **user**: read handoff and continue
@@ -3103,3 +3103,75 @@ Two ways forward, and they are different in kind:
 2. **Stop counting** and take the result as the answer: twelve contested properties, six strong, one certain — enough to say the hub design is viable and the cost is about three-fold.
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 EthicsCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 LogicCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 PhysicsCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 SciFiCouncil Review of - PerspectiveStructure 0.01.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01.md"]} -->
 [Timestamp: 2026/12/07 22:23:29]
+
+**user**: i would think you could craft neutral names and definitions.yes?  of course they would still need to be vetted
+[Timestamp: 2026/12/07 22:36:39]
+
+**ai**: Yes. And the drafting is not a preliminary to the coherence check — **it is the coherence check.** A property that will not accept a neutral sentence is telling you it is not one concept. So let me just do it, and let the failures show.
+
+## Six that accept an account
+
+Each is a short name plus one sentence. The sentence must be intelligible without opening any tradition's term, or the account has borrowed a framing.
+
+| Hub | `prefLabel` | `skos:definition` |
+|---|---|---|
+| `congruence` | congruence | The extent to which a lens's account of itself — what it claims to do — matches what it actually does when applied. |
+| `costBearer` | cost bearer | Where the costs a lens imposes come to rest, and whether they fall on the same parties who benefit from it. |
+| `consentToBeSeen` | consent to be seen | Whether those a lens observes or records have agreed to being seen, and whether that agreement was a real choice. |
+| `accountabilityLocus` | accountability locus | Whether a lens's verdicts can be traced to a party who must answer for them, and where that tracing stops. |
+| `whoseVoice` | whose voice | Whose account of their own situation a lens admits as evidence about them, and whose it discounts. |
+| `moralCircle` | moral circle | Which kinds of being a lens treats as capable of being harmed at all. |
+
+## Why these six and not the other six
+
+The test is practical: **can a tradition's scope note be graded against the sentence?** Watch it work on `costBearer`.
+
+- Mill's term answers *who pays* → `closeMatch`: the neutral account asks that, plus one more thing.
+- Ginsburg's answers *whether payment tracks protected groups* → `narrowMatch`: a narrower question inside the same idea.
+- Both can be graded. Neither is privileged. The definition is doing real work.
+
+Now `effectOnHolder`. Every draft fails:
+- *"The effect a lens has on those who hold or are subject to it"* — vacuous. Grades nothing, because everything is an effect.
+- *"The dispositions a lens trains in its holders"* — arbitrary. It picks Aristotle and grades Epicurus, Curie and Chiang as narrower when they are talking about emotion, injury and memory.
+
+There is no third option. That is what "family, not concept" means in practice, and it is why `effectOnHolder` at degree 5 is the *weakest* candidate, not the strongest.
+
+The other five refusals:
+
+| Property | Why no account |
+|---|---|
+| `effectOnHolder` | Five names, five different things (emotion · disposition · injury · memory · perception). Split first. |
+| `foundationalCommitments` | First principles ≠ weighted principles ≠ hard core. Three concepts in one slot. |
+| `omission` | Accepted harm is *seen and tolerated*; a blind spot is *unseen*. One is not a kind of the other. Partly a family. |
+| `divergesFrom/convergesWith` | Two relations packaged as one. You cannot write one account for two things. |
+| `method` | The four terms are *instances* of method (Socratic refutation, Fermi estimation, active sampling), not rival accounts of what method is. A hub would grade "is this a method" — true of all four, informative of none. |
+| `unitOfMeasure` | Commensurability and order-of-magnitude are different questions. Weak pairing, not a contest. |
+
+## The economic result, which is the real answer
+
+You asked whether I could craft them. I can — and doing it **reduces H from 12 to 6**, not by changing any data but by exposing which properties aren't concepts.
+
+So the earlier cost estimate was wrong in the right direction:
+
+| | Before drafting | After |
+|---|---|---|
+| Hubs to author | 12 | **6** |
+| Neutral definitions to defend | 12 | 6 |
+| Bundles or families to split first | 0 | 4 |
+
+Six accounts, six vetoes, four splits. That is a much better position than twelve of either, and it took one pass to find out — which is the argument for drafting early rather than after the survey is complete.
+
+## On vetting — agreed, and it is heavier than it sounds
+
+Drafting is cheap and reversible; defending is the cost, for one structural reason already established: **a grade is a judgement about a definition.** If the neutral account is unvetted, every edge into that hub is unvetted — so HD30 blocks the six grades, not just the notes.
+
+Three things vetting has to check, in order:
+
+1. **Sufficiency** — can a reader understand the sentence without opening any tradition's term? (If not, it has borrowed a framing.)
+2. **Non-privilege** — does the sentence's vocabulary come from one tradition? "Congruence" as a `prefLabel` collides with law's own term; that ambiguity is a mild privilege and is why `altLabel` exists.
+3. **Gradeability** — can each tradition's scope note be placed at a distance from it? A sentence that accepts no grade has failed as a hub, whatever its merits as prose.
+
+And the standing caveat, because the name invites it: **neutral means "belongs to none of the represented traditions," not "written from nowhere."** These six were authored by me, in this session, from the corpus. That authorship is provenance, not objectivity.
+
+No file change — still holding the note. If you want, I can file these six as a draft with the four split candidates listed beneath, or keep them in chat until the coherence pass is settled.
+[Timestamp: 2026/12/07 22:36:39]
