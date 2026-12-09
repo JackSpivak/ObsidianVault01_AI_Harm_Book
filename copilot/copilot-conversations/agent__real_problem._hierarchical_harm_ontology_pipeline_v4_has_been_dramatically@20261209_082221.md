@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":137468,"contextWindow":200000,"updatedAt":1796846272329}'
+usage: '{"usedTokens":83230,"contextWindow":200000,"updatedAt":1796846964682}'
 ---
 
 **user**: real problem.  hierarchical harm ontology pipeline v4  has been dramatically oversimplified.  the council instantiator does not have all of the restrictive and qualifying language that previous verions and council olf experts has.  what happened
@@ -731,5 +731,150 @@ So: does "handle this" mean **apply the category**, **respond to the harm**, or 
 [Timestamp: 2026/12/09 13:03:34]
 
 **ai**: 
-<!-- copilot-message {"tools":["webfetch (fetch)"]} -->
+
+## Short answer
+
+No extension registry. Dereferencing the SKOS namespace serves one frozen document from 2009, and your three properties are not in it.
+
+I tested it rather than reasoning from memory:
+
+| Request | Result |
+|---|---|
+| `http://www.w3.org/2004/02/skos/core` | 200 — "SKOS Namespace Document – HTML Variant, 18 August 2009 Recommendation Edition" |
+| `http://www.w3.org/2004/02/skos/core#usageNote` | **200 — the same document**, which never mentions `usageNote` |
+| `https://www.w3.org/TR/skos-reference/skos.rdf` (normative RDF schema) | 29 properties, 4 classes. No `usageNote`, no `usageExample`, no `explanation` |
+
+## Why it returns 200 anyway
+
+`#` namespaces are not dereferenced per term. The fragment is stripped before the request leaves your machine, so *every* local name under `skos:` — real, imaginary, or misspelled — returns the identical document. Your browser then fails to find an anchor and drops you at the top of the page.
+
+So `skos:usageNote` does not 404. It resolves to a document that is silent about it. Neither error nor definition — **silently undefined**, which is the worse of the two failures because nothing warns you.
+
+And in RDF/OWL Full, nothing breaks mechanically: any URI used as a predicate *is* a property, so your triples are valid and parse correctly. What you don't get is the axioms. `skos:usageNote` has no `rdfs:label`, no `skos:definition`, and — the part that costs you something — no `rdfs:subPropertyOf skos:note`. Every note property in the SKOS schema is declared a subproperty of `skos:note` (condition S17). That single axiom is what lets generic tooling treat "a note of some kind" as one query. A term minted outside the schema doesn't inherit it, so a tool asking for all notes about a concept will never see your `usageNote`.
+
+## Where I was wrong
+
+My caveat implied the problem was that the terms are "not in the SKOS Reference," and that the remedy was a validator flag. The first half is true; the remedy was wrong and the framing was misleading, because **W3C explicitly invites third-party extension of these properties**:
+
+> §1.2: "SKOS concepts can be documented with notes of various types. The SKOS data model provides a basic set of documentation properties… **This set is not meant to be exhaustive, but rather to provide a framework that can be extended by third parties to provide support for more specific types of note.**"
+
+> §7 preamble: the documentation properties "can be extended by third parties to provide support for more specific needs."
+
+The mechanism W3C specifies is `rdfs:subPropertyOf skos:note` — and the precedent is that W3C extended SKOS itself by minting a **new namespace**, SKOS-XL (`http://www.w3.org/2008/05/skos-xl#`), not by adding terms to `skos:`.
+
+So the extension is legitimate. Minting it *inside W3C's namespace* is not the pattern; declaring it as a note subproperty is.
+
+## A separate defect this uncovered
+
+`hovoc:` doesn't resolve either. The current export declares:
+
+```turtle
+@prefix hovoc: <https://w3id.org/hovoc/def#> .
+```
+
+`https://w3id.org/hovoc/def` returns **404**, and the 2026-12-08 TTL has no `owl:Ontology` header and no property declarations at all — I checked: zero `owl:AnnotationProperty`, zero `owl:ObjectProperty`, zero `rdfs:subPropertyOf`. So the ontology publishes ~22 `hovoc:` predicates per concept, none of which is defined anywhere resolvable.
+
+This matters for the decision, because "move the extensions to `hovoc:` because it's ours and it resolves" fails on the second half. It's still ours, which is the point that survives — but resolution would have to be built (a small schema file behind a `w3id.org` redirect).
+
+## What I'd do
+
+Keep the settled 2026-11-28 names — `skos:usageNote`, `skos:usageExample`, `skos:explanation` — but stop relying on the namespace to carry their meaning. Declare them in our own schema file:
+
+```turtle
+skos:usageNote a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:note ;
+    rdfs:label "usage note"@en ;
+    skos:definition "Guidance on when and how to apply this harm category in an assessment."@en ;
+    rdfs:isDefinedBy <our schema URI> .
+```
+
+That converts the situation from "undefined term in W3C's namespace" to "project-defined extension of `skos:note`, declared and inspectable" — which is what SKOS asks for. The JSON flag becomes unnecessary; the axiom does the work. The cost is namespace hygiene, not function: a strict reviewer will note the term isn't W3C's, and the remediation is one renamed namespace or one published schema either way. The alternative — renaming to `hovoc:` — is cleaner, but it breaks the settled record and the names in every existing note, and buys nothing until `hovoc:` resolves.
+
+One consequence worth flagging before P8 is written, because it changes which property should hold which sense: **W3C defines `skos:example` as "An example of the use of a concept."** That is the usage sense — your "admin" side. So the 12-08 merge was back-to-front in W3C's terms: the fold kept `skos:example` for world-instances and deleted the property that matched its official definition. If you restore the split, `skos:example` carrying world-instances is a deliberate local redefinition and should be documented as such, not presented as the standard reading.
+
+Say whether that changes your answer to the open question — "handle this" as apply-the-category, respond-to-the-harm, or both — and I'll write P8, D14, and the reference note.
+<!-- copilot-message {"tools":["webfetch (fetch)","grep (search): copilot/runs/harm_pipeline_runs","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl","read (read): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl"]} -->
 [Timestamp: 2026/12/09 13:03:34]
+
+**user**: i thought hovoc:  is a local namespace in our design and would be locally and explicitly defined in the ttl?  No?
+[Timestamp: 2026/12/09 13:08:10]
+
+**ai**: You're right about the first half, and wrong about the second — and the gap between them is the actual defect. "Local" is doing two jobs in that sentence.
+
+## Three separate claims, three different statuses
+
+| Thing | Status |
+|---|---|
+| `hovoc:` is your namespace — the project's own vocabulary layer, not borrowed | **True.** Settled 2026-11-28 in [[Decisions_Log]] |
+| The URI makes no promise it can't keep | **False.** It's `https://w3id.org/hovoc/def#` |
+| The terms are defined explicitly in the TTL | **False.** There is no `owl:Ontology` header and zero property declarations in the export |
+
+So the design intent you're describing is correct. It has never been implemented.
+
+## "Local" — two senses
+
+A namespace you *own* (`hovoc:`) is local in the governance sense. A URI that resolves *locally*, next to the data, is local in the addressing sense. Those are independent, and the design picked a URI that belongs to neither: `w3id.org` is the W3C permanent-identifier redirect service. Paths under it exist only after someone registers a rewrite rule in the `perma-id/w3id.org` repository. Unregistered paths 404 — which is what both of these do:
+
+- `https://w3id.org/hovoc/def` → **404**
+- `https://w3id.org/hovoc/ancient-council/CP-01` → **404**
+
+So all 31 concept IRIs and every `hovoc:` predicate point at addresses that return nothing. If you'd used `urn:hovoc:` or a domain you control, no promise would have been made and nothing would be broken. Choosing `w3id.org` was a commitment to publish, and nothing was published.
+
+## And "defined in the TTL" isn't happening either
+
+I grepped every `.ttl` in the vault: **no file declares a single `hovoc:` property.** The only definitions that exist anywhere are:
+
+- the `rule` strings in `15-property-spec.json` — human-readable, never emitted, never machine-checkable;
+- prose in the setup notes.
+
+The export from 12-08 contains a prefix line and then pure data:
+
+```turtle
+@prefix hovoc: <https://w3id.org/hovoc/def#> .
+```
+
+No `a owl:AnnotationProperty`, no `rdfs:domain`/`range`, no `rdfs:label`, no `skos:definition`. A reader loading that file learns what `hovoc:tradition` means only by inferring it from 31 example values.
+
+## This was a regression, not an omission
+
+v1 did it properly. `Interdisciplinary Harm Ontology v1.0.3.ttl` declares each of its 19 facet properties in full:
+
+```turtle
+harm:hasCausationMechanism a owl:ObjectProperty , skos:Concept ;
+    rdfs:domain harm:Harm ;
+    rdfs:range harm:CausationMechanismValue ;
+    skos:prefLabel "Causation, Proximity, and Attribution (Attribute 2)"@en ;
+    skos:definition "Tethers an external state of affairs to an agent's action or omission via factual ('but-for') causation, proximate foreseeability, overdetermination, or structural attribution."@en ;
+    skos:scopeNote "Domains of Applicability: Tort and criminal liability, AI alignment gaps, multi-agent game theory."@en .
+```
+
+v1's namespace was `http://example.org/ontology/harm#` — a placeholder, honest about not resolving, but the *schema was self-describing*. The prose→JSON conversion on 12-08 (`7ac7f99`) dropped both at once: the facet properties and the declaration block. That is the same commit that substituted the 15 properties, so it is one event, not two.
+
+## What "define in the TTL" would actually require
+
+Two workable shapes, and they differ in where drift can enter:
+
+**A. Declarations inside every export.** Self-contained file — a reader needs nothing else. But each run re-authors the header, so `hovoc:tradition`'s definition can differ between runs and nothing detects it. That is a new drift surface in a project already trying to close them.
+
+**B. One canonical schema, exports stay data-only.** `schemas/hovoc-def.ttl` ships with the skill, defines every `hovoc:` predicate once with label, definition, and domain/range, and is referenced from each export by `owl:imports` or `rdfs:isDefinedBy`. Resolution is then a separate, optional decision: publish it behind a registered `w3id` path, or leave it repo-local and accept that `hovoc:` doesn't dereference.
+
+I'd take B. The pipeline's job is to emit data; a schema that changes when the data changes is not a schema.
+
+## Why this also settles the `skos:` question
+
+If `hovoc:` is properly defined, the earlier fork collapses. The 2026-11-28 decision said these three exist on every concept — `skos:usageNote`, `skos:usageExample`, `skos:editorialNote`. What it did *not* say is that the prefix must be `skos:`. Define them in your own schema:
+
+```turtle
+hovoc:usageNote a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:note ;
+    rdfs:label "usage note"@en ;
+    skos:definition "Guidance on when and how to apply this harm category in an assessment."@en .
+```
+
+That is exactly the extension pattern SKOS §7 invites, it keeps the note semantics S17 would have given you, it needs no `"extension": true` flag in the JSON, and the substance of the settled decision survives intact under a prefix you actually control. The only casualty is the literal string `skos:usageNote` in older notes — which is a rename, not a reversal.
+
+## One thing missing from the module set
+
+No stage owns schema emission. Stage 04 exports data from the ledger and stops. That is the mechanical reason this was never done, and it belongs in P8 as a deliverable — not as a line in the export step, but as an artifact the export depends on.
+<!-- copilot-message {"tools":["cd \"ObsidianVault01_AI_Harm_Book\"; echo \"=== w3id.org/hovoc mentions ===\"; Get-ChildItem -Recurse -Include *.md,*.ttl,*.json | Where-Object { $_.FullName -notmatch 'copilot-conversations' } | Select-String -Pattern \"w3id\\.org/hovoc\" | ForEach-Object { \"$($_.Path.Replace((Get-Location).Path + '\\','')) :$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 25 (execute)","grep (search)","cd \"ObsidianVault01_AI_Harm_Book\"; echo \"=== v1 prefixes ===\"; Select-String -Path \"01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\Interdisciplinary Harm Ontology v1.0.3.ttl\" -Pattern \"^@prefix\" | ForEach-Object { $_.Line.Trim() }; echo \"\"; echo \"=== v1 property declarations sample ===\"; Select-String -Path \"01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\Interdisciplinary Harm Ontology v1.0.3.ttl\" -Pattern \"^harm:hasVictim a|^harm:hasCausationMechanism a\" -Context 0,6 | ForEach-Object { $_.Line; $_.Context.PostContext } | Select-Object -First 16 (execute)","webfetch (fetch)"]} -->
+[Timestamp: 2026/12/09 13:08:10]
