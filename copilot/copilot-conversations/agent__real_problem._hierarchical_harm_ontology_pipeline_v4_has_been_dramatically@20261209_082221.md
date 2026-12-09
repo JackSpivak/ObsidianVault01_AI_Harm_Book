@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":103057,"contextWindow":200000,"updatedAt":1796839529719}'
+usage: '{"usedTokens":119984,"contextWindow":200000,"updatedAt":1796840928561}'
 ---
 
 **user**: real problem.  hierarchical harm ontology pipeline v4  has been dramatically oversimplified.  the council instantiator does not have all of the restrictive and qualifying language that previous verions and council olf experts has.  what happened
@@ -189,3 +189,96 @@ It follows the vault's design-note conventions (`type: design-note`, `status: dr
 I have not touched any skill file, and I have not added the note to [[_Harm Ontology v0.03.01 Bookmark Index]] — say the word and I'll add the index line and the `Decisions_Log` rows for D1/D2 (the two evidence-settled findings) so they stop being re-argued.
 <!-- copilot-message {"tools":["glob (search)","grep (search)","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Perspectives, Disciplines, Traditions and Agency (open).md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/design-note-harm-ontology-v0.03.01-gap-assessment.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","cd \"ObsidianVault01_AI_Harm_Book\"; $p = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\"; $t = Get-Content $p -Raw; \"chars: $($t.Length)\"; \"lines: $((Get-Content $p).Count)\"; \"words: $(($t -split '\\s+').Count)\" (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $p = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\"; $t = Get-Content $p -Raw; $parts = [regex]::Split($t, '(?m)^#### [abc]\\.') ; for ($i=1; $i -lt $parts.Length; $i++) { $head = ($parts[$i] -split \"`n\")[0].Trim(); $body = $parts[$i]; $wc = ($body -split '\\s+' | Where-Object {$_ -match '\\w'}).Count; \"block $i [$head] = $wc words\" } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md"]} -->
 [Timestamp: 2026/12/09 10:53:46]
+
+**user**: thanks.  i am  not clear in this documentation yet whether the current v4 includes any robust provision for evaluating and developing the skos:broader relations that create a rich hierarchy in the generated vocabulary.   one prior version where we worked extensively to develop what we termed "assymmetry" and deep searching of the domain space for real harm examples that were legitimately distinct from one another.   I am a little concerned that some of this work went into the "merge discipline harm" module that was intentionally abandoned in the interest of preserving tradition vocabularies
+
+why is the v4 result have so many top concepts and few leaves?  i would expect the opposite
+[Timestamp: 2026/12/09 11:25:57]
+
+**ai**: 
+
+## Short answer
+
+No. V4 has **no provision that develops `skos:broader`** — it has a *field* for it and nothing that evaluates it. And the run's shape is the predictable fixed point of that omission, not an accident of the ancient council.
+
+## What V4 actually says about `skos:broader`
+
+| Where | What it says | What it constrains |
+|---|---|---|
+| `schemas/15-property-spec.json` line 45 | `skos:broader`, cardinality `0..n`, "Concept IDs or URIs of immediate parent concepts in the hierarchy." | nothing: 0 is legal |
+| `schemas/ledger-schema.json` | `broader_ids: array<string>` | no semantics, no containment test |
+| module 02 Phase 3 | record `broader_ids`/`narrower_ids` "(asymmetrical; may be empty)" | optional |
+| module 03 | neighbour comparison, absorption rationale | compares pairs, never asks whether a valid *parent* exists |
+| module 04 | filters on `status == "merged_metadata_pending"` | **nothing produces that status** |
+
+That last row is the tell. `merged_metadata_pending` is still in the status enum (`enumerated_unmerged, merged_metadata_pending, metadata_complete`), and module 04 still filters for it, but no stage ever sets it. The pipeline retains the vocabulary of a merge step it no longer has.
+
+## Your suspicion is correct, and the receipt is in the build chat
+
+The orchestrator you wrote had five stages. Stage 4 was `04-taxonomy-merger`, and its gate was:
+
+> "Every active concept has a clear hierarchical placement or explicit top-concept status, and unresolved disputes are recorded rather than erased."
+
+Then, at 18:02 on 12-08: *"done. i eliminated one module you will see."* The assistant replied that the modules were "re-numbered and the taxonomy merger integrated correctly" — but the exhibited tree has no merger module, and nothing inherited its gate. What got "integrated" was renumbering. The merger's *function* vanished; only its status strings remained.
+
+Worse, the merger was never where the real discipline lived. The three-move hierarchy rule was in [[Council of Experts Setup.md]] Stage 4 ("Merge Alignment Rule"):
+
+1. `skos:broader` **only** for genuine containment — a true subtype within a compatible mechanism, unit of analysis, and governance/remedial posture;
+2. `skos:closeMatch` to preserve genuinely distinct concepts rather than force a tree fit;
+3. **add a new upper class** when a concept represents a new classifying axis, or park it in staging rather than force a bad parent.
+
+V4 kept moves 1 and 2 (informally, via `closeMatch` and dissents) and **deleted move 3**. Move 3 was the only rule that ever created depth.
+
+## The conflation that did the damage
+
+Two different jobs were treated as one:
+
+- **Identity merging** — deciding that Aristotle's and Cicero's concepts are the same node. Killing this was defensible, and is what the hub-and-spoke decision wanted: preserve tradition vocabularies, don't erase doctrinal difference.
+- **Hierarchy building** — deciding that two distinct concepts share a superordinate. Killing this was not implied by the first, and it is what you actually lost.
+
+You can preserve every tradition's vocabulary *and* co-parent its concepts under an invented, clearly-marked editorial genus with a dissent note. V4 implemented "don't merge" as "don't structure," so the only remaining parent-child links are ones a single tradition supplies internally — and each tradition supplies 2–4 concepts. Depth is therefore bounded at 1 by construction.
+
+The run says this out loud in its own export header: *"broader/narrower links are deliberately sparse (27 of 31 concepts sit at the top level), so the hierarchy mirrors no single tradition."* That sentence rationalizes flatness as purity. It isn't: a cross-tradition upper class doesn't mirror any single tradition; that's why the old rule called it a *new classifying axis*.
+
+## Why the result is many tops and few leaves
+
+Six mechanisms, in order of force:
+
+1. **No placement gate.** Nothing requires a concept to sit under a parent, and nothing requires a top concept to justify its topness. Top-level is the default state; a stage must actively move a node down, and no stage has that job.
+2. **Anti-symmetry has no lower bound.** "Zero pre-prescribed categories" and "no forced balance" forbid the model from *imposing* shape. Nothing forbids *no* shape. A bush with 27 roots and 4 one-level children is perfectly "jagged": depth 0 for 87% of nodes and depth 1 for the rest is maximally uneven. The rule you wrote to force deep branches is satisfied by flatness — 0 is compliant.
+3. **Generation happens at the wrong level.** The only mandatory expansion is "every major primary text corpus must yield at least **two distinct causal mechanisms**." That produces *siblings*, not children. There is no corresponding rule at the genus level, so the tree grows wide by design and deep only by accident.
+4. **Upper classes are expensive to authorize.** Module 03: "No new node without a textual anchor or an explicit, recorded inference from a cited text." An abstract genus ("wrongful exercise of authority") rarely has a single quotable sentence; a mechanism does. So the anchor rule selects against exactly the nodes that create depth — even though traditions *do* name genera (*adikia*, *iniuria*, *nosos*, *kleśa*, *wǔ lún*), and no module ever asks for them.
+5. **Metadata economics tax depth.** Every node costs 15 properties with word budgets, batched at 4 per turn. A structural upper class is the *worst* fit for `dcterms:source`, `skos:example`, and `hovoc:traditionHistoryNote`, yet it pays the same price as a rich leaf. In the single-skill design upper classes were cheap; in V4 they are the most expensive nodes in the run.
+6. **Dissent became an anti-merge reflex.** "Distinct causal explanation ⇒ separate top concept" is exactly what the run did: 5 dissents, 4 parents. Preserving a dispute should have produced *shared parent + closeMatch + dissent*, which is what old move 3 said. Instead dispute terminated structure.
+
+## What the missing layer would have caught
+
+Top-level siblings that are obviously co-parentable, from your own 31:
+
+- `CP-04 Corrupt habituation of youth` (Aristotle) and `CP-12 Corrupting the young` (Socrates) — same mechanism, two roots.
+- `CP-03 Akrasia-driven self-harm`, `CP-17 Passion-driven wrongdoing`, `CP-06 Passion from unexamined impression` — one genus: reason overpowered by appetite.
+- `CP-22 Coercive governance`, `CP-24 Punitive mutilation`, `CP-27 Harmful misgovernment` — one genus: abuse of authority.
+- `CP-18 Fear of death torment`, `CP-19 Superstitious terror` — one genus: terror from false belief about nature.
+
+And the four links that *do* exist are mostly the wrong relation: `CP-26 Name-rectification failure → CP-27 Harmful misgovernment` is cause→effect, not genus→species; `CP-08 Iatrogenic injury → CP-09 Mistimed intervention` is likewise an instance relation. So even the surviving hierarchy is not a containment hierarchy.
+
+## The inversion, stated once
+
+You wanted **vertical asymmetry**: uneven depth because Nāgārjuna's corpus supports four tiers and a Stoic fragment supports one. You got **horizontal asymmetry**: many siblings of varying evidential density, all at depth 0. Those look similar in a "not balanced" audit and are opposite in kind. The anti-symmetry test cannot distinguish them, because it only checks that *shape is not uniform* — never that shape has *depth*.
+
+## What a robust provision would need
+
+Four things, none of them large:
+
+1. **A placement gate** (restore the deleted gate): every concept is either placed under a parent that passes the containment test, or carries an explicit `top_concept_justification`.
+2. **The three-part containment test** from old move 1, applied per edge: same mechanism family, same unit of analysis, same remedial/governance posture.
+3. **A mandatory superordinate search per tradition** before top status is granted — "name the genus your own texts use, or state that the tradition treats this as unitary" — plus *editorial upper classes* explicitly permitted without a textual anchor, marked as such (this is old move 3).
+4. **A shape audit**: top-concept count budget, depth histogram, single-child chains justified, and sibling-distinctness checked at the same level of abstraction.
+
+Also fix the enum: either restore a real merger stage that produces `merged_metadata_pending`, or delete it so the pipeline stops pretending.
+
+I corrected one factual error in [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization]]: I had said the 12-08 run kept `dissents` empty. It did not — it holds five (D-01…D-05); the *sample* is empty and no module owns the field. I also added the flatness evidence (31 concepts / 27 tops / 4 broader links) to section 1.3.
+
+Want me to add this as **P7, Hierarchy Development and `skos:broader` Discipline** — with the merger deletion as its problem statement, the three-move rule as the fix, and the shape audit as the rationale — and then log the deletion of the merger stage as a decision in the design note's table?
+<!-- copilot-message {"tools":["cd \"ObsidianVault01_AI_Harm_Book\"; $t = Get-Content \"copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl\" -Raw; $concepts = ([regex]::Matches($t,'(?m)^hovoc:CP-\\d+')).Count; $broader = ([regex]::Matches($t,'skos:broader')).Count; $narrower = ([regex]::Matches($t,'skos:narrower')).Count; $top = ([regex]::Matches($t,'skos:topConceptOf')).Count; \"concept subjects: $concepts\"; \"skos:broader triples: $broader\"; \"skos:narrower: $narrower\"; \"skos:topConceptOf: $top\" (execute)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json","cd \"ObsidianVault01_AI_Harm_Book\"; Get-Content \"copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl\" -TotalCount 60 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $j = Get-Content \"copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json\" -Raw | ConvertFrom-Json; \"concepts: $($j.concepts.Count)\"; \"dissents: $($j.dissents.Count)\"; \"with broader: $(($j.concepts | Where-Object { $_.broader_ids.Count -gt 0 }).Count)\"; \"without broader: $(($j.concepts | Where-Object { $_.broader_ids.Count -eq 0 }).Count)\"; \"with narrower: $(($j.concepts | Where-Object { $_.narrower_ids.Count -gt 0 }).Count)\"; echo \"--- sample dissent ---\"; $j.dissents[0] | ConvertTo-Json -Depth 4 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; Select-String -Path \"copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl\" -Pattern \"skos:broader|skos:hasTopConcept\" | ForEach-Object { $_.Line.Trim() } | Select-Object -First 40 (execute)","grep (search)","grep (search): copilot/copilot-conversations/agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239.md","read (read): copilot/copilot-conversations/agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239.md","cd \"ObsidianVault01_AI_Harm_Book\"; $j = Get-Content \"copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json\" -Raw | ConvertFrom-Json; $j.concepts | ForEach-Object { \"{0} | {1} | {2} | broader=[{3}] | narrower=[{4}]\" -f $_.id, $_.prefLabel, $_.tradition, ($_.broader_ids -join \",\"), ($_.narrower_ids -join \",\") } (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $t = Get-Content \"copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl\" -Raw; \"closeMatch: \" + ([regex]::Matches($t,'skos:closeMatch')).Count; \"related: \" + ([regex]::Matches($t,'skos:related')).Count; echo \"--- node_type / depth fields in schema ---\"; Select-String -Path \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json\" -Pattern '\"depth\"|node_type|top_concept|status\"' | ForEach-Object { $_.Line.Trim() } | Select-Object -First 15 (execute)","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","cd \"ObsidianVault01_AI_Harm_Book\"; $s = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json\" -Raw | ConvertFrom-Json; $s.properties.concepts.items.properties.status.enum -join \", \"; echo \"--- broader def ---\"; $s.properties.concepts.items.properties.broader_ids | ConvertTo-Json -Depth 5 (execute)"]} -->
+[Timestamp: 2026/12/09 11:25:57]
