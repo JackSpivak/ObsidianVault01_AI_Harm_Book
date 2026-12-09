@@ -20,7 +20,7 @@ related:
 
 Status: **Draft.** This note records design discoveries and proposed fixes. Nothing here is a settled decision unless logged in [[00_Admin_and_Decisions/Decisions_Log.md]]. Items marked *Proposal* are candidates; items marked *Open* are unresolved.
 
-Scope: persona creation, council instantiation, conversational dynamics, and the frame that holds them together — **designing and creating a demonstrably generative instrument** — including what changed when that instrument was modularized into the V4 pipeline.
+Scope: persona creation, council instantiation, conversational dynamics, hierarchy development in the generated vocabulary, and the frame that holds them together — **designing and creating a demonstrably generative instrument** — including what changed when that instrument was modularized into the V4 pipeline.
 
 ## 1. High-level critique of the original design
 
@@ -38,6 +38,8 @@ The design split into two lineages and only one was promoted into the skill.
 - The **persona-quality and generative-dynamics lineage** (rich persona budgets, anti-caricature constraints, granular tradition rules, anti-centroid rule, stochastic entry vectors, analytical move menu, peripheral-thread latching, steelman-before-strike, no-premature-synthesis, conditional convergence, minority dissents, traceable move tags) remained in [[Council of Experts Setup.md]], [[council_of_experts_revised_design_chat.md]], and [[council-of-experts first comprehensive run.md]]. It was not wired into module 01 or into any stage.
 
 The result is a **coverage instrument**: it can enumerate, gate, and record. But it is no longer a demonstrably **generative instrument**: it cannot reliably produce or explain divergent, uptake-driven novelty across runs with the same members and question. The modularization converted a trajectory-producing dialogue into a parallel roster scan with a ledger-shaped output.
+
+A third loss sits outside both lineages. The pipeline's own five-stage architecture included `04-taxonomy-merger`, the only stage whose gate required every concept to have a hierarchical placement or an explicit top-concept status. It was removed before the skill was generated, and no stage inherited its function (see P7).
 
 ### 1.3 Evidence of the drift
 
@@ -57,6 +59,7 @@ The result is a **coverage instrument**: it can enumerate, gate, and record. But
 | P4 | **Uptake as a Structural Requirement** | Cross-examination became parallel reporting; no steelman, no named target, no forced response to a prior claim. |
 | P5 | **Stage Separation: Discovery, Deliberation, Synthesis** | "No premature synthesis" was reduced to inventory-before-tree; deliberation was compressed into the same pass as hierarchy construction. |
 | P6 | **Generativity Evaluation and Ledger Provenance** | Saturation measures count, not uptake; dissents are unowned; reproducibility and non-determinism were resolved by deleting divergence. |
+| P7 | **Hierarchy Development and `skos:broader` Discipline** | The taxonomy-merger stage was deleted and no stage inherited its placement gate; `skos:broader` has no containment test, so the vocabulary flattens to many top concepts and few leaves. |
 
 ## 2. Starting point — verbatim initial procedure we needed to improve
 
@@ -231,6 +234,24 @@ This is the right fix because an instrument is only demonstrable if its claimed 
 
 *Open:* minimum thresholds (how many uptake turns / dissents count as sufficient); where full transcript excerpts live when move_log is too compact.
 
+### P7. Hierarchy Development and `skos:broader` Discipline
+
+#### a. Summary problem statement
+
+V4 has no stage that develops hierarchy. The five-stage design included `04-taxonomy-merger`, whose gate was "Every active concept has a clear hierarchical placement or explicit top-concept status." That module was removed before the skill was written ("done. i eliminated one module you will see"), and no stage inherited the gate. What remains is a `skos:broader` field with cardinality `0..n` and the rule "Concept IDs or URIs of immediate parent concepts": no containment test, no top-concept justification, no depth or branching audit. The status enum still lists `merged_metadata_pending`, but no producer sets it, so the pipeline keeps the vocabulary of a merge step it no longer performs.
+
+The result is not an accident of the ancient council. The 2026-12-08 run holds 31 concepts, **27 at top level**, with 4 `skos:broader` links, all intra-tradition, and its SKOS export rationalizes the flatness as deliberate. A vocabulary built this way enumerates harms but cannot express that two harms are species of one genus, which is the difference between a list and a hierarchy.
+
+#### b. Summary proposed fix or fixes statement
+
+Restore hierarchy development as a distinct, gated stage (a rebuilt `04-taxonomy-merger`, or the synthesis stage in P5) with four enforceable rules. (1) **Placement gate:** every concept is either under a parent that passes containment, or carries a written `top_concept_justification`. (2) **Containment test:** an edge is legal only if parent and child share a mechanism family, a unit of analysis, and a remedial/governance posture; otherwise the link is `skos:closeMatch`, not `skos:broader`. (3) **Genus search before top status:** for each tradition, name the superordinate its own texts use (e.g. *adikia*, *iniuria*, *nosos*, *kleśa*, *wǔ lún*), or record that the tradition treats the concept as unitary. Editorial upper classes are explicitly permitted without a textual anchor, marked `hovoc:nodeType editorialUpperClass`, so cross-tradition structure does not require inventing a citation. (4) **Shape audit:** report top-concept count, depth histogram, single-child chains with justification, and sibling-distinctness at each level. Repair the enum so `merged_metadata_pending` has a producer.
+
+#### c. Rationale for the fix
+
+This is the right fix because the failure is not that the model refused to nest concepts; nothing asked it to, and the textual-anchor rule actively discouraged abstract parents. The gate supplies the demand, the containment test the criterion, the genus search the raw material, and the audit makes the outcome visible. This separates two functions conflated when the merger was dropped: **identity merging** (declaring two traditions' concepts the same node) and **hierarchy building** (placing distinct concepts under a shared superordinate). The hub-and-spoke decision rejected the first; it never required rejecting the second. Alternatives considered: (1) a depth quota — rejected because it prescribes the conclusion, as the earlier "five mandatory branches" proposal did; (2) `skos:closeMatch` alone — rejected because associative links cannot carry subsumption; (3) leaving placement to the metadata pass — rejected because 15 properties per node make structure the most expensive output. The audit converts flatness from an unmarked default into a recorded decision.
+
+*Open:* top-concept budget per scheme; whether editorial upper classes receive the full 15-property record or a reduced structural record (the cost asymmetry noted above); whether the genus search belongs to the synthesis stage or to the (restored) merger stage.
+
 ## 4. Cross-cutting decisions and unresolved items
 
 | ID | Item | Status | Notes |
@@ -243,6 +264,10 @@ This is the right fix because an instrument is only demonstrable if its claimed 
 | D6 | Should `provisional-council-of-experts` be updated? | Open | It is older and even thinner; updating it would reduce drift but changes an existing skill. |
 | D7 | Minimum viable deliberation quorum | Open | Needed so 02b cannot be satisfied by a ceremonial one-line "cross-examination". |
 | D8 | Dissent ownership | Proposal | Module 02b/03 produces dissents; 04 preserves them in `skos:editorialNote` / `hovoc:ontologyHistoryNote` as appropriate, not as substitutes. |
+| D9 | Did V4 ever contain a hierarchy-building stage? | Settled (evidence) | Yes, in the pasted architecture: `04-taxonomy-merger`, with the gate "Every active concept has a clear hierarchical placement or explicit top-concept status". Removed by author before generation ("i eliminated one module you will see"); no stage inherited the gate. |
+| D10 | Does preserving tradition vocabularies forbid shared superordinates? | Proposal | No. It forbids declaring two traditions' concepts identical. A marked editorial upper class plus `skos:closeMatch` preserves difference and structure at once; the old Merge Alignment Rule move 3 ("add a new upper class / staging") did exactly this. |
+| D11 | Should `merged_metadata_pending` stay in the status enum? | Proposal | Only if a producer is restored. Otherwise delete it; a status nothing sets advertises a pipeline step that does not exist. |
+| D12 | Top-concept budget and structural-node cost | Open | A scheme with 27 top concepts is a list, not a hierarchy. Also unresolved whether editorial upper classes pay the full 15-property price. |
 
 ## 5. Implementation sequence (when approved)
 
@@ -251,8 +276,9 @@ This is the right fix because an instrument is only demonstrable if its claimed 
 3. Add deliberation stage (P3–P5): new module + SKILL.md stage ordering + ledger schema fields (`run_seed`, `move_log`, `dissents` population contract).
 4. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]] to remove synthesis responsibility (inventory + projections only, or inventory only).
 5. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]] / new synthesis module for uptake schema and dissent handling.
-6. Mirror the persona contract into [[copilot/skills/council-of-experts/SKILL.md]] and decide on [[copilot/skills/provisional-council-of-experts/SKILL.md]].
-7. Run one small A/B test: same roster/question, two seeds, compare move logs and resulting taxonomy divergence.
+6. Restore hierarchy development (P7): placement gate, containment test, genus search, shape audit, editorial upper classes, status-enum repair. Either rebuild `modules/04-taxonomy-merger.md` or fold the rules into the synthesis stage; do this **before** metadata population, so the 15-property pass runs on a settled tree.
+7. Mirror the persona contract into [[copilot/skills/council-of-experts/SKILL.md]] and decide on [[copilot/skills/provisional-council-of-experts/SKILL.md]].
+8. Run two tests: (a) same roster/question, two seeds, compare move logs and taxonomy divergence; (b) re-export the 12-08 ancient-council ledger through the restored hierarchy stage and measure the change in top-concept count, depth histogram, and sibling co-parenting.
 
 ## 6. Evidence / sources
 
@@ -264,6 +290,8 @@ This is the right fix because an instrument is only demonstrable if its claimed 
 - Rich persona/engagement source: [[Council of Experts Setup.md]]
 - Generativity/rule design conversation: [[council_of_experts_revised_design_chat.md]]
 - First comprehensive run / revised design: [[council-of-experts first comprehensive run.md]]
-- Build chat containing the thin module paste: [[copilot/copilot-conversations/agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239.md]]
+- Build chat containing the thin module paste: [[copilot/copilot-conversations/agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239.md]] — also contains the five-stage architecture with `04-taxonomy-merger` (line ~135), its placement gate (line ~138), and the author's "i eliminated one module you will see" (line ~545).
+- Merge Alignment Rule (three moves: `skos:broader` / `skos:closeMatch` / new upper class or staging): [[Council of Experts Setup.md]] Stage 4, lines ~305–310.
 - V4 test run showing compression: [[copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json]]
+- V4 SKOS export showing flat shape (27 of 31 concepts at top level, 4 `skos:broader`, 11 `skos:closeMatch`): `copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl`
 - Git provenance: `36a33e4 vault backup: 2026-12-08 18:58:10` (introduced V4 files; no prior V4 history). 
