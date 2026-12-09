@@ -1,12 +1,11 @@
 ﻿{
   "run_id": "hovoc-v4-ancient-council-20261208-01",
   "domain": "Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts",
-  "active_stage": "completed",
+  "active_stage": "04-metadata-populator",
   "completed_stages": [
     "01-council-instantiator",
     "02-domain-enumerator",
-    "03-perspective-iterator",
-    "04-metadata-populator"
+    "03-perspective-iterator"
   ],
   "roster": [
     {
@@ -198,6 +197,14 @@
       "saturation_reached": true,
       "saturation_gate": "inter_council_saturation",
       "notes": "Single-pass draft run. Sweep added CP-08 (clinical environmental disease burden), CP-21 (usefulness-trap harm), CP-25 (samaya/lineage rupture). Marginal yield 13.64% (3/22 baseline). Remaining candidate splits failed ontological distinction or textual provenance gate for this pass; inter-council saturation recorded and run moved to metadata population."
+    },
+    {
+      "pass_number": 2,
+      "new_concepts_added": 6,
+      "marginal_yield_pct": 24.0,
+      "saturation_reached": false,
+      "saturation_gate": "not_reached",
+      "notes": "Coverage gap-fill pass: added CP-26–CP-31 for Confucian Ethics, Vajrayana Tantra, and Kagyu Lineage, which had raw inventory but no concepts. Metadata population is pending; this pass targets stage-02 coverage, not saturation."
     }
   ],
   "concepts": [
@@ -1075,6 +1082,120 @@
         "hovoc:ontologyHistoryNote": "Added during perspective iteration from the useless-tree motif; metadata completed in batch 5.",
         "hovoc:traditionHistoryNote": "Zhuangzi's parables contrast the fate of useful things with the preservation of the useless."
       }
+    },
+    {
+      "id": "CP-26",
+      "prefLabel": "Name-rectification failure",
+      "tradition": "Confucian Ethics",
+      "archetype": "Ritual Cultivator",
+      "author_figure": "Confucius",
+      "source_text": "Analects 12.11, 13.3",
+      "harm_mechanism": "When names and roles do not match conduct, speech and governance become distorted, producing social disorder and moral confusion.",
+      "domain_of_impact": "social/political",
+      "debate_origin": "Rectification of names (zhengming) and the relation between language, role, and order.",
+      "neighbor_notes": "Covers RI-29 and, by extension, RI-30 (filial/humane neglect as a failure of role-names). Related to CP-27 and CP-01.",
+      "saturation_notes": "Held as one concept because the mismatch of names and roles is the shared causal mechanism; splitting filial and political variants would duplicate the same mechanism at different scales.",
+      "broader_ids": [],
+      "narrower_ids": ["CP-27"],
+      "related_ids": ["CP-01"],
+      "close_match_ids": [],
+      "status": "enumerated_unmerged",
+      "metadata_15": {}
+    },
+    {
+      "id": "CP-27",
+      "prefLabel": "Harmful misgovernment",
+      "tradition": "Confucian Ethics",
+      "archetype": "Ritual Cultivator",
+      "author_figure": "Confucius",
+      "source_text": "Analects 12.9, 12.18; 16.1",
+      "harm_mechanism": "Bad governance produces deprivation, conflict, and moral breakdown among the governed.",
+      "domain_of_impact": "political/material",
+      "debate_origin": "The ruler's role in securing the people's welfare and moral order.",
+      "neighbor_notes": "Narrower than name-rectification failure; related to CP-22 (coercive governance harm) and CP-01 (civic injustice).",
+      "saturation_notes": "Held because material deprivation and political disorder are concrete harms distinct from the linguistic-role mechanism.",
+      "broader_ids": ["CP-26"],
+      "narrower_ids": [],
+      "related_ids": ["CP-22", "CP-01"],
+      "close_match_ids": [],
+      "status": "enumerated_unmerged",
+      "metadata_15": {}
+    },
+    {
+      "id": "CP-28",
+      "prefLabel": "Obscuration by ignorance",
+      "tradition": "Vajrayana Tantra",
+      "archetype": "Tantric Transformer",
+      "author_figure": "Padmasambhava",
+      "source_text": "Padmasambhava, The Tibetan Book of the Dead (Bardo Thodol) tradition; advice texts",
+      "harm_mechanism": "Ignorance and fear fix beings in confused perception and suffering cycles, obstructing recognition of their nature.",
+      "domain_of_impact": "spiritual/psychological",
+      "debate_origin": "Bardo teachings on recognition and liberation; ignorance as the root of cyclic suffering.",
+      "neighbor_notes": "Root Vajrayana harm; related to CP-29 (broken samaya) and CP-13 (Socratic unexamined ignorance) as a cross-tradition close match.",
+      "saturation_notes": "Held as a root because further splits into specific obscurations would multiply synonyms for the same cognitive-spiritual mechanism at this pass.",
+      "broader_ids": [],
+      "narrower_ids": [],
+      "related_ids": ["CP-29"],
+      "close_match_ids": ["CP-13"],
+      "status": "enumerated_unmerged",
+      "metadata_15": {}
+    },
+    {
+      "id": "CP-29",
+      "prefLabel": "Broken samaya commitment",
+      "tradition": "Vajrayana Tantra",
+      "archetype": "Tantric Transformer",
+      "author_figure": "Padmasambhava",
+      "source_text": "Padmasambhava, Samaya vows in terma literature (general)",
+      "harm_mechanism": "Violation of tantric commitments damages trust, practice, and communal integrity, obstructing liberation.",
+      "domain_of_impact": "spiritual/relational",
+      "debate_origin": "Samaya as the binding commitment between practitioner, teacher, and lineage.",
+      "neighbor_notes": "Related to CP-28 (obscuration) and CP-30 (betrayal of lineage trust); close match to CP-30 across traditions.",
+      "saturation_notes": "Held because broken commitment is a relational harm distinct from ignorance.",
+      "broader_ids": [],
+      "narrower_ids": [],
+      "related_ids": ["CP-28", "CP-30"],
+      "close_match_ids": ["CP-30"],
+      "status": "enumerated_unmerged",
+      "metadata_15": {}
+    },
+    {
+      "id": "CP-30",
+      "prefLabel": "Betrayal of lineage trust",
+      "tradition": "Kagyu Lineage",
+      "archetype": "Translator-Disciplined",
+      "author_figure": "Marpa",
+      "source_text": "The Life of Marpa the Translator (Tsangnyon Heruka)",
+      "harm_mechanism": "Broken trust between teacher and disciple obstructs transmission and causes emotional and spiritual anguish.",
+      "domain_of_impact": "relational/spiritual",
+      "debate_origin": "Guru-disciple trust and the fidelity of transmission in the Kagyu lineage.",
+      "neighbor_notes": "Related to CP-29 (broken samaya) and CP-31 (undisciplined practice); close match to CP-29 across traditions.",
+      "saturation_notes": "Held because betrayal of trust is a distinct relational mechanism, not a synonym for ignorance or indiscipline.",
+      "broader_ids": [],
+      "narrower_ids": [],
+      "related_ids": ["CP-29", "CP-31"],
+      "close_match_ids": ["CP-29"],
+      "status": "enumerated_unmerged",
+      "metadata_15": {}
+    },
+    {
+      "id": "CP-31",
+      "prefLabel": "Undisciplined practice hardship",
+      "tradition": "Kagyu Lineage",
+      "archetype": "Translator-Disciplined",
+      "author_figure": "Marpa",
+      "source_text": "The Life of Marpa the Translator; songs of Marpa/Milarepa cycle",
+      "harm_mechanism": "Lack of discipline and wrong effort produces avoidable suffering and failed realization.",
+      "domain_of_impact": "spiritual/psychological",
+      "debate_origin": "The role of perseverance and disciplined practice in Kagyu training.",
+      "neighbor_notes": "Related to CP-30 (betrayal of lineage trust) and CP-04 (corrupt habituation) as a cross-tradition close match.",
+      "saturation_notes": "Held because wrong effort is a distinct causal mechanism from broken trust.",
+      "broader_ids": [],
+      "narrower_ids": [],
+      "related_ids": ["CP-30"],
+      "close_match_ids": ["CP-04"],
+      "status": "enumerated_unmerged",
+      "metadata_15": {}
     }
   ],
   "dissents": [
@@ -1101,6 +1222,12 @@
       "concept_ids": ["CP-18", "CP-19"],
       "opposing_traditions": ["Epicurean Naturalism", "Vajrayana Tantra"],
       "summary": "Lucretius treats fear of death and superstition as harms to be dissolved by natural explanation; Padmasambhava treats ignorance of death as a spiritual obscuration to be transformed through practice. The disagreement concerns the remedy, not the reality of suffering."
+    },
+    {
+      "dissent_id": "D-05",
+      "concept_ids": ["CP-26", "CP-13"],
+      "opposing_traditions": ["Confucian Ethics", "Socratic Dialectic"],
+      "summary": "Confucius locates harm in the mismatch of names, roles, and relational duties; Socrates locates it in unexamined belief and damage to the individual soul. The council retained both because the Confucian remedy is ritual and relational rectification, while the Socratic remedy is dialectical examination."
     }
   ]
 }
