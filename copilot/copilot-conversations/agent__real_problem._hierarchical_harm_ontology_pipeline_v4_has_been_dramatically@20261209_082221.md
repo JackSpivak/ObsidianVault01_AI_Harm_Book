@@ -646,3 +646,11 @@ Cost: one more file, one more link to maintain. Benefit: the next person who ask
 If you prefer a single file, I will put both inside the design note as §3 P8 and `## 7. Appendix`, and accept the length. Say which and I will write it.
 <!-- copilot-message {"tools":["glob (search)","cd \"01_Harm_Ontology_Engine\\v0.03.01\"; Get-ChildItem -Directory | Select-Object -ExpandProperty Name (execute)","cd \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\"; Get-ChildItem -Recurse -File | Select-Object -First 30 -ExpandProperty Name (execute)"]} -->
 [Timestamp: 2026/12/09 12:40:14]
+
+**user**: i think a approved (incorrectly) folding usageExample  into skos:example possibly at some time.
+originally i intended this distinction to keep admin example cleanly divided from ontological example ie example of how to "handle this" vs an example of what this HarmCategory looks like in the real world
+[Timestamp: 2026/12/09 12:49:36]
+
+**ai**: 
+<!-- copilot-message {"tools":["grep (search)","cd \"ObsidianVault01_AI_Harm_Book\"; Get-Content \"council-of-experts first comprehensive run.md\" -TotalCount 12; echo \"---- timestamps near the fold ----\"; $l = Get-Content \"council-of-experts first comprehensive run.md\"; 1750..1900 | ForEach-Object { if ($l[$_] -match \"Timestamp\") { \"$($_+1): $($l[$_])\" } } | Select-Object -First 6 (execute)"]} -->
+[Timestamp: 2026/12/09 12:49:36]
