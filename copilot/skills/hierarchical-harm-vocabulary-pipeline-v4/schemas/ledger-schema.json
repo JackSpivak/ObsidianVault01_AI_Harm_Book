@@ -50,6 +50,68 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "persona_budget": {
+      "type": "object",
+      "description": "The persona specification this run was judged against (module 01). Recorded so the gate can be re-run; a run that does not state its budget cannot be re-tested.",
+      "properties": {
+        "core_perspective_words": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Inclusive [min, max] word range.",
+          "default": [75, 140]
+        },
+        "mental_models_bullets": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [3, 4]
+        },
+        "communication_style_words": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [90, 160]
+        },
+        "rules_of_engagement_bullets": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [3, 4]
+        },
+        "blind_spots_words": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [80, 150]
+        },
+        "bullet_min_words": {
+          "type": "integer",
+          "default": 15
+        },
+        "bullet_total_min_words": {
+          "type": "integer",
+          "default": 60
+        },
+        "tradition_max_words": {
+          "type": "integer",
+          "default": 3
+        },
+        "requires_named_rival": {
+          "type": "boolean",
+          "default": true
+        },
+        "requires_tradition_prohibition": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
     "roster": {
       "type": "array",
       "items": {
@@ -81,7 +143,28 @@
               "communication_style": { "type": "string" },
               "rules_of_engagement": { "type": "string" },
               "blind_spots_and_friction": { "type": "string" }
+            },
+            "description": "Full-budget prose. Bullet and paragraph breaks are preserved as newlines inside the string: structure is content. Never truncated, summarized, or re-wrapped downstream."
+          },
+          "dimension_word_counts": {
+            "type": "object",
+            "description": "Derived at gate time and recomputed at export; a mismatch means the text was edited after the gate and the member must be re-tested. Whitespace-split tokens after removing list markers.",
+            "properties": {
+              "core_perspective": { "type": "integer" },
+              "mental_models": { "type": "integer" },
+              "communication_style": { "type": "integer" },
+              "rules_of_engagement": { "type": "integer" },
+              "blind_spots_and_friction": { "type": "integer" }
             }
+          },
+          "rival_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Roster ids of the members this persona clashes with, as named in blind_spots_and_friction. Resolves the rival by identity, not by tradition string."
+          },
+          "centroid_note": {
+            "type": "string",
+            "description": "One sentence stating a claim this persona would make that at least one other roster member would reject. The anti-centroid test."
           }
         }
       }
@@ -199,6 +282,11 @@
           "concept_ids": {
             "type": "array",
             "items": { "type": "string" }
+          },
+          "member_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Roster ids of the members who dissent. Use this rather than matching opposing_traditions by string: two members may share a tradition label."
           },
           "opposing_traditions": {
             "type": "array",

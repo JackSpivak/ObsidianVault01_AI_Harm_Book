@@ -192,6 +192,13 @@ ho:producedConcept a owl:ObjectProperty ;
     rdfs:range skos:Concept ;
     skos:definition "Relates a member to a category that member produced, so that every category has a responsible author and every member's yield is countable."@en .
 
+ho:clashesWith a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "clashes with"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:CouncilMember ;
+    rdfs:range ho:CouncilMember ;
+    skos:definition "Relates a member to the roster members that member is structurally opposed to, resolving the rival named in the blind-spots text by identity rather than by matching tradition labels. Symmetric: if A clashes with B, B clashes with A."@en .
+
 ##############################################################################
 # Dissent record
 ##############################################################################
