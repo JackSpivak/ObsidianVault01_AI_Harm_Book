@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":71418,"contextWindow":200000,"updatedAt":1796842361611}'
+usage: '{"usedTokens":87337,"contextWindow":200000,"updatedAt":1796843002433}'
 ---
 
 **user**: real problem.  hierarchical harm ontology pipeline v4  has been dramatically oversimplified.  the council instantiator does not have all of the restrictive and qualifying language that previous verions and council olf experts has.  what happened
@@ -435,3 +435,34 @@ So: nothing to recover from the file. What it contributes to the plan is not con
 
 Want me to add those two edits now — one sentence in P7 plus a `D13` row for the consolidated skill's disposition?
 [Timestamp: 2026/12/09 11:52:02]
+
+**user**: yes. and then if it contributes nothing substantive we should delete it and any links to it to reduce unnecessary complexity, misunderstanding and drift
+[Timestamp: 2026/12/09 12:00:26]
+
+**ai**: Done. The file is gone, the two clarifications are recorded, and nothing points at the deleted path.
+
+**Design note edits** — [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization]]
+
+| Location | Change |
+|---|---|
+| P7, after rationale | New paragraph: **"one rule is overridden, not added."** The "no single-child compression unless justified by the Textual Provenance Gate" clause cannot apply to editorial upper classes — they have no text to cite, so the clause would reject by construction the only mechanism that creates cross-tradition depth. The placement gate overrides it for `hovoc:nodeType editorialUpperClass`; justification is the containment test plus the dissent record. Placed *outside* the a/b/c triad so the word bands stay at 172 / 156 / 200. |
+| D13 | New row, settled 2026-12-09: created on request 12-08; rule-by-rule audit found nothing not already preserved or replaced; only unique content was form factor; deleted; no rule lost. |
+| D6 | Updated: after D13, `provisional-council-of-experts` is now the **only** remaining duplicate — make it a thin pointer or retire it. |
+| Frontmatter `related` | Consolidated-skill link removed entirely. |
+| §1.3 evidence | Rewritten as a past-tense record: created `36a33e4`, deleted 2026-12-09 under D13, persona block character-identical to module 01. No wikilink. |
+| §5 step 7 | Now: "Retire duplicate council definitions rather than mirroring into them. `council-of-experts` is deleted (D13); decide whether `provisional-council-of-experts` becomes a thin pointer or is retired (D6). Keep exactly one persona contract, in module 01." |
+| §6 evidence | Replaced with a non-link record: path, 79 lines, commit, why it was cited, and why deletion loses no rule. |
+
+**Deletion** — `copilot/skills/council-of-experts/` removed (`git status: D`). Recoverable from `36a33e4` if the fast single-pass form is ever wanted again; the wrapper approach remains available without restoring its rules.
+
+**Reference sweep** — the only remaining occurrences of the path are:
+- the deliberate historical line in the design note §6 (plain text, no link);
+- chat transcripts in `copilot/copilot-conversations/`, which I did not touch — they are session records, and editing them would falsify the provenance trail that D13 depends on.
+
+No `.obsidian` config referenced it, so the skill registry drops it on reload.
+
+One consequence worth naming: `provisional-council-of-experts` is now the single stale definition of the persona contract. If it stays as-is, a model choosing it gets the thin version with no ledger, no gates, and no P1–P7 — the same failure mode, one copy instead of two. Retiring it, or reducing it to a pointer, is the last piece of deduplication.
+
+Next in the sequence is step 1: patching `modules/01-council-instantiator.md` with P1 plus the persona-side P2. Say when.
+<!-- copilot-message {"tools":["cd \"ObsidianVault01_AI_Harm_Book\"; echo \"=== wikilinks to the skill file ===\"; Select-String -Path \"**/*.md\" -Pattern \"\\[\\[copilot/skills/council-of-experts\" -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Filename):$($_.LineNumber)\" }; echo \"\"; echo \"=== plain path references ===\"; Select-String -Path \"**/*.md\" -Pattern \"skills/council-of-experts/SKILL\" -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Filename):$($_.LineNumber)\" } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","cd \"ObsidianVault01_AI_Harm_Book\"; Get-ChildItem -Recurse -Filter *.md | Select-String -Pattern \"skills/council-of-experts\" | ForEach-Object { \"$($_.Path.Replace('','')) :$($_.LineNumber)\" } (execute)","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","cd \"ObsidianVault01_AI_Harm_Book\"; Remove-Item -Path \"copilot\\skills\\council-of-experts\" -Recurse -Force; echo \"=== exists? ===\"; Test-Path \"copilot\\skills\\council-of-experts\"; echo \"=== remaining skills dirs ===\"; Get-ChildItem \"copilot\\skills\" -Directory | Select-Object -ExpandProperty Name; echo \"=== git status (skills) ===\"; git status --short -- \"copilot/skills\" (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $p = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\"; echo \"=== remaining refs to the deleted skill (excluding chat logs) ===\"; Get-ChildItem -Recurse -Filter *.md | Where-Object { $_.FullName -notmatch 'copilot\\\\copilot-conversations' } | Select-String -Pattern \"skills/council-of-experts\" | ForEach-Object { \"$($_.Path) :$($_.LineNumber)\" }; echo \"\"; echo \"=== P7 note paragraph ===\"; $t = Get-Content $p -Raw; $i = $t.IndexOf(\"Note — one rule is overridden\"); $t.Substring($i-60, 780); echo \"\"; echo \"=== a/b/c word counts ===\"; $s = $t.IndexOf(\"### P7.\"); $e = $t.IndexOf(\"## 4. Cross-cutting\"); $blk = $t.Substring($s, $e-$s); foreach ($sec in @('#### a.','#### b.','#### c.')) { $x = $blk.IndexOf($sec); $y = $blk.IndexOf('####', $x+5); if ($y -lt 0) { $y = $blk.IndexOf('**Note', $x) }; $body = $blk.Substring($x+$sec.Length, $y-$x-$sec.Length); \"{0} = {1} words\" -f $sec, (($body -split '\\s+' | Where-Object {$_ -match '\\w'}).Count) } (execute)","grep (search)","grep (search): .obsidian","cd \"ObsidianVault01_AI_Harm_Book\"; git status --short (execute)"]} -->
+[Timestamp: 2026/12/09 12:00:26]

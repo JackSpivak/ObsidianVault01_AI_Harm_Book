@@ -9,7 +9,6 @@ related:
   - "[[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]]"
   - "[[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]]"
   - "[[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]]"
-  - "[[copilot/skills/council-of-experts/SKILL.md]]"
   - "[[Council of Experts Setup.md]]"
   - "[[council_of_experts_revised_design_chat.md]]"
   - "[[council-of-experts first comprehensive run.md]]"
@@ -44,7 +43,7 @@ A third loss sits outside both lineages. The pipeline's own five-stage architect
 ### 1.3 Evidence of the drift
 
 - [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]] is a near-verbatim transcription of the "Module 01" text pasted into the 2026-12-08 build chat (`agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239`). The only substantive additions in V4 are "without role duplication, persona drift, or high-altitude reductionism" and the "Scope Integrity Check (Anti-Reductionist)" calibration bullet. The restrictive/qualifying persona language from Setup.md is absent.
-- The V4 consolidated [[copilot/skills/council-of-experts/SKILL.md]] and the v3 pipeline module carry the same thin persona contract. The Setup.md prompt is materially richer but lives outside the skill chain.
+- A consolidated `council-of-experts` skill (created 2026-12-08 in `36a33e4`, deleted 2026-12-09 under D13) carried the same thin persona contract as the v3 pipeline module — its persona block was character-identical to module 01's header plus five dimensions. The Setup.md prompt is materially richer but lives outside the skill chain.
 - The actual V4 run [[copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json]] shows the compression: 11 members with one-line dimensions; Socrates (R-04) has a single-sentence `rules_of_engagement` and blind spots that name no rival; traditions read as umbrellas (`Stoic Discipline`, `Daoist Cosmology`, `Kagyu Lineage`) of the kind Setup.md explicitly forbade.
 - The ledger schema contains a top-level `dissents` array, but **no module assigns it**. `schemas/sample-ledger.json` keeps it empty, and the 2026-12-08 run filled five dissents (D-01 to D-05) ad hoc while executing, which shows the field is usable but the contract is unenforced.
 - The hierarchy is almost entirely flat: the run has 31 concepts, **27 of them top concepts**, with only 4 `skos:broader` links, all intra-tradition. The SKOS export header states this is deliberate ("27 of 31 concepts sit at the top level"). No stage in V4 requires a concept to be placed under a parent or to justify top-concept status.
@@ -250,6 +249,8 @@ Restore hierarchy development as a distinct, gated stage (a rebuilt `04-taxonomy
 
 This is the right fix because the failure is not that the model refused to nest concepts; nothing asked it to, and the textual-anchor rule actively discouraged abstract parents. The gate supplies the demand, the containment test the criterion, the genus search the raw material, and the audit makes the outcome visible. This separates two functions conflated when the merger was dropped: **identity merging** (declaring two traditions' concepts the same node) and **hierarchy building** (placing distinct concepts under a shared superordinate). The hub-and-spoke decision rejected the first; it never required rejecting the second. Alternatives considered: (1) a depth quota — rejected because it prescribes the conclusion, as the earlier "five mandatory branches" proposal did; (2) `skos:closeMatch` alone — rejected because associative links cannot carry subsumption; (3) leaving placement to the metadata pass — rejected because 15 properties per node make structure the most expensive output. The audit converts flatness from an unmarked default into a recorded decision.
 
+**Note — one rule is overridden, not added.** The surviving clause "no single-child compression unless justified by the Textual Provenance Gate" cannot apply to editorial upper classes: they have no primary text to justify them, so the clause would reject by construction the only mechanism that creates cross-tradition depth. The placement gate above therefore overrides it for nodes marked `hovoc:nodeType editorialUpperClass`: such a node may be single-child, and its justification is the containment test plus the dissent record, not a citation. This is the one place where P7 changes an existing rule rather than adding to it.
+
 *Open:* top-concept budget per scheme; whether editorial upper classes receive the full 15-property record or a reduced structural record (the cost asymmetry noted above); whether the genus search belongs to the synthesis stage or to the (restored) merger stage.
 
 ## 4. Cross-cutting decisions and unresolved items
@@ -261,13 +262,14 @@ This is the right fix because the failure is not that the model refused to nest 
 | D3 | Is the fix to restore Setup.md prose verbatim? | Proposal | Restore the constraints, but place them as enforceable module contracts/gates; avoid duplicating long prose in multiple places without a single source. |
 | D4 | Where should deliberation live? | Open | New `02b` stage vs re-scoped `03`; affects numbering of all downstream modules and schemas. |
 | D5 | How to reconcile reproducibility and non-determinism? | Proposal | Deterministic artifact + seeded trajectory log + explicit run seed. |
-| D6 | Should `provisional-council-of-experts` be updated? | Open | It is older and even thinner; updating it would reduce drift but changes an existing skill. |
+| D6 | Should `provisional-council-of-experts` be updated? | Open | It is older and even thinner; after D13 removed the consolidated skill it is the only remaining duplicate of the persona contract. Make it a thin pointer to module 01, or retire it. |
 | D7 | Minimum viable deliberation quorum | Open | Needed so 02b cannot be satisfied by a ceremonial one-line "cross-examination". |
 | D8 | Dissent ownership | Proposal | Module 02b/03 produces dissents; 04 preserves them in `skos:editorialNote` / `hovoc:ontologyHistoryNote` as appropriate, not as substitutes. |
 | D9 | Did V4 ever contain a hierarchy-building stage? | Settled (evidence) | Yes, in the pasted architecture: `04-taxonomy-merger`, with the gate "Every active concept has a clear hierarchical placement or explicit top-concept status". Removed by author before generation ("i eliminated one module you will see"); no stage inherited the gate. |
 | D10 | Does preserving tradition vocabularies forbid shared superordinates? | Proposal | No. It forbids declaring two traditions' concepts identical. A marked editorial upper class plus `skos:closeMatch` preserves difference and structure at once; the old Merge Alignment Rule move 3 ("add a new upper class / staging") did exactly this. |
 | D11 | Should `merged_metadata_pending` stay in the status enum? | Proposal | Only if a producer is restored. Otherwise delete it; a status nothing sets advertises a pipeline step that does not exist. |
 | D12 | Top-concept budget and structural-node cost | Open | A scheme with 27 top concepts is a list, not a hierarchy. Also unresolved whether editorial upper classes pay the full 15-property price. |
+| D13 | Consolidated `council-of-experts` skill | Settled (2026-12-09) | Created 12-08 on request as a single-file 01–03 rendition. Rule-by-rule audit found nothing in it that is not already preserved or replaced by the pipeline core rules and P1–P7: its persona block was character-identical to module 01, and its only unique content was form factor (01–03 as one sequence). Deleted to remove a third copy of the thin contract. No rule lost; P7's editorial-upper-class override recorded instead. |
 
 ## 5. Implementation sequence (when approved)
 
@@ -277,7 +279,7 @@ This is the right fix because the failure is not that the model refused to nest 
 4. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]] to remove synthesis responsibility (inventory + projections only, or inventory only).
 5. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]] / new synthesis module for uptake schema and dissent handling.
 6. Restore hierarchy development (P7): placement gate, containment test, genus search, shape audit, editorial upper classes, status-enum repair. Either rebuild `modules/04-taxonomy-merger.md` or fold the rules into the synthesis stage; do this **before** metadata population, so the 15-property pass runs on a settled tree.
-7. Mirror the persona contract into [[copilot/skills/council-of-experts/SKILL.md]] and decide on [[copilot/skills/provisional-council-of-experts/SKILL.md]].
+7. Retire duplicate council definitions rather than mirroring into them. `council-of-experts` is deleted (D13); decide whether `provisional-council-of-experts` becomes a thin pointer to module 01 or is retired (D6). Keep exactly one persona contract, in module 01.
 8. Run two tests: (a) same roster/question, two seeds, compare move logs and taxonomy divergence; (b) re-export the 12-08 ancient-council ledger through the restored hierarchy stage and measure the change in top-concept count, depth histogram, and sibling co-parenting.
 
 ## 6. Evidence / sources
@@ -286,7 +288,7 @@ This is the right fix because the failure is not that the model refused to nest 
 - V3 module 01 baseline: [[copilot/skills/hierarchical-harm-vocabulary-pipeline/modules/01-council-instantiator.md]]
 - V4 pipeline parent: [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md]]
 - V4 enumerator / iterator / populator: [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]], [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]], [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/04-metadata-populator.md]]
-- Consolidated V4 council skill: [[copilot/skills/council-of-experts/SKILL.md]]
+- Consolidated V4 council skill (deleted 2026-12-09 under D13): `copilot/skills/council-of-experts/SKILL.md`, 79 lines, created in `36a33e4`. Recorded here because it was evidence for §1.3; the file no longer exists. It was a strict subset of the pipeline core rules plus module 01's thin persona contract, with no unique constraint, so its deletion loses no rule.
 - Rich persona/engagement source: [[Council of Experts Setup.md]]
 - Generativity/rule design conversation: [[council_of_experts_revised_design_chat.md]]
 - First comprehensive run / revised design: [[council-of-experts first comprehensive run.md]]
