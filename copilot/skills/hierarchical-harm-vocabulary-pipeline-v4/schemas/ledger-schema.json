@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HOVOC Pipeline Ledger Schema (V4)",
+  "type": "object",
+  "required": [
+    "run_id",
+    "domain",
+    "active_stage",
+    "completed_stages",
+    "roster",
+    "raw_inventory",
+    "concepts",
+    "dissents"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Unique identifier for this pipeline run or council integration pass."
+    },
+    "domain": {
+      "type": "string",
+      "description": "Target harm domain or disciplinary council scope."
+    },
+    "active_stage": {
+      "type": "string",
+      "enum": [
+        "01-council-instantiator",
+        "02-domain-enumerator",
+        "03-perspective-iterator",
+        "04-metadata-populator",
+        "completed"
+      ]
+    },
+    "completed_stages": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "roster": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "historical_figure",
+          "tradition",
+          "archetype",
+          "dimensions"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "historical_figure": { "type": "string" },
+          "tradition": { "type": "string" },
+          "archetype": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "required": [
+              "core_perspective",
+              "mental_models",
+              "communication_style",
+              "rules_of_engagement",
+              "blind_spots_and_friction"
+            ],
+            "properties": {
+              "core_perspective": { "type": "string" },
+              "mental_models": { "type": "string" },
+              "communication_style": { "type": "string" },
+              "rules_of_engagement": { "type": "string" },
+              "blind_spots_and_friction": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "raw_inventory": {
+      "type": "array",
+      "description": "V4 Phase 1 flat extraction inventory. Must exist before hierarchy synthesis.",
+      "items": {
+        "type": "object",
+        "required": [
+          "inventory_id",
+          "prefLabel",
+          "tradition",
+          "archetype",
+          "author_figure",
+          "source_text",
+          "harm_mechanism"
+        ],
+        "properties": {
+          "inventory_id": { "type": "string" },
+          "prefLabel": { "type": "string" },
+          "tradition": { "type": "string" },
+          "archetype": { "type": "string" },
+          "author_figure": { "type": "string" },
+          "source_text": { "type": "string" },
+          "verb_of_injury": { "type": "string" },
+          "harm_mechanism": { "type": "string" },
+          "domain_of_impact": { "type": "string" },
+          "extraction_notes": { "type": "string" }
+        }
+      }
+    },
+    "iteration_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pass_number": { "type": "integer" },
+          "new_concepts_added": { "type": "integer" },
+          "marginal_yield_pct": { "type": "number" },
+          "saturation_reached": { "type": "boolean" },
+          "saturation_gate": {
+            "type": "string",
+            "enum": [
+              "marginal_yield_below_10pct",
+              "ontological_distinction_fail",
+              "textual_provenance_fail",
+              "inter_council_saturation",
+              "max_passes_reached",
+              "not_reached"
+            ]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "prefLabel",
+          "tradition",
+          "archetype",
+          "status",
+          "metadata_15"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "prefLabel": { "type": "string" },
+          "tradition": { "type": "string" },
+          "archetype": { "type": "string" },
+          "author_figure": { "type": "string" },
+          "source_text": { "type": "string" },
+          "harm_mechanism": { "type": "string" },
+          "domain_of_impact": { "type": "string" },
+          "debate_origin": { "type": "string" },
+          "neighbor_notes": { "type": "string" },
+          "saturation_notes": { "type": "string" },
+          "broader_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "narrower_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "related_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "close_match_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "enumerated_unmerged",
+              "merged_metadata_pending",
+              "metadata_complete"
+            ]
+          },
+          "metadata_15": { "type": "object" }
+        }
+      }
+    },
+    "dissents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dissent_id": { "type": "string" },
+          "concept_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "opposing_traditions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}

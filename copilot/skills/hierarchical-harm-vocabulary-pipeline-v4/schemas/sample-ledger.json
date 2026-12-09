@@ -1,0 +1,102 @@
+{
+  "run_id": "classical-philosophy-v4-sample",
+  "domain": "Classical Philosophy Harm Taxonomy",
+  "active_stage": "04-metadata-populator",
+  "completed_stages": [
+    "01-council-instantiator",
+    "02-domain-enumerator",
+    "03-perspective-iterator"
+  ],
+  "roster": [
+    {
+      "id": "ros-01",
+      "historical_figure": "Hippocrates of Kos",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "dimensions": {
+        "core_perspective": "Health is humoral balance (krasis); harm is physiological disruption or tissue damage.",
+        "mental_models": "Humoral dyscrasia, environmental miasma, acute trauma, constitutional collapse.",
+        "communication_style": "Clinical, empirical, observation-driven, sober.",
+        "rules_of_engagement": "Anchor claims in observable bodily signs and canonical medical texts; do not reduce physical harms to moral metaphors.",
+        "blind_spots_and_friction": "Can underplay political/institutional harm mechanisms; friction with Stoic indifference to externals."
+      }
+    }
+  ],
+  "raw_inventory": [
+    {
+      "inventory_id": "INV-HIP-01",
+      "prefLabel": "Humoral Dyscrasia",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "author_figure": "Hippocrates of Kos",
+      "source_text": "Corpus Hippocraticum, On Ancient Medicine / The Nature of Man",
+      "verb_of_injury": "imbalance, corruption, fever, wasting",
+      "harm_mechanism": "Systemic metabolic imbalance of cardinal body fluids causing disease.",
+      "domain_of_impact": "somatic/physiological",
+      "extraction_notes": "Distinct mechanism from mechanical trauma; do not collapse into generic illness."
+    },
+    {
+      "inventory_id": "INV-HIP-02",
+      "prefLabel": "Acute Mechanical Trauma",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "author_figure": "Hippocrates of Kos",
+      "source_text": "Corpus Hippocraticum, Wounds in the Head / On Joints",
+      "verb_of_injury": "wound, fracture, lacerate, crush",
+      "harm_mechanism": "Direct external force causing tissue laceration and bone fracture.",
+      "domain_of_impact": "somatic/physical",
+      "extraction_notes": "Separate causal mechanism from internal humoral pathology."
+    }
+  ],
+  "iteration_log": [
+    {
+      "pass_number": 1,
+      "new_concepts_added": 2,
+      "marginal_yield_pct": 100.0,
+      "saturation_reached": false,
+      "saturation_gate": "not_reached",
+      "notes": "Initial decomposition and synthesis pass."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "HP-01",
+      "prefLabel": "Humoral Dyscrasia",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "author_figure": "Hippocrates of Kos",
+      "source_text": "Corpus Hippocraticum, On Ancient Medicine / The Nature of Man",
+      "harm_mechanism": "Systemic metabolic imbalance of cardinal body fluids causing disease.",
+      "domain_of_impact": "somatic/physiological",
+      "debate_origin": "Phase 1 decomposition; preserved against Stoic reduction by scope-integrity rule.",
+      "neighbor_notes": "Distinct from acute mechanical trauma (different causal mechanism).",
+      "saturation_notes": "",
+      "broader_ids": [],
+      "narrower_ids": [],
+      "related_ids": ["HP-02"],
+      "close_match_ids": [],
+      "status": "merged_metadata_pending",
+      "metadata_15": {}
+    },
+    {
+      "id": "HP-02",
+      "prefLabel": "Acute Mechanical Trauma",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "author_figure": "Hippocrates of Kos",
+      "source_text": "Corpus Hippocraticum, Wounds in the Head / On Joints",
+      "harm_mechanism": "Direct external force causing tissue laceration and bone fracture.",
+      "domain_of_impact": "somatic/physical",
+      "debate_origin": "Phase 1 decomposition; mandatory multi-node generation.",
+      "neighbor_notes": "Distinct from humoral dyscrasia (external mechanical cause vs internal imbalance).",
+      "saturation_notes": "",
+      "broader_ids": [],
+      "narrower_ids": [],
+      "related_ids": ["HP-01"],
+      "close_match_ids": [],
+      "status": "merged_metadata_pending",
+      "metadata_15": {}
+    }
+  ],
+  "dissents": []
+}

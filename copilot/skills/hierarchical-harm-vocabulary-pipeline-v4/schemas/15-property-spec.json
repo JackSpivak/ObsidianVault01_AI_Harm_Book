@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "namespace_prefixes": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "hovoc": "https://w3id.org/hovoc/def#"
+  },
+  "properties": [
+    {
+      "property": "skos:prefLabel",
+      "type": "string",
+      "cardinality": "1",
+      "max_words": 10,
+      "rule": "Canonical preferred label for the harm concept in English."
+    },
+    {
+      "property": "skos:altLabel",
+      "type": "array<string>",
+      "cardinality": "0..n",
+      "max_words_per_item": 10,
+      "rule": "Alternative labels, synonyms, or tradition-specific equivalents."
+    },
+    {
+      "property": "skos:definition",
+      "type": "string",
+      "cardinality": "1",
+      "max_words": 65,
+      "rule": "Clear, self-contained definition stating the core harm mechanism."
+    },
+    {
+      "property": "skos:scopeNote",
+      "type": "string",
+      "cardinality": "1",
+      "max_words": 60,
+      "rule": "Specifies boundaries of application, inclusion criteria, and exclusions."
+    },
+    {
+      "property": "skos:example",
+      "type": "array<string>",
+      "cardinality": "1..3",
+      "max_words_per_item": 45,
+      "rule": "Concrete illustrative scenarios demonstrating the harm in practice."
+    },
+    {
+      "property": "skos:broader",
+      "type": "array<string>",
+      "cardinality": "0..n",
+      "rule": "Concept IDs or URIs of immediate parent concepts in the hierarchy."
+    },
+    {
+      "property": "skos:narrower",
+      "type": "array<string>",
+      "cardinality": "0..n",
+      "rule": "Concept IDs or URIs of immediate child concepts in the hierarchy."
+    },
+    {
+      "property": "skos:related",
+      "type": "array<string>",
+      "cardinality": "0..n",
+      "rule": "Associative links to non-hierarchical related harm concepts."
+    },
+    {
+      "property": "dcterms:source",
+      "type": "array<string>",
+      "cardinality": "1..n",
+      "rule": "Canonical texts, legal sources, or reference works grounding the concept."
+    },
+    {
+      "property": "dcterms:created",
+      "type": "string (ISO-8601 date)",
+      "cardinality": "1",
+      "rule": "Date the concept entry was created (YYYY-MM-DD)."
+    },
+    {
+      "property": "dcterms:contributor",
+      "type": "array<string>",
+      "cardinality": "1..n",
+      "rule": "Council figure(s) and pipeline stage contributors."
+    },
+    {
+      "property": "hovoc:tradition",
+      "type": "string",
+      "cardinality": "1",
+      "max_words": 6,
+      "rule": "Philosophical, legal, or disciplinary tradition from the persona header."
+    },
+    {
+      "property": "hovoc:archetype",
+      "type": "string",
+      "cardinality": "1",
+      "max_words": 6,
+      "rule": "Functional analytical archetype from the persona header."
+    },
+    {
+      "property": "hovoc:ontologyHistoryNote",
+      "type": "string",
+      "cardinality": "1",
+      "max_words": 55,
+      "rule": "Internal provenance within the ontology: enumeration pass, merge/absorption, or edits."
+    },
+    {
+      "property": "hovoc:traditionHistoryNote",
+      "type": "string",
+      "cardinality": "1",
+      "max_words": 65,
+      "rule": "External intellectual lineage: how the concept or tension developed in its tradition."
+    }
+  ]
+}
