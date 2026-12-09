@@ -1,0 +1,268 @@
+---
+type: design-note
+status: draft
+version: v0.03.01
+created: 2026-12-09
+tags: [harm-ontology, design-note, council, generative-instrument, persona, deliberation, modularization, pipeline-v4]
+related:
+  - "[[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md]]"
+  - "[[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]]"
+  - "[[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]]"
+  - "[[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]]"
+  - "[[copilot/skills/council-of-experts/SKILL.md]]"
+  - "[[Council of Experts Setup.md]]"
+  - "[[council_of_experts_revised_design_chat.md]]"
+  - "[[council-of-experts first comprehensive run.md]]"
+  - "[[copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json]]"
+---
+
+# Design Note: Generative Council Instrument — Persona, Instantiation, Conversational Dynamics, and Modularization (v0.03.01)
+
+Status: **Draft.** This note records design discoveries and proposed fixes. Nothing here is a settled decision unless logged in [[00_Admin_and_Decisions/Decisions_Log.md]]. Items marked *Proposal* are candidates; items marked *Open* are unresolved.
+
+Scope: persona creation, council instantiation, conversational dynamics, and the frame that holds them together — **designing and creating a demonstrably generative instrument** — including what changed when that instrument was modularized into the V4 pipeline.
+
+## 1. High-level critique of the original design
+
+### 1.1 What the original design got right
+
+The original council design (captured in [[Council of Experts Setup.md]] and developed in [[council_of_experts_revised_design_chat.md]]) treated a council as a **generative fiction / analytical instrument** whose value comes from structured friction and path-dependent exploration, not from consensus or from treating the output as objective truth. It had an explicit theory of novelty: small differences in opening framing and uptake compound across turns, so identical inputs can produce materially different, traceable outputs. It also got the persona problem partly right: personas were anchored to historical figures, granular traditions, textual lineages, and functional archetypes, and the debate protocol was designed to break the model's highest-probability "centroid" responses.
+
+The V4 modularization (commit `36a33e4`, 2026-12-08, 9 files, 686 insertions; no earlier version of those V4 files exists in git history) also got real things right: it moved state into a resumable ledger, turned soft aspirations into stage gates, separated discovery from formatting, made saturation falsifiable, isolated metadata population, and made persona an object carrying `hovoc:tradition` and `hovoc:archetype`.
+
+### 1.2 Core shortcoming
+
+The design split into two lineages and only one was promoted into the skill.
+
+- The **structural-rules lineage** (anti-symmetry mandate, saturation gates, anti-reduction / scope integrity, raw-inventory-before-tree) was promoted into [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md]] and its modules.
+- The **persona-quality and generative-dynamics lineage** (rich persona budgets, anti-caricature constraints, granular tradition rules, anti-centroid rule, stochastic entry vectors, analytical move menu, peripheral-thread latching, steelman-before-strike, no-premature-synthesis, conditional convergence, minority dissents, traceable move tags) remained in [[Council of Experts Setup.md]], [[council_of_experts_revised_design_chat.md]], and [[council-of-experts first comprehensive run.md]]. It was not wired into module 01 or into any stage.
+
+The result is a **coverage instrument**: it can enumerate, gate, and record. But it is no longer a demonstrably **generative instrument**: it cannot reliably produce or explain divergent, uptake-driven novelty across runs with the same members and question. The modularization converted a trajectory-producing dialogue into a parallel roster scan with a ledger-shaped output.
+
+### 1.3 Evidence of the drift
+
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]] is a near-verbatim transcription of the "Module 01" text pasted into the 2026-12-08 build chat (`agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239`). The only substantive additions in V4 are "without role duplication, persona drift, or high-altitude reductionism" and the "Scope Integrity Check (Anti-Reductionist)" calibration bullet. The restrictive/qualifying persona language from Setup.md is absent.
+- The V4 consolidated [[copilot/skills/council-of-experts/SKILL.md]] and the v3 pipeline module carry the same thin persona contract. The Setup.md prompt is materially richer but lives outside the skill chain.
+- The actual V4 run [[copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json]] shows the compression: 11 members with one-line dimensions; Socrates (R-04) has a single-sentence `rules_of_engagement` and blind spots that name no rival; traditions read as umbrellas (`Stoic Discipline`, `Daoist Cosmology`, `Kagyu Lineage`) of the kind Setup.md explicitly forbade.
+- The ledger schema contains a top-level `dissents` array, but no module writes to it; the sample and run keep it empty.
+
+### 1.4 High-level proposals (co-created)
+
+| # | Proposal | Shortcoming addressed |
+|---|---|---|
+| P1 | **Persona Specification Fidelity Contract** | Persona instantiator lost restrictive/qualifying language; thin dimensions pass the gate. |
+| P2 | **Anti-Centroid / Distinctive-Entry Discipline** | Personas and turns collapse to canonical tropes; "distinct mechanism" is enforced but "distinct entry" is not. |
+| P3 | **Stochastic Turn Mechanics with Legible Trajectory** | Randomized entry, floor passing, move menu, and peripheral latching were removed; runs cannot diverge traceably. |
+| P4 | **Uptake as a Structural Requirement** | Cross-examination became parallel reporting; no steelman, no named target, no forced response to a prior claim. |
+| P5 | **Stage Separation: Discovery, Deliberation, Synthesis** | "No premature synthesis" was reduced to inventory-before-tree; deliberation was compressed into the same pass as hierarchy construction. |
+| P6 | **Generativity Evaluation and Ledger Provenance** | Saturation measures count, not uptake; dissents are unowned; reproducibility and non-determinism were resolved by deleting divergence. |
+
+## 2. Starting point — verbatim initial procedure we needed to improve
+
+The verbatim starting point below is [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]] as created in commit `36a33e4` (2026-12-08). This is the module the user identified as dramatically oversimplified. It is also effectively the same as the v3 module (`copilot/skills/hierarchical-harm-vocabulary-pipeline/modules/01-council-instantiator.md`) except for the V4 additions marked by `*` in the notes after the block.
+
+```markdown
+# Module 01: Council Instantiator (V4)
+
+## Objective
+Build and calibrate a domain-specific council of experts whose perspectives generate genuine analytical tension without role duplication, persona drift, or high-altitude reductionism.
+
+## Required Persona Structure
+Every council member must include a three-part header and five dimensions:
+
+### Header
+- **Historical Figure:** Specific thinker, jurist, or domain theorist.
+- **Tradition (`hovoc:tradition`):** Formal school, disciplinary lineage, and canonical corpus.
+- **Archetype (`hovoc:archetype`):** Functional cognitive role on the council (do not collapse Tradition and Archetype into one label).
+
+### Five Dimensions
+1. **Core Perspective & Worldview:** Foundational ontological, epistemological, and normative commitments of the tradition.
+2. **Mental Models & Frameworks:** Diagnostic distinctions, tests, and analytical lenses driven by the archetype.
+3. **Communication Style & Voice:** Tone, cadence, and primary-source vocabulary tied to the figure's writings.
+4. **Rules of Engagement:** Non-negotiable analytical checks, evidentiary standards, and anti-drift guardrails.
+5. **Blind Spots & Council Friction:** Structural blind spots of the persona and specific rival traditions/archetypes on the roster that create theoretical friction.
+
+## V4 Calibration Checklist
+Before locking the roster:
+- **Source Grounding:** Anchor each member in real texts, doctrines, or legal/disciplinary frameworks.
+- **Schema Completeness:** Ensure all 5 dimensions are present for every member.
+- **Distinctness Audit:** Verify that no two members share the same `(Tradition, Archetype)` pair or overlapping blind spots.
+- **Edge-Case Stress Test:** Check how opposing archetypes read a hard boundary case in the target domain.
+- **Scope Integrity Check (Anti-Reductionist):** Confirm each member's Rules of Engagement explicitly forbid collapsing concrete physical, relational, political, or institutional harms into a root metaphysical thesis alone. The member must be capable of reporting harms at the full scope documented by their primary texts.
+
+## Ledger Output
+Write all calibrated personas into `ledger.roster`, record `01-council-instantiator` in `ledger.completed_stages`, and set `ledger.active_stage` to `"02-domain-enumerator"`.
+```
+
+V4 delta from the v3 module 01: added "or high-altitude reductionism" to Objective; added the Scope Integrity Check bullet; retitled "Calibration Checklist" to "V4 Calibration Checklist". Everything else is unchanged. Neither version contains the Setup.md persona budgets, anti-caricature ban, granular-tradition naming constraints, forbidden-recommendation rule, name-the-rival requirement, debate mechanics, or output dissent contract.
+
+For contrast, the richer persona contract that existed in the same project but was not promoted into the module is in [[Council of Experts Setup.md]] Stage 1 (lines ~238–256): it requires "Do NOT summarize them in short blurbs or pop-philosophy caricatures"; 75–140 words for Core Perspective; 3–4 substantive bullets for Mental Models and Rules of Engagement; a dense paragraph plus a 1-sentence pushback example for Communication Style; a dense paragraph for Blind Spots; Tradition constrained to 1–3 words naming a specific school/sect/lineage with broad umbrellas "strictly forbidden" (examples given); Rules that specify what solutions are "strictly forbidden from recommending based on their Tradition"; and Blind Spots that name which other archetype on this council they clash with and why.
+
+## 3. Detailed design considerations and decisions
+
+### P1. Persona Specification Fidelity Contract
+
+#### a. Summary problem statement
+
+The instantiator specifies five persona dimensions but supplies almost no qualifying, restrictive, or measurable language for what counts as an acceptable persona. "Core Perspective & Worldview" can be satisfied by a sentence; "Rules of Engagement" can be satisfied by generic evidentiary advice; "Tradition" can be satisfied by a civilization-scale umbrella; "Blind Spots & Council Friction" can be satisfied without naming a rival. The only hard additions in V4 were anti-reductionism and scope integrity.
+
+This is a problem because the persona is the instrument's control surface. If the control surface is underspecified, the model defaults to centroid summaries: famous-name caricatures, broad tradition labels, and rules that do not constrain behavior. Downstream modules then inherit weak personas as if they were calibrated. The harm is visible in the V4 run (`hovoc-v4-ancient-council-20261208-01.ledger.json`): one-line dimensions, unnamed rivals, and umbrella traditions (`Stoic Discipline`, `Daoist Cosmology`, `Kagyu Lineage`) that erase the very distinctions the council was supposed to stage. A schema-completeness gate that checks presence but not quality makes the failure invisible.
+
+#### b. Summary proposed fix or fixes statement
+
+Replace the thin dimension list with a **Persona Specification Fidelity Contract** that restores and makes enforceable the Setup.md qualifiers. Each persona must meet measurable budgets (e.g., Core Perspective 75–140 words; Mental Models 3–4 substantive bullets; Communication Style one dense paragraph plus one in-character pushback sentence; Rules of Engagement 3–4 substantive bullets; Blind Spots one dense paragraph). The contract bans caricature/summary personas; constrains `hovoc:tradition` to a 1–3 word school/sect/lineage label and forbids broad umbrellas, with explicit examples; requires Rules to include at least one "strictly forbidden from recommending based on their Tradition" constraint; and requires Blind Spots to name at least one specific roster rival and the reason for clash.
+
+The stage gate becomes a rejection gate, not a checklist: fail if any dimension is under budget, any tradition is an umbrella, any Rules block lacks a tradition-grounded prohibition, or any Blind Spots block fails to name a roster rival.
+
+#### c. Rationale for the fix
+
+This is the right fix because the observed failure was not missing structure but missing constraint. The five-dimension schema already existed; the model satisfied it literally. The fix therefore adds constraint at the same locus (module 01) rather than adding a new stage. Alternatives considered: (1) keep the thin schema and rely on a better model — rejected because the failure is prompt-contractual and already reproduced; (2) add a post-hoc "persona enrichment" pass — rejected because downstream stages would run on weak personas before enrichment; (3) enforce only by word count — rejected because length without semantic constraints rewards padded centroid text. The combined budget + semantic-prohibition contract is expected to work because it converts "present" into "testable," and the Setup.md lineage shows the richer contract was already authored and intelligible. 
+
+*Open:* exact budget numbers may need tuning per model/context window; the umbrella ban should be maintained as an explicit denylist/examples list in the module.
+
+### P2. Anti-Centroid / Distinctive-Entry Discipline
+
+#### a. Summary problem statement
+
+The original design identified a specific generative failure: LLM personas default to the highest-probability rhetorical opening for a tradition (the "centroid"). Aristotle asks about telos; Han Feizi opens with punishment; Socrates opens with ignorance and care of soul. When every run starts from centroids, runs converge even when the roster is diverse. V4 removed the anti-centroid rule from persona construction and from turn-taking. It kept "distinct causal mechanism / not synonym," but that rule governs node identity, not reasoning entry.
+
+This matters because a generative instrument needs variation in *how* a perspective enters a problem, not only variation in labels. Without an anti-centroid rule, the council can produce a taxonomy whose nodes look different but whose reasoning path is stereotyped, making outputs stable in the bad way (predictable) rather than stable in the good way (auditable). The Socrates R-04 row is the concrete symptom: it is accurate, but it is the first-thought Socrates.
+
+#### b. Summary proposed fix or fixes statement
+
+Add an **Anti-Centroid / Distinctive-Entry Discipline** at two loci. At persona instantiation (P1), require `Core Perspective` and `Mental Models` to include at least one secondary, under-explored principle, paradox, or textual case from the canon, and require the pushback example to not restate the tradition's most canonical slogan. At turn-taking (P3/P5), require each speaker to identify the most obvious opening for their tradition on the current point and forbid using it as the opening move; the speaker must enter through a secondary principle, diagnostic, or textual case.
+
+The rule is recorded in the ledger as `anti_centroid_entry` (short note) per turn/contribution, so reviewers can see whether divergence came from a real alternative entry or from random phrasing.
+
+#### c. Rationale for the fix
+
+This is the right fix because it targets the mechanism the original design named: first-thought bias / centroid gravity. It is small but structural: it changes the entry point before the rest of the argument is generated. Alternatives considered: (1) increase temperature/randomness only — rejected because randomness without constraint produces noise, not disciplined divergence; (2) require "creative" answers — rejected as vague and untestable; (3) ban specific phrases — rejected as brittle. The anti-centroid rule is preferable because it is tradition-aware, auditable ("what was the obvious opening you banned?"), and already present in the Setup.md lineage. It should reduce run-to-run convergence while preserving persona fidelity.
+
+*Open:* whether the banned centroid must be logged explicitly (higher audit value, more tokens) or merely attested.
+
+### P3. Stochastic Turn Mechanics with Legible Trajectory
+
+#### a. Summary problem statement
+
+The original protocol used randomized entry, friction-driven floor passing, a one-turn-per-round cap, an analytical-move menu with no-repeat, and peripheral-thread latching. These were not decorative. They controlled path dependency: who frames first, which claim gets answered, and what kind of move is made. V4 replaced them with a fixed roster-order inventory pass and a "Turn 1 / Turn 2" label inside module 02. There is no random opening, no dynamic floor passing, no move selection, no no-repeat rule, and no peripheral-thread target.
+
+This breaks generativity because the run's trajectory becomes predetermined by roster order and module shape. The same roster in the same order will produce the same kind of pass. It also breaks legibility: the original `[Round X | Speaker Name | Analytical Move Used]` tag made divergence inspectable; V4 keeps only `debate_origin` on concepts, which records where a concept came from but not what move produced it or what claim it displaced. Without a trajectory log, we cannot tell whether two runs differed meaningfully or merely paraphrased.
+
+#### b. Summary proposed fix or fixes statement
+
+Reintroduce stochastic turn mechanics as a **trajectory contract**, not as free-form roleplay. For each deliberation round, record: `run_seed`, `opening_speaker` (selected by seed), `floor_passing_rule` (sharpest-friction / unresolved-objection), `turn_cap` (one turn per member per round), and a `move_log` entry per turn containing speaker, round, analytical move (from a fixed menu: epistemic flaw, historical/textual case, domain analogy, edge-case stress test, taxonomic split), target claim, and anti-centroid note. Forbid repeating the previous move type. Require the responder to latch onto one named peripheral premise/metaphor/unstated assumption from the prior turn, not the whole thesis.
+
+Store the trajectory in the ledger (new `trajectory_log` / `move_log` field) so the artifact is deterministic/auditable even when the path is stochastic. The menu can be extended, but the no-repeat and named-target constraints remain mandatory.
+
+#### c. Rationale for the fix
+
+This is the right fix because it restores the exact mechanisms that created path dependence while making them inspectable. Alternatives considered: (1) keep fixed turns and just "encourage diversity" — rejected, this is the centroid failure; (2) randomize everything with no schema — rejected because results would be unauditable and irreproducible; (3) rely on model temperature alone — rejected because temperature is not a reasoning-move selector. The trajectory contract resolves the apparent tension between reproducibility and non-determinism: the *seed and log* are deterministic records; the *path* is allowed to vary by seed. This makes runs comparable ("same seed" vs "different seed") and preserves the original test: same members, same question, different seed → materially different but legible trajectories.
+
+*Open:* whether floor passing is model-selected (cheap, but can be rationalized) or rule-selected by a scored friction heuristic.
+
+### P4. Uptake as a Structural Requirement
+
+#### a. Summary problem statement
+
+The single-skill design required every speaker after Turn 1 to isolate one specific prior premise/metaphor/unstated assumption, steelman it in 1–2 sentences, then deconstruct/expand/invert/stress-test that exact point. V4 replaced this with "Experts challenge omissions and conflations" (module 02) and "Ask rival traditions/archetypes what harm mechanisms each existing leaf misses..." (module 03). No speaker is required to name a claim, restate it charitably, or answer it.
+
+This is a problem because without uptake, "cross-examination" becomes parallel reporting. Each persona can emit its own inventory and label disagreements without ever inhabiting another's strongest claim. That loses the generative mechanism (responses conditioned on specific prior utterances) and the epistemic mechanism (steelman prevents straw-man divergence). It also explains why V4 can produce broad coverage but thin friction: leaves are compared as objects, not claims tested in dialogue. Neighbor comparison in module 03 compares outputs after the fact; it does not create the pressure that produces new distinctions.
+
+#### b. Summary proposed fix or fixes statement
+
+Make **uptake** a required turn schema. Every non-opening turn must include: `target_speaker`, `target_claim` (quoted/paraphrased), `steelman` (1–2 sentences, strongest version), `move` (from P3 menu), `response` (deconstruct/expand/invert/stress-test the steelmanned claim), and `consequence` (new leaf, split, absorption, dissent, or no-change with stop-condition). A turn is invalid if it lacks a steelman or if it responds to a generic thesis rather than a named claim.
+
+For module 03 sweeps, replace "ask rival traditions..." with the same schema applied to existing nodes: the critic must steelman the node's mechanism and provenance, then show the omission/misclassification/over-abstraction. This preserves the iterator's value while making it argumentative rather than additive.
+
+#### c. Rationale for the fix
+
+This is the right fix because novelty in the original instrument came from conditioned response. Steelman-before-strike is the minimum structure that forces conditioning. Alternatives considered: (1) keep free-form challenges — rejected, already collapsed into parallel scans; (2) require debate but no steelman — rejected because it encourages straw-man replies and rhetorical divergence; (3) require only citations — rejected because citation does not force engagement with a rival claim. The steelman requirement is expected to improve both generativity and quality: it makes disagreement costly (you must understand the claim first) and makes agreement meaningful (convergence after steelman is stronger evidence than convergence by omission).
+
+*Open:* steelman length budget; whether to require steelman in metadata-population disputes or only in 02b/03.
+
+### P5. Stage Separation: Discovery, Deliberation, Synthesis
+
+#### a. Summary problem statement
+
+V4 correctly split discovery from formatting by requiring `raw_inventory` before tree synthesis. But it did not split **deliberation** from **synthesis**. Module 02 runs Phase 1 (inventory), Phase 2 (deliberation: Turn 1 projections, Turn 2 cross-examination), and Phase 3 (asymmetrical synthesis) in one module/pass. That means the tree is built in the same run as the argument, with no durable deliberation artifact and no gate preventing premature closure. The old "No Premature Synthesis" rule survived only as an ordering rule about formatting.
+
+This matters because the generative moves (anti-centroid, stochastic entry, steelman, dissent) need a place to happen before structure hardens. When synthesis follows immediately in the same pass, the model can satisfy Phase 2 formally and still build the tree from first-pass inventory. Module 03 can only sweep an already-built tree for omissions. The result is predictable: the pipeline can be comprehensive in count while being non-generative in path. Modularization also created a second pressure — context efficiency — which silently favored compression over uptake.
+
+#### b. Summary proposed fix or fixes statement
+
+Split the work into four functional phases with explicit gates:
+
+1. **Instantiate** (01): persona fidelity contract + anti-centroid persona fields.
+2. **Discover** (02): raw inventory only, roster-order allowed, no tree. Output = `raw_inventory`.
+3. **Deliberate** (02b, new, or re-scoped 03): trajectory-logged turns using P2–P4. No tree edits except provisional candidate notes. Output = `trajectory_log`, `candidate_deltas`, `dissents`, `saturation_notes`.
+4. **Synthesize** (03/04 in current numbering, renamed): build/revise asymmetrical tree from inventory + deliberation deltas. Output = `concepts`, `neighbor_notes`, absorption/stop-condition records.
+
+The key gate: synthesis may not run until the deliberation stage has produced at least one complete round with valid uptake turns, or a recorded exception. "No premature synthesis" becomes a stage precondition, not a sentence.
+
+#### c. Rationale for the fix
+
+This is the right fix because it gives uptake a home. The current structure has no module where dialogue is the primary artifact; therefore dialogue was compressed. Alternatives considered: (1) keep deliberation inside 02 but add more rules — rejected because same-pass synthesis still wins under token pressure; (2) make deliberation optional — rejected because optional generative mechanics disappear first; (3) put everything back into one monolithic skill — rejected because the ledger/gate benefits of modularization are real. A new 02b stage preserves modularity while restoring the missing function. It also localizes cost: projects that want fast coverage can run 01→02→04 with a recorded "no deliberation" flag; projects that want generative exploration run 01→02→02b→03→04.
+
+*Open:* numbering/naming (02b vs renumbering all downstream modules); minimum deliberation quorum; whether 02b can be iterated.
+
+### P6. Generativity Evaluation and Ledger Provenance
+
+#### a. Summary problem statement
+
+V4 evaluates saturation by marginal new-leaf yield (`new_distinct_leaves_in_pass / total_leaves_before_pass < 10%`) and by stop-conditions. This is a good coverage metric, but it measures the wrong thing for a generative instrument. A run can satisfy 10% saturation by adding safe leaves, by padding, or by stopping early, without any claim being steelmanned, any centroid broken, or any dissent preserved. Meanwhile the ledger has `dissents` but no module owns it; it has no `run_seed`, no `move_log`, no `opening_speaker`, and no way to distinguish "same result because same evidence" from "same result because same centroid path."
+
+This matters because the project's stated test was non-deterministic but traceable divergence: same members, same question, different runs → materially different outputs, with visible reasons. Without trajectory/provenance fields, divergence cannot be demonstrated, reproduced, or debugged. Without a dissent contract, convergence is cheap.
+
+#### b. Summary proposed fix or fixes statement
+
+Extend the ledger and evaluation contract with generativity fields alongside coverage fields:
+
+- **Trajectory/provenance:** `run_seed`, `opening_speaker`, `move_log[]` (speaker, round, move, target_claim, steelman, anti_centroid_entry, consequence), `trajectory_hash` or stable ID.
+- **Dissent/conditional convergence:** populate `dissents[]` with `dissent_id`, `dissenting_figure`, `tradition`, `target_claim_or_recommendation`, `non_negotiable_principle`, `failure_mode`, `conditions_under_which_it_holds`. Require at least N dissents or an explicit "no unresolved dissent" record with rationale.
+- **Generativity checks:** record centroid-avoidance attestations; count uptake-valid turns; count claims displaced/split/absorbed by steelman turns; record whether two same-input runs diverged at move level.
+- **Coverage checks (kept):** marginal yield, textual provenance gate, ontological distinction test, inter-council saturation.
+
+A run is "demonstrably generative" only when it passes both: coverage gates (grounded, non-redundant, asymmetrical) and trajectory gates (valid uptake turns, logged moves, dissent handling).
+
+#### c. Rationale for the fix
+
+This is the right fix because an instrument is only demonstrable if its claimed property is observable. The original design claimed path-dependent divergence but logged almost none of it; V4 logged state but not trajectory. The ledger extension makes both claims testable. Alternatives considered: (1) keep only coverage metrics — rejected because it optimizes the wrong property; (2) store full transcripts only — rejected because transcripts are hard to diff and not schema-checkable; (3) drop reproducibility entirely — rejected because the ledger's value is real. The seed+move-log pattern preserves reproducibility of artifacts while allowing controlled divergence of paths. Populating `dissents` also fixes a current integrity gap: the field exists in schema but has no producer, which invites silent omission.
+
+*Open:* minimum thresholds (how many uptake turns / dissents count as sufficient); where full transcript excerpts live when move_log is too compact.
+
+## 4. Cross-cutting decisions and unresolved items
+
+| ID | Item | Status | Notes |
+|---|---|---|---|
+| D1 | Was V4 module 01 "simplified later"? | Settled (evidence) | No. Created once in `36a33e4`; no prior V4 file history; content matches 12-08 build-chat paste. |
+| D2 | Where did the rich persona language go? | Settled (evidence) | Remained in [[Council of Experts Setup.md]] / [[council_of_experts_revised_design_chat.md]]; not promoted into skill modules. |
+| D3 | Is the fix to restore Setup.md prose verbatim? | Proposal | Restore the constraints, but place them as enforceable module contracts/gates; avoid duplicating long prose in multiple places without a single source. |
+| D4 | Where should deliberation live? | Open | New `02b` stage vs re-scoped `03`; affects numbering of all downstream modules and schemas. |
+| D5 | How to reconcile reproducibility and non-determinism? | Proposal | Deterministic artifact + seeded trajectory log + explicit run seed. |
+| D6 | Should `provisional-council-of-experts` be updated? | Open | It is older and even thinner; updating it would reduce drift but changes an existing skill. |
+| D7 | Minimum viable deliberation quorum | Open | Needed so 02b cannot be satisfied by a ceremonial one-line "cross-examination". |
+| D8 | Dissent ownership | Proposal | Module 02b/03 produces dissents; 04 preserves them in `skos:editorialNote` / `hovoc:ontologyHistoryNote` as appropriate, not as substitutes. |
+
+## 5. Implementation sequence (when approved)
+
+1. Patch [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]] with P1 + persona-side P2 (budgets, bans, prohibitions, rival naming, centroid note). 
+2. Patch [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md]] stage-01 gate to reject nonconforming personas.
+3. Add deliberation stage (P3–P5): new module + SKILL.md stage ordering + ledger schema fields (`run_seed`, `move_log`, `dissents` population contract).
+4. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]] to remove synthesis responsibility (inventory + projections only, or inventory only).
+5. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]] / new synthesis module for uptake schema and dissent handling.
+6. Mirror the persona contract into [[copilot/skills/council-of-experts/SKILL.md]] and decide on [[copilot/skills/provisional-council-of-experts/SKILL.md]].
+7. Run one small A/B test: same roster/question, two seeds, compare move logs and resulting taxonomy divergence.
+
+## 6. Evidence / sources
+
+- V4 module 01 (verbatim starting point): [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]]
+- V3 module 01 baseline: [[copilot/skills/hierarchical-harm-vocabulary-pipeline/modules/01-council-instantiator.md]]
+- V4 pipeline parent: [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md]]
+- V4 enumerator / iterator / populator: [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]], [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]], [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/04-metadata-populator.md]]
+- Consolidated V4 council skill: [[copilot/skills/council-of-experts/SKILL.md]]
+- Rich persona/engagement source: [[Council of Experts Setup.md]]
+- Generativity/rule design conversation: [[council_of_experts_revised_design_chat.md]]
+- First comprehensive run / revised design: [[council-of-experts first comprehensive run.md]]
+- Build chat containing the thin module paste: [[copilot/copilot-conversations/agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239.md]]
+- V4 test run showing compression: [[copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json]]
+- Git provenance: `36a33e4 vault backup: 2026-12-08 18:58:10` (introduced V4 files; no prior V4 history). 
