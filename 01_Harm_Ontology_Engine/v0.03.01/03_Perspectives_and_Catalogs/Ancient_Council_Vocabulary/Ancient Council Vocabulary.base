@@ -1,0 +1,76 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Ancient_Council_Vocabulary/Concepts")
+    - type == "harm-concept"
+properties:
+  concept_id:
+    displayName: ID
+  domain_of_impact:
+    displayName: Domain
+  top_concept:
+    displayName: Top
+  close_match:
+    displayName: Close match
+views:
+  - type: table
+    name: All concepts
+    order:
+      - file.name
+      - concept_id
+      - tradition
+      - archetype
+      - domain_of_impact
+      - top_concept
+    sort:
+      - property: concept_id
+        direction: ASC
+  - type: table
+    name: By tradition
+    groupBy:
+      property: tradition
+      direction: ASC
+    order:
+      - file.name
+      - concept_id
+      - top_concept
+      - domain_of_impact
+    sort:
+      - property: concept_id
+        direction: ASC
+  - type: table
+    name: Top concepts
+    filters:
+      and:
+        - top_concept == true
+    order:
+      - file.name
+      - concept_id
+      - tradition
+      - narrower
+    sort:
+      - property: concept_id
+        direction: ASC
+  - type: table
+    name: Cross-tradition matches
+    filters:
+      and:
+        - file.hasProperty("close_match")
+    order:
+      - file.name
+      - concept_id
+      - tradition
+      - close_match
+    sort:
+      - property: concept_id
+        direction: ASC
+  - type: cards
+    name: Browse
+    order:
+      - file.name
+      - tradition
+      - domain_of_impact
+      - concept_id
+    sort:
+      - property: concept_id
+        direction: ASC
