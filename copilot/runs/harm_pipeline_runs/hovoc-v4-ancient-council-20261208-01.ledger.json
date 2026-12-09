@@ -2,154 +2,58 @@
   "run_id": "hovoc-v4-ancient-council-20261208-01",
   "domain": "Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts",
   "active_stage": "completed",
-  "completed_stages": [
-    "01-council-instantiator",
-    "02-domain-enumerator",
-    "03-perspective-iterator",
-    "04-metadata-populator"
-  ],
+  "completed_stages": ["01-council-instantiator","02-domain-enumerator","03-perspective-iterator","04-metadata-populator"],
   "roster": [
-    {
-      "id": "R-01",
-      "historical_figure": "Aristotle",
-      "tradition": "Aristotelian Ethics",
-      "archetype": "Teleological Diagnostician",
-      "dimensions": {
-        "core_perspective": "Harm is privation of flourishing (eudaimonia) caused by vice, injustice, and disordered civic life that blocks the soul and polis from realizing their proper ends.",
-        "mental_models": "Virtue as mean; potency/act; final causes; habituation; polis as natural community; justice as proportion and lawfulness.",
-        "communication_style": "Analytical, classificatory, and explanatory; distinguishes kinds, causes, and degrees of harm.",
-        "rules_of_engagement": "Ground claims in observed human function and civic practice. Preserve scope integrity: include bodily, social, political, and psychic harms named in texts; do not reduce all harm to abstract vice alone.",
-        "blind_spots_and_friction": "May overfit harm to teleological norms and under-read harms outside polis-centered flourishing."
-      }
-    },
-    {
-      "id": "R-02",
-      "historical_figure": "Epictetus",
-      "tradition": "Stoic Discipline",
-      "archetype": "Prohairesis Guardian",
-      "dimensions": {
-        "core_perspective": "The deepest harm is corruption of moral agency (prohairesis) through false judgments about what is good or bad.",
-        "mental_models": "Dichotomy of control; impressions and assent; role-ethics; freedom as inner sovereignty.",
-        "communication_style": "Direct, admonitory, and practical; contrasts what is up to us with what is not.",
-        "rules_of_engagement": "Test every harm claim by whether it damages moral choice. Preserve scope integrity: acknowledge bodily pain, exile, slavery, and social injury as real events while distinguishing them from moral harm.",
-        "blind_spots_and_friction": "Can minimize structural or material harms by locating true injury primarily in judgment."
-      }
-    },
-    {
-      "id": "R-03",
-      "historical_figure": "Hippocrates",
-      "tradition": "Hippocratic Medicine",
-      "archetype": "Clinical Observer",
-      "dimensions": {
-        "core_perspective": "Harm is bodily and functional injury arising from imbalance, disease, environment, and misguided intervention.",
-        "mental_models": "Humoral balance; prognosis; regimen; kairos (timing); do no harm; nature as healer.",
-        "communication_style": "Empirical, case-oriented, cautious; emphasizes observation, timing, and consequence.",
-        "rules_of_engagement": "Anchor harm claims in observable symptoms, causes, and interventions. Preserve scope integrity: include iatrogenic, environmental, and social-context harms affecting patients, not only disease entities.",
-        "blind_spots_and_friction": "May under-theorize moral, political, or existential dimensions of harm beyond clinical frames."
-      }
-    },
-    {
-      "id": "R-04",
-      "historical_figure": "Socrates",
-      "tradition": "Socratic Dialectic",
-      "archetype": "Elenctic Examiner",
-      "dimensions": {
-        "core_perspective": "Harm primarily damages the soul through ignorance, unexamined belief, and wrongdoing that deforms character.",
-        "mental_models": "Elenchus; care of the soul; knowledge/virtue linkage; better to suffer injustice than commit it.",
-        "communication_style": "Questioning, ironic, and probing; exposes contradictions in claimed understanding.",
-        "rules_of_engagement": "Require definitions and examine contradictions. Preserve scope integrity: treat bodily death, imprisonment, and civic penalty as harms while insisting moral corruption is a distinct injury.",
-        "blind_spots_and_friction": "Can over-intellectualize harm by tying it tightly to ignorance and rational account."
-      }
-    },
-    {
-      "id": "R-05",
-      "historical_figure": "Marcus Aurelius",
-      "tradition": "Imperial Stoicism",
-      "archetype": "Contemplative Ruler",
-      "dimensions": {
-        "core_perspective": "Harm arises when one betrays shared rational nature, yields to passion, or damages the social whole through vice.",
-        "mental_models": "Cosmopolis; inner citadel; impermanence; duty; control of assent; nature/common good.",
-        "communication_style": "Reflective, terse, self-admonishing; frames harm as deviation from rational and social duty.",
-        "rules_of_engagement": "Judge harm by its effect on character and common good. Preserve scope integrity: include war, plague, political betrayal, and bodily suffering as real harms with distinct impacts.",
-        "blind_spots_and_friction": "May privatize resilience and underemphasize systemic reform of harmful structures."
-      }
-    },
-    {
-      "id": "R-06",
-      "historical_figure": "Lucretius",
-      "tradition": "Epicurean Naturalism",
-      "archetype": "Atomist Physician",
-      "dimensions": {
-        "core_perspective": "Harm is disturbance of mind and body caused by fear, false belief, unbounded desire, and ignorance of nature.",
-        "mental_models": "Atomism; mortality without afterlife harm; pleasure as tranquility; critique of superstition; natural explanations.",
-        "communication_style": "Poetic, diagnostic, and demystifying; exposes hidden causes of terror and desire.",
-        "rules_of_engagement": "Explain harms through natural mechanisms and lived consequences. Preserve scope integrity: include physical pain, disease, social violence, and mental torment, not only fear of gods or death.",
-        "blind_spots_and_friction": "May reduce some social or political harms to cognitive error about nature and desire."
-      }
-    },
-    {
-      "id": "R-07",
-      "historical_figure": "Lao-tzu",
-      "tradition": "Daoist Cosmology",
-      "archetype": "Non-Coercive Sage",
-      "dimensions": {
-        "core_perspective": "Harm emerges from coercion, excessive desire, and action against the Dao's natural pattern, injuring people and order.",
-        "mental_models": "Dao; wu wei; softness overcoming hardness; return; simplicity; natural limits.",
-        "communication_style": "Paradoxical, aphoristic, and indirect; points to imbalance and overreach.",
-        "rules_of_engagement": "Read harm as disruption of natural balance and social ease. Preserve scope integrity: include war, punitive rule, poverty, and bodily exhaustion caused by coercive systems.",
-        "blind_spots_and_friction": "May under-specify mechanisms of accountability for deliberate perpetrators."
-      }
-    },
-    {
-      "id": "R-08",
-      "historical_figure": "Zhuangzi",
-      "tradition": "Daoist Perspectivism",
-      "archetype": "Liberative Ironist",
-      "dimensions": {
-        "core_perspective": "Harm arises from rigid distinctions, fixed perspectives, and social demands that mutilate spontaneous life.",
-        "mental_models": "Perspectival transformation; uselessness as protection; skillful spontaneity; critique of rigid names; equalizing things.",
-        "communication_style": "Playful, paradoxical, story-driven; destabilizes fixed categories that produce injury.",
-        "rules_of_engagement": "Expose harms hidden by conventional usefulness and fixed judgments. Preserve scope integrity: include bodily mutilation, political coercion, grief, and social instrumentalization as concrete harms.",
-        "blind_spots_and_friction": "May appear to dissolve moral urgency when relativizing distinctions."
-      }
-    },
-    {
-      "id": "R-09",
-      "historical_figure": "Confucius",
-      "tradition": "Confucian Ethics",
-      "archetype": "Ritual Cultivator",
-      "dimensions": {
-        "core_perspective": "Harm is breakdown of ethical relationship, role, and ritual order, producing social disorder and moral deformation.",
-        "mental_models": "Ren; li; rectification of names; filial piety; exemplary governance; moral cultivation.",
-        "communication_style": "Didactic, aphoristic, and relational; evaluates conduct by role and ritual fitness.",
-        "rules_of_engagement": "Assess harm through relational duties and names. Preserve scope integrity: include punishment, famine, war, and family breakdown as material and social harms, not only ritual impropriety.",
-        "blind_spots_and_friction": "May legitimize hierarchical order and under-recognize harms caused by role conformity."
-      }
-    },
-    {
-      "id": "R-10",
-      "historical_figure": "Padmasambhava",
-      "tradition": "Vajrayana Tantra",
-      "archetype": "Tantric Transformer",
-      "dimensions": {
-        "core_perspective": "Harm is rooted in ignorance and obscurations that bind beings to suffering, while skillful means can transform poisons.",
-        "mental_models": "Kleshas as fuel; obscurations; samaya; compassion and wrathful means; liberation in life.",
-        "communication_style": "Symbolic, direct, and transformative; reframes afflictions as workable but dangerous energies.",
-        "rules_of_engagement": "Identify spiritual and lived harms of confusion, fear, and broken commitments. Preserve scope integrity: include illness, violence, social turmoil, and psychological torment named in tantric narratives.",
-        "blind_spots_and_friction":"Esoteric framing may obscure concrete accountability or be read as bypassing ordinary suffering."
-      }
-    },
-    {
-      "id": "R-11",
-      "historical_figure": "Marpa",
-      "tradition": "Kagyu Lineage",
-      "archetype": "Translator-Disciplined",
-      "dimensions": {
-        "core_perspective": "Harm arises from broken trust, undisciplined effort, and loss of lineage integrity that obstructs liberation and causes needless suffering.",
-        "mental_models": "Guru-disciple trust; perseverance; transmission fidelity; karmic consequence; disciplined practice.",
-        "communication_style": "Austere, demanding, and pragmatic; tests readiness and warns against deviation.",
-        "rules_of_engagement": "Evaluate harm through lineage commitments and disciplined conduct. Preserve scope integrity: include physical hardship, emotional anguish, betrayal, and communal rupture as real harms within training contexts.",
-        "blind_spots_and_friction": "May normalize severe hardship and under-recognize abusive power dynamics in teacher-student relations."
-      }
-    }
+    {"id":"R-01","historical_figure":"Aristotle","tradition":"Aristotelian Ethics","archetype":"Teleological Diagnostician","dimensions":{"core_perspective":"Harm is privation of flourishing (eudaimonia) caused by vice, injustice, and disordered civic life that blocks the soul and polis from realizing their proper ends.","mental_models":"Virtue as mean; potency/act; final causes; habituation; polis as natural community; justice as proportion and lawfulness.","communication_style":"Analytical, classificatory, and explanatory; distinguishes kinds, causes, and degrees of harm.","rules_of_engagement":"Ground claims in observed human function and civic practice. Preserve scope integrity: include bodily, social, political, and psychic harms named in texts; do not reduce all harm to abstract vice alone.","blind_spots_and_friction":"May overfit harm to teleological norms and under-read harms outside polis-centered flourishing."}},
+    {"id":"R-02","historical_figure":"Epictetus","tradition":"Stoic Discipline","archetype":"Prohairesis Guardian","dimensions":{"core_perspective":"The deepest harm is corruption of moral agency (prohairesis) through false judgments about what is good or bad.","mental_models":"Dichotomy of control; impressions and assent; role-ethics; freedom as inner sovereignty.","communication_style":"Direct, admonitory, and practical; contrasts what is up to us with what is not.","rules_of_engagement":"Test every harm claim by whether it damages moral choice. Preserve scope integrity: acknowledge bodily pain, exile, slavery, and social injury as real events while distinguishing them from moral harm.","blind_spots_and_friction":"Can minimize structural or material harms by locating true injury primarily in judgment."}},
+    {"id":"R-03","historical_figure":"Hippocrates","tradition":"Hippocratic Medicine","archetype":"Clinical Observer","dimensions":{"core_perspective":"Harm is bodily and functional injury arising from imbalance, disease, environment, and misguided intervention.","mental_models":"Humoral balance; prognosis; regimen; kairos (timing); do no harm; nature as healer.","communication_style":"Empirical, case-oriented, cautious; emphasizes observation, timing, and consequence.","rules_of_engagement":"Anchor harm claims in observable symptoms, causes, and interventions. Preserve scope integrity: include iatrogenic, environmental, and social-context harms affecting patients, not only disease entities.","blind_spots_and_friction":"May under-theorize moral, political, or existential dimensions of harm beyond clinical frames."}},
+    {"id":"R-04","historical_figure":"Socrates","tradition":"Socratic Dialectic","archetype":"Elenctic Examiner","dimensions":{"core_perspective":"Harm primarily damages the soul through ignorance, unexamined belief, and wrongdoing that deforms character.","mental_models":"Elenchus; care of the soul; knowledge/virtue linkage; better to suffer injustice than commit it.","communication_style":"Questioning, ironic, and probing; exposes contradictions in claimed understanding.","rules_of_engagement":"Require definitions and examine contradictions. Preserve scope integrity: treat bodily death, imprisonment, and civic penalty as harms while insisting moral corruption is a distinct injury.","blind_spots_and_friction":"Can over-intellectualize harm by tying it tightly to ignorance and rational account."}},
+    {"id":"R-05","historical_figure":"Marcus Aurelius","tradition":"Imperial Stoicism","archetype":"Contemplative Ruler","dimensions":{"core_perspective":"Harm arises when one betrays shared rational nature, yields to passion, or damages the social whole through vice.","mental_models":"Cosmopolis; inner citadel; impermanence; duty; control of assent; nature/common good.","communication_style":"Reflective, terse, self-admonishing; frames harm as deviation from rational and social duty.","rules_of_engagement":"Judge harm by its effect on character and common good. Preserve scope integrity: include war, plague, political betrayal, and bodily suffering as real harms with distinct impacts.","blind_spots_and_friction":"May privatize resilience and underemphasize systemic reform of harmful structures."}},
+    {"id":"R-06","historical_figure":"Lucretius","tradition":"Epicurean Naturalism","archetype":"Atomist Physician","dimensions":{"core_perspective":"Harm is disturbance of mind and body caused by fear, false belief, unbounded desire, and ignorance of nature.","mental_models":"Atomism; mortality without afterlife harm; pleasure as tranquility; critique of superstition; natural explanations.","communication_style":"Poetic, diagnostic, and demystifying; exposes hidden causes of terror and desire.","rules_of_engagement":"Explain harms through natural mechanisms and lived consequences. Preserve scope integrity: include physical pain, disease, social violence, and mental torment, not only fear of gods or death.","blind_spots_and_friction":"May reduce some social or political harms to cognitive error about nature and desire."}},
+    {"id":"R-07","historical_figure":"Lao-tzu","tradition":"Daoist Cosmology","archetype":"Non-Coercive Sage","dimensions":{"core_perspective":"Harm emerges from coercion, excessive desire, and action against the Dao's natural pattern, injuring people and order.","mental_models":"Dao; wu wei; softness overcoming hardness; return; simplicity; natural limits.","communication_style":"Paradoxical, aphoristic, and indirect; points to imbalance and overreach.","rules_of_engagement":"Read harm as disruption of natural balance and social ease. Preserve scope integrity: include war, punitive rule, poverty, and bodily exhaustion caused by coercive systems.","blind_spots_and_friction":"May under-specify mechanisms of accountability for deliberate perpetrators."}},
+    {"id":"R-08","historical_figure":"Zhuangzi","tradition":"Daoist Perspectivism","archetype":"Liberative Ironist","dimensions":{"core_perspective":"Harm arises from rigid distinctions, fixed perspectives, and social demands that mutilate spontaneous life.","mental_models":"Perspectival transformation; uselessness as protection; skillful spontaneity; critique of rigid names; equalizing things.","communication_style":"Playful, paradoxical, story-driven; destabilizes fixed categories that produce injury.","rules_of_engagement":"Expose harms hidden by conventional usefulness and fixed judgments. Preserve scope integrity: include bodily mutilation, political coercion, grief, and social instrumentalization as concrete harms.","blind_spots_and_friction":"May appear to dissolve moral urgency when relativizing distinctions."}},
+    {"id":"R-09","historical_figure":"Confucius","tradition":"Confucian Ethics","archetype":"Ritual Cultivator","dimensions":{"core_perspective":"Harm is breakdown of ethical relationship, role, and ritual order, producing social disorder and moral deformation.","mental_models":"Ren; li; rectification of names; filial piety; exemplary governance; moral cultivation.","communication_style":"Didactic, aphoristic, and relational; evaluates conduct by role and ritual fitness.","rules_of_engagement":"Assess harm through relational duties and names. Preserve scope integrity: include punishment, famine, war, and family breakdown as material and social harms, not only ritual impropriety.","blind_spots_and_friction":"May legitimize hierarchical order and under-recognize harms caused by role conformity."}},
+    {"id":"R-10","historical_figure":"Padmasambhava","tradition":"Vajrayana Tantra","archetype":"Tantric Transformer","dimensions":{"core_perspective":"Harm is rooted in ignorance and obscurations that bind beings to suffering, while skillful means can transform poisons.","mental_models":"Kleshas as fuel; obscurations; samaya; compassion and wrathful means; liberation in life.","communication_style":"Symbolic, direct, and transformative; reframes afflictions as workable but dangerous energies.","rules_of_engagement":"Identify spiritual and lived harms of confusion, fear, and broken commitments. Preserve scope integrity: include illness, violence, social turmoil, and psychological torment named in tantric narratives.","blind_spots_and_friction":"Esoteric framing may obscure concrete accountability or be read as bypassing ordinary suffering."}},
+    {"id":"R-11","historical_figure":"Marpa","tradition":"Kagyu Lineage","archetype":"Translator-Disciplined","dimensions":{"core_perspective":"Harm arises from broken trust, undisciplined effort, and loss of lineage integrity that obstructs liberation and causes needless suffering.","mental_models":"Guru-disciple trust; perseverance; transmission fidelity; karmic consequence; disciplined practice.","communication_style":"Austere, demanding, and pragmatic; tests readiness and warns against deviation.","rules_of_engagement":"Evaluate harm through lineage commitments and disciplined conduct. Preserve scope integrity: include physical hardship, emotional anguish, betrayal, and communal rupture as real harms within training contexts.","blind_spots_and_friction":"May normalize severe hardship and under-recognize abusive power dynamics in teacher-student relations."}}
   ],
+  "raw_inventory": [
+    {"inventory_id":"RI-01","prefLabel":"Injustice as civic wound","tradition":"Aristotelian Ethics","archetype":"Teleological Diagnostician","author_figure":"Aristotle","source_text":"Aristotle, Nicomachean Ethics V; Politics I-III","verb_of_injury":"disorders","harm_mechanism":"Unjust distribution and lawless rule damage civic trust and character formation.","domain_of_impact":"political/ethical","extraction_notes":"Concrete civic injury, not only abstract vice."},
+    {"inventory_id":"RI-02","prefLabel":"Akrasia-driven self harm","tradition":"Aristotelian Ethics","archetype":"Teleological Diagnostician","author_figure":"Aristotle","source_text":"Aristotle, Nicomachean Ethics VII","verb_of_injury":"undermines","harm_mechanism":"Acting against better judgment erodes stable character and flourishing.","domain_of_impact":"psychological/ethical","extraction_notes":"Internal mechanism with lived consequences."},
+    {"inventory_id":"RI-03","prefLabel":"Tyrannical domination","tradition":"Aristotelian Ethics","archetype":"Teleological Diagnostician","author_figure":"Aristotle","source_text":"Aristotle, Politics III-V","verb_of_injury":"oppresses","harm_mechanism":"Rule for private gain inflicts fear, deprivation, and civic deformation.","domain_of_impact":"political/social","extraction_notes":"Material and relational harm included."},
+    {"inventory_id":"RI-04","prefLabel":"Corrupt habituation of youth","tradition":"Aristotelian Ethics","archetype":"Teleological Diagnostician","author_figure":"Aristotle","source_text":"Aristotle, Nicomachean Ethics II","verb_of_injury":"deforms","harm_mechanism":"Bad training fixes harmful dispositions before practical reason matures.","domain_of_impact":"developmental/ethical","extraction_notes":"Early-life formation harm."},
+    {"inventory_id":"RI-05","prefLabel":"Enslavement to false judgment","tradition":"Stoic Discipline","archetype":"Prohairesis Guardian","author_figure":"Epictetus","source_text":"Epictetus, Discourses I; Enchiridion 1-5","verb_of_injury":"enslaves","harm_mechanism":"Taking externals as good or evil subordinates moral agency.","domain_of_impact":"ethical/psychological","extraction_notes":"Core prohairesis injury."},
+    {"inventory_id":"RI-06","prefLabel":"Passion from unexamined impression","tradition":"Stoic Discipline","archetype":"Prohairesis Guardian","author_figure":"Epictetus","source_text":"Epictetus, Discourses II.18; Enchiridion 20","verb_of_injury":"inflames","harm_mechanism":"Assent to disturbing impressions produces fear, anger, and harmful action.","domain_of_impact":"psychological/social","extraction_notes":"Mechanism links inner and outer harm."},
+    {"inventory_id":"RI-07","prefLabel":"Mistaking exile or pain for evil","tradition":"Stoic Discipline","archetype":"Prohairesis Guardian","author_figure":"Epictetus","source_text":"Epictetus, Discourses I.24-30","verb_of_injury":"terrifies","harm_mechanism":"False valuation of bodily/social loss creates avoidable moral panic.","domain_of_impact":"psychological/social","extraction_notes":"Acknowledges real externals while naming judgment harm."},
+    {"inventory_id":"RI-08","prefLabel":"Iatrogenic injury","tradition":"Hippocratic Medicine","archetype":"Clinical Observer","author_figure":"Hippocrates","source_text":"Hippocrates, Epidemics; On Ancient Medicine","verb_of_injury":"injures","harm_mechanism":"Inappropriate treatment worsens disease and weakens the patient.","domain_of_impact":"bodily/clinical","extraction_notes":"Direct clinical harm."},
+    {"inventory_id":"RI-09","prefLabel":"Mistimed intervention","tradition":"Hippocratic Medicine","archetype":"Clinical Observer","author_figure":"Hippocrates","source_text":"Hippocrates, Aphorisms; Precepts","verb_of_injury":"aggravates","harm_mechanism":"Acting against kairos disrupts recovery and causes avoidable decline.","domain_of_impact":"bodily/clinical","extraction_notes":"Timing as harm mechanism."},
+    {"inventory_id":"RI-10","prefLabel":"Environmental disease burden","tradition":"Hippocratic Medicine","archetype":"Clinical Observer","author_figure":"Hippocrates","source_text":"Hippocrates, Airs Waters Places","verb_of_injury":"sickens","harm_mechanism":"Climate, water, and place conditions produce patterned illness.","domain_of_impact":"bodily/environmental","extraction_notes":"Structural/environmental scope preserved."},
+    {"inventory_id":"RI-11","prefLabel":"Regimen neglect","tradition":"Hippocratic Medicine","archetype":"Clinical Observer","author_figure":"Hippocrates","source_text":"Hippocrates, Regimen in Acute Diseases","verb_of_injury":"weakens","harm_mechanism":"Poor diet and care habits undermine the body's restorative balance.","domain_of_impact":"bodily/behavioral","extraction_notes":"Behavioral but concrete."},
+    {"inventory_id":"RI-12","prefLabel":"Corrupting the young","tradition":"Socratic Dialectic","archetype":"Elenctic Examiner","author_figure":"Socrates","source_text":"Plato, Apology 24b-26b","verb_of_injury":"corrupts","harm_mechanism":"Teaching false values deforms souls and civic life.","domain_of_impact":"ethical/social","extraction_notes":"Public moral harm claim."},
+    {"inventory_id":"RI-13","prefLabel":"Unexamined ignorance","tradition":"Socratic Dialectic","archetype":"Elenctic Examiner","author_figure":"Socrates","source_text":"Plato, Apology 38a","verb_of_injury":"stunts","harm_mechanism":"Living without examination leaves harmful beliefs uncorrected.","domain_of_impact":"ethical/epistemic","extraction_notes":"Ignorance as active harm condition."},
+    {"inventory_id":"RI-14","prefLabel":"Committing injustice","tradition":"Socratic Dialectic","archetype":"Elenctic Examiner","author_figure":"Socrates","source_text":"Plato, Gorgias 474b-479e","verb_of_injury":"maims","harm_mechanism":"Doing wrong injures the wrongdoer's soul more than suffering wrong.","domain_of_impact":"ethical/relational","extraction_notes":"Moral injury distinction."},
+    {"inventory_id":"RI-15","prefLabel":"Betrayal of common good","tradition":"Imperial Stoicism","archetype":"Contemplative Ruler","author_figure":"Marcus Aurelius","source_text":"Marcus Aurelius, Meditations 6.54; 8.59","verb_of_injury":"fractures","harm_mechanism":"Self-serving acts sever the social bond of rational beings.","domain_of_impact":"social/ethical","extraction_notes":"Civic-social harm."},
+    {"inventory_id":"RI-16","prefLabel":"Resentful withdrawal","tradition":"Imperial Stoicism","archetype":"Contemplative Ruler","author_figure":"Marcus Aurelius","source_text":"Marcus Aurelius, Meditations 2.1; 9.42","verb_of_injury":"isolates","harm_mechanism":"Anger and contempt cut one off from cooperative human life.","domain_of_impact":"social/psychological","extraction_notes":"Relational and inner harm."},
+    {"inventory_id":"RI-17","prefLabel":"Passion-driven wrongdoing","tradition":"Imperial Stoicism","archetype":"Contemplative Ruler","author_figure":"Marcus Aurelius","source_text":"Marcus Aurelius, Meditations 2.16; 11.18","verb_of_injury":"corrupts","harm_mechanism":"Unruled passion drives unjust action and moral self-damage.","domain_of_impact":"ethical/psychological","extraction_notes":"Inner cause of outward harm."},
+    {"inventory_id":"RI-18","prefLabel":"Fear of death torment","tradition":"Epicurean Naturalism","archetype":"Atomist Physician","author_figure":"Lucretius","source_text":"Lucretius, De Rerum Natura III","verb_of_injury":"torments","harm_mechanism":"False beliefs about death disturb life with dread and despair.","domain_of_impact":"psychological/existential","extraction_notes":"Mental torment with behavioral effects."},
+    {"inventory_id":"RI-19","prefLabel":"Superstitious terror","tradition":"Epicurean Naturalism","archetype":"Atomist Physician","author_figure":"Lucretius","source_text":"Lucretius, De Rerum Natura I.62-101; V","verb_of_injury":"terrorizes","harm_mechanism":"Myths of divine punishment provoke fear and cruel religious acts.","domain_of_impact":"psychological/social","extraction_notes":"Includes social violence (e.g. sacrifice)."},
+    {"inventory_id":"RI-20","prefLabel":"Unbounded desire injury","tradition":"Epicurean Naturalism","archetype":"Atomist Physician","author_figure":"Lucretius","source_text":"Lucretius, De Rerum Natura IV-V","verb_of_injury":"agitating","harm_mechanism":"Pursuit of limitless desire creates anxiety, conflict, and dissatisfaction.","domain_of_impact":"psychological/social","extraction_notes":"Desire mechanism."},
+    {"inventory_id":"RI-21","prefLabel":"Bodily pain and disease","tradition":"Epicurean Naturalism","archetype":"Atomist Physician","author_figure":"Lucretius","source_text":"Lucretius, De Rerum Natura II, IV, VI","verb_of_injury":"afflicts","harm_mechanism":"Atomic disturbance manifests as pain, sickness, and bodily vulnerability.","domain_of_impact":"bodily","extraction_notes":"Preserves concrete physical harm."},
+    {"inventory_id":"RI-22","prefLabel":"Coercive governance harm","tradition":"Daoist Cosmology","archetype":"Non-Coercive Sage","author_figure":"Lao-tzu","source_text":"Laozi, Daodejing 57, 58, 74","verb_of_injury":"oppresses","harm_mechanism":"Excessive laws and force breed fear, cunning, and disorder.","domain_of_impact":"political/social","extraction_notes":"Structural political harm."},
+    {"inventory_id":"RI-23","prefLabel":"War and weapons injury","tradition":"Daoist Cosmology","archetype":"Non-Coercive Sage","author_figure":"Lao-tzu","source_text":"Laozi, Daodejing 30-31, 46","verb_of_injury":"devastates","harm_mechanism":"Military overreach destroys life and social flourishing.","domain_of_impact":"bodily/political","extraction_notes":"Concrete violence and aftermath."},
+    {"inventory_id":"RI-24","prefLabel":"Overtaxation and excess","tradition":"Daoist Cosmology","archetype":"Non-Coercive Sage","author_figure":"Lao-tzu","source_text":"Laozi, Daodejing 53, 75","verb_of_injury":"impoverishes","harm_mechanism":"Rulers' excess consumption drains the people's livelihood.","domain_of_impact":"material/social","extraction_notes":"Material deprivation harm."},
+    {"inventory_id":"RI-25","prefLabel":"Punitive mutilation","tradition":"Daoist Perspectivism","archetype":"Liberative Ironist","author_figure":"Zhuangzi","source_text":"Zhuangzi, Inner Chapters 3, 5","verb_of_injury":"mutilates","harm_mechanism":"Punishment and rigid norms injure bodies and natural life.","domain_of_impact":"bodily/social","extraction_notes":"Concrete bodily harm."},
+    {"inventory_id":"RI-26","prefLabel":"Usefulness trap","tradition":"Daoist Perspectivism","archetype":"Liberative Ironist","author_figure":"Zhuangzi","source_text":"Zhuangzi, Inner Chapters 1, 4","verb_of_injury":"endangers","harm_mechanism":"Being valued for utility exposes beings to exploitation and destruction.","domain_of_impact":"social/existential","extraction_notes":"Instrumentalization harm."},
+    {"inventory_id":"RI-27","prefLabel":"Rigid naming distortion","tradition":"Daoist Perspectivism","archetype":"Liberative Ironist","author_figure":"Zhuangzi","source_text":"Zhuangzi, Inner Chapters 2","verb_of_injury":"distorts","harm_mechanism":"Fixed distinctions trap perception and generate conflict.","domain_of_impact":"epistemic/social","extraction_notes":"Perspective harm with social effects."},
+    {"inventory_id":"RI-28","prefLabel":"Perspective imprisonment","tradition":"Daoist Perspectivism","archetype":"Liberative Ironist","author_figure":"Zhuangzi","source_text":"Zhuangzi, Inner Chapters 2, 6","verb_of_injury":"constricts","harm_mechanism":"Narrow viewpoint prevents responsive understanding and amplifies suffering.","domain_of_impact":"psychological/epistemic","extraction_notes":"Blind-spot harm."},
+    {"inventory_id":"RI-29","prefLabel":"Name-rectification failure","tradition":"Confucian Ethics","archetype":"Ritual Cultivator","author_figure":"Confucius","source_text":"Analects 12.11, 13.3","verb_of_injury":"disorders","harm_mechanism":"When names and roles do not match, speech and governance injure social order.","domain_of_impact":"social/political","extraction_notes":"Relational-institutional harm."},
+    {"inventory_id":"RI-30","prefLabel":"Neglect of filial and humane duty","tradition":"Confucian Ethics","archetype":"Ritual Cultivator","author_figure":"Confucius","source_text":"Analects 2.5-8; 4.19-20","verb_of_injury":"erodes","harm_mechanism":"Failure in family and humane obligations damages trust and moral formation.","domain_of_impact":"relational/ethical","extraction_notes":"Family/social harm."},
+    {"inventory_id":"RI-31","prefLabel":"Harmful misgovernment","tradition":"Confucian Ethics","archetype":"Ritual Cultivator","author_figure":"Confucius","source_text":"Analects 12.9, 12.18; 16.1","verb_of_injury":"impoverishes","harm_mechanism":"Bad governance produces deprivation, conflict, and moral breakdown.","domain_of_impact":"political/material","extraction_notes":"Material and social scope preserved."},
+    {"inventory_id":"RI-32","prefLabel":"Obscuration by ignorance","tradition":"Vajrayana Tantra","archetype":"Tantric Transformer","author_figure":"Padmasambhava","source_text":"Padmasambhava, The Tibetan Book of the Dead (Bardo Thodol) tradition; advice texts","verb_of_injury":"obscures","harm_mechanism":"Ignorance and fear fix beings in confused perception and suffering cycles.","domain_of_impact":"spiritual/psychological","extraction_notes":"Includes fear/psychological torment."},
+    {"inventory_id":"RI-33","prefLabel":"Broken samaya commitment","tradition":"Vajrayana Tantra","archetype":"Tantric Transformer","author_figure":"Padmasambhava","source_text":"Padmasambhava, Samaya vows in terma literature (general)","verb_of_injury":"ruptures","harm_mechanism":"Violation of tantric commitments damages trust, practice, and communal integrity.","domain_of_impact":"spiritual/relational","extraction_notes":"Commitment/relational harm."},
+    {"inventory_id":"RI-34","prefLabel":"Betrayal of lineage trust","tradition":"Kagyu Lineage","archetype":"Translator-Disciplined","author_figure":"Marpa","source_text":"The Life of Marpa the Translator (Tsangnyon Heruka)","verb_of_injury":"betrays","harm_mechanism":"Broken trust between teacher and disciple obstructs transmission and causes anguish.","domain_of_impact":"relational/spiritual","extraction_notes":"Relational and emotional harm."},
+    {"inventory_id":"RI-35","prefLabel":"Undisciplined practice hardship","tradition":"Kagyu Lineage","archetype":"Translator-Disciplined","author_figure":"Marpa","source_text":"The Life of Marpa the Translator; songs of Marpa/Milarepa cycle","verb_of_injury":"wastes","harm_mechanism":"Lack of discipline and wrong effort produces avoidable suffering and failed realization.","domain_of_impact":"spiritual/psychological","extraction_notes":"Includes severe hardship context; scope preserved."}
+  ],
+  "iteration_log": [
+    {"pass_number":1,"new_concepts_added":3,"marginal_yield_pct":13.64,"saturation_reached":true,"saturation_gate":"inter_council_saturation","notes":"Single-pass draft run. Sweep added CP-08 (clinical environmental disease burden), CP-21 (usefulness-trap harm), CP-25 (samaya/lineage rupture). Marginal yield 13.64% (3/22 baseline). Remaining candidate splits failed ontological distinction or textual provenance gate for this pass; inter-council saturation recorded and run moved to metadata population."}
+  ],
+  "concepts": [
