@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":87337,"contextWindow":200000,"updatedAt":1796843002433}'
+usage: '{"usedTokens":121245,"contextWindow":200000,"updatedAt":1796844733827}'
 ---
 
 **user**: real problem.  hierarchical harm ontology pipeline v4  has been dramatically oversimplified.  the council instantiator does not have all of the restrictive and qualifying language that previous verions and council olf experts has.  what happened
@@ -466,3 +466,109 @@ One consequence worth naming: `provisional-council-of-experts` is now the single
 Next in the sequence is step 1: patching `modules/01-council-instantiator.md` with P1 plus the persona-side P2. Say when.
 <!-- copilot-message {"tools":["cd \"ObsidianVault01_AI_Harm_Book\"; echo \"=== wikilinks to the skill file ===\"; Select-String -Path \"**/*.md\" -Pattern \"\\[\\[copilot/skills/council-of-experts\" -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Filename):$($_.LineNumber)\" }; echo \"\"; echo \"=== plain path references ===\"; Select-String -Path \"**/*.md\" -Pattern \"skills/council-of-experts/SKILL\" -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Filename):$($_.LineNumber)\" } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","cd \"ObsidianVault01_AI_Harm_Book\"; Get-ChildItem -Recurse -Filter *.md | Select-String -Pattern \"skills/council-of-experts\" | ForEach-Object { \"$($_.Path.Replace('','')) :$($_.LineNumber)\" } (execute)","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","cd \"ObsidianVault01_AI_Harm_Book\"; Remove-Item -Path \"copilot\\skills\\council-of-experts\" -Recurse -Force; echo \"=== exists? ===\"; Test-Path \"copilot\\skills\\council-of-experts\"; echo \"=== remaining skills dirs ===\"; Get-ChildItem \"copilot\\skills\" -Directory | Select-Object -ExpandProperty Name; echo \"=== git status (skills) ===\"; git status --short -- \"copilot/skills\" (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $p = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\"; echo \"=== remaining refs to the deleted skill (excluding chat logs) ===\"; Get-ChildItem -Recurse -Filter *.md | Where-Object { $_.FullName -notmatch 'copilot\\\\copilot-conversations' } | Select-String -Pattern \"skills/council-of-experts\" | ForEach-Object { \"$($_.Path) :$($_.LineNumber)\" }; echo \"\"; echo \"=== P7 note paragraph ===\"; $t = Get-Content $p -Raw; $i = $t.IndexOf(\"Note — one rule is overridden\"); $t.Substring($i-60, 780); echo \"\"; echo \"=== a/b/c word counts ===\"; $s = $t.IndexOf(\"### P7.\"); $e = $t.IndexOf(\"## 4. Cross-cutting\"); $blk = $t.Substring($s, $e-$s); foreach ($sec in @('#### a.','#### b.','#### c.')) { $x = $blk.IndexOf($sec); $y = $blk.IndexOf('####', $x+5); if ($y -lt 0) { $y = $blk.IndexOf('**Note', $x) }; $body = $blk.Substring($x+$sec.Length, $y-$x-$sec.Length); \"{0} = {1} words\" -f $sec, (($body -split '\\s+' | Where-Object {$_ -match '\\w'}).Count) } (execute)","grep (search)","grep (search): .obsidian","cd \"ObsidianVault01_AI_Harm_Book\"; git status --short (execute)"]} -->
 [Timestamp: 2026/12/09 12:00:26]
+
+**user**: latest version of our json skos properties schema does not contain at least two properties we used earlier (possibly back in v1)
+dcterms:bibliographicCitation
+explanation   might have been hovoc: or hov:
+
+i don't know where we lost these but i need to see a list of the original properties on our HarmCategory before we "narrowed" these to 15 in the pipeline
+[Timestamp: 2026/12/09 12:29:14]
+
+**ai**: Confirmed on both counts, and the provenance is more specific than "we lost them somewhere."
+
+## The two properties
+
+| Property | What it was | Where it lived | Current schema |
+|---|---|---|---|
+| `skos:explanation` | Not `hovoc:`/`hvoc:` — a SKOS extension property. **150–250 words**: "substantive explanatory narrative detailing the philosophical, ontological, or legal grounding of the harm concept" | Introduced in the council spec, [[council-of-experts first comprehensive run.md]] lines 1879/1905; canonical in [[Council of Experts Setup.md]] line 330 (property 5 of 15) | **Absent** |
+| `dcterms:bibliographicCitation` | Full citations for *every* work referenced in `dcterms:source`, `skos:explanation`, `hovoc:ontologyHistoryNote`, or `hovoc:traditionHistoryNote` | v1 ontology (`Interdisciplinary Harm Ontology v1.0.3.ttl`, 31 uses, declared `owl:AnnotationProperty`), then council spec property 12 | **Absent** |
+
+## Where they went: the prose → JSON conversion, 12-08
+
+The chain is short and traceable:
+
+1. **[[Council of Experts Setup.md]] §4 (lines 325–340)** defines the original 15, with word budgets.
+2. **Your 12-08 architecture paste** carried the *phrase* "15-property metadata schema" and the *count* — but not the list; it defers to `schemas/15-property-spec.json` (build chat, lines 115, 141–143, 258–260).
+3. **The assistant authored that JSON** on 12-08 (first in git at `7ac7f99`, 18:07), filling fifteen slots.
+4. **V4 copied it unchanged** — the v3 and v4 spec files are byte-identical in property names (I diffed them: no difference).
+
+So the loss is not a V4 regression and not a v1 loss. It happened once, when a prose list of fifteen named properties became a JSON of fifteen slots.
+
+## The "15" was substituted, not narrowed
+
+| # | Original 15 ([[Council of Experts Setup.md]]) | Current 15 (`15-property-spec.json`) | Verdict |
+|---|---|---|---|
+| 1 | `skos:prefLabel` | `skos:prefLabel` | kept |
+| 2 | `skos:altLabel` | `skos:altLabel` | kept |
+| 3 | `skos:definition` | `skos:definition` (65 words) | kept |
+| 4 | `skos:scopeNote` | `skos:scopeNote` (60 words) | kept |
+| 5 | **`skos:explanation` (150–250)** | — | **lost** |
+| 6 | `hovoc:ontologyHistoryNote` (150–250) | same name, **55 words** | shrunken 70% |
+| 7 | `hovoc:traditionHistoryNote` (150–250) | same name, **65 words** | shrunken 70% |
+| 8 | **`skos:usageNote`** | — | **lost** |
+| 9 | `skos:example` | `skos:example` (45 words ×1–3) | kept |
+| 10 | **`skos:editorialNote` (25–250)** | — | **lost** |
+| 11 | `dcterms:source` | `dcterms:source` | kept |
+| 12 | **`dcterms:bibliographicCitation`** | — | **lost** |
+| 13 | **`hovoc:framedByPerspective`** (+ inverse `hovoc:perspectivallyFramesHarmConcept`) | — | **lost** |
+| 14 | `hovoc:tradition` (1–3 words) | same, but **6 words** | loosened |
+| 15 | `hovoc:archetype` (1–3 words) | same, but **6 words** | loosened |
+| — | — | `skos:broader` | **new** |
+| — | — | `skos:narrower` | **new** |
+| — | — | `skos:related` | **new** |
+| — | — | `dcterms:created` | **new** |
+| — | — | `dcterms:contributor` | **new** |
+
+Five narrative/context properties became five structural/administrative ones. Three of the replacements (`broader`, `narrower`, `related`) are graph relations, not annotations — they were never part of the metadata block and are already carried by `ledger.concepts` and the SKOS export. `dcterms:contributor` restates in one line what `hovoc:ontologyHistoryNote` used to say in 150–250 words.
+
+Net effect: the maximum narrative justification per node fell from roughly **625–1000 words** (explanation + two history notes + editorial note) to **120 words** (55 + 65).
+
+## Complete inventory: every property ever specified on a harm concept
+
+**v1 ontology** (`v1.0.3.ttl`, on category individuals)
+
+| Property | Uses | Note |
+|---|---|---|
+| `skos:prefLabel` | 126 | kept |
+| `skos:definition` | 52 | kept |
+| `skos:scopeNote` | 50 | kept |
+| `skos:broader` | 31 | dropped in council era, **re-added** in pipeline |
+| `skos:note` | 31 | replaced by `skos:explanation` |
+| `skos:altLabel` | 31 | kept |
+| `dcterms:bibliographicCitation` | 31 | **lost** |
+| `skos:historyNote` | 31 | split into the two `hovoc:` history notes |
+| `skos:example` | 28 | kept |
+| `skos:changeNote` | 3 | lost (no successor) |
+| `skos:topConceptOf` | 1 | moved to scheme level |
+| `dcterms:creator` | 1 | superseded by `dcterms:contributor` |
+
+Plus the nineteen v1 **facet** object properties, which describe an *instance* of harm rather than the category: `hasObjectOfHarm`, `hasVictim`, `hasPerpetrator`, `hasRemedialDutyBearer`, `hasCausationMechanism`, `hasPhenomenologicalTransparency`, `hasTemporalTrajectory`, `hasNormativeStatus`, `hasComparativeBaseline`, `hasDistributionAggregation`, `hasReversibility`, `hasModality`, `hasSeverityMagnitude`, `hasIncentiveAlignment`, `hasFeedbackDynamics`, `hasSystemOpacity`, `hasScalabilityAsymmetry`, `hasPatientOntology`, `hasCognitiveExploitability`. None reached the council spec. That is defensible — they belong to the assessment model, not the vocabulary — but they are the reason v1 could say *how severe* and *how reversible* a harm is, which the current schema cannot.
+
+**Council era, 10-property proposal** ([[council-of-experts first comprehensive run.md]] line 1860): `skos:note` and `skos:usageExample` were in the first draft and were replaced by `skos:explanation` and by folding usage into `skos:example`.
+
+**Council era, final 15:** all of the above, plus `hovoc:framedByPerspective`, its inverse `hovoc:perspectivallyFramesHarmConcept`, `hovoc:ontologyHistoryNote`, `hovoc:traditionHistoryNote`, `hovoc:tradition`, `hovoc:archetype`.
+
+**Pipeline era additions:** `skos:narrower`, `skos:related`, `dcterms:created`, `dcterms:contributor`, and the `hovoc:` bookkeeping fields the export emits but the spec does not list — `hovoc:authorFigure`, `hovoc:domainOfImpact`, `hovoc:verbOfInjury`, `hovoc:harmMechanism`, `hovoc:status`, `hovoc:debateOrigin`, `hovoc:saturationNote`. That means the 2026-12-08 export actually carries **~22** per-concept properties, not 15.
+
+## Why this matters beyond bookkeeping
+
+- `skos:explanation` was the only field that forced 150–250 words of *why this is a harm of this kind*. Its removal is a fifth compression mechanism alongside the four already diagnosed (thin personas, no uptake, premature synthesis, no hierarchy gate).
+- `dcterms:bibliographicCitation` was what made `dcterms:source` checkable. What survives is a free-text string list ("Aristotle, Nicomachean Ethics V") with no edition, translator, or passage — so the Textual Provenance Gate, the pipeline's central grounding test, is checking a claim it cannot verify.
+- `hovoc:framedByPerspective` is the field that distinguished *perspective* (Classical Philosophy) from *tradition* (Peripatetic). Without it, the hub-and-spoke layer has no per-concept record of which perspective frames it — `hovoc:tradition` alone cannot carry that, and the 12-08 run shows it: eleven members, but traditions used as the only framing axis.
+- Losing `skos:editorialNote` removed the designated home for minority dissent at node level. The run's five dissents live in a separate `dissents` array with no per-concept echo — which is exactly the P6 ownership gap.
+
+## Recommendation
+
+Do not restore "15". Restore the named set and drop the count from the name:
+
+1. Re-add `skos:explanation` (150–250), `dcterms:bibliographicCitation`, `skos:editorialNote` (25–250), `skos:usageNote`, `hovoc:framedByPerspective`.
+2. Restore the two history notes to 150–250. The current 55/65 forces a summary where the design asked for provenance.
+3. Move `skos:broader`, `skos:narrower`, `skos:related` out of the metadata pass into the hierarchy stage (P7) and the export. They are relations; charging them as metadata is why the metadata pass does structural work it should not own.
+4. Rename to `concept-property-spec.json` or split into `annotation-properties` and `graph-properties`, so a count can never again substitute for a list.
+5. Note the cost interaction with D12: restoring ~600 words per node is expensive, which strengthens the case for a reduced structural record for editorial upper classes.
+
+That is a genuine eighth finding, separate from P1–P7: **the schema itself was compressed at the moment it was formalised, and the count masked the substitution.**
+
+Want me to record it as **P8 — Concept Metadata Fidelity (restore `skos:explanation`, `dcterms:bibliographicCitation`, `skos:editorialNote`, `skos:usageNote`, `hovoc:framedByPerspective`)** with the a/b/c triad and a `D14` row, plus the full property inventory as an appendix table? That keeps the list in the vault instead of only in this chat.
+<!-- copilot-message {"tools":["grep (search)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json","read (read): Council of Experts Setup.md","glob (search)","read (read): council-of-experts first comprehensive run.md","cd \"ObsidianVault01_AI_Harm_Book\"; Select-String -Path \"01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\Interdisciplinary Harm Ontology v1.0.3.ttl\" -Pattern \"^harm:[A-Za-z]+ a (owl|rdf)\" | ForEach-Object { $_.Line.Trim() } | Select-Object -First 40 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $lines = Get-Content \"01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\Interdisciplinary Harm Ontology v1.0.3.ttl\"; $m = $lines | Select-String -Pattern '^\\s{4}(skos|dcterms|harm|rdfs):[A-Za-z]+' -AllMatches; $names = $m | ForEach-Object { $_.Matches[0].Value.Trim() }; $names | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"{0} | {1}\" -f $_.Name, $_.Count } (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $v3 = (Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline\\schemas\\15-property-spec.json\" -Raw | ConvertFrom-Json).properties.property; $v4 = (Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\schemas\\15-property-spec.json\" -Raw | ConvertFrom-Json).properties.property; echo \"v3 count: $($v3.Count)\"; $v3 -join \", \"; echo \"\"; echo \"v4 count: $($v4.Count)\"; $v4 -join \", \"; echo \"\"; echo \"diff:\"; Compare-Object $v3 $v4 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $t = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ttl\"; $t | Select-String -Pattern '^\\s{4}(skos|dcterms|hovoc):[A-Za-z]+' -AllMatches | ForEach-Object { $_.Matches[0].Value.Trim() } | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"{0} | {1}\" -f $_.Name, $_.Count } (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; git log --date=iso --format=\"%h | %ad | %s\" -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json\"; echo \"---\"; git log --date=iso --format=\"%h | %ad | %s\" -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $t = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ttl\" -Raw; $i = $t.IndexOf(\":CP-01 a\"); if ($i -lt 0) { $i = $t.IndexOf(\"hovoc:CP-01\") }; $t.Substring($i, 1400) (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; Select-String -Path \"copilot\\copilot-conversations\\agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239.md\" -Pattern \"skos:explanation|bibliographicCitation|15-property|15 property|fifteen\" | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim().Substring(0,[Math]::Min(200,$_.Line.Trim().Length)))\" } (execute)"]} -->
+[Timestamp: 2026/12/09 12:29:14]
