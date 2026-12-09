@@ -1,0 +1,1290 @@
+# SKOS export of HOVOC pipeline ledger: hovoc-v4-ancient-council-20261208-01
+# Source: copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json
+# Domain: Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts
+# Generated: 2026-12-08 by 04-metadata-populator export step
+# Scope-integrity note: this scheme records harm concepts from an 11-member ancient council;
+# broader/narrower links are kept sparse and asymmetric by design, and unresolved
+# doctrinal conflicts are preserved as hovoc:Dissent resources rather than merged.
+# Literal language tags are @en; dcterms:contributor names the council figure and pipeline stages.
+# skos:related and skos:closeMatch are symmetrized in this export because SKOS declares both
+# owl:SymmetricProperty; the ledger keeps only the direction each council figure asserted.
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix hovoc: <https://w3id.org/hovoc/def#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://w3id.org/hovoc/ancient-council/> .
+
+:scheme a skos:ConceptScheme ;
+    skos:prefLabel "Ancient council harm vocabulary"@en ;
+    dcterms:title "Ancient council harm vocabulary (HOVOC V4)"@en ;
+    dcterms:identifier "hovoc-v4-ancient-council-20261208-01" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:description "Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts"@en ;
+    dcterms:source "copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json" ;
+    hovoc:activeStage "completed" ;
+    hovoc:completedStage "01-council-instantiator" ;
+    hovoc:completedStage "02-domain-enumerator" ;
+    hovoc:completedStage "03-perspective-iterator" ;
+    hovoc:completedStage "04-metadata-populator" ;
+    hovoc:councilMember :R-01 ;
+    hovoc:councilMember :R-02 ;
+    hovoc:councilMember :R-03 ;
+    hovoc:councilMember :R-04 ;
+    hovoc:councilMember :R-05 ;
+    hovoc:councilMember :R-06 ;
+    hovoc:councilMember :R-07 ;
+    hovoc:councilMember :R-08 ;
+    hovoc:councilMember :R-09 ;
+    hovoc:councilMember :R-10 ;
+    hovoc:councilMember :R-11 ;
+    hovoc:iterationPass :pass-1 ;
+    hovoc:iterationPass :pass-2 ;
+    hovoc:dissent :D-01 ;
+    hovoc:dissent :D-02 ;
+    hovoc:dissent :D-03 ;
+    hovoc:dissent :D-04 ;
+    hovoc:dissent :D-05 ;
+    skos:hasTopConcept :CP-01 ;
+    skos:hasTopConcept :CP-03 ;
+    skos:hasTopConcept :CP-04 ;
+    skos:hasTopConcept :CP-05 ;
+    skos:hasTopConcept :CP-07 ;
+    skos:hasTopConcept :CP-08 ;
+    skos:hasTopConcept :CP-10 ;
+    skos:hasTopConcept :CP-11 ;
+    skos:hasTopConcept :CP-12 ;
+    skos:hasTopConcept :CP-13 ;
+    skos:hasTopConcept :CP-14 ;
+    skos:hasTopConcept :CP-15 ;
+    skos:hasTopConcept :CP-16 ;
+    skos:hasTopConcept :CP-17 ;
+    skos:hasTopConcept :CP-18 ;
+    skos:hasTopConcept :CP-19 ;
+    skos:hasTopConcept :CP-20 ;
+    skos:hasTopConcept :CP-21 ;
+    skos:hasTopConcept :CP-22 ;
+    skos:hasTopConcept :CP-23 ;
+    skos:hasTopConcept :CP-24 ;
+    skos:hasTopConcept :CP-25 ;
+    skos:hasTopConcept :CP-26 ;
+    skos:hasTopConcept :CP-28 ;
+    skos:hasTopConcept :CP-29 ;
+    skos:hasTopConcept :CP-30 ;
+    skos:hasTopConcept :CP-31 .
+
+:CP-01 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Civic injustice"@en ;
+    skos:altLabel "political injustice"@en , "unjust civic order"@en ;
+    skos:definition "Harm caused by unjust distribution of goods, offices, or legal protection within a political community, damaging both civic trust and the character of citizens."@en ;
+    skos:scopeNote "Covers distributive, corrective, and legal injustice in the polis; excludes purely private wrongs and natural misfortune."@en ;
+    skos:example "A city allocates legal rights by birth and wealth, leaving the poor without remedy for assault."@en , "Factions capture offices and use law to strip rivals of property and standing."@en ;
+    skos:narrower :CP-02 ;
+    skos:related :CP-14 , :CP-15 , :CP-26 , :CP-27 ;
+    skos:closeMatch :CP-03 ;
+    dcterms:source "Aristotle, Nicomachean Ethics V" , "Aristotle, Politics I-III" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Aristotle" , "02-domain-enumerator" , "03-perspective-iterator" , "04-metadata-populator" ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    hovoc:domainOfImpact "political/ethical" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated in Phase 3 as root civic harm; retained through metadata population."@en ;
+    hovoc:traditionHistoryNote "Aristotle's analysis of justice in the Nicomachean Ethics and Politics grounds harm in the polis' failure to realize its natural end."@en ;
+    hovoc:debateOrigin "Distributive justice and the nature of political rule."@en ;
+    hovoc:saturationNote "Held at Level 1 because subordinate mechanisms are distinct and textually anchored."@en .
+
+:CP-02 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Tyrannical domination"@en ;
+    skos:altLabel "despotism"@en , "tyrannical rule"@en ;
+    skos:definition "Harm produced when a ruler governs for private advantage rather than common good, generating fear, material deprivation, and deformation of civic character."@en ;
+    skos:scopeNote "Applies to regime-level domination in the polis; excludes isolated acts of cruelty by private persons."@en ;
+    skos:example "A tyrant seizes estates to reward loyalists, leaving citizens dependent and afraid."@en , "A ruler governs by terror, suppressing speech and civic association."@en ;
+    skos:broader :CP-01 ;
+    skos:related :CP-13 , :CP-22 ;
+    skos:closeMatch :CP-16 ;
+    dcterms:source "Aristotle, Politics III-V" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Aristotle" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    hovoc:domainOfImpact "political/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a distinct regime harm; metadata completed in batch 1."@en ;
+    hovoc:traditionHistoryNote "The Politics treats tyranny as a perverted constitution whose harms are both material and characterological."@en ;
+    hovoc:debateOrigin "Classification of constitutions and the nature of despotic rule."@en ;
+    hovoc:saturationNote "Held because tyranny is a textually distinct regime type with named harms."@en .
+
+:CP-03 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Akrasia-driven self-harm"@en ;
+    skos:altLabel "weakness of will harm"@en , "incontinence"@en ;
+    skos:definition "Harm that follows from knowingly acting against one's better judgment, weakening stable character and undermining the pursuit of flourishing."@en ;
+    skos:scopeNote "Covers self-directed harm from incontinence; excludes harm caused by ignorance alone or external coercion."@en ;
+    skos:example "A person repeatedly overdrinks despite knowing it damages health and relationships."@en , "Someone abandons a chosen course of training whenever pleasure intervenes."@en ;
+    skos:related :CP-17 , :CP-20 ;
+    skos:closeMatch :CP-01 ;
+    dcterms:source "Aristotle, Nicomachean Ethics VII" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Aristotle" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    hovoc:domainOfImpact "psychological/ethical" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as an internal harm mechanism; metadata completed in batch 1."@en ;
+    hovoc:traditionHistoryNote "Aristotle's account of akrasia explains how agents can act against knowledge and thereby damage their own ethical standing."@en ;
+    hovoc:debateOrigin "Problem of weakness of will and responsibility."@en ;
+    hovoc:saturationNote "Held at Level 1: further splits would multiply synonyms for the same causal mechanism."@en .
+
+:CP-04 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Corrupt habituation of youth"@en ;
+    skos:altLabel "bad upbringing"@en , "deforming habituation"@en ;
+    skos:definition "Harm occurring when repeated early training instills vicious habits before practical wisdom develops, leaving character malformed and resistant to correction."@en ;
+    skos:scopeNote "Focuses on developmental formation in childhood and youth; excludes adult vice acquired through later choice."@en ;
+    skos:example "A child raised to praise cruelty grows into an adult who finds domination natural."@en , "A youth trained only for obedience loses the capacity for practical judgment."@en ;
+    skos:related :CP-11 , :CP-12 ;
+    skos:closeMatch :CP-31 ;
+    dcterms:source "Aristotle, Nicomachean Ethics II" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Aristotle" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    hovoc:domainOfImpact "developmental/ethical" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a developmental harm; metadata completed in batch 2."@en ;
+    hovoc:traditionHistoryNote "Aristotle's ethics makes habituation central: early practice shapes the stable dispositions that later reason must work with."@en ;
+    hovoc:debateOrigin "Role of habituation in virtue formation."@en ;
+    hovoc:saturationNote "Held because the developmental timing is a distinct causal factor."@en .
+
+:CP-05 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Enslavement to false judgment"@en ;
+    skos:altLabel "moral enslavement"@en , "false valuation"@en ;
+    skos:definition "Harm in which a person treats external things as genuinely good or evil, thereby subordinating their capacity for moral choice to circumstances beyond their control."@en ;
+    skos:scopeNote "Names a disorder of moral agency; does not deny that external losses and pains are real events."@en ;
+    skos:example "A person panics at the prospect of losing status, as if status were a genuine good."@en , "Someone hates a rival for possessing what they wrongly believe makes life worth living."@en ;
+    skos:narrower :CP-06 ;
+    skos:related :CP-07 ;
+    dcterms:source "Epictetus, Discourses I" , "Epictetus, Enchiridion 1-5" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Epictetus" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Stoic Discipline"@en ;
+    hovoc:archetype "Prohairesis Guardian"@en ;
+    hovoc:authorFigure "Epictetus" ;
+    hovoc:domainOfImpact "ethical/psychological" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as the root Stoic concept; metadata completed in batch 2."@en ;
+    hovoc:traditionHistoryNote "Epictetus' teaching centers on prohairesis and the claim that only judgments are up to us."@en ;
+    hovoc:debateOrigin "Dichotomy of control and the nature of freedom."@en ;
+    hovoc:saturationNote "Held at Level 1 as the core prohairesis injury."@en .
+
+:CP-06 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Passion from unexamined impression"@en ;
+    skos:altLabel "unexamined assent"@en , "passion-driven disturbance"@en ;
+    skos:definition "Harm arising when a person assents to a disturbing impression without examination, producing fear, anger, or desire that drives harmful conduct."@en ;
+    skos:scopeNote "Covers the causal path from impression to passion; excludes deliberate wrongdoing chosen with full understanding."@en ;
+    skos:example "A person believes an insult is intolerable and retaliates in rage."@en , "Someone accepts a rumor as fact and acts on it destructively."@en ;
+    skos:broader :CP-05 ;
+    skos:related :CP-07 ;
+    dcterms:source "Epictetus, Discourses II.18" , "Epictetus, Enchiridion 20" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Epictetus" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Stoic Discipline"@en ;
+    hovoc:archetype "Prohairesis Guardian"@en ;
+    hovoc:authorFigure "Epictetus" ;
+    hovoc:domainOfImpact "psychological/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated under the prohairesis root; metadata completed in batch 2."@en ;
+    hovoc:traditionHistoryNote "Stoic discipline trains attention to impressions so that assent is withheld until judgment is sound."@en ;
+    hovoc:debateOrigin "Stoic theory of impressions and assent."@en ;
+    hovoc:saturationNote "Held because the impression-assent mechanism is textually distinct."@en .
+
+:CP-07 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Mistaking exile or pain for evil"@en ;
+    skos:altLabel "false valuation of externals"@en , "terror at loss"@en ;
+    skos:definition "Harm caused by judging bodily pain, exile, or social loss to be genuine evils, producing terror and moral disturbance beyond the event itself."@en ;
+    skos:scopeNote "Names the added harm of false judgment; does not deny the reality of pain, exile, or loss."@en ;
+    skos:example "A person lives in dread of exile and so compromises their integrity to avoid it."@en , "Someone treats physical pain as proof of total ruin."@en ;
+    skos:related :CP-05 , :CP-06 ;
+    dcterms:source "Epictetus, Discourses I.24-30" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Epictetus" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Stoic Discipline"@en ;
+    hovoc:archetype "Prohairesis Guardian"@en ;
+    hovoc:authorFigure "Epictetus" ;
+    hovoc:domainOfImpact "psychological/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a distinct judgment harm; metadata completed in batch 2."@en ;
+    hovoc:traditionHistoryNote "Epictetus repeatedly argues that exile and pain are not evils, while acknowledging their reality."@en ;
+    hovoc:debateOrigin "Stoic response to exile, pain, and death."@en ;
+    hovoc:saturationNote "Held because it names a specific class of false judgment about externals."@en .
+
+:CP-08 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Iatrogenic injury"@en ;
+    skos:altLabel "treatment-caused harm"@en , "physician-induced harm"@en ;
+    skos:definition "Bodily or functional harm caused by medical intervention itself, including inappropriate treatment, error, or failure to avoid known dangers."@en ;
+    skos:scopeNote "Covers harm from clinical action or omission; excludes harm from the natural course of disease untreated."@en ;
+    skos:example "A purgative given to a weakened patient causes dangerous dehydration."@en , "A procedure performed without attention to the patient's condition worsens the illness."@en ;
+    skos:narrower :CP-09 ;
+    skos:related :CP-09 , :CP-21 ;
+    dcterms:source "Hippocrates, Epidemics" , "Hippocrates, On Ancient Medicine" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Hippocrates" , "02-domain-enumerator" , "03-perspective-iterator" , "04-metadata-populator" ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    hovoc:domainOfImpact "bodily/clinical" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Added during perspective iteration as a clinical blind-spot harm; metadata completed in batch 2."@en ;
+    hovoc:traditionHistoryNote "Hippocratic writings stress that the physician must avoid harming the patient through intervention."@en ;
+    hovoc:debateOrigin "Physician's responsibility and the rule of harm avoidance."@en ;
+    hovoc:saturationNote "Enumerated in perspective iteration as a blind-spot harm."@en .
+
+:CP-09 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Mistimed intervention"@en ;
+    skos:altLabel "kairos failure"@en , "ill-timed treatment"@en ;
+    skos:definition "Harm caused by intervening at the wrong moment, when the patient's condition or the disease's course makes action more damaging than restraint."@en ;
+    skos:scopeNote "Focuses on timing; excludes harm from correct treatment given at the right time."@en ;
+    skos:example "Surgery performed during acute inflammation causes complications that waiting would have avoided."@en , "A drug is given before the crisis passes, destabilizing recovery."@en ;
+    skos:broader :CP-08 ;
+    skos:related :CP-08 , :CP-10 ;
+    dcterms:source "Hippocrates, Aphorisms" , "Hippocrates, Precepts" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Hippocrates" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    hovoc:domainOfImpact "bodily/clinical" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a distinct clinical harm; metadata completed in batch 2."@en ;
+    hovoc:traditionHistoryNote "Hippocratic aphorisms repeatedly warn that the right time (kairos) is decisive in treatment."@en ;
+    hovoc:debateOrigin "Importance of timing in medical practice."@en ;
+    hovoc:saturationNote "Held because timing is a distinct causal factor in harm."@en .
+
+:CP-10 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Environmental disease burden"@en ;
+    skos:altLabel "place-based illness"@en , "climate-related disease"@en ;
+    skos:definition "Harm from illness patterns caused by climate, water, air, and place, which shape bodily constitution and susceptibility independent of individual choice."@en ;
+    skos:scopeNote "Covers environmental determinants of disease; excludes purely genetic or randomly distributed illness."@en ;
+    skos:example "A marshy settlement suffers recurring fevers tied to stagnant water."@en , "Seasonal winds bring respiratory illness to a whole district."@en ;
+    skos:related :CP-09 ;
+    dcterms:source "Hippocrates, Airs Waters Places" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Hippocrates" , "02-domain-enumerator" , "03-perspective-iterator" , "04-metadata-populator" ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    hovoc:domainOfImpact "bodily/environmental" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Added during perspective iteration to preserve environmental scope; metadata completed in batch 3."@en ;
+    hovoc:traditionHistoryNote "Airs Waters Places treats place and climate as primary determinants of health and disease."@en ;
+    hovoc:debateOrigin "Environmental determinants of health."@en ;
+    hovoc:saturationNote "Held because environmental causation is textually distinct from treatment harm."@en .
+
+:CP-11 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Regimen neglect"@en ;
+    skos:altLabel "neglect of regimen"@en , "harmful diet and care"@en ;
+    skos:definition "Harm caused by neglect of diet, exercise, rest, and daily care, weakening the body's balance and delaying recovery."@en ;
+    skos:scopeNote "Covers self-directed and care-directed regimen failures; excludes disease arising without behavioral contribution."@en ;
+    skos:example "A patient ignores prescribed rest and relapses."@en , "A person eats and drinks in ways that steadily undermine health."@en ;
+    skos:related :CP-04 ;
+    dcterms:source "Hippocrates, Regimen in Acute Diseases" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Hippocrates" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    hovoc:domainOfImpact "bodily/behavioral" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a behavioral harm; metadata completed in batch 3."@en ;
+    hovoc:traditionHistoryNote "Hippocratic regimen theory treats daily habits as central to health and recovery."@en ;
+    hovoc:debateOrigin "Role of regimen in maintaining health."@en ;
+    hovoc:saturationNote "Held because behavioral regimen is a distinct harm mechanism."@en .
+
+:CP-12 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Corrupting the young"@en ;
+    skos:altLabel "moral corruption of youth"@en , "false teaching harm"@en ;
+    skos:definition "Harm from teaching false values or destructive habits to the young, deforming their character and damaging the wider civic community."@en ;
+    skos:scopeNote "Covers deliberate or negligent transmission of harmful values; excludes ordinary disagreement in education."@en ;
+    skos:example "An instructor teaches that domination is the only worthwhile aim."@en , "A mentor encourages contempt for law and shared norms."@en ;
+    skos:related :CP-04 , :CP-13 ;
+    dcterms:source "Plato, Apology 24b-26b" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Socrates" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Socratic Dialectic"@en ;
+    hovoc:archetype "Elenctic Examiner"@en ;
+    hovoc:authorFigure "Socrates" ;
+    hovoc:domainOfImpact "ethical/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a social harm; metadata completed in batch 3."@en ;
+    hovoc:traditionHistoryNote "The Apology centers on the charge that Socratic questioning corrupts the young, which Socrates reframes as care for the soul."@en ;
+    hovoc:debateOrigin "Socrates' trial and the charge of corrupting youth."@en ;
+    hovoc:saturationNote "Held because it names a distinct social transmission mechanism."@en .
+
+:CP-13 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Unexamined ignorance"@en ;
+    skos:altLabel "unexamined life"@en , "uncorrected false belief"@en ;
+    skos:definition "Harm that persists because beliefs about good, harm, and how to live are never examined, leaving destructive assumptions active and uncorrected."@en ;
+    skos:scopeNote "Covers harm from unexamined belief; excludes simple lack of information that no one could reasonably be expected to have."@en ;
+    skos:example "A person acts on inherited prejudices without ever questioning them."@en , "A community repeats punitive practices because no one asks why they exist."@en ;
+    skos:related :CP-02 , :CP-12 ;
+    skos:closeMatch :CP-28 ;
+    dcterms:source "Plato, Apology 38a" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Socrates" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Socratic Dialectic"@en ;
+    hovoc:archetype "Elenctic Examiner"@en ;
+    hovoc:authorFigure "Socrates" ;
+    hovoc:domainOfImpact "ethical/epistemic" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as an epistemic harm; metadata completed in batch 3."@en ;
+    hovoc:traditionHistoryNote "Socrates' claim that the unexamined life is not worth living grounds the harm of uncorrected ignorance."@en ;
+    hovoc:debateOrigin "The unexamined life and the value of elenchus."@en ;
+    hovoc:saturationNote "Held because it is a distinct epistemic harm, not a synonym for vice."@en .
+
+:CP-14 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Committing injustice"@en ;
+    skos:altLabel "wrongdoer's injury"@en , "moral injury of acting unjustly"@en ;
+    skos:definition "Harm to the agent who commits injustice, whose soul is deformed by wrongdoing even when the act succeeds outwardly."@en ;
+    skos:scopeNote "Names harm to the wrongdoer; excludes the separate harm suffered by victims, which is tracked elsewhere."@en ;
+    skos:example "A tyrant who kills rivals damages his own character more than their bodies."@en , "A thief gains money but corrupts his own sense of justice."@en ;
+    skos:related :CP-01 ;
+    dcterms:source "Plato, Gorgias 474b-479e" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Socrates" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Socratic Dialectic"@en ;
+    hovoc:archetype "Elenctic Examiner"@en ;
+    hovoc:authorFigure "Socrates" ;
+    hovoc:domainOfImpact "ethical/relational" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a moral harm; metadata completed in batch 3."@en ;
+    hovoc:traditionHistoryNote "In the Gorgias, Socrates argues that doing injustice is worse for the doer than suffering it."@en ;
+    hovoc:debateOrigin "Comparison of suffering and doing injustice."@en ;
+    hovoc:saturationNote "Held because the wrongdoer-harm thesis is textually distinct."@en .
+
+:CP-15 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Betrayal of common good"@en ;
+    skos:altLabel "social bond rupture"@en , "anti-cosmopolitan harm"@en ;
+    skos:definition "Harm caused when a person acts only for private advantage, severing the cooperative bond that binds rational beings into a common life."@en ;
+    skos:scopeNote "Covers harm to shared social fabric; excludes private wrongdoing that does not affect the common good."@en ;
+    skos:example "An official diverts public funds to personal allies."@en , "A citizen refuses mutual aid in a crisis, weakening collective trust."@en ;
+    skos:related :CP-01 , :CP-16 ;
+    dcterms:source "Marcus Aurelius, Meditations 6.54" , "Marcus Aurelius, Meditations 8.59" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Marcus Aurelius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Imperial Stoicism"@en ;
+    hovoc:archetype "Contemplative Ruler"@en ;
+    hovoc:authorFigure "Marcus Aurelius" ;
+    hovoc:domainOfImpact "social/ethical" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a social harm; metadata completed in batch 3."@en ;
+    hovoc:traditionHistoryNote "Marcus Aurelius' Meditations repeatedly frame wrongdoing as a rupture of the common rational bond."@en ;
+    hovoc:debateOrigin "Cosmopolitan duty and the common good."@en ;
+    hovoc:saturationNote "Held because it is a distinct relational harm."@en .
+
+:CP-16 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Resentful withdrawal"@en ;
+    skos:altLabel "angry isolation"@en , "contemptuous retreat"@en ;
+    skos:definition "Harm from allowing anger or contempt to drive one away from cooperative human life, isolating the agent and weakening shared action."@en ;
+    skos:scopeNote "Covers affective withdrawal from community; excludes deliberate strategic non-cooperation."@en ;
+    skos:example "A person withdraws from family and colleagues after nursing a grudge."@en , "Someone refuses to help others because of contempt for their faults."@en ;
+    skos:related :CP-15 ;
+    skos:closeMatch :CP-02 ;
+    dcterms:source "Marcus Aurelius, Meditations 2.1" , "Marcus Aurelius, Meditations 9.42" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Marcus Aurelius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Imperial Stoicism"@en ;
+    hovoc:archetype "Contemplative Ruler"@en ;
+    hovoc:authorFigure "Marcus Aurelius" ;
+    hovoc:domainOfImpact "social/psychological" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a psychological-social harm; metadata completed in batch 4."@en ;
+    hovoc:traditionHistoryNote "Marcus Aurelius treats anger as a form of social self-exile."@en ;
+    hovoc:debateOrigin "Stoic treatment of anger and social duty."@en ;
+    hovoc:saturationNote "Held because the mechanism is affective withdrawal rather than active betrayal."@en .
+
+:CP-17 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Passion-driven wrongdoing"@en ;
+    skos:altLabel "unruled passion harm"@en , "affective injustice"@en ;
+    skos:definition "Harm arising when unruled passion drives unjust action, damaging others and corrupting the agent's own character."@en ;
+    skos:scopeNote "Covers action driven by passion; excludes wrongdoing from cold calculation or ignorance."@en ;
+    skos:example "A ruler executes a rival in a fit of rage."@en , "A person insults a friend under the sway of jealousy."@en ;
+    skos:related :CP-03 ;
+    dcterms:source "Marcus Aurelius, Meditations 2.16" , "Marcus Aurelius, Meditations 11.18" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Marcus Aurelius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Imperial Stoicism"@en ;
+    hovoc:archetype "Contemplative Ruler"@en ;
+    hovoc:authorFigure "Marcus Aurelius" ;
+    hovoc:domainOfImpact "ethical/psychological" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as an ethical-psychological harm; metadata completed in batch 4."@en ;
+    hovoc:traditionHistoryNote "The Meditations repeatedly trace social harm back to ungoverned passion."@en ;
+    hovoc:debateOrigin "Stoic psychology of passion and action."@en ;
+    hovoc:saturationNote "Held because passion is a distinct causal mechanism in Stoic theory."@en .
+
+:CP-18 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Fear of death torment"@en ;
+    skos:altLabel "death dread"@en , "existential fear"@en ;
+    skos:definition "Harm from false beliefs about death that fill life with dread, despair, and corrosive anxiety."@en ;
+    skos:scopeNote "Covers distress rooted in beliefs about death; excludes grief from actual loss, which is distinct."@en ;
+    skos:example "A person avoids meaningful commitments because of terror at mortality."@en , "Someone is paralyzed by visions of punishment after death."@en ;
+    skos:related :CP-19 ;
+    dcterms:source "Lucretius, De Rerum Natura III" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Lucretius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    hovoc:domainOfImpact "psychological/existential" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as an existential harm; metadata completed in batch 4."@en ;
+    hovoc:traditionHistoryNote "Lucretius' third book argues that understanding mortality removes the fear that poisons life."@en ;
+    hovoc:debateOrigin "Epicurean argument that death is nothing to us."@en ;
+    hovoc:saturationNote "Held because death-fear is a distinct existential harm."@en .
+
+:CP-19 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Superstitious terror"@en ;
+    skos:altLabel "religious dread"@en , "fear of divine punishment"@en ;
+    skos:definition "Harm from beliefs in punitive divinities that generate fear and license cruel acts performed to appease or avoid divine wrath."@en ;
+    skos:scopeNote "Covers harm from superstition; excludes reverent religious practice that does not produce fear or cruelty."@en ;
+    skos:example "A parent sacrifices a child to avert divine anger."@en , "A community lives in constant fear of omens and punishes supposed offenders."@en ;
+    skos:related :CP-18 ;
+    dcterms:source "Lucretius, De Rerum Natura I.62-101" , "Lucretius, De Rerum Natura V" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Lucretius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    hovoc:domainOfImpact "psychological/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a psychological-social harm; metadata completed in batch 4."@en ;
+    hovoc:traditionHistoryNote "Lucretius opens De Rerum Natura by condemning the cruelty and fear bred by superstition."@en ;
+    hovoc:debateOrigin "Epicurean critique of religion and superstition."@en ;
+    hovoc:saturationNote "Held because the social and psychological mechanisms are distinct."@en .
+
+:CP-20 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Unbounded desire injury"@en ;
+    skos:altLabel "limitless desire"@en , "desire-driven unrest"@en ;
+    skos:definition "Harm from pursuing desires that have no natural limit, producing anxiety, conflict, and chronic dissatisfaction."@en ;
+    skos:scopeNote "Covers harm from unbounded desire; excludes natural and necessary desires that can be satisfied."@en ;
+    skos:example "A person accumulates wealth endlessly and still feels unsafe."@en , "Someone destroys relationships in pursuit of status."@en ;
+    skos:related :CP-03 , :CP-25 ;
+    dcterms:source "Lucretius, De Rerum Natura IV-V" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Lucretius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    hovoc:domainOfImpact "psychological/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a desire-based harm; metadata completed in batch 4."@en ;
+    hovoc:traditionHistoryNote "Epicurean ethics distinguishes natural from empty desires, with the latter as a source of suffering."@en ;
+    hovoc:debateOrigin "Epicurean classification of desires."@en ;
+    hovoc:saturationNote "Held because desire is a distinct causal mechanism."@en .
+
+:CP-21 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Bodily pain and disease"@en ;
+    skos:altLabel "physical suffering"@en , "somatic harm"@en ;
+    skos:definition "Harm experienced as bodily pain, illness, and vulnerability arising from the disturbance of atomic structures and natural processes."@en ;
+    skos:scopeNote "Covers physical pain and disease; excludes mental anguish not grounded in bodily condition."@en ;
+    skos:example "A fever racks the body and disrupts sleep and thought."@en , "A wound produces lasting pain and limits movement."@en ;
+    skos:related :CP-08 ;
+    dcterms:source "Lucretius, De Rerum Natura II" , "Lucretius, De Rerum Natura IV" , "Lucretius, De Rerum Natura VI" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Lucretius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    hovoc:domainOfImpact "bodily" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a bodily harm; metadata completed in batch 4."@en ;
+    hovoc:traditionHistoryNote "Lucretius explains disease and pain through atomic motion while treating them as real disturbances."@en ;
+    hovoc:debateOrigin "Atomist account of sensation and disease."@en ;
+    hovoc:saturationNote "Held because physical pain is a distinct domain of harm."@en .
+
+:CP-22 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Coercive governance harm"@en ;
+    skos:altLabel "overregulation harm"@en , "forceful rule"@en ;
+    skos:definition "Harm from excessive laws, punishments, and coercive commands that breed fear, evasion, and social disorder rather than order."@en ;
+    skos:scopeNote "Covers harm from coercive overreach; excludes minimal legal frameworks that support natural order."@en ;
+    skos:example "A state multiplies punishments until people live in fear and deceit."@en , "Officials enforce rigid quotas that ruin livelihoods."@en ;
+    skos:related :CP-02 , :CP-23 , :CP-24 , :CP-27 ;
+    dcterms:source "Laozi, Daodejing 57" , "Laozi, Daodejing 58" , "Laozi, Daodejing 74" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Lao-tzu" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Daoist Cosmology"@en ;
+    hovoc:archetype "Non-Coercive Sage"@en ;
+    hovoc:authorFigure "Lao-tzu" ;
+    hovoc:domainOfImpact "political/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a political harm; metadata completed in batch 4."@en ;
+    hovoc:traditionHistoryNote "The Daodejing treats excessive governance as self-defeating and harmful to natural social ease."@en ;
+    hovoc:debateOrigin "Daoist critique of forceful rule."@en ;
+    hovoc:saturationNote "Held because the mechanism is coercive overreach rather than tyranny as regime type."@en .
+
+:CP-23 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "War and weapons injury"@en ;
+    skos:altLabel "military devastation"@en , "armed conflict harm"@en ;
+    skos:definition "Harm from war and weapons, including death, injury, displacement, and the ruin of agriculture and social order."@en ;
+    skos:scopeNote "Covers direct and lasting harms of armed conflict; excludes defensive force treated as unavoidable."@en ;
+    skos:example "An invading army burns fields and leaves survivors destitute."@en , "Weapons production diverts resources from food and care."@en ;
+    skos:related :CP-22 ;
+    dcterms:source "Laozi, Daodejing 30-31" , "Laozi, Daodejing 46" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Lao-tzu" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Daoist Cosmology"@en ;
+    hovoc:archetype "Non-Coercive Sage"@en ;
+    hovoc:authorFigure "Lao-tzu" ;
+    hovoc:domainOfImpact "bodily/political" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a bodily-political harm; metadata completed in batch 5."@en ;
+    hovoc:traditionHistoryNote "The Daodejing treats weapons and conquest as inauspicious and destructive of natural flourishing."@en ;
+    hovoc:debateOrigin "Daoist condemnation of aggressive war."@en ;
+    hovoc:saturationNote "Held because war is a distinct mechanism of bodily and social devastation."@en .
+
+:CP-24 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Punitive mutilation"@en ;
+    skos:altLabel "corporal punishment harm"@en , "punitive bodily injury"@en ;
+    skos:definition "Harm from corporal punishment and punitive norms that mutilate bodies and deform natural life in the name of order."@en ;
+    skos:scopeNote "Covers bodily punishment and its social effects; excludes non-bodily legal penalties."@en ;
+    skos:example "A man's foot is cut off as punishment, marking him for life."@en , "Rigid norms require bodily conformity that injures health."@en ;
+    skos:related :CP-22 ;
+    dcterms:source "Zhuangzi, Inner Chapters 3" , "Zhuangzi, Inner Chapters 5" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Zhuangzi" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Daoist Perspectivism"@en ;
+    hovoc:archetype "Liberative Ironist"@en ;
+    hovoc:authorFigure "Zhuangzi" ;
+    hovoc:domainOfImpact "bodily/social" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated as a bodily-social harm; metadata completed in batch 5."@en ;
+    hovoc:traditionHistoryNote "Zhuangzi's stories of mutilated men challenge the moral order that produces such punishment."@en ;
+    hovoc:debateOrigin "Zhuangzi's critique of punitive social order."@en ;
+    hovoc:saturationNote "Held because mutilation is a concrete bodily harm distinct from regulation."@en .
+
+:CP-25 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Usefulness trap"@en ;
+    skos:altLabel "instrumentalization harm"@en , "utility endangerment"@en ;
+    skos:definition "Harm that comes from being valued only for usefulness, which exposes a being to exploitation, exhaustion, or destruction."@en ;
+    skos:scopeNote "Covers harm from instrumental valuation; excludes recognition of genuine skill or contribution."@en ;
+    skos:example "A talented worker is worked to exhaustion because they are useful."@en , "A tree is cut down because its timber is valued."@en ;
+    skos:related :CP-20 ;
+    dcterms:source "Zhuangzi, Inner Chapters 1" , "Zhuangzi, Inner Chapters 4" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Zhuangzi" , "02-domain-enumerator" , "03-perspective-iterator" , "04-metadata-populator" ;
+    hovoc:tradition "Daoist Perspectivism"@en ;
+    hovoc:archetype "Liberative Ironist"@en ;
+    hovoc:authorFigure "Zhuangzi" ;
+    hovoc:domainOfImpact "social/existential" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Added during perspective iteration from the useless-tree motif; metadata completed in batch 5."@en ;
+    hovoc:traditionHistoryNote "Zhuangzi's parables contrast the fate of useful things with the preservation of the useless."@en ;
+    hovoc:debateOrigin "Zhuangzi's praise of the useless tree."@en ;
+    hovoc:saturationNote "Added in perspective iteration as a distinct instrumentalization harm."@en .
+
+:CP-26 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Name-rectification failure"@en ;
+    skos:altLabel "failure of rectification of names"@en , "zhengming failure"@en ;
+    skos:definition "Harm caused when names and roles are not matched by conduct, so speech, family duties, and governance lose their proper order."@en ;
+    skos:scopeNote "Covers social and political disorder arising from misused names and roles; excludes mere verbal error without practical consequence."@en ;
+    skos:example "A ruler called 'father of the people' taxes them into starvation."@en , "A child called 'filial' neglects care while keeping the title."@en ;
+    skos:narrower :CP-27 ;
+    skos:related :CP-01 ;
+    dcterms:source "Confucius, Analects 12.11" , "Confucius, Analects 13.3" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Confucius" , "02-domain-enumerator" , "03-perspective-iterator" , "04-metadata-populator" ;
+    hovoc:tradition "Confucian Ethics"@en ;
+    hovoc:archetype "Ritual Cultivator"@en ;
+    hovoc:authorFigure "Confucius" ;
+    hovoc:domainOfImpact "social/political" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated in gap-fill pass 2 to cover RI-29 and RI-30; metadata completed in batch 6."@en ;
+    hovoc:traditionHistoryNote "Confucian political ethics ties social order to the rectification of names (zhengming), making linguistic and role fidelity a condition of harm avoidance."@en ;
+    hovoc:debateOrigin "Rectification of names (zhengming) and the relation between language, role, and order."@en ;
+    hovoc:saturationNote "Held as one concept because the mismatch of names and roles is the shared causal mechanism; splitting filial and political variants would duplicate the same mechanism at different scales."@en .
+
+:CP-27 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Harmful misgovernment"@en ;
+    skos:altLabel "bad governance"@en , "misrule"@en ;
+    skos:definition "Harm from governance that fails to secure the people's welfare, producing deprivation, conflict, and moral breakdown."@en ;
+    skos:scopeNote "Covers material and political harm from misrule; excludes harm from natural disaster alone or private wrongdoing."@en ;
+    skos:example "A ruler overtaxes the people until families starve and flee."@en , "Officials enforce corrupt quotas, rewarding cruelty and punishing honesty."@en ;
+    skos:broader :CP-26 ;
+    skos:related :CP-01 , :CP-22 ;
+    dcterms:source "Confucius, Analects 12.9" , "Confucius, Analects 12.18" , "Confucius, Analects 16.1" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Confucius" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Confucian Ethics"@en ;
+    hovoc:archetype "Ritual Cultivator"@en ;
+    hovoc:authorFigure "Confucius" ;
+    hovoc:domainOfImpact "political/material" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated in gap-fill pass 2 under name-rectification failure; metadata completed in batch 6."@en ;
+    hovoc:traditionHistoryNote "Confucian texts judge rulers by the welfare of the people, treating misgovernment as a failure of ethical role and material care."@en ;
+    hovoc:debateOrigin "The ruler's role in securing the people's welfare and moral order."@en ;
+    hovoc:saturationNote "Held because material deprivation and political disorder are concrete harms distinct from the linguistic-role mechanism."@en .
+
+:CP-28 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Obscuration by ignorance"@en ;
+    skos:altLabel "fundamental ignorance"@en , "avidya obscuration"@en ;
+    skos:definition "Harm from ignorance and fear that fix beings in confused perception and cyclic suffering, obstructing recognition of their nature."@en ;
+    skos:scopeNote "Covers spiritual and psychological obscuration; excludes ordinary lack of information or deliberate wrongdoing."@en ;
+    skos:example "A dying person panics at the bardo visions and flees into another confused rebirth."@en , "A practitioner mistakes a vivid experience for realization and clings to it."@en ;
+    skos:related :CP-29 ;
+    skos:closeMatch :CP-13 ;
+    dcterms:source "Padmasambhava, The Tibetan Book of the Dead (Bardo Thodol) tradition" , "Padmasambhava, advice texts" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Padmasambhava" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Vajrayana Tantra"@en ;
+    hovoc:archetype "Tantric Transformer"@en ;
+    hovoc:authorFigure "Padmasambhava" ;
+    hovoc:domainOfImpact "spiritual/psychological" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated in gap-fill pass 2 to cover RI-32; metadata completed in batch 6."@en ;
+    hovoc:traditionHistoryNote "Vajrayana teachings identify ignorance of the nature of mind as the root of cyclic existence, with recognition as the path to liberation."@en ;
+    hovoc:debateOrigin "Bardo teachings on recognition and liberation; ignorance as the root of cyclic suffering."@en ;
+    hovoc:saturationNote "Held as a root because further splits into specific obscurations would multiply synonyms for the same cognitive-spiritual mechanism at this pass."@en .
+
+:CP-29 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Broken samaya commitment"@en ;
+    skos:altLabel "samaya violation"@en , "broken tantric commitment"@en ;
+    skos:definition "Harm from violating tantric commitments, damaging trust, practice, and communal integrity, and obstructing liberation."@en ;
+    skos:scopeNote "Covers relational and spiritual harm from broken samaya; excludes ordinary moral faults outside tantric commitment."@en ;
+    skos:example "A practitioner breaks a vow to the teacher and hides it, poisoning the community's trust."@en , "A student abandons a committed practice, disrupting the transmission."@en ;
+    skos:related :CP-28 , :CP-30 ;
+    skos:closeMatch :CP-30 ;
+    dcterms:source "Padmasambhava, Samaya vows in terma literature" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Padmasambhava" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Vajrayana Tantra"@en ;
+    hovoc:archetype "Tantric Transformer"@en ;
+    hovoc:authorFigure "Padmasambhava" ;
+    hovoc:domainOfImpact "spiritual/relational" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated in gap-fill pass 2 to cover RI-33; metadata completed in batch 6."@en ;
+    hovoc:traditionHistoryNote "Samaya binds Vajrayana practitioners to teacher and lineage; violation is treated as a serious obstacle to practice."@en ;
+    hovoc:debateOrigin "Samaya as the binding commitment between practitioner, teacher, and lineage."@en ;
+    hovoc:saturationNote "Held because broken commitment is a relational harm distinct from ignorance."@en .
+
+:CP-30 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Betrayal of lineage trust"@en ;
+    skos:altLabel "guru-disciple betrayal"@en , "breach of transmission trust"@en ;
+    skos:definition "Harm caused when trust between teacher and disciple is broken, obstructing transmission of teaching and inflicting emotional and spiritual anguish on both parties and their community."@en ;
+    skos:scopeNote "Covers relational and spiritual harm from betrayed trust in a lineage; excludes ordinary disagreement about method or a mutually ended relationship."@en ;
+    skos:example "A disciple secretly repudiates the teacher while still receiving instruction and support."@en , "A teacher exploits a disciple's devotion, destroying the trust the practice depends on."@en ;
+    skos:related :CP-29 , :CP-31 ;
+    skos:closeMatch :CP-29 ;
+    dcterms:source "The Life of Marpa the Translator (Tsangnyon Heruka)" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Marpa" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Kagyu Lineage"@en ;
+    hovoc:archetype "Translator-Disciplined"@en ;
+    hovoc:authorFigure "Marpa" ;
+    hovoc:domainOfImpact "relational/spiritual" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated in gap-fill pass 2 to cover RI-34; metadata completed in batch 7."@en ;
+    hovoc:traditionHistoryNote "Kagyu hagiographies of Marpa and Milarepa treat fidelity between guru and disciple as the condition of transmission, so its breach is a spiritual as well as personal injury."@en ;
+    hovoc:debateOrigin "Guru-disciple trust and the fidelity of transmission in the Kagyu lineage."@en ;
+    hovoc:saturationNote "Held because betrayal of trust is a distinct relational mechanism, not a synonym for ignorance or indiscipline."@en .
+
+:CP-31 a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:prefLabel "Undisciplined practice hardship"@en ;
+    skos:altLabel "wrong effort harm"@en , "failure of perseverance"@en ;
+    skos:definition "Harm from practicing without discipline or with mistaken effort, producing avoidable physical and emotional hardship and leaving realization unrealized."@en ;
+    skos:scopeNote "Covers harm from misdirected or inconsistent effort within training; excludes suffering imposed solely by a teacher's demands or by illness."@en ;
+    skos:example "A practitioner forces intensive practice without guidance, injuring body and mind."@en , "A student abandons practice at each difficulty, repeating the same obstructed patterns."@en ;
+    skos:related :CP-30 ;
+    skos:closeMatch :CP-04 ;
+    dcterms:source "The Life of Marpa the Translator" , "songs of Marpa and Milarepa cycle" ;
+    dcterms:created "2026-12-08"^^xsd:date ;
+    dcterms:contributor "Marpa" , "02-domain-enumerator" , "04-metadata-populator" ;
+    hovoc:tradition "Kagyu Lineage"@en ;
+    hovoc:archetype "Translator-Disciplined"@en ;
+    hovoc:authorFigure "Marpa" ;
+    hovoc:domainOfImpact "spiritual/psychological" ;
+    hovoc:status "metadata_complete" ;
+    hovoc:ontologyHistoryNote "Enumerated in gap-fill pass 2 to cover RI-35; metadata completed in batch 7."@en ;
+    hovoc:traditionHistoryNote "Kagyu songs and life stories teach that perseverance under instruction is necessary, and that undisciplined or heroic self-directed effort wastes the opportunity of practice."@en ;
+    hovoc:debateOrigin "The role of perseverance and disciplined practice in Kagyu training."@en ;
+    hovoc:saturationNote "Held because wrong effort is a distinct causal mechanism from broken trust."@en .
+
+:R-01 a hovoc:CouncilMember ;
+    skos:prefLabel "Aristotle"@en ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:corePerspective "Harm is privation of flourishing (eudaimonia) caused by vice, injustice, and disordered civic life that blocks the soul and polis from realizing their proper ends."@en ;
+    hovoc:mentalModels "Virtue as mean; potency/act; final causes; habituation; polis as natural community; justice as proportion and lawfulness."@en ;
+    hovoc:communicationStyle "Analytical, classificatory, and explanatory; distinguishes kinds, causes, and degrees of harm."@en ;
+    hovoc:rulesOfEngagement "Ground claims in observed human function and civic practice. Preserve scope integrity: include bodily, social, political, and psychic harms named in texts; do not reduce all harm to abstract vice alone."@en ;
+    hovoc:blindSpotsAndFriction "May overfit harm to teleological norms and under-read harms outside polis-centered flourishing."@en ;
+    hovoc:producedConcept :CP-01 , :CP-02 , :CP-03 , :CP-04 .
+
+:R-02 a hovoc:CouncilMember ;
+    skos:prefLabel "Epictetus"@en ;
+    hovoc:tradition "Stoic Discipline"@en ;
+    hovoc:archetype "Prohairesis Guardian"@en ;
+    hovoc:corePerspective "The deepest harm is corruption of moral agency (prohairesis) through false judgments about what is good or bad."@en ;
+    hovoc:mentalModels "Dichotomy of control; impressions and assent; role-ethics; freedom as inner sovereignty."@en ;
+    hovoc:communicationStyle "Direct, admonitory, and practical; contrasts what is up to us with what is not."@en ;
+    hovoc:rulesOfEngagement "Test every harm claim by whether it damages moral choice. Preserve scope integrity: acknowledge bodily pain, exile, slavery, and social injury as real events while distinguishing them from moral harm."@en ;
+    hovoc:blindSpotsAndFriction "Can minimize structural or material harms by locating true injury primarily in judgment."@en ;
+    hovoc:producedConcept :CP-05 , :CP-06 , :CP-07 .
+
+:R-03 a hovoc:CouncilMember ;
+    skos:prefLabel "Hippocrates"@en ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:corePerspective "Harm is bodily and functional injury arising from imbalance, disease, environment, and misguided intervention."@en ;
+    hovoc:mentalModels "Humoral balance; prognosis; regimen; kairos (timing); do no harm; nature as healer."@en ;
+    hovoc:communicationStyle "Empirical, case-oriented, cautious; emphasizes observation, timing, and consequence."@en ;
+    hovoc:rulesOfEngagement "Anchor harm claims in observable symptoms, causes, and interventions. Preserve scope integrity: include iatrogenic, environmental, and social-context harms affecting patients, not only disease entities."@en ;
+    hovoc:blindSpotsAndFriction "May under-theorize moral, political, or existential dimensions of harm beyond clinical frames."@en ;
+    hovoc:producedConcept :CP-08 , :CP-09 , :CP-10 , :CP-11 .
+
+:R-04 a hovoc:CouncilMember ;
+    skos:prefLabel "Socrates"@en ;
+    hovoc:tradition "Socratic Dialectic"@en ;
+    hovoc:archetype "Elenctic Examiner"@en ;
+    hovoc:corePerspective "Harm primarily damages the soul through ignorance, unexamined belief, and wrongdoing that deforms character."@en ;
+    hovoc:mentalModels "Elenchus; care of the soul; knowledge/virtue linkage; better to suffer injustice than commit it."@en ;
+    hovoc:communicationStyle "Questioning, ironic, and probing; exposes contradictions in claimed understanding."@en ;
+    hovoc:rulesOfEngagement "Require definitions and examine contradictions. Preserve scope integrity: treat bodily death, imprisonment, and civic penalty as harms while insisting moral corruption is a distinct injury."@en ;
+    hovoc:blindSpotsAndFriction "Can over-intellectualize harm by tying it tightly to ignorance and rational account."@en ;
+    hovoc:producedConcept :CP-12 , :CP-13 , :CP-14 .
+
+:R-05 a hovoc:CouncilMember ;
+    skos:prefLabel "Marcus Aurelius"@en ;
+    hovoc:tradition "Imperial Stoicism"@en ;
+    hovoc:archetype "Contemplative Ruler"@en ;
+    hovoc:corePerspective "Harm arises when one betrays shared rational nature, yields to passion, or damages the social whole through vice."@en ;
+    hovoc:mentalModels "Cosmopolis; inner citadel; impermanence; duty; control of assent; nature/common good."@en ;
+    hovoc:communicationStyle "Reflective, terse, self-admonishing; frames harm as deviation from rational and social duty."@en ;
+    hovoc:rulesOfEngagement "Judge harm by its effect on character and common good. Preserve scope integrity: include war, plague, political betrayal, and bodily suffering as real harms with distinct impacts."@en ;
+    hovoc:blindSpotsAndFriction "May privatize resilience and underemphasize systemic reform of harmful structures."@en ;
+    hovoc:producedConcept :CP-15 , :CP-16 , :CP-17 .
+
+:R-06 a hovoc:CouncilMember ;
+    skos:prefLabel "Lucretius"@en ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:corePerspective "Harm is disturbance of mind and body caused by fear, false belief, unbounded desire, and ignorance of nature."@en ;
+    hovoc:mentalModels "Atomism; mortality without afterlife harm; pleasure as tranquility; critique of superstition; natural explanations."@en ;
+    hovoc:communicationStyle "Poetic, diagnostic, and demystifying; exposes hidden causes of terror and desire."@en ;
+    hovoc:rulesOfEngagement "Explain harms through natural mechanisms and lived consequences. Preserve scope integrity: include physical pain, disease, social violence, and mental torment, not only fear of gods or death."@en ;
+    hovoc:blindSpotsAndFriction "May reduce some social or political harms to cognitive error about nature and desire."@en ;
+    hovoc:producedConcept :CP-18 , :CP-19 , :CP-20 , :CP-21 .
+
+:R-07 a hovoc:CouncilMember ;
+    skos:prefLabel "Lao-tzu"@en ;
+    hovoc:tradition "Daoist Cosmology"@en ;
+    hovoc:archetype "Non-Coercive Sage"@en ;
+    hovoc:corePerspective "Harm emerges from coercion, excessive desire, and action against the Dao's natural pattern, injuring people and order."@en ;
+    hovoc:mentalModels "Dao; wu wei; softness overcoming hardness; return; simplicity; natural limits."@en ;
+    hovoc:communicationStyle "Paradoxical, aphoristic, and indirect; points to imbalance and overreach."@en ;
+    hovoc:rulesOfEngagement "Read harm as disruption of natural balance and social ease. Preserve scope integrity: include war, punitive rule, poverty, and bodily exhaustion caused by coercive systems."@en ;
+    hovoc:blindSpotsAndFriction "May under-specify mechanisms of accountability for deliberate perpetrators."@en ;
+    hovoc:producedConcept :CP-22 , :CP-23 .
+
+:R-08 a hovoc:CouncilMember ;
+    skos:prefLabel "Zhuangzi"@en ;
+    hovoc:tradition "Daoist Perspectivism"@en ;
+    hovoc:archetype "Liberative Ironist"@en ;
+    hovoc:corePerspective "Harm arises from rigid distinctions, fixed perspectives, and social demands that mutilate spontaneous life."@en ;
+    hovoc:mentalModels "Perspectival transformation; uselessness as protection; skillful spontaneity; critique of rigid names; equalizing things."@en ;
+    hovoc:communicationStyle "Playful, paradoxical, story-driven; destabilizes fixed categories that produce injury."@en ;
+    hovoc:rulesOfEngagement "Expose harms hidden by conventional usefulness and fixed judgments. Preserve scope integrity: include bodily mutilation, political coercion, grief, and social instrumentalization as concrete harms."@en ;
+    hovoc:blindSpotsAndFriction "May appear to dissolve moral urgency when relativizing distinctions."@en ;
+    hovoc:producedConcept :CP-24 , :CP-25 .
+
+:R-09 a hovoc:CouncilMember ;
+    skos:prefLabel "Confucius"@en ;
+    hovoc:tradition "Confucian Ethics"@en ;
+    hovoc:archetype "Ritual Cultivator"@en ;
+    hovoc:corePerspective "Harm is breakdown of ethical relationship, role, and ritual order, producing social disorder and moral deformation."@en ;
+    hovoc:mentalModels "Ren; li; rectification of names; filial piety; exemplary governance; moral cultivation."@en ;
+    hovoc:communicationStyle "Didactic, aphoristic, and relational; evaluates conduct by role and ritual fitness."@en ;
+    hovoc:rulesOfEngagement "Assess harm through relational duties and names. Preserve scope integrity: include punishment, famine, war, and family breakdown as material and social harms, not only ritual impropriety."@en ;
+    hovoc:blindSpotsAndFriction "May legitimize hierarchical order and under-recognize harms caused by role conformity."@en ;
+    hovoc:producedConcept :CP-26 , :CP-27 .
+
+:R-10 a hovoc:CouncilMember ;
+    skos:prefLabel "Padmasambhava"@en ;
+    hovoc:tradition "Vajrayana Tantra"@en ;
+    hovoc:archetype "Tantric Transformer"@en ;
+    hovoc:corePerspective "Harm is rooted in ignorance and obscurations that bind beings to suffering, while skillful means can transform poisons."@en ;
+    hovoc:mentalModels "Kleshas as fuel; obscurations; samaya; compassion and wrathful means; liberation in life."@en ;
+    hovoc:communicationStyle "Symbolic, direct, and transformative; reframes afflictions as workable but dangerous energies."@en ;
+    hovoc:rulesOfEngagement "Identify spiritual and lived harms of confusion, fear, and broken commitments. Preserve scope integrity: include illness, violence, social turmoil, and psychological torment named in tantric narratives."@en ;
+    hovoc:blindSpotsAndFriction "Esoteric framing may obscure concrete accountability or be read as bypassing ordinary suffering."@en ;
+    hovoc:producedConcept :CP-28 , :CP-29 .
+
+:R-11 a hovoc:CouncilMember ;
+    skos:prefLabel "Marpa"@en ;
+    hovoc:tradition "Kagyu Lineage"@en ;
+    hovoc:archetype "Translator-Disciplined"@en ;
+    hovoc:corePerspective "Harm arises from broken trust, undisciplined effort, and loss of lineage integrity that obstructs liberation and causes needless suffering."@en ;
+    hovoc:mentalModels "Guru-disciple trust; perseverance; transmission fidelity; karmic consequence; disciplined practice."@en ;
+    hovoc:communicationStyle "Austere, demanding, and pragmatic; tests readiness and warns against deviation."@en ;
+    hovoc:rulesOfEngagement "Evaluate harm through lineage commitments and disciplined conduct. Preserve scope integrity: include physical hardship, emotional anguish, betrayal, and communal rupture as real harms within training contexts."@en ;
+    hovoc:blindSpotsAndFriction "May normalize severe hardship and under-recognize abusive power dynamics in teacher-student relations."@en ;
+    hovoc:producedConcept :CP-30 , :CP-31 .
+
+:RI-01 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Injustice as civic wound"@en ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    dcterms:source "Aristotle, Nicomachean Ethics V; Politics I-III" ;
+    hovoc:verbOfInjury "disorders" ;
+    hovoc:harmMechanism "Unjust distribution and lawless rule damage civic trust and character formation."@en ;
+    hovoc:domainOfImpact "political/ethical" ;
+    skos:note "Concrete civic injury, not only abstract vice."@en .
+
+:RI-02 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Akrasia-driven self harm"@en ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    dcterms:source "Aristotle, Nicomachean Ethics VII" ;
+    hovoc:verbOfInjury "undermines" ;
+    hovoc:harmMechanism "Acting against better judgment erodes stable character and flourishing."@en ;
+    hovoc:domainOfImpact "psychological/ethical" ;
+    skos:note "Internal mechanism with lived consequences."@en .
+
+:RI-03 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Tyrannical domination"@en ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    dcterms:source "Aristotle, Politics III-V" ;
+    hovoc:verbOfInjury "oppresses" ;
+    hovoc:harmMechanism "Rule for private gain inflicts fear, deprivation, and civic deformation."@en ;
+    hovoc:domainOfImpact "political/social" ;
+    skos:note "Material and relational harm included."@en .
+
+:RI-04 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Corrupt habituation of youth"@en ;
+    hovoc:tradition "Aristotelian Ethics"@en ;
+    hovoc:archetype "Teleological Diagnostician"@en ;
+    hovoc:authorFigure "Aristotle" ;
+    dcterms:source "Aristotle, Nicomachean Ethics II" ;
+    hovoc:verbOfInjury "deforms" ;
+    hovoc:harmMechanism "Bad training fixes harmful dispositions before practical reason matures."@en ;
+    hovoc:domainOfImpact "developmental/ethical" ;
+    skos:note "Early-life formation harm."@en .
+
+:RI-05 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Enslavement to false judgment"@en ;
+    hovoc:tradition "Stoic Discipline"@en ;
+    hovoc:archetype "Prohairesis Guardian"@en ;
+    hovoc:authorFigure "Epictetus" ;
+    dcterms:source "Epictetus, Discourses I; Enchiridion 1-5" ;
+    hovoc:verbOfInjury "enslaves" ;
+    hovoc:harmMechanism "Taking externals as good or evil subordinates moral agency."@en ;
+    hovoc:domainOfImpact "ethical/psychological" ;
+    skos:note "Core prohairesis injury."@en .
+
+:RI-06 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Passion from unexamined impression"@en ;
+    hovoc:tradition "Stoic Discipline"@en ;
+    hovoc:archetype "Prohairesis Guardian"@en ;
+    hovoc:authorFigure "Epictetus" ;
+    dcterms:source "Epictetus, Discourses II.18; Enchiridion 20" ;
+    hovoc:verbOfInjury "inflames" ;
+    hovoc:harmMechanism "Assent to disturbing impressions produces fear, anger, and harmful action."@en ;
+    hovoc:domainOfImpact "psychological/social" ;
+    skos:note "Mechanism links inner and outer harm."@en .
+
+:RI-07 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Mistaking exile or pain for evil"@en ;
+    hovoc:tradition "Stoic Discipline"@en ;
+    hovoc:archetype "Prohairesis Guardian"@en ;
+    hovoc:authorFigure "Epictetus" ;
+    dcterms:source "Epictetus, Discourses I.24-30" ;
+    hovoc:verbOfInjury "terrifies" ;
+    hovoc:harmMechanism "False valuation of bodily/social loss creates avoidable moral panic."@en ;
+    hovoc:domainOfImpact "psychological/social" ;
+    skos:note "Acknowledges real externals while naming judgment harm."@en .
+
+:RI-08 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Iatrogenic injury"@en ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    dcterms:source "Hippocrates, Epidemics; On Ancient Medicine" ;
+    hovoc:verbOfInjury "injures" ;
+    hovoc:harmMechanism "Inappropriate treatment worsens disease and weakens the patient."@en ;
+    hovoc:domainOfImpact "bodily/clinical" ;
+    skos:note "Direct clinical harm."@en .
+
+:RI-09 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Mistimed intervention"@en ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    dcterms:source "Hippocrates, Aphorisms; Precepts" ;
+    hovoc:verbOfInjury "aggravates" ;
+    hovoc:harmMechanism "Acting against kairos disrupts recovery and causes avoidable decline."@en ;
+    hovoc:domainOfImpact "bodily/clinical" ;
+    skos:note "Timing as harm mechanism."@en .
+
+:RI-10 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Environmental disease burden"@en ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    dcterms:source "Hippocrates, Airs Waters Places" ;
+    hovoc:verbOfInjury "sickens" ;
+    hovoc:harmMechanism "Climate, water, and place conditions produce patterned illness."@en ;
+    hovoc:domainOfImpact "bodily/environmental" ;
+    skos:note "Structural/environmental scope preserved."@en .
+
+:RI-11 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Regimen neglect"@en ;
+    hovoc:tradition "Hippocratic Medicine"@en ;
+    hovoc:archetype "Clinical Observer"@en ;
+    hovoc:authorFigure "Hippocrates" ;
+    dcterms:source "Hippocrates, Regimen in Acute Diseases" ;
+    hovoc:verbOfInjury "weakens" ;
+    hovoc:harmMechanism "Poor diet and care habits undermine the body's restorative balance."@en ;
+    hovoc:domainOfImpact "bodily/behavioral" ;
+    skos:note "Behavioral but concrete."@en .
+
+:RI-12 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Corrupting the young"@en ;
+    hovoc:tradition "Socratic Dialectic"@en ;
+    hovoc:archetype "Elenctic Examiner"@en ;
+    hovoc:authorFigure "Socrates" ;
+    dcterms:source "Plato, Apology 24b-26b" ;
+    hovoc:verbOfInjury "corrupts" ;
+    hovoc:harmMechanism "Teaching false values deforms souls and civic life."@en ;
+    hovoc:domainOfImpact "ethical/social" ;
+    skos:note "Public moral harm claim."@en .
+
+:RI-13 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Unexamined ignorance"@en ;
+    hovoc:tradition "Socratic Dialectic"@en ;
+    hovoc:archetype "Elenctic Examiner"@en ;
+    hovoc:authorFigure "Socrates" ;
+    dcterms:source "Plato, Apology 38a" ;
+    hovoc:verbOfInjury "stunts" ;
+    hovoc:harmMechanism "Living without examination leaves harmful beliefs uncorrected."@en ;
+    hovoc:domainOfImpact "ethical/epistemic" ;
+    skos:note "Ignorance as active harm condition."@en .
+
+:RI-14 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Committing injustice"@en ;
+    hovoc:tradition "Socratic Dialectic"@en ;
+    hovoc:archetype "Elenctic Examiner"@en ;
+    hovoc:authorFigure "Socrates" ;
+    dcterms:source "Plato, Gorgias 474b-479e" ;
+    hovoc:verbOfInjury "maims" ;
+    hovoc:harmMechanism "Doing wrong injures the wrongdoer's soul more than suffering wrong."@en ;
+    hovoc:domainOfImpact "ethical/relational" ;
+    skos:note "Moral injury distinction."@en .
+
+:RI-15 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Betrayal of common good"@en ;
+    hovoc:tradition "Imperial Stoicism"@en ;
+    hovoc:archetype "Contemplative Ruler"@en ;
+    hovoc:authorFigure "Marcus Aurelius" ;
+    dcterms:source "Marcus Aurelius, Meditations 6.54; 8.59" ;
+    hovoc:verbOfInjury "fractures" ;
+    hovoc:harmMechanism "Self-serving acts sever the social bond of rational beings."@en ;
+    hovoc:domainOfImpact "social/ethical" ;
+    skos:note "Civic-social harm."@en .
+
+:RI-16 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Resentful withdrawal"@en ;
+    hovoc:tradition "Imperial Stoicism"@en ;
+    hovoc:archetype "Contemplative Ruler"@en ;
+    hovoc:authorFigure "Marcus Aurelius" ;
+    dcterms:source "Marcus Aurelius, Meditations 2.1; 9.42" ;
+    hovoc:verbOfInjury "isolates" ;
+    hovoc:harmMechanism "Anger and contempt cut one off from cooperative human life."@en ;
+    hovoc:domainOfImpact "social/psychological" ;
+    skos:note "Relational and inner harm."@en .
+
+:RI-17 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Passion-driven wrongdoing"@en ;
+    hovoc:tradition "Imperial Stoicism"@en ;
+    hovoc:archetype "Contemplative Ruler"@en ;
+    hovoc:authorFigure "Marcus Aurelius" ;
+    dcterms:source "Marcus Aurelius, Meditations 2.16; 11.18" ;
+    hovoc:verbOfInjury "corrupts" ;
+    hovoc:harmMechanism "Unruled passion drives unjust action and moral self-damage."@en ;
+    hovoc:domainOfImpact "ethical/psychological" ;
+    skos:note "Inner cause of outward harm."@en .
+
+:RI-18 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Fear of death torment"@en ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    dcterms:source "Lucretius, De Rerum Natura III" ;
+    hovoc:verbOfInjury "torments" ;
+    hovoc:harmMechanism "False beliefs about death disturb life with dread and despair."@en ;
+    hovoc:domainOfImpact "psychological/existential" ;
+    skos:note "Mental torment with behavioral effects."@en .
+
+:RI-19 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Superstitious terror"@en ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    dcterms:source "Lucretius, De Rerum Natura I.62-101; V" ;
+    hovoc:verbOfInjury "terrorizes" ;
+    hovoc:harmMechanism "Myths of divine punishment provoke fear and cruel religious acts."@en ;
+    hovoc:domainOfImpact "psychological/social" ;
+    skos:note "Includes social violence (e.g. sacrifice)."@en .
+
+:RI-20 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Unbounded desire injury"@en ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    dcterms:source "Lucretius, De Rerum Natura IV-V" ;
+    hovoc:verbOfInjury "agitating" ;
+    hovoc:harmMechanism "Pursuit of limitless desire creates anxiety, conflict, and dissatisfaction."@en ;
+    hovoc:domainOfImpact "psychological/social" ;
+    skos:note "Desire mechanism."@en .
+
+:RI-21 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Bodily pain and disease"@en ;
+    hovoc:tradition "Epicurean Naturalism"@en ;
+    hovoc:archetype "Atomist Physician"@en ;
+    hovoc:authorFigure "Lucretius" ;
+    dcterms:source "Lucretius, De Rerum Natura II, IV, VI" ;
+    hovoc:verbOfInjury "afflicts" ;
+    hovoc:harmMechanism "Atomic disturbance manifests as pain, sickness, and bodily vulnerability."@en ;
+    hovoc:domainOfImpact "bodily" ;
+    skos:note "Preserves concrete physical harm."@en .
+
+:RI-22 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Coercive governance harm"@en ;
+    hovoc:tradition "Daoist Cosmology"@en ;
+    hovoc:archetype "Non-Coercive Sage"@en ;
+    hovoc:authorFigure "Lao-tzu" ;
+    dcterms:source "Laozi, Daodejing 57, 58, 74" ;
+    hovoc:verbOfInjury "oppresses" ;
+    hovoc:harmMechanism "Excessive laws and force breed fear, cunning, and disorder."@en ;
+    hovoc:domainOfImpact "political/social" ;
+    skos:note "Structural political harm."@en .
+
+:RI-23 a hovoc:RawInventoryItem ;
+    skos:prefLabel "War and weapons injury"@en ;
+    hovoc:tradition "Daoist Cosmology"@en ;
+    hovoc:archetype "Non-Coercive Sage"@en ;
+    hovoc:authorFigure "Lao-tzu" ;
+    dcterms:source "Laozi, Daodejing 30-31, 46" ;
+    hovoc:verbOfInjury "devastates" ;
+    hovoc:harmMechanism "Military overreach destroys life and social flourishing."@en ;
+    hovoc:domainOfImpact "bodily/political" ;
+    skos:note "Concrete violence and aftermath."@en .
+
+:RI-24 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Overtaxation and excess"@en ;
+    hovoc:tradition "Daoist Cosmology"@en ;
+    hovoc:archetype "Non-Coercive Sage"@en ;
+    hovoc:authorFigure "Lao-tzu" ;
+    dcterms:source "Laozi, Daodejing 53, 75" ;
+    hovoc:verbOfInjury "impoverishes" ;
+    hovoc:harmMechanism "Rulers' excess consumption drains the people's livelihood."@en ;
+    hovoc:domainOfImpact "material/social" ;
+    skos:note "Material deprivation harm."@en .
+
+:RI-25 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Punitive mutilation"@en ;
+    hovoc:tradition "Daoist Perspectivism"@en ;
+    hovoc:archetype "Liberative Ironist"@en ;
+    hovoc:authorFigure "Zhuangzi" ;
+    dcterms:source "Zhuangzi, Inner Chapters 3, 5" ;
+    hovoc:verbOfInjury "mutilates" ;
+    hovoc:harmMechanism "Punishment and rigid norms injure bodies and natural life."@en ;
+    hovoc:domainOfImpact "bodily/social" ;
+    skos:note "Concrete bodily harm."@en .
+
+:RI-26 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Usefulness trap"@en ;
+    hovoc:tradition "Daoist Perspectivism"@en ;
+    hovoc:archetype "Liberative Ironist"@en ;
+    hovoc:authorFigure "Zhuangzi" ;
+    dcterms:source "Zhuangzi, Inner Chapters 1, 4" ;
+    hovoc:verbOfInjury "endangers" ;
+    hovoc:harmMechanism "Being valued for utility exposes beings to exploitation and destruction."@en ;
+    hovoc:domainOfImpact "social/existential" ;
+    skos:note "Instrumentalization harm."@en .
+
+:RI-27 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Rigid naming distortion"@en ;
+    hovoc:tradition "Daoist Perspectivism"@en ;
+    hovoc:archetype "Liberative Ironist"@en ;
+    hovoc:authorFigure "Zhuangzi" ;
+    dcterms:source "Zhuangzi, Inner Chapters 2" ;
+    hovoc:verbOfInjury "distorts" ;
+    hovoc:harmMechanism "Fixed distinctions trap perception and generate conflict."@en ;
+    hovoc:domainOfImpact "epistemic/social" ;
+    skos:note "Perspective harm with social effects."@en .
+
+:RI-28 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Perspective imprisonment"@en ;
+    hovoc:tradition "Daoist Perspectivism"@en ;
+    hovoc:archetype "Liberative Ironist"@en ;
+    hovoc:authorFigure "Zhuangzi" ;
+    dcterms:source "Zhuangzi, Inner Chapters 2, 6" ;
+    hovoc:verbOfInjury "constricts" ;
+    hovoc:harmMechanism "Narrow viewpoint prevents responsive understanding and amplifies suffering."@en ;
+    hovoc:domainOfImpact "psychological/epistemic" ;
+    skos:note "Blind-spot harm."@en .
+
+:RI-29 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Name-rectification failure"@en ;
+    hovoc:tradition "Confucian Ethics"@en ;
+    hovoc:archetype "Ritual Cultivator"@en ;
+    hovoc:authorFigure "Confucius" ;
+    dcterms:source "Analects 12.11, 13.3" ;
+    hovoc:verbOfInjury "disorders" ;
+    hovoc:harmMechanism "When names and roles do not match, speech and governance injure social order."@en ;
+    hovoc:domainOfImpact "social/political" ;
+    skos:note "Relational-institutional harm."@en .
+
+:RI-30 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Neglect of filial and humane duty"@en ;
+    hovoc:tradition "Confucian Ethics"@en ;
+    hovoc:archetype "Ritual Cultivator"@en ;
+    hovoc:authorFigure "Confucius" ;
+    dcterms:source "Analects 2.5-8; 4.19-20" ;
+    hovoc:verbOfInjury "erodes" ;
+    hovoc:harmMechanism "Failure in family and humane obligations damages trust and moral formation."@en ;
+    hovoc:domainOfImpact "relational/ethical" ;
+    skos:note "Family/social harm."@en .
+
+:RI-31 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Harmful misgovernment"@en ;
+    hovoc:tradition "Confucian Ethics"@en ;
+    hovoc:archetype "Ritual Cultivator"@en ;
+    hovoc:authorFigure "Confucius" ;
+    dcterms:source "Analects 12.9, 12.18; 16.1" ;
+    hovoc:verbOfInjury "impoverishes" ;
+    hovoc:harmMechanism "Bad governance produces deprivation, conflict, and moral breakdown."@en ;
+    hovoc:domainOfImpact "political/material" ;
+    skos:note "Material and social scope preserved."@en .
+
+:RI-32 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Obscuration by ignorance"@en ;
+    hovoc:tradition "Vajrayana Tantra"@en ;
+    hovoc:archetype "Tantric Transformer"@en ;
+    hovoc:authorFigure "Padmasambhava" ;
+    dcterms:source "Padmasambhava, The Tibetan Book of the Dead (Bardo Thodol) tradition; advice texts" ;
+    hovoc:verbOfInjury "obscures" ;
+    hovoc:harmMechanism "Ignorance and fear fix beings in confused perception and suffering cycles."@en ;
+    hovoc:domainOfImpact "spiritual/psychological" ;
+    skos:note "Includes fear/psychological torment."@en .
+
+:RI-33 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Broken samaya commitment"@en ;
+    hovoc:tradition "Vajrayana Tantra"@en ;
+    hovoc:archetype "Tantric Transformer"@en ;
+    hovoc:authorFigure "Padmasambhava" ;
+    dcterms:source "Padmasambhava, Samaya vows in terma literature (general)" ;
+    hovoc:verbOfInjury "ruptures" ;
+    hovoc:harmMechanism "Violation of tantric commitments damages trust, practice, and communal integrity."@en ;
+    hovoc:domainOfImpact "spiritual/relational" ;
+    skos:note "Commitment/relational harm."@en .
+
+:RI-34 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Betrayal of lineage trust"@en ;
+    hovoc:tradition "Kagyu Lineage"@en ;
+    hovoc:archetype "Translator-Disciplined"@en ;
+    hovoc:authorFigure "Marpa" ;
+    dcterms:source "The Life of Marpa the Translator (Tsangnyon Heruka)" ;
+    hovoc:verbOfInjury "betrays" ;
+    hovoc:harmMechanism "Broken trust between teacher and disciple obstructs transmission and causes anguish."@en ;
+    hovoc:domainOfImpact "relational/spiritual" ;
+    skos:note "Relational and emotional harm."@en .
+
+:RI-35 a hovoc:RawInventoryItem ;
+    skos:prefLabel "Undisciplined practice hardship"@en ;
+    hovoc:tradition "Kagyu Lineage"@en ;
+    hovoc:archetype "Translator-Disciplined"@en ;
+    hovoc:authorFigure "Marpa" ;
+    dcterms:source "The Life of Marpa the Translator; songs of Marpa/Milarepa cycle" ;
+    hovoc:verbOfInjury "wastes" ;
+    hovoc:harmMechanism "Lack of discipline and wrong effort produces avoidable suffering and failed realization."@en ;
+    hovoc:domainOfImpact "spiritual/psychological" ;
+    skos:note "Includes severe hardship context; scope preserved."@en .
+
+:pass-1 a hovoc:IterationPass ;
+    hovoc:passNumber "1"^^xsd:integer ;
+    hovoc:newConceptsAdded "3"^^xsd:integer ;
+    hovoc:marginalYieldPct "13.64"^^xsd:decimal ;
+    hovoc:saturationReached "false"^^xsd:boolean ;
+    hovoc:saturationGate "not_reached" ;
+    skos:note "First iteration sweep. Added CP-08 (iatrogenic injury), CP-21 (bodily pain and disease), CP-25 (usefulness trap); marginal yield 13.64% (3 of 22 baseline concepts). Remaining candidate splits failed the ontological-distinction or textual-provenance gate. Correction recorded during stage 04: this pass originally logged inter_council_saturation, but the coverage audit found three roster traditions holding raw inventory with no concepts, so the saturation claim was withdrawn."@en .
+
+:pass-2 a hovoc:IterationPass ;
+    hovoc:passNumber "2"^^xsd:integer ;
+    hovoc:newConceptsAdded "6"^^xsd:integer ;
+    hovoc:marginalYieldPct "24.0"^^xsd:decimal ;
+    hovoc:saturationReached "false"^^xsd:boolean ;
+    hovoc:saturationGate "not_reached" ;
+    skos:note "Coverage gap-fill pass, not a saturation pass. Added CP-26 and CP-27 (Confucian Ethics), CP-28 and CP-29 (Vajrayana Tantra), CP-30 and CP-31 (Kagyu Lineage), each anchored to previously unmined raw inventory RI-29 to RI-35. Yield rose to 24.0% (6 of 25), which confirms saturation had not been reached; no saturation claim is made for this run. Metadata for all six was populated in batches 6 and 7."@en .
+
+:D-01 a hovoc:Dissent ;
+    hovoc:concernsConcept :CP-03 , :CP-17 ;
+    hovoc:opposingTradition "Aristotelian Ethics"@en , "Imperial Stoicism"@en ;
+    skos:note "Aristotle treats akrasia as a failure of practical reason with a developmental history; Marcus Aurelius frames similar conduct as passion-driven wrongdoing rooted in cosmic duty. The council kept both mechanisms because the causal explanations differ."@en .
+
+:D-02 a hovoc:Dissent ;
+    hovoc:concernsConcept :CP-14 ;
+    hovoc:opposingTradition "Socratic Dialectic"@en , "Aristotelian Ethics"@en ;
+    skos:note "Socrates holds that doing injustice harms the doer more than suffering it; Aristotle distributes harm across the polis and the agent's character without ranking them the same way. The thesis remains a marked dissent rather than a merged concept."@en .
+
+:D-03 a hovoc:Dissent ;
+    hovoc:concernsConcept :CP-22 , :CP-02 ;
+    hovoc:opposingTradition "Daoist Cosmology"@en , "Aristotelian Ethics"@en ;
+    skos:note "Lao-tzu sees coercive governance as inherently self-defeating, while Aristotle treats tyranny as a perverted but intelligible regime. The council retained both because the normative diagnosis and proposed remedy diverge."@en .
+
+:D-04 a hovoc:Dissent ;
+    hovoc:concernsConcept :CP-18 , :CP-19 ;
+    hovoc:opposingTradition "Epicurean Naturalism"@en , "Vajrayana Tantra"@en ;
+    skos:note "Lucretius treats fear of death and superstition as harms to be dissolved by natural explanation; Padmasambhava treats ignorance of death as a spiritual obscuration to be transformed through practice. The disagreement concerns the remedy, not the reality of suffering."@en .
+
+:D-05 a hovoc:Dissent ;
+    hovoc:concernsConcept :CP-26 , :CP-13 ;
+    hovoc:opposingTradition "Confucian Ethics"@en , "Socratic Dialectic"@en ;
+    skos:note "Confucius locates harm in the mismatch of names, roles, and relational duties; Socrates locates it in unexamined belief and damage to the individual soul. The council retained both because the Confucian remedy is ritual and relational rectification, while the Socratic remedy is dialectical examination."@en .
