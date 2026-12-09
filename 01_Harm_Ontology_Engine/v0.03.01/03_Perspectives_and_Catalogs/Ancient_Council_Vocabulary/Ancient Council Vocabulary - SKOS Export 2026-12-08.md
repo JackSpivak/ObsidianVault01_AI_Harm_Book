@@ -64,6 +64,7 @@ Structural and content checks both return zero errors:
 
 ## What this export does not claim
 
+- **Namespace superseded 2026-12-09.** The `hovoc: <https://w3id.org/hovoc/def#>` prefix used above is retired. Property definitions now live in `ho:` ([[ho-def.ttl]]; [[Decisions_Log]] 2026-12-09), and `hovoc:` denotes only individuals: this catalog scheme and its categories, members, raw items and passes. This note and its `.ttl` are kept as the record of the 2026-12-08 run; they are not the current namespace convention, and any re-export goes through `05-exporter`.
 - **Not yet the vocabulary layer's final shape.** The export uses one `skos:ConceptScheme` per run, as the V4 ledger schema does. Decision A in [[Handoff - Hub and Spoke Tradition Vocabulary]] (one home catalog per perspective, `closeMatch` the only sharing edge) would split this into per-perspective catalogs. No such split has been made, and no `skos:inScheme` has been minted into the model.
 - **IRIs are unregistered.** `https://w3id.org/hovoc/…` is a placeholder namespace with no w3id redirect; the IRIs do not resolve yet. Do not cite them as dereferenceable.
 - **Saturation is not claimed.** Pass 1's original `inter_council_saturation` claim was withdrawn in stage 04 after the coverage audit; both passes export `saturationGate "not_reached"` with the correction in `skos:note`.

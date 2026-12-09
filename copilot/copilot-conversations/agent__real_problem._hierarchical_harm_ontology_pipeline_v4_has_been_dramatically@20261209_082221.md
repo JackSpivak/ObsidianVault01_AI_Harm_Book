@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":128674,"contextWindow":200000,"updatedAt":1796847837232}'
+usage: '{"usedTokens":90042,"contextWindow":200000,"updatedAt":1796848446263}'
 ---
 
 **user**: real problem.  hierarchical harm ontology pipeline v4  has been dramatically oversimplified.  the council instantiator does not have all of the restrictive and qualifying language that previous verions and council olf experts has.  what happened
@@ -894,3 +894,73 @@ we need that and we need namespace to be correctly implemented in the ontology d
 **ai**: Understood — that changes the target. Property definitions are `ho:`, not `hovoc:`. Writing the schema file there now.
 <!-- copilot-message {"tools":["grep (search): 00_Admin_and_Decisions/Decisions_Log.md","grep (search)","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ledger.json","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl","write (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl"]} -->
 [Timestamp: 2026/12/09 13:21:08]
+
+**user**: please wait.  clarification.  do the annotation properties that we use in the vocab layer get defined in the schema?  is that why we use ho:
+in that case what gets hovoc:  just the HarmCategories themselves?  if that is true i approve
+[Timestamp: 2026/12/09 13:25:26]
+
+**ai**: Yes — that is exactly the rule, and it is why `ho:`.
+
+## The rule
+
+An annotation property is still a **predicate in the ontology's signature**. It is structure, not vocabulary content. `skos:prefLabel` is defined once by W3C and used on millions of unrelated resources; the definition lives with the schema, the use lives on the instances. Your vocabulary layer is the same shape: the categories are individuals, the properties that describe them are schema.
+
+| Layer | Namespace | Holds | Examples |
+|---|---|---|---|
+| Ontology / model | `ho:` | **classes and properties** — including annotation properties | `ho:tradition` (annotation property), `ho:Dissent` (class), `ho:congruence` (object property) |
+| Profiles | `hosh:` | SHACL shapes | `hosh:LegalInstitutionalProfile` |
+| Vocabulary — hubs | `hov:` | hub concepts | `hov:congruence`, `hov:omission` |
+| Vocabulary — catalogs | `hovoc:` | **the catalog and its categories, as individuals** | `hovoc:…/ancient-council/` (a `skos:ConceptScheme`), `hovoc:…/CP-01` (a `skos:Concept`) |
+| Not ours | `skos:`, `dcterms:` | defined by W3C; used, never redefined | `skos:broader`, `skos:historyNote` |
+
+So `hovoc:` holds **only** individuals: catalogs and their categories. No properties, no classes. Your summary is correct.
+
+## Four consequences you should see before I write
+
+**1. `https://w3id.org/hovoc/def#` gets deleted, not fixed.** The `def` segment presumed that definitions lived under the catalog prefix. They don't. The spec's prefix map swaps `hovoc:` for `ho:`, and nothing else in the pipeline hard-codes a namespace.
+
+**2. The 29 predicates move from `hovoc:` to `ho:`. The concept IRIs do not move.** `https://w3id.org/hovoc/ancient-council/CP-01` is a catalog individual and is correct as it stands. Only the predicates are misplaced.
+
+**3. I am dropping four terms from the draft you saw.** I had proposed `ho:broaderConcept`, `ho:narrowerConcept`, `ho:relatedConcept`, `ho:closeMatchConcept`. That was unnecessary: `skos:broader` is already defined by W3C, so there is nothing for us to define. The export uses `skos:broader` / `skos:narrower` / `skos:related` / `skos:closeMatch` directly. We define only predicates that are genuinely ours — that is the whole point of the rule.
+
+**4. Two existing hub-layer properties become violations.** `hov:namesProperty` and `hov:documentsProperty` ([[Handoff - Hub and Spoke Tradition Vocabulary]], lines 38–41) are properties sitting in the vocabulary namespace. Under this rule they belong in `ho:` too. I am not touching the hub design today — flagging it so the rule is applied consistently rather than only where it is convenient.
+
+Where an `ho:` property is really a specialised kind of note, it is declared `rdfs:subPropertyOf skos:note` (or `skos:historyNote`), which is the extension pattern SKOS §7 invites. That gives `ho:ontologyHistoryNote` note semantics without minting anything in W3C's namespace.
+
+Approved principle confirmed. Implementing now.Now the ledger schema: stage 5 plus the catalog identity the exporter requires.Implemented. The namespace is now a rule, not a label, and serialization is a stage rather than an act of writing.
+
+## What the decision now says
+
+**`ho:` = model/schema layer, classes *and* properties.** A predicate belongs to the ontology signature wherever it is used, so that is where it is defined. `hovoc:` = individuals only: one `skos:ConceptScheme` per catalog and one `skos:Concept` per category, plus the run's member, dissent, raw-item and pass records. `https://w3id.org/hovoc/def#` is deleted, not repaired.
+
+Logged in [[Decisions_Log]] (2026-12-09), two rows: namespace assignment (D14) and export-as-stage (D15). The 2026-11-28 row was explicitly *narrowed*, not overturned — it stands on the `hovoc:` prefix and on the three note properties remaining settled.
+
+## What exists now
+
+**[[ho-def.ttl]]** — 4 classes, 32 property declarations, each with `rdfs:label`, `skos:definition`, `rdfs:isDefinedBy`. It contains the 29 predicates the 12-08 export actually used, plus `ho:neighborNote` (which had values in the ledger and no predicate anywhere), `ho:nodeType` and `ho:topConceptJustification` (required by P7). Note properties are declared `rdfs:subPropertyOf skos:historyNote` / `skos:editorialNote`; the four `skos:broader`-family relations are **not** re-minted. Header records the territory map and the provisional IRI.
+
+**`modules/05-exporter.md`** — field→predicate table for all five resource classes, determinism rules (fixed subject/predicate/object order, literal and language-tag form, no clock), five logged integrity repairs (symmetrize `related`/`closeMatch`, drop `related` that duplicates a broader path per S27, `broader` wins over `narrower`), a five-part gate that writes no file on failure, and a prohibition list. Catalogue identity (`scheme_iri`) is required; the exporter will not guess it.
+
+**Renames:** four `hovoc:` properties → `ho:` in `15-property-spec.json` and modules 01/04; `05-exporter` added to `SKILL.md` and the `active_stage` enum; P7's `hovoc:nodeType` → `ho:nodeType`. The 12-08 export note now carries a supersession line rather than being silently rewritten.
+
+**Design note:** P8 written (a=150, b=113, c=195 words; the `hov:` violation note sits outside the band), D14–D16 added, §5 renumbered, P8/P9 rows in the §1.4 table. P9 is a stub on purpose — its terms are omitted from `ho-def.ttl` rather than guessed.
+
+## Two things waiting on you
+
+1. **P9 scope**: does a category *classify* a harm (an assessor applies it), *respond* to it (it carries a remedial/governance posture), or both? `remedialPosture`, `framedByPerspective` and the restored `usageNote`/`usageExample` cannot be defined without that answer.
+2. **D16**: `https://w3id.org/ho/def#` is unregistered and will not dereference. Register it in `perma-id/w3id.org`, or pick another IRI — it is a two-file edit either way.
+
+Changed files:
+- `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` (new)
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument ....md`
+- `01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md`
+- `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Ancient_Council_Vocabulary/Ancient Council Vocabulary - SKOS Export 2026-12-08.md`
+- `00_Admin_and_Decisions/Decisions_Log.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md` (new)
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/04-metadata-populator.md`
+<!-- copilot-message {"tools":["read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/04-metadata-populator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/04-metadata-populator.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md","write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json","python -c \"import json;d=json.load(open(r'copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json'));print(d['namespace_prefixes']);print([p['property'] for p in d['properties']]);print(len(d['properties']));json.load(open(r'copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json'));print('ledger ok')\" (execute)","python - <<'PY' import re p=r'01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md' t=open(p,encoding='utf-8').read() i=t.index('### P8.') j=t.index('## 4. Cross-cutting decisions') seg=t[i:j] parts=re.split(r'#### [abc]\\. ',seg) for k,part in enumerate(parts[1:],1): body=part.split('\\n\\n',1)[1] if '\\n\\n' in part else part body=re.sub(r'[*`#\\[\\]|]','',body) print(parts[k].split('\\n')[0][:40], len(body.split())) PY (execute)","$s = Get-Content -Raw \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" | ConvertFrom-Json; $s.namespace_prefixes | Format-List; $s.properties.property -join \", \"; \"count=\" + $s.properties.Count; $l = Get-Content -Raw \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json\" | ConvertFrom-Json; \"ledger ok: \" + ($l.properties.active_stage.enum -join \",\") (execute)","$p = \"01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\"; $t = Get-Content -Raw $p; $i = $t.IndexOf('### P8.'); $j = $t.IndexOf('## 4. Cross-cutting decisions'); $seg = $t.Substring($i, $j-$i); $parts = [regex]::Split($seg, '(?m)^#### [abc]\\. '); for ($k=1; $k -lt $parts.Count; $k++) { $b = ($parts[$k] -split \"`n`n\", 2)[1]; $b = $b -replace '[*`#\\[\\]|]', ''; \"{0}: {1} words\" -f $parts[$k].Substring(0,30).Replace(\"`n\",\" \"), ($b -split '\\s+' | Where-Object {$_ -ne ''}).Count } (execute)","$p = \"01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\"; $t = Get-Content -Raw $p; $i = $t.IndexOf('### P8.'); $j = $t.IndexOf('### P9.'); $seg = $t.Substring($i, $j-$i); $parts = [regex]::Split($seg, '(?m)^#### [abc]\\. '); for ($k=1; $k -lt $parts.Count; $k++) { $b = ($parts[$k] -split \"`n`n\", 2)[1]; $b = $b -replace '[*`#\\[\\]|]', ''; \"{0}: {1} words\" -f $parts[$k].Substring(0,28).Replace(\"`n\",\" \"), ($b -split '\\s+' | Where-Object {$_ -ne ''}).Count } (execute)","[15 more tool calls]"]} -->
+[Timestamp: 2026/12/09 13:25:26]

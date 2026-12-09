@@ -22,6 +22,8 @@ Status key: **Settled** = logged in the decisions log · **Proposed** = drafted,
   - Temporal split (AssessedHarm past or present, AssessedImaginedHarm future); harmfulness as assessment; causal chains as occurrent structures; modular TBox over a shared ABox.
 - [[Harm Ontology v3.1 - Feature Roadmap and Change Ledger|Change ledger (features S1 to S41, K1 to K5, and others)]] · Proposed
   - Open items with status, blockers and source. Inherited from v3.1; new v0.03.01 items should be added here.
+- [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization|Design note: generative council instrument (persona, deliberation, modularization)]] · Proposed
+  - P1–P9 (persona fidelity, anti-centroid, stochastic turns, uptake, stage separation, generativity, hierarchy, namespace and export, metadata fidelity draft) and decisions D1–D16.
 
 ## 3. Core model: neutral backbone (Layer 1)
 - [[Harm Categories Causal Chain Methodology Part 1|Causal chain methodology, part 1: the extended progression]] · Scratch (source of candidate roles, not schema)
@@ -39,6 +41,11 @@ Status key: **Settled** = logged in the decisions log · **Proposed** = drafted,
 ## 6. Test cases
 - [[Model Structure Test Note - Competency Questions and Coverage|Model structure test note: competency questions, case tests, coverage matrix]] · Proposed
 - Scratch: Fire door case, dinner party case, dealer case, 2008 crisis extraction test (`Scratch - 2008 Crisis Extraction Test Sketch.md.bak`, a non-.md scratch file; not part of the note graph).
+
+## 7. Schema, vocabulary and technical artifacts
+- [[ho-def.ttl]] — model/schema layer (`ho:`): 4 classes and 32 property declarations, no individuals. Namespace IRI provisional (D16).
+- [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] — authoritative three-layer split: `ho:` / `hosh:` / `hov:` / `hovoc:`.
+- [[Handoff - Hub and Spoke Tradition Vocabulary]] — hub design; its `hov:namesProperty` / `hov:documentsProperty` are flagged as vocabulary-layer properties that belong in `ho:` (P8).
 
 ## Naming rules in use (proposed)
 - **Assessment** is the act of judging; **Determination** is its output, versioned and persistent.

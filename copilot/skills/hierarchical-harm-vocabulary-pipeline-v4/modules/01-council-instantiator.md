@@ -8,8 +8,8 @@ Every council member must include a three-part header and five dimensions:
 
 ### Header
 - **Historical Figure:** Specific thinker, jurist, or domain theorist.
-- **Tradition (`hovoc:tradition`):** Formal school, disciplinary lineage, and canonical corpus.
-- **Archetype (`hovoc:archetype`):** Functional cognitive role on the council (do not collapse Tradition and Archetype into one label).
+- **Tradition (`ho:tradition`):** Formal school, disciplinary lineage, and canonical corpus.
+- **Archetype (`ho:archetype`):** Functional cognitive role on the council (do not collapse Tradition and Archetype into one label).
 
 ### Five Dimensions
 1. **Core Perspective & Worldview:** Foundational ontological, epistemological, and normative commitments of the tradition.

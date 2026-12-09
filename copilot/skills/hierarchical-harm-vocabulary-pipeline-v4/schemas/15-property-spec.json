@@ -3,7 +3,7 @@
   "namespace_prefixes": {
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
-    "hovoc": "https://w3id.org/hovoc/def#"
+    "ho": "https://w3id.org/ho/def#"
   },
   "properties": [
     {
@@ -78,28 +78,28 @@
       "rule": "Council figure(s) and pipeline stage contributors."
     },
     {
-      "property": "hovoc:tradition",
+      "property": "ho:tradition",
       "type": "string",
       "cardinality": "1",
       "max_words": 6,
       "rule": "Philosophical, legal, or disciplinary tradition from the persona header."
     },
     {
-      "property": "hovoc:archetype",
+      "property": "ho:archetype",
       "type": "string",
       "cardinality": "1",
       "max_words": 6,
       "rule": "Functional analytical archetype from the persona header."
     },
     {
-      "property": "hovoc:ontologyHistoryNote",
+      "property": "ho:ontologyHistoryNote",
       "type": "string",
       "cardinality": "1",
       "max_words": 55,
       "rule": "Internal provenance within the ontology: enumeration pass, merge/absorption, or edits."
     },
     {
-      "property": "hovoc:traditionHistoryNote",
+      "property": "ho:traditionHistoryNote",
       "type": "string",
       "cardinality": "1",
       "max_words": 65,

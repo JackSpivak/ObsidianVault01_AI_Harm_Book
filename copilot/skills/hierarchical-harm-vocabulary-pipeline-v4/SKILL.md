@@ -6,7 +6,7 @@ description: "V4: Coordinate a multi-stage, cross-platform workflow that builds 
 # hierarchical-harm-vocabulary-pipeline-v4
 
 ## Purpose
-Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, decomposes primary texts into concrete harm mechanisms, synthesizes a strictly asymmetrical harm hierarchy, iterates to saturation, and populates a 15-property metadata schema while preserving full provenance in a single state ledger.
+Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, decomposes primary texts into concrete harm mechanisms, synthesizes a strictly asymmetrical harm hierarchy, iterates to saturation, and populates a 15-property metadata schema while preserving full provenance in a single state ledger. Serialization is its own gated stage: the ledger is exported to SKOS/TTL only through `05-exporter`, using predicates declared in `ho-def.ttl`.
 
 This V4 pipeline prevents the common failure modes: high-altitude philosophical reductionism, symmetric/flat taxonomies, single-node compression of rich traditions, and summary-first generation.
 
@@ -53,10 +53,26 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Output: Full 15-property records written to each concept's `metadata_15` object in controlled batches (default: 4 concepts per turn), with `status: "metadata_complete"` once populated.
    - Gate: Every field in `schemas/15-property-spec.json` is populated within length/cardinality rules before marking `metadata_complete`.
 
+5. `05-exporter` (`modules/05-exporter.md`)
+   - Input: Validated `ledger`, `schemas/15-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties).
+   - Output: `<run_id>.ttl` plus `<run_id>.export-report.json`.
+   - Gate: Every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists. Failure writes no file. Hand-written TTL is not a pipeline artifact.
+
+## Namespace Rule (applies to stages 01–05)
+- `ho:` — the model/schema layer: classes **and properties**, annotation properties included. Every predicate the pipeline writes is defined here, once.
+- `hosh:` — the profiles layer (SHACL shapes).
+- `hov:` — vocabulary hubs (concepts).
+- `hovoc:` — vocabulary catalogs and their categories, **individuals only**. Never a property, never a class.
+- `skos:`, `dcterms:` — W3C-owned; used, never redefined.
+
+A property is defined where the ontology is defined, not where it is used. If a predicate has no declaration in `ho-def.ttl`, that is a missing decision, not a licence to mint it locally.
+
+
 ## Execution Protocol for Any Chat Interface
 - Always read the current `ledger` JSON passed into the turn as the authoritative state.
 - Execute only the requested stage or batch size unless told to run a full single-pass draft.
 - Never generate the hierarchy before the raw inventory for the active pass/scope exists (Split Discovery from Formatting).
+- Never write TTL by hand. RDF output is produced only by `05-exporter`, and only for predicates declared in `ho-def.ttl`.
 - At the end of each turn, output:
   1. A brief summary of state changes and stage-gate status.
   2. The updated `ledger` JSON block (or full updated ledger when small enough to fit cleanly without truncation).

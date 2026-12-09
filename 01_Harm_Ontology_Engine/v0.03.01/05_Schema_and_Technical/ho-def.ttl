@@ -1,0 +1,271 @@
+# ho-def.ttl — namespace definition for the harm ontology model/schema layer.
+#
+# TERRITORY (settled 2026-11-17; vocabulary prefix settled 2026-11-28):
+#   ho:    model / schema layer  — classes and properties, annotation properties
+#                                  included. THIS FILE.
+#   hosh:  profiles layer        — SHACL shapes over those properties.
+#   hov:   vocabulary layer      — SKOS hubs (concepts).
+#   hovoc: vocabulary layer      — SKOS catalogs (ConceptSchemes) and their
+#                                  categories (concepts). INDIVIDUALS ONLY:
+#                                  no properties and no classes live under hovoc:.
+#
+# RULE: a property is a predicate in the ontology signature, so its definition
+# belongs here even when it is an annotation property whose only use is to
+# describe a vocabulary individual. The category is the instance; the property
+# is the schema. Nothing is defined in the namespace it is used in.
+#
+# Consequence for the export stage: every predicate written to a SKOS export
+# must be declared in this file. A predicate that is not declared here is not
+# emitted. Properties owned by W3C (skos:broader, skos:related, dcterms:source,
+# ...) are used directly and are deliberately not redefined here.
+#
+# Namespace IRI is provisional (D16): https://w3id.org/ho/def is not registered
+# and does not dereference. If it changes, change it here and in
+# schemas/15-property-spec.json; no other file hard-codes the namespace.
+#
+# NOT defined here, pending P9: ho:explanation, ho:usageNote, ho:usageExample,
+# ho:framedByPerspective, ho:perspectivallyFramesHarmConcept,
+# ho:remedialPosture. Omitted rather than guessed.
+
+@prefix ho:      <https://w3id.org/ho/def#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ho/def> a owl:Ontology ;
+    dcterms:title "Harm Ontology — model and schema layer"@en ;
+    dcterms:description "Defines the classes and properties of the harm ontology model layer (ho:): the harm category record, the council member record, the dissent record, and the iteration record. Companion to the vocabulary layer (hov:, hovoc:) and the profiles layer (hosh:)."@en ;
+    owl:versionInfo "0.1" ;
+    owl:versionIRI <https://w3id.org/ho/def/0.1> ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    dcterms:source "01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl" ;
+    dcterms:source "01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md" ;
+    skos:note "Namespace IRI provisional; unregistered and non-dereferenceable (D16)."@en ;
+    skos:note "Scope: the export surface of the 2026-12-08 ancient-council run, plus the structural properties required by P7. A term is added only when a decision requires it."@en .
+
+##############################################################################
+# Classes
+##############################################################################
+
+ho:CouncilMember a owl:Class ;
+    rdfs:label "Council member"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "A calibrated standpoint in a convened council: one historical figure, one tradition, one archetype, and five deliberation dimensions. Not a harm category, and not a person in the world — a role adopted for a run."@en .
+
+ho:Dissent a owl:Class ;
+    rdfs:label "Dissent"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "A recorded unresolved disagreement between traditions about how to explain, rank, or remedy a harm. Carries its own identity so that it survives merge instead of being absorbed into the majority position."@en .
+
+ho:RawInventoryItem a owl:Class ;
+    rdfs:label "Raw inventory item"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "A single harm mechanism extracted from a primary text before any hierarchy exists. Keeps discovery and formatting separate; not a concept and carries no hierarchy links."@en .
+
+ho:IterationPass a owl:Class ;
+    rdfs:label "Iteration pass"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "One sweep of the enumeration/iteration stage, with its yield and its stopping verdict. Exists so that saturation is a measured claim rather than an assertion."@en .
+
+##############################################################################
+# Harm category record — narrative provenance
+##############################################################################
+
+ho:tradition a owl:AnnotationProperty ;
+    rdfs:label "tradition"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Names the tradition whose primary text grounds this category. Distinct from the perspective that frames it: one perspective may host several traditions."@en .
+
+ho:archetype a owl:AnnotationProperty ;
+    rdfs:label "archetype"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Names the council archetype under which the category was diagnosed — the role the figure adopted, not the figure's name."@en .
+
+ho:authorFigure a owl:AnnotationProperty ;
+    rdfs:label "author figure"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Names the historical figure whose text the category is anchored to, so that the Textual Provenance Gate names a checkable source."@en .
+
+ho:verbOfInjury a owl:AnnotationProperty ;
+    rdfs:label "verb of injury"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "The verb the primary text itself uses for the injuring act, kept in the text's vocabulary instead of being translated into a generic harm word."@en .
+
+ho:harmMechanism a owl:AnnotationProperty ;
+    rdfs:label "harm mechanism"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "The causal pathway by which the harm is produced, as the primary text states it. Separates sibling categories that share an effect but not a mechanism."@en .
+
+ho:domainOfImpact a owl:AnnotationProperty ;
+    rdfs:label "domain of impact"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "The sphere of life the harm falls on: bodily, psychic, relational, political, material, spiritual. Used to test whether two concepts share a unit of analysis."@en .
+
+ho:debateOrigin a owl:AnnotationProperty ;
+    rdfs:label "debate origin"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "The council exchange that produced the category: member, round, move. Records that a category was argued for rather than listed."@en .
+
+ho:neighborNote a owl:AnnotationProperty ;
+    rdfs:label "neighbor note"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "How this category differs from the category it is most likely to be confused with, and why the boundary was drawn where it was."@en .
+
+ho:saturationNote a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:editorialNote ;
+    rdfs:label "saturation note"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Why this branch was not expanded further: which stop-condition applied — ontological distinction failed, textual provenance failed, or inter-council saturation."@en .
+
+ho:status a owl:AnnotationProperty ;
+    rdfs:label "status"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Lifecycle state of the record in the pipeline."@en ;
+    skos:scopeNote "Permitted values: enumerated_unmerged, metadata_complete. merged_metadata_pending is valid only if a merge stage is restored (D11)."@en .
+
+ho:nodeType a owl:AnnotationProperty ;
+    rdfs:label "node type"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Structural role of a node when it is not an ordinary text-anchored concept."@en ;
+    skos:scopeNote "Permitted value at present: editorialUpperClass — a superordinate introduced by the editors to give cross-tradition depth. Such a node is exempt from the Textual Provenance Gate and may be single-child (P7 override), because it has no primary text to cite."@en .
+
+ho:topConceptJustification a owl:AnnotationProperty ;
+    rdfs:label "top concept justification"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Written reason for holding a concept at top level rather than placing it under a broader concept. Required by the placement gate whenever no candidate parent passes the containment test."@en .
+
+ho:ontologyHistoryNote a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:historyNote ;
+    rdfs:label "ontology history note"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Narrative account of how this category has been treated inside the harm ontology: earlier placements, merges, splits, reversals, and the reason for each. Budget: 150–250 words."@en .
+
+ho:traditionHistoryNote a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:historyNote ;
+    rdfs:label "tradition history note"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Narrative account of the tradition's own treatment of the harm across its texts, commentaries, and reception. Budget: 150–250 words. Kept separate from the ontology history note so that doctrinal history is not overwritten by editorial history."@en .
+
+##############################################################################
+# Council member record
+##############################################################################
+
+ho:councilMember a owl:ObjectProperty ;
+    rdfs:label "council member"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain skos:ConceptScheme ;
+    rdfs:range ho:CouncilMember ;
+    skos:definition "Relates a scheme to a member of the council that produced it."@en .
+
+ho:corePerspective a owl:AnnotationProperty ;
+    rdfs:label "core perspective"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "The member's one-sentence thesis about what harm fundamentally is, in the member's own terms."@en .
+
+ho:mentalModels a owl:AnnotationProperty ;
+    rdfs:label "mental models"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "The member's characteristic conceptual apparatus, named as the tradition names it rather than paraphrased into modern terms."@en .
+
+ho:communicationStyle a owl:AnnotationProperty ;
+    rdfs:label "communication style"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "How the member argues: register, characteristic moves, and what it treats as evidence."@en .
+
+ho:rulesOfEngagement a owl:AnnotationProperty ;
+    rdfs:label "rules of engagement"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "The debate constraints the member insists on, including the scope-integrity clause that forbids reducing a tradition's harm claims to its root metaphysical thesis."@en .
+
+ho:blindSpotsAndFriction a owl:AnnotationProperty ;
+    rdfs:label "blind spots and friction"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "What this standpoint systematically under-reads, and where it will clash with other members. Recorded so the council is not presented as a harmonious panel."@en .
+
+ho:producedConcept a owl:ObjectProperty ;
+    rdfs:label "produced concept"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:CouncilMember ;
+    rdfs:range skos:Concept ;
+    skos:definition "Relates a member to a category that member produced, so that every category has a responsible author and every member's yield is countable."@en .
+
+##############################################################################
+# Dissent record
+##############################################################################
+
+ho:dissent a owl:ObjectProperty ;
+    rdfs:label "dissent"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain skos:ConceptScheme ;
+    rdfs:range ho:Dissent ;
+    skos:definition "Relates a scheme to a dissent recorded during its construction."@en .
+
+ho:concernsConcept a owl:ObjectProperty ;
+    rdfs:label "concerns concept"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:Dissent ;
+    rdfs:range skos:Concept ;
+    skos:definition "Relates a dissent to the categories it contests, so that the dissent is reachable from the concept it bears on and not only from the scheme."@en .
+
+ho:opposingTradition a owl:AnnotationProperty ;
+    rdfs:label "opposing tradition"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Names the traditions whose positions a dissent holds apart. A dissent with fewer than two named traditions is not a disagreement."@en .
+
+##############################################################################
+# Scheme record: stage and iteration bookkeeping
+##############################################################################
+
+ho:activeStage a owl:AnnotationProperty ;
+    rdfs:label "active stage"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Identifier of the pipeline stage the run is currently in, or 'completed'."@en .
+
+ho:completedStage a owl:AnnotationProperty ;
+    rdfs:label "completed stage"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Identifier of a pipeline stage this run has finished. Repeated once per completed stage; the reading order is the stage sequence, not the triple order."@en .
+
+ho:iterationPass a owl:ObjectProperty ;
+    rdfs:label "iteration pass"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain skos:ConceptScheme ;
+    rdfs:range ho:IterationPass ;
+    skos:definition "Relates a scheme to one iteration pass run against it."@en .
+
+ho:passNumber a owl:DatatypeProperty ;
+    rdfs:label "pass number"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:IterationPass ;
+    rdfs:range xsd:integer ;
+    skos:definition "Ordinal of the iteration pass within the run, starting at 1."@en .
+
+ho:newConceptsAdded a owl:DatatypeProperty ;
+    rdfs:label "new concepts added"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:IterationPass ;
+    rdfs:range xsd:integer ;
+    skos:definition "Number of distinct harm categories added by this pass."@en .
+
+ho:marginalYieldPct a owl:DatatypeProperty ;
+    rdfs:label "marginal yield percent"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:IterationPass ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Categories added by this pass as a percentage of the catalogue size before the pass. The saturation gate reads this number; it is not a quality score."@en .
+
+ho:saturationReached a owl:DatatypeProperty ;
+    rdfs:label "saturation reached"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:IterationPass ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Whether the run's stopping condition was met at the close of this pass."@en .
+
+ho:saturationGate a owl:AnnotationProperty ;
+    rdfs:label "saturation gate"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Which stop-condition governed the verdict for this pass."@en ;
+    skos:scopeNote "Permitted values: marginal_yield_below_10pct, ontological_distinction_fail, textual_provenance_fail, inter_council_saturation, max_passes_reached, not_reached."@en .

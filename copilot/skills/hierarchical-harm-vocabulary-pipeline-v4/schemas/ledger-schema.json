@@ -28,8 +28,23 @@
         "02-domain-enumerator",
         "03-perspective-iterator",
         "04-metadata-populator",
+        "05-exporter",
         "completed"
       ]
+    },
+    "scheme": {
+      "type": "object",
+      "description": "Catalog identity. Required before export: module 05 refuses to guess an IRI.",
+      "properties": {
+        "scheme_iri": {
+          "type": "string",
+          "description": "Base IRI of the catalog, e.g. https://w3id.org/hovoc/ancient-council/. Individuals are minted as <scheme_iri><local_id>. No trailing slash is added."
+        },
+        "scheme_label": {
+          "type": "string",
+          "description": "Preferred label of the skos:ConceptScheme."
+        }
+      }
     },
     "completed_stages": {
       "type": "array",
