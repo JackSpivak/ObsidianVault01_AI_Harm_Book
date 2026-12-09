@@ -1,11 +1,12 @@
 ﻿{
   "run_id": "hovoc-v4-ancient-council-20261208-01",
   "domain": "Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts",
-  "active_stage": "04-metadata-populator",
+  "active_stage": "completed",
   "completed_stages": [
     "01-council-instantiator",
     "02-domain-enumerator",
-    "03-perspective-iterator"
+    "03-perspective-iterator",
+    "04-metadata-populator"
   ],
   "roster": [
     {
@@ -194,9 +195,9 @@
       "pass_number": 1,
       "new_concepts_added": 3,
       "marginal_yield_pct": 13.64,
-      "saturation_reached": true,
-      "saturation_gate": "inter_council_saturation",
-      "notes": "Single-pass draft run. Sweep added CP-08 (clinical environmental disease burden), CP-21 (usefulness-trap harm), CP-25 (samaya/lineage rupture). Marginal yield 13.64% (3/22 baseline). Remaining candidate splits failed ontological distinction or textual provenance gate for this pass; inter-council saturation recorded and run moved to metadata population."
+      "saturation_reached": false,
+      "saturation_gate": "not_reached",
+      "notes": "First iteration sweep. Added CP-08 (iatrogenic injury), CP-21 (bodily pain and disease), CP-25 (usefulness trap); marginal yield 13.64% (3 of 22 baseline concepts). Remaining candidate splits failed the ontological-distinction or textual-provenance gate. Correction recorded during stage 04: this pass originally logged inter_council_saturation, but the coverage audit found three roster traditions holding raw inventory with no concepts, so the saturation claim was withdrawn."
     },
     {
       "pass_number": 2,
@@ -204,7 +205,7 @@
       "marginal_yield_pct": 24.0,
       "saturation_reached": false,
       "saturation_gate": "not_reached",
-      "notes": "Coverage gap-fill pass: added CP-26–CP-31 for Confucian Ethics, Vajrayana Tantra, and Kagyu Lineage, which had raw inventory but no concepts. Metadata population is pending; this pass targets stage-02 coverage, not saturation."
+      "notes": "Coverage gap-fill pass, not a saturation pass. Added CP-26 and CP-27 (Confucian Ethics), CP-28 and CP-29 (Vajrayana Tantra), CP-30 and CP-31 (Kagyu Lineage), each anchored to previously unmined raw inventory RI-29 to RI-35. Yield rose to 24.0% (6 of 25), which confirms saturation had not been reached; no saturation claim is made for this run. Metadata for all six was populated in batches 6 and 7."
     }
   ],
   "concepts": [
@@ -315,7 +316,7 @@
     },
     {
       "id": "CP-04",
-      "prefLabel": "Corrupt habituation of the young",
+      "prefLabel": "Corrupt habituation of youth",
       "tradition": "Aristotelian Ethics",
       "archetype": "Teleological Diagnostician",
       "author_figure": "Aristotle",
@@ -466,7 +467,7 @@
       "neighbor_notes": "Related to regimen neglect and environmental disease burden.",
       "saturation_notes": "Enumerated in perspective iteration as a blind-spot harm.",
       "broader_ids": [],
-      "narrower_ids": [],
+      "narrower_ids": ["CP-09"],
       "related_ids": ["CP-09"],
       "close_match_ids": [],
       "status": "metadata_complete",
@@ -477,7 +478,7 @@
         "skos:scopeNote": "Covers harm from clinical action or omission; excludes harm from the natural course of disease untreated.",
         "skos:example": ["A purgative given to a weakened patient causes dangerous dehydration.", "A procedure performed without attention to the patient's condition worsens the illness."],
         "skos:broader": [],
-        "skos:narrower": [],
+        "skos:narrower": ["CP-09"],
         "skos:related": ["CP-09"],
         "dcterms:source": ["Hippocrates, Epidemics", "Hippocrates, On Ancient Medicine"],
         "dcterms:created": "2026-12-08",
@@ -1099,8 +1100,24 @@
       "narrower_ids": ["CP-27"],
       "related_ids": ["CP-01"],
       "close_match_ids": [],
-      "status": "enumerated_unmerged",
-      "metadata_15": {}
+      "status": "metadata_complete",
+      "metadata_15": {
+        "skos:prefLabel": "Name-rectification failure",
+        "skos:altLabel": ["failure of rectification of names", "zhengming failure"],
+        "skos:definition": "Harm caused when names and roles are not matched by conduct, so speech, family duties, and governance lose their proper order.",
+        "skos:scopeNote": "Covers social and political disorder arising from misused names and roles; excludes mere verbal error without practical consequence.",
+        "skos:example": ["A ruler called 'father of the people' taxes them into starvation.", "A child called 'filial' neglects care while keeping the title."],
+        "skos:broader": [],
+        "skos:narrower": ["CP-27"],
+        "skos:related": ["CP-01"],
+        "dcterms:source": ["Confucius, Analects 12.11", "Confucius, Analects 13.3"],
+        "dcterms:created": "2026-12-08",
+        "dcterms:contributor": ["Confucius", "02-domain-enumerator", "03-perspective-iterator", "04-metadata-populator"],
+        "hovoc:tradition": "Confucian Ethics",
+        "hovoc:archetype": "Ritual Cultivator",
+        "hovoc:ontologyHistoryNote": "Enumerated in gap-fill pass 2 to cover RI-29 and RI-30; metadata completed in batch 6.",
+        "hovoc:traditionHistoryNote": "Confucian political ethics ties social order to the rectification of names (zhengming), making linguistic and role fidelity a condition of harm avoidance."
+      }
     },
     {
       "id": "CP-27",
@@ -1118,8 +1135,24 @@
       "narrower_ids": [],
       "related_ids": ["CP-22", "CP-01"],
       "close_match_ids": [],
-      "status": "enumerated_unmerged",
-      "metadata_15": {}
+      "status": "metadata_complete",
+      "metadata_15": {
+        "skos:prefLabel": "Harmful misgovernment",
+        "skos:altLabel": ["bad governance", "misrule"],
+        "skos:definition": "Harm from governance that fails to secure the people's welfare, producing deprivation, conflict, and moral breakdown.",
+        "skos:scopeNote": "Covers material and political harm from misrule; excludes harm from natural disaster alone or private wrongdoing.",
+        "skos:example": ["A ruler overtaxes the people until families starve and flee.", "Officials enforce corrupt quotas, rewarding cruelty and punishing honesty."],
+        "skos:broader": ["CP-26"],
+        "skos:narrower": [],
+        "skos:related": ["CP-22", "CP-01"],
+        "dcterms:source": ["Confucius, Analects 12.9", "Confucius, Analects 12.18", "Confucius, Analects 16.1"],
+        "dcterms:created": "2026-12-08",
+        "dcterms:contributor": ["Confucius", "02-domain-enumerator", "04-metadata-populator"],
+        "hovoc:tradition": "Confucian Ethics",
+        "hovoc:archetype": "Ritual Cultivator",
+        "hovoc:ontologyHistoryNote": "Enumerated in gap-fill pass 2 under name-rectification failure; metadata completed in batch 6.",
+        "hovoc:traditionHistoryNote": "Confucian texts judge rulers by the welfare of the people, treating misgovernment as a failure of ethical role and material care."
+      }
     },
     {
       "id": "CP-28",
@@ -1137,8 +1170,24 @@
       "narrower_ids": [],
       "related_ids": ["CP-29"],
       "close_match_ids": ["CP-13"],
-      "status": "enumerated_unmerged",
-      "metadata_15": {}
+      "status": "metadata_complete",
+      "metadata_15": {
+        "skos:prefLabel": "Obscuration by ignorance",
+        "skos:altLabel": ["fundamental ignorance", "avidya obscuration"],
+        "skos:definition": "Harm from ignorance and fear that fix beings in confused perception and cyclic suffering, obstructing recognition of their nature.",
+        "skos:scopeNote": "Covers spiritual and psychological obscuration; excludes ordinary lack of information or deliberate wrongdoing.",
+        "skos:example": ["A dying person panics at the bardo visions and flees into another confused rebirth.", "A practitioner mistakes a vivid experience for realization and clings to it."],
+        "skos:broader": [],
+        "skos:narrower": [],
+        "skos:related": ["CP-29"],
+        "dcterms:source": ["Padmasambhava, The Tibetan Book of the Dead (Bardo Thodol) tradition", "Padmasambhava, advice texts"],
+        "dcterms:created": "2026-12-08",
+        "dcterms:contributor": ["Padmasambhava", "02-domain-enumerator", "04-metadata-populator"],
+        "hovoc:tradition": "Vajrayana Tantra",
+        "hovoc:archetype": "Tantric Transformer",
+        "hovoc:ontologyHistoryNote": "Enumerated in gap-fill pass 2 to cover RI-32; metadata completed in batch 6.",
+        "hovoc:traditionHistoryNote": "Vajrayana teachings identify ignorance of the nature of mind as the root of cyclic existence, with recognition as the path to liberation."
+      }
     },
     {
       "id": "CP-29",
@@ -1156,8 +1205,24 @@
       "narrower_ids": [],
       "related_ids": ["CP-28", "CP-30"],
       "close_match_ids": ["CP-30"],
-      "status": "enumerated_unmerged",
-      "metadata_15": {}
+      "status": "metadata_complete",
+      "metadata_15": {
+        "skos:prefLabel": "Broken samaya commitment",
+        "skos:altLabel": ["samaya violation", "broken tantric commitment"],
+        "skos:definition": "Harm from violating tantric commitments, damaging trust, practice, and communal integrity, and obstructing liberation.",
+        "skos:scopeNote": "Covers relational and spiritual harm from broken samaya; excludes ordinary moral faults outside tantric commitment.",
+        "skos:example": ["A practitioner breaks a vow to the teacher and hides it, poisoning the community's trust.", "A student abandons a committed practice, disrupting the transmission."],
+        "skos:broader": [],
+        "skos:narrower": [],
+        "skos:related": ["CP-28", "CP-30"],
+        "dcterms:source": ["Padmasambhava, Samaya vows in terma literature"],
+        "dcterms:created": "2026-12-08",
+        "dcterms:contributor": ["Padmasambhava", "02-domain-enumerator", "04-metadata-populator"],
+        "hovoc:tradition": "Vajrayana Tantra",
+        "hovoc:archetype": "Tantric Transformer",
+        "hovoc:ontologyHistoryNote": "Enumerated in gap-fill pass 2 to cover RI-33; metadata completed in batch 6.",
+        "hovoc:traditionHistoryNote": "Samaya binds Vajrayana practitioners to teacher and lineage; violation is treated as a serious obstacle to practice."
+      }
     },
     {
       "id": "CP-30",
@@ -1175,8 +1240,24 @@
       "narrower_ids": [],
       "related_ids": ["CP-29", "CP-31"],
       "close_match_ids": ["CP-29"],
-      "status": "enumerated_unmerged",
-      "metadata_15": {}
+      "status": "metadata_complete",
+      "metadata_15": {
+        "skos:prefLabel": "Betrayal of lineage trust",
+        "skos:altLabel": ["guru-disciple betrayal", "breach of transmission trust"],
+        "skos:definition": "Harm caused when trust between teacher and disciple is broken, obstructing transmission of teaching and inflicting emotional and spiritual anguish on both parties and their community.",
+        "skos:scopeNote": "Covers relational and spiritual harm from betrayed trust in a lineage; excludes ordinary disagreement about method or a mutually ended relationship.",
+        "skos:example": ["A disciple secretly repudiates the teacher while still receiving instruction and support.", "A teacher exploits a disciple's devotion, destroying the trust the practice depends on."],
+        "skos:broader": [],
+        "skos:narrower": [],
+        "skos:related": ["CP-29", "CP-31"],
+        "dcterms:source": ["The Life of Marpa the Translator (Tsangnyon Heruka)"],
+        "dcterms:created": "2026-12-08",
+        "dcterms:contributor": ["Marpa", "02-domain-enumerator", "04-metadata-populator"],
+        "hovoc:tradition": "Kagyu Lineage",
+        "hovoc:archetype": "Translator-Disciplined",
+        "hovoc:ontologyHistoryNote": "Enumerated in gap-fill pass 2 to cover RI-34; metadata completed in batch 7.",
+        "hovoc:traditionHistoryNote": "Kagyu hagiographies of Marpa and Milarepa treat fidelity between guru and disciple as the condition of transmission, so its breach is a spiritual as well as personal injury."
+      }
     },
     {
       "id": "CP-31",
@@ -1194,8 +1275,24 @@
       "narrower_ids": [],
       "related_ids": ["CP-30"],
       "close_match_ids": ["CP-04"],
-      "status": "enumerated_unmerged",
-      "metadata_15": {}
+      "status": "metadata_complete",
+      "metadata_15": {
+        "skos:prefLabel": "Undisciplined practice hardship",
+        "skos:altLabel": ["wrong effort harm", "failure of perseverance"],
+        "skos:definition": "Harm from practicing without discipline or with mistaken effort, producing avoidable physical and emotional hardship and leaving realization unrealized.",
+        "skos:scopeNote": "Covers harm from misdirected or inconsistent effort within training; excludes suffering imposed solely by a teacher's demands or by illness.",
+        "skos:example": ["A practitioner forces intensive practice without guidance, injuring body and mind.", "A student abandons practice at each difficulty, repeating the same obstructed patterns."],
+        "skos:broader": [],
+        "skos:narrower": [],
+        "skos:related": ["CP-30"],
+        "dcterms:source": ["The Life of Marpa the Translator", "songs of Marpa and Milarepa cycle"],
+        "dcterms:created": "2026-12-08",
+        "dcterms:contributor": ["Marpa", "02-domain-enumerator", "04-metadata-populator"],
+        "hovoc:tradition": "Kagyu Lineage",
+        "hovoc:archetype": "Translator-Disciplined",
+        "hovoc:ontologyHistoryNote": "Enumerated in gap-fill pass 2 to cover RI-35; metadata completed in batch 7.",
+        "hovoc:traditionHistoryNote": "Kagyu songs and life stories teach that perseverance under instruction is necessary, and that undisciplined or heroic self-directed effort wastes the opportunity of practice."
+      }
     }
   ],
   "dissents": [
