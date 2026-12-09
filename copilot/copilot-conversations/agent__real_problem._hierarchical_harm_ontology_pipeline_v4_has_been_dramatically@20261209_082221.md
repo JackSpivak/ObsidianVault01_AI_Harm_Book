@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":90042,"contextWindow":200000,"updatedAt":1796848446263}'
+usage: '{"usedTokens":136226,"contextWindow":200000,"updatedAt":1796859071947}'
 lastAccessedAt: 1796857063288
 ---
 
@@ -975,5 +975,55 @@ Changed files:
 [Timestamp: 2026/12/09 16:18:30]
 
 **ai**: 
-<!-- copilot-message {"tools":["Get-ChildItem \"00_Admin_and_Decisions/Admin/Sessions\" -File | Select-Object -Last 12 Name, Length | Format-Table -AutoSize; \"---\"; Get-ChildItem -Recurse -Filter \"Handoff*.md\" | Select-Object FullName (execute)","read (read): 00_Admin_and_Decisions/Templates/Handoff.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 00_Admin_and_Decisions/Templates/Session.md","Get-ChildItem \"01_Harm_Ontology_Engine/v0.03.01\" -Directory | Select-Object Name; \"---\"; Get-ChildItem \"01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical\" -File | Select-Object Name (execute)","$t = Get-ChildItem -Recurse -Include *.md,*.ttl -File | Select-String -Pattern '\\b[A-Z]{2,4}-\\d{2}\\.\\d{2}\\b' -AllMatches | Select-Object -First 20 Path, LineNumber, Line; $t | Format-List (execute)","webfetch (fetch)","Get-Date -Format \"yyyy-MM-dd HH:mm\"; \"---\"; Get-Content \"01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Harm Ontology.md\" -TotalCount 60 (execute)","$f = \"copilot/copilot-conversations/agent__real_problem._hierarchical_harm_ontology_pipeline_v4_has_been_dramatically@20261209_082221.md\"; (Get-Content $f -Tail 12) -join \"`n\" | Select-Object -First 1; \"---\"; (Get-Item $f).LastWriteTime (execute)","write (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","write (edit)"]} -->
+
+## 1. Roster as run output — yes, and one file, not two
+
+Render it from the ledger at export, not in stage 01. Stage 01 doesn't know `producedConcept` (that is only known after the tree exists), so a roster written there goes stale on the first iteration.
+
+Concretely: three files per run, all sharing one `run_id` — `.ledger.json` (state), `.ttl` (graph), `.md` (the **run note**: full roster + export summary + gate status + repairs). Drop the separate `.export-report.json` I specified earlier; its data belongs in a ledger `export` block and rendered into the note. One human entry point per run, no fourth file to forget.
+
+Placement: the run directory, not `03_Perspectives_and_Catalogs/`. A roster is a record of a generation event; the catalog is the vocabulary. Different lifecycles.
+
+## 2. Filenames — the current one has three defects, not one
+
+`hovoc-v4-ancient-council-20261208-01` encodes:
+- **`v4`** — the skill version, which is the wrong axis. A v5 rerun of the same council splits away from its predecessor in the file list.
+- **a date with no time** — cannot separate two runs in a day, and has no timezone.
+- **`-01`** — undefined. Run sequence or export revision? Both readings are plausible, which is exactly the defect.
+
+Proposal: `run_id = <scope>__<YYYY-MM-DD>T<HHMM>Z__s<seed4>`, assigned once at stage 01, stored in the ledger, never re-derived from the clock at export. Scope is a lowercase slug (`ancient-council`, `legal`); the seed is there because D5 made reproducibility a seeded trajectory — the run identity should name its seed. Version and namespace go inside the files.
+
+## 3. Namespaces — your instinct is right, but two of the three details are not
+
+**What's right.** Partitioning categories by the perspective that generated them is already adopted: A, 2026-12-07, one home catalog per perspective, and *no scheme may contain categories from two perspectives*. The single `hovoc:` namespace was the hand-written export's shortcut, not the design. You were correcting the export, not the design.
+
+**Detail 1 — the axis.** Your list mixes kinds: `cogsci` (discipline), `classphil` (tradition), `ethic` (discipline), `judicial` (a branch of one legal perspective). Under A the only admissible owner of a category is a `PerspectiveType`. A namespace list mixing axes forces each category to choose between owners that aren't the same kind of thing. Discipline prefixes (`law:`, `eth:`) belong to terminology schemes, not categories — that's the five-bags distinction.
+
+**Detail 2 — the authority, and here I push hard.** w3id's own guidance, read today: *"Claim **one top-level directory** for your project and put everything under it. Do not claim several."* and *"Avoid generic words."* So `w3id.org/legal/`, `/ethics/`, `/cogsci/` are five generic top-level claims that will likely be refused and, if granted, are permanent claims on contested words.
+
+The fix costs you nothing: **one authority, perspective as a path segment** — `https://w3id.org/<one-id>/legal/LH-0042`. Declare `legal:` as a prefix if you want it legible in files. A prefix is an alias; an authority is a promise.
+
+**One thing worth seeing before you commit.** Namespace-per-perspective is safe *here* only because A makes ownership immutable, so the IRI can't become false. `closeMatch` is the sharing edge, so a second perspective adopting a category needs no IRI change. If A is ever reversed, every such IRI states something false. That's the price, and it's a good price — but it's not zero.
+
+**Consequence you didn't ask for:** the 12-08 export is one scheme over ~7 traditions. Under A it isn't a catalog; it's a prototype. A conforming re-export needs `perspectives[]` in the ledger — `scheme_iri` alone is insufficient.
+
+## 4. Identifiers — keep `LH`, drop the label, drop the coordinate as identity
+
+| Piece | Verdict |
+|---|---|
+| `LH` perspective code | **Keep.** Self-describing, matches the namespace partition. |
+| `_Statutory_Violation` in the IRI | **Reject.** Labels are the most-edited field in this project — P9 is open because five of them changed in one conversion. An IRI containing a label freezes the label or churns the IRI. SKOS keeps the two apart for exactly this reason; the label is one line away in `skos:prefLabel`. |
+| `01.01` as identity | **Reject.** It encodes tree position, and P7 exists because position moves. A key that changes when a parent changes isn't a key. |
+| `01.01` as display | **Keep, but generate it.** A stored coordinate is a second copy of `skos:broader`; the 2026-11-28 rule already settled that pattern (`skos:inScheme` is generated, never hand-stored). |
+
+So: `…/legal/LH-0042` as identity, `skos:prefLabel "Statutory Violation"`, `LH-01.01` generated at export for human views. Note the trade: you cite `LH-0042` in print, which is dull but permanent; the coordinate is for reading, not citing.
+
+## Files written
+
+- `00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md` — covers both halves of the chat: D14/D15 implementation, then these four questions, with your wording verbatim and the w3id references marked verified.
+- `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md` — P10 (run artifacts), P11 (run identity), P12 (partition), P13 (local names), plus the P9 question still waiting.
+- `_Harm Ontology v0.03.01 Bookmark Index.md` — link added.
+
+Not changed: no IRI minted, no TTL regenerated, no exporter edit yet. The one question that gates the rest: **is "judicial" a perspective of its own, and does a cross-tradition council like the ancient one get N catalogs or a prototype catalog outside the partition?** Decide that and P12/P13 can be written properly.
+<!-- copilot-message {"tools":["Get-ChildItem \"00_Admin_and_Decisions/Admin/Sessions\" -File | Select-Object -Last 12 Name, Length | Format-Table -AutoSize; \"---\"; Get-ChildItem -Recurse -Filter \"Handoff*.md\" | Select-Object FullName (execute)","read (read): 00_Admin_and_Decisions/Templates/Handoff.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 00_Admin_and_Decisions/Templates/Session.md","Get-ChildItem \"01_Harm_Ontology_Engine/v0.03.01\" -Directory | Select-Object Name; \"---\"; Get-ChildItem \"01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical\" -File | Select-Object Name (execute)","$t = Get-ChildItem -Recurse -Include *.md,*.ttl -File | Select-String -Pattern '\\b[A-Z]{2,4}-\\d{2}\\.\\d{2}\\b' -AllMatches | Select-Object -First 20 Path, LineNumber, Line; $t | Format-List (execute)","webfetch (fetch)","Get-Date -Format \"yyyy-MM-dd HH:mm\"; \"---\"; Get-Content \"01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Harm Ontology.md\" -TotalCount 60 (execute)","$f = \"copilot/copilot-conversations/agent__real_problem._hierarchical_harm_ontology_pipeline_v4_has_been_dramatically@20261209_082221.md\"; (Get-Content $f -Tail 12) -join \"`n\" | Select-Object -First 1; \"---\"; (Get-Item $f).LastWriteTime (execute)","write (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","write (edit)","write (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
 [Timestamp: 2026/12/09 16:18:30]

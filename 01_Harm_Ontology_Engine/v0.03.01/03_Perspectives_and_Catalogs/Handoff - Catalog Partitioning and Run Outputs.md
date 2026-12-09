@@ -1,0 +1,88 @@
+---
+type: session
+status: developing
+tags: [handoff, ontology/harm, ontology/vocabulary, ontology/pipeline, naming]
+aliases: [Catalog Partitioning Handoff, Run Output Handoff]
+created: 2026-12-09 4:30 PM
+updated: 2026-12-09 4:30 PM
+workstream: Harm Ontology / v0.03.01 / pipeline outputs and vocabulary IRIs
+latest_session: "[[2026-12-09 Output, Naming and Catalog Partitioning Session]]"
+parent_handoff: "[[Handoff - Harm Ontology]]"
+previous_handoff: "[[Handoff - Hub and Spoke Tradition Vocabulary]]"
+---
+
+# Handoff — Catalog Partitioning and Run Outputs
+
+*Rolling, forward-facing note. Overwrite it at each session close; history lives in the session notes and in git. Attach this note to start a new chat.*
+
+**The question this workstream has to answer:** when a council run finishes, what should it leave behind, under what name — and how should a harm category's IRI encode the perspective that owns it, without making identity depend on a label or a position that is expected to move?
+
+## Status
+
+- **Implemented this session (logged):** D14, property definitions live in `ho:` and `hovoc:` holds only individuals; D15, export is a named stage. [[ho-def.ttl]] exists (4 classes, 32 property declarations); `modules/05-exporter.md` exists; the four `hovoc:` properties are renamed `ho:` in the V4 spec and modules 01/04; `05-exporter` is in `SKILL.md` and the ledger `active_stage` enum.
+- **Proposed, nothing implemented:** P10–P13 below. No category IRI was minted or changed; no TTL regenerated; the 2026-12-08 `.ttl` remains the historical artifact.
+- **Blocking:** adopt A is the premise of P12 and P13, and no 2026-12-07 row for it is present in [[Decisions_Log]] — verify or restore before treating it as logged. HD30 still bars `usesHarmCategory`, generated `skos:inScheme` and any mapping grade.
+- **Waiting on the author:** the P9 scope question (does a category classify a harm, respond to it, or both) and every item in Pending below.
+
+## Where we are
+
+- **A is the partition, already adopted.** One home catalog per perspective; no scheme may contain categories from two perspectives; `skos:broader` never crosses a catalog; sharing only by `skos:closeMatch`/`skos:exactMatch`. The single `hovoc:` namespace was the hand-written export's shortcut, not the design.
+- **The 12-08 export is non-conforming.** One `skos:ConceptScheme` holds 31 categories from roughly seven traditions, with `related`/`closeMatch` inside the same scheme. It is a prototype, not a catalog. The exporter now demands `scheme_iri` but has no concept of a perspective, so a conforming re-export needs a `perspectives[]` mapping first.
+- **Authority is not the same thing as prefix.** w3id asks for one top-level directory per project and warns against generic words. So `w3id.org/legal/`, `/cogsci/`, `/ethics/` are several generic claims; `w3id.org/<one-id>/legal/` is one claim with a path. `legal:` can still be a declared prefix — a prefix is an alias, not an authority.
+- **The partition axis must be one kind of thing.** The author's example list mixes a discipline (`cogsci`), a tradition (`classphil`), another discipline (`ethic`), and a branch of one (`judicial`). Under A the only admissible owner is a `PerspectiveType`. Discipline prefixes stay on terminology schemes, not on categories.
+- **A namespace-per-perspective bakes A into every IRI.** That is acceptable only because `closeMatch` is the sharing edge, so a second perspective adopting a category needs no IRI change. If A is ever reversed, the IRIs become false statements about ownership.
+- **`LH-01.01_Statutory_Violation` splits into three separable questions.** The perspective prefix (`LH`) is good. The label in the IRI is volatile — labels are the most-edited field in this project, and P9 is open precisely because they changed. The coordinate encodes tree position in a tree P7 exists to move. Recommendation: mint-order identity (`LH-0042`), label in `skos:prefLabel`, coordinate generated for display only.
+- **A stored coordinate duplicates `skos:broader`.** The 2026-11-28 rule already settled this pattern: generate `skos:inScheme`, never hand-store it. A hand-maintained `01.01` is the same defect in a new place; if it is wanted at all, generate it at export.
+- **The roster belongs to the run, not to the vocabulary layer.** It is a record of one generation event. It must be rendered by the exporter, not written by stage 01, because produced concepts are only known after stage 04; otherwise the file goes stale on the next pass.
+- **Filename defect, concretely:** `hovoc-v4-ancient-council-20261208-01` encodes the skill version (wrong axis — a v5 rerun splits the list), a date with no time (cannot separate two runs in a day), and `-01` with no defined meaning (run sequence or export revision?).
+
+## Pending (proposed, not decided)
+
+**P10 — Run artifacts and the run note.**
+Every run emits three files under one `run_id`: `<run_id>.ledger.json` (machine state), `<run_id>.ttl` (published graph), `<run_id>.md` (human entry point: full roster, export summary, gate status, repairs, links). The separate `.export-report.json` is dropped; its data lives in a ledger `export` block and is rendered into the note. Roster content: member id, figure, tradition, perspective, archetype, the five dimensions verbatim, produced concept ids. Deterministic order, no invented prose. *Open:* where the note lives (`copilot/runs/harm_pipeline_runs/` versus a vault note folder) and whether a machine-readable roster twin is needed at all.
+
+**P11 — Run identity and filenames.**
+`run_id = <scope>__<YYYY-MM-DD>T<HHMM>Z__s<seed4>`, assigned once at stage 01, stored in the ledger, never re-derived from the clock at export. Scope is a lowercase hyphenated domain or perspective slug; the skill version and the `hovoc` prefix leave the filename and live inside the files. Sorting puts all runs of one scope together, then in time order. *Open:* separator, whether the seed belongs in the filename, and what the scope slug is when a run spans several perspectives.
+
+**P12 — Namespace partition.**
+One authority, one w3id directory for the project; the perspective is a path segment: `https://w3id.org/<one-id>/<perspective>/<local-name>`. Declared prefixes (`legal:`, `cogsci:`, …) may alias those paths for legibility, but a prefix is never an authority and no second top-level identifier is claimed. *Open:* the directory name; whether a council spanning traditions gets N catalogs or a distinct prototype catalog (A does not provide for the latter); and the fate of the 12-08 categories.
+
+**P13 — Category local names.**
+Identity is minted and stable: `<perspective-code>-<NNNN>` (for example `LH-0042`). `skos:prefLabel` carries the words. A coordinate like `LH-01.01` is generated at export from `skos:broader` and used only in human-facing views; it is not the identity and is never hand-edited. *Open:* whether the coordinate is stored at all for querying, and whether the perspective code (`LH`) is part of the local name or only the path.
+
+**P9, still open from the previous session:** does a category classify a harm (an assessor applies it), respond to it (it carries a remedial/governance posture), or both? `remedialPosture`, `framedByPerspective`, `usageNote`, `usageExample` and `explanation` cannot be defined until that is answered.
+
+## Next step
+
+1. **Answer the axis question first:** perspective only, or perspective plus a prototype catalog for cross-tradition runs. P12 and P13 cannot be finalised without it.
+2. **Then choose the local-name form** (P13). It is the most expensive thing to change later, because every citation and every mapping inherits it.
+3. **Then set `run_id` and the three artifacts** (P10, P11) — cheap now, and it stops one more hand-named file.
+4. **Then decide the 12-08 export's fate** under A: re-home into per-perspective catalogs, or retire as a prototype and keep only as evidence.
+5. Only then touch `05-exporter` (add `perspectives[]`, the run note, the new filename contract) and register D16.
+
+## Cautions
+
+- **Do not register a w3id directory until the redirect target is live.** The service redirects; it does not host. A pull request pointing at nothing will be asked to wait.
+- **Do not claim several top-level directories.** One project, one directory, paths underneath.
+- **Do not mint a category IRI before P12 and P13 are decided.** IRIs are the most expensive thing in the vault to change, and 31 already exist as a prototype.
+- **Do not put a label in an IRI.** Labels are the field this project has changed most; SKOS exists to keep identity and label apart.
+- **Do not store a coordinate that can be computed.** It is a second copy of the hierarchy and will drift silently.
+- **Do not treat the 12-08 export as a conforming catalog.** It violates A's invariant and its `skos:related`/`closeMatch` sit inside one scheme.
+- **Every IRI under a perspective path is A-dependent.** If free sharing is ever allowed again, those IRIs state something false; `closeMatch` is the escape hatch that keeps them true.
+
+## Read first
+
+1. [[2026-12-09 Output, Naming and Catalog Partitioning Session]] — this session's reasoning and the author's four questions verbatim.
+2. [[Handoff - Hub and Spoke Tradition Vocabulary]] — adopt A, the five bags, and the prefix-split caution.
+3. [[2026-12-07 Hub and Spoke Vocabulary Layer Session]] — why one home per category.
+4. [[ho-def.ttl]] — the schema and the namespace rule.
+5. `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md` — current export contract, to be amended.
+6. [[Decisions_Log]] — D14 and D15; confirm whether the 2026-12-07 A row exists.
+7. [w3id creating an identifier](https://github.com/perma-id/w3id.org/blob/master/docs/guides/create-an-id.md) — one directory, no generic words, live target first.
+
+## Previous sessions
+
+- [[2026-12-09 Output, Naming and Catalog Partitioning Session]] — namespace + export implemented (D14, D15); output and naming opened; P10–P13 proposed.
+- [[2026-12-07 Hub and Spoke Vocabulary Layer Session]] — layer disentangled; A adopted (log row missing at close); anchor-first order.
+- [[2026-12-07 Hub and Spoke Catalogs and Council Ownership Session]] — ownership and topology; no decision logged.
+- [[2026-11-28 Harm Ontology Membership and Vocabulary Session]] — single membership record, directional naming, dual typing.
