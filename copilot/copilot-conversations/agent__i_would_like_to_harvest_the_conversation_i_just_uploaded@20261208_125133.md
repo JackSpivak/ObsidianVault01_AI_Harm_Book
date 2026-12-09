@@ -2,11 +2,12 @@
 epoch: 1796759493475
 mode: agent
 backendId: opencode
-sessionId: "ses_da8ccb269ffeT9M4HPAbLBZnig"
+sessionId: ses_da8ccb269ffeT9M4HPAbLBZnig
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 usage: '{"usedTokens":114237,"contextWindow":200000,"updatedAt":1796761218294}'
+lastAccessedAt: 1796781702348
 ---
 
 **user**: i would like to harvest the conversation i just uploaded as an inquiry note that carries the verbatim prompt history is that possible?
