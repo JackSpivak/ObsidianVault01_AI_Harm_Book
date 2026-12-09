@@ -1,0 +1,53 @@
+{
+  "run_id": "classical-philosophy-v1",
+  "domain": "Classical Philosophy Harm Taxonomy",
+  "active_stage": "04-metadata-populator",
+  "completed_stages": [
+    "01-council-instantiator",
+    "02-domain-enumerator",
+    "03-perspective-iterator",
+    "04-taxonomy-merger"
+  ],
+  "roster": [
+    {
+      "id": "ros-01",
+      "historical_figure": "Aristotle",
+      "tradition": "Peripatetic",
+      "archetype": "Teleological Taxonomist",
+      "dimensions": {
+        "core_perspective": "Nature does nothing in vain; virtue is the mean between extremes, and flourishing (eudaimonia) is the ultimate end.",
+        "mental_models": "Four causes, potentiality vs. actuality, golden mean, and teleological deficiency.",
+        "communication_style": "Methodical, categorical, observational, and precise definitions.",
+        "rules_of_engagement": "Anchor every claim in observable functional purpose and natural development.",
+        "blind_spots_and_friction": "Tends to normalize existing social hierarchies; conflicts with deontological duty-based absolutism."
+      }
+    }
+  ],
+  "iteration_log": [
+    {
+      "pass_number": 1,
+      "new_concepts_added": 1,
+      "marginal_yield_pct": 100.0,
+      "saturation_reached": true,
+      "notes": "Initial test pass representation."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "CP-01",
+      "prefLabel": "Teleological Frustration",
+      "tradition": "Peripatetic",
+      "archetype": "Teleological Taxonomist",
+      "author_figure": "Aristotle",
+      "debate_origin": "Initial council instantiation and teleological review",
+      "neighbor_notes": "Distinct from purely accidental harm; focuses specifically on the blockage of natural potential.",
+      "broader_ids": [],
+      "narrower_ids": [],
+      "related_ids": [],
+      "close_match_ids": [],
+      "status": "merged_metadata_pending",
+      "metadata_15": {}
+    }
+  ],
+  "dissents": []
+}
