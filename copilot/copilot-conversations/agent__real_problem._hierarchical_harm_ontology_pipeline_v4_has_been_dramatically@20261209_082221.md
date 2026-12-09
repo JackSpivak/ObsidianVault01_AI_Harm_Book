@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":121245,"contextWindow":200000,"updatedAt":1796844733827}'
+usage: '{"usedTokens":125038,"contextWindow":200000,"updatedAt":1796845261522}'
 ---
 
 **user**: real problem.  hierarchical harm ontology pipeline v4  has been dramatically oversimplified.  the council instantiator does not have all of the restrictive and qualifying language that previous verions and council olf experts has.  what happened
@@ -572,3 +572,77 @@ That is a genuine eighth finding, separate from P1–P7: **the schema itself was
 Want me to record it as **P8 — Concept Metadata Fidelity (restore `skos:explanation`, `dcterms:bibliographicCitation`, `skos:editorialNote`, `skos:usageNote`, `hovoc:framedByPerspective`)** with the a/b/c triad and a `D14` row, plus the full property inventory as an appendix table? That keeps the list in the vault instead of only in this chat.
 <!-- copilot-message {"tools":["grep (search)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json","read (read): Council of Experts Setup.md","glob (search)","read (read): council-of-experts first comprehensive run.md","cd \"ObsidianVault01_AI_Harm_Book\"; Select-String -Path \"01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\Interdisciplinary Harm Ontology v1.0.3.ttl\" -Pattern \"^harm:[A-Za-z]+ a (owl|rdf)\" | ForEach-Object { $_.Line.Trim() } | Select-Object -First 40 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $lines = Get-Content \"01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\Interdisciplinary Harm Ontology v1.0.3.ttl\"; $m = $lines | Select-String -Pattern '^\\s{4}(skos|dcterms|harm|rdfs):[A-Za-z]+' -AllMatches; $names = $m | ForEach-Object { $_.Matches[0].Value.Trim() }; $names | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"{0} | {1}\" -f $_.Name, $_.Count } (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $v3 = (Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline\\schemas\\15-property-spec.json\" -Raw | ConvertFrom-Json).properties.property; $v4 = (Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\schemas\\15-property-spec.json\" -Raw | ConvertFrom-Json).properties.property; echo \"v3 count: $($v3.Count)\"; $v3 -join \", \"; echo \"\"; echo \"v4 count: $($v4.Count)\"; $v4 -join \", \"; echo \"\"; echo \"diff:\"; Compare-Object $v3 $v4 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $t = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ttl\"; $t | Select-String -Pattern '^\\s{4}(skos|dcterms|hovoc):[A-Za-z]+' -AllMatches | ForEach-Object { $_.Matches[0].Value.Trim() } | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"{0} | {1}\" -f $_.Name, $_.Count } (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; git log --date=iso --format=\"%h | %ad | %s\" -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json\"; echo \"---\"; git log --date=iso --format=\"%h | %ad | %s\" -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; $t = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ttl\" -Raw; $i = $t.IndexOf(\":CP-01 a\"); if ($i -lt 0) { $i = $t.IndexOf(\"hovoc:CP-01\") }; $t.Substring($i, 1400) (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; Select-String -Path \"copilot\\copilot-conversations\\agent__generate_a_skill.md_file_from_the_markdown_entered_below._name@20261208_132239.md\" -Pattern \"skos:explanation|bibliographicCitation|15-property|15 property|fifteen\" | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim().Substring(0,[Math]::Min(200,$_.Line.Trim().Length)))\" } (execute)"]} -->
 [Timestamp: 2026/12/09 12:29:14]
+
+**user**: with the a/b/c triad and a D14 row, plus the full property inventory as an appendix table? 
+
+what does this mean?
+where is the full property inventory kept?  an appendix to what document? where?
+[Timestamp: 2026/12/09 12:40:14]
+
+**ai**: Fair question — I used three pieces of shorthand. Here is what each one actually is, and where the inventory would physically live.
+
+## The three terms
+
+**a/b/c triad** — the three required subsections of every fix in §3 of the design note, the format you specified in your original request. Every proposal P1–P7 already has exactly this shape:
+
+```
+### P8. Concept Metadata Fidelity
+#### a. Summary problem statement      (100–200 words)
+#### b. Summary proposed fix or fixes  (100–200 words)
+#### c. Rationale for the fix          (plus alternatives rejected)
+```
+
+So "with the a/b/c triad" just means P8 would look like its seven siblings, not like a chat reply.
+
+**D14 row** — one row appended to the table in §4 of the same note, where D1–D13 already sit:
+
+| ID | Item | Status | Notes |
+|---|---|---|---|
+| D14 | Concept metadata composition: restore the dropped properties or keep the current 15 | Proposal | … |
+
+It is a single table row, nothing more.
+
+**Appendix table** — in Obsidian there is no special "appendix" object. It would either be a `## 7. Appendix — …` section at the bottom of the design note, or a separate note. My phrasing was ambiguous because I hadn't decided between them. That is the real question you are asking.
+
+## Where the full property inventory is kept right now
+
+Nowhere as one document. It exists only in this chat, assembled from five places:
+
+| Source | What it holds | File |
+|---|---|---|
+| v1 ontology | 12 annotation properties + 19 facet properties actually used on categories, with counts | `01_Harm_Ontology_Engine/v0.01.00/05_Schema_and_Technical/Interdisciplinary Harm Ontology v1.0.3.ttl` |
+| Council spec, final | the original 15, with word budgets | [[Council of Experts Setup.md]] §4, lines 325–340 |
+| Council spec, earliest | the 10-property draft, incl. `skos:note` and `skos:usageExample` | [[council-of-experts first comprehensive run.md]] line 1860 |
+| 13-property canonical step | `skos:explanation` and `dcterms:bibliographicCitation` introduced, with lengths | same note, lines 1879–1921 |
+| Current schema | the substituted 15 | `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json` |
+
+No note in the vault joins them. That absence is why the substitution went unnoticed for a day.
+
+## Where I recommend it go
+
+Two artifacts, not one.
+
+**1. P8 in the design note** — the argument only. It would carry:
+- a: the count-masked-substitution diagnosis (prose→JSON on 12-08, `7ac7f99`; "15" travelled as a number, the list did not);
+- b: restore `skos:explanation`, `dcterms:bibliographicCitation`, `skos:editorialNote`, `skos:usageNote`, `hovoc:framedByPerspective`; restore 150–250 budgets; move `broader`/`narrower`/`related` out of the metadata pass;
+- c: rationale, alternatives, and the cost interaction with D12;
+- plus a **short** six-row table of only the lost properties — not the full inventory.
+
+**2. A separate reference note** — the lookup table:
+
+`01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/Reference - Concept Property Inventory (HarmCategory, v1 to V4).md`
+
+That folder already holds this kind of artifact ([[Harm Ontology v3.1 - Skeleton Schema (proposed)]], [[Harm Ontology v3 - Draft Structure]]), so it is the established home for schema reference material. The note would have one table with a row per property ever specified — name, namespace, era introduced, original rule/length, status now (kept / shrunken / lost / new), and source citation — organised in three blocks: v1 annotations, v1 facets, council/pipeline. Roughly 45 rows.
+
+**Why separate rather than an appendix inside the design note:**
+
+- The design note is an argument about a pipeline; the inventory is a lookup table for schema edits. Mixing them makes the note ~6,500 words and buries P8.
+- The inventory will be consulted repeatedly — every future change to the spec needs it — while the note is read once.
+- A separate note can be linked from D14, from P8, from the schema folder, and from any future design note, without duplicating the table.
+- It also gives one place to update when the spec is eventually repaired, so the record does not drift from the JSON.
+
+Cost: one more file, one more link to maintain. Benefit: the next person who asks "did we always have only 15?" gets an answer in one hop.
+
+If you prefer a single file, I will put both inside the design note as §3 P8 and `## 7. Appendix`, and accept the length. Say which and I will write it.
+<!-- copilot-message {"tools":["glob (search)","cd \"01_Harm_Ontology_Engine\\v0.03.01\"; Get-ChildItem -Directory | Select-Object -ExpandProperty Name (execute)","cd \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\"; Get-ChildItem -Recurse -File | Select-Object -First 30 -ExpandProperty Name (execute)"]} -->
+[Timestamp: 2026/12/09 12:40:14]
