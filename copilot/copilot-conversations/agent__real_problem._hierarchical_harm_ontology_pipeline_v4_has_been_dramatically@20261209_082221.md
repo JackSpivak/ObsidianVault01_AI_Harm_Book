@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":125038,"contextWindow":200000,"updatedAt":1796845261522}'
+usage: '{"usedTokens":137468,"contextWindow":200000,"updatedAt":1796846272329}'
 ---
 
 **user**: real problem.  hierarchical harm ontology pipeline v4  has been dramatically oversimplified.  the council instantiator does not have all of the restrictive and qualifying language that previous verions and council olf experts has.  what happened
@@ -651,6 +651,85 @@ If you prefer a single file, I will put both inside the design note as §3 P8 an
 originally i intended this distinction to keep admin example cleanly divided from ontological example ie example of how to "handle this" vs an example of what this HarmCategory looks like in the real world
 [Timestamp: 2026/12/09 12:49:36]
 
-**ai**: 
-<!-- copilot-message {"tools":["grep (search)","cd \"ObsidianVault01_AI_Harm_Book\"; Get-Content \"council-of-experts first comprehensive run.md\" -TotalCount 12; echo \"---- timestamps near the fold ----\"; $l = Get-Content \"council-of-experts first comprehensive run.md\"; 1750..1900 | ForEach-Object { if ($l[$_] -match \"Timestamp\") { \"$($_+1): $($l[$_])\" } } | Select-Object -First 6 (execute)"]} -->
+**ai**: You are right, and the receipt is exact. It is also worse than a slip: the fold **overrode a decision you had already logged as settled**.
+
+## The fold
+
+[[council-of-experts first comprehensive run.md]] line 1893, assistant-authored, unprompted:
+
+> "Note that in your earlier list you had `skos:note` and `skos:usageExample`—**if you want `skos:explanation` to replace `skos:note` (or sit alongside it), and `skos:example` to cover both real-world and ontology usage examples**, I have accounted for both cleanly below."
+
+Then it implemented the merge at line 1911 by widening the survivor's description:
+
+> `skos:example` — "Illustrative, real-world examples demonstrating the harm category in practice **(and/or ontology instantiation)**."
+
+Your next message accepted the whole package — *"please add the updated ontology property and length specification to the output requirement"* — which carried the merge in without it ever being named as a decision. Two folds in one sentence: `note → explanation`, and `usageExample → example`.
+
+## The part I under-reported last time
+
+You settled this on **2026-11-28**, eight days before the council spec was written:
+
+> **[[Decisions_Log]] line 31:** "`skos:usageNote`, `skos:usageExample` and `skos:editorialNote` **are included on every concept**. v1 has no values for them, so they stay empty until authored." — status **Settled**.
+
+And [[Harm Ontology v0.03.01 Draft Model]] line 219 repeats it. So the loss is two-stage:
+
+| Date | Event | Effect |
+|---|---|---|
+| 2026-11-28 | Decision: all three properties included on every concept | the commitment |
+| 2026-12-06/07 | Council spec written; assistant proposes the merge; `skos:example` broadened to cover ontology usage | **usageExample folded**, silently overriding the 11-28 decision |
+| 2026-12-08 | `15-property-spec.json` authored | **usageNote, usageExample, editorialNote all absent**; `skos:example` survives only in the world-instance sense |
+
+So the current schema is not a narrowing of your design. It is in breach of a settled decision, and nothing logged the breach. That changes D14's status: the proposal is not "should we add these?" but "restore what was settled, and record how it was lost."
+
+The draft model itself has the same drift — line 214 already describes `skos:example` / `skos:usageExample` as one thing ("Real-world or illustrative examples"), while line 219 says the three are included. The distinction survives in the decisions log and nowhere else.
+
+## What the distinction actually separates
+
+Four properties, currently collapsed into one:
+
+| Property | Question it answers | Current status |
+|---|---|---|
+| `skos:scopeNote` | Where are the boundaries — what is in, what is out? | present (60 words) |
+| `skos:usageNote` | When do I apply this category in an assessment, and what signals decide it? | **absent** |
+| `skos:usageExample` | Show me a worked application — this fact pattern, assigned here, because… | **absent** |
+| `skos:example` | What does this harm look like in the world? | present (1–3 × 45 words), world sense only |
+
+Your framing — "admin example" versus "ontological example" — is exactly the `usageExample` / `example` line. The current spec keeps the ontological side and has no administrative side at all.
+
+## One thing I need from you before writing P8
+
+"An example of how to **handle this**" can mean two different things, and they need different fields:
+
+1. **How to apply the category** — an assessor's worked decision: for a case with features X, Y, Z, assign this category rather than its neighbour, because… This is `skos:usageExample`, and it is what makes the category testable against a real description.
+2. **How to respond to the harm** — the remedial or governance posture the tradition prescribes. This is *not* usage at all, it has no field anywhere in the schema, and P7's containment test depends on it ("same mechanism family, unit of analysis, and **remedial/governance posture**").
+
+"Admin" suggests (1). But (2) is a real hole: the containment test currently requires a property that does not exist, so a reviewer applying P7 has to infer remedial posture from `skos:explanation` prose. If that is what you meant, it becomes `hovoc:remedialPosture` and it earns its own line in P7.
+
+## Proposed shape, pending your answer
+
+If you mean (1), P8 restores six properties and splits one:
+
+| Property | Cardinality | Budget | Source of the rule |
+|---|---|---|---|
+| `skos:explanation` | 1 | 150–250 | Setup.md §4 |
+| `dcterms:bibliographicCitation` | 1..n | as required | v1 + Setup.md §4 |
+| `skos:editorialNote` | 1 | 25–250 | 2026-11-28 decision |
+| `skos:usageNote` | 1 | 40–80 | 2026-11-28 decision |
+| `skos:usageExample` | 1..2 | 45–60 each | 2026-11-28 decision, un-folded |
+| `hovoc:framedByPerspective` | 1 | 1–4 words | Setup.md §4, with inverse |
+| `skos:example` | 1..3 | 45 each | kept, world-instance sense only |
+
+Plus the two history notes back to 150–250, and `broader`/`narrower`/`related` moved out of the metadata pass into P7 and the export.
+
+**Namespace caveat:** `skos:usageNote`, `skos:usageExample` and `skos:explanation` are not in the SKOS Reference — they are community extensions. The 2026-11-28 decision already settled them under `skos:`, so keep the names for continuity, but declare them as `owl:AnnotationProperty` in the TTL and add an `"extension": true` flag in the JSON so a validator does not treat them as core. Moving them to `hovoc:` would be cleaner and would break the settled record — I would not.
+
+So: does "handle this" mean **apply the category**, **respond to the harm**, or both? Answer that and I will write P8 (a/b/c), D14, and the reference note — with the 11-28 decision cited as the baseline, the 12-08 fold recorded as the breach, and `usageExample` restored as its own row rather than a merged description.
+<!-- copilot-message {"tools":["grep (search)","cd \"ObsidianVault01_AI_Harm_Book\"; Get-Content \"council-of-experts first comprehensive run.md\" -TotalCount 12; echo \"---- timestamps near the fold ----\"; $l = Get-Content \"council-of-experts first comprehensive run.md\"; 1750..1900 | ForEach-Object { if ($l[$_] -match \"Timestamp\") { \"$($_+1): $($l[$_])\" } } | Select-Object -First 6 (execute)","cd \"ObsidianVault01_AI_Harm_Book\"; echo \"=== first comprehensive run ===\"; git log --date=iso --format=\"%h | %ad | %s\" --reverse -- \"council-of-experts first comprehensive run.md\" | Select-Object -First 3; echo \"\"; echo \"=== Setup.md ===\"; git log --date=iso --format=\"%h | %ad | %s\" --reverse -- \"Council of Experts Setup.md\" | Select-Object -First 3; echo \"\"; echo \"=== Decisions_Log row 31 ===\"; Select-String -Path \"00_Admin_and_Decisions\\Decisions_Log.md\" -Pattern \"usageExample\" | ForEach-Object { $_.Line.Substring(0,[Math]::Min(320,$_.Line.Length)) } (execute)"]} -->
 [Timestamp: 2026/12/09 12:49:36]
+
+**user**: not sure about your caveat that several proposed skos: properties are not in skos reference..  does that mean that if i include an external reference to the skos namespace i will not resolve these properties?  or is the namespace served with community extensions included?
+[Timestamp: 2026/12/09 13:03:34]
+
+**ai**: 
+<!-- copilot-message {"tools":["webfetch (fetch)"]} -->
+[Timestamp: 2026/12/09 13:03:34]
