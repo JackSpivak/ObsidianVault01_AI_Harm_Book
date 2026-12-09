@@ -3,11 +3,14 @@
 # Domain: Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts
 # Generated: 2026-12-08 by 04-metadata-populator export step
 # Scope-integrity note: this scheme records harm concepts from an 11-member ancient council;
-# broader/narrower links are kept sparse and asymmetric by design, and unresolved
-# doctrinal conflicts are preserved as hovoc:Dissent resources rather than merged.
+# broader/narrower links are deliberately sparse (27 of 31 concepts sit at the top level),
+# so the hierarchy mirrors no single tradition, and unresolved doctrinal conflicts are
+# preserved as hovoc:Dissent resources rather than merged.
 # Literal language tags are @en; dcterms:contributor names the council figure and pipeline stages.
 # skos:related and skos:closeMatch are symmetrized in this export because SKOS declares both
 # owl:SymmetricProperty; the ledger keeps only the direction each council figure asserted.
+# One asserted skos:related link (CP-08 to CP-09) duplicated a broader/narrower path and is
+# dropped here to satisfy SKOS integrity condition S27; the ledger still records it.
 
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -236,7 +239,7 @@
     skos:scopeNote "Covers harm from clinical action or omission; excludes harm from the natural course of disease untreated."@en ;
     skos:example "A purgative given to a weakened patient causes dangerous dehydration."@en , "A procedure performed without attention to the patient's condition worsens the illness."@en ;
     skos:narrower :CP-09 ;
-    skos:related :CP-09 , :CP-21 ;
+    skos:related :CP-21 ;
     dcterms:source "Hippocrates, Epidemics" , "Hippocrates, On Ancient Medicine" ;
     dcterms:created "2026-12-08"^^xsd:date ;
     dcterms:contributor "Hippocrates" , "02-domain-enumerator" , "03-perspective-iterator" , "04-metadata-populator" ;
@@ -258,7 +261,7 @@
     skos:scopeNote "Focuses on timing; excludes harm from correct treatment given at the right time."@en ;
     skos:example "Surgery performed during acute inflammation causes complications that waiting would have avoided."@en , "A drug is given before the crisis passes, destabilizing recovery."@en ;
     skos:broader :CP-08 ;
-    skos:related :CP-08 , :CP-10 ;
+    skos:related :CP-10 ;
     dcterms:source "Hippocrates, Aphorisms" , "Hippocrates, Precepts" ;
     dcterms:created "2026-12-08"^^xsd:date ;
     dcterms:contributor "Hippocrates" , "02-domain-enumerator" , "04-metadata-populator" ;
