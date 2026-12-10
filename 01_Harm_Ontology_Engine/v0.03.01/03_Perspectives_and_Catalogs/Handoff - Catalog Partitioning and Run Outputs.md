@@ -4,7 +4,7 @@ status: developing
 tags: [handoff, ontology/harm, ontology/vocabulary, ontology/pipeline, naming]
 aliases: [Catalog Partitioning Handoff, Run Output Handoff]
 created: 2026-12-09 4:30 PM
-updated: 2026-12-09 6:15 PM
+updated: 2026-12-09 7:10 PM
 workstream: Harm Ontology / v0.03.01 / pipeline outputs and vocabulary IRIs
 latest_session: "[[2026-12-09 Persona Fidelity and Roster Completeness Session]]"
 parent_handoff: "[[Handoff - Harm Ontology]]"
@@ -20,6 +20,7 @@ previous_handoff: "[[Handoff - Hub and Spoke Tradition Vocabulary]]"
 ## Status
 
 - **Implemented this session (logged):** D14, property definitions live in `ho:` and `hovoc:` holds only individuals; D15, export is a named stage; D17/D18, the persona fidelity gate and the no-compression roster render. [[ho-def.ttl]] exists (4 classes, 34 property declarations, including the new `ho:clashesWith` and `ho:dissentingMember`); `modules/05-exporter.md` exists; `modules/01-council-instantiator.md` is rewritten as a rejection gate; the four `hovoc:` properties are renamed `ho:` in the V4 spec and modules 01/04; `05-exporter` is in `SKILL.md` and the ledger `active_stage` enum.
+- **Deliberation is a separate workstream and was unowned until 2026-12-09:** [[Handoff - Deliberation Stage]]. Personas are now calibrated instruments with nowhere to argue — no `run_seed`, no turn log, no stage between inventory and synthesis. It does not block step 1 below (regeneration is that stage's test input), but without it no run can demonstrate seed-dependent divergence.
 - **The 12-08 roster fails the new gate at roughly 4.7× under budget:** 854 words of persona prose across 11 members, against a 4,015-word floor. Every dimension of every member is short — Core Perspective ranges 14–25 words against 75–140, Communication Style 8–14 against 90–160. The roster must be regenerated, not edited up; padding a compressed persona does not restore the missing content.
 - **Proposed, nothing implemented:** P10–P13 below. No category IRI was minted or changed; no TTL regenerated; the 2026-12-08 `.ttl` remains the historical artifact.
 - **Blocking:** adopt A is the premise of P12 and P13, and no 2026-12-07 row for it is present in [[Decisions_Log]] — verify or restore before treating it as logged. HD30 still bars `usesHarmCategory`, generated `skos:inScheme` and any mapping grade.
@@ -55,7 +56,7 @@ Identity is minted and stable: `<perspective-code>-<NNNN>` (for example `LH-0042
 
 ## Next step
 
-1. **Regenerate the roster at full budget** before anything else is built on it (D17). The 12-08 roster is 4.7× under budget and its rival links are absent; `ho:clashesWith` has no source data yet. This is stage 01 and is independent of the partition axis.
+1. **Regenerate the roster at full budget** before anything else is built on it (D17). The 12-08 roster is 4.7× under budget and its rival links are absent; `ho:clashesWith` has no source data yet. This is stage 01 and is independent of the partition axis. *In parallel, and blocking nothing here:* [[Handoff - Deliberation Stage]] needs D4/D5 settled before its module can be written.
 2. **Answer the axis question:** perspective only, or perspective plus a prototype catalog for cross-tradition runs. P12 and P13 cannot be finalised without it.
 3. **Then choose the local-name form** (P13). It is the most expensive thing to change later, because every citation and every mapping inherits it.
 4. **Then set `run_id` and the three artifacts** (P10, P11) — cheap now, and it stops one more hand-named file.

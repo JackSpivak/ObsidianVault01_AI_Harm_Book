@@ -304,7 +304,7 @@ The property-level diagnosis delivered before P8 is not yet a fix proposal. It c
 
 1. ~~Patch [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md]] with P1 + persona-side P2 (budgets, bans, prohibitions, rival naming, centroid note).~~ **Done 2026-12-09** (D17).
 2. ~~Patch [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md]] stage-01 gate to reject nonconforming personas.~~ **Done 2026-12-09**, plus a core No-Compression Rule.
-3. Add deliberation stage (P3–P5): new module + SKILL.md stage ordering + ledger schema fields (`run_seed`, `move_log`, `dissents` population contract).
+3. Add deliberation stage (P3–P5): new module + SKILL.md stage ordering + ledger schema fields (`run_seed`, `move_log`, `dissents` population contract). **Owned from 2026-12-09 by [[Handoff - Deliberation Stage]]**, which carries the turn contract, the gate table, D4/D5/D7/D8 and two additions this note did not contain (P14 consumption gate, P15 floor passing on `ho:clashesWith`).
 4. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md]] to remove synthesis responsibility (inventory + projections only, or inventory only).
 5. Update [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md]] / new synthesis module for uptake schema and dissent handling.
 6. Restore hierarchy development (P7): placement gate, containment test, genus search, shape audit, editorial upper classes, status-enum repair. Either rebuild `modules/04-taxonomy-merger.md` or fold the rules into the synthesis stage; do this **before** metadata population, so the 15-property pass runs on a settled tree.
