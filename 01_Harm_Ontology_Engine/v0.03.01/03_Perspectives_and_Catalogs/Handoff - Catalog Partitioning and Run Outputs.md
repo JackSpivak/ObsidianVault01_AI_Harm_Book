@@ -4,7 +4,7 @@ status: developing
 tags: [handoff, ontology/harm, ontology/vocabulary, ontology/pipeline, naming]
 aliases: [Catalog Partitioning Handoff, Run Output Handoff]
 created: 2026-12-09 4:30 PM
-updated: 2026-12-09 7:10 PM
+updated: 2026-12-10 12:10 AM
 workstream: Harm Ontology / v0.03.01 / pipeline outputs and vocabulary IRIs
 latest_session: "[[2026-12-09 Persona Fidelity and Roster Completeness Session]]"
 parent_handoff: "[[Handoff - Harm Ontology]]"
@@ -20,6 +20,7 @@ previous_handoff: "[[Handoff - Hub and Spoke Tradition Vocabulary]]"
 ## Status
 
 - **Implemented this session (logged):** D14, property definitions live in `ho:` and `hovoc:` holds only individuals; D15, export is a named stage; D17/D18, the persona fidelity gate and the no-compression roster render. [[ho-def.ttl]] exists (4 classes, 34 property declarations, including the new `ho:clashesWith` and `ho:dissentingMember`); `modules/05-exporter.md` exists; `modules/01-council-instantiator.md` is rewritten as a rejection gate; the four `hovoc:` properties are renamed `ho:` in the V4 spec and modules 01/04; `05-exporter` is in `SKILL.md` and the ledger `active_stage` enum.
+- **Accepted 2026-12-10 (author: "accept recommendations"): the exporter is a script, and stage 04 batches by concept.** A 31-concept export at the spec's own ceilings is ~35–40k output tokens — above any single response and linear in category count — so `05-exporter` becomes a deterministic program reading the ledger, with the module reduced to running it and auditing the report. Metadata population is batched N concepts at a time and appended to the ledger, because prose cannot be scripted; export runs once, whole, after a completeness check. Batching the export is not a separate design question: under A the partition is the batch. Logged 2026-12-10 in [[Decisions_Log]].
 - **Deliberation is a separate workstream and was unowned until 2026-12-09:** [[Handoff - Deliberation Stage]]. Personas are now calibrated instruments with nowhere to argue — no `run_seed`, no turn log, no stage between inventory and synthesis. It does not block step 1 below (regeneration is that stage's test input), but without it no run can demonstrate seed-dependent divergence.
 - **The 12-08 roster fails the new gate at roughly 4.7× under budget:** 854 words of persona prose across 11 members, against a 4,015-word floor. Every dimension of every member is short — Core Perspective ranges 14–25 words against 75–140, Communication Style 8–14 against 90–160. The roster must be regenerated, not edited up; padding a compressed persona does not restore the missing content.
 - **Proposed, nothing implemented:** P10–P13 below. No category IRI was minted or changed; no TTL regenerated; the 2026-12-08 `.ttl` remains the historical artifact.
@@ -71,6 +72,8 @@ Identity is minted and stable: `<perspective-code>-<NNNN>` (for example `LH-0042
 - **Do not put a label in an IRI.** Labels are the field this project has changed most; SKOS exists to keep identity and label apart.
 - **Do not store a coordinate that can be computed.** It is a second copy of the hierarchy and will drift silently.
 - **Do not treat the 12-08 export as a conforming catalog.** It violates A's invariant and its `skos:related`/`closeMatch` sit inside one scheme.
+- **Do not write the TTL by hand in pieces and concatenate.** If a batch boundary falls inside a concept the file parses as two half-concepts and no gate catches it until the reference check. Whole-file output from the script, or nothing.
+- **Do not size the export from the 12-08 files.** 96 KB of ledger and 85.5 KB of TTL are compression artifacts — ~55 words of prose per concept against a spec ceiling of ~457. The first conforming run triples both and meets the cap for the first time.
 - **Do not summarise a persona at any stage.** The render prints the five dimensions complete, as headed blocks, with bullet breaks intact. Table cells, excerpts and "highlights" are data loss with better formatting.
 - **Do not pad a short legacy persona to pass the budget.** The 854-word 12-08 roster is regenerated at stage 01, not expanded in place; length without the missing lineage, prohibition and rival naming is the same centroid in a longer sentence.
 - **Every IRI under a perspective path is A-dependent.** If free sharing is ever allowed again, those IRIs state something false; `closeMatch` is the escape hatch that keeps them true.
