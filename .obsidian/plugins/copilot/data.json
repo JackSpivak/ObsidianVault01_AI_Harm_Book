@@ -445,15 +445,6 @@
     {
       "providerId": "f43ab59c-66b7-4d4d-8dfe-1cec701c3abd",
       "info": {
-        "id": "opencode/tinsel-alpha-free",
-        "displayName": "opencode/Tinsel Alpha Free"
-      },
-      "configuredModelId": "49826e1a-1055-4692-8a2f-893031303b6a",
-      "configuredAt": 1796443487483
-    },
-    {
-      "providerId": "f43ab59c-66b7-4d4d-8dfe-1cec701c3abd",
-      "info": {
         "id": "opencode/muse-ember-1.1-free",
         "displayName": "opencode/Muse Ember 1.1 Free"
       },
