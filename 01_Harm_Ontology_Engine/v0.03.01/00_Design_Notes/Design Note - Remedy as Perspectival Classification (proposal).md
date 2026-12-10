@@ -83,7 +83,7 @@ Added 2026-12-10. A `RemedialObligation` may name a set of potential **`Remedial
 |---|---|---|---|
 | What counts as repair | `PerspectivalRemedyCategory` (`skos:Concept`) | — | "compensation", "restoration" |
 | The recipe | `RemedialIntervention` | `dul:Plan` (a `Description` of an action/process) | "a cash transfer of X to the affected party" |
-| The doing | `RemedialAction` | `dul:Action` | the transfer is executed |
+| The doing | `RemedialAction` | `dul:Action`, a neutral `Factor` in the chain (§2c) | the transfer is executed |
 | The end effect | `dul:Quality` or `Situation` of the affected entity | — | the party is made whole, wholly or partly |
 
 The recipe is neither the action nor the effect: it describes an action whose intended end state is a change in a `dul:Entity`. `dul:Plan` is the DUL class for exactly this, and is preferable to `dul:Method` (used as a range in the S42 property table) pending a check against the DUL OWL file.
@@ -96,6 +96,40 @@ Two consequences:
 **Structural fork, not yet decided:** interventions may be the most cross-perspective-shareable object in the model. A public apology or a code rollback exists across traditions even where the category differs. Categories were given one home per perspective because they are not shareable; interventions may be the opposite — the natural members of the `hov:` hub layer, shared by `skos:closeMatch` with perspective framing kept on the category. Whether interventions get per-perspective catalogs or a shared hub vocabulary is recorded as S51.
 
 `RemedyType` sits on the **category** rung (damages, injunction, restitution are kinds of remedy, not recipes), which clarifies S46 and confirms that the intervention layer must not be conflated with the enumeration.
+
+Recorded as **S50** (rungs, composition, ex-ante assessment, DUL check) and **S51** (the catalogs-versus-hub fork). S50 is blocked by S43; S51 by S50.
+
+## 2c. The doing is a neutral factor, not an effect
+
+Third clarification, same session, from the author: **a `RemedialAction` is not an effect.** The earlier phrasing ("end effects might be `RemedialAction`s") was loose and is withdrawn. A remedial action sits on the **factor** side of a causal chain in exactly the same way as the actions that produce an assessed harm; the end state it brings about sits on the **effect** side ([[HO-I.a Factor and CausalRole]], [[HO-I.b Effect and Cascades]]).
+
+| Question | Answer |
+|---|---|
+| Is a remedial action a different kind of thing from any other action? | No. Same chain machinery: a neutral `Factor` bearing a `CausalRole` (Trigger, Enabler, Amplifier, Conduit …) and contributing to an `Effect`. Cause and effect are positions, not kinds — "an effect is simply a factor seen from the receiving end" ([[HO-I.b Effect and Cascades]]). |
+| What distinguishes it from any other action? | Intent, where agents and agency are involved: it was intended to repair something. Nothing structural. |
+| How is intent represented? | Not as a property of the action's kind. `intentWeighting` is a lens property ([[v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01]]), and the intent spectrum (accident → negligence → recklessness → foreseeable misuse → malice) is a factor-level record ([[design-note-harm-ontology-v0.03.01-structured-inquiry-synthesis]] §2.04). "Remedial" is therefore an attributed intent and/or a role in a plan, not a class distinction. |
+
+### Valence stays in the assessment — including for remedies
+
+Factor, CausalRole and Effect carry no harmful/beneficial flag; `HarmfulEffect` is optional and **inferred only from assessments** ([[HO-premise No Intrinsic Harmfulness]], [[HO-I.b Effect and Cascades]]). Verdicts are Harmful / Beneficial / Mixed / Neutral / Contested, always indexed to standard, bearer and horizon ([[HO-II.a Assessment and Evaluative Standard]]).
+
+Applied to a remedial action, that gives three distinct things the model must be able to say:
+
+| Claim | How it is expressed | Example |
+|---|---|---|
+| The doing has an assessed harmful effect | one `Effect`, one Harmful verdict | a punitive damages award bankrupts the defendant |
+| The doing has both kinds of effect | one `Effect` with a `Mixed` verdict, or two `Effect`s with different verdicts | a takedown removes defamatory content and destroys the public record |
+| The doing benefits one bearer and harms another | two assessments, different `forAffectedEntity` | compensation helps the claimant, costs the shareholders; a lockdown protects residents, traps victims of domestic abuse |
+
+The third row is not the same as `Mixed` and should not be flattened into it: `Mixed` is one bearer's net verdict, whereas benefit-for-A/harm-for-B is two claims about two bearers. Net assessment must stay scoped by effect, bearer and horizon — the Sai Weng trap ([[HO-II.b Assessment Horizon - the Sai Weng Trap]]) applies to remedies exactly as it does to harms.
+
+### Consequences
+
+1. **`RemedialAction` may not need to be a class at all.** If the doing is an ordinary `Action` and the difference is attributed intent plus position in a plan, then "remedial action" is a `CausalRole` or a property of the action, not a subclass. Deferred (open question 10).
+2. **The remedy-harm recursion (S47) may need no new relation.** Under the general chain machinery a remedial action already enters a later `HarmAssessment` as an ordinary neutral `Factor` whose effects are assessed. What is special is the *query* — "which harm assessments took this remedy's performances as factors?" — not the schema.
+3. **Symmetry gap found:** the model has an inferred `HarmfulEffect` but **no `BeneficialEffect`**. A beneficial assessment currently produces an `Effect` with a Beneficial verdict, not a class. Where a remedy's benefit must be classified instead of merely assessed, that gap matters.
+
+Recorded as **S52**; refines S50 and S47.
 
 ## 3. The framing edge must not be overloaded
 
@@ -155,6 +189,9 @@ This also supplies the cross-link the ontology currently lacks: `RemedialObligat
 6. **Where the duty-bearer attaches:** `RemedialObligation` (case) or `RemedyCategory` (type-level "who is normally liable")? The harm side keeps bearer on the determination, not the category; consistency suggests the same.
 7. **Recursion:** can a `RemedialDetermination` be the object of a later `HarmAssessment` directly, or only the performance/breach of its generated `RemedialObligation`? The obligation is a norm and cannot be the neutral act itself (§2a).
 8. **Naming tension carried forward:** `remedialJurisdiction` is flagged in S42 as two relations in one name (standard jurisdiction vs enforcement authority). It belongs to the lens or the obligation, not the remedy category.
+9. **Where interventions attach:** does the obligation name its candidate `RemedialIntervention`s (case-level, "do this for this party"), or does the remedy category name its typical interventions (type-level)? Recommendation: names assigned at the category rung, selection recorded on the obligation — the same type/case split as the bearer question above. Recorded as S50.
+10. **Is `RemedialAction` a class at all?** The doing is already `dul:Action`; if the only difference is attributed intent plus position in a plan, it is a `CausalRole` or a property, not a subclass (§2c). Deferred.
+11. **`BeneficialEffect` symmetry:** the model infers `HarmfulEffect` from a Harmful assessment but has no corresponding class for a Beneficial one. Mint the symmetric class, or keep benefit as a verdict on a neutral `Effect`? Currently "assessed beneficial effect" is not expressible as a class (§2c).
 
 ## 8. Evidence / sources
 
@@ -165,3 +202,9 @@ This also supplies the cross-link the ontology currently lacks: `RemedialObligat
 - [[The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills]] — five slots, candidate sixth
 - [[v-0.01 LegalCouncil Review of - PerspectiveStructure 0.01]] — `remedy` → `RemedyType`
 - [[Model Structure Test Note - Competency Questions and Coverage]] — CQ17, `RemedyDetermination`
+- [[HO-I.a Factor and CausalRole]] — Factor/CausalRole, role types, neutrality
+- [[HO-I.b Effect and Cascades]] — Effect as neutral, `HarmfulEffect` inferred, cause/effect as positions
+- [[HO-premise No Intrinsic Harmfulness]] — valence only in an assessment
+- [[HO-II.a Assessment and Evaluative Standard]] — verdict vocabulary: Harmful / Beneficial / Mixed / Neutral / Contested
+- [[HO-II.b Assessment Horizon - the Sai Weng Trap]] — horizon must stay in the claim key
+- [[v-0.01 CognitiveCouncil Review of - PerspectiveStructure 0.01]] — `intentWeighting` as a lens property

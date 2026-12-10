@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":132343,"contextWindow":200000,"updatedAt":1796927593013}'
+usage: '{"usedTokens":59957,"contextWindow":200000,"updatedAt":1796928579714}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -566,6 +566,84 @@ That is a genuine fork and it should not be decided by accident: per-perspective
 
 ## Naming consequence
 
-Three rungs above `RemedyType` makes S46 clearer rather than worse. `RemedyType` sits on the **category** rung (damages, injunction, restitution are kinds of remedy, not recipes), which strengthens Option M eventually — but it also means the intervention layer is entirely new and must not be conflated with the enumeration. Recording both.
-<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
+Three rungs above `RemedyType` makes S46 clearer rather than worse. `RemedyType` sits on the **category** rung (damages, injunction, restitution are kinds of remedy, not recipes), which strengthens Option M eventually — but it also means the intervention layer is entirely new and must not be conflated with the enumeration. Recording both.Recorded and tabled — the remedy thread is now closed off in the ledger.
+
+## Ledger
+
+Ordering in that block was wrong (S49 sat before S48); fixed, so the run now reads S43 → S51 in sequence.
+
+| ID | Item | Type | Status | Blocked by |
+|---|---|---|---|---|
+| S50 | `RemedialIntervention` is a `dul:Plan` — a recipe, not an action and not an end effect; four rungs kept apart; recipes compose; ex-ante assessment is `AssessedImaginedHarm` (S38) | Proposal | Draft | S43 |
+| S51 | Interventions: per-perspective `<Perspective>InterventionCatalog`, or a shared `hov:` hub linked laterally by `skos:closeMatch` | Decision | Open | S50 |
+
+S50's "why" records the one thing your framing changed elsewhere: it puts `RemedyType` unambiguously on the **category** rung (damages, injunction, restitution are kinds of remedy, not recipes), which narrows S46 without resolving it.
+
+## Design note
+
+[[Design Note - Remedy as Perspectival Classification (proposal)]] — §2b now ends with the S50/S51 pointer, and §7 gained two questions:
+
+- **9. Where interventions attach** — obligation (case) or remedy category (type)? Recommended as the same type/case split as the bearer question: names assigned at the category rung, selection recorded on the obligation.
+- **10. Is `RemedialAction` a new class at all?** The doing is already `dul:Action`; a subclass only earns its keep if something distinguishes a remedial action from any other action except its position in the plan. Deferred.
+
+## Index
+
+[[_Harm Ontology v0.03.01 Bookmark Index]] entry now reads "S43–S51", and mentions both the `Norm`/carrier correction and the recipe rung.
+
+## Two checks carried forward, not assumed
+
+Both DUL alignments are drafted from memory and flagged against S41: `dul:InformationObject` vs `dul:Description` for the determination, and `dul:Plan` vs `dul:Method` for the recipe. Neither should be minted until the OWL file is read.
+
+## One question before I table it
+
+The 2026-12-10 **harm framing** decisions and **P9** resolution are still chat-only drafts — nothing was written to `Decisions_Log`, and `ho-def.ttl` plus the draft model are untouched. Do you want those logged as settled rows now (they are decisions, not proposals), or should they stay open alongside the remedy rows until the framing vocabulary is actually minted?
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md"]} -->
 [Timestamp: 2026/12/10 11:38:47]
+
+**user**: your clarification above was appropriate and worth recording perhaps in the design note - remedy as perspectival classificaion proposal
+a RemedialAction is absolutely not an effect as i spoke too loosely. it is actually part of a causative chain just like actions that produce an effect that is assessed as harm.
+the only difference is the intent (if agents and agency is involved)
+also, the point you made earlier is worth recording in this same proposal - that RemedialAction just like any other Action could have assessed HarmfulEffect or a mix of assessed BeneficialEffect and HarmfulEffect
+[Timestamp: 2026/12/10 11:46:41]
+
+**ai**: Recorded — and the loose phrasing is withdrawn rather than quietly dropped.
+
+## New §2c in [[Design Note - Remedy as Perspectival Classification (proposal)]]
+
+**"The doing is a neutral factor, not an effect."** Three questions answered:
+
+| Question | Answer |
+|---|---|
+| Is a remedial action a different kind of thing? | No — same chain machinery: a neutral `Factor` bearing a `CausalRole`, contributing to an `Effect`. Cause and effect are positions, not kinds. |
+| What distinguishes it? | Intent, where agents and agency are involved. Nothing structural. |
+| How is intent held? | Not on the action's kind: `intentWeighting` is a lens property; the intent spectrum (accident → negligence → recklessness → foreseeable misuse → malice) is factor-level. "Remedial" is an attributed intent and/or a role in a plan. |
+
+I also corrected §2b's rung table so the "doing" row reads *a neutral `Factor` in the chain*.
+
+## Valence, with one distinction added
+
+Three claims the model must keep apart:
+
+| Claim | Expression | Example |
+|---|---|---|
+| Assessed harmful effect | one `Effect`, Harmful verdict | punitive damages bankrupt the defendant |
+| Both kinds at once | one `Effect` with `Mixed`, or two `Effect`s | a takedown removes defamation and destroys the public record |
+| Benefits A, harms B | two assessments, different `forAffectedEntity` | compensation helps the claimant, costs the shareholders |
+
+The third is **not** `Mixed` — `Mixed` is one bearer's net verdict, while benefit-for-A/harm-for-B is two claims about two bearers. Horizon stays in the key either way (Sai Weng trap).
+
+## Three consequences worth your attention
+
+1. **The remedy-harm recursion may need no new relation.** Since the doing is an ordinary neutral `Factor`, it already enters a later `HarmAssessment` through the general chain machinery. Only the *query* is special — "which harm assessments took this remedy's performances as factors?" That is a smaller claim than S47 originally implied.
+2. **`RemedialAction` may not deserve to be a class.** If intent plus position in a plan is all that distinguishes it, it is a `CausalRole` or a property on `Action`. Open question 10, now sharper.
+3. **Symmetry gap:** the model infers `HarmfulEffect` from a Harmful assessment but has **no `BeneficialEffect`**. Benefit is currently only a verdict on a neutral `Effect`, so "assessed BeneficialEffect" isn't expressible as a class. Open question 11.
+
+## Files changed
+
+- **Design note** — §2c (new), §2b table row, open questions 10–11, §8 sources expanded with [[HO-I.a Factor and CausalRole]], [[HO-I.b Effect and Cascades]], [[HO-premise No Intrinsic Harmfulness]], [[HO-II.a Assessment and Evaluative Standard]], [[HO-II.b Assessment Horizon - the Sai Weng Trap]].
+- **Ledger** — new **S52**, which withdraws the effect reading, records the intent/neutrality position, notes the recursion may need no new schema, and carries the two open items. Refines S50 and S47; nothing new is blocked.
+- **Index** — blurb now S43–S52.
+
+Still unanswered from last time: whether the 2026-12-10 harm-framing and P9 decisions should be logged into [[Decisions_Log]] now, or stay open with the remedy rows until the framing vocabulary is minted.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","grep (search): 01_Harm_Ontology_Engine/v0.03.01","read (read): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/HO-I.b Effect and Cascades.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/HO-I.a Factor and CausalRole.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
+[Timestamp: 2026/12/10 11:46:41]
