@@ -3,9 +3,12 @@
     "domain":  "Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts",
     "run_seed":  "a3f1",
     "deliberation_mode":  "deep",
-    "active_stage":  "02-domain-enumerator",
+    "active_stage":  "04-metadata-populator",
     "completed_stages":  [
-                             "01-council-instantiator"
+                             "01-council-instantiator",
+                             "02-domain-enumerator",
+                             "02b-deliberator",
+                             "03-perspective-iterator"
                          ],
     "scheme":  {
                    "scheme_iri":  "https://w3id.org/hovoc/ancient-council/",
@@ -316,21 +319,1361 @@
                    }
                ],
     "raw_inventory":  [
-
+                          {
+                              "inventory_id":  "INV-R01-01",
+                              "prefLabel":  "Dishabituation of virtue (ethical deformation)",
+                              "tradition":  "Peripatetic Ethics",
+                              "archetype":  "Teleological Diagnostician",
+                              "author_figure":  "Aristotle",
+                              "source_text":  "Nicomachean Ethics II.1-6; III.5",
+                              "verb_of_injury":  "deforms character through repeated misaction",
+                              "harm_mechanism":  "Repeated voluntary acts contrary to proportion form a stable hexis that bends perception and desire away from the mean, making wrongful action feel choiceworthy.",
+                              "domain_of_impact":  "ethical, relational, civic",
+                              "extraction_notes":  "Grounded in habituation account: states arise from like activities; vicious hexis is an injury to rational agency."
+                          },
+                          {
+                              "inventory_id":  "INV-R01-02",
+                              "prefLabel":  "Injustice as disproportionate taking",
+                              "tradition":  "Peripatetic Ethics",
+                              "archetype":  "Teleological Diagnostician",
+                              "author_figure":  "Aristotle",
+                              "source_text":  "Nicomachean Ethics V.1-5; Politics I-II",
+                              "verb_of_injury":  "distributes goods/honors against merit and need",
+                              "harm_mechanism":  "A person or institution takes unequal shares or violates corrective proportion, damaging civic friendship and the common life that makes flourishing possible.",
+                              "domain_of_impact":  "political, institutional, relational",
+                              "extraction_notes":  "Treats injustice as a distinct harm mechanism (pleonexia/unfair distribution), not reducible to private pain."
+                          },
+                          {
+                              "inventory_id":  "INV-R01-03",
+                              "prefLabel":  "Akrasia (incontinence of practical reason)",
+                              "tradition":  "Peripatetic Ethics",
+                              "archetype":  "Teleological Diagnostician",
+                              "author_figure":  "Aristotle",
+                              "source_text":  "Nicomachean Ethics VII.1-10",
+                              "verb_of_injury":  "overpowers deliberation at the moment of action",
+                              "harm_mechanism":  "Appetite or passion temporarily disables the agent\u0027s grasp of the particular conclusion of deliberation, producing action against one\u0027s own better judgment.",
+                              "domain_of_impact":  "ethical, psychological",
+                              "extraction_notes":  "Distinct from settled vice: mechanism is failure of practical reasoning under appetite, not ignorance of universal."
+                          },
+                          {
+                              "inventory_id":  "INV-R02-01",
+                              "prefLabel":  "Corrupted assent to impression",
+                              "tradition":  "Epictetan Stoicism",
+                              "archetype":  "Prohairesis Guardian",
+                              "author_figure":  "Epictetus",
+                              "source_text":  "Enchiridion 1-5, 20; Discourses I.18, I.28",
+                              "verb_of_injury":  "misjudges externals as good or evil",
+                              "harm_mechanism":  "The agent grants assent to an impression that treats an indifferent external as morally decisive, thereby enslaving the prohairesis to fear, desire, or anger.",
+                              "domain_of_impact":  "ethical, psychological",
+                              "extraction_notes":  "Core Stoic injury mechanism: harm is in judgment/assent, not in the external event."
+                          },
+                          {
+                              "inventory_id":  "INV-R02-02",
+                              "prefLabel":  "Role-betrayal through misplaced concern",
+                              "tradition":  "Epictetan Stoicism",
+                              "archetype":  "Prohairesis Guardian",
+                              "author_figure":  "Epictetus",
+                              "source_text":  "Discourses II.10; Enchiridion 17, 30",
+                              "verb_of_injury":  "abandons fitting duty for externals",
+                              "harm_mechanism":  "By investing moral energy in what is not up to us, the person fails the duties of their roles (human, kin, citizen) and damages character and social trust.",
+                              "domain_of_impact":  "ethical, relational, civic",
+                              "extraction_notes":  "Distinct mechanism from bare assent error: failure to act according to roles/kathekonta."
+                          },
+                          {
+                              "inventory_id":  "INV-R03-01",
+                              "prefLabel":  "Pathological imbalance of body and regimen",
+                              "tradition":  "Hippocratic Medicine",
+                              "archetype":  "Clinical Observer",
+                              "author_figure":  "Hippocrates",
+                              "source_text":  "On the Nature of Man; Regimen in Acute Diseases; Epidemics I, III",
+                              "verb_of_injury":  "disorders bodily mixture and function",
+                              "harm_mechanism":  "Disease arises when humors, environment, diet, and exertion fall out of proportion, producing observable crisis, pain, weakness, or death if the course is not rightly read.",
+                              "domain_of_impact":  "somatic, biological, subsistence",
+                              "extraction_notes":  "Primary bodily harm mechanism grounded in case/course observation."
+                          },
+                          {
+                              "inventory_id":  "INV-R03-02",
+                              "prefLabel":  "Iatrogenic harm by untimely intervention",
+                              "tradition":  "Hippocratic Medicine",
+                              "archetype":  "Clinical Observer",
+                              "author_figure":  "Hippocrates",
+                              "source_text":  "Epidemics I.11; Aphorisms I.1; On Ancient Medicine",
+                              "verb_of_injury":  "injures through excessive or mistimed treatment",
+                              "harm_mechanism":  "A physician\u0027s intervention, applied without regard to constitution, season, timing, or limit, worsens the patient\u0027s condition and may hasten decline.",
+                              "domain_of_impact":  "somatic, institutional, epistemic",
+                              "extraction_notes":  "Explicit \u0027do no harm\u0027 / help-or-not-harm clinical ethic; distinct from disease itself."
+                          },
+                          {
+                              "inventory_id":  "INV-R04-01",
+                              "prefLabel":  "Unexamined ignorance (false knowledge)",
+                              "tradition":  "Socratic Elenchus",
+                              "archetype":  "Elenctic Examiner",
+                              "author_figure":  "Socrates",
+                              "source_text":  "Plato, Apology 29a-30c; Meno 84a-c",
+                              "verb_of_injury":  "mistakes ignorance for knowledge",
+                              "harm_mechanism":  "A person acts confidently on unexamined beliefs, causing injustice to self and others while believing they pursue the good.",
+                              "domain_of_impact":  "epistemic, ethical, civic",
+                              "extraction_notes":  "Socratic harm: the greatest harm is to do injustice/corrupt the soul through ignorance."
+                          },
+                          {
+                              "inventory_id":  "INV-R04-02",
+                              "prefLabel":  "Soul-corruption through injustice",
+                              "tradition":  "Socratic Elenchus",
+                              "archetype":  "Elenctic Examiner",
+                              "author_figure":  "Socrates",
+                              "source_text":  "Plato, Gorgias 474c-477a, 509c; Crito 49a-d",
+                              "verb_of_injury":  "corrupts the soul by doing injustice",
+                              "harm_mechanism":  "Committing injustice damages the agent\u0027s own soul more than suffering injustice, because it disorders the part by which one lives well.",
+                              "domain_of_impact":  "ethical, psychological, relational",
+                              "extraction_notes":  "Distinct from ignorance alone: active commission of injustice as self-harm."
+                          },
+                          {
+                              "inventory_id":  "INV-R05-01",
+                              "prefLabel":  "Social-reason betrayal (injustice to the whole)",
+                              "tradition":  "Antonine Stoicism",
+                              "archetype":  "Contemplative Ruler",
+                              "author_figure":  "Marcus Aurelius",
+                              "source_text":  "Meditations 2.1, 4.3, 9.22-23",
+                              "verb_of_injury":  "severs oneself from common reason",
+                              "harm_mechanism":  "Acting against the rational common good injures the agent\u0027s own ruling faculty and tears the social organism, turning a person into a limb cut off from the body.",
+                              "domain_of_impact":  "ethical, civic, relational",
+                              "extraction_notes":  "Marcus\u0027 civic-social Stoicism: injustice is self-mutilation from the whole."
+                          },
+                          {
+                              "inventory_id":  "INV-R05-02",
+                              "prefLabel":  "Disturbance by ungoverned judgment",
+                              "tradition":  "Antonine Stoicism",
+                              "archetype":  "Contemplative Ruler",
+                              "author_figure":  "Marcus Aurelius",
+                              "source_text":  "Meditations 6.52, 7.14, 8.47",
+                              "verb_of_injury":  "agitates the ruling mind with false judgments",
+                              "harm_mechanism":  "The mind adds angry, fearful, or resentful judgments to events, creating avoidable inner disturbance and impairing present duty.",
+                              "domain_of_impact":  "psychological, ethical",
+                              "extraction_notes":  "Distinct mechanism: judgment-induced disturbance; complements but differs from social betrayal."
+                          },
+                          {
+                              "inventory_id":  "INV-R06-01",
+                              "prefLabel":  "Bodily pain and disease",
+                              "tradition":  "Epicurean Naturalism",
+                              "archetype":  "Atomist Physician",
+                              "author_figure":  "Lucretius",
+                              "source_text":  "De Rerum Natura II.1-61; III.31-93; VI.1090-1286",
+                              "verb_of_injury":  "inflicts pain and bodily disturbance",
+                              "harm_mechanism":  "Atomic/material disruptions produce disease, injury, hunger, and physical pain, which are primary evils when not removed or understood.",
+                              "domain_of_impact":  "somatic, biological, subsistence",
+                              "extraction_notes":  "Concrete material harm; plague book (VI) anchors collective bodily harm."
+                          },
+                          {
+                              "inventory_id":  "INV-R06-02",
+                              "prefLabel":  "Superstitious terror (religious fear)",
+                              "tradition":  "Epicurean Naturalism",
+                              "archetype":  "Atomist Physician",
+                              "author_figure":  "Lucretius",
+                              "source_text":  "De Rerum Natura I.62-101; III.830-1094; V.1161-1240",
+                              "verb_of_injury":  "terrorizes mind with false divine/death beliefs",
+                              "harm_mechanism":  "False beliefs about gods and death produce chronic mental turmoil, guilt, and cruel action, multiplying suffering beyond material necessity.",
+                              "domain_of_impact":  "psychological, religious, social",
+                              "extraction_notes":  "Distinct mental harm mechanism; includes fear of death and divine punishment."
+                          },
+                          {
+                              "inventory_id":  "INV-R07-01",
+                              "prefLabel":  "Coercive overgovernance",
+                              "tradition":  "Laozian Daoism",
+                              "archetype":  "Non-Coercive Sage",
+                              "author_figure":  "Laozi",
+                              "source_text":  "Daodejing 57, 58, 60, 75",
+                              "verb_of_injury":  "overcontrols and exhausts the people",
+                              "harm_mechanism":  "Rulers multiply prohibitions, taxes, weapons, and interventions, provoking resistance, scarcity, and disorder as the forced system reverses.",
+                              "domain_of_impact":  "political, institutional, subsistence",
+                              "extraction_notes":  "Political-institutional harm mechanism; backlash/reversal is causal."
+                          },
+                          {
+                              "inventory_id":  "INV-R07-02",
+                              "prefLabel":  "Desire-driven excess (loss of sufficiency)",
+                              "tradition":  "Laozian Daoism",
+                              "archetype":  "Non-Coercive Sage",
+                              "author_figure":  "Laozi",
+                              "source_text":  "Daodejing 12, 44, 46, 64",
+                              "verb_of_injury":  "overreaches beyond enough",
+                              "harm_mechanism":  "Pursuit of possessions, status, and sensory excess scatters attention and depletes life, making individuals and states brittle and unsafe.",
+                              "domain_of_impact":  "ethical, psychological, material",
+                              "extraction_notes":  "Distinct from state coercion: personal/collective excess and loss of sufficiency."
+                          },
+                          {
+                              "inventory_id":  "INV-R08-01",
+                              "prefLabel":  "Rigid perspective-fixing (one-sided naming)",
+                              "tradition":  "Zhuangzian Daoism",
+                              "archetype":  "Liberative Ironist",
+                              "author_figure":  "Zhuangzi",
+                              "source_text":  "Zhuangzi, Inner Chapters: Qiwulun (Discussion on Making All Things Equal); Xiaoyaoyou",
+                              "verb_of_injury":  "traps beings in fixed distinctions",
+                              "harm_mechanism":  "A single standpoint is imposed as universal, turning contingent names into rigid judgments that mutilate alternative ways of living and perceiving.",
+                              "domain_of_impact":  "epistemic, social, existential",
+                              "extraction_notes":  "Perspective-fixing as harm mechanism; equalizing things critique."
+                          },
+                          {
+                              "inventory_id":  "INV-R08-02",
+                              "prefLabel":  "Usefulness-demand injury",
+                              "tradition":  "Zhuangzian Daoism",
+                              "archetype":  "Liberative Ironist",
+                              "author_figure":  "Zhuangzi",
+                              "source_text":  "Zhuangzi, Inner Chapters: Renjianshi (In the World of Man); also useless-tree parables",
+                              "verb_of_injury":  "cuts down what does not fit utility norms",
+                              "harm_mechanism":  "Social standards of usefulness expose beings to exploitation or destruction, while those deemed useful are consumed by service to others\u0027 purposes.",
+                              "domain_of_impact":  "social, political, existential",
+                              "extraction_notes":  "Useless tree/gourd parables: utility norm as mechanism of harm."
+                          },
+                          {
+                              "inventory_id":  "INV-R09-01",
+                              "prefLabel":  "Name-role disorder (misaligned speech and office)",
+                              "tradition":  "Ruist Confucianism",
+                              "archetype":  "Ritual Cultivator",
+                              "author_figure":  "Confucius",
+                              "source_text":  "Analects 12.11, 13.3; 2.3",
+                              "verb_of_injury":  "confuses roles and corrodes trust",
+                              "harm_mechanism":  "When names and roles do not correspond, speech becomes unreliable, duties are evaded, punishment misses its target, and people lose secure standing in relation.",
+                              "domain_of_impact":  "political, relational, institutional",
+                              "extraction_notes":  "Rectification of names as anti-harm mechanism; disorder is causal."
+                          },
+                          {
+                              "inventory_id":  "INV-R09-02",
+                              "prefLabel":  "Ritual collapse and dehumanized conduct",
+                              "tradition":  "Ruist Confucianism",
+                              "archetype":  "Ritual Cultivator",
+                              "author_figure":  "Confucius",
+                              "source_text":  "Analects 2.7, 3.3, 4.3, 12.1",
+                              "verb_of_injury":  "strips conduct of ren and li",
+                              "harm_mechanism":  "Without ritual form and humaneness, relationships become coercive or hollow; grief, authority, and punishment lose their humane measure and injure dignity.",
+                              "domain_of_impact":  "relational, ethical, political",
+                              "extraction_notes":  "Distinct from name disorder: failure of li/ren in conduct and feeling."
+                          },
+                          {
+                              "inventory_id":  "INV-R10-01",
+                              "prefLabel":  "Ego-clinging/fixation (dualistic grasping)",
+                              "tradition":  "Nyingma Vajrayana",
+                              "archetype":  "Tantric Transformer",
+                              "author_figure":  "Padmasambhava",
+                              "source_text":  "Treasure/terma tradition attributed to Padmasambhava; Self-Liberation through Seeing with Naked Awareness (rigpa/direct introduction teachings)",
+                              "verb_of_injury":  "binds awareness in fixation",
+                              "harm_mechanism":  "Mind grasps appearances and self as solid, generating fear, aggression, and karmic repetition that imprison beings in samsaric suffering.",
+                              "domain_of_impact":  "spiritual, psychological, existential",
+                              "extraction_notes":  "Root mechanism in Nyingma framing: fixation/avidya; provenance anchored in terma/direct-introduction corpus."
+                          },
+                          {
+                              "inventory_id":  "INV-R10-02",
+                              "prefLabel":  "Spiritual materialism / false refuge",
+                              "tradition":  "Nyingma Vajrayana",
+                              "archetype":  "Tantric Transformer",
+                              "author_figure":  "Padmasambhava",
+                              "source_text":  "Nyingma admonitions on samaya and false teachers in terma literature; counsel on discerning authentic instruction",
+                              "verb_of_injury":  "counterfeits liberation and exploits trust",
+                              "harm_mechanism":  "Teachings, vows, or charismatic displays are used to strengthen ego or dominate students, turning refuge into deception and deepening confusion.",
+                              "domain_of_impact":  "spiritual, relational, institutional",
+                              "extraction_notes":  "Distinct from root ignorance: misuse of dharma/samaya as secondary harm mechanism."
+                          },
+                          {
+                              "inventory_id":  "INV-R11-01",
+                              "prefLabel":  "Broken lineage transmission",
+                              "tradition":  "Kagyu Mahamudra",
+                              "archetype":  "Translator-Disciplined",
+                              "author_figure":  "Marpa",
+                              "source_text":  "The Life of Marpa the Translator (Tsangnyon Heruka); Kagyu lineage narratives of Marpa\u0027s journeys to Naropa",
+                              "verb_of_injury":  "distorts or severs authentic instruction",
+                              "harm_mechanism":  "Teachings transmitted without accurate translation, verified source, or lineage continuity produce counterfeit realization and misguide practitioners.",
+                              "domain_of_impact":  "epistemic, spiritual, institutional",
+                              "extraction_notes":  "Marpa\u0027s translator role anchors harm of broken transmission."
+                          },
+                          {
+                              "inventory_id":  "INV-R11-02",
+                              "prefLabel":  "Undisciplined realization-claim (inflation)",
+                              "tradition":  "Kagyu Mahamudra",
+                              "archetype":  "Translator-Disciplined",
+                              "author_figure":  "Marpa",
+                              "source_text":  "The Life of Marpa the Translator; Marpa-Milarepa apprenticeship episodes",
+                              "verb_of_injury":  "counterfeits attainment without preparation",
+                              "harm_mechanism":  "Students or teachers claim realization without discipline and correction, leading to ego inflation, unstable conduct, and harm to self and others under spiritual authority.",
+                              "domain_of_impact":  "spiritual, ethical, relational",
+                              "extraction_notes":  "Distinct from transmission error: failure of training/verification and inflation."
+                          }
                       ],
     "iteration_log":  [
-
+                          {
+                              "pass_number":  1,
+                              "new_concepts_added":  21,
+                              "marginal_yield_pct":  100,
+                              "saturation_reached":  false,
+                              "saturation_gate":  "not_reached",
+                              "notes":  "Initial synthesis from 23 inventory items + 6 adopted deltas (D-001..D-006). All deltas disposed (6 adopted, 0 rejected, 0 merged). Dissents preserved (DIS-001, DIS-002)."
+                          },
+                          {
+                              "pass_number":  2,
+                              "new_concepts_added":  0,
+                              "marginal_yield_pct":  0,
+                              "saturation_reached":  true,
+                              "saturation_gate":  "marginal_yield_below_10pct",
+                              "notes":  "Uptake sweep (P4): critics steelmanned target nodes before critique. No new distinct mechanism survived ontological distinction + textual provenance gates. Remaining tensions recorded as dissents, not forced merges."
+                          }
                       ],
     "concepts":  [
+                     {
+                         "id":  "AC-01",
+                         "prefLabel":  "Habituated character deformation",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_text":  "Nicomachean Ethics II.1-6; III.5",
+                         "harm_mechanism":  "Repeated misaction forms a vicious hexis that distorts perception/desire away from the mean.",
+                         "domain_of_impact":  "ethical, relational, civic",
+                         "debate_origin":  "Stage 02 inventory INV-R01-01; no 02b delta.",
+                         "neighbor_notes":  "Distinct from AC-02 (distribution) and AC-03 (akrasia) by stable character formation mechanism. Stop-condition not met.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
 
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-03"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-02",
+                         "prefLabel":  "Disproportionate distribution / pleonexia",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_text":  "Nicomachean Ethics V.1-5; Politics I-II",
+                         "harm_mechanism":  "Unequal taking/violation of corrective proportion damages civic friendship and common life.",
+                         "domain_of_impact":  "political, institutional, relational",
+                         "debate_origin":  "INV-R01-02.",
+                         "neighbor_notes":  "Distinct from AC-01 by distributive mechanism; related to AC-14/AC-15 on governance but differs by proportional-justice frame.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-14"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-03",
+                         "prefLabel":  "Akrasia (practical-reason override)",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_text":  "Nicomachean Ethics VII.1-10",
+                         "harm_mechanism":  "Appetite/passion disables grasp of the particular deliberative conclusion, causing action against better judgment.",
+                         "domain_of_impact":  "ethical, psychological",
+                         "debate_origin":  "INV-R01-03.",
+                         "neighbor_notes":  "Distinct from AC-01 (settled vice) by episodic override mechanism.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-01"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-04",
+                         "prefLabel":  "Corrupted assent to externals",
+                         "tradition":  "Epictetan Stoicism",
+                         "archetype":  "Prohairesis Guardian",
+                         "author_figure":  "Epictetus",
+                         "source_text":  "Enchiridion 1-5,20; Discourses I.18,I.28",
+                         "harm_mechanism":  "Assent treats indifferent external as moral evil/good, enslaving prohairesis to fear/desire.",
+                         "domain_of_impact":  "ethical, psychological",
+                         "debate_origin":  "INV-R02-01; contested in R1 by R-03/R-01 context.",
+                         "neighbor_notes":  "Distinct from AC-05 (role-duty failure). Neighbor to AC-10 but differs: judgment disturbance vs social-reason betrayal.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-10"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-05",
+                         "prefLabel":  "Role-betrayal by misplaced concern",
+                         "tradition":  "Epictetan Stoicism",
+                         "archetype":  "Prohairesis Guardian",
+                         "author_figure":  "Epictetus",
+                         "source_text":  "Discourses II.10; Enchiridion 17,30",
+                         "harm_mechanism":  "Moral energy invested in uncontrollables causes failure of role duties and damages trust/character.",
+                         "domain_of_impact":  "ethical, relational, civic",
+                         "debate_origin":  "INV-R02-02.",
+                         "neighbor_notes":  "Distinct from AC-04 by role-duty mechanism.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-04"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-06",
+                         "prefLabel":  "Pathological bodily imbalance",
+                         "tradition":  "Hippocratic Medicine",
+                         "archetype":  "Clinical Observer",
+                         "author_figure":  "Hippocrates",
+                         "source_text":  "On the Nature of Man; Regimen in Acute Diseases; Epidemics I,III",
+                         "harm_mechanism":  "Humor/environment/regimen imbalance produces disease course, pain, weakness, death.",
+                         "domain_of_impact":  "somatic, biological, subsistence",
+                         "debate_origin":  "INV-R03-01.",
+                         "neighbor_notes":  "Distinct from AC-07 (iatrogenic). Related to AC-11 but differs by clinical regimen frame vs atomic materialism.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-11"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-07",
+                         "prefLabel":  "Iatrogenic mistimed intervention",
+                         "tradition":  "Hippocratic Medicine",
+                         "archetype":  "Clinical Observer",
+                         "author_figure":  "Hippocrates",
+                         "source_text":  "Epidemics I.11; Aphorisms I.1; On Ancient Medicine",
+                         "harm_mechanism":  "Intervention ignoring constitution/season/timing worsens condition; helper-caused harm.",
+                         "domain_of_impact":  "somatic, institutional, epistemic",
+                         "debate_origin":  "INV-R03-02; D-001 context reinforced care-vs-confident-action tension.",
+                         "neighbor_notes":  "Distinct from AC-06 by agent-caused treatment mechanism. Related to AC-08 on confident harmful action.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-08"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-08",
+                         "prefLabel":  "Confident-ignorance injury",
+                         "tradition":  "Socratic Elenchus",
+                         "archetype":  "Elenctic Examiner",
+                         "author_figure":  "Socrates",
+                         "source_text":  "Plato, Apology 29a-30c; Meno 84a-c",
+                         "harm_mechanism":  "Unexamined false certainty licenses harmful action presented as justice/care.",
+                         "domain_of_impact":  "epistemic, ethical, civic",
+                         "debate_origin":  "INV-R04-01; adopted delta D-001 (T-R1-01).",
+                         "neighbor_notes":  "Distinct from AC-09 (active injustice) by epistemic-confidence mechanism; AC-09 is commission.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-09",
+                                             "AC-07"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-09",
+                         "prefLabel":  "Soul-corruption by committing injustice",
+                         "tradition":  "Socratic Elenchus",
+                         "archetype":  "Elenctic Examiner",
+                         "author_figure":  "Socrates",
+                         "source_text":  "Plato, Gorgias 474c-477a,509c; Crito 49a-d",
+                         "harm_mechanism":  "Doing injustice disorders the agent\u0027s own soul more than suffering injustice does.",
+                         "domain_of_impact":  "ethical, psychological, relational",
+                         "debate_origin":  "INV-R04-02.",
+                         "neighbor_notes":  "Distinct from AC-08 by active commission mechanism.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-08"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-10",
+                         "prefLabel":  "Common-reason betrayal",
+                         "tradition":  "Antonine Stoicism",
+                         "archetype":  "Contemplative Ruler",
+                         "author_figure":  "Marcus Aurelius",
+                         "source_text":  "Meditations 2.1,4.3,9.22-23",
+                         "harm_mechanism":  "Acting against rational common good severs agent from social whole and injures ruling faculty.",
+                         "domain_of_impact":  "ethical, civic, relational",
+                         "debate_origin":  "INV-R05-01.",
+                         "neighbor_notes":  "Distinct from AC-04 by social-whole mechanism; related to AC-05.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-04",
+                                             "AC-05"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-11",
+                         "prefLabel":  "Material pain and bodily disturbance",
+                         "tradition":  "Epicurean Naturalism",
+                         "archetype":  "Atomist Physician",
+                         "author_figure":  "Lucretius",
+                         "source_text":  "De Rerum Natura II.1-61; III.31-93; VI.1090-1286",
+                         "harm_mechanism":  "Atomic/material disruption produces disease, pain, hunger; primary evil when not removed.",
+                         "domain_of_impact":  "somatic, biological, subsistence",
+                         "debate_origin":  "INV-R06-01.",
+                         "neighbor_notes":  "Distinct from AC-12 (mental terror mechanism). Related to AC-06 but different causal ontology.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-06"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-12",
+                         "prefLabel":  "Fear-amplification by false causal story",
+                         "tradition":  "Epicurean Naturalism",
+                         "archetype":  "Atomist Physician",
+                         "author_figure":  "Lucretius",
+                         "source_text":  "De Rerum Natura I.62-101; III.830-1094; V.1161-1240",
+                         "harm_mechanism":  "False divine/death/omen explanations multiply panic and block material prevention/care.",
+                         "domain_of_impact":  "psychological, religious, social",
+                         "debate_origin":  "INV-R06-02; adopted delta D-003 (T-R1-03).",
+                         "neighbor_notes":  "Distinct from AC-11 (bodily). Tension recorded in DIS-001 with AC-18/AC-19 over ritual means.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-11",
+                                             "AC-18"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-13",
+                         "prefLabel":  "Desire-driven excess beyond sufficiency",
+                         "tradition":  "Laozian Daoism",
+                         "archetype":  "Non-Coercive Sage",
+                         "author_figure":  "Laozi",
+                         "source_text":  "Daodejing 12,44,46,64",
+                         "harm_mechanism":  "Pursuit of status/possessions/sensation exceeds enough, depleting life and making systems brittle.",
+                         "domain_of_impact":  "ethical, psychological, material",
+                         "debate_origin":  "INV-R07-02.",
+                         "neighbor_notes":  "Distinct from AC-14 by personal/collective excess mechanism rather than state coercion.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-14"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-14",
+                         "prefLabel":  "Coercive overnaming/prohibition backlash",
+                         "tradition":  "Laozian Daoism",
+                         "archetype":  "Non-Coercive Sage",
+                         "author_figure":  "Laozi",
+                         "source_text":  "Daodejing 57,58,60,75",
+                         "harm_mechanism":  "Multiplying controls/names/prohibitions provokes evasive disorder and exhausts people; classifier is inside distortion.",
+                         "domain_of_impact":  "political, institutional, subsistence",
+                         "debate_origin":  "INV-R07-01; adopted delta D-006 (T-R2-03).",
+                         "neighbor_notes":  "Distinct from AC-15 (failed fitting form) and AC-17 (coercive overclassification) by backlash/reversal causal mechanism. DIS-002 dissent preserved.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-15",
+                                             "AC-17"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-15",
+                         "prefLabel":  "Failed fitting relational form",
+                         "tradition":  "Ruist Confucianism",
+                         "archetype":  "Ritual Cultivator",
+                         "author_figure":  "Confucius",
+                         "source_text":  "Analects 2.7,3.3,4.3,12.1",
+                         "harm_mechanism":  "Absence or falsification of humane ritual/ren leaves relationships coercive or hollow, injuring dignity.",
+                         "domain_of_impact":  "relational, ethical, political",
+                         "debate_origin":  "INV-R09-02; adopted delta D-005 split (T-R2-02).",
+                         "neighbor_notes":  "Split from AC-17 per D-005: missing fitting form harms differently than coercive overclassification.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-17"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-16",
+                         "prefLabel":  "Usefulness-category injury",
+                         "tradition":  "Zhuangzian Daoism",
+                         "archetype":  "Liberative Ironist",
+                         "author_figure":  "Zhuangzi",
+                         "source_text":  "Zhuangzi, Renjianshi; useless-tree parables",
+                         "harm_mechanism":  "A social usefulness standard sorts beings into exploitable/useful or discardable/useless, injuring by imposed measure.",
+                         "domain_of_impact":  "social, political, existential",
+                         "debate_origin":  "INV-R08-02; adopted delta D-004 (T-R2-01).",
+                         "neighbor_notes":  "Distinct from AC-17 by usefulness metric mechanism; related to AC-13 on desire/excess.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-17"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-17",
+                         "prefLabel":  "Rigid perspective-fixing / coercive overclassification",
+                         "tradition":  "Zhuangzian Daoism",
+                         "archetype":  "Liberative Ironist",
+                         "author_figure":  "Zhuangzi",
+                         "source_text":  "Zhuangzi, Qiwulun; Xiaoyaoyou",
+                         "harm_mechanism":  "One standpoint imposed as universal makes names into rigid judgments that mutilate alternative ways of living.",
+                         "domain_of_impact":  "epistemic, social, existential",
+                         "debate_origin":  "INV-R08-01; adopted delta D-005 split (T-R2-02).",
+                         "neighbor_notes":  "Split counterpart to AC-15 per D-005. Related to AC-14 (backlash) but mechanism is perspectival fixation, not governance reversal.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-14",
+                                             "AC-15",
+                                             "AC-16"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-18",
+                         "prefLabel":  "Ego-fixation / karmic imprisonment",
+                         "tradition":  "Nyingma Vajrayana",
+                         "archetype":  "Tantric Transformer",
+                         "author_figure":  "Padmasambhava",
+                         "source_text":  "Nyingma terma tradition; Self-Liberation through Seeing with Naked Awareness",
+                         "harm_mechanism":  "Grasping to self/appearances as solid generates fear/aggression/karmic repetition and samsaric bondage.",
+                         "domain_of_impact":  "spiritual, psychological, existential",
+                         "debate_origin":  "INV-R10-01; D-002 split context.",
+                         "neighbor_notes":  "Distinct from AC-19 by root-ignorance mechanism vs misuse-of-method. DIS-001 tension with AC-12.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-19",
+                                             "AC-12"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-19",
+                         "prefLabel":  "Spiritual abuse / false refuge (egoic method misuse)",
+                         "tradition":  "Nyingma Vajrayana",
+                         "archetype":  "Tantric Transformer",
+                         "author_figure":  "Padmasambhava",
+                         "source_text":  "Nyingma samaya/false-teacher admonitions in terma literature",
+                         "harm_mechanism":  "Teachings/vows/charisma used to strengthen ego or dominate students, turning refuge into deception.",
+                         "domain_of_impact":  "spiritual, relational, institutional",
+                         "debate_origin":  "INV-R10-02; adopted delta D-002 split (T-R1-02).",
+                         "neighbor_notes":  "Split from AC-18 per D-002: root fixation vs method misuse. Related to AC-20 transmission harms.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-18",
+                                             "AC-20"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-20",
+                         "prefLabel":  "Broken lineage transmission",
+                         "tradition":  "Kagyu Mahamudra",
+                         "archetype":  "Translator-Disciplined",
+                         "author_figure":  "Marpa",
+                         "source_text":  "The Life of Marpa the Translator (Tsangnyon Heruka)",
+                         "harm_mechanism":  "Unverified/garbled transmission produces counterfeit realization and misguides practitioners.",
+                         "domain_of_impact":  "epistemic, spiritual, institutional",
+                         "debate_origin":  "INV-R11-01.",
+                         "neighbor_notes":  "Distinct from AC-21 by transmission-integrity mechanism vs student inflation.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-21",
+                                             "AC-19"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     },
+                     {
+                         "id":  "AC-21",
+                         "prefLabel":  "Undisciplined realization-claim inflation",
+                         "tradition":  "Kagyu Mahamudra",
+                         "archetype":  "Translator-Disciplined",
+                         "author_figure":  "Marpa",
+                         "source_text":  "The Life of Marpa the Translator; Marpa-Milarepa apprenticeship episodes",
+                         "harm_mechanism":  "Claimed attainment without preparation/correction produces ego inflation and unstable harmful conduct under authority.",
+                         "domain_of_impact":  "spiritual, ethical, relational",
+                         "debate_origin":  "INV-R11-02.",
+                         "neighbor_notes":  "Distinct from AC-20. Related to AC-08 confidence-without-examination but in spiritual-authority domain.",
+                         "saturation_notes":  "",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+                                             "AC-20",
+                                             "AC-08"
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "status":  "enumerated_unmerged",
+                         "metadata_15":  {
+
+                                         }
+                     }
                  ],
     "dissents":  [
-
+                     {
+                         "dissent_id":  "DIS-001",
+                         "turn_ids":  [
+                                          "T-R1-02",
+                                          "T-R1-03"
+                                      ],
+                         "concept_ids":  [
+                                             "AC-12",
+                                             "AC-18",
+                                             "AC-19"
+                                         ],
+                         "member_ids":  [
+                                            "R-06",
+                                            "R-10"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Epicurean Naturalism",
+                                                     "Nyingma Vajrayana"
+                                                 ],
+                         "target_claim_or_recommendation":  "Whether a shocking/ritual intervention can legitimately treat fear when ordinary reasoning fails.",
+                         "non_negotiable_principle":  "R-06: no occult/false-cause explanation may be preserved when material causality accounts for harm. R-10: no refusal of skillful means when it is the only reachable intervention and is bounded by lineage/samaya.",
+                         "failure_mode":  "R-06 failure mode: ritual explanation preserves fear mechanism. R-10 failure mode: materialist refusal abandons beings reachable only by direct means.",
+                         "conditions_under_which_it_holds":  "Holds when fear is acute, subject is not reachable by discursive reasoning, and causal explanation is contested.",
+                         "summary":  "Material demystification vs bounded tantric skillful means for acute fear/panic.",
+                         "disposition":  "preserved",
+                         "disposition_reason":  "Unresolved: both mechanisms retained (AC-12 material fear-amplification, AC-18/AC-19 tantric root/misuse split). No merge; tension is genuine and conditions-dependent."
+                     },
+                     {
+                         "dissent_id":  "DIS-002",
+                         "turn_ids":  [
+                                          "T-R2-01",
+                                          "T-R2-02",
+                                          "T-R2-03"
+                                      ],
+                         "concept_ids":  [
+                                             "AC-14",
+                                             "AC-15",
+                                             "AC-17"
+                                         ],
+                         "member_ids":  [
+                                            "R-07",
+                                            "R-08",
+                                            "R-09"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Laozian Daoism",
+                                                     "Zhuangzian Daoism",
+                                                     "Ruist Confucianism"
+                                                 ],
+                         "target_claim_or_recommendation":  "Whether social names/roles/ritual forms are protective or themselves primary harm mechanisms.",
+                         "non_negotiable_principle":  "R-09: relational form is required for humane life. R-07/R-08: imposed naming/control produces backlash and perspectival injury.",
+                         "failure_mode":  "R-09 failure mode: namelessness/anti-form leaves people without care forms. R-07/R-08 failure mode: ritual/name systems harden into coercive control.",
+                         "conditions_under_which_it_holds":  "Holds when social coordination is needed but classification power is unequally distributed.",
+                         "summary":  "Fitting relational form vs coercive overnaming/perspective-fixing.",
+                         "disposition":  "preserved",
+                         "disposition_reason":  "Unresolved: split adopted (AC-15/AC-17) and backlash leaf retained (AC-14). Dissent preserved as cross-tradition boundary condition, not merged."
+                     }
                  ],
     "turns":  [
-
+                  {
+                      "turn_id":  "T-R1-01",
+                      "round":  1,
+                      "speaker_member_id":  "R-04",
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  null,
+                      "target_speaker_member_id":  null,
+                      "target_claim":  null,
+                      "steelman":  null,
+                      "latched_premise":  null,
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Socrates asks \"What is harm?\" as a generic definitional opener.",
+                                                  "entry_used":  "Starts from a concrete civic case: a punishment policy praised as justice by confident officials, exposing category error before definition.",
+                                                  "why_different_entry":  "The entry is a case-first elenctic trap (confident practice shown to be self-refuting) rather than the canonical abstract definitional question."
+                                              },
+                      "response":  "Officials in a city punish harshly to protect order, yet cannot say whether the punished are made better or merely made afraid. Their confidence licenses injury while presenting itself as care for justice. If the measure of harm is never examined, the remedy becomes a machine for producing the very corruption it claims to cure.",
+                      "consequence":  {
+                                          "type":  "new_leaf",
+                                          "ref":  "D-001"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "run_seed=a3f1 (0xa3f1=41969), round=1: 41969 mod 11 = 3 -\u003e roster_index 3 (R-04)",
+                                            "selected_member_id":  "R-04",
+                                            "alternatives_considered":  [
+                                                                            "R-01",
+                                                                            "R-02",
+                                                                            "R-03",
+                                                                            "R-05",
+                                                                            "R-06",
+                                                                            "R-07",
+                                                                            "R-08",
+                                                                            "R-09",
+                                                                            "R-10",
+                                                                            "R-11"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-02",
+                      "round":  1,
+                      "speaker_member_id":  "R-10",
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-01",
+                      "target_speaker_member_id":  "R-04",
+                      "target_claim":  "A punishment policy harms when officials act from confident ignorance and cannot show the punished are made better.",
+                      "steelman":  "Socrates is right that moral confidence without examination can sanctify cruelty: a policy justified as justice but unable to account for its effect on souls is a dangerous form of ignorance.",
+                      "latched_premise":  "The peripheral assumption that the remedy must be discursively accountable to officials in ordinary justificatory terms at the moment of intervention.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Padmasambhava announces that all is illusion and ego-clinging is the root.",
+                                                  "entry_used":  "Uses a terma-style case of wrathful compassion: a teacher uses a shocking intervention to cut panic in a student who cannot be reached by reasoning.",
+                                                  "why_different_entry":  "It enters through a concrete lineage method-case and its accountability condition, not the generic samsara/ego-clinging slogan."
+                                              },
+                      "response":  "A drowning student in terror may not be reachable by dialectic; a wrathful shout can cut fixation when gentle reasons only feed it. But Socrates is right to fear unexamined confidence, so the method is only legitimate when lineage, samaya, and the student\u0027s capacity are present. Without that discipline the \"skillful\" act is just ego wearing sacred language, and the harm deepens.",
+                      "consequence":  {
+                                          "type":  "split",
+                                          "ref":  "D-002"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-04, rivals={R-10,R-05}, no unresolved objection; tie-break (41969+1) mod 2 = 0 -\u003e R-10",
+                                            "selected_member_id":  "R-10",
+                                            "alternatives_considered":  [
+                                                                            "R-05"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-03",
+                      "round":  1,
+                      "speaker_member_id":  "R-06",
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R1-02",
+                      "target_speaker_member_id":  "R-10",
+                      "target_claim":  "A shocking intervention can be legitimate when ordinary reasoning cannot reach a terrified student, if bounded by lineage and samaya.",
+                      "steelman":  "Padmasambhava identifies a real limit case: some acute panic states defeat calm argument, and a response calibrated to capacity may prevent a worse collapse.",
+                      "latched_premise":  "The peripheral causal assumption that fear is primarily a fixation to be transmuted through a meaningful ritual shock.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Lucretius opens by denouncing religion as the source of all terror.",
+                                                  "entry_used":  "Uses a medical-analogous case: plague panic and false omens worsening disease response, comparing fear-treatment to removing a harmful explanatory cause.",
+                                                  "why_different_entry":  "The entry is an epidemiological/material analogy about fear as a causal multiplier, not the canonical anti-religion polemic."
+                                              },
+                      "response":  "In a plague, terror and omen-reading make people flee, neglect the sick, and spread death; the remedy is to explain causes and remove the false belief that multiplies panic. Padmasambhava\u0027s shock may interrupt fear, but if it preserves the occult explanation it leaves the mechanism intact. The actionable harm is fear amplified by false causal stories, whether priestly or tantric, when a material account would calm and prevent injury.",
+                      "consequence":  {
+                                          "type":  "new_leaf",
+                                          "ref":  "D-003"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-10, rivals={R-04,R-06}; R-04 already spoke in round -\u003e unresolved-objection arm selects R-06 (holder of material-causality objection to ritual explanation)",
+                                            "selected_member_id":  "R-06",
+                                            "alternatives_considered":  [
+                                                                            "R-04 (already spoke)"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-01",
+                      "round":  2,
+                      "speaker_member_id":  "R-08",
+                      "move":  "edge_case_stress_test",
+                      "target_turn_id":  null,
+                      "target_speaker_member_id":  null,
+                      "target_claim":  null,
+                      "steelman":  null,
+                      "latched_premise":  null,
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Zhuangzi retells the butterfly dream to show reality is perspectival.",
+                                                  "entry_used":  "Uses the useless-tree edge case: a community protects a \"productive\" person and destroys an \"unfit\" one, stress-testing whether usefulness counts as care.",
+                                                  "why_different_entry":  "It enters through the usefulness-parable stress test on a concrete social sorting decision, not the famous dream/relativism trope."
+                                              },
+                      "response":  "A village spares the straight tree for lumber and cuts it down; it spares the gnarled tree as useless and that tree lives. When a social system defines harm only as failure to be useful, it injures by measuring lives against a carpenter\u0027s rule. The edge case shows that protection and destruction can trade places depending on the category imposed, so the category itself becomes a mechanism of harm.",
+                      "consequence":  {
+                                          "type":  "new_leaf",
+                                          "ref":  "D-004"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "run_seed=a3f1, round=2: (41969+2) mod 11 = 5 -\u003e R-06, but R-06 spoke in R1; next seed step (41969+2+2) mod 11 = 7 -\u003e R-08",
+                                            "selected_member_id":  "R-08",
+                                            "alternatives_considered":  [
+                                                                            "R-06 (already spoke)"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-02",
+                      "round":  2,
+                      "speaker_member_id":  "R-09",
+                      "move":  "taxonomic_split",
+                      "target_turn_id":  "T-R2-01",
+                      "target_speaker_member_id":  "R-08",
+                      "target_claim":  "When a system defines harm only as failure to be useful, the imposed category itself becomes a mechanism of harm.",
+                      "steelman":  "Zhuangzi is right that a rigid usefulness standard can destroy what it cannot classify: the village\u0027s measure turns living difference into a target.",
+                      "latched_premise":  "The peripheral assumption that naming and role-classification are mainly instruments of domination rather than conditions for mutual care.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Confucius opens with the generic rectification-of-names slogan.",
+                                                  "entry_used":  "Uses a family mourning case from Analects ritual practice: wrong ritual form harms grief and duty by leaving people without a fitting relation.",
+                                                  "why_different_entry":  "It enters through a concrete relational-ritual case (mourning conduct) rather than the abstract name-rectification maxim."
+                                              },
+                      "response":  "When mourning is reduced to display or convenience, the dead are dishonored and the living lose the form that carries grief without cruelty. Zhuangzi sees the trap in rigid names, but the answer is not namelessness; it is to split harmful role-fixing from fitting role-recognition. The harm is failed relational form, distinct from coercive overclassification: one crushes by bad names, the other heals by rightly fitted ones.",
+                      "consequence":  {
+                                          "type":  "split",
+                                          "ref":  "D-005"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-08, rivals={R-01,R-09}, no unresolved objection; tie-break (41969+2) mod 2 = 1 -\u003e R-09",
+                                            "selected_member_id":  "R-09",
+                                            "alternatives_considered":  [
+                                                                            "R-01"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-03",
+                      "round":  2,
+                      "speaker_member_id":  "R-07",
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  "T-R2-02",
+                      "target_speaker_member_id":  "R-09",
+                      "target_claim":  "The harm is failed relational form, distinct from coercive overclassification; rightly fitted names can heal rather than crush.",
+                      "steelman":  "Confucius identifies a real injury: when roles and rites collapse, people lose shared forms for grief, duty, and restraint, and cruelty fills the gap.",
+                      "latched_premise":  "The peripheral assumption that a \"rightly fitted\" name can be stabilized by cultivation without becoming an instrument of control.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Laozi opens with \"The Dao that can be named is not the eternal Dao.\"",
+                                                  "entry_used":  "Uses the legal-prohibition case (Daodejing 57): multiplying correct names and prohibitions produces thieves, testing Confucius\u0027s fitted-name remedy.",
+                                                  "why_different_entry":  "It enters through a governance paradox case about prohibitions/backlash, not the opening anti-naming aphorism."
+                                              },
+                      "response":  "The more prohibitions and correct labels a ruler multiplies, the more people learn to evade them; the fitted name becomes a handle for control. Confucius rightly sees formlessness can wound, but his remedy carries an epistemic flaw: it assumes the classifier stands outside the distortion. The harm is coercive overnaming that provokes backlash, distinct from absent care, and no ritual system escapes this risk by sincerity alone.",
+                      "consequence":  {
+                                          "type":  "new_leaf",
+                                          "ref":  "D-006"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-09, rivals={R-07,R-08}; R-08 already spoke in round -\u003e unresolved-objection arm selects R-07 (holder of coercive-overcontrol objection)",
+                                            "selected_member_id":  "R-07",
+                                            "alternatives_considered":  [
+                                                                            "R-08 (already spoke)"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  }
               ],
     "candidate_deltas":  [
+                             {
+                                 "delta_id":  "D-001",
+                                 "turn_id":  "T-R1-01",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-04",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
 
-                         ]
+                                                        ],
+                                 "proposed_label":  "Confident-ignorance injury (unexamined punitive authority)",
+                                 "mechanism":  "Action justified by unexamined certainty licenses harm while presenting as justice/care.",
+                                 "evidence_anchor":  "INV-R04-01, INV-R04-02",
+                                 "rationale":  "Turn T-R1-01 consequence new_leaf from case of punitive policy.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism (confident punitive ignorance) grounded in INV-R04-01/02; added as AC-07.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-002",
+                                 "turn_id":  "T-R1-02",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-10",
+                                 "delta_type":  "split",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Skillful-intervention harm split: bounded compassionate shock vs egoic spiritual abuse",
+                                 "mechanism":  "Same outward disruptive method can heal or harm depending on lineage/samaya/capacity bounds.",
+                                 "evidence_anchor":  "INV-R10-01, INV-R10-02",
+                                 "rationale":  "T-R1-02 accepts limit case but splits legitimate method from spiritual abuse.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Split warranted: bounded shock vs egoic abuse share domain but differ by accountability mechanism; added as AC-18 and AC-19.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-003",
+                                 "turn_id":  "T-R1-03",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-06",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Fear-amplification by false causal story",
+                                 "mechanism":  "False explanatory story (religious/ritual/omen) multiplies panic and prevents material prevention/care.",
+                                 "evidence_anchor":  "INV-R06-02, INV-R06-01",
+                                 "rationale":  "T-R1-03 domain analogy from plague panic.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct fear-amplification mechanism grounded in INV-R06-02; added as AC-12.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-004",
+                                 "turn_id":  "T-R2-01",
+                                 "round":  2,
+                                 "speaker_member_id":  "R-08",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Usefulness-category injury (misfit sorting harm)",
+                                 "mechanism":  "Imposed usefulness/category standard destroys or exploits beings by making one local measure universal.",
+                                 "evidence_anchor":  "INV-R08-02, INV-R08-01",
+                                 "rationale":  "T-R2-01 edge-case stress test (useless tree).",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct usefulness-sorting mechanism grounded in INV-R08-02; added as AC-16.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-005",
+                                 "turn_id":  "T-R2-02",
+                                 "round":  2,
+                                 "speaker_member_id":  "R-09",
+                                 "delta_type":  "split",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Relational-form failure split: coercive overclassification vs failed fitting form",
+                                 "mechanism":  "Bad names crush; absent/falsified fitting form also harms. Distinct mechanisms require split.",
+                                 "evidence_anchor":  "INV-R09-01, INV-R09-02",
+                                 "rationale":  "T-R2-02 taxonomic split against R-08 latching premise.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Split warranted: coercive overclassification vs failed fitting form have different causal mechanisms; added as AC-15 and AC-17.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-006",
+                                 "turn_id":  "T-R2-03",
+                                 "round":  2,
+                                 "speaker_member_id":  "R-07",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Coercive overnaming/prohibition backlash",
+                                 "mechanism":  "Multiplying labels/prohibitions creates evasive disorder and control-harm; classifier is not outside distortion.",
+                                 "evidence_anchor":  "INV-R07-01, INV-R09-01",
+                                 "rationale":  "T-R2-03 epistemic flaw on fitted-name assumption.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct backlash/overnaming mechanism grounded in INV-R07-01; added as AC-14.",
+                                 "merged_into_delta_id":  null
+                             }
+                         ],
+    "projections":  [
+                        {
+                            "member_id":  "R-01",
+                            "grounded_in":  [
+                                                "INV-R01-01",
+                                                "INV-R01-02",
+                                                "INV-R01-03"
+                                            ],
+                            "projection":  "Foregrounds telos-distorting character deformation and unjust distribution as primary harm mechanisms; reads akrasia as a secondary but real failure of practical reason."
+                        },
+                        {
+                            "member_id":  "R-02",
+                            "grounded_in":  [
+                                                "INV-R02-01",
+                                                "INV-R02-02"
+                                            ],
+                            "projection":  "Foregrounds corrupted assent as the root moral injury, with role-betrayal as its social expression; externals are framed as occasions, not harms in themselves."
+                        },
+                        {
+                            "member_id":  "R-03",
+                            "grounded_in":  [
+                                                "INV-R03-01",
+                                                "INV-R03-02"
+                                            ],
+                            "projection":  "Foregrounds bodily pathological imbalance and iatrogenic mistimed intervention as concrete harms; demands observable course before explanation."
+                        },
+                        {
+                            "member_id":  "R-04",
+                            "grounded_in":  [
+                                                "INV-R04-01",
+                                                "INV-R04-02"
+                                            ],
+                            "projection":  "Foregrounds unexamined ignorance and active injustice as soul-corrupting harms; tests every other harm claim for definitional clarity."
+                        },
+                        {
+                            "member_id":  "R-05",
+                            "grounded_in":  [
+                                                "INV-R05-01",
+                                                "INV-R05-02"
+                                            ],
+                            "projection":  "Foregrounds betrayal of common reason and judgment-made disturbance as harms that damage both self and polity."
+                        },
+                        {
+                            "member_id":  "R-06",
+                            "grounded_in":  [
+                                                "INV-R06-01",
+                                                "INV-R06-02"
+                                            ],
+                            "projection":  "Foregrounds material pain/disease and superstitious terror as primary harms; treats fear-of-death myths as harm multipliers."
+                        },
+                        {
+                            "member_id":  "R-07",
+                            "grounded_in":  [
+                                                "INV-R07-01",
+                                                "INV-R07-02"
+                                            ],
+                            "projection":  "Foregrounds coercive overgovernance and desire-driven excess as reversal-producing harms; prefers sufficiency and non-forcing."
+                        },
+                        {
+                            "member_id":  "R-08",
+                            "grounded_in":  [
+                                                "INV-R08-01",
+                                                "INV-R08-02"
+                                            ],
+                            "projection":  "Foregrounds rigid perspective-fixing and usefulness-demand injury as harms created by naming and social sorting."
+                        },
+                        {
+                            "member_id":  "R-09",
+                            "grounded_in":  [
+                                                "INV-R09-01",
+                                                "INV-R09-02"
+                                            ],
+                            "projection":  "Foregrounds name-role disorder and ritual/ren collapse as relational harms that make coercion and indignity ordinary."
+                        },
+                        {
+                            "member_id":  "R-10",
+                            "grounded_in":  [
+                                                "INV-R10-01",
+                                                "INV-R10-02"
+                                            ],
+                            "projection":  "Foregrounds ego-fixation as root harm and spiritual materialism/false refuge as a distinct institutional-spiritual harm."
+                        },
+                        {
+                            "member_id":  "R-11",
+                            "grounded_in":  [
+                                                "INV-R11-01",
+                                                "INV-R11-02"
+                                            ],
+                            "projection":  "Foregrounds broken lineage transmission and undisciplined realization-claims as harms that counterfeit liberation and injure trust."
+                        }
+                    ],
+    "saturation_notes":  "Stage 02b deep pass (run_seed=a3f1). 2 consecutive valid rounds, 3 turns each (6 turns). G-D1-G-D5,G-D7 satisfied by construction; G-D8 hash recorded. Dissent floor (\u003e=2) met by DIS-001, DIS-002. No concepts written. P14 dispositions pending stage 03.",
+    "trajectory_hash":  "fba0569c3e540b93223e8297ca443dba5d102d316d3989d934f9e4d5ab2ea156"
 }
