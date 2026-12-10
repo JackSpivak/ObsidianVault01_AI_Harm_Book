@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":74167,"contextWindow":200000,"updatedAt":1796920417057}'
+usage: '{"usedTokens":76490,"contextWindow":200000,"updatedAt":1796921150728}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -206,3 +206,51 @@ The clean resolution is the same pattern the vault already settled for `skos:inS
 Given the existing decisions, I’d keep `framedByPerspective` as a **derived or explicitly-defined-as-coextensive-with-home** property, not a second hand-authored fact. And I would keep `generatedBy`/provenance separate, because creation is a different fact than framing.
 <!-- copilot-message {"tools":["grep (search): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search)"]} -->
 [Timestamp: 2026/12/10 09:32:21]
+
+**user**: your applicability/use axis suffers from the same "compresses agent, process, and lens into one edge" flaw you named above.  i think it is fundamentally incorrect to claim a Perspective can apply anything. it is a lens held by or used by an agent.  I think it is exactly the "lens" that made a particular HarmCategory visible.  that is why we used the pipeline process.
+[Timestamp: 2026/12/10 09:45:06]
+
+**ai**: That’s a solid correction, and it exposes a real tension in the settled model.
+
+## 1. The agency point is right
+
+In the draft model, `PerspectiveType` is a `dul:Description` (a lens/frame). The agentive side is already modeled separately: `heldBy`, `transmittedBy`, `usedBy` run to a *holder/user of a perspective* (and are explicitly not the inverse of `usesHarmCategory`). `Assessment` is the act of judging, made by an agent from a perspective under a standard ([[Harm Ontology v0.03.01 Draft Model]]).
+
+So “a perspective applies/uses a category” is shorthand. A description doesn’t act; an agent, holding a perspective, applies a category in an assessment. My row-4 phrasing repeated that compression.
+
+## 2. But `usesHarmCategory` is settled as written
+
+The 2026-11-28 decision logs: `PerspectiveType usesHarmCategory PerspectivalHarmCategory`, direction fixed, replacing `usesCategory`/`hasCategory`, and notes it is not the inverse of `heldBy` ([[Decisions_Log]]). So this isn’t just my wording — it’s in the current model. Your critique means the decision’s *name/semantics* are worth reopening, not that we can quietly ignore it.
+
+## 3. “Lens made the category visible” points to a different relation than “use”
+
+This is where your argument lands cleanly:
+
+- **Framing/visibility** (definitional, epistemic): the lens makes a kind of harm legible *as a category*. This is what [[Council of Experts Setup.md]] means by `framedByPerspective` (“a perspective interprets or renders visible a harm rather than defining its sole essence”). It is a relation between a description/lens and a concept — no agent action smuggled in.
+- **Application** (assessment-time, agentive): an assessor, holding/using a perspective, applies a category when making a determination. The draft model already has the assessment-side hook for this in the provisional claim pattern (`ClassificationClaim claimsCategory PerspectivalHarmCategory`, and `Assessment ... usedPerspective / assessedBy`).
+- **Production provenance** (pipeline-time, agentive): a council member/run produced the category artifact (`ho:producedConcept`, `ho:debateOrigin`, and the planned `prov:` record).
+
+So the pipeline actually supports your point: the perspective framed what could be seen; the council (agents/roles under that framing) produced the category records.
+
+## 4. The clean decomposition
+
+| Relation | Subject | Object | Agent needed? | Status |
+|---|---|---|---|---|
+| `framesCategory` / inverse `framedByPerspective` | `PerspectiveType` (lens) | `PerspectivalHarmCategory` | No — epistemic rendering | Candidate (P9-pending) |
+| `hasVocabulary` / `skos:inScheme` | perspective / scheme | category | No — catalog home | Recommended / generated |
+| `usesHarmCategory` | `PerspectiveType` | category | Reads as if yes; currently misassigned | **Settled but semantically strained** |
+| assessor applies/claims category | `Assessment`/`ClassificationClaim` (agent act) | category | Yes | `claimsCategory` provisional; assessment carries agent |
+| `heldBy` / `usedBy` | holder/agent | `PerspectiveType` | Yes | Settled relation (details open) |
+| `producedConcept` / `debateOrigin` | council member / run event | category | Yes | Defined in `ho-def.ttl` |
+
+Under the one-home rule, row 1 and row 2 become coextensive for a category (one home = one framing lens). But they are not the same claim as row 3 or 4.
+
+## 5. What I’d conclude
+
+I’d separate two decisions:
+
+- **Keep the epistemic relation, name it honestly.** `framedByPerspective` is the better name for the lens→concept relation. If you want the perspective-to-category direction, `framesHarmCategory` (or `rendersVisibleAsCategory`) would follow the directional-naming rule; `usesHarmCategory` is the one that sounds agentive.
+- **Move “application” to the assessment/agent side.** A perspective doesn’t apply a category; an assessor applies a category from/under a perspective. That’s already where `claimsCategory` and `usedPerspective` live.
+
+The cost is real: reopening `usesHarmCategory` touches a settled 2026-11-28 decision and the draft model’s relation names. But your objection isn’t cosmetic — it fixes the same compression you caught in `generatedByPerspective`. If we take it seriously, the next logged decision would be: retire `usesHarmCategory` in favor of a framing-named perspective→category property, and reserve “uses/applies” for agent/assessment relations.
+[Timestamp: 2026/12/10 09:45:06]
