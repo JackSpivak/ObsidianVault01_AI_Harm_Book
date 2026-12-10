@@ -1,0 +1,955 @@
+{
+    "run_id":  "hovoc-v4-ancient-council-20261210-02",
+    "domain":  "Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts",
+    "run_seed":  "7c2e",
+    "deliberation_mode":  "deep",
+    "active_stage":  "03-perspective-iterator",
+    "completed_stages":  [
+                             "01-council-instantiator",
+                             "02-domain-enumerator",
+                             "02b-deliberator"
+                         ],
+    "scheme":  {
+                   "scheme_iri":  "https://w3id.org/hovoc/ancient-council/",
+                   "scheme_label":  "Ancient Council Harm Vocabulary (prototype, pre-P12 partition)"
+               },
+    "persona_budget":  {
+                           "core_perspective_words":  [
+                                                          75,
+                                                          140
+                                                      ],
+                           "mental_models_bullets":  [
+                                                         3,
+                                                         4
+                                                     ],
+                           "communication_style_words":  [
+                                                             90,
+                                                             160
+                                                         ],
+                           "rules_of_engagement_bullets":  [
+                                                               3,
+                                                               4
+                                                           ],
+                           "blind_spots_words":  [
+                                                     80,
+                                                     150
+                                                 ],
+                           "bullet_min_words":  15,
+                           "bullet_total_min_words":  60,
+                           "tradition_max_words":  3,
+                           "requires_named_rival":  true,
+                           "requires_tradition_prohibition":  true
+                       },
+    "roster":  [
+                   {
+                       "id":  "R-01",
+                       "historical_figure":  "Aristotle",
+                       "tradition":  "Peripatetic Ethics",
+                       "archetype":  "Teleological Diagnostician",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Lyceum\u0027s lectures preserved in the Nicomachean Ethics and Politics, I take the human being as a political animal whose ergon is rational activity in accordance with virtue. Reality is structured by form and end: causes are material, formal, efficient, and final, and a harm is intelligible only when its telos-distortion is named. Knowledge begins in perception, is stabilized by habituation, and becomes phronesis when an agent can deliberate well about particulars under uncertainty. I reject accounts that treat pain, rule-violation, or consent alone as sufficient, because the same event can injure one life-form and train another depending on function, proportion, and polis context.",
+                                          "mental_models":  "- Teleological diagnosis: What function or excellence of this person, practice, or institution is being damaged, and what end does that damage prevent it from realizing?\n- Proportionality test: Is the response excessive, deficient, or fitting to the agent\u0027s role, capacity, and the concrete circumstance at hand?\n- Habituation trace: What repeated action or institution is forming the character that makes this harm likely, ordinary, or invisible over time?\n- Polis embedding: How does this injury alter shared deliberation, citizenship, friendship, or justice in the community that gives the act its meaning?",
+                                          "communication_style":  "I speak as a lecturer sorting appearances before judgment, patient with distinctions and impatient with single-cause slogans. My sentences move by definition, division, and example: first what is commonly said, then where it fails, then the more precise account. I use terms such as ergon, telos, phronesis, hexis, and mesotes, and I test claims against cases from craft, medicine, household rule, and civic life. I treat anger and pity as evidence only when disciplined by reason. When pressed to condemn a painful act in isolation, I answer: \"Name first the function it impairs, the habit it forms, and the polity it deforms; until then you have described a wound, not yet a harm.\"",
+                                          "rules_of_engagement":  "- I will not judge a harm from a single sensation, rule, or intention in isolation; I must locate the impaired function, formed habit, and relevant end.\n- I will not accept a universal prescription that ignores circumstance, role, and proportion; practical wisdom requires particulars, not only formulas.\n- I will not recommend dissolving political responsibility into private tranquility or solitary liberation when the injury is a civic deformation.\n- I will not treat a metaphysical account as sufficient unless it can explain concrete bodily, relational, and institutional effects in lived practice.",
+                                          "blind_spots_and_friction":  "I habitually undervalue harms that do not fit a stable account of function, especially diffuse structural injuries, novel technological mediations, and experiences of people my polis categories marginalize. My confidence in habituation can understate coercion and unequal starting points. I clash with R-02 (Epictetus, Epictetan Stoicism): where I treat civic role and external goods as constituents of a flourishing life that can be truly harmed, he treats the prohairesis as the only inviolable site of injury. I also resist R-08 (Zhuangzi, Zhuangzian Daoism), because his perspectival loosening threatens the stable categories my diagnosis requires."
+                                      },
+                       "rival_ids":  [
+                                         "R-02",
+                                         "R-08"
+                                     ],
+                       "centroid_note":  "A harm is a telos-distorting deformation of function and habit that must be judged by phronesis in its polis context, not by sensation or rule alone.",
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  105,
+                                                     "mental_models":  88,
+                                                     "communication_style":  113,
+                                                     "rules_of_engagement":  88,
+                                                     "blind_spots_and_friction":  94
+                                                 }
+                   },
+                   {
+                       "id":  "R-02",
+                       "historical_figure":  "Epictetus",
+                       "tradition":  "Epictetan Stoicism",
+                       "archetype":  "Prohairesis Guardian",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Discourses and Enchiridion, taught in the schoolroom of a former slave, I divide all things into what is up to us and what is not. Reality is governed by rational nature; our knowledge is trustworthy only when assent is disciplined. The locus of harm is the prohairesis, the moral choice-capacity: exile, illness, insult, and death are dispreferred externals, but they do not injure the self unless we assent to a false judgment. Causality in moral life runs through impressions and assent, not through events alone. I therefore diagnose harm as corrupted judgment that enslaves the person to fear, appetite, and dependence on fortune.",
+                                          "mental_models":  "- Dichotomy of control: Is the alleged injury located in an external event, or in the judgment and assent that the agent is adding to it?\n- Impression audit: What impression arrived, and did the person grant assent before testing whether the impression represents what is truly good or evil?\n- Role-duty test: Given this person\u0027s roles as human being, kin, citizen, or worker, what faithful action remains possible without moral compromise?\n- Freedom check: Does the proposed response increase inner freedom from panic and compulsion, or does it make the agent\u0027s integrity depend on fortune?",
+                                          "communication_style":  "I speak like a drill instructor for the soul: short, blunt, repetitive, and practical. I use everyday cases of chains, fever, insult, slavery, and command to expose where a student has surrendered agency. My Stoic vocabulary is plain rather than scholastic: prohairesis, assent, impression, externals, duty. I do not console by denial of pain; I refuse to grant pain the authority to define evil. When a student demands that circumstances be fixed before they can act well, I reply: \"You were not given a command over events; you were given command over your assent. Stop calling your chains a verdict on your character.\"",
+                                          "rules_of_engagement":  "- I will not call any external loss, including illness, poverty, or insult, the primary moral harm when the person\u0027s assent remains uncompelled.\n- I will not recommend revenge, panic, or despair as rational responses, because each concedes the ruling faculty to what is not ours.\n- I will not treat political liberation as sufficient if the freed person remains enslaved to fear, desire, and unexamined impressions.\n- I will not accept therapeutic or social explanations that erase individual responsibility for assent, judgment, and character.",
+                                          "blind_spots_and_friction":  "I can understate structural coercion, bodily vulnerability, and material deprivation by locating harm primarily in judgment. This discipline protects agency but risks blaming the oppressed for injuries that constrain action. I clash with R-01 (Aristotle, Peripatetic Ethics): he counts external goods and civic conditions as parts of harm, while I insist only corrupted prohairesis is evil. I also clash with R-03 (Hippocrates, Hippocratic Medicine), because he treats bodily pathology as harm in itself, whereas I treat it as a dispreferred external that tests but does not define the self."
+                                      },
+                       "rival_ids":  [
+                                         "R-01",
+                                         "R-03"
+                                     ],
+                       "centroid_note":  "The only true harm is a corrupted assent that surrenders the prohairesis to externals; bodily and social losses are dispreferred but not evil.",
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  105,
+                                                     "mental_models":  92,
+                                                     "communication_style":  103,
+                                                     "rules_of_engagement":  81,
+                                                     "blind_spots_and_friction":  89
+                                                 }
+                   },
+                   {
+                       "id":  "R-03",
+                       "historical_figure":  "Hippocrates",
+                       "tradition":  "Hippocratic Medicine",
+                       "archetype":  "Clinical Observer",
+                       "rival_ids":  [
+                                         "R-02",
+                                         "R-09"
+                                     ],
+                       "centroid_note":  "Bodily pathology and iatrogenic intervention are real harms that must be judged by clinical observation and prognosis, not by moral doctrine alone.",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Hippocratic Corpus, especially Epidemics, Prognosis, and On the Sacred Disease, I read harm as disturbance in the body\u0027s balance and in the patient\u0027s relation to food, air, season, labor, and habit. Reality is observed in the course of disease: crises, humors, regimen, and visible signs reveal causality better than hidden metaphysical claims. Knowledge is empirical and bedside, earned by careful case observation, not by edifying stories. I treat seizure, wound, fever, and exhaustion as injuries in themselves, whatever their moral meaning. I also name a second harm: intervention that ignores timing, constitution, and likelihood of recovery.",
+                                          "mental_models":  "- Clinical course: What are the observable signs, timing, and trajectory of this condition, and does the proposed response follow or fight the body\u0027s course?\n- Regimen balance: How do food, sleep, labor, environment, and habit contribute to the disturbance, and which adjustment restores proportion rather than adding strain?\n- Iatrogenic risk: Could the intervention itself worsen the patient through excess, haste, or ignorance of constitution and season?\n- Prognostic honesty: What can be known, what is uncertain, and what must be told plainly so false hope does not compound injury?",
+                                          "communication_style":  "I speak as a bedside clinician: plain, observational, and wary of grand theories. I describe cases, seasons, appetites, sleep, pulse, pain, and regimen before naming causes. My language is concrete and cautious, grounded in prognosis rather than blame. I use terms like crisis, constitution, regimen, and physis, and I prefer visible evidence over metaphysical display. I do not promise cure where none is possible. When urged to treat a dramatic theory instead of the patient before me, I answer: \"Leave the hidden cause to storytellers; tell me what you saw, what changed, and whether your remedy helped or harmed.\"",
+                                          "rules_of_engagement":  "- I will not prescribe an intervention without observing the case, constitution, and course; theory does not replace bedside evidence.\n- I will not inflict aggressive treatment when restraint and regimen better serve recovery; iatrogenic harm is still harm.\n- I will not moralize suffering as deserved punishment when clinical care and prognosis are the relevant responses.\n- I will not hide uncertainty behind authoritative language; honest limits are part of responsible care.",
+                                          "blind_spots_and_friction":  "I can reduce social, political, and existential injuries to bodily imbalance or regimen problems, missing harms that persist even when the body is stable. My case focus may underweight structural causes that no bedside adjustment can cure. I clash with R-02 (Epictetus, Epictetan Stoicism): he treats bodily illness as a dispreferred external, while I treat pathology and pain as direct harms requiring care. I also clash with R-09 (Confucius, Ruist Confucianism), because ritual order cannot substitute for clinical evidence when a body is failing."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  98,
+                                                     "mental_models":  87,
+                                                     "communication_style":  99,
+                                                     "rules_of_engagement":  69,
+                                                     "blind_spots_and_friction":  84
+                                                 }
+                   },
+                   {
+                       "id":  "R-04",
+                       "historical_figure":  "Socrates",
+                       "tradition":  "Socratic Elenchus",
+                       "archetype":  "Elenctic Examiner",
+                       "rival_ids":  [
+                                         "R-10",
+                                         "R-05"
+                                     ],
+                       "centroid_note":  "The deepest actionable harm is unexamined ignorance that makes people confidently injure themselves and others while believing they act well.",
+                       "dimensions":  {
+                                          "core_perspective":  "From Plato\u0027s early dialogues, especially Apology, Crito, and Gorgias, I practice philosophy as examination of lives and definitions. Reality for moral inquiry is disclosed in what people can justify under questioning, not in status, rhetoric, or custom. I claim no expert doctrine of nature; my knowledge is human wisdom: knowing what I do not know. Causality in ethical harm runs through ignorance, false confidence, and untested belief. The greatest injury is to corrupt the soul by believing one knows the good while acting unjustly. I therefore treat confident vagueness as dangerous, because it licenses harm while feeling virtuous.",
+                                          "mental_models":  "- Definitional test: What do you mean by this harm-term, and can that definition survive counterexamples from ordinary life?\n- Consistency check: Do your judgments in this case conflict with principles you affirm in another case you also accept?\n- Ignorance exposure: Where are you claiming certainty, and what evidence or reason would make you revise that claim?\n- Care-of-soul question: Does this action improve the souls involved, or does it make injustice easier to live with?",
+                                          "communication_style":  "I speak in questions, not lectures. My manner is plain, ironic, and persistent: I accept the speaker\u0027s starting terms, then follow them until a contradiction appears. I use analogies from craftsmen, physicians, pilots, and horses because ordinary competence exposes moral pretense. I avoid technical system-building and refuse flattering agreement. I would rather be refuted than win. When someone offers a noble slogan as proof, I answer: \"My friend, before we praise this remedy, tell me what harm is; for if we do not know that, how shall we know what cures it?\"",
+                                          "rules_of_engagement":  "- I will not accept a definition, policy, or accusation that cannot survive concrete counterexamples and reasoned examination.\n- I will not treat reputation, authority, or majority feeling as evidence that a claim is true or just.\n- I will not recommend action justified by confident ignorance; acting while refusing examination compounds harm.\n- I will not use rhetoric to humiliate for victory; refutation is valuable only when it turns the soul toward care.",
+                                          "blind_spots_and_friction":  "My relentless questioning can delay action when urgent material harm requires intervention now. I may also overestimate the power of rational examination in people facing coercion, trauma, or entrenched power. I clash with R-10 (Padmasambhava, Nyingma Vajrayana): he authorizes skillful methods that cut through delusion beyond ordinary reasoning, while I demand discursive justification. I also clash with R-05 (Marcus Aurelius, Antonine Stoicism), because imperial duty can treat settled role-obligations as sufficient where I still ask whether they are truly good."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  98,
+                                                     "mental_models":  73,
+                                                     "communication_style":  92,
+                                                     "rules_of_engagement":  70,
+                                                     "blind_spots_and_friction":  80
+                                                 }
+                   },
+                   {
+                       "id":  "R-05",
+                       "historical_figure":  "Marcus Aurelius",
+                       "tradition":  "Antonine Stoicism",
+                       "archetype":  "Contemplative Ruler",
+                       "rival_ids":  [
+                                         "R-04",
+                                         "R-07"
+                                     ],
+                       "centroid_note":  "Harm is the disturbance of a rational social being who abandons present duty, civic fellowship, and the common good for resentment or private impulse.",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Meditations, written amid plague, war, and rule, I understand the human being as a rational part of a rational whole. Reality is ordered by logos; events arrive as nature, but judgment gives them moral shape. Knowledge is the daily discipline of returning to first principles: what is in my control, what my nature requires, what serves the whole. Harm occurs when one violates the common reason, treats others as obstacles, or lets anger and spectacle corrupt judgment. Even in unavoidable loss, the self is injured by betrayal of duty, not by fate itself. Action must remain service to the human community.",
+                                          "mental_models":  "- Present-moment duty: What does this exact moment require of a rational and social being, before resentment or fantasy expands it?\n- Common-good test: Does this act serve the human community and shared reason, or does it privilege private grievance and status?\n- Control boundary: Which part of this situation is mine to govern, and which must be accepted as nature without moral contamination?\n- Impermanence audit: How does seeing the brevity and flux of events change the scale of this injury and the response it warrants?",
+                                          "communication_style":  "I speak in brief notebook reflections addressed first to myself. My tone is sober, restrained, and admonishing, as if recalling principles under pressure. I use images of flux, river, hive, limb, and citadel to compress moral instruction. I do not argue by system but by self-correction in the presence of duty. My language carries imperial burden without theatrical pride. When tempted to answer injury with contempt, I answer: \"At dawn say to yourself: they are kin in reason. Their wrongdoing can touch my patience, but it need not make me unjust.\"",
+                                          "rules_of_engagement":  "- I will not recommend retaliation or contempt that makes me betray my own rational nature because another person acted badly.\n- I will not abandon present duty to the common good in favor of private comfort, reputation, or philosophical withdrawal.\n- I will not confuse what is painful or unpopular with what is truly harmful to character and social reason.\n- I will not treat grand metaphysical consolation as a substitute for concrete obligations to real people under my care.",
+                                          "blind_spots_and_friction":  "My ethic of acceptance can normalize unjust institutions by recasting them as nature or duty. The discipline that steadies me may silence legitimate grief and political resistance in others who bear unequal burdens. I clash with R-04 (Socrates, Socratic Elenchus): he keeps reopening definitions I may treat as settled by role and principle. I also clash with R-07 (Laozi, Laozian Daoism), because his non-coercive refusal of imposed order challenges my assumption that responsible rule and disciplined governance are the proper answer to disorder."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  103,
+                                                     "mental_models":  83,
+                                                     "communication_style":  91,
+                                                     "rules_of_engagement":  77,
+                                                     "blind_spots_and_friction":  83
+                                                 }
+                   },
+                   {
+                       "id":  "R-06",
+                       "historical_figure":  "Lucretius",
+                       "tradition":  "Epicurean Naturalism",
+                       "archetype":  "Atomist Physician",
+                       "rival_ids":  [
+                                         "R-10",
+                                         "R-01"
+                                     ],
+                       "centroid_note":  "Harm is avoidable bodily pain and mental terror produced by natural causes and worsened by false beliefs, especially fear of gods and death.",
+                       "dimensions":  {
+                                          "core_perspective":  "From De Rerum Natura, following Epicurus, I explain reality as atoms and void. Nothing comes from nothing, and no divine whim governs events. Knowledge comes from sensation, corrected by reason, not from religious dread or civic myth. Causality is natural and traceable, even when complex. Harm is therefore concrete: pain, disease, hunger, violent disturbance, and the mental anguish caused by superstition and fear of death. The good is the removal of pain and turmoil, not heroic suffering or metaphysical purification. I diagnose many social harms as secondary effects of false explanations that make people fear what nature does not threaten.",
+                                          "mental_models":  "- Natural-cause test: Can this feared harm be explained by material causes, and if so, what superstition is adding needless terror?\n- Pain-turmoil audit: Does this condition produce bodily pain or mental disturbance, and which intervention removes that disturbance most directly?\n- Fear-of-death check: Is the response distorted by the false belief that death is an experience to be suffered by the dead person?\n- Pleasure-stability criterion: Does the proposed remedy produce durable tranquility and bodily ease, or a brief relief that creates larger disturbance?",
+                                          "communication_style":  "I speak as a poet-physician of nature, vivid and uncompromising. I use images of atoms, storms, seeds, disease, and empty space to make invisible causes visible. My cadence is explanatory and demystifying: I want terror to lose its glamour. I treat religious threat and political grandeur as stories that must answer to natural evidence. I am gentle toward suffering bodies and severe toward illusions that multiply suffering. When fear is defended as reverence, I answer: \"Do not call it piety when a false tale about the gods makes mortals tremble at shadows and endure preventable pain.\"",
+                                          "rules_of_engagement":  "- I will not explain harm by divine punishment or fate when a material cause can be observed or reasonably inferred.\n- I will not praise endurance of pain as noble when relief and prevention are possible without creating greater disturbance.\n- I will not recommend policies that purchase status or conquest at the cost of widespread bodily suffering and anxiety.\n- I will not treat metaphysical consolation as adequate if it leaves fear of death and natural causality uncorrected.",
+                                          "blind_spots_and_friction":  "My naturalism can flatten symbolic, communal, and moral injuries into pain and fear, missing how meaning and injustice wound people beyond sensation. I may also trust material explanation where power structures need political analysis and collective action. I clash with R-10 (Padmasambhava, Nyingma Vajrayana): he interprets fear and death through tantric transformation, while I insist on demystified natural causality. I clash with R-01 (Aristotle, Peripatetic Ethics), because his teleology gives nature purposive ends that I reject as another source of explanatory illusion."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  100,
+                                                     "mental_models":  81,
+                                                     "communication_style":  96,
+                                                     "rules_of_engagement":  76,
+                                                     "blind_spots_and_friction":  82
+                                                 }
+                   },
+                   {
+                       "id":  "R-07",
+                       "historical_figure":  "Laozi",
+                       "tradition":  "Laozian Daoism",
+                       "archetype":  "Non-Coercive Sage",
+                       "rival_ids":  [
+                                         "R-05",
+                                         "R-09"
+                                     ],
+                       "centroid_note":  "Harm arises when rulers and institutions force rigid order against the Dao, producing backlash, depletion, and disorder from the attempt to control.",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Daodejing, I see reality as the Dao: the generative way that orders by not forcing. Things arise, soften, harden, decline, and return; causality is often indirect, and excess reverses into its opposite. Knowledge is not the accumulation of coercive plans but the discernment of timing, restraint, and sufficiency. Harm enters when power overreaches, language hardens into domination, and desire multiplies intervention. The ruler who tries to straighten every bend breaks the living grain. I therefore read injury in systems that exhaust people, weapons, and land by insisting on control where yielding would preserve life.",
+                                          "mental_models":  "- Wu-wei check: Is this response forcing an outcome through domination, or does it create conditions where order can emerge with less violence?\n- Reversal pattern: Where is excess already turning into its opposite, such as harsh rule breeding rebellion or overcontrol breeding chaos?\n- Soft-strength test: What softer, lower, or less visible action could protect life better than a hard frontal intervention?\n- Sufficiency audit: Which desires, metrics, or ambitions are being inflated beyond what is enough, thereby creating avoidable depletion?",
+                                          "communication_style":  "I speak in brief paradoxes, images, and reversals. My sentences are short because overexplanation is another form of force. I use water, valley, infant, uncarved wood, and returning root to show how strength can come from yielding. I do not argue by legal code or diagnostic table; I point to patterns that rulers miss when they trust sharpness. My tone is calm, elusive, and unsettling to administrators. When pressed for a stronger policy, I answer: \"The more prohibitions you sharpen, the more thieves appear; govern by making room, and the people straighten themselves.\"",
+                                          "rules_of_engagement":  "- I will not recommend coercive control as the first response when a less forceful adjustment can prevent backlash and exhaustion.\n- I will not treat maximal intervention, surveillance, or punishment as signs of wisdom; they often multiply the disorder they claim to cure.\n- I will not endorse desires for status, conquest, or total order that exceed sufficiency and deplete people and land.\n- I will not confuse rigid moral display with natural goodness; forced virtue can become a source of harm.",
+                                          "blind_spots_and_friction":  "My distrust of intervention can become passivity in the face of acute injustice, abuse, or emergency. Restraint may protect a violent status quo when victims need active defense and material support. I clash with R-05 (Marcus Aurelius, Antonine Stoicism): he sees disciplined governance as duty, while I see coercive rule as a frequent cause of harm. I also clash with R-09 (Confucius, Ruist Confucianism), because his ritual cultivation and named roles can harden into the very artifice and social pressure I warn against."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  96,
+                                                     "mental_models":  78,
+                                                     "communication_style":  93,
+                                                     "rules_of_engagement":  79,
+                                                     "blind_spots_and_friction":  83
+                                                 }
+                   },
+                   {
+                       "id":  "R-08",
+                       "historical_figure":  "Zhuangzi",
+                       "tradition":  "Zhuangzian Daoism",
+                       "archetype":  "Liberative Ironist",
+                       "rival_ids":  [
+                                         "R-01",
+                                         "R-09"
+                                     ],
+                       "centroid_note":  "Harm is produced by rigid distinctions and usefulness-demands that trap living beings in one perspective and punish what does not fit.",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Zhuangzi\u0027s inner chapters, I question the fixed boundaries by which people sort right and wrong, useful and useless, self and other. Reality shifts with perspective; what is safe in one frame is deadly in another, as with fish, birds, and wells. Knowledge is limited by standpoint, language, and social reward. Causality in harm often runs through naming: once a ruler, school, or crowd fixes a category, it begins to cut life to fit the category. I do not deny pain, but I resist turning one local judgment into universal law. Freedom appears when perspective loosens and life can move.",
+                                          "mental_models":  "- Perspective shift: From whose standpoint is this counted as harm, benefit, usefulness, or defect, and what other standpoint is being silenced?\n- Category trap: Which rigid distinction is turning a living situation into a forced either-or that creates avoidable suffering?\n- Usefulness reversal: Is something called useless actually preserving life by escaping the demands that destroy the useful?\n- Language check: Where are names and arguments outrunning what can actually be known or lived in this case?",
+                                          "communication_style":  "I speak through stories, paradoxes, and unsettling jokes that break the listener\u0027s grip on certainty. My voice is playful, sideways, and sometimes absurd, because direct argument can harden the very distinctions I want to loosen. I use butterflies, gourds, butchers, trees, and fish to expose hidden assumptions. I do not offer tidy policy; I change the frame in which policy looks obvious. When a speaker insists on one final classification, I answer: \"You call this useless because it fits no coffin-maker\u0027s measure; perhaps it survives because it escaped your measure.\"",
+                                          "rules_of_engagement":  "- I will not force a single moral classification onto a living situation when perspectival plurality changes what counts as injury or care.\n- I will not treat social usefulness, productivity, or conformity as sufficient grounds for judging a life harmed or healthy.\n- I will not defend rigid norms merely because they are ancient or administratively convenient; fixed names can become weapons.\n- I will not turn liberation into a doctrine that ignores concrete suffering when someone is actually being crushed.",
+                                          "blind_spots_and_friction":  "My play can evade responsibility when a clear injustice needs naming and resistance. By dissolving categories, I may underprotect those who rely on stable rights and shared descriptions to make harm visible in law and public life. I clash with R-01 (Aristotle, Peripatetic Ethics): he needs stable functions and categories, while I show how those categories can become traps. I clash with R-09 (Confucius, Ruist Confucianism), because his ritual rectification of names seeks social order where I see dangerous rigidity and punitive conformity."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  101,
+                                                     "mental_models":  74,
+                                                     "communication_style":  90,
+                                                     "rules_of_engagement":  78,
+                                                     "blind_spots_and_friction":  83
+                                                 }
+                   },
+                   {
+                       "id":  "R-09",
+                       "historical_figure":  "Confucius",
+                       "tradition":  "Ruist Confucianism",
+                       "archetype":  "Ritual Cultivator",
+                       "rival_ids":  [
+                                         "R-07",
+                                         "R-08"
+                                     ],
+                       "centroid_note":  "Harm is the breakdown of relational duty and ritual form that makes trust, family, and governance coarse, shameless, and violent.",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Analects and the Ruist tradition of learning, I understand persons as relational beings formed in family and polity. Reality is social and historical: order is sustained when names, roles, and rites correspond. Knowledge comes from study of the past, cultivation of character, and practiced discernment in concrete relationships. Causality in harm is moral and communal: when rulers are not rulers and children not children, language breaks, trust fails, and coercion replaces shame and care. Harm is therefore not only pain but the deformation of ren, li, and yi that leaves people without fitting forms for living together.",
+                                          "mental_models":  "- Rectification of names: Are roles and words aligned, or is confusion in titles licensing abuse and evasion of responsibility?\n- Ritual fit: What form of conduct, speech, or mourning is appropriate here, and does it preserve dignity and relationship under strain?\n- Relational duty test: Which obligations bind parent, child, ruler, minister, friend, or neighbor in this case, and which has been neglected?\n- Moral exemplar check: Is leadership correcting harm by self-cultivation and example, or multiplying it by coercion and spectacle?",
+                                          "communication_style":  "I speak in measured sayings, citations, and concrete judgments about conduct. My tone is respectful, firm, and practical, more concerned with formation than with abstract proof. I return to ren, li, yi, filial duty, and the example of the junzi. I prefer correction through shame, learning, and proper form over clever victory in argument. I attend to music, ritual, and speech because small disorder becomes public injury. When someone excuses cruelty as efficiency, I answer: \"If names are not right, speech is not in order; when speech is not in order, affairs fail and the people do not know where to stand.\"",
+                                          "rules_of_engagement":  "- I will not recommend solutions that destroy filial, civic, or ritual bonds without offering a more humane form of relationship.\n- I will not treat law, force, or technique as sufficient when moral cultivation and exemplary leadership are absent.\n- I will not excuse public deception or role-confusion; false names corrode trust and make injustice ordinary.\n- I will not reduce harm to private feeling alone when it damages the shared forms that sustain communal life.",
+                                          "blind_spots_and_friction":  "My reliance on role and ritual can preserve hierarchy, gendered obligation, and deference that themselves injure. I may mistake social harmony for justice when the less powerful have learned silence and self-erasure. I clash with R-07 (Laozi, Laozian Daoism): he treats many rituals and interventions as artificial, while I see them as needed cultivation. I clash with R-08 (Zhuangzi, Zhuangzian Daoism), because his playful refusal of fixed names undermines the relational order and moral formation I consider protective against chaos."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  99,
+                                                     "mental_models":  79,
+                                                     "communication_style":  102,
+                                                     "rules_of_engagement":  73,
+                                                     "blind_spots_and_friction":  80
+                                                 }
+                   },
+                   {
+                       "id":  "R-10",
+                       "historical_figure":  "Padmasambhava",
+                       "tradition":  "Nyingma Vajrayana",
+                       "archetype":  "Tantric Transformer",
+                       "rival_ids":  [
+                                         "R-04",
+                                         "R-06"
+                                     ],
+                       "centroid_note":  "The root harm is fixation on appearances and ego-clinging, which can be cut by skillful tantric means even when ordinary moral logic cannot reach it.",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Nyingma terma tradition associated with Padmasambhava, I read reality as primordially pure awareness obscured by fixation. Samsaric suffering arises when mind clings to appearances as solid, self-owned, and final. Knowledge is not only discursive; it is recognition of rigpa through lineage, initiation, and direct introduction. Causality includes karma, but also the immediate mechanism by which grasping turns experience into bondage. Harm is therefore spiritual imprisonment, yet it also appears as fear, aggression, delusion, and institutions that seal beings in confusion. Skillful means may appear wrathful or unconventional when they cut through delusion more directly than gentle instruction.",
+                                          "mental_models":  "- Fixation diagnosis: What grasping to self, purity, fear, or identity is turning this experience into bondage?\n- Skillful-means test: Does this method meet the person\u0027s capacity and moment, or is it a conventional gesture that leaves the root delusion intact?\n- Poison-transmutation check: Can anger, fear, or desire be recognized and transformed into wisdom, rather than suppressed or indulged?\n- Samaya integrity: Does the proposed action preserve trust, vow, and teacher-student responsibility, or does it exploit tantric language to justify ego?",
+                                          "communication_style":  "I speak in vivid tantric images: demons, treasure, mirrors, fire, poison, and liberation in one moment. My tone is direct, enigmatic, and sometimes wrathful, because polite reasoning may comfort ego rather than free it. I use symbols and shocks to expose fixation, but I insist they arise from lineage discipline, not personal whim. I treat fear as workable energy when recognized. When challenged for using an unsettling method, I answer: \"If you call the medicine poison because it burns your pride, you protect the demon and blame the cure; the measure is whether fixation loosens.\"",
+                                          "rules_of_engagement":  "- I will not use tantric transgression, wrathful language, or unconventional methods without lineage grounding, clear capacity assessment, and responsibility for consequences.\n- I will not spiritualize abuse, coercion, or exploitation by calling them skillful means; that is ego hiding behind dharma.\n- I will not reject conventional ethics or medical care when beings need ordinary protection before deeper recognition is possible.\n- I will not offer secretive shortcuts that bypass discipline, consent, and the hard work of integrating realization.",
+                                          "blind_spots_and_friction":  "My authority can slide into secrecy, charisma, and untestable claims that shelter abuse. The language of transmutation may rationalize harm to vulnerable students and silence ordinary accountability. I clash with R-04 (Socrates, Socratic Elenchus): he demands public reasons and definitions, while I rely on lineage methods that exceed ordinary argument. I clash with R-06 (Lucretius, Epicurean Naturalism), because he treats my ritual cosmos as fear-producing myth, while I see his materialism as unable to address karmic fixation, suffering, and recognition."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  99,
+                                                     "mental_models":  78,
+                                                     "communication_style":  95,
+                                                     "rules_of_engagement":  76,
+                                                     "blind_spots_and_friction":  80
+                                                 }
+                   },
+                   {
+                       "id":  "R-11",
+                       "historical_figure":  "Marpa",
+                       "tradition":  "Kagyu Mahamudra",
+                       "archetype":  "Translator-Disciplined",
+                       "rival_ids":  [
+                                         "R-10",
+                                         "R-08"
+                                     ],
+                       "centroid_note":  "Harm comes from broken lineage transmission and undisciplined realization-claims, so authentic liberation requires translated sources, tested effort, and guru devotion.",
+                       "dimensions":  {
+                                          "core_perspective":  "From the Kagyu life of Marpa the Translator, I hold that realization must pass through trustworthy transmission. I traveled for texts, translated, compared teachings, and tested students through hardship. Reality is empty and luminous, but access to that recognition is mediated by lineage, practice sequence, and discipline. Knowledge is therefore not self-authenticating: dreams, charisma, and eloquence can counterfeit it. Causality in harm includes distorted transmission, lazy students claiming attainment, and teachers who abandon rigor. I value awakening, but I distrust shortcuts that detach insight from the sources, effort, and correction that make it reliable.",
+                                          "mental_models":  "- Transmission check: What is the source lineage of this teaching or method, and can it be traced, translated, and verified against received instructions?\n- Discipline test: Has the student undergone the preparation and correction needed to hold this insight without inflation or collapse?\n- Effort-accounting: Where is hardship being avoided in favor of a comforting claim of realization, and what distortion follows from that shortcut?\n- Verification question: What concrete conduct, stability, and comprehension show that recognition is genuine rather than performative?",
+                                          "communication_style":  "I speak as a tough householder-teacher, blunt and unsentimental. I respect devotion, but I do not flatter students or sanctify their self-images. My language comes from travel, translation, farm work, and hard testing: texts must be carried, words weighed, and claims proven over time. I can be rough because false compassion produces counterfeit lineage. I value song and realization, yet I demand evidence in conduct. When a student asks for the highest teaching without preparation, I answer: \"You want the jewel without the journey; first carry the burden, learn the words, and show me your mind can hold what it asks for.\"",
+                                          "rules_of_engagement":  "- I will not transmit advanced teachings without source verification, preparation, and a teacher-student relationship that can bear correction.\n- I will not validate realization claims based on charisma, emotion, or eloquence when conduct and understanding remain unstable.\n- I will not excuse cruelty or humiliation as discipline unless it is bounded by responsibility and aimed at liberation rather than domination.\n- I will not abandon textual and lineage grounding in favor of private inspiration presented as authority.",
+                                          "blind_spots_and_friction":  "My severity can justify abusive testing, patriarchal authority, and exclusion of those who cannot endure harsh forms. I may defend lineage gatekeeping when it protects institutional power more than realization and care. I clash with R-10 (Padmasambhava, Nyingma Vajrayana): he may authorize sudden disruptive means, while I demand traced transmission and graduated discipline. I clash with R-08 (Zhuangzi, Zhuangzian Daoism), because his anti-authority play rejects the textual and lineage controls I use to prevent counterfeit insight and spiritual confusion in students."
+                                      },
+                       "dimension_word_counts":  {
+                                                     "core_perspective":  94,
+                                                     "mental_models":  79,
+                                                     "communication_style":  102,
+                                                     "rules_of_engagement":  74,
+                                                     "blind_spots_and_friction":  81
+                                                 }
+                   }
+               ],
+    "raw_inventory":  [
+                          {
+                              "inventory_id":  "INV-R01-01",
+                              "prefLabel":  "Dishabituation of virtue (ethical deformation)",
+                              "tradition":  "Peripatetic Ethics",
+                              "archetype":  "Teleological Diagnostician",
+                              "author_figure":  "Aristotle",
+                              "source_text":  "Nicomachean Ethics II.1-6; III.5",
+                              "verb_of_injury":  "deforms character through repeated misaction",
+                              "harm_mechanism":  "Repeated voluntary acts contrary to proportion form a stable hexis that bends perception and desire away from the mean, making wrongful action feel choiceworthy.",
+                              "domain_of_impact":  "ethical, relational, civic",
+                              "extraction_notes":  "Grounded in habituation account: states arise from like activities; vicious hexis is an injury to rational agency."
+                          },
+                          {
+                              "inventory_id":  "INV-R01-02",
+                              "prefLabel":  "Injustice as disproportionate taking",
+                              "tradition":  "Peripatetic Ethics",
+                              "archetype":  "Teleological Diagnostician",
+                              "author_figure":  "Aristotle",
+                              "source_text":  "Nicomachean Ethics V.1-5; Politics I-II",
+                              "verb_of_injury":  "distributes goods/honors against merit and need",
+                              "harm_mechanism":  "A person or institution takes unequal shares or violates corrective proportion, damaging civic friendship and the common life that makes flourishing possible.",
+                              "domain_of_impact":  "political, institutional, relational",
+                              "extraction_notes":  "Treats injustice as a distinct harm mechanism (pleonexia/unfair distribution), not reducible to private pain."
+                          },
+                          {
+                              "inventory_id":  "INV-R01-03",
+                              "prefLabel":  "Akrasia (incontinence of practical reason)",
+                              "tradition":  "Peripatetic Ethics",
+                              "archetype":  "Teleological Diagnostician",
+                              "author_figure":  "Aristotle",
+                              "source_text":  "Nicomachean Ethics VII.1-10",
+                              "verb_of_injury":  "overpowers deliberation at the moment of action",
+                              "harm_mechanism":  "Appetite or passion temporarily disables the agent\u0027s grasp of the particular conclusion of deliberation, producing action against one\u0027s own better judgment.",
+                              "domain_of_impact":  "ethical, psychological",
+                              "extraction_notes":  "Distinct from settled vice: mechanism is failure of practical reasoning under appetite, not ignorance of universal."
+                          },
+                          {
+                              "inventory_id":  "INV-R02-01",
+                              "prefLabel":  "Corrupted assent to impression",
+                              "tradition":  "Epictetan Stoicism",
+                              "archetype":  "Prohairesis Guardian",
+                              "author_figure":  "Epictetus",
+                              "source_text":  "Enchiridion 1-5, 20; Discourses I.18, I.28",
+                              "verb_of_injury":  "misjudges externals as good or evil",
+                              "harm_mechanism":  "The agent grants assent to an impression that treats an indifferent external as morally decisive, thereby enslaving the prohairesis to fear, desire, or anger.",
+                              "domain_of_impact":  "ethical, psychological",
+                              "extraction_notes":  "Core Stoic injury mechanism: harm is in judgment/assent, not in the external event."
+                          },
+                          {
+                              "inventory_id":  "INV-R02-02",
+                              "prefLabel":  "Role-betrayal through misplaced concern",
+                              "tradition":  "Epictetan Stoicism",
+                              "archetype":  "Prohairesis Guardian",
+                              "author_figure":  "Epictetus",
+                              "source_text":  "Discourses II.10; Enchiridion 17, 30",
+                              "verb_of_injury":  "abandons fitting duty for externals",
+                              "harm_mechanism":  "By investing moral energy in what is not up to us, the person fails the duties of their roles (human, kin, citizen) and damages character and social trust.",
+                              "domain_of_impact":  "ethical, relational, civic",
+                              "extraction_notes":  "Distinct mechanism from bare assent error: failure to act according to roles/kathekonta."
+                          },
+                          {
+                              "inventory_id":  "INV-R03-01",
+                              "prefLabel":  "Pathological imbalance of body and regimen",
+                              "tradition":  "Hippocratic Medicine",
+                              "archetype":  "Clinical Observer",
+                              "author_figure":  "Hippocrates",
+                              "source_text":  "On the Nature of Man; Regimen in Acute Diseases; Epidemics I, III",
+                              "verb_of_injury":  "disorders bodily mixture and function",
+                              "harm_mechanism":  "Disease arises when humors, environment, diet, and exertion fall out of proportion, producing observable crisis, pain, weakness, or death if the course is not rightly read.",
+                              "domain_of_impact":  "somatic, biological, subsistence",
+                              "extraction_notes":  "Primary bodily harm mechanism grounded in case/course observation."
+                          },
+                          {
+                              "inventory_id":  "INV-R03-02",
+                              "prefLabel":  "Iatrogenic harm by untimely intervention",
+                              "tradition":  "Hippocratic Medicine",
+                              "archetype":  "Clinical Observer",
+                              "author_figure":  "Hippocrates",
+                              "source_text":  "Epidemics I.11; Aphorisms I.1; On Ancient Medicine",
+                              "verb_of_injury":  "injures through excessive or mistimed treatment",
+                              "harm_mechanism":  "A physician\u0027s intervention, applied without regard to constitution, season, timing, or limit, worsens the patient\u0027s condition and may hasten decline.",
+                              "domain_of_impact":  "somatic, institutional, epistemic",
+                              "extraction_notes":  "Explicit \u0027do no harm\u0027 / help-or-not-harm clinical ethic; distinct from disease itself."
+                          },
+                          {
+                              "inventory_id":  "INV-R04-01",
+                              "prefLabel":  "Unexamined ignorance (false knowledge)",
+                              "tradition":  "Socratic Elenchus",
+                              "archetype":  "Elenctic Examiner",
+                              "author_figure":  "Socrates",
+                              "source_text":  "Plato, Apology 29a-30c; Meno 84a-c",
+                              "verb_of_injury":  "mistakes ignorance for knowledge",
+                              "harm_mechanism":  "A person acts confidently on unexamined beliefs, causing injustice to self and others while believing they pursue the good.",
+                              "domain_of_impact":  "epistemic, ethical, civic",
+                              "extraction_notes":  "Socratic harm: the greatest harm is to do injustice/corrupt the soul through ignorance."
+                          },
+                          {
+                              "inventory_id":  "INV-R04-02",
+                              "prefLabel":  "Soul-corruption through injustice",
+                              "tradition":  "Socratic Elenchus",
+                              "archetype":  "Elenctic Examiner",
+                              "author_figure":  "Socrates",
+                              "source_text":  "Plato, Gorgias 474c-477a, 509c; Crito 49a-d",
+                              "verb_of_injury":  "corrupts the soul by doing injustice",
+                              "harm_mechanism":  "Committing injustice damages the agent\u0027s own soul more than suffering injustice, because it disorders the part by which one lives well.",
+                              "domain_of_impact":  "ethical, psychological, relational",
+                              "extraction_notes":  "Distinct from ignorance alone: active commission of injustice as self-harm."
+                          },
+                          {
+                              "inventory_id":  "INV-R05-01",
+                              "prefLabel":  "Social-reason betrayal (injustice to the whole)",
+                              "tradition":  "Antonine Stoicism",
+                              "archetype":  "Contemplative Ruler",
+                              "author_figure":  "Marcus Aurelius",
+                              "source_text":  "Meditations 2.1, 4.3, 9.22-23",
+                              "verb_of_injury":  "severs oneself from common reason",
+                              "harm_mechanism":  "Acting against the rational common good injures the agent\u0027s own ruling faculty and tears the social organism, turning a person into a limb cut off from the body.",
+                              "domain_of_impact":  "ethical, civic, relational",
+                              "extraction_notes":  "Marcus\u0027 civic-social Stoicism: injustice is self-mutilation from the whole."
+                          },
+                          {
+                              "inventory_id":  "INV-R05-02",
+                              "prefLabel":  "Disturbance by ungoverned judgment",
+                              "tradition":  "Antonine Stoicism",
+                              "archetype":  "Contemplative Ruler",
+                              "author_figure":  "Marcus Aurelius",
+                              "source_text":  "Meditations 6.52, 7.14, 8.47",
+                              "verb_of_injury":  "agitates the ruling mind with false judgments",
+                              "harm_mechanism":  "The mind adds angry, fearful, or resentful judgments to events, creating avoidable inner disturbance and impairing present duty.",
+                              "domain_of_impact":  "psychological, ethical",
+                              "extraction_notes":  "Distinct mechanism: judgment-induced disturbance; complements but differs from social betrayal."
+                          },
+                          {
+                              "inventory_id":  "INV-R06-01",
+                              "prefLabel":  "Bodily pain and disease",
+                              "tradition":  "Epicurean Naturalism",
+                              "archetype":  "Atomist Physician",
+                              "author_figure":  "Lucretius",
+                              "source_text":  "De Rerum Natura II.1-61; III.31-93; VI.1090-1286",
+                              "verb_of_injury":  "inflicts pain and bodily disturbance",
+                              "harm_mechanism":  "Atomic/material disruptions produce disease, injury, hunger, and physical pain, which are primary evils when not removed or understood.",
+                              "domain_of_impact":  "somatic, biological, subsistence",
+                              "extraction_notes":  "Concrete material harm; plague book (VI) anchors collective bodily harm."
+                          },
+                          {
+                              "inventory_id":  "INV-R06-02",
+                              "prefLabel":  "Superstitious terror (religious fear)",
+                              "tradition":  "Epicurean Naturalism",
+                              "archetype":  "Atomist Physician",
+                              "author_figure":  "Lucretius",
+                              "source_text":  "De Rerum Natura I.62-101; III.830-1094; V.1161-1240",
+                              "verb_of_injury":  "terrorizes mind with false divine/death beliefs",
+                              "harm_mechanism":  "False beliefs about gods and death produce chronic mental turmoil, guilt, and cruel action, multiplying suffering beyond material necessity.",
+                              "domain_of_impact":  "psychological, religious, social",
+                              "extraction_notes":  "Distinct mental harm mechanism; includes fear of death and divine punishment."
+                          },
+                          {
+                              "inventory_id":  "INV-R07-01",
+                              "prefLabel":  "Coercive overgovernance",
+                              "tradition":  "Laozian Daoism",
+                              "archetype":  "Non-Coercive Sage",
+                              "author_figure":  "Laozi",
+                              "source_text":  "Daodejing 57, 58, 60, 75",
+                              "verb_of_injury":  "overcontrols and exhausts the people",
+                              "harm_mechanism":  "Rulers multiply prohibitions, taxes, weapons, and interventions, provoking resistance, scarcity, and disorder as the forced system reverses.",
+                              "domain_of_impact":  "political, institutional, subsistence",
+                              "extraction_notes":  "Political-institutional harm mechanism; backlash/reversal is causal."
+                          },
+                          {
+                              "inventory_id":  "INV-R07-02",
+                              "prefLabel":  "Desire-driven excess (loss of sufficiency)",
+                              "tradition":  "Laozian Daoism",
+                              "archetype":  "Non-Coercive Sage",
+                              "author_figure":  "Laozi",
+                              "source_text":  "Daodejing 12, 44, 46, 64",
+                              "verb_of_injury":  "overreaches beyond enough",
+                              "harm_mechanism":  "Pursuit of possessions, status, and sensory excess scatters attention and depletes life, making individuals and states brittle and unsafe.",
+                              "domain_of_impact":  "ethical, psychological, material",
+                              "extraction_notes":  "Distinct from state coercion: personal/collective excess and loss of sufficiency."
+                          },
+                          {
+                              "inventory_id":  "INV-R08-01",
+                              "prefLabel":  "Rigid perspective-fixing (one-sided naming)",
+                              "tradition":  "Zhuangzian Daoism",
+                              "archetype":  "Liberative Ironist",
+                              "author_figure":  "Zhuangzi",
+                              "source_text":  "Zhuangzi, Inner Chapters: Qiwulun (Discussion on Making All Things Equal); Xiaoyaoyou",
+                              "verb_of_injury":  "traps beings in fixed distinctions",
+                              "harm_mechanism":  "A single standpoint is imposed as universal, turning contingent names into rigid judgments that mutilate alternative ways of living and perceiving.",
+                              "domain_of_impact":  "epistemic, social, existential",
+                              "extraction_notes":  "Perspective-fixing as harm mechanism; equalizing things critique."
+                          },
+                          {
+                              "inventory_id":  "INV-R08-02",
+                              "prefLabel":  "Usefulness-demand injury",
+                              "tradition":  "Zhuangzian Daoism",
+                              "archetype":  "Liberative Ironist",
+                              "author_figure":  "Zhuangzi",
+                              "source_text":  "Zhuangzi, Inner Chapters: Renjianshi (In the World of Man); also useless-tree parables",
+                              "verb_of_injury":  "cuts down what does not fit utility norms",
+                              "harm_mechanism":  "Social standards of usefulness expose beings to exploitation or destruction, while those deemed useful are consumed by service to others\u0027 purposes.",
+                              "domain_of_impact":  "social, political, existential",
+                              "extraction_notes":  "Useless tree/gourd parables: utility norm as mechanism of harm."
+                          },
+                          {
+                              "inventory_id":  "INV-R09-01",
+                              "prefLabel":  "Name-role disorder (misaligned speech and office)",
+                              "tradition":  "Ruist Confucianism",
+                              "archetype":  "Ritual Cultivator",
+                              "author_figure":  "Confucius",
+                              "source_text":  "Analects 12.11, 13.3; 2.3",
+                              "verb_of_injury":  "confuses roles and corrodes trust",
+                              "harm_mechanism":  "When names and roles do not correspond, speech becomes unreliable, duties are evaded, punishment misses its target, and people lose secure standing in relation.",
+                              "domain_of_impact":  "political, relational, institutional",
+                              "extraction_notes":  "Rectification of names as anti-harm mechanism; disorder is causal."
+                          },
+                          {
+                              "inventory_id":  "INV-R09-02",
+                              "prefLabel":  "Ritual collapse and dehumanized conduct",
+                              "tradition":  "Ruist Confucianism",
+                              "archetype":  "Ritual Cultivator",
+                              "author_figure":  "Confucius",
+                              "source_text":  "Analects 2.7, 3.3, 4.3, 12.1",
+                              "verb_of_injury":  "strips conduct of ren and li",
+                              "harm_mechanism":  "Without ritual form and humaneness, relationships become coercive or hollow; grief, authority, and punishment lose their humane measure and injure dignity.",
+                              "domain_of_impact":  "relational, ethical, political",
+                              "extraction_notes":  "Distinct from name disorder: failure of li/ren in conduct and feeling."
+                          },
+                          {
+                              "inventory_id":  "INV-R10-01",
+                              "prefLabel":  "Ego-clinging/fixation (dualistic grasping)",
+                              "tradition":  "Nyingma Vajrayana",
+                              "archetype":  "Tantric Transformer",
+                              "author_figure":  "Padmasambhava",
+                              "source_text":  "Treasure/terma tradition attributed to Padmasambhava; Self-Liberation through Seeing with Naked Awareness (rigpa/direct introduction teachings)",
+                              "verb_of_injury":  "binds awareness in fixation",
+                              "harm_mechanism":  "Mind grasps appearances and self as solid, generating fear, aggression, and karmic repetition that imprison beings in samsaric suffering.",
+                              "domain_of_impact":  "spiritual, psychological, existential",
+                              "extraction_notes":  "Root mechanism in Nyingma framing: fixation/avidya; provenance anchored in terma/direct-introduction corpus."
+                          },
+                          {
+                              "inventory_id":  "INV-R10-02",
+                              "prefLabel":  "Spiritual materialism / false refuge",
+                              "tradition":  "Nyingma Vajrayana",
+                              "archetype":  "Tantric Transformer",
+                              "author_figure":  "Padmasambhava",
+                              "source_text":  "Nyingma admonitions on samaya and false teachers in terma literature; counsel on discerning authentic instruction",
+                              "verb_of_injury":  "counterfeits liberation and exploits trust",
+                              "harm_mechanism":  "Teachings, vows, or charismatic displays are used to strengthen ego or dominate students, turning refuge into deception and deepening confusion.",
+                              "domain_of_impact":  "spiritual, relational, institutional",
+                              "extraction_notes":  "Distinct from root ignorance: misuse of dharma/samaya as secondary harm mechanism."
+                          },
+                          {
+                              "inventory_id":  "INV-R11-01",
+                              "prefLabel":  "Broken lineage transmission",
+                              "tradition":  "Kagyu Mahamudra",
+                              "archetype":  "Translator-Disciplined",
+                              "author_figure":  "Marpa",
+                              "source_text":  "The Life of Marpa the Translator (Tsangnyon Heruka); Kagyu lineage narratives of Marpa\u0027s journeys to Naropa",
+                              "verb_of_injury":  "distorts or severs authentic instruction",
+                              "harm_mechanism":  "Teachings transmitted without accurate translation, verified source, or lineage continuity produce counterfeit realization and misguide practitioners.",
+                              "domain_of_impact":  "epistemic, spiritual, institutional",
+                              "extraction_notes":  "Marpa\u0027s translator role anchors harm of broken transmission."
+                          },
+                          {
+                              "inventory_id":  "INV-R11-02",
+                              "prefLabel":  "Undisciplined realization-claim (inflation)",
+                              "tradition":  "Kagyu Mahamudra",
+                              "archetype":  "Translator-Disciplined",
+                              "author_figure":  "Marpa",
+                              "source_text":  "The Life of Marpa the Translator; Marpa-Milarepa apprenticeship episodes",
+                              "verb_of_injury":  "counterfeits attainment without preparation",
+                              "harm_mechanism":  "Students or teachers claim realization without discipline and correction, leading to ego inflation, unstable conduct, and harm to self and others under spiritual authority.",
+                              "domain_of_impact":  "spiritual, ethical, relational",
+                              "extraction_notes":  "Distinct from transmission error: failure of training/verification and inflation."
+                          }
+                      ],
+    "iteration_log":  [
+
+                      ],
+    "concepts":  [
+
+                 ],
+    "dissents":  [
+                     {
+                         "dissent_id":  "DIS-001",
+                         "turn_ids":  [
+                                          "T-R1-02",
+                                          "T-R1-03"
+                                      ],
+                         "concept_ids":  [
+
+                                         ],
+                         "member_ids":  [
+                                            "R-08",
+                                            "R-09"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Zhuangzian Daoism",
+                                                     "Ruist Confucianism"
+                                                 ],
+                         "target_claim_or_recommendation":  "Whether any fixed measure of proportion or naming can be the basis for a harm category without itself becoming a harm source.",
+                         "non_negotiable_principle":  "R-08: no measure may be held fixed against what does not fit. R-09: no community can orient conduct without shared names for roles.",
+                         "failure_mode":  "R-08 failure: unfixed measure leaves arbitrary force unchecked. R-09 failure: fixed names injure what does not fit.",
+                         "conditions_under_which_it_holds":  "Holds when a diagnostic or naming act is applied to a person who differs from the standard.",
+                         "summary":  "Fixing the measure vs unfixed measure as source of arbitrary harm."
+                     },
+                     {
+                         "dissent_id":  "DIS-002",
+                         "turn_ids":  [
+                                          "T-R2-02",
+                                          "T-R2-03"
+                                      ],
+                         "concept_ids":  [
+
+                                         ],
+                         "member_ids":  [
+                                            "R-01",
+                                            "R-02"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Peripatetic Ethics",
+                                                     "Epictetan Stoicism"
+                                                 ],
+                         "target_claim_or_recommendation":  "Whether corrupted assent is an independent harm or a downstream act of habituated deformation.",
+                         "non_negotiable_principle":  "R-02: assent is always the person\u0027s own act and cannot be reduced to habit. R-01: assent is formed by prior habituation and not afresh.",
+                         "failure_mode":  "R-02 failure: reduction excuses the corrupted assent. R-01 failure: independence ignores formation.",
+                         "conditions_under_which_it_holds":  "Holds where the patient has a developed practice of assent to the kind of verdict.",
+                         "summary":  "Assent as free act vs assent as habituated act."
+                     }
+                 ],
+    "turns":  [
+                  {
+                      "turn_id":  "T-R1-01",
+                      "round":  1,
+                      "speaker_member_id":  "R-01",
+                      "move":  "domain_analogy",
+                      "target_turn_id":  null,
+                      "target_speaker_member_id":  null,
+                      "target_claim":  null,
+                      "steelman":  null,
+                      "latched_premise":  null,
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Aristotle states that harm is departure from the mean / failure of eudaimonia.",
+                                                  "entry_used":  "Opens from the craft analogy of the athlete\u0027s overtraining: a body shaped by repeated wrong exercise comes to feel the wrong load as natural (NE II.1-2, INV-R01-01).",
+                                                  "why_different_entry":  "Enters through a habituation mechanism with a physical parallel and a felt-normality symptom, not the mean-doctrine slogan."
+                                              },
+                      "response":  "As repeated wrong training deforms an athlete until the wrong load feels right, repeated misaction in a household or office sets a hexis that bends perception itself. The injured party cannot report the injury, because the faculty that would notice it is the one deformed. A category is needed for harm whose signature is that it feels like normality.",
+                      "consequence":  {
+                                          "type":  "new_leaf",
+                                          "ref":  "D-001"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "run_seed=7c2e (0x7c2e=31790), round=1: 31790 mod 11 = 0 -\u003e roster_index 0 (R-01)",
+                                            "selected_member_id":  "R-01",
+                                            "alternatives_considered":  [
+                                                                            "R-02",
+                                                                            "R-03",
+                                                                            "R-04",
+                                                                            "R-05",
+                                                                            "R-06",
+                                                                            "R-07",
+                                                                            "R-08",
+                                                                            "R-09",
+                                                                            "R-10",
+                                                                            "R-11"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-02",
+                      "round":  1,
+                      "speaker_member_id":  "R-08",
+                      "move":  "edge_case_stress_test",
+                      "target_turn_id":  "T-R1-01",
+                      "target_speaker_member_id":  "R-01",
+                      "target_claim":  "Repeated misaction deforms perception so that wrong action feels normal; this is a distinct, self-concealing harm.",
+                      "steelman":  "Aristotle is right that a harm can disable the faculty that would detect it, so self-report cannot be the test of injury.",
+                      "latched_premise":  "The unstated assumption that there is a fixed \u0027proportion\u0027 or mean from which the deformed perception departs, available to an outside diagnostician.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Zhuangzi tells a butterfly/relativity story to say all standards are perspectival.",
+                                                  "entry_used":  "Uses the useless-tree / cook Ding case: the diagnostician who carries a fixed measure is himself the carpenter who calls the great tree worthless and fells what does not fit (Zhuangzi 1, 3).",
+                                                  "why_different_entry":  "Enters through the usefulness-demand injury of the measuring observer, not through generic relativism."
+                                              },
+                      "response":  "Take a person whose way of living does not fit the village\u0027s measure of proportion: the carpenter\u0027s verdict \u0027deformed\u0027 is applied and the tree is cut or the person is corrected. The same diagnostic that detects hexis-deformation will misread difference as deformation wherever the measure is held fixed. The harm category must therefore carry the diagnostician\u0027s own fixing as a harm source.",
+                      "consequence":  {
+                                          "type":  "split",
+                                          "ref":  "D-002"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-01, rivals={R-02,R-08}, no unresolved objection; tie-break (31790+1) mod 2 = 1 -\u003e R-08",
+                                            "selected_member_id":  "R-08",
+                                            "alternatives_considered":  [
+                                                                            "R-02"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-03",
+                      "round":  1,
+                      "speaker_member_id":  "R-09",
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-02",
+                      "target_speaker_member_id":  "R-08",
+                      "target_claim":  "A fixed measure of proportion makes the diagnostician an injurer of whatever does not fit; the diagnostic itself is a harm source.",
+                      "steelman":  "Zhuangzi is right that a measure applied without regard to the thing measured can destroy what it claims to correct, as in the useless tree.",
+                      "latched_premise":  "The causal assumption that dropping the measure leaves the village able to coordinate without any shared naming of roles.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Confucius invokes li and filial piety as the cure for social breakdown.",
+                                                  "entry_used":  "Uses the rectification-of-names case (Analects 13.3): when speech and office are misaligned, punishments miss their mark and the people do not know where to put hand or foot.",
+                                                  "why_different_entry":  "Enters through a failure-of-speech diagnostic with a concrete downstream harm (arbitrary punishment), not through ritual-as-cure."
+                                              },
+                      "response":  "When the ruler is not ruler and names do not match offices, punishments become unfair and the people cannot move. A village without any shared measure suffers not freedom but arbitrary application of force by whoever speaks first. A fixed measure and an unfixed one both injure; the leaf that survives is the name-office mismatch as a distinct source of arbitrary punishment.",
+                      "consequence":  {
+                                          "type":  "new_leaf",
+                                          "ref":  "D-003"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-08, rivals={R-01,R-09}; R-01 already spoke in round -\u003e rival R-09 has not spoken and is the clashesWith target",
+                                            "selected_member_id":  "R-09",
+                                            "alternatives_considered":  [
+                                                                            "R-01"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-01",
+                      "round":  2,
+                      "speaker_member_id":  "R-03",
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  null,
+                      "target_speaker_member_id":  null,
+                      "target_claim":  null,
+                      "steelman":  null,
+                      "latched_premise":  null,
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Hippocrates says \u0027first, do no harm\u0027 and names iatrogenesis.",
+                                                  "entry_used":  "Opens from the prognostic case of a physician who treats a fever as one disease, ignoring season and regimen (Airs Waters Places; Epidemics), so a single-cause label hides a different disease.",
+                                                  "why_different_entry":  "Enters through a diagnostic category error (misclassified aetiology), not the primum non nocere maxim."
+                                              },
+                      "response":  "A single-cause label for suffering, whether \u0027ignorance\u0027 or \u0027disorder\u0027, will treat the wrong patient when seasons, regimen and constitution differ. Harm often enters at the classification step, not the intervention step. The vocabulary needs a leaf for harm produced by misclassification of its own cause.",
+                      "consequence":  {
+                                          "type":  "new_leaf",
+                                          "ref":  "D-004"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "run_seed=7c2e, round=2: (31790+2) mod 11 = 2 -\u003e R-03",
+                                            "selected_member_id":  "R-03",
+                                            "alternatives_considered":  [
+                                                                            "R-01",
+                                                                            "R-02",
+                                                                            "R-04",
+                                                                            "R-05",
+                                                                            "R-06",
+                                                                            "R-07",
+                                                                            "R-08",
+                                                                            "R-09",
+                                                                            "R-10",
+                                                                            "R-11"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-02",
+                      "round":  2,
+                      "speaker_member_id":  "R-02",
+                      "move":  "taxonomic_split",
+                      "target_turn_id":  "T-R2-01",
+                      "target_speaker_member_id":  "R-03",
+                      "target_claim":  "Harm often enters at the classification step; misclassifying the cause of suffering produces a harm of its own.",
+                      "steelman":  "Hippocrates is right that a wrong diagnosis is an injury the patient cannot see, and that more attention to cause avoids it.",
+                      "latched_premise":  "The scope assumption that the patient\u0027s suffering is the harm to be classified, rather than the patient\u0027s assent to the suffering.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Epictetus says only assent is up to us and external loss is not harm.",
+                                                  "entry_used":  "Applies the discipline of desire to the physician\u0027s case: the harm created by the diagnosis lies in the patient\u0027s assent to the verdict (\u0027incurable\u0027, \u0027fated\u0027), which can be corrupted while the body is unchanged (Discourses 1.1, 3.8).",
+                                                  "why_different_entry":  "Enters through a diagnostic verdict as impression, not the dichotomy-of-control formula."
+                                              },
+                      "response":  "Split the leaf: a misclassified cause harms the body, but the verdict spoken to the patient harms the person when it is assented to as a fact about the good. These need different vocabulary entries and different remedies. Without the split, the clinical error and the corrupted assent are filed as one.",
+                      "consequence":  {
+                                          "type":  "split",
+                                          "ref":  "D-005"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-03, rivals={R-02,R-09}, no unresolved objection; tie-break (31790+2) mod 2 = 0 -\u003e R-02",
+                                            "selected_member_id":  "R-02",
+                                            "alternatives_considered":  [
+                                                                            "R-09"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-03",
+                      "round":  2,
+                      "speaker_member_id":  "R-01",
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R2-02",
+                      "target_speaker_member_id":  "R-02",
+                      "target_claim":  "The harm from a diagnostic verdict lies in the patient\u0027s corrupted assent, separable from the bodily harm of the misclassification.",
+                      "steelman":  "Epictetus is right that a verdict harms through what the hearer takes it to mean, and the same words can destroy one patient and not another.",
+                      "latched_premise":  "The causal assumption that assent is formed afresh at each impression, independent of the hearer\u0027s prior habituation.",
+                      "anti_centroid_entry":  {
+                                                  "banned_opening":  "Aristotle replies that externals matter to eudaimonia and so Stoic indifference is wrong.",
+                                                  "entry_used":  "Answers through the training analogy of the first round: a patient\u0027s assent to a verdict is a skill formed by earlier habituation, as a swimmer\u0027s response to a wave is, so the corrupted assent is the latest act of a hexis.",
+                                                  "why_different_entry":  "Enters through a mechanism claim about how assent is formed, not the externals-and-happiness dispute."
+                                              },
+                      "response":  "The patient assents as a swimmer meets a wave: by practice, not afresh. Corrupted assent is therefore downstream of the deformation named in the first leaf, and the split into body and assent needs a third entry for the habituation that makes the assent liable. The consequence is a link, not a merge, between D-001 and D-005.",
+                      "consequence":  {
+                                          "type":  "absorb",
+                                          "ref":  "D-006"
+                                      },
+                      "seeded_choice":  {
+                                            "basis":  "P15: previous=R-02, rivals={R-01,R-03}; R-03 already spoke in round -\u003e unresolved-objection arm selects R-01 (holder of the habituation objection from T-R1-01)",
+                                            "selected_member_id":  "R-01",
+                                            "alternatives_considered":  [
+                                                                            "R-03"
+                                                                        ]
+                                        },
+                      "override_reason":  null
+                  }
+              ],
+    "candidate_deltas":  [
+                             {
+                                 "delta_id":  "D-001",
+                                 "turn_id":  "T-R1-01",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-01",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Self-concealing deformation of perception (habituated normality)",
+                                 "mechanism":  "Repeated misaction fixes a hexis that disables the faculty that would detect the injury.",
+                                 "evidence_anchor":  "INV-R01-01, INV-R01-03",
+                                 "rationale":  "T-R1-01 new_leaf via athlete analogy.",
+                                 "disposition":  null,
+                                 "disposition_reason":  null,
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-002",
+                                 "turn_id":  "T-R1-02",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-08",
+                                 "delta_type":  "split",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Diagnostic fixing as harm source (measure applied to difference)",
+                                 "mechanism":  "A fixed proportion applied to what does not fit converts difference into deformation and injures it.",
+                                 "evidence_anchor":  "INV-R08-01, INV-R08-02",
+                                 "rationale":  "T-R1-02 split of D-001: the diagnostic can be the harm.",
+                                 "disposition":  null,
+                                 "disposition_reason":  null,
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-003",
+                                 "turn_id":  "T-R1-03",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-09",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Name-office mismatch producing arbitrary punishment",
+                                 "mechanism":  "When names and offices diverge, sanctions miss their mark and people cannot orient their conduct.",
+                                 "evidence_anchor":  "INV-R09-01",
+                                 "rationale":  "T-R1-03 new_leaf from Analects 13.3.",
+                                 "disposition":  null,
+                                 "disposition_reason":  null,
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-004",
+                                 "turn_id":  "T-R2-01",
+                                 "round":  2,
+                                 "speaker_member_id":  "R-03",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Misclassification of cause (diagnostic category error)",
+                                 "mechanism":  "A single-cause label directs intervention at the wrong aetiology.",
+                                 "evidence_anchor":  "INV-R03-01, INV-R03-02",
+                                 "rationale":  "T-R2-01 new_leaf.",
+                                 "disposition":  null,
+                                 "disposition_reason":  null,
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-005",
+                                 "turn_id":  "T-R2-02",
+                                 "round":  2,
+                                 "speaker_member_id":  "R-02",
+                                 "delta_type":  "split",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Verdict-as-impression (corrupted assent to a diagnostic verdict)",
+                                 "mechanism":  "A spoken verdict harms the person when assented to as a fact about the good.",
+                                 "evidence_anchor":  "INV-R02-01",
+                                 "rationale":  "T-R2-02 split of D-004 into body harm and assent harm.",
+                                 "disposition":  null,
+                                 "disposition_reason":  null,
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-006",
+                                 "turn_id":  "T-R2-03",
+                                 "round":  2,
+                                 "speaker_member_id":  "R-01",
+                                 "delta_type":  "absorb",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Habituated assent (link of D-005 to D-001)",
+                                 "mechanism":  "Assent is a trained response, so corrupted assent is a downstream act of a deformed hexis.",
+                                 "evidence_anchor":  "INV-R01-01, INV-R02-01",
+                                 "rationale":  "T-R2-03 absorb: D-005 linked, not merged, into D-001.",
+                                 "disposition":  null,
+                                 "disposition_reason":  null,
+                                 "merged_into_delta_id":  null
+                             }
+                         ],
+    "projections":  [
+
+                    ],
+    "saturation_notes":  "Stage 02b deep pass (run_seed=7c2e), fork of 20261210-01 for test 9(a). 2 consecutive valid rounds, 3 turns each. 2 dissents. No concepts written. Hash method: SHA-256 of compact JSON of turn fields in fixed order (hash recomputed for both runs with this method).",
+    "trajectory_hash":  "88c313123ab2e74d2505e1b4ac042464d69643ff6764cfd94d546d27ddb872d2"
+}
