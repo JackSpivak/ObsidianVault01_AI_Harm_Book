@@ -32,7 +32,7 @@ No files were committed by this chat.
 
 ## Run executed (stages 01-04)
 
-**Ledger:** `copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261210-01.ledger.json` (new run; not the 12-08 compressed roster).
+**Ledger:** `copilot/runs/harm_pipeline_runs/ancient-council__2026-12-10T0940Z__sa3f1.ledger.json` (new run; not the 12-08 compressed roster).
 
 - **Stage 01 (regenerated roster):** same 12-08 ancient-council scope (11 members, 7 traditions) with D17-tightened tradition labels; `run_seed=a3f1`, `deliberation_mode=deep`. 4823 persona words total, floor 4015; all mechanical D17 gates pass (`ho:personaWordCount` present, rival refs present, centroid note present, no compression placeholders). Stage 01 complete.
 - **Stage 02:** `raw_inventory` 23 items (all members ≥2), 11 projections, no `concepts`; advanced to `02b-deliberator`.
@@ -54,7 +54,7 @@ No files were committed by this chat.
 
 ## Open / next
 
-1. **Test 9(a) (still pending):** fork `hovoc-v4-ancient-council-20261210-01.ledger.json` at post-02/pre-02b state to a second run with a different `run_seed` (same roster/question), run 02b on both, compare `trajectory_hash` / move distribution / delta counts / tree shape.
+1. **Test 9(a) (still pending):** fork `ancient-council__2026-12-10T0940Z__sa3f1.ledger.json` at post-02/pre-02b state to a second run with a different `run_seed` (same roster/question), run 02b on both, compare `trajectory_hash` / move distribution / delta counts / tree shape.
 2. **Stage 05:** decide P10/P11 (`run_id`/artifacts), settle `ho:` def base alignment (`/ho/def#` vs `/hovoc/def#`), then amend `scripts/export-ttl.ps1` for P12/P13 + run-note contract and run a conforming/prototype export as appropriate.
 3. **Adopt-A log row:** verify/restore the 2026-12-07 adopt-A row in [[Decisions_Log]] (handoff notes it missing).
 4. **P9 still open:** does a category classify a harm, respond to it, or both (blocks narrative property semantics; does not block P12/P13 IRI form).
@@ -67,7 +67,7 @@ No files were committed by this chat.
 - `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md` (updated)
 - `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/02-domain-enumerator.md` (updated)
 - `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/03-perspective-iterator.md` (updated)
-- `copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261210-01.ledger.json` (new run ledger, stages 01-04 complete)
+- `copilot/runs/harm_pipeline_runs/ancient-council__2026-12-10T0940Z__sa3f1.ledger.json` (new run ledger, stages 01-04 complete)
 - `00_Admin_and_Decisions/Decisions_Log.md` (P12/P13 appended)
 - `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md` (P12/P13 status updated)
 - `01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Deliberation Stage.md` (status/next step updated)

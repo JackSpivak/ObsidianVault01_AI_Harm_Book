@@ -1,4 +1,4 @@
-﻿---
+---
 type: session
 status: developing
 tags: [handoff, ontology/pipeline, pipeline/deliberation, pipeline/ledger]
@@ -21,7 +21,7 @@ latest_session: "[[2026-12-10 Deliberation Stage Implementation and P12-P13 Sess
 
 - **Implemented (D17/D18):** the persona half. Stage 01 is a rejection gate on measurable budgets, `centroid_note` is required per member, and the roster is rendered verbatim. Personas are instruments, not captions.
 - **Implemented 2026-12-10 (deliberation contract D4/D5/D7/D8/P14/P15/P2):** `modules/02b-deliberator.md` added; ledger schema extended with `run_seed`, `deliberation_mode`, `trajectory_hash`, `turns[]`, `candidate_deltas[]` and D8 dissent fields (`active_stage` includes `02b-deliberator`; top-level 16 / roster 8 / dissent 10; required unchanged). `SKILL.md` and modules 01/02/03 updated (02 discovery-only, 02b deliberation, 03 synthesis + P14 consumption + P4 node-critique uptake + D8). Turn record is the utterance (no debate-then-summarize); 02b does not write `concepts`.
-- **Run evidence (2026-12-10):** `copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261210-01.ledger.json` (D17-passing regenerated roster, 11 members, seed `a3f1`, deep) advanced 01->02->02b->03->04 (`active_stage=05-exporter`). 02b: 6 turns, 2 rounds, 6 candidate_deltas, 2 dissents, `trajectory_hash=fba0569c3e540b93223e8297ca443dba5d102d316d3989d934f9e4d5ab2ea156`. 03: 21 concepts, all 6 deltas adopted (P14 satisfied), both dissents preserved with reasons. 04: 21/21 `metadata_complete`. Stage 05 not run.
+- **Run evidence (2026-12-10):** `copilot/runs/harm_pipeline_runs/ancient-council__2026-12-10T0940Z__sa3f1.ledger.json` (D17-passing regenerated roster, 11 members, seed `a3f1`, deep) advanced 01->02->02b->03->04 (`active_stage=05-exporter`). 02b: 6 turns, 2 rounds, 6 candidate_deltas, 2 dissents, `trajectory_hash=fba0569c3e540b93223e8297ca443dba5d102d316d3989d934f9e4d5ab2ea156`. 03: 21 concepts, all 6 deltas adopted (P14 satisfied), both dissents preserved with reasons. 04: 21/21 `metadata_complete`. Stage 05 not run.
 - **Not yet done:** test 9(a) (same roster/question, two seeds, compare `trajectory_hash` / move distribution / deltas / tree shape) - needs a post-02/pre-02b fork with a different `run_seed`. Stage 05 export not run (P10/P11 open; def-base/partition amendments pending).
 - **Blocking:** none of the deliberation decisions are open. Remaining work is 9(a) evidence and downstream export decisions (P10/P11, def-base alignment).
 
@@ -93,7 +93,7 @@ Two thresholds are **invented here, not inherited**, and must be labelled as suc
 
 Steps 1-4 implemented 2026-12-10 (see [[2026-12-10 Deliberation Stage Implementation and P12-P13 Session]]). Remaining:
 
-1. **Run test 9(a):** fork `copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261210-01.ledger.json` at post-02/pre-02b state to a second run with a different `run_seed` (same roster/question), run 02b on both, compare `trajectory_hash`, move distribution, delta counts and tree shape. If the two runs do not differ at move level, the mechanics failed and the log will say where. Do not run on a D17-failing roster.
+1. **Run test 9(a):** fork `copilot/runs/harm_pipeline_runs/ancient-council__2026-12-10T0940Z__sa3f1.ledger.json` at post-02/pre-02b state to a second run with a different `run_seed` (same roster/question), run 02b on both, compare `trajectory_hash`, move distribution, delta counts and tree shape. If the two runs do not differ at move level, the mechanics failed and the log will say where. Do not run on a D17-failing roster.
 2. **Stage 05 (prototype/conforming export):** decide P10/P11 (`run_id`/artifacts), settle `ho:` def base alignment (`https://w3id.org/ho/def#` vs `/hovoc/def#`), then amend `scripts/export-ttl.ps1` for P12/P13 + run-note contract and run export. Do not mint final category IRIs outside the confirmed P12/P13 form.
 3. **Verify/restore adopt-A 2026-12-07 row** in [[Decisions_Log]] (blocking note carried from catalog handoff).
 
@@ -125,5 +125,5 @@ Steps 1-4 implemented 2026-12-10 (see [[2026-12-10 Deliberation Stage Implementa
 
 ## Previous sessions
 
-- [[2026-12-10 Deliberation Stage Implementation and P12-P13 Session]] - implemented 02b/schema/module updates; regenerated D17 roster; ran 01-04 on hovoc-v4-ancient-council-20261210-01; confirmed P12/P13; 9(a)/05 pending.
+- [[2026-12-10 Deliberation Stage Implementation and P12-P13 Session]] - implemented 02b/schema/module updates; regenerated D17 roster; ran 01-04 on ancient-council__2026-12-10T0940Z__sa3f1; confirmed P12/P13; 9(a)/05 pending.
 - (Opened 2026-12-09 from the design note after a review found P3-P6 unowned by either handoff.)
