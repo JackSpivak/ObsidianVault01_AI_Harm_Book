@@ -3,12 +3,13 @@
     "domain":  "Harm (injury, suffering, and damage) across human life, including socio-technical/AI-mediated contexts",
     "run_seed":  "a3f1",
     "deliberation_mode":  "deep",
-    "active_stage":  "04-metadata-populator",
+    "active_stage":  "05-exporter",
     "completed_stages":  [
                              "01-council-instantiator",
                              "02-domain-enumerator",
                              "02b-deliberator",
-                             "03-perspective-iterator"
+                             "03-perspective-iterator",
+                             "04-metadata-populator"
                          ],
     "scheme":  {
                    "scheme_iri":  "https://w3id.org/hovoc/ancient-council/",
@@ -639,9 +640,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Habituated character deformation",
+                                             "skos:altLabel":  [
+                                                                   "vicious habituation",
+                                                                   "ethical deformation"
+                                                               ],
+                                             "skos:definition":  "Harm in which repeated voluntary misactions form a stable vicious disposition, distorting perception and desire away from the mean.",
+                                             "skos:scopeNote":  "Applies when conduct has become character-forming habit; excludes isolated error or akratic lapse without settled hexis.",
+                                             "skos:example":  [
+                                                                  "A leader normalizes petty corruption until dishonest gain feels prudent and honorable.",
+                                                                  "Daily contempt in speech hardens into a character that cannot recognize injustice."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-03"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Nicomachean Ethics II.1-6; III.5"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Aristotle",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Peripatetic Ethics",
+                                             "ho:archetype":  "Teleological Diagnostician",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); Stage 02 inventory INV-R01-01; no 02b delta.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Peripatetic Ethics as articulated by Aristotle; source anchor: Nicomachean Ethics II.1-6; III.5."
                                          }
                      },
                      {
@@ -668,9 +700,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Disproportionate distribution / pleonexia",
+                                             "skos:altLabel":  [
+                                                                   "pleonexia",
+                                                                   "unjust distribution"
+                                                               ],
+                                             "skos:definition":  "Harm caused by taking or assigning shares against proportion, violating distributive or corrective justice and damaging civic trust.",
+                                             "skos:scopeNote":  "Includes material, honor, and office allocations; excludes proportionate penalties or merited distinctions.",
+                                             "skos:example":  [
+                                                                  "An official allocates public funds to allies despite equal civic claims.",
+                                                                  "A court imposes compensation that ignores the scale of loss."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-14"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Nicomachean Ethics V.1-5; Politics I-II"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Aristotle",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Peripatetic Ethics",
+                                             "ho:archetype":  "Teleological Diagnostician",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R01-02.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Peripatetic Ethics as articulated by Aristotle; source anchor: Nicomachean Ethics V.1-5; Politics I-II."
                                          }
                      },
                      {
@@ -697,9 +760,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Akrasia (practical-reason override)",
+                                             "skos:altLabel":  [
+                                                                   "incontinence",
+                                                                   "weakness of will"
+                                                               ],
+                                             "skos:definition":  "Harmful action produced when appetite or passion overrides an agent\u0027s deliberative conclusion at the moment of action.",
+                                             "skos:scopeNote":  "Applies to episodic override of known better judgment; excludes settled vice (AC-01) and mere ignorance.",
+                                             "skos:example":  [
+                                                                  "A person resolves to tell the truth but lies under sudden fear of embarrassment.",
+                                                                  "An official knows a bribe is wrong yet accepts it in appetite-driven panic."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-01"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Nicomachean Ethics VII.1-10"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Aristotle",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Peripatetic Ethics",
+                                             "ho:archetype":  "Teleological Diagnostician",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R01-03.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Peripatetic Ethics as articulated by Aristotle; source anchor: Nicomachean Ethics VII.1-10."
                                          }
                      },
                      {
@@ -726,9 +820,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Corrupted assent to externals",
+                                             "skos:altLabel":  [
+                                                                   "misjudged impression",
+                                                                   "false assent"
+                                                               ],
+                                             "skos:definition":  "Harm arising when assent treats an indifferent external as morally good or evil, enslaving moral agency to fear or desire.",
+                                             "skos:scopeNote":  "Applies to judgments about externals within choice; excludes bodily injury itself except through added assent.",
+                                             "skos:example":  [
+                                                                  "A worker treats insult as ruin and responds with rage that compromises integrity.",
+                                                                  "A patient treats illness as moral evil and abandons honest duties in despair."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-10"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Enchiridion 1-5,20; Discourses I.18,I.28"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Epictetus",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Epictetan Stoicism",
+                                             "ho:archetype":  "Prohairesis Guardian",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R02-01; contested in R1 by R-03/R-01 context.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Epictetan Stoicism as articulated by Epictetus; source anchor: Enchiridion 1-5,20; Discourses I.18,I.28."
                                          }
                      },
                      {
@@ -755,9 +880,39 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Role-betrayal by misplaced concern",
+                                             "skos:altLabel":  [
+                                                                   "neglected role-duty"
+                                                               ],
+                                             "skos:definition":  "Harm caused by investing concern in uncontrollables while failing the duties required by one\u0027s roles and relationships.",
+                                             "skos:scopeNote":  "Applies where role obligations are clear; excludes refusal of unjust roles that themselves require wrongdoing.",
+                                             "skos:example":  [
+                                                                  "A parent fixates on reputation and neglects a child\u0027s urgent need.",
+                                                                  "A citizen obsesses over fate and ignores a duty to give honest testimony."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-04"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Discourses II.10; Enchiridion 17,30"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Epictetus",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Epictetan Stoicism",
+                                             "ho:archetype":  "Prohairesis Guardian",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R02-02.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Epictetan Stoicism as articulated by Epictetus; source anchor: Discourses II.10; Enchiridion 17,30."
                                          }
                      },
                      {
@@ -784,9 +939,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Pathological bodily imbalance",
+                                             "skos:altLabel":  [
+                                                                   "bodily disease",
+                                                                   "humoral imbalance"
+                                                               ],
+                                             "skos:definition":  "Somatic harm produced by imbalance in body, regimen, and environment, manifesting as disease, pain, weakness, or death.",
+                                             "skos:scopeNote":  "Applies to observable pathological course; excludes purely moralized suffering without clinical signs.",
+                                             "skos:example":  [
+                                                                  "A fever worsens after poor regimen during seasonal heat.",
+                                                                  "Chronic exhaustion follows prolonged labor without food and rest."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-11"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "On the Nature of Man; Regimen in Acute Diseases; Epidemics I,III"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Hippocrates",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Hippocratic Medicine",
+                                             "ho:archetype":  "Clinical Observer",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R03-01.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Hippocratic Medicine as articulated by Hippocrates; source anchor: On the Nature of Man; Regimen in Acute Diseases; Epidemics I,III."
                                          }
                      },
                      {
@@ -813,9 +999,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Iatrogenic mistimed intervention",
+                                             "skos:altLabel":  [
+                                                                   "iatrogenic injury",
+                                                                   "mistimed treatment harm"
+                                                               ],
+                                             "skos:definition":  "Harm caused by medical intervention applied without regard to constitution, timing, or limits, worsening the patient\u0027s condition.",
+                                             "skos:scopeNote":  "Applies to helper-caused clinical harm; excludes unavoidable side effects disclosed and proportionate to need.",
+                                             "skos:example":  [
+                                                                  "An aggressive purge during crisis weakens an already depleted patient.",
+                                                                  "A physician treats a theory and ignores worsening bedside signs."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-08"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Epidemics I.11; Aphorisms I.1; On Ancient Medicine"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Hippocrates",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Hippocratic Medicine",
+                                             "ho:archetype":  "Clinical Observer",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R03-02; D-001 context reinforced care-vs-confident-action tension.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Hippocratic Medicine as articulated by Hippocrates; source anchor: Epidemics I.11; Aphorisms I.1; On Ancient Medicine."
                                          }
                      },
                      {
@@ -843,9 +1060,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Confident-ignorance injury",
+                                             "skos:altLabel":  [
+                                                                   "unexamined certainty harm"
+                                                               ],
+                                             "skos:definition":  "Harm produced when confident but unexamined belief authorizes action that injures others while claiming justice or care.",
+                                             "skos:scopeNote":  "Applies where certainty outruns justification; excludes fallible action taken with examination and openness to refutation.",
+                                             "skos:example":  [
+                                                                  "Officials impose harsh punishment unable to explain how it improves the punished.",
+                                                                  "A team deploys an AI policy assuming fairness without testing its effects."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-09",
+                                                                  "AC-07"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Plato, Apology 29a-30c; Meno 84a-c"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Socrates",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Socratic Elenchus",
+                                             "ho:archetype":  "Elenctic Examiner",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R04-01; adopted delta D-001 (T-R1-01).. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Socratic Elenchus as articulated by Socrates; source anchor: Plato, Apology 29a-30c; Meno 84a-c."
                                          }
                      },
                      {
@@ -872,9 +1120,39 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Soul-corruption by committing injustice",
+                                             "skos:altLabel":  [
+                                                                   "self-corruption by injustice"
+                                                               ],
+                                             "skos:definition":  "Harm to the agent\u0027s own soul caused by committing injustice, disordering the capacity by which one lives well.",
+                                             "skos:scopeNote":  "Applies to unjust acts by the agent; distinct from suffering injustice, which harms differently.",
+                                             "skos:example":  [
+                                                                  "A judge knowingly rules falsely to gain favor and deforms their own character.",
+                                                                  "A person cheats a partner and becomes unable to live with truthful relations."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-08"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Plato, Gorgias 474c-477a,509c; Crito 49a-d"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Socrates",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Socratic Elenchus",
+                                             "ho:archetype":  "Elenctic Examiner",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R04-02.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Socratic Elenchus as articulated by Socrates; source anchor: Plato, Gorgias 474c-477a,509c; Crito 49a-d."
                                          }
                      },
                      {
@@ -902,9 +1180,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Common-reason betrayal",
+                                             "skos:altLabel":  [
+                                                                   "betrayal of common reason"
+                                                               ],
+                                             "skos:definition":  "Harm in which an agent acts against the rational common good, severing self from social whole and injuring judgment.",
+                                             "skos:scopeNote":  "Applies to social-moral betrayal in shared life; excludes mere disagreement over policy pursued in good faith.",
+                                             "skos:example":  [
+                                                                  "A ruler uses public power for private resentment against citizens.",
+                                                                  "An official spreads contempt that fractures cooperative civic action."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-04",
+                                                                  "AC-05"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Meditations 2.1,4.3,9.22-23"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Marcus Aurelius",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Antonine Stoicism",
+                                             "ho:archetype":  "Contemplative Ruler",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R05-01.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Antonine Stoicism as articulated by Marcus Aurelius; source anchor: Meditations 2.1,4.3,9.22-23."
                                          }
                      },
                      {
@@ -931,9 +1240,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Material pain and bodily disturbance",
+                                             "skos:altLabel":  [
+                                                                   "bodily pain",
+                                                                   "material disturbance"
+                                                               ],
+                                             "skos:definition":  "Harm consisting in bodily pain, disease, hunger, or material disturbance produced by natural causes and avoidable conditions.",
+                                             "skos:scopeNote":  "Applies to concrete somatic/material injury; excludes mental terror except where it causes bodily disturbance.",
+                                             "skos:example":  [
+                                                                  "Plague spreads through crowded conditions causing preventable death and pain.",
+                                                                  "Workers suffer injury from unsafe material conditions."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-06"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "De Rerum Natura II.1-61; III.31-93; VI.1090-1286"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Lucretius",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Epicurean Naturalism",
+                                             "ho:archetype":  "Atomist Physician",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R06-01.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Epicurean Naturalism as articulated by Lucretius; source anchor: De Rerum Natura II.1-61; III.31-93; VI.1090-1286."
                                          }
                      },
                      {
@@ -961,9 +1301,41 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Fear-amplification by false causal story",
+                                             "skos:altLabel":  [
+                                                                   "superstitious terror",
+                                                                   "false-cause fear amplification"
+                                                               ],
+                                             "skos:definition":  "Harm in which false causal stories about gods, death, or omens amplify fear and block effective material prevention or care.",
+                                             "skos:scopeNote":  "Applies when explanatory falsehood increases panic or cruelty; excludes symbolic practices that reduce suffering without false causal coercion.",
+                                             "skos:example":  [
+                                                                  "Plague victims are abandoned because omens are read as divine wrath.",
+                                                                  "A community refuses treatment because death is framed as supernatural punishment."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-11",
+                                                                  "AC-18"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "De Rerum Natura I.62-101; III.830-1094; V.1161-1240"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Lucretius",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Epicurean Naturalism",
+                                             "ho:archetype":  "Atomist Physician",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R06-02; adopted delta D-003 (T-R1-03).. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Epicurean Naturalism as articulated by Lucretius; source anchor: De Rerum Natura I.62-101; III.830-1094; V.1161-1240."
                                          }
                      },
                      {
@@ -990,9 +1362,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Desire-driven excess beyond sufficiency",
+                                             "skos:altLabel":  [
+                                                                   "excess beyond enough",
+                                                                   "insufficiency by excess"
+                                                               ],
+                                             "skos:definition":  "Harm caused by pursuit of status, possessions, or stimulation beyond sufficiency, depleting life and making persons or states brittle.",
+                                             "skos:scopeNote":  "Applies to desire-driven overreach; excludes meeting basic needs or prudent provision.",
+                                             "skos:example":  [
+                                                                  "A ruler exhausts the treasury chasing prestige projects.",
+                                                                  "Constant consumption leaves a household anxious, indebted, and unable to rest."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-14"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Daodejing 12,44,46,64"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Laozi",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Laozian Daoism",
+                                             "ho:archetype":  "Non-Coercive Sage",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R07-02.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Laozian Daoism as articulated by Laozi; source anchor: Daodejing 12,44,46,64."
                                          }
                      },
                      {
@@ -1020,9 +1423,41 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Coercive overnaming/prohibition backlash",
+                                             "skos:altLabel":  [
+                                                                   "overcontrol backlash",
+                                                                   "prohibition harm"
+                                                               ],
+                                             "skos:definition":  "Harm in which multiplied prohibitions, labels, and coercive controls provoke backlash, evasion, and depletion of those governed.",
+                                             "skos:scopeNote":  "Applies to coercive governance excess; excludes minimal protective constraint against direct violence.",
+                                             "skos:example":  [
+                                                                  "Strict controls generate black markets and widespread distrust of authority.",
+                                                                  "A platform\u0027s rigid rules drive users into less safe hidden channels."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-15",
+                                                                  "AC-17"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Daodejing 57,58,60,75"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Laozi",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Laozian Daoism",
+                                             "ho:archetype":  "Non-Coercive Sage",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R07-01; adopted delta D-006 (T-R2-03).. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Laozian Daoism as articulated by Laozi; source anchor: Daodejing 57,58,60,75."
                                          }
                      },
                      {
@@ -1049,9 +1484,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Failed fitting relational form",
+                                             "skos:altLabel":  [
+                                                                   "ritual-collapse harm",
+                                                                   "relational form failure"
+                                                               ],
+                                             "skos:definition":  "Harm caused by absent or falsified humane relational forms, leaving grief, duty, and authority without dignified structure.",
+                                             "skos:scopeNote":  "Applies where fitting forms are missing or hollowed; excludes coercive overclassification (AC-17).",
+                                             "skos:example":  [
+                                                                  "A family treats mourning as inconvenience, leaving grief unacknowledged and relations coarse.",
+                                                                  "Officials perform virtue displays while neglecting real duties of care."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-17"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Analects 2.7,3.3,4.3,12.1"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Confucius",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Ruist Confucianism",
+                                             "ho:archetype":  "Ritual Cultivator",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R09-02; adopted delta D-005 split (T-R2-02).. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Ruist Confucianism as articulated by Confucius; source anchor: Analects 2.7,3.3,4.3,12.1."
                                          }
                      },
                      {
@@ -1078,9 +1544,40 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Usefulness-category injury",
+                                             "skos:altLabel":  [
+                                                                   "misfit sorting harm",
+                                                                   "utility-label injury"
+                                                               ],
+                                             "skos:definition":  "Harm produced when a usefulness standard sorts beings into exploitable or discardable categories, injuring those who do not fit.",
+                                             "skos:scopeNote":  "Applies to social/institutional usefulness metrics; excludes fair task allocation that respects dignity and need.",
+                                             "skos:example":  [
+                                                                  "A worker deemed unproductive is denied care and social standing.",
+                                                                  "An AI system ranks people by utility score and strips support from the \u0027useless\u0027."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-17"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Zhuangzi, Renjianshi; useless-tree parables"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Zhuangzi",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Zhuangzian Daoism",
+                                             "ho:archetype":  "Liberative Ironist",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R08-02; adopted delta D-004 (T-R2-01).. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Zhuangzian Daoism as articulated by Zhuangzi; source anchor: Zhuangzi, Renjianshi; useless-tree parables."
                                          }
                      },
                      {
@@ -1109,9 +1606,42 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Rigid perspective-fixing / coercive overclassification",
+                                             "skos:altLabel":  [
+                                                                   "perspective-fixing harm",
+                                                                   "coercive overclassification"
+                                                               ],
+                                             "skos:definition":  "Harm caused when one local standpoint is imposed as universal, turning names into rigid judgments that mutilate living difference.",
+                                             "skos:scopeNote":  "Applies to imposed classificatory rigidity; excludes provisional distinctions used for care and revisable coordination.",
+                                             "skos:example":  [
+                                                                  "A bureaucracy forces a complex identity into one box, denying needed treatment.",
+                                                                  "A school labels a child permanently and blocks all other ways of learning."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-14",
+                                                                  "AC-15",
+                                                                  "AC-16"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Zhuangzi, Qiwulun; Xiaoyaoyou"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Zhuangzi",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Zhuangzian Daoism",
+                                             "ho:archetype":  "Liberative Ironist",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R08-01; adopted delta D-005 split (T-R2-02).. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Zhuangzian Daoism as articulated by Zhuangzi; source anchor: Zhuangzi, Qiwulun; Xiaoyaoyou."
                                          }
                      },
                      {
@@ -1139,9 +1669,41 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Ego-fixation / karmic imprisonment",
+                                             "skos:altLabel":  [
+                                                                   "ego-clinging",
+                                                                   "fixation bondage"
+                                                               ],
+                                             "skos:definition":  "Harm in which grasping to self and appearances as solid generates fear, aggression, and repetitive suffering.",
+                                             "skos:scopeNote":  "Applies to root fixation mechanism in contemplative diagnosis; excludes ordinary protective discernment.",
+                                             "skos:example":  [
+                                                                  "A person clings to a fixed identity and responds to criticism with destructive rage.",
+                                                                  "Fear of loss hardens into compulsive control over others."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-19",
+                                                                  "AC-12"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Nyingma terma tradition; Self-Liberation through Seeing with Naked Awareness"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Padmasambhava",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Nyingma Vajrayana",
+                                             "ho:archetype":  "Tantric Transformer",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R10-01; D-002 split context.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Nyingma Vajrayana as articulated by Padmasambhava; source anchor: Nyingma terma tradition; Self-Liberation through Seeing with Naked Awareness."
                                          }
                      },
                      {
@@ -1169,9 +1731,41 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Spiritual abuse / false refuge (egoic method misuse)",
+                                             "skos:altLabel":  [
+                                                                   "spiritual exploitation",
+                                                                   "false refuge harm"
+                                                               ],
+                                             "skos:definition":  "Harm caused when spiritual teaching, vow, or charisma is used to strengthen ego or dominate students under a liberation claim.",
+                                             "skos:scopeNote":  "Applies to misuse of method/authority; excludes bounded, accountable skillful means with consent and care (DIS-001 context).",
+                                             "skos:example":  [
+                                                                  "A teacher invokes \u0027skillful means\u0027 to coerce sexual compliance.",
+                                                                  "A group uses sacred language to silence abuse complaints."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-18",
+                                                                  "AC-20"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "Nyingma samaya/false-teacher admonitions in terma literature"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Padmasambhava",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Nyingma Vajrayana",
+                                             "ho:archetype":  "Tantric Transformer",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R10-02; adopted delta D-002 split (T-R1-02).. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Nyingma Vajrayana as articulated by Padmasambhava; source anchor: Nyingma samaya/false-teacher admonitions in terma literature."
                                          }
                      },
                      {
@@ -1199,9 +1793,41 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Broken lineage transmission",
+                                             "skos:altLabel":  [
+                                                                   "counterfeit transmission",
+                                                                   "lineage break"
+                                                               ],
+                                             "skos:definition":  "Harm produced by unverified or distorted spiritual transmission that misguides practitioners and undermines trustworthy teaching.",
+                                             "skos:scopeNote":  "Applies to lineage/source integrity failures; excludes adaptive translation that preserves verified meaning.",
+                                             "skos:example":  [
+                                                                  "A teacher presents fabricated lineage claims to authorize unsafe practices.",
+                                                                  "A mistranslated instruction leads students into destabilizing practice without support."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-21",
+                                                                  "AC-19"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "The Life of Marpa the Translator (Tsangnyon Heruka)"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Marpa",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Kagyu Mahamudra",
+                                             "ho:archetype":  "Translator-Disciplined",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R11-01.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Kagyu Mahamudra as articulated by Marpa; source anchor: The Life of Marpa the Translator (Tsangnyon Heruka)."
                                          }
                      },
                      {
@@ -1229,9 +1855,41 @@
                          "close_match_ids":  [
 
                                              ],
-                         "status":  "enumerated_unmerged",
+                         "status":  "metadata_complete",
                          "metadata_15":  {
+                                             "skos:prefLabel":  "Undisciplined realization-claim inflation",
+                                             "skos:altLabel":  [
+                                                                   "spiritual inflation",
+                                                                   "counterfeit attainment claim"
+                                                               ],
+                                             "skos:definition":  "Harm caused by claiming realization without preparation or correction, producing ego inflation and unstable conduct under authority.",
+                                             "skos:scopeNote":  "Applies to unverified attainment claims; excludes humble, supervised practice reports within accountable relationships.",
+                                             "skos:example":  [
+                                                                  "A charismatic student declares enlightenment and exploits followers\u0027 trust.",
+                                                                  "A leader bypasses training and gives harmful advice as awakened insight."
+                                                              ],
+                                             "skos:broader":  [
 
+                                                              ],
+                                             "skos:narrower":  [
+
+                                                               ],
+                                             "skos:related":  [
+                                                                  "AC-20",
+                                                                  "AC-08"
+                                                              ],
+                                             "dcterms:source":  [
+                                                                    "The Life of Marpa the Translator; Marpa-Milarepa apprenticeship episodes"
+                                                                ],
+                                             "dcterms:created":  "2026-12-10",
+                                             "dcterms:contributor":  [
+                                                                         "Marpa",
+                                                                         "HOVOC Pipeline v4 (stages 01-04)"
+                                                                     ],
+                                             "ho:tradition":  "Kagyu Mahamudra",
+                                             "ho:archetype":  "Translator-Disciplined",
+                                             "ho:ontologyHistoryNote":  "Enumerated in v4 ancient-council run (20261210-01); INV-R11-02.. Status enumerated_unmerged; metadata populated in stage 04.",
+                                             "ho:traditionHistoryNote":  "Grounded in Kagyu Mahamudra as articulated by Marpa; source anchor: The Life of Marpa the Translator; Marpa-Milarepa apprenticeship episodes."
                                          }
                      }
                  ],
