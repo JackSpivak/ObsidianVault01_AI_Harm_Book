@@ -35,31 +35,38 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 
 1. `01-council-instantiator` (`modules/01-council-instantiator.md`)
    - Input: Domain scope, target council size, and `schemas/ledger-schema.json`.
-   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions at full budget) written to `ledger.roster`, with `dimension_word_counts`, `rival_ids`, `centroid_note`, and the run's `persona_budget`.
+   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions at full budget) written to `ledger.roster`, with `dimension_word_counts`, `rival_ids`, `centroid_note`, and the run's `persona_budget`; `run_seed` (4 lowercase hex chars) and `deliberation_mode` recorded in the ledger.
    - Gate: Rejection gate. Reject any member under budget, any umbrella tradition, any Rules block with no tradition-grounded prohibition, any Blind Spots block naming no roster rival, any centroid note every member would accept, and any duplicate `(Tradition, Archetype)` or figure. A rejected member does not enter the roster "to be fixed later".
 
 2. `02-domain-enumerator` (`modules/02-domain-enumerator.md`)
    - Input: `ledger.roster` and domain framing.
-   - Output: Phase 1 raw flat inventory (`ledger.raw_inventory`) of extracted harm mechanisms/verbs of injury with primary-text anchors; Phase 3 asymmetrical candidate concept tree/leaves in `ledger.concepts` with stable IDs, `tradition`, `archetype`, `debate_origin`, `source_text`, `harm_mechanism`, and `status: "enumerated_unmerged"`.
-   - Gate: Every roster member yields at least two distinct causal mechanisms unless Textual Provenance Gate explicitly justifies fewer; no pre-prescribed branch counts; no single-child compression unless justified; raw inventory exists before tree synthesis.
+   - Output: Phase 1 raw flat inventory (`ledger.raw_inventory`) of extracted harm mechanisms/verbs of injury with primary-text anchors, plus per-member projections grounded in that inventory. No tree synthesis, no `concepts` writes.
+   - Gate: Every roster member yields at least two distinct causal mechanisms unless Textual Provenance Gate explicitly justifies fewer; raw inventory exists for the active scope; no pre-prescribed branch counts; no cross-examination and no tree synthesis in this stage.
+   - Advance: set `ledger.active_stage` to `"02b-deliberator"`.
 
-3. `03-perspective-iterator` (`modules/03-perspective-iterator.md`)
-   - Input: `ledger.roster`, `ledger.raw_inventory`, and current `ledger.concepts`.
-   - Output: Additional non-overlapping harm leaves from blind-spot and edge-case sweeps, plus neighbor comparison, absorption, and saturation-gate notes.
-   - Gate: Stop when marginal new leaf discovery drops below 10% across a full sweep **or** when the Saturation & Convergence Gate conditions are met for remaining open branches (record which). Asymmetry and scope integrity must hold.
+3. `02b-deliberator` (`modules/02b-deliberator.md`)
+   - Input: `ledger.roster`, `ledger.raw_inventory`, `ledger.concepts` (read-only), `ledger.run_seed`, `ledger.deliberation_mode`.
+   - Output: `ledger.turns[]` (append-only turn records = utterances), `ledger.candidate_deltas[]`, `ledger.dissents[]`, `ledger.saturation_notes`, `ledger.trajectory_hash`. No `concepts` writes.
+   - Gate: G-D1 uptake (non-opening turns have `target_turn_id` + steelman), G-D2 no-repeat move, G-D3 peripheral latching (not thesis paraphrase), G-D4 anti-centroid entry (banned opening named + different entry used), G-D5 quorum (deep: ≥2 consecutive valid rounds, ≥3 valid turns each; single-round explicitly limited; 3-turn floor is invented/labelled), G-D7 dissent (≥2 or explicit none-with-rationale; 2-dissent floor invented/labelled), G-D8 replay (`trajectory_hash` present; structural choices logged/derivable from seed). `deliberation_mode: none` records reason and skips deliberation.
+   - Advance: set `ledger.active_stage` to `"03-perspective-iterator"`. G-D6 (P14 delta consumption) is enforced in stage 03.
 
-4. `04-metadata-populator` (`modules/04-metadata-populator.md`)
+4. `03-perspective-iterator` (`modules/03-perspective-iterator.md`)
+   - Input: `ledger.roster`, `ledger.raw_inventory`, `ledger.turns[]`, `ledger.candidate_deltas[]`, `ledger.dissents[]`, and current `ledger.concepts`.
+   - Output: Asymmetrical candidate concept tree/leaves in `ledger.concepts` (synthesis), plus additional non-overlapping leaves from uptake-driven sweeps; neighbor comparison/absorption/saturation notes; delta dispositions; dissent handling.
+   - Gate: P14 consumption — every `candidate_delta` has a disposition in the same pass (`adopted` / `rejected` with reason / `merged_into`); no "deferred". P4 uptake — every node-critique names target node, steelmans mechanism/provenance, then states omission/misclassification/over-abstraction. Stop when marginal new leaf discovery drops below 10% across a full sweep **or** when Saturation & Convergence Gate conditions are met for remaining open branches (record which). Asymmetry and scope integrity must hold.
+
+5. `04-metadata-populator` (`modules/04-metadata-populator.md`)
    - Input: Merged `ledger.concepts` and `schemas/15-property-spec.json`.
    - Output: Full 15-property records written to each concept's `metadata_15` object in controlled batches (default: 4 concepts per turn), with `status: "metadata_complete"` once populated.
    - Gate: Every field in `schemas/15-property-spec.json` is populated within length/cardinality rules before marking `metadata_complete`.
 
-5. `05-exporter` (`modules/05-exporter.md`, executed by `scripts/export-ttl.ps1`)
+6. `05-exporter` (`modules/05-exporter.md`, executed by `scripts/export-ttl.ps1`)
    - Input: Validated `ledger`, `schemas/15-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties).
    - Output: `<run_id>.ttl`, `<run_id>.export-report.json`, and `<run_id>.roster.md` (verbatim roster render), all written by the script.
    - Run: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 <ledger> -OutDir <dir>`. The stage's model half is auditing the report, not writing Turtle.
    - Gate: Precondition (`scheme.scheme_iri` present, ending in `/`); every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists; every roster dimension is byte-identical to the ledger and its recomputed word count matches the stored count. Failure writes no file, only the report. Hand-written TTL is not a pipeline artifact.
 
-## No-Compression Rule (applies to stages 01–05)
+## No-Compression Rule (applies to stages 01–05, including 02b)
 Persona prose written at stage 01 is reproduced, never summarised. A roster member is stored and printed at full budget: all five dimensions, complete, with bullet and paragraph breaks intact. No stage, and no output renderer, may shorten, paraphrase, reflow, tabulate, or "highlight" a dimension, and no run may enter a roster member who failed stage 01's budget gate on the promise of later enrichment. Where a legacy roster is already short, the exporter prints it and reports the shortfall; it never pads it.
 
 ## Namespace Rule (applies to stages 01–05)
