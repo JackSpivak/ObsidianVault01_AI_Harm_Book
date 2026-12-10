@@ -52,6 +52,17 @@ param(
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = "Stop"
 
+# PowerShell 5.1 implementation notes - do not "simplify" these away:
+# - @($list) over a List[object] holding ordered dictionaries trips a binder bug
+#   ("Argument types do not match"). Use $list.ToArray().
+# - A command call used as a hashtable-literal value must be parenthesised:
+#   key = (Split-Path -Leaf $x), never key = Split-Path -Leaf $x.
+# - ConvertTo-Json rejects non-string dictionary keys; stringify keyed maps
+#   (the depth histogram is rebuilt as an ordered dictionary with string keys).
+# - The default execution policy blocks local .ps1 files on this machine.
+#   Invoke with: powershell -NoProfile -ExecutionPolicy Bypass -File .\export-ttl.ps1 ...
+# - Sort-Object over a PSCustomObject key silently does nothing; use Sort-Obj-Natural.
+
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
