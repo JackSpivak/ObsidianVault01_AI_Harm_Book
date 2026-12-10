@@ -1016,3 +1016,10 @@ And on the earlier reuse-vs-sibling question: under accumulation I lean **reuse*
 
 What's your instinct on 1 and 2? And do you actually expect to want the merged catalog to show its growth — "this category entered in seating 2, corroborated in seating 5" — or is the history something you'd only want on demand?
 [Timestamp: 2026/12/10 13:18:16]
+
+**user**: what would be ideal, almost, would be for the process to retain the tradition information, multiple traditions on a single merged category.  the problem is that it misrepresents reality strongly.  it shows, say two traditions "embracing" or showing as lineage for a category when in fact there may have been four  - except that because of the process the other two simply hadnt proposed a category (yet?)  that was merged.  so the two tradition "tags" suggest that just two traditions endorse the category when many more might
+[Timestamp: 2026/12/10 13:29:59]
+
+**ai**: 
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","$s = Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\schemas\\15-property-spec.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; $s.properties | Where-Object { $_.property -match \"tradition|contributor|source\" } | ConvertTo-Json -Depth 3 (execute)"]} -->
+[Timestamp: 2026/12/10 13:29:59]
