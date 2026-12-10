@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":122683,"contextWindow":200000,"updatedAt":1796940579686}'
+usage: '{"usedTokens":50605,"contextWindow":200000,"updatedAt":1796941679275}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1197,6 +1197,91 @@ That's the real fork now: borrow SKOS's mapping semantics and inherit its streng
 **user**: so first, are you saying that skos:closeMatch cant be used inside a given conceptscheme? (at least not in alignment with skos standard of use?)
 [Timestamp: 2026/12/10 15:17:20]
 
-**ai**: 
-<!-- copilot-message {"tools":["websearch (other)","webfetch (fetch)"]} -->
+**ai**: No — and the correction is mine to make. I checked the spec directly rather than relying on the claim in the handoff.
+
+## What SKOS actually says
+
+SKOS Reference §10.6.1, verbatim:
+
+> "**By convention**, the SKOS mapping properties are only used to link concepts in different concept schemes. **However, note that using the SKOS semantic relation properties (`skos:broader`, `skos:narrower`, `skos:related`) to link concepts in different concept schemes is also consistent with the SKOS data model.**"
+
+And §10.4 "Integrity Conditions" contains exactly **one** rule for the mapping properties — S46, `skos:exactMatch` disjoint with `skos:broadMatch`/`skos:relatedMatch`. Nothing about schemes. So an in-scheme `closeMatch`:
+- violates no integrity condition,
+- is not rejected by any SKOS validator, reasoner or SHACL core check,
+- is *contrary to a stated convention*, not non-conforming.
+
+Calling it "off-label" a moment ago was, if anything, too generous to my own complaint. But the convention isn't decoration either — §10.1 says the mapping properties exist "for situations where the provenance of data is known, and it is useful to be able to tell **at a glance** the difference between internal links within a concept scheme and mapping links between concept schemes." That is the property's whole job here. An in-scheme `closeMatch` makes the signal fire for both cases, so the vocabulary can no longer say which one it meant. The cost is expressiveness, not validity.
+
+And the reference's stated rationale is uncannily our argument:
+
+> "it is hard to draw an absolute distinction between internal links within a concept scheme and mapping links between concept schemes… What one person views as two concept schemes with mapping links between, another might view as one single concept scheme with internal links only. This specification allows both points of view to co-exist."
+
+So SKOS deliberately leaves our question open, and tells us the discriminator is **provenance**, not similarity.
+
+## Two spec facts that bear on your "as many as needed"
+
+- **S44:** `skos:closeMatch` is an `owl:SymmetricProperty`. It cannot carry the direction we discussed (`variant from seating 2 → seating 1`). Symmetry is intrinsic, not an implementation detail.
+- **§10.1:** `closeMatch` means "sufficiently similar that they **can be used interchangeably in some information retrieval applications**." That is a substitutability instruction to downstream consumers — a retrieval system is entitled to collapse the two. If your intent is "look at both," `closeMatch` says more than you mean; if it's "these are the same harm," it says less.
+
+## What that means for the artifacts
+
+- **The current run is already clean.** `sa3f1` has 21 concepts, 0 `closeMatch`, 21 with `related` — and in-scheme `related` is precisely the link SKOS provides for one scheme. Nothing to fix.
+- **The 12-08 export** has 11 `closeMatch` links where every concept carries `skos:inScheme :scheme` — genuinely in-scheme, plus its own header note symmetrising them. So [[Handoff - Catalog Partitioning and Run Outputs]] line 35's verdict needs splitting: the real defect is "one scheme holds 31 categories from roughly seven traditions" (that violates A). "`related`/`closeMatch` inside the same scheme" is **not** a conformance defect, and listing it as one is the same species of error we caught in my merge table — a convention read as a rule.
+
+## The knot this exposes
+
+Two things you've said pull apart, and the spec is what makes it visible:
+
+- **A / P12:** one home catalog per perspective, sharing *between* catalogs by `closeMatch`. Under this, `closeMatch` is always cross-scheme, i.e. exactly conforming.
+- **Your accumulation intent:** several Classical seatings feed one Classical catalog. Under this, near-identical categories from two seatings sit in the *same* scheme — so `closeMatch` between them is off-convention, symmetric, and tells consumers to substitute.
+
+They're only compatible if the seating-level link is *not* `closeMatch`. Which leaves `related` (sanctioned, but undirected and says nothing about near-equivalence) or a local `ho:variantOf` (direction in the name, no borrowed semantics). That's the choice I'd put to you — but I'm not writing anything until you've decided, and I'd want your call on whether to correct line 35 first, since it's currently the authority for "in-scheme closeMatch is non-conforming" and it isn't.
+<!-- copilot-message {"tools":["websearch (other)","webfetch (fetch)","execute (other)","glob (search)","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl","read (read): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md"]} -->
 [Timestamp: 2026/12/10 15:17:20]
+
+**user**: "one scheme holds 31 categories from roughly seven traditions" (that violates A).
+what is the problem here and what is A and why is it violated
+[Timestamp: 2026/12/10 15:27:07]
+
+**ai**: Short answer: it isn't a violation, and my sentence was wrong. Let me lay A out and then show where the real defect is.
+
+## What A is
+
+A is the catalog-partitioning option you adopted on 2026-12-07 — not yet restored to [[Decisions_Log]], which is why [[Handoff - Catalog Partitioning and Run Outputs]] line 29 calls it blocking. Stated in [[Handoff - Hub and Spoke Tradition Vocabulary]] line 27:
+
+> "**A (adopted, pending log restore):** one home catalog per category; home and origin are one fact… No shared harm categories. Invariant: **no scheme in the vocabulary layer may contain categories from two perspectives.** … `skos:broader` never crosses a catalog; `closeMatch`/`exactMatch` never inside one."
+
+And the operative version, [[Handoff - Catalog Partitioning and Run Outputs]] line 34:
+
+> "One home catalog per perspective; no scheme may contain categories from two perspectives; `skos:broader` never crosses a catalog; sharing only by `skos:closeMatch`/`skos:exactMatch`."
+
+So A has four clauses, and the partition key is **perspective** — the lens a council holds. That's the whole point of the five bags: catalog = one per perspective, members = harm categories.
+
+## Why "seven traditions in one scheme" is not the violation
+
+`ho:tradition` and perspective are orthogonal. Per [[ho-def.ttl]] line 80, **one perspective hosts several traditions** — a Classical Philosophy lens containing Peripatetic, Stoic, Epicurean, Daoist, Confucian and Vajrayana readings is the normal case, not a defect.
+
+Check the artifact: `hovoc-v4-ancient-council-20261208-01.ttl` holds **31 categories from 11 distinct traditions** (Hippocratic Medicine 4, Epicurean Naturalism 4, Aristotelian Ethics 4, Imperial Stoicism 3, Stoic Discipline 3, Socratic Dialectic 3, Vajrayana Tantra 2, Kagyu Lineage 2, Confucian Ethics 2, Daoist Cosmology 2, Daoist Perspectivism 2). All 11 sit inside **one** perspective — the ancient/classical council.
+
+| A's clause | 12-08 artifact | Verdict |
+|---|---|---|
+| One catalog per perspective | one perspective (ancient council) → one scheme | **conforms** |
+| No scheme holds two perspectives | 11 traditions, 1 perspective | **conforms** |
+| `broader` never crosses a catalog | only one catalog exists | **vacuous** |
+| `closeMatch`/`exactMatch` never inside one catalog | 11 in-scheme `closeMatch` links | **violates** |
+
+(The "roughly seven traditions" in line 35 is also just wrong — it's 11. Worth not leaning on the number.)
+
+## The problem is worse than a miscount
+
+Taking my sentence literally, A would partition by tradition — which would put a Classical Philosophy lens into 11 catalogs of one perspective. That is the exact opposite of what you said you want two turns ago: seat more Classical councils, keep **one** `ClassicalPhilosophyVocabulary`, de-dupe into it. So the sentence didn't merely misattribute a defect; it described a rule that would defeat your accumulation plan while claiming to enforce A.
+
+It's the same identifying error already caught once in this thread — treating `ho:tradition` as the partition key — resurfacing in the handoff's diagnosis rather than in my schema reading.
+
+The genuine defect in that artifact is the fourth clause, and that matters more than it looks: **A already forbids in-scheme `closeMatch` as your own rule**, independently of SKOS's "by convention." Two separate grounds, one project decision and one convention. So when you said "no merge, as many `closeMatch` as needed," the constraint is: those links only work if the two categories live in **different** catalogs. Put them in one cumulative Classical catalog and `closeMatch` is barred by A itself — leaving `related` or a local `ho:variantOf`.
+
+Also non-A but real: the scheme is labelled "Ancient council harm vocabulary" — a **run** name where A's naming rule wants a perspective name (`ClassicalPhilosophyHarmCatalog` or similar). That's the P12/P13 naming change, not a partition change.
+
+One correction I'd want to make before anything else rests on line 35: it currently reads as authority for "seven traditions in one scheme is non-conforming." Want me to rewrite it to the actual grounds — one perspective, many traditions (conforming); in-scheme `closeMatch` (violates A); run-named scheme and `CP-` local names (naming, pending P13)?
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","grep (search): 01_Harm_Ontology_Engine","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","execute (other)","$j = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ledger.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; \"TOP KEYS: \" + ($j.PSObject.Properties.Name -join \", \"); \"---\"; $j.concepts | ForEach-Object { $_.tradition } | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"$($_.Count) x $($_.Name)\" }; \"--- members ---\"; $j.roster | ForEach-Object { \"$($_.name) | $($_.tradition) | $($_.archetype)\" } (execute)","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl"]} -->
+[Timestamp: 2026/12/10 15:27:07]
