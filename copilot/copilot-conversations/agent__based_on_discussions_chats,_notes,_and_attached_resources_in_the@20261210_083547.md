@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":76643,"contextWindow":200000,"updatedAt":1796942716310}'
+usage: '{"usedTokens":104803,"contextWindow":200000,"updatedAt":1796943307363}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1407,3 +1407,74 @@ It's with your hierarchy rule. `ho:harmMechanism` is defined to "separate siblin
 That's it. No files changed. When you want to continue, the open question is just item 5 — keep or lift the ban — and item 6, which follows from whichever you choose.
 <!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","grep (search): 01_Harm_Ontology_Engine","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md"]} -->
 [Timestamp: 2026/12/10 15:44:00]
+
+**user**: i think the ban itself may have either been an ill formed requirement or simply misguided.  or too strong. i want to better understand what it was intended to protect. you mentioned one thing: specifically that no handwritten copy could create the same fact twice. especially if one is not yet explicit but is derivable. please research in the vault and give me a comprehensive list of what the ban is intended to protect and why.   then we can decide whether to lift it entirely or reword it more precisely to do its job surgically
+[Timestamp: 2026/12/10 15:53:09]
+
+**ai**: No edits made. Here's what the vault actually contains, including the part where I misled you.
+
+## 0. The clause has almost no recorded rationale
+
+It appears once, in the intended record of A from 2026-12-07 ([[2026-12-07 Hub and Spoke Vocabulary Layer Session]], line 32), as a bare clause in a list:
+
+> "`skos:broader` never crossing a catalog and `closeMatch`/`exactMatch` never inside one"
+
+No reason is attached anywhere on that date. The only later justification is a **diagnosis of one artifact**, not an argument: [[2026-12-09 Output, Naming and Catalog Partitioning Session]] line 44 says the 12-08 export "failed its own design" — one scheme, 31 categories "drawn from roughly seven traditions", with `related`/`closeMatch` inside it.
+
+That diagnosis is itself wrong on its own facts. There are **11** traditions, not seven, and **one** perspective. A partitions by perspective. So the clause's only recorded justification is invalid. That's the strongest thing I can report: it is not that the clause is too strong, it's that **nobody ever argued for it**.
+
+## 1. First, the point you asked about — and my error
+
+The "don't create the same fact twice" rule is real, but it isn't about this. It's the 2026-11-28 membership decision ([[Decisions_Log]], line 37):
+
+- one stored source, `usesHarmCategory`;
+- `skos:inScheme` **generated** from it, never hand-edited;
+- a SHACL check fails the build on mismatch in either direction — stale (usage without `inScheme`) or orphan (`inScheme` without usage).
+
+The author's words there: *"one thing rather than having us duplicating a fact we already record… leave the record in a single place"* and *"generating `skos:inScheme` is the way to avoid them drifting apart."*
+
+So it protects four things: a single edit point; no two stored copies that can drift; staleness detection; and generated files never being hand-edited. It is a rule about **storage**. It says nothing about which predicate may link two concepts. I cited it as if it did; that was wrong, and you were right to not follow it.
+
+Worth noting the inversion, because it cuts against the clause: whether a link crosses a catalog **is** derivable from the two `inScheme` values. Whether two categories are substitutable is **not**. The ban gives up a claim that can't be computed, in order to protect an attribute that always can be.
+
+## 2. What the clause could be protecting — reconstructed from four surrounding decisions
+
+| # | Purpose | Where it comes from | Does in-scheme `closeMatch` threaten it? |
+|---|---|---|---|
+| 1 | **`closeMatch` is A's replacement for shared membership.** A turned "one category used by several perspectives" into "two concepts, each homed, linked laterally". The edge stands where a shared node used to stand. | [[2026-12-07 Hub and Spoke Catalogs and Council Ownership Session]] line 43: "if every concept has one home and adoption is lateral `closeMatch`, multi-membership disappears" | **Yes — this is the real one.** In-scheme, the edge no longer stands between two homes, so it stops recording an adoption and becomes a different claim (similarity inside one home) wearing the same predicate. |
+| 2 | **No identity merging.** `closeMatch` must not become a way to declare two traditions' concepts identical by network effect. | Design note P7 section ("identity merging … the hub-and-spoke decision rejected the first"); D10: "It forbids declaring two traditions' concepts identical" | Partly. `closeMatch` alone doesn't merge; only `exactMatch` transitivity (SKOS S45) forms classes literally. The instrument for this risk is grade discipline, not location. |
+| 3 | **A grade is evidence about definitions.** "A grade is a judgement about definitions" ([[Handoff - Hub and Spoke Tradition Vocabulary]] line 23); the grade compares definitions, labels carry no evidential weight (2026-12-07 Vocab session line 47). | Same | **Yes, but the boundary is wrong.** Agreement is evidence only if the two vocabularies were produced *independently*. That is a fact about production, not about scheme boundaries — and two seatings are two productions in one scheme. |
+| 4 | **Detecting a mixed scheme.** The in-scheme link was the tell. | 2026-12-09 session line 44 | No longer. S54's perspective field detects it directly. And the 12-08 artifact wasn't mixed. |
+| 5 | **At-a-glance provenance** (SKOS §10.6.1's stated reason for the mapping properties). | SKOS Reference | Marginally. One `inScheme` hop recovers it. |
+| 6 | **One-to-one membership accounting.** A makes `inScheme`/membership one-to-one; a same-catalog equivalence class is a second membership the accounting can't see. | 2026-12-07 Catalogs session line 43, plus the maxCount-1 question at line 59 | Real, but the remedy is to *state* the relation (a reason note), not to forbid the edge. |
+| 7 | **Deterministic export** — no reconciliation needed. | 2026-12-09 export decision | No cost. The exporter already symmetrises `related`/`closeMatch` and drops S27 duplicates. |
+
+Three of the seven survive contact with your case: **1, 3, 6**. None of them is a conformance argument, and none of them is actually about which scheme the link sits in.
+
+## 3. The finding that matters more than any of them
+
+The clause contradicts rules you have already settled, for your exact case:
+
+- the concept ledger has a field **`close_match_ids`** and the exporter emits it (`export-ttl.ps1` lines 431, 704);
+- the settled 2026-12-09 export decision **requires** the exporter to "symmetrize `skos:related` and `skos:closeMatch`" ([[Decisions_Log]] line 17, item 4);
+- A forbids `closeMatch` inside one catalog;
+- a single-perspective council produces **exactly one** catalog.
+
+So under A as written, `close_match_ids` is legal only for a run that emits several catalogs. For the one Classical catalog you intend to accumulate into, **every `closeMatch` the pipeline can write is illegal by construction.** The clause doesn't over-regulate a corner; it disables a field in your own ledger for your main case.
+
+And practically: HD30 blocks every mapping grade anyway — "a grade is a judgement about definitions" and the definitions aren't vetted. So lifting the clause unblocks nothing today. It only decides what the rule will be when HD30 clears.
+
+## 4. Surgical rewrites, and what each keeps
+
+- **Home rule** (protects 6): a mapping edge never substitutes for a home — every category has exactly one `inScheme`; no `closeMatch` may be the only statement of where a category belongs. Doesn't mention location at all.
+- **Independence rule** (protects 1 and 3): `closeMatch` requires the two endpoints to come from independent production, recorded on the assertion. Permits cross-seating links inside one catalog; forbids self-comparison within one production event.
+- **Grade discipline** (protects 2): `closeMatch` carries a one-line reason; `exactMatch` stays cross-catalog only (transitivity, S45).
+- **Status quo**: location test, which protects none of the three cleanly.
+
+The honest difficulty with the independence rule: independence is hard to establish in either direction. Within one run the members deliberate, so agreement may be an artefact of the procedure; across seatings the later council may by then have seen the first catalog. If you can't state independence, the rule degenerates into a reason note — which may be the right answer anyway.
+
+## 5. What the vault does not settle
+
+Whether two categories that are "essentially substitutable" are **one category with two groundings** (which A's one-home rule would say) or **two categories that retrieve alike** (which SKOS's `closeMatch` says). That distinction is the whole decision, and nothing in the vault has ever addressed it.
+<!-- copilot-message {"tools":["glob (search)","grep (search): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search): 01_Harm_Ontology_Engine","grep (search): 00_Admin_and_Decisions","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Catalogs and Council Ownership Session.md","$j = Get-Content \"copilot\\runs\\harm_pipeline_runs\\ancient-council__2026-12-10T0940Z__sa3f1.ledger.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; \"CONCEPT KEYS:\"; $j.concepts[0].PSObject.Properties.Name -join \", \" (execute)","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1"]} -->
+[Timestamp: 2026/12/10 15:53:09]
