@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":121956,"contextWindow":200000,"updatedAt":1796927154604}'
+usage: '{"usedTokens":132343,"contextWindow":200000,"updatedAt":1796927593013}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -458,6 +458,114 @@ Two things I deliberately left out, since you didn't ask for them: the 2026-12-1
 RemedialObligation is not an Act or an Action in my opinion.  it may be an obligation (a requirement or constraint) on an Actor (individual or collective) who may or may not act in accordance with this obligation.  example: It may be a requirement only from a Moral Perspective
 [Timestamp: 2026/12/10 11:29:05]
 
-**ai**: Right — and that catches an error I introduced. I wrote "`RemedialObligation` is an act" in S47 and in the note; that's wrong, and your counter-example shows why. Let me correct the record rather than argue it.
-<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit)"]} -->
+**ai**: Right — and that catches an error I introduced. I wrote "`RemedialObligation` is an act" in S47 and in the note; that's wrong, and your counter-example shows why. Let me correct the record rather than argue it.Corrected and tabled.
+
+## The correction, in one line
+
+A `RemedialObligation` is a **`dul:Norm`** — a requirement or constraint on an actor, whom it does not compel. That sits with the draft model's own definition of `Norm` ("a social object that prescribes or permits conduct"), not with `Action`. My S47 wording ("an act") was wrong and is fixed.
+
+Three things now stay separate:
+
+| Thing | Kind | Example |
+|---|---|---|
+| The obligation | `Norm` | "the operator must publish the audit" |
+| Performance or breach | `Action` / `Omission` | it publishes, delays, or refuses |
+| Closure | administrative state | Open, UnderReview, Remedied, Closed |
+
+## Two consequences worth carrying forward
+
+1. **Bindingness is perspective-relative.** Your moral-obligation example breaks the 2026-11-28 rule that `hasEnforcementAuthority` is required: a moral obligation binds with no enforcement authority at all, so absence has to be meaningful rather than a validation failure.
+2. **Compliance is not closure.** "Closed" can mean remedied, abandoned, waived, or expired. A compliance state may be needed alongside `closureStatus`.
+
+Also noted: the obligated actor, the beneficiary, and the harmed bearer are three different parties, and `hasBearer` stays on the harm side.
+
+## Files changed
+
+- [[Design Note - Remedy as Perspectival Classification (proposal)]] — new §2a on what kind of thing the obligation is; §5 reworded so the *performance/breach* is the factor and the norm is a `Condition`/`Structure`; open question 7 re-scoped.
+- [[v0.03.01 — Feature Roadmap and Change Ledger]] — S47 reworded, new **S48** (`Norm` not `Action`; enforcement optional; compliance vs closure; three parties), and S47 now blocked by S48.
+- [[_Harm Ontology v0.03.01 Bookmark Index]] — note entry updated.
+
+Where it stands when you return: S46 (`RemedyType` migrate vs stratify) still gates the vocabulary layer; S48 gates the recursion. Nothing is settled, and nothing touched `ho-def.ttl`, the draft model, or the Decisions Log.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
 [Timestamp: 2026/12/10 11:29:05]
+
+**user**: further, i think, in this sense, that RemedialObligation "may" be an informational artifact (dul:InformationObject?) created as output from a RemedialAssessment
+[Timestamp: 2026/12/10 11:31:55]
+
+**ai**: Yes — with one refinement, because "may" is doing real work there: an obligation can be *carried by* an information artifact without *being* one.
+
+## The refined chain
+
+```
+RemedialAssessment        (dul:Action)
+  └─ hasOutput → RemedialDetermination   (dul:InformationObject / Description)
+        └─ expresses → RemedialObligation (dul:Norm: a requirement on an actor)
+              ├─ obligatesActor → Actor
+              ├─ closureStatus / complianceStatus
+              └─ performance or breach → Action | Omission
+```
+
+DUL already has the verb for this: `dul:expresses` / `dul:isExpressedBy` links an `InformationObject` to the social object it carries. So the artifact is the order, judgment, audit finding or code text; the obligation is the requirement it states.
+
+The exact DUL class for the artifact — `InformationObject` versus `Description` — should be checked against the DUL OWL file rather than from memory, following the S41 precedent.
+
+## Three reasons to separate norm from carrier
+
+1. **One obligation, many carriers.** A moral duty can be stated in a treatise, a sermon, and a professional code. If the obligation *is* the document, you get three obligations. If it is a norm expressed by three documents, you get one obligation with three carriers — which is what you want.
+2. **The vault's own property name already says so.** `AssessmentProcedure identifiesObligatoryRemedy` — *identifies*, not *creates*. An assessment finds an obligation that pre-exists it; only some assessments create one.
+3. **Your moral example needs it.** A moral requirement binds whether or not anyone wrote it down. If `RemedialObligation` is defined as an output of `RemedialAssessment`, an unwritten moral duty becomes unrepresentable — the same failure mode as requiring `hasEnforcementAuthority`.
+
+## The distinction worth keeping
+
+The "may" covers two different things, and they are not the same:
+
+| Relation | What the artifact does | Example |
+|---|---|---|
+| **Declarative** | restates a norm that already binds | a treatise on moral duty; a restatement of law |
+| **Performative** | the norm comes into existence by the artifact's issuance | a court order; a regulator's direction |
+
+Declarative is `identifiesObligatoryRemedy`. Performative is closer to the act creating the obligation, and is the legal-positivist reading. Both are real, and the ontology should say which one an artifact performs rather than pick a side by modelling choice.
+
+Amending the record now.Recorded and tabled.
+
+**Ledger:** new **S49** — an obligation is *carried by* an information artifact, not identical to it. `RemedialDetermination` is the `InformationObject`/`Description` output; `dul:expresses` links it to the `RemedialObligation` (`Norm`). Declarative vs performative is recorded as a distinction to keep, not a side to pick. Blocked by S48.
+
+**Design note §2a:** now a four-layer table (obligation / carrier / performance-breach / closure), the three arguments for separation, the declarative-versus-performative table, and the note that `dul:InformationObject` vs `dul:Description` needs checking against the DUL OWL file — not from memory, per the S41 lesson.
+
+One small thing left hanging for whenever you resume: whether declarative/performative becomes a property on the determination (something like `arisesBy`) or stays a `skos:note`. It's a one-property decision, not a modelling question.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
+[Timestamp: 2026/12/10 11:31:55]
+
+**user**: for example another thing this might clarify
+A RemedialObligation might carry or name a set of potential RemedialInterventions that could be thought of as "recipes" for the end effect that would impact a subclass of dul:Entity.  these end effects might be RemedialActions
+[Timestamp: 2026/12/10 11:38:47]
+
+**ai**: That adds a fourth rung, and it's the one that was missing. But three things need separating, because "end effect" and "action" are different kinds.
+
+## Untangling the rungs
+
+| Rung | Kind | DUL candidate | Example |
+|---|---|---|---|
+| What counts as repair | `PerspectivalRemedyCategory` (`skos:Concept`) | — | "compensation", "restoration" |
+| The recipe | `RemedialIntervention` | `dul:Plan` (a `Description` of an action/process) | "a cash transfer of X to the affected party" |
+| The doing | `RemedialAction` | `dul:Action` | the transfer is executed |
+| The end effect | a `dul:Quality` or `Situation` of the affected entity | — | the party is made whole (or partly) |
+
+So the recipe is **not** the action and **not** the effect: it is a description of an action whose intended end state is a change in some `dul:Entity`. `dul:Plan` is exactly that class — a description that describes an action or process. "Recipe" is `Plan`.
+
+Two consequences:
+
+- **The recipe is prospective, so its harms are imagined, not measured.** A recipe describes "the end effect that *would* impact" an entity. Assessing it ex ante is the `AssessedImaginedHarm` case the design notes already set aside (S38) — which means the remedy-harm recursion (S47) has a clean object: assess the recipe before issue, the action after performance.
+- **Recipes compose.** A remediation programme is a plan with steps, so `RemedialIntervention` needs a part-of relation, with `FactorAssembly` as the precedent on the causal side. Flagging rather than minting.
+
+## One structural insight worth flagging
+
+Interventions are, so far, the **most cross-perspective-shareable object in the model.** A public apology, a code rollback, a cash transfer — the technique exists in many traditions even when the category ("what counts as repair") differs. Categories got one home per perspective (2026-12-07 A rule) precisely because they are *not* shareable. Interventions may be the opposite: the natural members of the `hov:` hub layer, shared laterally by `closeMatch`, with the perspective-specific framing kept on the category rather than duplicated per recipe.
+
+That is a genuine fork and it should not be decided by accident: per-perspective intervention catalogs, or a shared hub vocabulary?
+
+## Naming consequence
+
+Three rungs above `RemedyType` makes S46 clearer rather than worse. `RemedyType` sits on the **category** rung (damages, injunction, restitution are kinds of remedy, not recipes), which strengthens Option M eventually — but it also means the intervention layer is entirely new and must not be conflated with the enumeration. Recording both.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
+[Timestamp: 2026/12/10 11:38:47]

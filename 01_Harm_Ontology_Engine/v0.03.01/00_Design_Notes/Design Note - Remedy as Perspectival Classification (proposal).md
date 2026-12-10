@@ -50,20 +50,52 @@ The case/rule split is already settled (2026-11-28) and this proposal does not d
 
 Clarified 2026-12-10, correcting an error in the first draft of this note: **a `RemedialObligation` is not an act or an action.** It is an obligation — a requirement or constraint on an actor (individual or collective), who may or may not act in accordance with it. That places it with `Norm`, not with `Action`: the draft model already defines `Norm` as "a social object that prescribes or permits conduct" ([[Harm Ontology v0.03.01 Draft Model]]).
 
-Three things must stay separate:
+Four things must stay separate:
 
 | Thing | Kind | Example |
 |---|---|---|
 | The obligation | `dul:Norm` (requirement/constraint) | "the operator must publish the audit" |
+| The carrier | `dul:InformationObject` / `Description`, linked by `dul:expresses` | the court order, audit finding or code text that states it |
 | Performance or breach | `Action` / `Omission` by the obligated actor | it publishes, delays, or refuses |
 | Closure | administrative state on the obligation | Open, UnderReview, Remedied, Closed |
 
-Two consequences:
+The carrier is an output of the `RemedialAssessment` (`hasOutput` → `RemedialDetermination`), and the determination *expresses* the obligation rather than being it. Three reasons: one obligation can be carried by several documents (a moral duty in a treatise, a sermon and a code is one duty, not three); the vault's own property name says `identifiesObligatoryRemedy`, not creates; and a moral obligation may have no written carrier at all, so defining the obligation as an output makes it unrepresentable. The exact DUL class for the artifact (`InformationObject` vs `Description`) should be checked against the DUL OWL file, as S41 requires elsewhere.
+
+The "may" also covers two different relations, which should not be collapsed:
+
+| Relation | What the carrier does | Example |
+|---|---|---|
+| **Declarative** | restates a norm that already binds | a treatise on moral duty |
+| **Performative** | the norm comes into existence through issuance | a court order; a regulator's direction |
+
+Two further consequences:
 
 - **Bindingness is perspective-relative.** A moral obligation binds without an enforcement authority; a legal one has one. So `hasEnforcementAuthority` cannot be required on every obligation — absence is meaningful (morally binding but not enforceable), and the 2026-11-28 "required" wording needs re-scoping or the moral case is unrepresentable.
 - **Compliance is not closure.** `closureStatus` (Open / UnderReview / Remedied / Closed) records the administrative fate of the obligation, not whether the actor complied. "Closed" could mean abandoned, waived, or expired. A separate compliance state (obligated / performed / breached / waived / expired) may be needed.
 
 The obligation also carries three distinct parties that must not collapse: the **obligated actor** (who must act), the **beneficiary** (for whom the remedy is owed), and the **harmed bearer** (`hasBearer` on the harm side). Only the first belongs on the obligation.
+
+## 2b. The intervention rung: recipes, not actions, not effects
+
+Added 2026-12-10. A `RemedialObligation` may name a set of potential **`RemedialIntervention`**s — "recipes" for an end effect on some `dul:Entity`. Four rungs must stay apart:
+
+| Rung | Kind | DUL candidate | Example |
+|---|---|---|---|
+| What counts as repair | `PerspectivalRemedyCategory` (`skos:Concept`) | — | "compensation", "restoration" |
+| The recipe | `RemedialIntervention` | `dul:Plan` (a `Description` of an action/process) | "a cash transfer of X to the affected party" |
+| The doing | `RemedialAction` | `dul:Action` | the transfer is executed |
+| The end effect | `dul:Quality` or `Situation` of the affected entity | — | the party is made whole, wholly or partly |
+
+The recipe is neither the action nor the effect: it describes an action whose intended end state is a change in a `dul:Entity`. `dul:Plan` is the DUL class for exactly this, and is preferable to `dul:Method` (used as a range in the S42 property table) pending a check against the DUL OWL file.
+
+Two consequences:
+
+- **Prospective recipes produce imagined harm.** A recipe describes what *would* result, so assessing it ex ante is the `AssessedImaginedHarm` case (S38). The remedy-harm recursion (S47) therefore has two distinct objects: the recipe before issue, the performance after.
+- **Recipes compose.** A remediation programme is a plan of steps, so a part-of relation is likely needed; `ho:FactorAssembly` is the precedent on the causal side.
+
+**Structural fork, not yet decided:** interventions may be the most cross-perspective-shareable object in the model. A public apology or a code rollback exists across traditions even where the category differs. Categories were given one home per perspective because they are not shareable; interventions may be the opposite — the natural members of the `hov:` hub layer, shared by `skos:closeMatch` with perspective framing kept on the category. Whether interventions get per-perspective catalogs or a shared hub vocabulary is recorded as S51.
+
+`RemedyType` sits on the **category** rung (damages, injunction, restitution are kinds of remedy, not recipes), which clarifies S46 and confirms that the intervention layer must not be conflated with the enumeration.
 
 ## 3. The framing edge must not be overloaded
 
