@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":114778,"contextWindow":200000,"updatedAt":1796940325795}'
+usage: '{"usedTokens":122683,"contextWindow":200000,"updatedAt":1796940579686}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1148,3 +1148,55 @@ Which leaves you a choice I'd rather put than take:
 My instinct is the second for identity and the first for nothing — because a rule that can't be computed will be cited anyway, and then it becomes a fiction with a citation.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine"]} -->
 [Timestamp: 2026/12/10 15:04:57]
+
+**user**: perhaps there's actually no need for a merge? if a category makes it in, we could have as many skos:closeMatch as needed.
+[Timestamp: 2026/12/10 15:08:45]
+
+**ai**: No edits. And you're not proposing something new — you're recalling something already decided, which is worth saying plainly because it makes my Option 1 wrong twice over.
+
+## The vault already rejected identity merging
+
+[[Handoff - Catalog Partitioning and Run Outputs]] line 34, on the adopted A rule:
+
+> "One home catalog per perspective; no scheme may contain categories from two perspectives; `skos:broader` never crosses a catalog; **sharing only by `skos:closeMatch`/`skos:exactMatch`.**"
+
+And the design note's own account of the hub-and-spoke decision (line 254) separates two functions that my merge talk ran together:
+
+> "**identity merging** (declaring two traditions' concepts the same node) and **hierarchy building** (placing distinct concepts under a shared superordinate). **The hub-and-spoke decision rejected the first**; it never required rejecting the second."
+
+So "no merge, link instead" is the settled architecture. My accumulating union was incompatible with the deterministic exporter *and* with a prior decision I didn't check. Two independent reasons to drop it.
+
+## But three things "no merge" still needs
+
+**1. The relation isn't the one you named.** SKOS's mapping properties — `closeMatch`, `exactMatch`, `broadMatch` — are specified for links *between* schemes. `closeMatch` also means "sufficiently similar that they can be used interchangeably in some applications" — that's a claim of substitutability, asserted per link. Inside one scheme, the link SKOS actually provides is `skos:related` (associative, symmetric, in-scheme). The 12-08 export used `closeMatch` inside one scheme, which is off-label, not invalid. So "as many `closeMatch` as needed" is really a choice between off-label mapping and `related` — and neither of them means "same category". Which means the identity question hasn't gone away; it's been pushed into the relation's grade.
+
+**2. The IRI counter.** If seatings never merge, every seating mints new individuals into the same scheme, and a global `<CODE>-<NNNN>` counter becomes shared state across runs — the thing that breaks single-ledger determinism. Fixable mechanically without splitting the catalog: a contribution segment in the path (`…/classical-philosophy/v2/CP-0022`), so `<NNNN>` is per-contribution. One scheme, several provenance paths.
+
+**3. Each link needs a warrant.** An unargued `closeMatch` is the same error we just caught in my merge criterion: a semantic claim stated in the grammar of a technical fact. If a merge needed an argument, a link saying "these are interchangeable for some purposes" needs at least as much.
+
+## What it costs, honestly
+
+- **The classifier's problem.** Variants A and B both usable, no canonical. Two case analyses each pick one, both look valid, and their incomparability is invisible.
+- **The count problem.** "How many harms does this lens name?" stops being a count and becomes a connected-component query over the link graph.
+- **Placement reintroduces it.** P7 requires every concept to sit under a parent. Five near-identical variants as siblings fail sibling-distinctness by construction; chained as variant-under-variant, the hierarchy asserts an identity the merge refused. Identity decisions are conserved — they just move into `broader`.
+- **Precedent cuts both ways.** The 12-08 export had 4 `broader` and 11 `closeMatch` across 31 concepts, and was read as a flat mapping dump. The link-dense shape already exists here, and readers didn't know what to make of it.
+
+## Two corrections to things I told you
+
+- I said HD30 blocks mapping grades. It doesn't. HD30 blocks `usesHarmCategory` links, `skos:inScheme` generation and the broader-tree review. The actual obstacle to in-scheme `closeMatch` is that line 35 verdict declaring it non-conforming — and that verdict was aimed at a **mixed** scheme, so it needs its scope narrowed, not obeyed.
+- My remedy note already carries the right question (line 186): "`closeMatch` never inside one catalog?" — still unanswered, and now load-bearing.
+
+## The question I'd put to you
+
+Is an in-scheme link between two of your own seatings a claim that **either will do** — in which case it needs a warrant and `closeMatch` is arguably too strong — or a claim that **this one came from a different seating and you should look at both**, which is weaker than anything SKOS offers and may want a local `ho:` relation with the direction in its name (say `ho:variantOf`, seating 2 → seating 1)?
+
+That's the real fork now: borrow SKOS's mapping semantics and inherit its strength, or mint one weak local relation and say exactly what you mean. Everything else — one catalog, no merge, monotone growth, no invented identity rule — follows either way.
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01"]} -->
+[Timestamp: 2026/12/10 15:08:45]
+
+**user**: so first, are you saying that skos:closeMatch cant be used inside a given conceptscheme? (at least not in alignment with skos standard of use?)
+[Timestamp: 2026/12/10 15:17:20]
+
+**ai**: 
+<!-- copilot-message {"tools":["websearch (other)","webfetch (fetch)"]} -->
+[Timestamp: 2026/12/10 15:17:20]
