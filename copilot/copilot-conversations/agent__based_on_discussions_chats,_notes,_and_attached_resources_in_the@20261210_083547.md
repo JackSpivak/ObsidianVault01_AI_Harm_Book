@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":125607,"contextWindow":200000,"updatedAt":1796944788189}'
+usage: '{"usedTokens":94880,"contextWindow":200000,"updatedAt":1796945605306}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1645,6 +1645,63 @@ If you accept the shape, tell me and I'll write both rows plus the note edits. I
 **user**: this sounds good
 [Timestamp: 2026/12/10 16:25:29]
 
-**ai**: Accepting the shape. Writing the two decisions, restoring the missing A row, and fixing the notes that state the old clause.Propagating the settled rule into the forward-facing notes now.
-<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Decisions_Log.md","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit)"]} -->
+**ai**: Accepting the shape. Writing the two decisions, restoring the missing A row, and fixing the notes that state the old clause.Propagating the settled rule into the forward-facing notes now.Done. Wrote the two decisions, restored the missing A row, and propagated the amended clause into the notes that were still stating the old one.
+
+## Changed files
+
+**[[Decisions_Log]]**
+- **New 2026-12-10 row — A's mapping clause amended:** home (exactly one `skos:inScheme`, no mapping edge as the only home statement) · identity (`exactMatch` never inside one catalog) · similarity (`closeMatch` permitted inside or across; symmetric only, non-transitive) · hierarchy (no *asserted* `broader` crosses; `broadMatch`/`narrowMatch` elsewhere, accepting the entailed `broader`).
+- **New 2026-12-10 row — pair discipline:** one relation per ordered pair; `broader`+`related` inconsistent (refuse-and-report, not silent drop); `broader`+`closeMatch` barred (use `broadMatch`); one mapping grade per pair; `related`+`closeMatch` redundant but allowed.
+- **Restored the 2026-12-07 adopt-A row** dated as adopted, with all eight clauses, flagged "row restored 2026-12-10; clause 4 amended 2026-12-10". It sits below the 2026-12-09 rows and above 2026-12-05.
+- P12 row's status updated: adopt-A row restored, clause wording aligned.
+
+**[[Handoff - Hub and Spoke Tradition Vocabulary]]** — line 21 says the row is restored; line 27 now carries A plus the amended clause (a)–(d) and states the old wording is withdrawn, with the reason the diagnosis failed; the pending item "restore A row" is struck as done.
+
+**[[Handoff - Catalog Partitioning and Run Outputs]]** — blocking line 29 no longer says A is unlogged; line 34 carries the amended clause; line 35 replaces "non-conforming, roughly seven traditions" with the corrected finding (**one** perspective, **11** traditions, so traditions and in-scheme links are not defects; the real defects are `CP-` ids, run-named scheme, missing perspective field); the "waiting on author" line drops the already-decided 12-08 fate.
+
+**[[Design Note - Remedy as Perspectival Classification (proposal)]]** — open question 3 now reads *no asserted `broader` crosses*, *`exactMatch` never inside one*, *in-scheme `closeMatch` permitted*.
+
+**[[2026-12-09 Output, Naming and Catalog Partitioning Session]]** — corrects the record in place: a dated sub-bullet under "the 12-08 export failed its own design" states the facts were wrong and the rule was amended. The original sentence is kept, not rewritten.
+
+**[[2026-12-07 Hub and Spoke Vocabulary Layer Session]]** — line 32 records the restore and the clause-4 amendment.
+
+## Not changed, and why
+
+- **The ledger (S-rows)** — no new `S56`/`S57`. "Its own short row" was taken as a `Decisions_Log` row. Say if you want them mirrored as ledger rows too.
+- **Exporter (`export-ttl.ps1`)** — still drops the S27 pair silently. The rule now says *refuse and report*; that's an implementation change waiting on your word.
+- **`ho-def.ttl`, `15-property-spec.json`, SHACL** — untouched. `closeMatch` is still absent from the property spec, so permitting it is a sixteenth property; HD30 blocks every mapping grade regardless, so nothing is unblocked by today's decisions.
+- **P12's wording** — the row still says "a cross-tradition council run emits N per-perspective catalogs". That contradicts S53/S55: a council spanning eleven traditions is still **one** perspective (the ancient council), so it emits **one** catalog, not N. It's a one-line correction, but it touches a settled row's substance, so I've left it for your explicit go-ahead.
+
+Two calls still yours: the council-agent's class (`dul:CollectiveAgent` vs a new instrument class vs `Action`), and whether the lens gets its own individual or the catalog is its handle.
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Decisions_Log.md","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","grep (search): 00_Admin_and_Decisions/Decisions_Log.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","edit (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md"]} -->
 [Timestamp: 2026/12/10 16:25:29]
+
+**user**: end conversation write session note. write handoff
+[Timestamp: 2026/12/10 16:30:40]
+
+**ai**: Wrote both notes.
+
+## Created
+
+**[[2026-12-10 Perspectival Vocabulary and Mapping Edge Semantics Session]]** (`00_Admin_and_Decisions/Admin/Sessions/`)
+Follows the house structure: frontmatter with `session_date`, `source` (the actual conversation file in `copilot/copilot-conversations/`), `workstream`, `harvested_through`, `topics`; then Summary → Decisions made → Positions reached → Concepts introduced → **Retractions recorded** → Open questions → Original wording → External references → Artifacts touched → Follow-ups → Closing checklist → Related.
+
+It records the four movements (lens vs. holder; the remedy layer by subtraction; the missing perspective field and the council re-analysis; the clause audit), the two logged decisions, the restored A row, and — deliberately — a retractions section, because this session produced more corrections than conclusions: the in-scheme `closeMatch` claim, the "duplicate derivable fact" mis-citation, the `ho:harmMechanism` overstatement, the narrowed `closeMatch`/membership claim, the "seven traditions" error, and the `closeMatch`/`exactMatch` mix-up you caught.
+
+**[[Handoff - Mapping Edges and Catalog Conformance]]** (`…/03_Perspectives_and_Catalogs/`)
+New rolling note, chained `previous_handoff: [[Handoff - Catalog Partitioning and Run Outputs]]`, `parent_handoff: [[Handoff - Harm Ontology]]`. Its question is narrower than the catalog handoff's: *which relations may be asserted, and what the exporter does with an illegal one.* Contents: status; a **verified SKOS facts table** (the seven facts with condition numbers, so nobody re-derives them from memory); where we are; pending with the exact P12 replacement sentence; five ordered next steps with acceptance tests; a **"Do not re-litigate"** list; and boundaries, including that HD30, not this note, is the gate.
+
+## Also edited
+
+**[[_Harm Ontology v0.03.01 Bookmark Index]]** §7 — added the new handoff line beside the catalog handoff.
+
+## Left alone, deliberately
+
+- **[[Handoff - Harm Ontology]]** (the parent) still reads `updated: 2026-11-28` / `latest_session: 2026-11-28`. It is stale but genuinely last rewritten then; changing only its metadata would imply it had been refreshed.
+- **[[Handoff - Catalog Partitioning and Run Outputs]]** — its `latest_session` still names the earlier 2026-12-10 session, which is true.
+- **P12's wording** still says "N per-perspective catalogs". The handoff carries the replacement sentence and marks it as awaiting your approval.
+- No ledger `S56`/`S57` rows; the follow-ups note that as a decision for you.
+
+The two author calls are repeated in both notes as the first next step: the council-agent's class, and whether the lens gets its own individual or the catalog is its handle.
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","glob (search)","grep (search): 01_Harm_Ontology_Engine","Get-ChildItem \"copilot\\copilot-conversations\" -Filter \"*.md\" | Sort-Object LastWriteTime -Descending | Select-Object -First 6 Name, LastWriteTime | Format-Table -AutoSize | Out-String -Width 200 (execute)","Get-Content \"copilot\\copilot-conversations\\agent__based_on_discussions_chats,_notes,_and_attached_resources_in_the@20261210_083547.md\" -TotalCount 40 -Encoding UTF8 (execute)","Select-String -Path \"copilot\\copilot-conversations\\*.md\" -Pattern \"ill formed requirement|One-to-one membership accounting\" -List | Select-Object -ExpandProperty Path (execute)","$f=\"copilot\\copilot-conversations\\agent__based_on_discussions_chats,_notes,_and_attached_resources_in_the@20261210_083547.md\"; (Get-Content $f -Encoding UTF8 | Measure-Object -Line).Lines; Get-Content $f -Encoding UTF8 | Select-Object -Last 12 (execute)","$f=\"copilot\\copilot-conversations\\agent__based_on_discussions_chats,_notes,_and_attached_resources_in_the@20261210_083547.md\"; $lines = Get-Content $f -Encoding UTF8; for ($i=0; $i -lt $lines.Count; $i++) { if ($lines[$i] -match '^\\*\\*user\\*\\*:') { $txt = $lines[$i] -replace '^\\*\\*user\\*\\*: ',''; if ($txt.Trim().Length -gt 0) { \"[$i] \" + $txt.Substring(0, [Math]::Min(300, $txt.Length)) } else { \"[$i] (see next lines) \" + $lines[$i+1].Substring(0,[Math]::Min(200,$lines[$i+1].Length)) } } } (execute)","$f=\"copilot\\copilot-conversations\\agent__based_on_discussions_chats,_notes,_and_attached_resources_in_the@20261210_083547.md\"; $lines = Get-Content $f -Encoding UTF8; foreach ($i in 210,299,457,492) { \"=== $i ===\"; ($lines[$i..($i+6)] -join \"`n\") } (execute)","$f=\"copilot\\copilot-conversations\\agent__based_on_discussions_chats,_notes,_and_attached_resources_in_the@20261210_083547.md\"; $lines = Get-Content $f -Encoding UTF8; foreach ($i in 863,915,962,1020) { \"=== $i ===\"; ($lines[$i..($i+6)] -join \"`n\") } (execute)","$f=\"copilot\\copilot-conversations\\agent__based_on_discussions_chats,_notes,_and_attached_resources_in_the@20261210_083547.md\"; $lines = Get-Content $f -Encoding UTF8; foreach ($i in 1151,1196,1241,1288) { \"=== $i ===\"; ($lines[$i..($i+7)] -join \"`n\") } (execute)","$f=\"copilot\\copilot-conversations\\agent__based_on_discussions_chats,_notes,_and_attached_resources_in_the@20261210_083547.md\"; $lines = Get-Content $f -Encoding UTF8; foreach ($i in 1410,1481,1543,1583) { \"=== $i ===\"; ($lines[$i..($i+6)] -join \"`n\") } (execute)","$f=\"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\\v0.03.01 — Feature Roadmap and Change Ledger.md\"; $lines = Get-Content $f -Encoding UTF8; $lines | Select-String -Pattern '^\\| S4[3-9]|^\\| S5[0-5]' | ForEach-Object { $t = $_.Line; $parts = $t -split '\\|'; \"S: \" + $parts[2].Trim() } (execute)","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","write (edit): 00_Admin_and_Decisions/Admin/Sessions/2026-12-10 Perspectival Vocabulary and Mapping Edge Semantics Session.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Mapping Edges and Catalog Conformance.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","[1 more tool calls]"]} -->
+[Timestamp: 2026/12/10 16:30:40]

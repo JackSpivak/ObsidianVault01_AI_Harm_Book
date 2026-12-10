@@ -48,6 +48,7 @@ Status key: **Settled** = logged in the decisions log · **Proposed** = drafted,
 ## 7. Schema, vocabulary and technical artifacts
 - [[ho-def.ttl]] — model/schema layer (`ho:`): 4 classes and 34 property declarations, no individuals. Namespace IRI provisional (D16). New 2026-12-09: `ho:clashesWith`, `ho:dissentingMember`.
 - [[Handoff - Catalog Partitioning and Run Outputs]] — open workstream: run artifacts, `run_id`, per-perspective namespace partition, category local names (P10–P13).
+- [[Handoff - Mapping Edges and Catalog Conformance]] — open workstream: which relations may be asserted inside/across catalogs (A's amended clause 4), pair discipline, exporter legality and refuse-and-report.
 - [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] — authoritative three-layer split: `ho:` / `hosh:` / `hov:` / `hovoc:`.
 - [[Handoff - Hub and Spoke Tradition Vocabulary]] — hub design; its `hov:namesProperty` / `hov:documentsProperty` are flagged as vocabulary-layer properties that belong in `ho:` (P8).
 
