@@ -281,23 +281,33 @@ The property-level diagnosis delivered before P8 is not yet a fix proposal. It c
 
 The council is not the perspective, and a run does not generate one. The design decision was to **convene** a council as a programmatic device that gives voice to a collective perspective and produces the categories visible through that lens. The perspective is presupposed by the device, not produced by it: `PerspectiveType` is a `dul:Description` that exists whether or not any council convenes, and the draft model already names seven perspective vocabularies, including `hovoc:ClassicalPerspectiveVocab` and `hovoc:SciFiPerspectiveVocab`.
 
-| Layer | Kind | Example | Modelled? |
+**Correction (2026-12-10, author): a council is a kind of agent, not a set.** The skill assembles it, and by virtue of the modules it comes with two held things: a **lens**, because stage 01 establishes it, and a **behavioural capacity and method**, because `02`, `02b` and `03` establish what it does. Neither is a property of any member. Both belong to the assembled instrument, which is why the incident of ownership cannot be a list of people.
+
+| Layer | Kind | What it is | Where it lives today |
 |---|---|---|---|
-| **PerspectiveType** — the lens | `dul:Description` | Classical Philosophy; Science Fiction | Yes in the draft model; no individual exists yet |
-| **Council** — a version-defining set | `dul:Collection` (proposed) | the ancient council as a named set whose readings define one version of the Classical lens | Proposed in the draft model |
-| **The run** — the convened instrument | unmodelled | one execution: 11 `ho:CouncilMember` roles, one `run_seed`, one turn log, 21 categories | Only as `ledger.roster` + `run_id` |
+| **Lens** (`PerspectiveType`) | `dul:Description` | the frame the instrument works inside; presupposed, never produced. Classical Philosophy; Science Fiction | class in the draft model, seven vocabulary names, **no individual, no ledger field** |
+| **Council specification** | stage-01 recipe (what the draft model calls `Council`) | which lens, which members under which budgets, which seed | `ledger.roster`, `persona_budget`, `run_seed` — the lens is not recorded |
+| **Instantiated council-agent** | agent; exact class undecided | the assembled body that acts, holds the lens, holds the method, and produces categories through the lens | implicit: no IRI, no subject. `run_id` names a file, not the agent |
 
-So a council is a **version** of a perspective, and a run is an **operational instance** of a council. Test 9(a) already depends on the distinction: it forks one roster with a different seed and compares trajectories — one council, two runs, therefore the run cannot be the council.
+The three are related by **instantiation**, not membership: a specification is instantiated as an agent, and the ledger is that agent's execution record. Test 9(a) still holds, restated: one specification, two seeds, two instantiations — so the instantiated agent is not the specification, and the seed is a parameter of the instantiation rather than a property of a set.
 
-Three edges, only two of which exist:
+**Why not a `dul:Collection`.** The draft model types `Council` as a `dul:Collection` — "a collection of founders or key thinkers whose views define a version of a perspective". That reads well as a description of a reading list and badly as a description of the thing that deliberates. Three problems. (1) A set does not act, so `framesConcept` on a council is a category error, and a voicing edge would attach agency to a container. (2) `ho:producedConcept` runs member → concept, so production is atomised to individuals while the assembled thing that owns the dialectical output has no identity to hang it on. (3) A collection with a seed is a contradiction: if behaviour were a function of membership, two seeds over one roster would give the same trajectory, and test 9(a) exists because they do not. Membership is necessary and insufficient — the signature of an agent plus a method, not of a set.
+
+This also collides with the ordinary sense of "council" in the skill, where it means the convened body. One word for both is what produced the error. Proposed: **the council is the instantiated agent**; the draft model's class becomes **`CouncilSpecification`** and its parent is reconsidered — a plan-like `Description`, the rung `RemedialIntervention` occupies (S50) — not `dul:Collection`.
+
+Three edges, two of them agentive:
 
 - **Framing is semantic and atemporal.** `framesConcept` (PerspectiveType → concept) says the lens makes the category visible. It does not say anyone made it (S44).
-- **Production is historical and agentive.** `ho:producedConcept` (CouncilMember → concept) says which member authored the category, and `ho:debateOrigin` records the exchange that produced it. Neither says which lens the category belongs to.
-- **Voicing is the missing middle.** The run works from the lens, so the edge belongs on the run (candidate `ho:voicesPerspective`, run → PerspectiveType). Lenses do not act — the instrument does, which is the P9 rule applied to the council.
+- **Holding is the agent's relation to its lens.** The instantiated council holds the lens and works from it. Candidate `ho:holdsPerspective` (agent → `PerspectiveType`), stored on the agent with the inverse read by query, the S44 pattern. This replaces the earlier run-level `voicesPerspective`: the run is an execution record, and reifying it to carry the lens repeats the same error as reifying the roster as a set.
+- **Production is the members' act.** `ho:producedConcept` (member → concept) and `ho:debateOrigin` record which member argued a category into existence. The agent owns the output; the members author it. Neither edge implies the other.
 
-Unresolved: what class the run is (`Action` with the council as agent, or a `Situation`/`Collection` instance), and whether the council is a `dul:Collection` or a collective agent. A roster of persona-roles is not a collective of agents in the ordinary sense, so typing it as an agent is a deliberate instrument fiction and should be labelled as one rather than smuggled in. DUL hierarchy is not checked against a local file (S41).
+**The declaration stage 01 does not make.** Module 01 writes `roster`, `persona_budget`, `run_seed`, `deliberation_mode` and the stage marker — and nothing names the lens. No field in the ledger, the roster or the scheme says which perspective was instantiated; `domain` names the subject matter and `ho:tradition` grounds a category in a text. The fact that would carry the `PerspectiveType` — *this instrument holds that lens* — therefore never exists, and no later stage can use it as needed: not the exporter (to build catalog IRIs), not an auditor (to compare two runs), not a reader (to know what a catalog is a catalog *of*). The fix is one declaration, made once and never re-derived: `ledger.perspective = {label, slug, code, iri?}`, assigned like `run_seed` and immutable thereafter (S54). Two cautions: the holder predicate's name and its permitted holder kinds are unsettled (S15, S22), so the triple cannot be minted yet even once the field exists; and no lens individual exists, so the declaration is initially a name rather than an IRI.
 
-Consequence for the exporter: the ledger records a `domain`, a roster and a scheme, but **not the perspective the run voiced**. Until it does, two runs of different lenses are distinguishable only by filename, and a catalog cannot say which lens it is a catalog *of*.
+Note the conflation to avoid: `hovoc:ClassicalPerspectiveVocab` is a `skos:ConceptScheme` labelled "Classical Philosophy Perspective Vocabulary" — a catalog named after a lens. The catalog is the lens's output, so it can serve as the lens's public handle for now, but it is not the lens.
+
+Unresolved: the agent's class (a `dul:CollectiveAgent`, a new instrument class, or an `Action` whose agent is the council); whether a roster of persona-roles may be typed as an agent at all — a deliberate instrument fiction that should be labelled as such rather than smuggled in; the holder predicate and its permitted holder kinds (S15, S22); whether the lens gets its own individual or the catalog remains its handle; and whether `Council` in the draft model is renamed `CouncilSpecification` or retired. DUL parentage is not checked against a local file (S41).
+
+Consequence for the exporter: the ledger records a `domain`, a roster and a scheme, but **not the perspective the instrument instantiated**. Until it does, two runs of different lenses are distinguishable only by filename, and a catalog cannot say which lens it is a catalog *of*.
 
 ## 4. Cross-cutting decisions and unresolved items
 
