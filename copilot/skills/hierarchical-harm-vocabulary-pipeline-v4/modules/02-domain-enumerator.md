@@ -1,13 +1,13 @@
 # Module 02: Domain Enumerator (V4)
 
 ## Objective
-Run granular, source-grounded enumeration of candidate harm types across the calibrated council so every tradition and archetype contributes distinct, non-reduced harm mechanisms, then synthesize them into an asymmetrical candidate hierarchy.
+Run granular, source-grounded enumeration of candidate harm types across the calibrated council so every tradition and archetype contributes distinct, non-reduced harm mechanisms. This stage produces discovery artifacts only: raw inventory and grounded projections. It does not build the tree.
 
 ## Core Rules (must hold)
 - **Anti-Reductionist Scope Rule:** Do not reduce a tradition's harm view to its root metaphysical/spiritual thesis. Extract harms at the full scope explicitly documented in primary texts (physical, relational, political, metaphysical, institutional, etc.).
-- **Anti-Symmetry Mandate:** No pre-prescribed branch counts, no uniform child counts, no forced balance. Jagged depth is required where provenance demands it.
-- **Saturation & Convergence Gate:** Expand/stop using (1) Ontological Distinction Test, (2) Textual Provenance Gate, (3) Inter-Council Saturation Threshold.
-- **Split Discovery from Formatting:** Produce the raw flat inventory before any tree/hierarchy.
+- **Anti-Symmetry Mandate:** No pre-prescribed branch counts, no uniform child counts, no forced balance. Jagged depth is required where provenance demands it (enforced later in synthesis; do not pre-shape the inventory toward symmetry).
+- **Saturation & Convergence Gate:** Expand/stop using (1) Ontological Distinction Test, (2) Textual Provenance Gate, (3) Inter-Council Saturation Threshold. Record the applicable stop-condition when a candidate is held back.
+- **Split Discovery from Formatting/Synthesis:** Produce the raw flat inventory before any tree/hierarchy. This module does not synthesize concepts.
 
 ## Procedure
 
@@ -26,32 +26,17 @@ Run granular, source-grounded enumeration of candidate harm types across the cal
    - `domain_of_impact` (as documented: physical, relational, political, epistemic, ontological, institutional, etc.)
    - `extraction_notes`
 
-### Phase 2 — Deliberation (Projections + Cross-Examination)
-1. **Turn 1 (Projections):** Each expert declares their tradition's foundational mechanism(s) of harm, grounded in the raw inventory.
-2. **Turn 2 (Cross-Examination):** Experts challenge omissions and conflations. Explicitly test for missing somatic, psychical, epistemic, ontological, and institutional impacts as they arise from texts (not as pre-prescribed branches). Record `debate_origin` notes.
-
-### Phase 3 — Asymmetrical Synthesis (Hierarchy Construction)
-1. Group raw inventory items into candidate concept leaves/nodes only after Phase 1 inventory exists.
-2. Assign each concept a deterministic ID (e.g., `CP-01`, `[PREFIX]-[NN]`).
-3. For each candidate leaf/node, record:
-   - `id`
-   - `prefLabel`
-   - `tradition` / `archetype` / `author_figure`
-   - `source_text`
-   - `harm_mechanism`
-   - `domain_of_impact`
-   - `debate_origin`
-   - `broader_ids` / `narrower_ids` (asymmetrical; may be empty)
-   - `neighbor_notes` (distinctions, absorption rationale, stop-condition)
-   - `status`: `"enumerated_unmerged"`
-4. Apply Saturation Gates before adding a child node: do not add synonyms, scale variants, ungrounded speculation, or cross-tradition duplicates.
-5. **No single-child compression:** do not collapse two distinct extracted mechanisms into one node for neatness. If a node remains single-child, justify by Textual Provenance Gate.
+### Phase 2 — Grounded Projections (No Cross-Examination, No Synthesis)
+1. For each roster member, record a brief projection grounded in their raw inventory items: the foundational mechanism(s) of harm they would foreground first, with inventory ids as anchors.
+2. Projections are discovery context for stage 02b; they are not turns, not steelmans, not cross-examination, and not tree nodes.
+3. Do not build `concepts`, do not assign concept IDs, do not create parent/child links, and do not run cross-examination. Cross-examination and uptake belong to `02b-deliberator`; synthesis belongs to `03-perspective-iterator`.
 
 ## Guardrails
 - Focus on distinct causal mechanisms and normative failure modes, not umbrella labels alone.
 - Keep `tradition` and `archetype` separate on every item.
 - Preserve concrete impacts even when a tradition frames them as secondary.
 - Do not force a top-level branch per tradition; branches emerge from evidence.
+- Do not write `ledger.concepts` in this stage.
 
 ## Ledger Output
-Write `ledger.raw_inventory`, append synthesized leaves to `ledger.concepts`, record `02-domain-enumerator` in `ledger.completed_stages`, and set `ledger.active_stage` to `"03-perspective-iterator"`.
+Write `ledger.raw_inventory` (and projection notes in `ledger.saturation_notes` or extraction notes as needed). Record `02-domain-enumerator` in `ledger.completed_stages`, and set `ledger.active_stage` to `"02b-deliberator"`. Do not append synthesized leaves to `ledger.concepts`.

@@ -72,6 +72,7 @@ The gate is a rejection gate, not a checklist. Before the roster is locked, **st
 
 1. Write each calibrated persona to `ledger.roster[]` with `id`, `historical_figure`, `tradition`, `archetype`, `dimensions` (all five, full budget), `dimension_word_counts`, `rival_ids`, and `centroid_note`.
 2. Write `ledger.persona_budget` — the budget object this run was judged against, copied from this module's table (or the tuned numbers, if they differ). A run that does not state its budget cannot be re-tested.
-3. Record `01-council-instantiator` in `ledger.completed_stages`; set `ledger.active_stage` to `"02-domain-enumerator"`.
+3. Write `ledger.run_seed` (4 lowercase hex chars, assigned once; reused as P11's `<seed4>` in `run_id` — filename and ledger must agree) and `ledger.deliberation_mode` (`none` | `single-round` | `deep`; `none` requires a recorded reason carried forward).
+4. Record `01-council-instantiator` in `ledger.completed_stages`; set `ledger.active_stage` to `"02-domain-enumerator"`.
 
 Never record a rejected persona and then "fix it later": a member either passes this gate or does not enter the roster.
