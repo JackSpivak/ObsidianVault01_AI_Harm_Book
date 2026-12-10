@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":69907,"contextWindow":200000,"updatedAt":1796942291884}'
+usage: '{"usedTokens":76643,"contextWindow":200000,"updatedAt":1796942716310}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1350,3 +1350,60 @@ The 15-property spec exports `skos:related` but not `skos:closeMatch`. Permittin
 S56 is a proposal, not a log row — say the word and I'll promote it into [[Decisions_Log]] along with the missing 2026-12-07 A row. And the one thing I left open is whether a `closeMatch` pair may be siblings (scopeNote) or must be re-placed.
 <!-- copilot-message {"tools":["$s = Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\schemas\\15-property-spec.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; $s.properties | ForEach-Object { $_.property } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","$p = \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\\v0.03.01 — Feature Roadmap and Change Ledger.md\"; $l = Get-Content $p -Encoding UTF8; \"LINES: \" + $l.Count; $l[($l.Count-4)..($l.Count-1)] | ForEach-Object { $_.Substring(0, [Math]::Min(220, $_.Length)) } (execute)","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl","glob (search)","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md"]} -->
 [Timestamp: 2026/12/10 15:36:08]
+
+**user**: please undo any change you just wrote.  i want to discuss this without making any changes until i explicitly confirm i am satisfied and ready.
+I do not understand
+But there's a ground inside your own rules that makes the clause not just over-strict but ill-formed: the distinction it protects is derivable. Whether a link crosses a catalog is computed from the two endpoints' skos:inScheme in two lines of SPARQL. So banning in-scheme closeMatch encodes, in the choice of predicate, a fact the graph already contains — which is the thing your naming policy forbids ("no duplicate of a derivable fact"). SKOS's "at a glance" rationale is about human scanning; in a graph, "at a glance" is a pattern, not hidden state.
+
+i need a simpler explanation broken into parts.
+
+i do not see why closeMatch relates to or violates inScheme
+[Timestamp: 2026/12/10 15:44:00]
+
+**ai**: Undoing first, then explaining.Reverted — this turn's four edits are undone: the S56 row is out of [[v0.03.01 — Feature Roadmap and Change Ledger]], and [[Handoff - Catalog Partitioning and Run Outputs]] lines 34–35, [[Handoff - Hub and Spoke Tradition Vocabulary]] line 27, and remedy open question 3 are back to their original wording. Nothing from earlier turns was touched. I'll make no further changes until you say so.
+
+You're right that my sentence was confusing, and part of it was wrong. Here it is in pieces.
+
+## 1. The two properties answer different questions
+
+`skos:inScheme` is about a **concept**: "which catalog do you belong to?"
+`skos:closeMatch` is about a **pair**: "how alike are you two?"
+
+Neither is an answer to the other's question. So one cannot violate the other — the same way "this house is on Elm Street" cannot be violated by "these two houses look alike."
+
+## 2. What a `closeMatch` link can look like
+
+Take two concepts, A and B, and a link `A skos:closeMatch B`. Then look up their schemes:
+
+- A in `:classical`, B in `:classical` → an **in-scheme** link.
+- A in `:classical`, B in `:legal` → a **cross-scheme** link.
+
+Both are writable. SKOS states no condition on either. So there is nothing for `closeMatch` to violate — including `inScheme`.
+
+## 3. What SKOS's "by convention" actually is
+
+The Reference says the mapping properties are, *by convention*, used between schemes. That is a statement about **what the properties were built for**, not a check that rejects the other case. Its own §10.6.1 explicitly tolerates the mirror arrangement (using `broader`/`related` across schemes). So an in-scheme `closeMatch` is: legal, meaningful, and **unexpected**. "Unexpected" is the only real cost.
+
+## 4. Where my sentence went wrong
+
+I wrote that A's ban is "ill-formed" because crossing is "derivable from `inScheme`." Split that:
+
+- **True part:** from any `closeMatch` you can compute whether it crosses, just by reading the two `inScheme` values. So the ban protects a distinction that is never actually hidden.
+- **Wrong part:** I called that a duplication of a derivable fact, invoking your naming policy. It isn't. The naming policy is about not *storing a fact twice* (e.g. a hand-written coordinate next to `skos:broader`). A ban on using a predicate in one situation is not storing a fact — it's a restriction on expression. So the citation was loose, and "ill-formed" was too strong. The accurate complaint is only: **the ban buys nothing new, and it removes an available claim.**
+
+## 5. So the actual trade is small and plain
+
+| | What a reader gets | What you can say |
+|---|---|---|
+| **Keep the ban** | seeing `closeMatch`, they know it crosses catalogs, no lookup needed | cannot say "these two, in this catalog, are substitutable" — must fall back to `related`, which means "associated", weaker |
+| **Lift the ban** | must read `inScheme` to know which kind of link it is | can say substitutability anywhere |
+
+That's the whole decision. One lookup versus one lost expression. Nothing here is a conformance question.
+
+## 6. The one interaction that *is* real, and isn't about SKOS at all
+
+It's with your hierarchy rule. `ho:harmMechanism` is defined to "separate sibling categories that share an effect but not a mechanism." If two substitutable categories both sit as children of one parent, then the hierarchy says "different kinds" and the link says "interchangeable" — about the same pair. That's an internal disagreement, and it's the thing worth deciding: either such a pair isn't placed as siblings, or the split is declared as a difference in *who proposed it*, not in *what the harm is*.
+
+That's it. No files changed. When you want to continue, the open question is just item 5 — keep or lift the ban — and item 6, which follows from whichever you choose.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","grep (search): 01_Harm_Ontology_Engine","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md"]} -->
+[Timestamp: 2026/12/10 15:44:00]

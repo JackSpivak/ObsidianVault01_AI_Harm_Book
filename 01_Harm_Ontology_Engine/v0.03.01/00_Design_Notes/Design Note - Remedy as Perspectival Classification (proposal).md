@@ -183,7 +183,7 @@ This also supplies the cross-link the ontology currently lacks: `RemedialObligat
 
 1. **Option M or S** for `RemedyType` (blocking).
 2. **Stored direction** of the framing edge: `framesRemedyCategory` stored and `framedByPerspective` derived, matching the harm decision?
-3. **Remedy vocabulary invariants:** does one-home-per-catalog hold here too (no scheme contains two perspectives, `skos:broader` never crosses a catalog), with in-scheme `skos:closeMatch` read the same way as on the harm side (S56)?
+3. **Remedy vocabulary invariants:** does one-home-per-catalog hold here too (no scheme contains two perspectives, `skos:broader` never crosses a catalog, `closeMatch` never inside one)?
 4. **`RemedialAssessment` vs `RemedyDetermination`:** the test note already names `RemedyDetermination` for CQ17 ([[Model Structure Test Note - Competency Questions and Coverage]]). Are these the act and its output, or two names for one thing?
 5. **Naming:** `RemedialAssessment` parallels `HarmAssessment`; `RemedialDetermination` parallels `HarmDetermination`. Confirm the pair before minting.
 6. **Where the duty-bearer attaches:** `RemedialObligation` (case) or `RemedyCategory` (type-level "who is normally liable")? The harm side keeps bearer on the determination, not the category; consistency suggests the same.
