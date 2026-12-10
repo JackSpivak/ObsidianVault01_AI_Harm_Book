@@ -167,6 +167,10 @@ function Word-Count {
 $ledger = Get-Content -LiteralPath $LedgerPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $spec = Get-Content -LiteralPath $SpecPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $schemaText = Get-Content -LiteralPath $SchemaPath -Raw -Encoding UTF8
+$schemaVersion = "unknown"
+$versionMatch = [regex]::Match($schemaText, 'owl:versionInfo\s+"([^"]+)"')
+if ($versionMatch.Success) { $schemaVersion = $versionMatch.Groups[1].Value }
+$schemaRef = "https://w3id.org/ho/def (ho-def.ttl, owl:versionInfo " + $schemaVersion + ")"
 
 $specProps = @{}
 foreach ($p in @($spec.properties)) { $specProps[$p.property] = $p }
@@ -684,6 +688,9 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
     foreach ($r in (Sort-Natural @($closeMatch[$id]))) { Add-Triple $m "skos:closeMatch" (Get-Iri $r) }
 
     Add-Plain $m "ho:status" $c.status
+    if ([string]$c.status -ne "metadata_complete") {
+        Add-Warning "concept_not_complete" "concepts[$id].status is '$($c.status)' - the concept is exported, but stage 04 has not declared it complete" $id
+    }
     Add-Subject (Get-Iri $id) $m
 }
 
@@ -762,7 +769,7 @@ foreach ($s in $subjects) {
 $ttl.Append("# SKOS export produced by 05-exporter") | Out-Null
 $ttl.Append("`n# Source ledger: ") | Out-Null
 $ttl.Append((Split-Path -Leaf $LedgerPath)) | Out-Null
-$ttl.Append("`n# Schema: https://w3id.org/ho/def (ho-def.ttl, owl:versionInfo 0.1)") | Out-Null
+$ttl.Append("`n# Schema: " + $schemaRef) | Out-Null
 $ttl.Append("`n# Deterministic: subject order, predicate order and literal form are fixed; no clock, no randomness.") | Out-Null
 $ttl.Append("`n") | Out-Null
 $ttl.Append("`n@prefix ho:      <https://w3id.org/ho/def#> .") | Out-Null
@@ -864,6 +871,10 @@ foreach ($mb in (Sort-Obj-Natural $members 'id')) {
     $roster.Append("`n## " + $id + " - " + $mb.historical_figure + "`n") | Out-Null
     $roster.Append("`nTradition: " + $mb.tradition + "`n") | Out-Null
     $roster.Append("`nArchetype: " + $mb.archetype + "`n") | Out-Null
+    $centroid = Get-Prop $mb 'centroid_note'
+    if (-not (Is-Blank $centroid)) {
+        $roster.Append("`nCentroid note: " + [string]$centroid + "`n") | Out-Null
+    }
     if (@($clashes[$id]).Count -gt 0) {
         $roster.Append("`nClashes with: " + ((Sort-Natural @($clashes[$id])) -join ", ") + "`n") | Out-Null
     }
@@ -899,7 +910,8 @@ $status = if ($null -eq $failedGate) { "written" } else { "failed" }
 if ($status -eq "written") {
     foreach ($target in @($ttlPath, $rosterPath)) {
         if ((Test-Path -LiteralPath $target) -and -not $Force) {
-            throw "Refusing to overwrite $target (use -Force)."
+            Write-Output ("05-exporter - refusing to overwrite " + $target + "; re-run with -Force to replace it. Nothing was written.")
+            exit 2
         }
     }
 }
@@ -909,7 +921,7 @@ $report = [ordered]@{
     exporter = "05-exporter"
     run_id = $runId
     ledger = (Split-Path -Leaf $LedgerPath)
-    schema = "https://w3id.org/ho/def (ho-def.ttl, owl:versionInfo 0.1)"
+    schema = $schemaRef
     gates = $gateResults
     failing_gate = $failedGate
     counts = [ordered]@{

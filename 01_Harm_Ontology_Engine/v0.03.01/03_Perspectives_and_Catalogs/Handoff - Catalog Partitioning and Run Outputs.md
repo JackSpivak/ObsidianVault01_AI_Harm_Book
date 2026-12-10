@@ -4,7 +4,7 @@ status: developing
 tags: [handoff, ontology/harm, ontology/vocabulary, ontology/pipeline, naming]
 aliases: [Catalog Partitioning Handoff, Run Output Handoff]
 created: 2026-12-09 4:30 PM
-updated: 2026-12-10 12:10 AM
+updated: 2026-12-10 1:20 AM
 workstream: Harm Ontology / v0.03.01 / pipeline outputs and vocabulary IRIs
 latest_session: "[[2026-12-09 Persona Fidelity and Roster Completeness Session]]"
 parent_handoff: "[[Handoff - Harm Ontology]]"
@@ -20,6 +20,7 @@ previous_handoff: "[[Handoff - Hub and Spoke Tradition Vocabulary]]"
 ## Status
 
 - **Implemented this session (logged):** D14, property definitions live in `ho:` and `hovoc:` holds only individuals; D15, export is a named stage; D17/D18, the persona fidelity gate and the no-compression roster render. [[ho-def.ttl]] exists (4 classes, 34 property declarations, including the new `ho:clashesWith` and `ho:dissentingMember`); `modules/05-exporter.md` exists; `modules/01-council-instantiator.md` is rewritten as a rejection gate; the four `hovoc:` properties are renamed `ho:` in the V4 spec and modules 01/04; `05-exporter` is in `SKILL.md` and the ledger `active_stage` enum.
+- **Implemented 2026-12-10: `scripts/export-ttl.ps1` (stage 05 as a program).** 961 lines of PowerShell 5.1 (no Python on this machine); `modules/05-exporter.md` rewritten to run-and-audit. Tested against the 12-08 ledger: without a `scheme` block it refuses at the precondition gate and writes only the report; with a test `scheme` block it writes 31 concepts / 1,386 triples, all six gates pass, two runs are byte-identical in TTL, roster and report, and a deliberately wrong `dimension_word_counts` fails the fidelity gate and blocks the TTL. Its output matches the historical artifact's structure (27 of 31 top concepts, the same CP-08/CP-09 S27 drop) and repairs the one semantic defect the old export had: `dcterms:created` is now `^^xsd:date`, not `@en`. It has no concept of a perspective or `perspectives[]` yet, so a conforming multi-catalog export still needs P10–P13.
 - **Accepted 2026-12-10 (author: "accept recommendations"): the exporter is a script, and stage 04 batches by concept.** A 31-concept export at the spec's own ceilings is ~35–40k output tokens — above any single response and linear in category count — so `05-exporter` becomes a deterministic program reading the ledger, with the module reduced to running it and auditing the report. Metadata population is batched N concepts at a time and appended to the ledger, because prose cannot be scripted; export runs once, whole, after a completeness check. Batching the export is not a separate design question: under A the partition is the batch. Logged 2026-12-10 in [[Decisions_Log]].
 - **Deliberation is a separate workstream and was unowned until 2026-12-09:** [[Handoff - Deliberation Stage]]. Personas are now calibrated instruments with nowhere to argue — no `run_seed`, no turn log, no stage between inventory and synthesis. It does not block step 1 below (regeneration is that stage's test input), but without it no run can demonstrate seed-dependent divergence.
 - **The 12-08 roster fails the new gate at roughly 4.7× under budget:** 854 words of persona prose across 11 members, against a 4,015-word floor. Every dimension of every member is short — Core Perspective ranges 14–25 words against 75–140, Communication Style 8–14 against 90–160. The roster must be regenerated, not edited up; padding a compressed persona does not restore the missing content.
@@ -62,7 +63,7 @@ Identity is minted and stable: `<perspective-code>-<NNNN>` (for example `LH-0042
 3. **Then choose the local-name form** (P13). It is the most expensive thing to change later, because every citation and every mapping inherits it.
 4. **Then set `run_id` and the three artifacts** (P10, P11) — cheap now, and it stops one more hand-named file.
 5. **Then decide the 12-08 export's fate** under A: re-home into per-perspective catalogs, or retire as a prototype and keep only as evidence.
-6. Only then touch `05-exporter` (add `perspectives[]`, the run note, the new filename contract) and register D16.
+6. Only then extend the exporter script (add `perspectives[]`, the run note, the new filename contract) and register D16. The base exporter is written and tested; this step is now an amendment, not a build.
 
 ## Cautions
 
@@ -85,7 +86,7 @@ Identity is minted and stable: `<perspective-code>-<NNNN>` (for example `LH-0042
 3. [[Handoff - Hub and Spoke Tradition Vocabulary]] — adopt A, the five bags, and the prefix-split caution.
 4. [[2026-12-07 Hub and Spoke Vocabulary Layer Session]] — why one home per category.
 5. [[ho-def.ttl]] — the schema and the namespace rule.
-6. `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md` — current export contract, to be amended.
+6. `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md` — the export contract as a script's specification; read it with `scripts/export-ttl.ps1`, which implements it.
 7. [[Decisions_Log]] — D14, D15, D17/D18; confirm whether the 2026-12-07 A row exists.
 8. [w3id creating an identifier](https://github.com/perma-id/w3id.org/blob/master/docs/guides/create-an-id.md) — one directory, no generic words, live target first.
 
