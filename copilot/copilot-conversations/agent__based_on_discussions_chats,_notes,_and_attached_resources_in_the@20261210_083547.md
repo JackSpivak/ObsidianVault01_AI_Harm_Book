@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":87909,"contextWindow":200000,"updatedAt":1796933950055}'
+usage: '{"usedTokens":94416,"contextWindow":200000,"updatedAt":1796934674996}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -1020,6 +1020,46 @@ What's your instinct on 1 and 2? And do you actually expect to want the merged c
 **user**: what would be ideal, almost, would be for the process to retain the tradition information, multiple traditions on a single merged category.  the problem is that it misrepresents reality strongly.  it shows, say two traditions "embracing" or showing as lineage for a category when in fact there may have been four  - except that because of the process the other two simply hadnt proposed a category (yet?)  that was merged.  so the two tradition "tags" suggest that just two traditions endorse the category when many more might
 [Timestamp: 2026/12/10 13:29:59]
 
-**ai**: 
+**ai**: Nothing written. This is the right thing to be stuck on, and the schema has already half-answered it.
+
+## The flattening is the bug
+
+`ho:tradition` is **cardinality 1** in the export spec, and its rule is "from the persona header" — so it is the *proposing member's* tradition, a fact about an act, not a field for endorsement. A merge forces one of two bad moves: drop all but one tradition (loses information) or widen to 1..n (forges a census). Both are wrong because the value was never a claim about traditions in the first place.
+
+That's the structural point: **a list reads as a census; an edge reads as a history.** "tradition: Stoicism, Daoism" says *these are the traditions of this category*. "proposed by Epictetus in seating 1, by Zhuangzi in seating 3" says *these are two events among however many happened*. Same data, opposite epistemology — and only the second survives the case you describe, because the absence of an event is not a negative claim, whereas the absence of a list member is read as one.
+
+## The edge is already in the data
+
+`ho:producedConcept` (member → category) plus `roster[].tradition` gives you every proposing tradition, by construction, with the contributing member attached. `ho:tradition` on the category is a **flattening artefact of the 12-08 export**, which had no member edges and so pressed the roster into a tag. Under your own naming policy — no duplicate of a derivable fact — it shouldn't be there at all, and the merged catalog is where that finally bites.
+
+So my proposal is narrow:
+
+- keep `ho:tradition` at cardinality 1 as **the proposing tradition**, and never widen it;
+- let `dcterms:contributor` (already 1..n) accumulate the members across seatings;
+- use `dcterms:source` (already 1..n, "canonical texts… grounding the concept") for textual grounding that *exceeds* the proposers — that's a checkable claim about texts, and it doesn't imply anyone endorsed anything;
+- keep the per-seating contribution as an **event record** in the ledger, which is what a run note or a provenance edge renders.
+
+A reader then sees "grounded in these texts; proposed by these members, on these dates" and cannot infer "only these traditions accept it" — because nothing in that shape asserts it.
+
+## The catalogue-level fix
+
+One honest sentence at the catalog, not per category: *contributions from seatings 1–3; 11, 9 and 12 members; traditions seated: Peripatetic, Epictetan Stoic, …, Kagyu.* That gives the reader the thing they'd otherwise guess wrongly — **who was in the room** — and it's derivable from the ledgers at export time. It also makes "no Epicurean proposed this" legible as a fact about seating membership, not about Epicurean thought.
+
+## The one negative worth recording
+
+There is a real distinction between *not raised* and *raised and declined*. Only the second is negative evidence, and your turn log already produces it (rejected deltas carry a reason; dissents carry an owner). So record refusal, and let silence stay silence. Recording `NotRaised` exhaustively would be 21 categories × 11 traditions × N seatings of noise that mostly means nothing.
+
+This matters more than it looks, because it's the same error class the vault already names: [[HO-II.e Missingness Statuses and Domain Profiles]] ("missing means not considered", with Unknown / NotApplicable / Disputed / Pending), and the same one the non-expert test caught in the pipeline's own status enum when "Open" lumped 64 `NotAssessed` in with the rest ([[Handoff - Harm Ontology]], run 5). Absence rendering as verdict is a recurring failure here; the merged catalog is its most seductive instance, because the output looks *richer* than the input.
+
+## And the "yet?"
+
+Your parenthetical is the load-bearing part. With event-shaped provenance, the list is monotone: seat another council, add another contribution, and the history is visibly longer. With tags, a later addition silently rewrites what earlier readers took as complete. That asymmetry is why I'd resist the "almost ideal" version even though it's tidier to look at.
+
+Two things I'd want your read on before anything gets written:
+
+1. **Inline history or clean TTL?** Does the merged category display its contribution history (member, seating, date) in the catalog itself, or does the catalog carry only grounding + contributors, with history living in the run notes and queries? The first is more honest at a glance, the second keeps the vocabulary readable.
+2. **`dcterms:contributor` currently mixes people with pipeline stages** ("Council figure(s) and pipeline stage contributors"). Before it starts accumulating across seatings, should that split, or does mixing software with historical figures in one channel bother you less than another property would?
+
+My instinct on the merge rule, for the record: a candidate that duplicates an existing category adds a contribution and changes nothing else; a candidate that matches on label but not mechanism is refused and kept as a dissent; and nothing ever *removes* a contribution. That keeps the catalogue monotone and makes every edit auditable.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","$s = Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\schemas\\15-property-spec.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; $s.properties | Where-Object { $_.property -match \"tradition|contributor|source\" } | ConvertTo-Json -Depth 3 (execute)"]} -->
 [Timestamp: 2026/12/10 13:29:59]
