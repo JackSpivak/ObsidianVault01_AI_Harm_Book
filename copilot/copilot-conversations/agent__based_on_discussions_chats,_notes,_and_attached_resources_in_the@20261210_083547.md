@@ -7,7 +7,8 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":94416,"contextWindow":200000,"updatedAt":1796934674996}'
+usage: '{"usedTokens":114778,"contextWindow":200000,"updatedAt":1796940325795}'
+lastAccessedAt: 1796939883983
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -1063,3 +1064,87 @@ Two things I'd want your read on before anything gets written:
 My instinct on the merge rule, for the record: a candidate that duplicates an existing category adds a contribution and changes nothing else; a candidate that matches on label but not mechanism is refused and kept as a dissent; and nothing ever *removes* a contribution. That keeps the catalogue monotone and makes every edit auditable.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine","$s = Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\schemas\\15-property-spec.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; $s.properties | Where-Object { $_.property -match \"tradition|contributor|source\" } | ConvertTo-Json -Depth 3 (execute)"]} -->
 [Timestamp: 2026/12/10 13:29:59]
+
+**user**: how did you derive mechanism and object/target ?  i don't remember talking about it.
+[Timestamp: 2026/12/10 15:00:49]
+
+**ai**: Fair challenge. I never wrote "object/target" — but two of the three cells were doing work I never sourced, so let me audit them.
+
+## Mechanism: from the ledger, and the ontology already makes it a test
+
+`concept.harm_mechanism` is a stage-04 field on every concept. AC-01's is "Repeated misaction forms a vicious hexis that distorts perception/desire away from the mean." The exporter maps it to `ho:harmMechanism`, and [[ho-def.ttl]] line 97 defines that property as:
+
+> "The causal pathway by which the harm is produced, as the primary text states it. **Separates sibling categories that share an effect but not a mechanism.**"
+
+So the criterion is the ontology's own sibling-separation rule, not my invention. I just didn't say so.
+
+## "Object/target": I meant `domain_of_impact`, and I chose vague words instead of naming it
+
+My table said "same kind" and "different grain". "Kind" was doing the work of `ho:domainOfImpact`:
+
+> [[ho-def.ttl]] line 102: "The sphere of life the harm falls on: bodily, psychic, relational, political, material, spiritual. **Used to test whether two concepts share a unit of analysis.**"
+
+That is the closest thing in v0.03.01 to an object/target axis — but note it is *not* "object harmed". It's the sphere the harm falls in. If you meant the older `ObjectOfHarm` from the v1/v2 compendium ("what substrate is damaged" — body, reputation, property, institution), that construct did not survive into v0.03.01; the nearest live treatment is the substrate axis in [[Harm Grammar - Value Axis, Substrate Axis and Six Working Terms]], which is still an idea, not a field.
+
+## "Grain": mine, not the vault's
+
+Granularity has no declared test anywhere. The nearest is P7's `skos:broader` placement gate, and that governs hierarchy, not identity. Saying "different grain" was me reasoning about species and genus without a rule behind it.
+
+So: **two cells map to declared tests, one is my own vocabulary, and none of them were cited at the time.** That's the legitimate complaint.
+
+## The bigger problem the audit exposes
+
+The two declared tests can't currently run:
+
+- **`domain_of_impact` is free text and has drifted off its own list.** Across the 21 concepts there are **18 distinct values** for 21 concepts. Of the six declared values, "bodily" and "psychic" appear **zero** times, while "ethical", "epistemic", "somatic", "civic", "institutional", "subsistence", "existential", "social", "biological" and "religious" all appear. The annotator was writing from the case, not the schema — honourable under the no-compression rule, but it makes "share a unit of analysis" uncomputable.
+- **`harm_mechanism` is one prose sentence.** Comparable by judgement, never by match.
+
+Which means the merge test I proposed is, in practice, *a human reading two sentences and deciding*. That is defensible — I've been arguing the adjudication is yours anyway — but it also means "de-dupe" cannot be assisted beyond surfacing candidates, and it certainly cannot be automated. If you ever want the mechanical half, the work is ontology-side: an enumeration for `domain_of_impact`, and a small controlled vocabulary of *how* harms occur (misaction-habituation, misdistribution, coercion, epistemic distortion…) that mechanism sentences can be tagged with. Neither exists.
+
+Worth naming the trade-off rather than resolving it: the very freedom that lets a council write "ethical, relational, civic" is what stops the field being a key.
+
+Nothing written this turn. Do you want me to record the enumeration question as an open item — `domain_of_impact` as controlled vocabulary, plus a mechanism typology, as the precondition for assisted merging — or is that premature while HD30 still freezes definition work?
+<!-- copilot-message {"tools":["Select-String -Path \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\scripts\\export-ttl.ps1\" -Pattern \"harm_mechanism|domain_of_impact|neighbor_notes|debate_origin\" | ForEach-Object { \"L$($_.LineNumber): \" + $_.Line.Trim() } (execute)","obsidian-copilot_miyo_search (other)","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4","Select-String -Path \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\\ho-def.ttl\" -Pattern \"harmMechanism|domainOfImpact\" -Context 0,4 | ForEach-Object { \"L$($_.LineNumber): \" + $_.Line.Trim(); $_.Context.PostContext | ForEach-Object { \" \" + $_.Trim() } } (execute)","$j = Get-Content \"copilot\\runs\\harm_pipeline_runs\\ancient-council__2026-12-10T0940Z__sa3f1.ledger.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; $j.concepts | Group-Object domain_of_impact | Sort-Object Count -Descending | ForEach-Object { \"$($_.Count) x $($_.Name)\" } (execute)"]} -->
+[Timestamp: 2026/12/10 15:00:49]
+
+**user**: i understand your answer for mechanism and object/target/sphere... but i don't know where you derived/infered the value.  did you settle on that semantically from the definition?
+[Timestamp: 2026/12/10 15:04:57]
+
+**ai**: Yes — semantically, and only semantically. Let me be exact about the seam.
+
+## The two texts, and what they actually say
+
+`ho:domainOfImpact`: "…**Used to test** whether two concepts share a unit of analysis."
+
+That is a **purpose clause**. It tells you what the field is *for*. It does not state a comparison rule, a threshold, or a vocabulary. I read "used to test X" as "there is a test for X", and then supplied the test myself.
+
+`ho:harmMechanism`: "…**Separates sibling categories** that share an effect but not a mechanism."
+
+Same move, and here it's worse, because the clause is scoped: siblings are *under a common parent*. My use was different — deciding whether two categories from **different seatings** are the same category, which has no shared parent to scope it. Sibling distinctness inside a hierarchy and identity across catalogs are not the same question, and the definition only answers the first. I transferred it.
+
+## And the drift claim was the same error again
+
+The six values — bodily, psychic, relational, political, material, spiritual — sit inside a definition as illustration. Nothing closes the list: no `skos:scopeNote`, no SHACL shape, no enum. I read an illustrative list as a conformance rule and then reported 18/21 values as a defect. That is exactly the inference I'm now flagging.
+
+Worth checking what "unit of analysis" resolves to in the vault at all: it appears in **two places**. The `ho-def.ttl` definition, and my own P7 containment proposal of 2026-12-10 — which borrowed the term from that definition. There is no operational definition anywhere. So the criterion is circular in a literal, traceable way: the definition points at a test, the test points back at the definition.
+
+I also slipped in "**mechanism family**" in P7. "Family" is a grader I invented there too — nothing says what makes two mechanisms kin rather than cousins. So the invention is a rung deeper than the table I gave you.
+
+## What that makes my merge table
+
+Not a report of an existing test. **A proposal for one, presented in the grammar of a citation.** The honest form would have been: "the ontology declares these two fields as *for* separating and grouping, but no comparison rule exists; here is one I'd propose, and it's invented."
+
+The vault already has a convention for exactly this: D7 labels the three-turn and two-dissent quorums as "invented by the pipeline and must be labelled as invented." Same instrument applies here — the rule can be adopted, but only wearing a label, never attributed to the definition it was inferred from.
+
+## The real question underneath
+
+Is "same harm category" something the ontology can *decide*, or only something an editor can *judge and record*? My reading now: the latter. `framesConcept` says a lens makes a category visible; nothing in the model says two lenses' categories are the same object. So a merge that yields one category with many contributions is a **curation act with an owner**, and its warrant is the editor's argument — written down per merge — not a property comparison. That's consistent with the rest: the ontology supplies fields, the assessor supplies judgement.
+
+Which leaves you a choice I'd rather put than take:
+
+- record the criterion as an **invented rule** with a label (testable, wrong in public, revisable); or
+- leave the merge as an **editorial act** whose warrant is recorded per case, and refuse to pretend a field comparison decided it.
+
+My instinct is the second for identity and the first for nothing — because a rule that can't be computed will be cited anyway, and then it becomes a fiction with a citation.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine"]} -->
+[Timestamp: 2026/12/10 15:04:57]
