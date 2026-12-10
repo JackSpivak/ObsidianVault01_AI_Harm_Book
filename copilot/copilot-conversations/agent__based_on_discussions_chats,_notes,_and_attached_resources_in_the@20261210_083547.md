@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":50605,"contextWindow":200000,"updatedAt":1796941679275}'
+usage: '{"usedTokens":69907,"contextWindow":200000,"updatedAt":1796942291884}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1285,3 +1285,68 @@ Also non-A but real: the scheme is labelled "Ancient council harm vocabulary" �
 One correction I'd want to make before anything else rests on line 35: it currently reads as authority for "seven traditions in one scheme is non-conforming." Want me to rewrite it to the actual grounds — one perspective, many traditions (conforming); in-scheme `closeMatch` (violates A); run-named scheme and `CP-` local names (naming, pending P13)?
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","grep (search): 01_Harm_Ontology_Engine","grep (search): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","execute (other)","$j = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ledger.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; \"TOP KEYS: \" + ($j.PSObject.Properties.Name -join \", \"); \"---\"; $j.concepts | ForEach-Object { $_.tradition } | Group-Object | Sort-Object Count -Descending | ForEach-Object { \"$($_.Count) x $($_.Name)\" }; \"--- members ---\"; $j.roster | ForEach-Object { \"$($_.name) | $($_.tradition) | $($_.archetype)\" } (execute)","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl"]} -->
 [Timestamp: 2026/12/10 15:27:07]
+
+**user**: i think we need to fix this:
+A already forbids in-scheme closeMatch as your own rule, independently of SKOS's "by convention." Two separate grounds, one project decision and one convention. So when you said "no merge, as many closeMatch as needed," the constraint is: those links only work if the two categories live in different catalogs. Put them in one cumulative Classical catalog and closeMatch is barred by A itself — leaving related or a local ho:variantOf.
+
+it is entirely possible for multiple traditions to propose individual harmcategories that are so similar that they are essentially substitutable. this would be an argument for skos:closeMatch within a scheme because it is consistant with the meaning, against the convention, but allowed by permissibility
+
+also entirely possible for different harmcategories found in different seatings of the council that come from the same or from different traditions to be skos:closeMatched for similar reasons.  
+In either case, if skos:closeMatch is too restrictive skos:related could be used
+[Timestamp: 2026/12/10 15:36:08]
+
+**ai**: Before editing, let me confirm the exact tail of the last ledger row so the new row appends cleanly.You're right, and the fix is in — but the useful part isn't that SKOS permits it. It's *why* A's clause was there, because that determines what replaces it.
+
+## Your ground, plus one that's stronger
+
+The permissibility argument stands on §10.6.1 ("by convention… only used to link concepts in different concept schemes") and on §10.4 containing exactly one mapping integrity condition, S46, which is about `exactMatch` vs `broadMatch`/`relatedMatch` — not schemes.
+
+But there's a ground inside your own rules that makes the clause not just over-strict but ill-formed: **the distinction it protects is derivable.** Whether a link crosses a catalog is computed from the two endpoints' `skos:inScheme` in two lines of SPARQL. So banning in-scheme `closeMatch` encodes, in the choice of predicate, a fact the graph already contains — which is the thing your naming policy forbids ("no duplicate of a derivable fact"). SKOS's "at a glance" rationale is about human scanning; in a graph, "at a glance" is a pattern, not hidden state.
+
+And the clause was doing a different job than it advertised. It was written against the 12-08 artifact, where a `closeMatch` between two traditions' categories was the *tell* that one scheme held concepts from more than one perspective. Now that the perspective is a declared field (S54), the tell is redundant: a mixed scheme is detectable directly. **The clause was a proxy for a test that now exists.**
+
+## So split the clause rather than delete it
+
+A's clause bundles two different rules:
+
+| | Rule | Fate |
+|---|---|---|
+| 4a | A mapping link never substitutes for a home: every category has exactly one `skos:inScheme`, and no mapping edge may be the only thing saying where it belongs | **keep** — this is what A actually needed |
+| 4b | No `closeMatch`/`exactMatch` inside one catalog | **withdraw** |
+
+4a is the substance, and it survives your cases intact: the Zhuangzian category is homed in the Classical catalog whether or not it is `closeMatch`ed to a Stoic one.
+
+## What replaces it: strength of claim, not location
+
+`closeMatch` means "interchangeable in some information retrieval applications." That's a statement about substitutability, and substitutability doesn't know which scheme it's in. So the rule becomes about which claim you're entitled to make:
+
+| Edge | Claim | Where it may sit | Consequence |
+|---|---|---|---|
+| `closeMatch` | substitutable for some retrieval purposes | in-scheme **and** cross-catalog | consumer may collapse the two |
+| `related` | associated; look at both | in-scheme and cross | no substitution implied |
+| `exactMatch` | interchangeable across a wide range | **cross-catalog only** | transitive (S45), disjoint with `broadMatch`/`relatedMatch` (S46) |
+
+Your second case — two seatings producing near-identical categories — is the same claim as the first, so it gets the same edge. No new relation needed.
+
+## Three costs, one of which you haven't raised
+
+1. **`closeMatch` is symmetric** (S44). It cannot express "seating 2's reading of seating 1's category." That's fine, and it's the correct division: substitutability is symmetric, **direction belongs in the contribution record** (member, run, date), not in the link. So `ho:variantOf` is only warranted if you want *derivation*, never for similarity.
+2. **Counts.** Distinct categories in a catalog stop being a `COUNT` and become a connected-component query. Acceptable, but it should be written down, because it changes what "the catalog has 40 categories" means.
+3. **The one that bites: sibling collision with your own mechanism rule.** [[ho-def.ttl]] says `ho:harmMechanism` "separates sibling categories that share an effect but not a mechanism." Two `closeMatch`ed categories under one parent are siblings that share a mechanism — so the hierarchy and the mapping assert different things about the same pair, by the ontology's own definition. That doesn't make the link wrong; it means such a split is a **provenance** distinction rather than a **harm-kind** distinction, and it has to be legible as one: either the pair aren't siblings (one broader than the other, or in different branches), or `skos:scopeNote` says on at least one of them that the separation records who proposed it, not a difference in what the harm is.
+
+That third point is the real residual, and it's the one I'd want your read on, because "as many `closeMatch` as needed" leads quickly to sibling pairs.
+
+## Practical cost
+
+The 15-property spec exports `skos:related` but not `skos:closeMatch`. Permitting it is a sixteenth property, an exporter change, and a SHACL check that `closeMatch` is never the sole home (4a). Cheaper than the alternative, not free.
+
+## Written
+
+- [[Handoff - Catalog Partitioning and Run Outputs]] — A restated with clause 4 amended; the 12-08 diagnosis replaced (31 categories / **11** traditions in one perspective, so neither the count nor the links are defects; actual defects are run-local `CP-` ids, a run-named scheme, and no declared perspective).
+- [[Handoff - Hub and Spoke Tradition Vocabulary]] — the clause marked withdrawn, with the surviving rule.
+- [[v0.03.01 — Feature Roadmap and Change Ledger]] — **S56** added (Proposal, Open, High): permissibility, the derivability argument, 4a/4b split, the strength table, the three costs, the export cost.
+- [[Design Note - Remedy as Perspectival Classification (proposal)]] — open question 3 no longer carries "never inside one."
+
+S56 is a proposal, not a log row — say the word and I'll promote it into [[Decisions_Log]] along with the missing 2026-12-07 A row. And the one thing I left open is whether a `closeMatch` pair may be siblings (scopeNote) or must be re-placed.
+<!-- copilot-message {"tools":["$s = Get-Content \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v4\\schemas\\15-property-spec.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; $s.properties | ForEach-Object { $_.property } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","$p = \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\\v0.03.01 — Feature Roadmap and Change Ledger.md\"; $l = Get-Content $p -Encoding UTF8; \"LINES: \" + $l.Count; $l[($l.Count-4)..($l.Count-1)] | ForEach-Object { $_.Substring(0, [Math]::Min(220, $_.Length)) } (execute)","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl","glob (search)","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md"]} -->
+[Timestamp: 2026/12/10 15:36:08]
