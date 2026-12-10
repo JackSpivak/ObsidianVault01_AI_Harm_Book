@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":123147,"contextWindow":200000,"updatedAt":1796944061261}'
+usage: '{"usedTokens":125607,"contextWindow":200000,"updatedAt":1796944788189}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1580,3 +1580,71 @@ Checked `hovoc-v4-ancient-council-20261208-01.ttl`: 4 `broader` pairs — CP-02�
 So your concern is real in principle and absent in the data so far. Which means it's a rule to write before the next run, not a defect to repair.
 <!-- copilot-message {"tools":["execute (other)","Select-String -Path \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ttl\" -Pattern \"skos:broader\" -Context 6,0 | ForEach-Object { \"--- L\" + $_.LineNumber + \" ---\"; $_.Context.PreContext | ForEach-Object { $_.Trim() }; $_.Line.Trim() } (execute)","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl"]} -->
 [Timestamp: 2026/12/10 16:06:29]
+
+**user**: so whats a rule to write?
+a better rule that replaces defective existing rule?
+delete defective?
+rewrite with your 3 pair discipline rules above?
+
+is this what you are proposing?
+[Timestamp: 2026/12/10 16:19:28]
+
+**ai**: Direct answer: **replace the clause, inside A — and add one small separate rule.** Not delete, and not write a new rule alongside the old one.
+
+Here's why each option fails:
+
+- **Delete** loses the one part of the clause that has a real argument: in-scheme `exactMatch` genuinely asserts two homes for one category.
+- **New rule alongside** leaves the old one in force. A reader would have two rules, one of which forbids what the other permits. That's worse than either alone.
+- **Rewrite in place** is correct. So is adding pair discipline — but that belongs elsewhere, because it isn't about partition.
+
+## The replacement, clause by clause
+
+A's fourth clause currently reads: *"`skos:broader` never crosses a catalog; `closeMatch`/`exactMatch` never inside one."* Two defects, both in the wording:
+
+1. "`closeMatch`/`exactMatch`" treats a symmetric, non-transitive similarity edge as the same thing as an equivalence edge.
+2. "`skos:broader` never crosses" omits **asserted**, and so is violated by `broadMatch`, which entails `broader` (S41).
+
+Proposed replacement for clause 4 of A:
+
+> **4. Mapping edges.**
+> (a) *Home.* Every category carries exactly one `skos:inScheme`, and no mapping edge may be the only statement of where a category belongs. (The value is generated, never hand-edited — the 2026-11-28 rule.)
+> (b) *Identity.* `skos:exactMatch` is never asserted inside one catalog: two IRIs for one category contradict one home per category, and transitivity (S45) would let a chain collapse a branch.
+> (c) *Similarity.* `skos:closeMatch` may be asserted inside a catalog or across catalogs. It is symmetric (S44) and not transitive (§10.6.3), so it claims substitutability for some retrieval purposes, not identity, and forms no class.
+> (d) *Hierarchy.* No **asserted** `skos:broader` crosses a catalog. Where a category's true parent sits in another catalog, use `skos:broadMatch` / `skos:narrowMatch` and accept the entailed `skos:broader`.
+
+That is A with its overreach removed and its real invariant kept.
+
+## The second rule, kept separate
+
+This is about assertion hygiene, not partition — it applies inside one catalog as much as between two:
+
+> **Pair discipline.** At most one relation per ordered pair.
+> (1) `skos:broader`/`skos:narrower` with `skos:related` is **inconsistent** (S27, since `broader ⊑ broaderTransitive`) and must be refused at export, not dropped silently.
+> (2) `skos:broader` with `skos:closeMatch` on the same pair is **barred**: a specialisation cannot also be interchangeable with its parent. Where that is genuinely meant, the grade is `skos:broadMatch`.
+> (3) At most one mapping grade per pair.
+> (4) `related` alongside `closeMatch` is redundant rather than illegal — allow it or drop it, but decide once.
+
+Rule (1) already has an implementation: the exporter drops CP-08 → CP-09 for S27. Under this rule the drop stays, but it must be *reported* as a refusal, not applied as a silent repair.
+
+## What I am deliberately not proposing
+
+- **The independence rule** (a grade is evidence only between independently produced categories). It sounds right and is unenforceable: within a run the members deliberate, so convergence may be procedural; across seatings the later council may have seen the catalog. Keeping it would be a rule that can't be checked — the thing you objected to.
+- **A reason note on every `closeMatch`.** HD30 already blocks every mapping grade because "a grade is a judgement about definitions" and the definitions aren't vetted. A reason requirement is a separate, later decision.
+- **Anything about catalogs, seatings or the accumulating vocabulary.** That's S55, untouched by this.
+
+## What acceptance would actually do
+
+- A gets logged (it never was) in its amended form, with the missing 2026-12-07 row restored.
+- Pair discipline becomes its own short row.
+- `close_match_ids` becomes legal for a single-perspective catalog; `exact_match_ids` stays non-existent, so clause 4(b) guards a link the pipeline cannot write.
+- **No export is unblocked** — HD30 still bars every grade until the 31 definitions are vetted. This decides the rule, not the schedule.
+
+If you accept the shape, tell me and I'll write both rows plus the note edits. If you want different wording, give me the wording and I'll use yours.
+[Timestamp: 2026/12/10 16:19:28]
+
+**user**: this sounds good
+[Timestamp: 2026/12/10 16:25:29]
+
+**ai**: Accepting the shape. Writing the two decisions, restoring the missing A row, and fixing the notes that state the old clause.Propagating the settled rule into the forward-facing notes now.
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Decisions_Log.md","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Hub and Spoke Tradition Vocabulary.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Handoff - Catalog Partitioning and Run Outputs.md","edit (edit)"]} -->
+[Timestamp: 2026/12/10 16:25:29]
