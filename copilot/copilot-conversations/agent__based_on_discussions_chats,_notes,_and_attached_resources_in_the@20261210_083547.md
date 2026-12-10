@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":107360,"contextWindow":200000,"updatedAt":1796930632839}'
+usage: '{"usedTokens":133757,"contextWindow":200000,"updatedAt":1796931762527}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -814,6 +814,48 @@ I would expect this to be quite distinct from a Science Fiction council collabor
 Maybe we need to somehow say that a council is an operational instance (of some kind of agent) that gives voice to or uses its perspective (anient philosophical or sci fi) to accomplish its purpose - generating the HarmCategories that are visible through the perspective "lens"
 [Timestamp: 2026/12/10 12:38:56]
 
-**ai**: 
-<!-- copilot-message {"tools":["Select-String -Path \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\\ho-def.ttl\" -Pattern \"producedConcept|debateOrigin|clashWith|domain|range\" -Context 0,4 | Select-Object -First 12 | % { \"L$($_.LineNumber): \" + $_.Line.Trim(); $_.Context.PostContext | % { \" \" + $_.Trim() } } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","$f = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\" \"lines: \" + (Get-Content $f).Count Select-String -Path $f -Pattern \"^#|P9|Council|agency|Agent\" | Select-Object -First 40 | % { \"L$($_.LineNumber): \" + $_.Line.Trim().Substring(0,[Math]::Min(140,$_.Line.Trim().Length)) } (execute)","Get-ChildItem -Recurse -File -Include \"*.owl\",\"*.ttl\",\"*dul*\" | Where-Object { $_.Name -match \"dul|DUL\" } | % { $_.FullName.Substring((Get-Location).Path.Length+1) } (execute)"]} -->
+**ai**: Agreed, and the model already contains the pieces that make your correction concrete — including the SciFi case.
+
+## The lens is presupposed, not produced
+
+`PerspectiveType` is defined as a `dul:Description` that "exists whether or not any agent, discipline, tradition, profession, institution, culture or other holder holds it." A council therefore cannot generate one; at most it versions it. The draft model's own `Council` entry says exactly that:
+
+> **Council** (`dul:Collection`) — "a collection of founders or key thinkers whose views define **a version of a perspective**. Different councils for one perspective give different versions."
+
+And your SciFi example is already in the model: the seven perspective vocabularies include `hovoc:ClassicalPerspectiveVocab` and `hovoc:SciFiPerspectiveVocab`. Which also settles the naming argument I made last turn and now withdraw: "Classical" is the project's own word, and `CP` is its code — the very prefix the 12-08 artifact minted. Whether Nyingma and Kagyu belong under a Classical lens is a `ho:tradition` question, not a perspective-name question.
+
+## But there are three layers, and only two are modelled
+
+| Layer | Kind | Example | Modelled? |
+|---|---|---|---|
+| **PerspectiveType** — the lens | `dul:Description` | Classical Philosophy; Science Fiction | Yes, as a class; no individual exists |
+| **Council** — a version-defining set | `dul:Collection` (proposed) | the ancient council as a named set whose readings define one version of the Classical lens | Proposed |
+| **The run** — the convened instrument | unmodelled | 11 `ho:CouncilMember` roles, one `run_seed`, one turn log, 21 categories | Only `ledger.roster` + `run_id` |
+
+The operational instance you're describing is the **third** layer, not the second. Your sentence works if "council" means the convened body; the draft model uses "council" for the version-defining set. Keeping both requires naming the run.
+
+Test 9(a) already forces the split: it forks **one roster** with a different seed and compares trajectories. One council, two runs. If the run were the council, the test would be comparing a council with itself.
+
+## Production ≠ framing
+
+This is the distinction your sentence needs, and it's the part I'd protect:
+
+- **Framing** — `framesConcept` (PerspectiveType → category): semantic, atemporal. The lens makes the category visible. It says nothing about who made it (S44).
+- **Production** — `ho:producedConcept` (CouncilMember → category) plus `ho:debateOrigin`: historical, agentive. Says who authored it, not which lens it belongs to.
+- **Voicing** — missing: the run works *from* the lens, so the edge sits on the run (candidate `ho:voicesPerspective`). Lenses don't act; the instrument does. That's the P9 rule extended to the council.
+
+Neither is derivable from the other, which is why the export can't infer one from the other — and why the ledger needs to record the lens the run voiced. Today it records `domain`, roster and scheme; two runs of different lenses differ only by filename.
+
+## The agency question, named rather than assumed
+
+You said "of some kind of agent" — that hedge is the right place to stop. A `dul:Collection` cannot deliberate or produce; a `CollectiveAgent` is a collection *of agents*, and a roster of persona-roles isn't one. Either the run becomes an `Action` whose agent is the council, or the council is typed as a collective agent — a deliberate instrument fiction that should be labelled as such. DUL hierarchy isn't checked against a local file, so that's an S41-style check, not an assertion.
+
+## Recorded
+
+- **[[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization]]** — new §3.1 (three layers, three edges, the exporter consequence) and **D19** in the decision register.
+- **Ledger S53** — the run as instrument, run ≠ council (test 9a), production ≠ framing, `voicesPerspective`, and the ledger's missing perspective field. Open, High; blocks the exporter's perspective field.
+- **Index** — note blurb now covers D1–D19.
+
+Still outstanding from earlier and not yet touched: P12's logged wording ("cross-tradition council emits N per-perspective catalogs") contradicts this — under D19 a cross-tradition council is one lens, one catalog. It needs a correction row before it's used as an acceptance test for 05.
+<!-- copilot-message {"tools":["Select-String -Path \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\\ho-def.ttl\" -Pattern \"producedConcept|debateOrigin|clashWith|domain|range\" -Context 0,4 | Select-Object -First 12 | % { \"L$($_.LineNumber): \" + $_.Line.Trim(); $_.Context.PostContext | % { \" \" + $_.Trim() } } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","$f = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\" \"lines: \" + (Get-Content $f).Count Select-String -Path $f -Pattern \"^#|P9|Council|agency|Agent\" | Select-Object -First 40 | % { \"L$($_.LineNumber): \" + $_.Line.Trim().Substring(0,[Math]::Min(140,$_.Line.Trim().Length)) } (execute)","Get-ChildItem -Recurse -File -Include \"*.owl\",\"*.ttl\",\"*dul*\" | Where-Object { $_.Name -match \"dul|DUL\" } | % { $_.FullName.Substring((Get-Location).Path.Length+1) } (execute)","$f = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\" Select-String -Path $f -Pattern \"^#{1,3} \" | % { \"L$($_.LineNumber): \" + $_.Line.Trim() } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","Select-String -Path \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\" -Pattern \"^### 3.1|^\\| D19\" | % { \"L$($_.LineNumber): \" + $_.Line.Substring(0,[Math]::Min(90,$_.Line.Length)) } Select-String -Path \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\\v0.03.01 — Feature Roadmap and Change Ledger.md\" -Pattern \"^\\| S53\" | % { \"L$($_.LineNumber): \" + $_.Line.Substring(0,[Math]::Min(90,$_.Line.Length)) } (execute)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md"]} -->
 [Timestamp: 2026/12/10 12:38:56]

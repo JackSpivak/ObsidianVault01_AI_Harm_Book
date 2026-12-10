@@ -277,6 +277,28 @@ The fix is right because it restores the separation the architecture already cla
 
 The property-level diagnosis delivered before P8 is not yet a fix proposal. It concerns the five narrative properties present in [[Council of Experts Setup.md]] and lost in the 2026-12-08 prose→JSON conversion: `explanation` (150–250 words), `usageNote`, `usageExample`, `editorialNote` (25–250 words), and `dcterms:bibliographicCitation`. `ho-def.ttl` deliberately does not define them yet, because they are absent rather than broken and inventing definitions would guess at their intended semantics. Writing P9 also requires knowing which of three things "handle the harm" means in this project: **classify** the harm (the category exists so an assessor can apply it), **respond** to the harm (the category carries a remedial or governance posture), or **both**. `remedialPosture` and `framedByPerspective` depend on that answer, so P9 is drafted only after it. The a/b/c triad for P9 is therefore pending, and its terms are omitted from `ho-def.ttl` rather than guessed.
 
+### 3.1 What the council is, relative to the perspective (D19, opened 2026-12-10)
+
+The council is not the perspective, and a run does not generate one. The design decision was to **convene** a council as a programmatic device that gives voice to a collective perspective and produces the categories visible through that lens. The perspective is presupposed by the device, not produced by it: `PerspectiveType` is a `dul:Description` that exists whether or not any council convenes, and the draft model already names seven perspective vocabularies, including `hovoc:ClassicalPerspectiveVocab` and `hovoc:SciFiPerspectiveVocab`.
+
+| Layer | Kind | Example | Modelled? |
+|---|---|---|---|
+| **PerspectiveType** — the lens | `dul:Description` | Classical Philosophy; Science Fiction | Yes in the draft model; no individual exists yet |
+| **Council** — a version-defining set | `dul:Collection` (proposed) | the ancient council as a named set whose readings define one version of the Classical lens | Proposed in the draft model |
+| **The run** — the convened instrument | unmodelled | one execution: 11 `ho:CouncilMember` roles, one `run_seed`, one turn log, 21 categories | Only as `ledger.roster` + `run_id` |
+
+So a council is a **version** of a perspective, and a run is an **operational instance** of a council. Test 9(a) already depends on the distinction: it forks one roster with a different seed and compares trajectories — one council, two runs, therefore the run cannot be the council.
+
+Three edges, only two of which exist:
+
+- **Framing is semantic and atemporal.** `framesConcept` (PerspectiveType → concept) says the lens makes the category visible. It does not say anyone made it (S44).
+- **Production is historical and agentive.** `ho:producedConcept` (CouncilMember → concept) says which member authored the category, and `ho:debateOrigin` records the exchange that produced it. Neither says which lens the category belongs to.
+- **Voicing is the missing middle.** The run works from the lens, so the edge belongs on the run (candidate `ho:voicesPerspective`, run → PerspectiveType). Lenses do not act — the instrument does, which is the P9 rule applied to the council.
+
+Unresolved: what class the run is (`Action` with the council as agent, or a `Situation`/`Collection` instance), and whether the council is a `dul:Collection` or a collective agent. A roster of persona-roles is not a collective of agents in the ordinary sense, so typing it as an agent is a deliberate instrument fiction and should be labelled as one rather than smuggled in. DUL hierarchy is not checked against a local file (S41).
+
+Consequence for the exporter: the ledger records a `domain`, a roster and a scheme, but **not the perspective the run voiced**. Until it does, two runs of different lenses are distinguishable only by filename, and a catalog cannot say which lens it is a catalog *of*.
+
 ## 4. Cross-cutting decisions and unresolved items
 
 | ID | Item | Status | Notes |
@@ -299,6 +321,7 @@ The property-level diagnosis delivered before P8 is not yet a fix proposal. It c
 | D16 | Final IRI for the `ho:` namespace | Open | `https://w3id.org/ho/def#` is provisional: not registered in `perma-id/w3id.org`, does not dereference. Changing it is a two-file edit (`ho-def.ttl` header, `schemas/15-property-spec.json` prefix map); nothing else hard-codes it. Owner: one submission to w3id. |
 | D17 | Is a persona a caption or an instrument? | Settled (2026-12-09) | An instrument. Stage 01 is a rejection gate on measurable budgets (Core 75–140 words; 3–4 bullets; dense paragraphs as ranges), an umbrella denylist for `ho:tradition`, a tradition-grounded prohibition inside Rules, a named roster rival inside Blind Spots, and a `centroid_note` that at least one other member would reject. A member that fails does not enter the roster on the promise of later enrichment. The 2026-12-08 run is the counter-example: 11 members, one-line dimensions, no named rivals. |
 | D18 | Does the roster get summarised on output? | Settled (2026-12-09) | No. The roster render is a transcription: all five dimensions, complete, with bullet and paragraph breaks intact, printed as headed blocks and never as table cells. The exporter recomputes `dimension_word_counts` and stops on a mismatch with the stored counts, because a mismatch means the persona was edited after the gate. Two predicates were minted to make the render's joins identity-based rather than string-based: `ho:clashesWith` (symmetric, member↔member, from `rival_ids`) and `ho:dissentingMember` (dissent→member, from `member_ids`). `centroid_note` and `dimension_word_counts` are gate data and are never exported. |
+| D19 | What is a council, relative to its perspective? | Open (2026-12-10) | The council is an instrument that **gives voice to** a perspective — not the perspective, and not its generator. Three layers: `PerspectiveType` (lens, `dul:Description`), `Council` (version-defining set, `dul:Collection` proposed), and **the run** (convened roster + seed + turn log), which is unmodelled. Framing (`framesConcept`) and production (`ho:producedConcept`) are separate edges; the run needs a voicing edge because lenses do not act. See §3.1. |
 
 ## 5. Implementation sequence (when approved)
 
