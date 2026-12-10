@@ -21,11 +21,31 @@
       "type": "string",
       "description": "Target harm domain or disciplinary council scope."
     },
+    "run_seed": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{4}$",
+      "description": "4 lowercase hex chars assigned once at stage 01. Stored in the ledger and reused as P11's <seed4> in run_id; filename and ledger must agree. Never re-derived from the clock."
+    },
+    "deliberation_mode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "single-round",
+        "deep"
+      ],
+      "description": "Deliberation depth for stage 02b. 'none' requires a recorded reason in saturation_notes; 'single-round' is a limited pass; 'deep' requires >=2 consecutive valid rounds and may iterate until no new delta."
+    },
+    "trajectory_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hex over the canonical turn log only (fixed field order, no insignificant whitespace, member ids not names). Excludes the tree and dissents so a changed tree does not read as a changed path."
+    },
     "active_stage": {
       "type": "string",
       "enum": [
         "01-council-instantiator",
         "02-domain-enumerator",
+        "02b-deliberator",
         "03-perspective-iterator",
         "04-metadata-populator",
         "05-exporter",
@@ -273,12 +293,177 @@
         }
       }
     },
+    "turns": {
+      "type": "array",
+      "description": "Append-only deliberation trajectory log (stage 02b). Each turn record is the utterance; no debate is performed in chat and then summarised here.",
+      "items": {
+        "type": "object",
+        "required": [
+          "turn_id",
+          "round",
+          "speaker_member_id",
+          "move",
+          "anti_centroid_entry",
+          "response",
+          "consequence"
+        ],
+        "properties": {
+          "turn_id": { "type": "string" },
+          "round": { "type": "integer", "minimum": 1 },
+          "speaker_member_id": { "type": "string" },
+          "move": {
+            "type": "string",
+            "enum": [
+              "epistemic_flaw",
+              "historical_textual_case",
+              "domain_analogy",
+              "edge_case_stress_test",
+              "taxonomic_split"
+            ]
+          },
+          "target_turn_id": { "type": ["string", "null"] },
+          "target_speaker_member_id": { "type": ["string", "null"] },
+          "target_claim": { "type": "string" },
+          "steelman": {
+            "type": "string",
+            "description": "1-2 sentences naming the strongest premise the target would accept. Required for non-opening turns."
+          },
+          "latched_premise": {
+            "type": "string",
+            "description": "One peripheral premise/metaphor/unstated causal assumption/scope limit from the target turn. Must not paraphrase target_claim."
+          },
+          "anti_centroid_entry": {
+            "type": "object",
+            "required": [
+              "banned_opening",
+              "entry_used"
+            ],
+            "properties": {
+              "banned_opening": {
+                "type": "string",
+                "description": "The most obvious opening for the speaker's tradition on this claim."
+              },
+              "entry_used": {
+                "type": "string",
+                "description": "The secondary principle, diagnostic, or textual case actually used instead."
+              },
+              "why_different_entry": {
+                "type": "string",
+                "description": "Why entry_used is a different entry, not different phrasing."
+              }
+            }
+          },
+          "response": {
+            "type": "string",
+            "description": "Short argument (2-4 sentences) ending in the consequence."
+          },
+          "consequence": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "new_leaf",
+                  "split",
+                  "absorb",
+                  "no_change",
+                  "dissent"
+                ]
+              },
+              "ref": {
+                "type": "string",
+                "description": "Reference to delta/dissent/stop-condition as applicable."
+              },
+              "stop_condition": {
+                "type": "string",
+                "description": "Required when type is no_change: the stop-condition reason."
+              }
+            }
+          },
+          "seeded_choice": {
+            "type": "object",
+            "description": "Logged structural choice derived from (run_seed, round, roster_index).",
+            "properties": {
+              "basis": { "type": "string" },
+              "selected_member_id": { "type": "string" },
+              "alternatives_considered": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "override_reason": {
+            "type": ["string", "null"],
+            "description": "Non-null when the model overrides a seeded/rule-selected structural choice; the rule-derived choice remains logged."
+          }
+        }
+      }
+    },
+    "candidate_deltas": {
+      "type": "array",
+      "description": "Proposed tree changes produced by 02b. Each delta is traceable to a turn. Stage 03 must dispose of every delta (P14): adopted, rejected with reason, or merged_into.",
+      "items": {
+        "type": "object",
+        "required": [
+          "delta_id",
+          "turn_id",
+          "speaker_member_id",
+          "delta_type",
+          "rationale"
+        ],
+        "properties": {
+          "delta_id": { "type": "string" },
+          "turn_id": { "type": "string" },
+          "round": { "type": "integer", "minimum": 1 },
+          "speaker_member_id": { "type": "string" },
+          "delta_type": {
+            "type": "string",
+            "enum": [
+              "new_leaf",
+              "split",
+              "absorb",
+              "reject",
+              "no_change"
+            ]
+          },
+          "target_concept_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "proposed_label": { "type": "string" },
+          "mechanism": { "type": "string" },
+          "evidence_anchor": {
+            "type": "string",
+            "description": "Inventory id or source-text pointer grounding the proposal."
+          },
+          "rationale": { "type": "string" },
+          "disposition": {
+            "type": ["string", "null"],
+            "enum": [
+              "adopted",
+              "rejected",
+              "merged_into",
+              null
+            ],
+            "description": "Set by stage 03. Null until disposed of; a null disposition after 03 is a gate failure (P14)."
+          },
+          "disposition_reason": { "type": ["string", "null"] },
+          "merged_into_delta_id": { "type": ["string", "null"] }
+        }
+      }
+    },
     "dissents": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
           "dissent_id": { "type": "string" },
+          "turn_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Turn ids that produced or sustain this dissent."
+          },
           "concept_ids": {
             "type": "array",
             "items": { "type": "string" }
@@ -292,6 +477,10 @@
             "type": "array",
             "items": { "type": "string" }
           },
+          "target_claim_or_recommendation": { "type": "string" },
+          "non_negotiable_principle": { "type": "string" },
+          "failure_mode": { "type": "string" },
+          "conditions_under_which_it_holds": { "type": "string" },
           "summary": { "type": "string" }
         }
       }
