@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":76490,"contextWindow":200000,"updatedAt":1796921150728}'
+usage: '{"usedTokens":92373,"contextWindow":200000,"updatedAt":1796926391807}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -254,3 +254,105 @@ I’d separate two decisions:
 
 The cost is real: reopening `usesHarmCategory` touches a settled 2026-11-28 decision and the draft model’s relation names. But your objection isn’t cosmetic — it fixes the same compression you caught in `generatedByPerspective`. If we take it seriously, the next logged decision would be: retire `usesHarmCategory` in favor of a framing-named perspective→category property, and reserve “uses/applies” for agent/assessment relations.
 [Timestamp: 2026/12/10 09:45:06]
+
+**user**: i think we can have a decision that 
+
+we use framedByPerspective     for HarmCategory --> PerspectiveType
+we use framesHarmCategory    for PerspectiveType --> HarmCategory
+[Timestamp: 2026/12/10 11:09:59]
+
+**ai**: Your pair is sound, and it fixes the agency problem I created. Two names, one inverse relation, mixed voice — that's normal (`hasParent`/`childOf`). But as written the decision is under-specified in four places, and three of them will bite later.
+
+## What the decision must also say
+
+**1. Which direction is stored, and which is derived.** A declared inverse pair that is asserted in both directions recreates the duplicate-fact problem you already rejected — one fact, two records, drift. The pair should be `owl:inverseOf` with **one stored edge**. My recommendation: store `PerspectiveType framesHarmCategory Category`, because the pipeline writes categories into a per-perspective scheme and the perspective is the run's unit. Then `framedByPerspective` is read by query, or generated.
+
+**2. `skos:inScheme` changes source.** The 2026-11-28 row says it is generated from `usesHarmCategory`, with a SPARQL SHACL check for stale/orphan. If this decision retires `usesHarmCategory`, that generation rule and its check must be re-pointed at `framesHarmCategory`, or the layer has two competing sources. This is the single most consequential clause and it is currently implicit.
+
+**3. It supersedes a settled row, not just a name.** `usesHarmCategory` is logged 2026-11-28 and appears in the draft model (line 231), in HD30/HD31/HD32 ("not written as `usesHarmCategory`"), and in the 2026-11-28 session note. The log entry needs an explicit supersession clause, and HD30–32 should be re-worded or annotated — not rewritten, since they record a name at a point in time. Otherwise a future reader finds two "settled" membership properties.
+
+**4. Namespace and form changes for `framedByPerspective`.** In [[Council of Experts Setup.md]] it is a **1–4 word literal** ("Legal Theory Jurisprudence") and it appears as `hovoc:framedByPerspective`. Both are now wrong: D14 puts properties in `ho:`, and your decision makes it an object property to a `PerspectiveType`. The earlier inverse names (`framesHarmConcept`, `perspectivallyFramesHarmConcept`) are superseded by your `framesHarmCategory`.
+
+## Two wrinkles to decide before logging
+
+| Wrinkle | Why it matters | Options |
+|---|---|---|
+| `framesHarmCategory` names a class token that no longer exists | `HarmCategory` was retired as the universal root on 2026-12-07; the class is `PerspectivalHarmCategory` | keep the readable token and say so in the definition; or `framesPerspectivalHarmCategory` (clunky); or `framesCategory` |
+| `framesHarmCategory` vs `hasVocabulary` | With one catalog per perspective, the scheme is recoverable from the framing edges, but only by convention — the exact complaint the 2026-12-07 session made about `hasVocabulary` | keep `hasVocabulary` stored (my preference: it names the catalog artifact, not the membership fact); or derive the scheme from the edges |
+
+One thing this decision **does not** settle: P9. Framing is now answered; classify-vs-respond still isn't, so `remedialPosture` stays blocked.
+
+## Draft row for [[Decisions_Log]]
+
+> **2026-12-10 — Perspective-to-category is a framing relation, not a use relation: `framesHarmCategory` / `framedByPerspective`.**
+> (1) `ho:framesHarmCategory` is an object property, domain `PerspectiveType`, range `skos:Concept` (a `PerspectivalHarmCategory` individual): the lens renders this category legible. `PerspectiveType` is a `dul:Description`, not an agent, so it cannot "use" or "apply" anything; agency stays with the holder (`heldBy`/`usedBy`) and the assessor (`Assessment`, `ClassificationClaim`).
+> (2) `ho:framedByPerspective` is its declared inverse, domain category, range `PerspectiveType`. It is read by query or generated; only `framesHarmCategory` is stored.
+> (3) `skos:inScheme` is generated from `framesHarmCategory` via `hasVocabulary`, and the SHACL stale/orphan check re-points to it. `PerspectiveType usesHarmCategory` is retired; the 2026-11-28 row stands on `skos:inScheme` generation and on the directional-naming commitment, both of which this row keeps.
+> (4) Both properties live in `ho:` (D14), are object properties to `PerspectiveType` individuals, and replace the earlier proposed names `framesHarmConcept` / `perspectivallyFramesHarmConcept`. `framedByPerspective` stops being a 1–4 word literal.
+> (5) Definitional framing attaches to `PerspectiveType`, never to `PerspectiveSpecification`; a specification's perspective attaches through `heldBy`/`usedBy` at assessment time.
+> **Why:** author — perspectives are lenses held or used by agents, and it was the lens that made a particular category visible; that is what the pipeline was for. **Related:** draft model Relations; HD30–32; 2026-12-07 A rule; P9 (framing answered, classify/respond still open). **Status:** Settled (design); draft model, `ho-def.ttl` and ledger references not yet edited.
+
+Want me to write that row into [[Decisions_Log]] and make the matching edits to the draft model's Relations section and `ho-def.ttl`? I'd do the log entry first and leave the schema edits as a separate pass, so the diff stays reviewable.
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/10 11:09:59]
+
+**user**: I think that respond axis must ultimately relate to  agency, agents and agentic behavious.  HarmCategory is a framing that enables classification
+[Timestamp: 2026/12/10 11:12:30]
+
+**ai**: That closes the loop, and it's the same correction as before — but now it generalises.
+
+## The principle
+
+A `PerspectivalHarmCategory` is a `dul:Description`-side object: a framing that makes a kind of harm legible and therefore classifiable. It is never the **subject** of an agentive verb. Both things people want to say about it are relations where the category is the **object**:
+
+| Sentence | Subject (agent) | Act | Object |
+|---|---|---|---|
+| "the council classified this as X" | `Assessment` / `ClassificationClaim` | `claimsCategory` | category |
+| "the authority required repair for X" | `RemedialObligation` / `AssessmentProcedure` | `producesRemedy` / `identifiesObligatoryRemedy` | category (as the ground) |
+
+`usesHarmCategory` failed because it made the lens the subject of *use*; `respondsToHarm` would fail the same way, making the category the subject of *response*. Your formulation — framing enables classification — puts the category on the passive/object side in both cases, which is exactly where a description belongs.
+
+## What this does to the property list
+
+**P9 resolves to *classify*, and the resolution is a deletion, not an addition.**
+
+- `categoryFunction` (classify/respond/both) is no longer needed — there is nothing to enumerate. That's a simplification, not a loss.
+- `remedialPosture` comes off the category record. Its subject was wrong: a posture is held by a perspective's procedure or an enforcing agent.
+- The five narrative properties survive unchanged. `explanation` now has a clear job: *why this framing makes this harm classifiable* — not *what to do about it*.
+
+**Where "respond" already lives** (all settled 2026-11-28, and all agentive):
+
+`AssessmentProcedure identifiesObligatoryRemedy / identifiesOptionalRemedy RemedyType`, `remedyEnforceability`, `issuedBy` / `hasEnforcementAuthority` / `adoptedBy`, `AssessmentOutput producesRemedy RemedialObligation`, and `closureStatus` per obligation. The agent is explicit there. Nothing needs to move.
+
+## The one thing worth keeping, carefully
+
+There is a defensible residue: a category can state **which response it makes intelligible**, without performing it. A rights-violation category presupposes corrective justice; a probabilistic-risk category presupposes precaution. That is a fact about the framing, not about any agent's act — the same grammatical shape as `framesHarmCategory`.
+
+If you want it, the honest name is something like `enablesRemedyType` or `presupposesRemedyFamily` (object property to a `RemedyType` individual), defined as "the response repertoire this classification presupposes," never "the response applied." I'd mark it optional and low priority — it is exactly the kind of property that invites re-smuggling agency back in.
+
+## The consequence I'd flag hardest
+
+Removing remedial posture from the category has a knock-on for the containment test. Setup.md requires `skos:broader` to hold only where parent and child share "mechanism, unit of analysis, and remedial/governance posture." Under the 2026-12-07 one-home rule, every sibling in a catalog shares the same perspective's posture — so **that axis is constant within a catalog and cannot discriminate siblings.** It reduces to:
+
+- `skos:broader` inside a catalog → mechanism family + unit of analysis
+- remedial/governance posture → a `skos:closeMatch` judgement across catalogs, not a `broader` test
+
+That's a cleaner rule than the one currently written, and it follows directly from your point.
+
+## One honest conflict to record
+
+The legal council's own conditions (Llewellyn, Darrow, Cardozo in [[council-of-experts first comprehensive run]]; Sextus's burden-of-proof threshold) demanded that each *entry* record fault posture, remedial mode and evidentiary standard. Under this decision those are requirements on the **perspective's procedure or the assessment**, not on the category entry. That's not a contradiction, but it does mean the containment/posture table in [[Council of Experts Setup.md]] needs amending, and the ledger entry should say so rather than leave two readings live.
+
+## Draft log row (P9)
+
+> **2026-12-10 — A category classifies; response belongs to agents. P9 closes as *classify*.**
+> (1) A `PerspectivalHarmCategory` is a framing that enables classification. It is never the subject of an agentive verb; it appears as the **object** of agent acts (`ClassificationClaim claimsCategory`, `AssessmentProcedure identifiesObligatoryRemedy`, `RemedialObligation`).
+> (2) `categoryFunction` is not minted. There is no classify/respond/both enumeration, because there is no second function to enumerate.
+> (3) `remedialPosture` is not a property of the category. Response is modelled where agency already is: procedure, output, obligation, authority (2026-11-28).
+> (4) Optional residue, if wanted: `enablesRemedyType` / `presupposesRemedyFamily` — the repertoire a classification makes intelligible, explicitly *not* a response performed.
+> (5) Consequence: the containment test drops "remedial/governance posture" as a within-catalog `skos:broader` criterion (constant per catalog under A); it becomes a `skos:closeMatch` criterion across catalogs.
+> (6) The narrative set (`explanation`, `usageNote`, `usageExample`, `editorialNote`, `dcterms:bibliographicCitation`) is unblocked; `explanation` is defined as why the framing makes the harm classifiable.
+
+Want me to log this alongside the framing decision, as one 2026-12-10 pair? They're coupled — one settles the direction of the lens→category edge, the other removes the response reading that would otherwise need a second edge.
+
+[Timestamp: 2026/12/10 11:12:30]
