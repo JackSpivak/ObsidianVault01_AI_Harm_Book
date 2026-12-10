@@ -131,6 +131,16 @@ function Sort-Natural {
     return @($list | Sort-Object prefix, num, raw | ForEach-Object { $_.raw })
 }
 
+# Natural order over objects, keyed on one field (CP-2 before CP-10).
+function Sort-Obj-Natural {
+    param($items, [string]$field)
+    $keyed = @($items) | ForEach-Object {
+        $k = Get-NaturalKey ([string](Get-Prop $_ $field))
+        [pscustomobject]@{ prefix = $k.prefix; num = $k.num; raw = $k.raw; item = $_ }
+    }
+    return @($keyed | Sort-Object prefix, num, raw | ForEach-Object { $_.item })
+}
+
 function Add-Repair {
     param([string]$kind, [string]$subject, [string]$predicate, [string]$object, [string]$reason)
     $script:repairs.Add([ordered]@{
@@ -195,7 +205,7 @@ $warnings = New-Object System.Collections.Generic.List[object]
 $fatal = New-Object System.Collections.Generic.List[string]
 $fidelityErrors = New-Object System.Collections.Generic.List[string]
 $gateResults = [ordered]@{
-    schema = "not run"; coverage = "not run"; reference = "not run"; identity = "not run"; fidelity = "not run"
+    precondition = "not run"; schema = "not run"; coverage = "not run"; reference = "not run"; identity = "not run"; fidelity = "not run"
 }
 
 # ---------------------------------------------------------------------------
@@ -203,7 +213,7 @@ $gateResults = [ordered]@{
 # ---------------------------------------------------------------------------
 
 $runId = [string]$ledger.run_id
-if ([string]::IsNullOrWhiteSpace($runId)) { $fatal.Add("ledger.run_id is missing") }
+if ([string]::IsNullOrWhiteSpace($runId)) { $fatal.Add("precondition: ledger.run_id is missing") }
 
 $schemeIri = ""
 $schemeLabel = ""
@@ -212,10 +222,9 @@ if ($ledger.PSObject.Properties.Name -contains "scheme" -and $ledger.scheme) {
     $schemeLabel = [string]$ledger.scheme.scheme_label
 }
 if ([string]::IsNullOrWhiteSpace($schemeIri)) {
-    $fatal.Add("scheme.scheme_iri is missing: catalog identity is required and is never guessed")
-}
-if (-not $schemeIri.EndsWith("/")) {
-    $fatal.Add("scheme.scheme_iri must end with '/': individuals are minted as <scheme_iri><id>")
+    $fatal.Add("precondition: scheme.scheme_iri is missing - catalog identity is required and is never guessed")
+} elseif (-not $schemeIri.EndsWith("/")) {
+    $fatal.Add("precondition: scheme.scheme_iri must end with '/' - individuals are minted as <scheme_iri><id>")
 }
 
 $members = @($ledger.roster)
@@ -525,7 +534,7 @@ foreach ($mb in $members) {
     $figureToMembers[$fig].Add([string]$mb.id)
 }
 
-foreach ($mb in ($members | Sort-Object { [pscustomobject](Get-NaturalKey ([string]$_.id)) })) {
+foreach ($mb in (Sort-Obj-Natural $members 'id')) {
     $id = [string]$mb.id
     $m = New-PredMap
     Add-Triple $m "rdf:type" "ho:CouncilMember"
@@ -586,7 +595,7 @@ foreach ($mb in ($members | Sort-Object { [pscustomobject](Get-NaturalKey ([stri
 # Raw inventory subjects
 # ---------------------------------------------------------------------------
 
-foreach ($item in ($inventory | Sort-Object { [pscustomobject](Get-NaturalKey ([string]$_.inventory_id)) })) {
+foreach ($item in (Sort-Obj-Natural $inventory 'inventory_id')) {
     $id = [string]$item.inventory_id
     $m = New-PredMap
     Add-Triple $m "rdf:type" "ho:RawInventoryItem"
@@ -606,7 +615,7 @@ foreach ($item in ($inventory | Sort-Object { [pscustomobject](Get-NaturalKey ([
 # Concept subjects
 # ---------------------------------------------------------------------------
 
-foreach ($c in ($concepts | Sort-Object { [pscustomobject](Get-NaturalKey ([string]$_.id)) })) {
+foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
     $id = [string]$c.id
     $m = New-PredMap
     Add-Triple $m "rdf:type" "skos:Concept"
@@ -652,7 +661,12 @@ foreach ($c in ($concepts | Sort-Object { [pscustomobject](Get-NaturalKey ([stri
         foreach ($item in $values) {
             if (Is-Blank $item) { continue }
             $propSpec = $specProps[$k]
-            $rendered = Lit-Text ([string]$item)
+            # Datatyped literals are not language-tagged; the predicate's range decides the form.
+            if ($k -eq 'dcterms:created') {
+                $rendered = '"' + (Esc-Literal ([string]$item)) + '"^^xsd:date'
+            } else {
+                $rendered = Lit-Text ([string]$item)
+            }
             Add-Triple $m $k $rendered
             if ($propSpec -and $propSpec.PSObject.Properties.Name -contains "max_words" -and $null -ne $propSpec.max_words) {
                 $wc = Word-Count ([string]$item)
@@ -677,7 +691,7 @@ foreach ($c in ($concepts | Sort-Object { [pscustomobject](Get-NaturalKey ([stri
 # Dissent subjects
 # ---------------------------------------------------------------------------
 
-foreach ($d in ($dissents | Sort-Object { [pscustomobject](Get-NaturalKey ([string]$_.dissent_id)) })) {
+foreach ($d in (Sort-Obj-Natural $dissents 'dissent_id')) {
     $id = [string]$d.dissent_id
     $m = New-PredMap
     Add-Triple $m "rdf:type" "ho:Dissent"
@@ -805,6 +819,8 @@ foreach ($c in $concepts) {
     if (-not $depthHistogram.ContainsKey($d)) { $depthHistogram[$d] = 0 }
     $depthHistogram[$d] = $depthHistogram[$d] + 1
 }
+$depthHistogramOrdered = [ordered]@{}
+foreach ($d in @($depthHistogram.Keys | Sort-Object)) { $depthHistogramOrdered[[string]$d] = $depthHistogram[$d] }
 $childCounts = @{}
 foreach ($c in $concepts) { foreach ($p in @($broader[[string]$c.id])) { if (-not $childCounts.ContainsKey($p)) { $childCounts[$p] = 0 }; $childCounts[$p] = $childCounts[$p] + 1 } }
 $singleChild = @($childCounts.Keys | Where-Object { $childCounts[$_] -eq 1 })
@@ -812,7 +828,7 @@ $shape = [ordered]@{
     concept_count = $concepts.Count
     top_concept_count = $topConcepts.Count
     top_concepts = @($topConcepts | ForEach-Object { [string]$_.id })
-    depth_histogram = $depthHistogram
+    depth_histogram = $depthHistogramOrdered
     single_child_parents = $singleChild
 }
 
@@ -820,6 +836,8 @@ $shape = [ordered]@{
 # Gate results
 # ---------------------------------------------------------------------------
 
+$preconditionErrors = @($fatal | Where-Object { $_ -like "precondition:*" })
+if ($preconditionErrors.Count -eq 0) { $gateResults.precondition = "pass" } else { $gateResults.precondition = "fail" }
 if ($coverageErrors.Count -gt 0) { $gateResults.coverage = "fail" } else { $gateResults.coverage = "pass" }
 $schemaFail = $fatal | Where-Object { $_ -like "predicate '*" }
 $referenceFail = $fatal | Where-Object { $_ -like "reference gate:*" }
@@ -841,7 +859,7 @@ $roster = New-Object System.Text.StringBuilder
 $roster.Append("# Roster - " + $runId + "`n") | Out-Null
 $roster.Append("`nTranscription of ledger.roster. No summary, no excerpt.`n") | Out-Null
 
-foreach ($mb in ($members | Sort-Object { [pscustomobject](Get-NaturalKey ([string]$_.id)) })) {
+foreach ($mb in (Sort-Obj-Natural $members 'id')) {
     $id = [string]$mb.id
     $roster.Append("`n## " + $id + " - " + $mb.historical_figure + "`n") | Out-Null
     $roster.Append("`nTradition: " + $mb.tradition + "`n") | Out-Null
@@ -890,7 +908,7 @@ $report = [ordered]@{
     status = $status
     exporter = "05-exporter"
     run_id = $runId
-    ledger = Split-Path -Leaf $LedgerPath
+    ledger = (Split-Path -Leaf $LedgerPath)
     schema = "https://w3id.org/ho/def (ho-def.ttl, owl:versionInfo 0.1)"
     gates = $gateResults
     failing_gate = $failedGate
@@ -905,12 +923,12 @@ $report = [ordered]@{
     }
     triples_by_predicate = $byPredicate
     shape = $shape
-    repairs = @($repairs)
-    warnings = @($warnings)
-    errors = @($fatal)
+    repairs = $repairs.ToArray()
+    warnings = $warnings.ToArray()
+    errors = $fatal.ToArray()
     identity_errors = @($identityErrors)
-    fidelity_errors = @($fidelityErrors)
-    coverage_errors = @($coverageErrors)
+    fidelity_errors = $fidelityErrors.ToArray()
+    coverage_errors = $coverageErrors.ToArray()
     outputs = $(if ($status -eq "written") { @((Split-Path -Leaf $ttlPath), (Split-Path -Leaf $reportPath), (Split-Path -Leaf $rosterPath)) } else { @((Split-Path -Leaf $reportPath)) })
 }
 
@@ -926,5 +944,6 @@ if ($status -eq "written") {
     Write-Output ("05-exporter - status failed at gate '" + $failedGate + "'; no TTL written. Report: " + $reportPath)
     foreach ($e in $fatal) { Write-Output ("  fatal: " + $e) }
     foreach ($e in $coverageErrors) { Write-Output ("  coverage: " + $e) }
+    foreach ($e in $fidelityErrors) { Write-Output ("  fidelity: " + $e) }
     exit 1
 }
