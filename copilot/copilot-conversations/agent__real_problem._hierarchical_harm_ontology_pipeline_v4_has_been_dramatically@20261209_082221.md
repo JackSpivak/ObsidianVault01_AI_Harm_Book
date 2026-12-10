@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Hierarchical harm ontology pipeline v4 council instantiator"
-usage: '{"usedTokens":17808,"contextWindow":200000,"updatedAt":1796859766012}'
+usage: '{"usedTokens":85913,"contextWindow":200000,"updatedAt":1796860537973}'
 lastAccessedAt: 1796857063288
 ---
 
@@ -1054,6 +1054,47 @@ Do you want those three fields added now, or do you accept the ceiling and move 
 **user**: i want the roster complete with all the detail without compression or loss to the full extent of the word budget
 [Timestamp: 2026/12/09 16:44:48]
 
-**ai**: 
-<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","glob (search)","grep (search): Council of Experts Setup.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json","write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json","$p=\"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json\"; $j = Get-Content -Raw $p | ConvertFrom-Json; \"valid\"; $j.properties.PSObject.Properties.Name -join \", \"; \"roster item keys: \" + ($j.properties.roster.items.properties.PSObject.Properties.Name -join \", \"); \"dissent keys: \" + ($j.properties.dissents.items.properties.PSObject.Properties.Name -join \", \") (execute)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","read (read): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl"]} -->
+**ai**: Now the fidelity section in the exporter:Implemented. The gate is at stage 01, because the exporter was never the problem.
+
+**What now enforces it**
+
+- [[01-council-instantiator]] is a rejection gate, not a checklist: budgets per dimension, a civilizational-umbrella denylist for `ho:tradition`, at least one tradition-grounded prohibition inside Rules, a named roster rival inside Blind Spots, and a `centroid_note` that at least one other member would reject. A member that fails does not enter the roster "to be fixed later."
+- The ledger can now hold that detail and prove it: `persona_budget` at run level, plus `dimension_word_counts`, `rival_ids`, `centroid_note` per member. `dimensions` is explicitly documented as full-budget prose whose newlines are content.
+- [[05-exporter]] gained a *Roster fidelity* contract and Gate 6: the render is a **transcription** — all five dimensions, complete, bullet breaks intact, headed blocks and never table cells — and the exporter recomputes the word counts, stopping on a mismatch with the stored ones. It prints a short legacy member and warns; it never pads.
+
+Two joins were broken and are now identity-based: dissents attached by tradition *string* (collapses the moment two members share a label) and the rival named in Blind Spots, which had no field at all. New predicates `ho:clashesWith` (symmetric, member↔member) and `ho:dissentingMember` (dissent→member); `ho-def.ttl` is now 34 properties.
+
+**The part you should see before anything else**
+
+The render was already faithful. The source was compressed. Measured against the budgets in [[Council of Experts Setup]] (75–140 words Core, 3–4 bullets, dense paragraph, dense paragraph):
+
+| Member | Core | Mental | Comms | Rules | Blind |
+|---|---|---|---|---|---|
+| R-01 Aristotle | 25 | 16 | 11 | 31 | 12 |
+| R-02 Epictetus | 18 | 11 | 14 | 30 | 13 |
+| R-03 Hippocrates | 14 | 12 | 8 | 24 | 12 |
+| R-04 Socrates | 14 | 14 | 9 | 25 | 12 |
+| R-05 Marcus Aurelius | 18 | 10 | 12 | 27 | 10 |
+| R-06 Lucretius | 18 | 13 | 11 | 27 | 14 |
+| R-07 Lao-tzu | 17 | 10 | 9 | 25 | 8 |
+| R-08 Zhuangzi | 14 | 13 | 9 | 24 | 9 |
+| R-09 Confucius | 16 | 11 | 11 | 26 | 11 |
+| R-10 Padmasambhava | 18 | 12 | 11 | 26 | 13 |
+| R-11 Marpa | 19 | 9 | 10 | 26 | 12 |
+
+**854 words total. The floor at budget is 4,015 — 4.7× short, uniformly.** No member names a rival; Socrates' Rules block is one sentence.
+
+So the 12-08 roster cannot be edited up to budget. The missing content is lineage, tradition-grounded prohibitions and rival naming, not length — padding it produces the same centroid in more sentences. It has to be regenerated through stage 01.
+
+**Regenerating it**
+
+One constraint decides the shape of the work: at full budget a member is roughly 500 words, and [[Council of Experts Setup]] already recorded that a single pass dies on output limits (~600–800 words per entry; 30 entries ≈ 20,000 words). So the regeneration is 3–4 members per turn into a fresh ledger, not one 5,000-word reply — compressing it to fit in one pass would reproduce exactly the defect we just gated.
+
+Two things to settle before batch 1:
+
+1. **Same eleven figures, or re-instantiate the council?** Keeping them preserves the 12-08 categories' authorship trail; re-instantiating lets the umbrella traditions (`Stoic Discipline`, `Daoist Cosmology`, `Kagyu Lineage`) become granular schools, which the gate now demands anyway.
+2. **New `run_id`?** I'd start from scratch rather than mutate the 12-08 ledger — that one is the evidence for D17. Its filename still fails the pending P11 format, so the new run can adopt the better shape regardless.
+
+Say which, and I'll run batch 1 (the three worst: Hippocrates, Socrates, Zhuangzi) against the gate.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","glob (search)","grep (search): Council of Experts Setup.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json","write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/01-council-instantiator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json","$p=\"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json\"; $j = Get-Content -Raw $p | ConvertFrom-Json; \"valid\"; $j.properties.PSObject.Properties.Name -join \", \"; \"roster item keys: \" + ($j.properties.roster.items.properties.PSObject.Properties.Name -join \", \"); \"dissent keys: \" + ($j.properties.dissents.items.properties.PSObject.Properties.Name -join \", \") (execute)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","read (read): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/05-exporter.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/SKILL.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","grep (search): 00_Admin_and_Decisions/Decisions_Log.md","read (read): 00_Admin_and_Decisions/Decisions_Log.md","[14 more tool calls]"]} -->
 [Timestamp: 2026/12/09 16:44:48]

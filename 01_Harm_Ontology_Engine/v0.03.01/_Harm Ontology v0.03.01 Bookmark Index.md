@@ -23,7 +23,8 @@ Status key: **Settled** = logged in the decisions log · **Proposed** = drafted,
 - [[Harm Ontology v3.1 - Feature Roadmap and Change Ledger|Change ledger (features S1 to S41, K1 to K5, and others)]] · Proposed
   - Open items with status, blockers and source. Inherited from v3.1; new v0.03.01 items should be added here.
 - [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization|Design note: generative council instrument (persona, deliberation, modularization)]] · Proposed
-  - P1–P9 (persona fidelity, anti-centroid, stochastic turns, uptake, stage separation, generativity, hierarchy, namespace and export, metadata fidelity draft) and decisions D1–D16.
+  - P1–P9 (persona fidelity, anti-centroid, stochastic turns, uptake, stage separation, generativity, hierarchy, namespace and export, metadata fidelity draft) and decisions D1–D18. P1 is implemented (D17); its budgets now gate stage 01.
+- [[2026-12-09 Persona Fidelity and Roster Completeness Session|Session: persona fidelity and roster completeness]] · Settled (D17, D18; implementation record)
 
 ## 3. Core model: neutral backbone (Layer 1)
 - [[Harm Categories Causal Chain Methodology Part 1|Causal chain methodology, part 1: the extended progression]] · Scratch (source of candidate roles, not schema)
@@ -43,7 +44,7 @@ Status key: **Settled** = logged in the decisions log · **Proposed** = drafted,
 - Scratch: Fire door case, dinner party case, dealer case, 2008 crisis extraction test (`Scratch - 2008 Crisis Extraction Test Sketch.md.bak`, a non-.md scratch file; not part of the note graph).
 
 ## 7. Schema, vocabulary and technical artifacts
-- [[ho-def.ttl]] — model/schema layer (`ho:`): 4 classes and 32 property declarations, no individuals. Namespace IRI provisional (D16).
+- [[ho-def.ttl]] — model/schema layer (`ho:`): 4 classes and 34 property declarations, no individuals. Namespace IRI provisional (D16). New 2026-12-09: `ho:clashesWith`, `ho:dissentingMember`.
 - [[Handoff - Catalog Partitioning and Run Outputs]] — open workstream: run artifacts, `run_id`, per-perspective namespace partition, category local names (P10–P13).
 - [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] — authoritative three-layer split: `ho:` / `hosh:` / `hov:` / `hovoc:`.
 - [[Handoff - Hub and Spoke Tradition Vocabulary]] — hub design; its `hov:namesProperty` / `hov:documentsProperty` are flagged as vocabulary-layer properties that belong in `ho:` (P8).

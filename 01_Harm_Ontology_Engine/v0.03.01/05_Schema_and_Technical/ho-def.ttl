@@ -222,6 +222,13 @@ ho:opposingTradition a owl:AnnotationProperty ;
     rdfs:isDefinedBy <https://w3id.org/ho/def> ;
     skos:definition "Names the traditions whose positions a dissent holds apart. A dissent with fewer than two named traditions is not a disagreement."@en .
 
+ho:dissentingMember a owl:ObjectProperty ;
+    rdfs:label "dissenting member"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    rdfs:domain ho:Dissent ;
+    rdfs:range ho:CouncilMember ;
+    skos:definition "Relates a dissent to the roster member who holds it. Preferred over matching a tradition label, because two members may share a tradition and a label match would silently attribute the dissent to both or neither."@en .
+
 ##############################################################################
 # Scheme record: stage and iteration bookkeeping
 ##############################################################################

@@ -35,8 +35,8 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 
 1. `01-council-instantiator` (`modules/01-council-instantiator.md`)
    - Input: Domain scope, target council size, and `schemas/ledger-schema.json`.
-   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions per member) written to `ledger.roster`.
-   - Gate: Every member has a distinct `(Tradition, Archetype)` pair, completes the 4-step calibration check, and includes anti-reductionist/scope-integrity rules of engagement.
+   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions at full budget) written to `ledger.roster`, with `dimension_word_counts`, `rival_ids`, `centroid_note`, and the run's `persona_budget`.
+   - Gate: Rejection gate. Reject any member under budget, any umbrella tradition, any Rules block with no tradition-grounded prohibition, any Blind Spots block naming no roster rival, any centroid note every member would accept, and any duplicate `(Tradition, Archetype)` or figure. A rejected member does not enter the roster "to be fixed later".
 
 2. `02-domain-enumerator` (`modules/02-domain-enumerator.md`)
    - Input: `ledger.roster` and domain framing.
@@ -55,8 +55,11 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 
 5. `05-exporter` (`modules/05-exporter.md`)
    - Input: Validated `ledger`, `schemas/15-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties).
-   - Output: `<run_id>.ttl` plus `<run_id>.export-report.json`.
-   - Gate: Every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists. Failure writes no file. Hand-written TTL is not a pipeline artifact.
+   - Output: `<run_id>.ttl`, `<run_id>.export-report.json`, and the verbose roster render (run note section or `<run_id>.roster.md`).
+   - Gate: Every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists; every roster dimension is byte-identical to the ledger and its recomputed word count matches the stored count. Failure writes no file. Hand-written TTL is not a pipeline artifact.
+
+## No-Compression Rule (applies to stages 01–05)
+Persona prose written at stage 01 is reproduced, never summarised. A roster member is stored and printed at full budget: all five dimensions, complete, with bullet and paragraph breaks intact. No stage, and no output renderer, may shorten, paraphrase, reflow, tabulate, or "highlight" a dimension, and no run may enter a roster member who failed stage 01's budget gate on the promise of later enrichment. Where a legacy roster is already short, the exporter prints it and reports the shortfall; it never pads it.
 
 ## Namespace Rule (applies to stages 01–05)
 - `ho:` — the model/schema layer: classes **and properties**, annotation properties included. Every predicate the pipeline writes is defined here, once.
