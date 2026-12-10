@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":104803,"contextWindow":200000,"updatedAt":1796943307363}'
+usage: '{"usedTokens":123147,"contextWindow":200000,"updatedAt":1796944061261}'
 lastAccessedAt: 1796939883983
 ---
 
@@ -1478,3 +1478,105 @@ The honest difficulty with the independence rule: independence is hard to establ
 Whether two categories that are "essentially substitutable" are **one category with two groundings** (which A's one-home rule would say) or **two categories that retrieve alike** (which SKOS's `closeMatch` says). That distinction is the whole decision, and nothing in the vault has ever addressed it.
 <!-- copilot-message {"tools":["glob (search)","grep (search): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search): 01_Harm_Ontology_Engine","grep (search): 00_Admin_and_Decisions","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-09 Output, Naming and Catalog Partitioning Session.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes","read (read): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Catalogs and Council Ownership Session.md","$j = Get-Content \"copilot\\runs\\harm_pipeline_runs\\ancient-council__2026-12-10T0940Z__sa3f1.ledger.json\" -Raw -Encoding UTF8 | ConvertFrom-Json; \"CONCEPT KEYS:\"; $j.concepts[0].PSObject.Properties.Name -join \", \" (execute)","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1"]} -->
 [Timestamp: 2026/12/10 15:53:09]
+
+**user**: we seem to be consistantly speaking or interpreting to loosely here.  take 6 for example
+
+One-to-one membership accounting. A makes inScheme/membership one-to-one; a same-catalog equivalence class is a second membership the accounting can't see.
+
+this is NOT a statement about skos:closeMatch at all.  it is about equivalance mapping.  that would apply to skos:exactMatch not skos:closeMatch
+[Timestamp: 2026/12/10 16:02:08]
+
+**ai**: You're right, and the correction is substantive, not cosmetic. Item 6 is a statement about `exactMatch`, and I attached it to `closeMatch`. Here is the strict version.
+
+## What each property actually entails
+
+| Property | Super-properties | Characteristics | Formal consequences |
+|---|---|---|---|
+| `skos:related` | `semanticRelation` | symmetric | **disjoint with `broaderTransitive`** (S27) |
+| `skos:closeMatch` | `mappingRelation` → `semanticRelation` | **symmetric only** | none beyond that. **Not transitive** (§10.6.3, Example 65). No class, no identity, no membership |
+| `skos:exactMatch` | `closeMatch` → `mappingRelation` | symmetric **and transitive** | a chain forms an equivalence class; with `closeMatch` it also entails `closeMatch` |
+
+So: `closeMatch` alone can never produce an equivalence class, because nothing composes. A chain `A closeMatch B closeMatch C` ends there — `A closeMatch C` is explicitly **not** entailed. Any "second membership", "hidden home", or "merged category" argument requires `exactMatch`.
+
+And the irony: the in-scheme edge SKOS actually constrains is `related` (S27 forbids it alongside a `broader` path — which is why your exporter drops CP-08/CP-09). `closeMatch` has no such constraint. A bans the unconstrained property inside a catalog and permits the constrained one.
+
+## The list, re-mapped to the property it really concerns
+
+| Purpose | Actually about | Status |
+|---|---|---|
+| 1. `closeMatch` replaces shared membership | nothing formal — a graph-shape convention | convention; the crossing is visible from `inScheme` |
+| 2. no identity merging | **`exactMatch`** | valid, not about `closeMatch` |
+| 3. a grade is evidence about definitions | both, at documentation level | valid; the boundary is *production independence*, not scheme |
+| 4. detecting a mixed scheme | both | superseded by S54 |
+| 5. at-a-glance provenance | both | convention only |
+| 6. one-to-one membership accounting | **`exactMatch`** | valid, not about `closeMatch` |
+| 7. deterministic export | neither — process | no cost |
+
+Items 2 and 6 are the same claim: **in-scheme `exactMatch` says two IRIs are one category in one catalog**, which contradicts A's own "one home per category", and transitivity lets a chain collapse a whole branch. That is a genuine, semantic objection — and it belongs exclusively to `exactMatch`.
+
+Strip that away and the `closeMatch` half of the ban rests on **nothing but reading conventions**: what a human assumes on seeing the predicate. It asserts substitutability for some retrieval purposes and no more; it cannot touch homes, membership or identity, because nothing follows from it.
+
+## The clause as written is aimed at the wrong property
+
+The concept ledger has `close_match_ids`. It has **no `exact_match_ids`**. The exporter reads and emits `closeMatch` (`export-ttl.ps1` 431, 704) and the settled 2026-12-09 export decision requires it to symmetrise `closeMatch`. Nothing in the pipeline can produce `exactMatch`.
+
+So A's clause, as written:
+- **bars** the one mapping the pipeline can write, in the only catalog shape your main case produces;
+- **guards against** a link the pipeline cannot write;
+- and its genuine semantic objection — in-scheme `exactMatch` = one category with two homes — is aimed at the property that never appears.
+
+## Three of my earlier statements, retracted or narrowed
+
+- **"siblings + `closeMatch` contradicts `ho:harmMechanism`"** — too strong. `ho:harmMechanism` is an annotation property whose definition carries a *purpose* clause ("separates sibling categories that share an effect but not a mechanism"). Two siblings with the same mechanism don't violate any constraint; they violate that purpose. Purpose mismatch, not inconsistency.
+- **"`closeMatch` is A's replacement for shared membership"** — as a semantic claim, false; as a description of the graph pattern, true but uninformative, since which catalogs the endpoints sit in is read from `inScheme`, not from the edge.
+- **"no duplicate of a derivable fact"** — already retracted; it is a rule about two *stored copies* drifting (2026-11-28), and applies to no predicate.
+
+## What a surgical version would look like
+
+> `skos:broader` never crosses a catalog. `skos:exactMatch` is never asserted inside one: within a catalog, two IRIs for one category contradict one home per category, and transitivity lets a chain collapse a branch. `skos:closeMatch` may be asserted inside a catalog or across catalogs; being symmetric and non-transitive, it claims substitutability for some retrieval purposes, not identity. Every category carries exactly one `skos:inScheme`; no mapping edge may be the only statement of where a category belongs.
+
+That preserves the one part of A that has a semantic argument (the home, via `exactMatch`), drops the part that has only a convention, and leaves `close_match_ids` usable.
+
+Nothing written. If you want, the next useful step is to check the same rigour on the only other place I made a semantic claim this thread — `framesHarmCategory` and `ho:producedConcept` — but I'd rather you confirm this list is clean first.
+<!-- copilot-message {"tools":["execute (other)"]} -->
+[Timestamp: 2026/12/10 16:02:08]
+
+**user**: i can easily see a problem with asserting both skos:broader and skos:closeMatch or the other case skos:broader and skos:related   because in the first, hierarchally they are quite different.  close implies closeness.  in the second case the problem is that broader is inherently a relationship and that would conflate or overload the sense of skos:related
+[Timestamp: 2026/12/10 16:06:29]
+
+**ai**: Your instinct is right on both counts, but they're different kinds of problem — one is formal, one is semantic.
+
+## `broader` + `related`: an actual contradiction
+
+Not overloading — inconsistency. SKOS S27: `skos:related` is disjoint with `skos:broaderTransitive`; and S22 makes `skos:broader` a sub-property of it. So `A skos:broader B` **entails** `A skos:broaderTransitive B`, which contradicts `A skos:related B`. The note under S27 adds that because `related` is symmetric and `broaderTransitive`/`narrowerTransitive` are inverses, it is also disjoint with `narrowerTransitive` — so `narrower` + `related` is equally illegal.
+
+That is why the exporter's drop of CP-08 → CP-09 is mandatory, not tidy. Any `related` lying on a broader path is an inconsistent graph, and a validator will say so.
+
+## `broader` + `closeMatch`: consistent, but incoherent as a pair
+
+No SKOS condition forbids it — S46 only pairs `exactMatch` against `broadMatch`/`relatedMatch`. So the graph is legal. Your objection is semantic and it holds, for a sharper reason than "close implies closeness": **`closeMatch` is symmetric** (S44). Asserting it beside `broader` says:
+
+- A is narrower than B (directed), and
+- A is close to B, therefore B is close to A (symmetric).
+
+So the pair claims the special and the general are interchangeable in both directions. That's not redundancy; it's an overclaim, and it's exactly the "hierarchy dissolved into similarity" failure.
+
+SKOS already has the property for this combination: **`broadMatch` / `narrowMatch`**. They are hierarchical mapping grades — `broadMatch ⊑ broader` (S41), `narrowMatch` is its inverse (S43), both are `mappingRelation`s (S40). "Hierarchically different, and the link crosses vocabularies" is precisely what they encode. Asserting `broader` + `closeMatch` is reaching for `broadMatch` and getting both halves wrong.
+
+## The catch this exposes in A
+
+Because `broadMatch ⊑ broader` (S41), asserting a cross-catalog `broadMatch` **entails** a `broader` link across catalogs. So A's clause "`skos:broader` never crosses a catalog" can only mean *asserted* `broader`. As written it would be violated by the correct use of SKOS's own cross-catalog hierarchy property — the same species of defect as the `closeMatch` ban: a rule stated over the property rather than over the assertion.
+
+## What "pair discipline" would therefore say
+
+1. One directed relation per ordered pair. `broader` + `related` is banned by S27; `broader` + `closeMatch` by the project (semantics above); two mapping grades on one pair, likewise.
+2. Hierarchy inside a catalog: `broader`. Hierarchy across catalogs: `broadMatch` only — never `broader` asserted, accepting the entailed one.
+3. Similarity: `closeMatch` (symmetric, non-transitive). Identity: `exactMatch`, and never inside one catalog (the home rule from the last turn).
+
+## And the artifact is already clean
+
+Checked `hovoc-v4-ancient-council-20261208-01.ttl`: 4 `broader` pairs — CP-02→CP-01, CP-06→CP-05, CP-09→CP-08, CP-27→CP-26 — and 5 `closeMatch` pairs (ten triples, symmetrised), with **no pair appearing in both sets**. The single `related` that duplicated a broader path was the one dropped.
+
+So your concern is real in principle and absent in the data so far. Which means it's a rule to write before the next run, not a defect to repair.
+<!-- copilot-message {"tools":["execute (other)","Select-String -Path \"copilot\\runs\\harm_pipeline_runs\\hovoc-v4-ancient-council-20261208-01.ttl\" -Pattern \"skos:broader\" -Context 6,0 | ForEach-Object { \"--- L\" + $_.LineNumber + \" ---\"; $_.Context.PreContext | ForEach-Object { $_.Trim() }; $_.Line.Trim() } (execute)","grep (search): copilot/runs/harm_pipeline_runs/hovoc-v4-ancient-council-20261208-01.ttl"]} -->
+[Timestamp: 2026/12/10 16:06:29]
