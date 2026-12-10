@@ -46,6 +46,11 @@ param(
 
     [string]$SpecPath = "",
 
+    # D16 (parked): the ho: schema namespace is provisional and unregistered.
+    # Single source for the IRI; a later rename is this one value plus ho-def.ttl
+    # and schemas/15-property-spec.json, then a regeneration.
+    [string]$SchemaBaseIri = "https://w3id.org/ho/def",
+
     [switch]$Force
 )
 
@@ -181,7 +186,7 @@ $schemaText = Get-Content -LiteralPath $SchemaPath -Raw -Encoding UTF8
 $schemaVersion = "unknown"
 $versionMatch = [regex]::Match($schemaText, 'owl:versionInfo\s+"([^"]+)"')
 if ($versionMatch.Success) { $schemaVersion = $versionMatch.Groups[1].Value }
-$schemaRef = "https://w3id.org/ho/def (ho-def.ttl, owl:versionInfo " + $schemaVersion + ")"
+$schemaRef = "$SchemaBaseIri (ho-def.ttl, owl:versionInfo " + $schemaVersion + ")"
 
 $specProps = @{}
 foreach ($p in @($spec.properties)) { $specProps[$p.property] = $p }
@@ -783,7 +788,8 @@ $ttl.Append((Split-Path -Leaf $LedgerPath)) | Out-Null
 $ttl.Append("`n# Schema: " + $schemaRef) | Out-Null
 $ttl.Append("`n# Deterministic: subject order, predicate order and literal form are fixed; no clock, no randomness.") | Out-Null
 $ttl.Append("`n") | Out-Null
-$ttl.Append("`n@prefix ho:      <https://w3id.org/ho/def#> .") | Out-Null
+$ttl.Append("`n# PROVISIONAL: the ho: and hovoc: namespaces are unregistered at w3id.org and do not dereference (D16, parked).") | Out-Null
+$ttl.Append("`n@prefix ho:      <" + $SchemaBaseIri + "#> .") | Out-Null
 $ttl.Append("`n@prefix hovoc:   <" + $schemeIri + "> .") | Out-Null
 $ttl.Append("`n@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .") | Out-Null
 $ttl.Append("`n@prefix dcterms: <http://purl.org/dc/terms/> .") | Out-Null
