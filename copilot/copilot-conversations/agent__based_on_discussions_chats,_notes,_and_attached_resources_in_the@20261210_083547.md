@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":76227,"contextWindow":200000,"updatedAt":1796917066322}'
+usage: '{"usedTokens":74167,"contextWindow":200000,"updatedAt":1796920417057}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -133,3 +133,76 @@ If P9 resolves to "both," the smallest coherent addition is:
 Everything remedy-specific (`RemedyType`, `remedyEnforceability`, `closureStatus`, `RemedialObligation`) should stay where 2026-11-28 put it.
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)","grep (search)","glob (search)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json","read (read): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","read (read): 03_Ideas_and_Inquiries/Braindumps/_Unfiled Ideas/The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills.md","grep (search): copilot/copilot-conversations/harm upper property families.md"]} -->
 [Timestamp: 2026/12/10 08:35:47]
+
+**user**: you say, "No duplicate of a derivable fact — this is what kills or demotes framedByPerspective and the hand-stored inverse."
+this seems to  be a strong statement.  i want to push back and hear a more thought out opinion
+Are you saying framedByPerspective is derivable because our pipeline "in fact" literally generated the HarmCategories?
+
+in this case, the naming generatedByPerspective would be more precise and would not duplicate a derivable fact, it simply states, explicitly the factual cause of the existance of the fact
+I would argue (strongly?) that framedByPerspective is nearly identical/synonymous epistemically with perhaps a nuanced nod to the special nature of a concept like a harmcategory.  It would be entirely appropriate to say "electricity is generatedByGeneratingTechology which would be a TurbineGenerator.  you would never say "electricity framedByGeneratingTechnology
+
+i think both of these "framedBy" and "generatedBy"semantically refer to the act of creating a HarmCategory and therefore and do not duplicate a fact - they describe its creation
+[Timestamp: 2026/12/10 09:32:21]
+
+**ai**: You’re right to push back. My statement was too compressed and mixed three different meanings. Here’s the more careful version.
+
+## 1. What “derivable” meant in my note (and where it was too blunt)
+
+I was treating `framedByPerspective` as *“the perspective whose catalog this category belongs to.”* Under the 2026-12-07 A rule that is extensionally the same fact as home:
+
+- `PerspectiveType hasVocabulary Scheme` (recommended, not logged) + `category skos:inScheme Scheme` (generated) => the owning perspective is recoverable.
+- The session states this explicitly: “one home catalog per category... home and origin are one fact” ([[2026-12-07 Hub and Spoke Vocabulary Layer Session]], also [[Handoff - Hub and Spoke Tradition Vocabulary]]).
+
+So **if** `framedByPerspective` means “home/owning perspective,” then storing it as a hand-authored assertion is the same defect class as hand-storing `skos:inScheme`: two records for one fact, which can drift. That’s the derivability claim. It is about that meaning only.
+
+Where I was too blunt: I jumped from “derivable under meaning X” to “kills/demotes the property.” Extensional derivability is not the same as semantic uselessness, and it is not the same as “never store it.”
+
+## 2. `framedByPerspective` is not the same as `generatedByPerspective`
+
+This is the main place I disagree with your pushback.
+
+The vault’s own use of `framedByPerspective` is **epistemic/lens framing**, not causal creation. [[Council of Experts Setup.md]] / the council run defines it as “The overarching ... council meta-perspective framing the harm concept” and chose it because it “encode[s] ... that every harm category is viewed through a specific interpretive lens rather than standing as an unmediated absolute” (the Pyrrhonian/Taoist humility note). The example values are `Classical Philosophy`, `Legal Theory Jurisprudence` — lenses, not production events.
+
+`generatedBy...` means something else in the vault’s vocabulary:
+- `wasGeneratedBy` is provenance on a *judgment* (`HarmAssessment`, 2026-11-28 decision).
+- `ho:producedConcept` relates a `CouncilMember` to a concept they produced ([[ho-def.ttl]]).
+- `ho:debateOrigin` records the exchange that produced the category.
+- The 2026-12-07 session proposes a `prov:`-flavoured generation/provenance record attributing the artifact to the real author and model and citing the council as a used profile.
+
+So the causal/provenance fact is real, but its subject is not the `PerspectiveType` in the same way. A council/member/run, working *under* a perspective, generated the category artifact. “Generated by perspective” compresses agent, process, and lens into one edge. It would also collide with the vault’s PROV usage.
+
+Your electricity analogy actually illustrates this: a turbine *generates* electricity (causal production). But a harm category is not a physical effect emitted by a perspective; it is a concept *rendered intelligible within* a perspective. That’s why “framed by” fits concepts and not electricity — the subject kind matters.
+
+## 3. The real question is which of four facts you want to name
+
+These are distinct, and they want different properties:
+
+| Fact | Example | Derivable from home/catalog? | Right property shape |
+|---|---|---|---|
+| **Home/ownership** — which catalog owns this concept | this category lives in `LegalHarmCatalog` | Yes, under A | `skos:inScheme` (generated) / `hasVocabulary` on the scheme |
+| **Epistemic framing** — which lens renders this harm visible | read as a legal-jurisprudence harm concept | Extensionally yes under A (one home = one frame), but semantically a domain claim | `framedByPerspective` (object property to `PerspectiveType`) |
+| **Production provenance** — who/what produced this artifact | produced by R-07 in pass 1; derived from v1 IRI | No | `prov:wasDerivedFrom`, `ho:producedConcept`, `ho:debateOrigin`, a `prov:wasGeneratedBy`-style run record |
+| **Applicability/use** — which perspective uses this category in assessment | a perspective applies this category | No (and not the same as home; `usesHarmCategory` is the settled one) | `usesHarmCategory` / inverse |
+
+The duplication worry applies only to row 1, and to row 2 *only* because A made home and frame coextensive.
+
+## 4. So is `framedByPerspective` worth keeping?
+
+My revised opinion: **yes as a semantic/domain property, but only if you decide it carries meaning that `skos:inScheme` does not; and then do not hand-maintain a second home fact.**
+
+The case *for* keeping it:
+- It states an ontological claim the SKOS plumbing does not: “this is a perspectival concept.” That matters to consumers who see the concept without running the generation rule.
+- It is the term the council instrument already uses, and it aligns with the project’s core commitment (harm categories are perspective-relative).
+- It is already parked in [[ho-def.ttl]] as pending P9, which is the right status.
+
+The case *against* storing it as a separate authored assertion:
+- Under A, every concept has exactly one home, so `framedByPerspective` can never disagree with home without being an error. That is exactly the `skos:inScheme` drift shape.
+- It also currently has a spec defect in [[Council of Experts Setup.md]] (described both as a 1–4 word literal and as an object property / inverse pair). That needs resolving before definition.
+
+The clean resolution is the same pattern the vault already settled for `skos:inScheme`: **one stored source, one generated/rendered convenience form**. Either
+- make `skos:inScheme`/home the source and treat `framedByPerspective` as a derived convenience triple (or just a query), or
+- make `framedByPerspective` the source object property and generate `skos:inScheme` from it — but that would revisit the 2026-11-28 decision that made `usesHarmCategory`/scheme membership the stored record.
+
+Given the existing decisions, I’d keep `framedByPerspective` as a **derived or explicitly-defined-as-coextensive-with-home** property, not a second hand-authored fact. And I would keep `generatedBy`/provenance separate, because creation is a different fact than framing.
+<!-- copilot-message {"tools":["grep (search): 00_Admin_and_Decisions/Admin/Sessions/2026-12-07 Hub and Spoke Vocabulary Layer Session.md","grep (search)"]} -->
+[Timestamp: 2026/12/10 09:32:21]
