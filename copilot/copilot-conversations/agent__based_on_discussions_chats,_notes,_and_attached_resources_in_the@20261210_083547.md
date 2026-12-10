@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "HarmCategory–Perspective ontology properties"
-usage: '{"usedTokens":92373,"contextWindow":200000,"updatedAt":1796926391807}'
+usage: '{"usedTokens":121956,"contextWindow":200000,"updatedAt":1796927154604}'
 ---
 
 **user**: based on discussions chats, notes, and attached resources in the vault, what ontology properties could be expected to describe how a HarmCategory might relate to a Perspective.  For example, a HarmCategory might classifies a harm, responds to it, or both. The properties , for example might include remedialPosture, framedByPerspective, usageNote, usageExample and explanation. What might be others?
@@ -356,3 +356,108 @@ The legal council's own conditions (Llewellyn, Darrow, Cardozo in [[council-of-e
 Want me to log this alongside the framing decision, as one 2026-12-10 pair? They're coupled — one settles the direction of the lens→category edge, the other removes the response reading that would otherwise need a second edge.
 
 [Timestamp: 2026/12/10 11:12:30]
+
+**user**: i like the direction of this thinking around remedy
+i think it is worth proposing and recording an open decision (and a necessary later inquiry)
+I propose that Remedy needs pretty much exactly the same treatment as Harm
+
+1. They will be a classifiable collection of concepts like RemedyCategories
+2. They will be framed by a Perspective  like  framesRemedyCategory
+3. They will have an inverse relationship framedByPerspective with a perspective type
+4. they may be applied agentically as part of a subclass of Assessments - a RemedialAssessment
+[Timestamp: 2026/12/10 11:21:39]
+
+**ai**: This is the right generalisation, and it's stronger than the harm case in one respect: "made whole" is even more obviously perspectival than "harm" is. But the parallel only holds if you name **three** layers, not one — and if you fix the inverse-property collision in clause 3.
+
+## The layer-by-layer parallel
+
+| Layer | Harm (settled or drafted) | Remedy (proposed) |
+|---|---|---|
+| **Vocabulary** | `hovoc:PerspectivalHarmCategory` in `<Perspective>HarmCatalog` | `hovoc:PerspectivalRemedyCategory` in `<Perspective>RemedyCatalog` |
+| **Framing edge** | `framesHarmCategory` / `framedByPerspective` | `framesRemedyCategory` / same inverse |
+| **Act** | `HarmAssessment` (agent, from a perspective, under a standard) | `RemedialAssessment` |
+| **Output** | `HarmDetermination` — positive category / neutral / failed | `RemedialDetermination` — remedy category / no remedy warranted / failed |
+| **Case-level fact** | bearer, judged state, effect, horizon | `RemedialObligation` — duty-bearer, deadline, `closureStatus` |
+| **Rule-level fact** | — | `AssessmentProcedure` — `identifiesObligatoryRemedy` / `identifiesOptionalRemedy` |
+
+That fourth row is the clause you didn't state but which the harm side already has: `HarmDetermination` records a three-way outcome (positive assignment / neutral-non-harmful / failed-inconclusive, 2026-12-02). The remedy parallel needs the same, otherwise "no remedy is warranted" and "we could not decide" collapse into an empty result. And it keeps the 2026-11-28 split intact: **rules on the procedure, cases on the determination/obligation, closure per obligation.**
+
+## Clause 3 needs fixing: don't overload `framedByPerspective`
+
+Your clause 3 says the remedy categories "will have an inverse relationship `framedByPerspective`." Reusing that name with a different domain breaks the singular-range and one-relation-per-name rules the S42 review just reaffirmed.
+
+The clean fix is a **super-property**, which also makes your clause 2 and 3 one decision instead of two:
+
+```
+ho:framesConcept            (PerspectiveType → skos:Concept)      generic
+ho:framesHarmCategory       ⊑ framesConcept
+ho:framesRemedyCategory     ⊑ framesConcept
+ho:framedByPerspective      (skos:Concept → PerspectiveType)      inverse of framesConcept
+```
+
+`framedByPerspective` then stays correct for both, and only the two directional sub-properties are ever stored. That is exactly the shape you asked for, without a polymorphic property.
+
+## Clause 1 collides with a settled name
+
+`RemedyType` is settled (2026-11-28): an enumeration of named SKOS individuals, used by `AssessmentProcedure` and `RemedialObligation`. So `RemedyCategory` cannot be minted casually. Two honest options:
+
+- **Migrate:** `RemedyType` individuals become `PerspectivalRemedyCategory` concepts; procedure property names unchanged, ranges re-pointed. Cleanest long-term, highest churn.
+- **Stratify:** `RemedyType` stays the administrative enumeration (damages, injunction, restitution, sanction); `PerspectivalRemedyCategory` is the perspective's own remedy vocabulary; the two are joined by `skos:closeMatch`. Lower churn, some duplication.
+
+I'd record this as the first blocking decision, because clause 1 is unanswerable until it's taken.
+
+## The necessary later inquiry: remedies cause harm
+
+This is the one I'd write in as an open issue, because it is the real payoff of treating remedy perspectivally. A `RemedialObligation` is an **act**, so it can appear as a `Factor` in a later `HarmAssessment` — and an over-broad remedy produces exactly the harms the ontology already catalogues:
+
+- Sextus's condition: the more indirect the alleged harm, the higher the evidentiary standard and **the more reversible the remedy** ([[council-of-experts first comprehensive run]], Round 3).
+- Darrow's condition: proportionality checks against "wrongful or excessive punishment."
+- Zhuangzi's cage: restricting behavior to prevent harm inflicts iatrogenic/autonomy harm.
+
+That gives a testable claim rather than a slogan: *every remedy category should be able to name the harm categories its own application foreseeably produces.* If it cannot, the remedy vocabulary is incomplete.
+
+## Applying the five-slot questionnaire to remedy
+
+The same [[The Common Core Is a Questionnaire - Five Slots Every Harm Category Fills]] test should run on remedies, and the slots map cleanly: **bearer** (who must perform, who benefits), **judged state** (what counts as made whole), **mechanism** (how the remedy repairs), **standard + perspective** (whose warrant), **horizon** (`closureStatus`, limitation period, reversibility). "Remedy" was already listed there as a candidate sixth harm slot — this proposal reverses that: remedy is its own questionnaire, not a sixth answer.
+
+I'll record this as a proposal note plus five open ledger rows.Recorded. Nothing is marked settled, and nothing was written into `ho-def.ttl`, the draft model, or the Decisions Log — the log only takes settled rows.
+
+## What I wrote
+
+**New note:** [[Design Note - Remedy as Perspectival Classification (proposal)]]
+- The claim (remedy is judged, not intrinsic) with the three-layer parallel table
+- The super-property fix for clause 3 (`framesConcept` ⊐ `framesHarmCategory` / `framesRemedyCategory`, `framedByPerspective` as the generic inverse)
+- Option M vs Option S for the `RemedyType` collision
+- The remedy→harm recursion as the necessary later inquiry
+- The five-slot questionnaire applied to remedy
+- Eight open questions, including the `RemedialAssessment` / `RemedyDetermination` naming clash with CQ17
+
+**Ledger rows** in [[v0.03.01 — Feature Roadmap and Change Ledger]]:
+
+| ID | Item | Type | Status |
+|---|---|---|---|
+| S43 | Remedy layer parallels the harm layer; `PerspectivalRemedyCategory` in per-perspective catalogs | Proposal | Draft |
+| S44 | One generic framing pair, two directional sub-properties | Decision | Open |
+| S45 | `RemedialAssessment` + `RemedialDetermination` with the three-way outcome | Proposal | Draft |
+| S46 | `RemedyType` vs `PerspectivalRemedyCategory`: migrate or stratify | Decision | Open |
+| S47 | Remedy-harm recursion: a remedy can be assessed as a harm | Open Issue | Open |
+
+Dependencies are wired: S46 blocks S43, S43 blocks S45, S45 blocks S47.
+
+**Index:** added the note under *Design notes and decisions* in [[_Harm Ontology v0.03.01 Bookmark Index]].
+
+## The one thing to decide first
+
+S46. Clause 1 is unanswerable while `RemedyType` is both a settled enumeration and the candidate remedy concept class. My lean is **Option S (stratify)** in the short term — it leaves the 2026-11-28 remedy mechanics untouched and costs one `closeMatch` surface — with Option M deferred to whenever the remedy vocabulary gets its first real council run, because that run will tell you whether the administrative types survive as distinct concepts or dissolve into perspective-specific ones.
+
+Two things I deliberately left out, since you didn't ask for them: the 2026-12-10 harm-framing and P9 rows are still only drafted in chat, not logged; and the remedy note's open question 7 (can a `RemedialDetermination` itself be re-assessed, or only its `RemedialObligation`) is the one that decides whether the recursion is one hop or unbounded.
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md","grep (search): 01_Harm_Ontology_Engine","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md"]} -->
+[Timestamp: 2026/12/10 11:21:39]
+
+**user**: i want to clarify one more thing semantically and then table this discussion for later
+RemedialObligation is not an Act or an Action in my opinion.  it may be an obligation (a requirement or constraint) on an Actor (individual or collective) who may or may not act in accordance with this obligation.  example: It may be a requirement only from a Moral Perspective
+[Timestamp: 2026/12/10 11:29:05]
+
+**ai**: Right — and that catches an error I introduced. I wrote "`RemedialObligation` is an act" in S47 and in the note; that's wrong, and your counter-example shows why. Let me correct the record rather than argue it.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Remedy as Perspectival Classification (proposal).md","edit (edit)"]} -->
+[Timestamp: 2026/12/10 11:29:05]

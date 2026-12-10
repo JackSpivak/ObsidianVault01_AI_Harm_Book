@@ -24,6 +24,8 @@ Status key: **Settled** = logged in the decisions log · **Proposed** = drafted,
   - Open items with status, blockers and source. Inherited from v3.1; new v0.03.01 items should be added here.
 - [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization|Design note: generative council instrument (persona, deliberation, modularization)]] · Proposed
   - P1–P9 (persona fidelity, anti-centroid, stochastic turns, uptake, stage separation, generativity, hierarchy, namespace and export, metadata fidelity draft) and decisions D1–D18. P1 is implemented (D17); its budgets now gate stage 01.
+- [[Design Note - Remedy as Perspectival Classification (proposal)|Design note: remedy as perspectival classification]] · Draft proposal
+  - Remedy gets the harm treatment: `PerspectivalRemedyCategory` in per-perspective catalogs, a framing edge to `PerspectiveType`, `RemedialAssessment` → `RemedialDetermination`, and the remedy-harm recursion. Opens ledger items S43–S47; `RemedyType` collision (S46) blocks the rest.
 - [[2026-12-09 Persona Fidelity and Roster Completeness Session|Session: persona fidelity and roster completeness]] · Settled (D17, D18; implementation record)
 
 ## 3. Core model: neutral backbone (Layer 1)
