@@ -2,12 +2,13 @@
 epoch: 1797004511657
 mode: agent
 backendId: opencode
-sessionId: "ses_d9a471162ffeHwmHvBjeXiYRkg"
+sessionId: ses_d9a471162ffeHwmHvBjeXiYRkg
 model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
 tags:
   - copilot-conversation
-topic: "Harm ontology compendium context"
+topic: Harm ontology compendium context
 usage: '{"usedTokens":57598,"contextWindow":1000000,"updatedAt":1797007346355}'
+lastAccessedAt: 1797012075663
 ---
 
 **user**: dont do anything i am loadng context

@@ -2,12 +2,13 @@
 epoch: 1796968096207
 mode: agent
 backendId: opencode
-sessionId: "ses_d9c5b8382ffehFcs4vq4sYyuRm"
+sessionId: ses_d9c5b8382ffehFcs4vq4sYyuRm
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-topic: "V4's three dropped Setup features"
+topic: V4's three dropped Setup features
 usage: '{"usedTokens":37892,"contextWindow":200000,"updatedAt":1796968158227}'
+lastAccessedAt: 1797012090190
 ---
 
 **user**: please explain this in more detail

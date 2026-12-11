@@ -4,11 +4,11 @@ status: developing
 tags: [handoff, ontology/pipeline, pipeline/deliberation, pipeline/ledger]
 aliases: [Deliberation Stage Handoff, 02b Deliberation Handoff, Dialogue Rounds Handoff]
 created: 2026-12-09 7:05 PM
-updated: 2026-12-10 1:45 AM
-workstream: Harm Ontology / v0.03.01 / pipeline deliberation (P2 turn-taking - P6)
+updated: 2026-12-11
+workstream: Harm Ontology / v0.03.01 / pipeline deliberation (P2 turn-taking - P6) and hierarchy gap
 parent_handoff: "[[Handoff - Harm Ontology]]"
 parallel_handoff: "[[Handoff - Catalog Partitioning and Run Outputs]]"
-latest_session: "[[2026-12-10 Deliberation Stage Implementation and P12-P13 Session]]"
+latest_session: "[[2026-12-10 Enumeration and Dialog Rules Review Session]]"
 ---
 
 # Handoff â€” Deliberation Stage
@@ -24,6 +24,8 @@ latest_session: "[[2026-12-10 Deliberation Stage Implementation and P12-P13 Sess
 - **Run evidence (2026-12-10):** `copilot/runs/harm_pipeline_runs/ancient-council__2026-12-10T0940Z__sa3f1.ledger.json` (D17-passing regenerated roster, 11 members, seed `a3f1`, deep) advanced 01->02->02b->03->04 (`active_stage=05-exporter`). 02b: 6 turns, 2 rounds, 6 candidate_deltas, 2 dissents, `trajectory_hash=fba0569c3e540b93223e8297ca443dba5d102d316d3989d934f9e4d5ab2ea156`. 03: 21 concepts, all 6 deltas adopted (P14 satisfied), both dissents preserved with reasons. 04: 21/21 `metadata_complete`. Stage 05 not run.
 - **Not yet done:** test 9(a) (same roster/question, two seeds, compare `trajectory_hash` / move distribution / deltas / tree shape) - needs a post-02/pre-02b fork with a different `run_seed`. Stage 05 export not run (P10/P11 open; def-base/partition amendments pending).
 - **Blocking:** none of the deliberation decisions are open. Remaining work is 9(a) evidence and downstream export decisions (P10/P11, def-base alignment).
+- **Review 2026-12-10 (evening), nothing changed or decided:** [[Design Note - Enumeration and Dialog Rules - Sequence, Rationale, Effects and Side Effects (review)]] evaluates why the 12-10 run produced 21 concepts and **zero `broader` edges**. Finding: the deliberation and synthesis vocabularies have **no upward move** (consequences, delta types, moves, critique types and the saturation metric all add or split leaves), and V4 dropped three things the Setup had (upper-domain output, the locus-of-injury test, the merger's upper-class mechanism). See the session note [[2026-12-10 Enumeration and Dialog Rules Review Session]].
+- **Test 9(a) is half done:** the fork `copilot/runs/harm_pipeline_runs/ancient-council__2026-12-10T0959Z__s7c2e.ledger.json` (seed `7c2e`) has run 02b (hash `88c31312…`, speakers R-01/02/03/08/09, 3 new_leaf + 2 split + 1 absorb) and differs from `a3f1` at move and delta level. **It has not run stage 03**, so tree shape is untested. R-05 and R-11 spoke in neither seed.
 
 ## Where we are
 
@@ -93,7 +95,11 @@ Two thresholds are **invented here, not inherited**, and must be labelled as suc
 
 Steps 1-4 implemented 2026-12-10 (see [[2026-12-10 Deliberation Stage Implementation and P12-P13 Session]]). Remaining:
 
-1. **Run test 9(a):** fork `copilot/runs/harm_pipeline_runs/ancient-council__2026-12-10T0940Z__sa3f1.ledger.json` at post-02/pre-02b state to a second run with a different `run_seed` (same roster/question), run 02b on both, compare `trajectory_hash`, move distribution, delta counts and tree shape. If the two runs do not differ at move level, the mechanics failed and the log will say where. Do not run on a D17-failing roster.
+0. **The author's four calls (from the 12-10 review; nothing decided).** (a) Does the catalog admit **"suggested"** classes (consistent with, not entailed by, the traditions) and under what flag, with attested and entailed as the other admissible rungs? (b) Is abstraction a **defect** (Anti-Reductionist rule) or a **second duty** beside concreteness? (c) Which stage owns hierarchy: 02b, a restored merger, or 03 (P7 options)? (d) Should **participation**, not only turn count, be part of the quorum? These precede any module edit; none is logged.
+1. **Finish test 9(a):** the fork `ancient-council__2026-12-10T0959Z__s7c2e.ledger.json` has run 02b (differs from `a3f1` at move and delta level). Run **stage 03 on it** and compare tree shape with `a3f1` (21 concepts, 0 `broader`). Do not run on a D17-failing roster.
+2. **Cheap diagnostics, no rule change** (design note section 8): T1 tag the 23 inventory items and 21 concepts genus-like or species-like and note any class term in `source_text`; T2 group concepts by victim scope (14 of 23 inventory items across all 11 traditions already carry civic/political/institutional/social); T6 dry-run `scripts/export-ttl.ps1` on a **copy** of a 12-10 ledger into a temp dir to confirm the predicted coverage-gate failure.
+3. **Before writing any hierarchy rule:** P7's containment test must name its **axis of classification** (mechanism, locus or remedy). As written (shared mechanism family, unit of analysis and posture) it could reject a locus genus such as harm to the polity. Also decide whether the locus-of-injury test returns to the distinction gate.
+4. **Exporter housekeeping (belongs with stage 05 work):** `export-ttl.ps1` known-key lists predate the 02b fields; `node_type` for `ho:nodeType editorialUpperClass` is declared in `ho-def.ttl` but absent from the ledger schema, property spec and exporter; the shape check is warn-only.
 2. **Stage 05 (prototype/conforming export):** decide P10/P11 (`run_id`/artifacts), settle `ho:` def base alignment (`https://w3id.org/ho/def#` vs `/hovoc/def#`), then amend `scripts/export-ttl.ps1` for P12/P13 + run-note contract and run export. Do not mint final category IRIs outside the confirmed P12/P13 form.
 3. **Verify/restore adopt-A 2026-12-07 row** in [[Decisions_Log]] (blocking note carried from catalog handoff).
 
@@ -125,5 +131,6 @@ Steps 1-4 implemented 2026-12-10 (see [[2026-12-10 Deliberation Stage Implementa
 
 ## Previous sessions
 
+- [[2026-12-10 Enumeration and Dialog Rules Review Session]] - review only; wrote the enumeration/dialog rules design note; found no upward move in the rule vocabulary and three capabilities dropped from the Setup; no changes or decisions.
 - [[2026-12-10 Deliberation Stage Implementation and P12-P13 Session]] - implemented 02b/schema/module updates; regenerated D17 roster; ran 01-04 on ancient-council__2026-12-10T0940Z__sa3f1; confirmed P12/P13; 9(a)/05 pending.
 - (Opened 2026-12-09 from the design note after a review found P3-P6 unowned by either handoff.)
