@@ -309,7 +309,8 @@ $knownDissent = @('dissent_id', 'turn_ids', 'concept_ids', 'member_ids', 'opposi
     'target_claim_or_recommendation', 'non_negotiable_principle', 'failure_mode',
     'conditions_under_which_it_holds', 'summary', 'disposition', 'disposition_reason')
 $knownPass = @('pass_number', 'new_concepts_added', 'marginal_yield_pct', 'saturation_reached', 'saturation_gate', 'notes')
-$knownTurn = @('turn_id', 'round', 'speaker_member_id', 'move', 'target_turn_id', 'target_speaker_member_id',
+$knownTurn = @('turn_id', 'round', 'turn_kind', 'prompted_by_turn_id', 'engages_claim_turn_id', 'substantive',
+    'speaker_member_id', 'move', 'target_turn_id', 'target_speaker_member_id',
     'target_claim', 'steelman', 'latched_premise', 'anti_centroid_entry', 'response', 'consequence',
     'seeded_choice', 'override_reason')
 $knownDelta = @('delta_id', 'turn_id', 'round', 'speaker_member_id', 'delta_type', 'target_concept_ids',

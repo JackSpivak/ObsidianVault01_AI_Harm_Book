@@ -38,14 +38,28 @@ The `b` in `02b` marks insertion order, not subordination. The stage is a peer g
 4. For `single-round` or `deep`, proceed.
 
 ### Phase 1 — Round setup (per round)
-1. Select the opening speaker by seeded choice derived from `(run_seed, round, roster_index)`. Log the choice on the opening turn (`seeded_choice` fields / derivation context) rather than only the seed.
-2. The opening turn has no `target_turn_id`. It states a claim grounded in `raw_inventory`/`concepts` context and ends in a consequence.
-3. For every subsequent turn, select the next speaker by rule (P15), not invitation:
-   - not the previous speaker;
-   - prefer the `ho:clashesWith` target of the previous speaker (from `roster[].rival_ids`), or the holder of an unresolved objection named by `turn_id`;
-   - break ties by seeded choice derived from `(run_seed, round, roster_index)`.
-   - if the rival has already spoken in this round, take the unresolved-objection arm rather than allowing a repeat speaker.
-4. The model may override a seeded/rule-selected choice only on the record, with `override_reason`. The override does not erase the rule-derived choice; both are logged.
+
+**Initial round (round 1): every seated member speaks once.** This is the Decision 4 rule and it is non-negotiable.
+1. Order the seated members by seeded choice derived from `(run_seed, round, roster_index)`. Every member appears exactly once.
+2. Each member's first turn is `turn_kind` = `opening` for the first speaker and `spontaneous` for the rest.
+3. A `spontaneous` turn has no live target: it is a claim the speaker makes without a spoken turn to answer. It is bound by the P2 anti-centroid rule (`anti_centroid_entry`).
+4. Log the seeded order on each turn (`seeded_choice`), so the initial round can be reproduced.
+
+**A rival is a live target only once that rival has spoken.** An unspoken member's rival is not yet a target and cannot be attacked.
+
+**Later turns (response).** For each turn after an earlier turn exists, select the next speaker by rule, not invitation:
+- A member with a live target attacks it. Live targets are, in order: (a) the `ho:clashesWith` rival of the previous speaker who has already spoken (from `roster[].rival_ids`); (b) the holder of an unresolved objection named by `turn_id`.
+- A member with no live target speaks `spontaneous`, under the P2 rule.
+- Not the previous speaker. Ties broken by seeded choice from `(run_seed, round, roster_index)`.
+- If the rival has already spoken in this round, take the unresolved-objection arm rather than repeating a speaker.
+
+**Re-offer (Decision 4 amendment).** A claim that no member engaged in its own round is offered in the next round: `turn_kind` = `reoffer`, to a seeded responder drawn from every member except the claim's author, using `(run_seed, round, roster_index)`. A claim is offered in at most two rounds after its own. If still unengaged after the second, it is not offered again. The record shows it went unengaged.
+
+**Follow-up (Decision 4 amendment 3).** A substantive engagement may prompt a later response from another member. That response is `turn_kind` = `follow_up`, carries `prompted_by_turn_id` naming the engagement that prompted it, and may introduce a new HarmCategory. A follow-up is a new claim-chain and is not counted against the two-round re-offer bound.
+
+**Substantive engagement.** A turn counts as engagement only if it names a specific premise, scope, mechanism or step of the claim it responds to. The response may confirm, qualify, acknowledge, challenge, expand, extend or reframe. A bare "agreed" does not count. The list of response kinds is open.
+
+The model may override a seeded or rule-selected choice only on the record, with `override_reason`. The override does not erase the rule-derived choice; both are logged.
 
 ### Phase 2 — Turn production (one turn at a time)
 Produce each turn as a record. For every non-opening turn, read the prior turn record (and the open objections it carries), then write the next turn record.
@@ -53,6 +67,11 @@ Produce each turn as a record. For every non-opening turn, read the prior turn r
 Each turn record contains:
 - `turn_id` (deterministic within run, e.g. `T-R1-01`)
 - `round` (integer, 1-based)
+- `turn_kind` (one of `opening` | `spontaneous` | `response` | `reoffer` | `follow_up`; see Phase 1)
+- `prompted_by_turn_id` (required for `follow_up`: the engagement that prompted it; null otherwise)
+- `engages_claim_turn_id` (for `response`, `reoffer` and `follow_up`: the turn whose claim is engaged; null for `opening` and `spontaneous`)
+- `substantive` (boolean: true only if the turn names a specific premise, scope, mechanism or step of the engaged claim)
+- `seeded_choice` (the derivation `(run_seed, round, roster_index)` and the result, for the speaker chosen)
 - `speaker_member_id` (roster member id; never a tradition string)
 - `move` (one value from the move menu)
 - `target_turn_id` (null for the opening turn; required otherwise)
@@ -92,7 +111,10 @@ Each turn record contains:
 | G-D2 no-repeat | No turn reuses the immediately preceding move | One rhetorical habit, one pass |
 | G-D3 latching | `latched_premise` is not a paraphrase of `target_claim` | Thesis-on-thesis debate |
 | G-D4 anti-centroid | `anti_centroid_entry` names the banned opening *and* the entry used (different entry, not phrasing) | First-thought centroid |
-| G-D5 quorum | ≥2 consecutive valid rounds for a deep pass; ≥3 valid turns each; `single-round` is explicitly limited | Ceremonial cross-examination |
+| G-D5 quorum | ≥2 consecutive valid rounds for a deep pass; ≥3 valid turns each; `single-round` is explicitly limited; **every seated member has spoken at least once in round 1** (Decision 4); only `substantive` turns count toward the ≥3 floor | Ceremonial cross-examination |
+| G-D9 initial round | Round 1 contains exactly one turn per seated member, no member twice, no member absent | Voice concentrated in the rival graph |
+| G-D10 re-offer bound | No claim is offered (`reoffer`) more than twice after its own round; a `follow_up` is not counted against this bound but must carry `prompted_by_turn_id` | Endless re-offering, or manufactured engagement |
+| G-D11 substantive | Every turn counted as engagement has `substantive: true` and names a specific premise, scope, mechanism or step of the claim it engages. A bare acknowledgement fails | Quota-driven hits (the failure the author named) |
 | G-D6 consumption (P14) | Every delta has a disposition in 03 (`adopted` / `rejected` with reason / `merged_into`) | 02b is theatre |
 | G-D7 dissent | ≥2 dissents, or an explicit none-with-rationale | Cheap convergence |
 | G-D8 replay | `trajectory_hash` present; same seed reproduces move types / structural choices, not text | Unreproducible divergence |
