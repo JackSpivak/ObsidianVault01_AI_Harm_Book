@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":93903,"contextWindow":200000,"updatedAt":1797015932998}'
+usage: '{"usedTokens":118096,"contextWindow":200000,"updatedAt":1797019101102}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -220,5 +220,48 @@ i think you said you found in Git the exact time that the 15 property change was
 [Timestamp: 2026/12/11 12:10:20]
 
 **ai**: 
-<!-- copilot-message {"tools":["git --version 2\u003e&1 | sed -n '1,2p' (execute)","git --version (execute)","git log --oneline -n 30 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" (execute)","git log --oneline -n 30 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json\" (execute)","git log --oneline -n 40 --all --grep=\"15\" (execute)","git show --name-only --format=\"\" 36a33e4 2\u003e&1 | sed -n '1,60p' (execute)","git show --name-only --format=\"\" 36a33e4 (execute)","git show --format=\"\" --patch -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 36a33e4 2\u003e&1 | Select-Object -First 200 (execute)","git show --format=\"\" -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 36a33e4 2\u003e&1 | Select-Object -First 10 (execute)","git show 36a33e4 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 2\u003e&1 | Select-Object -First 120 (execute)","git show e97e9e0 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 2\u003e&1 | Select-Object -First 80 (execute)","git show 7ac7f99 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json\" 2\u003e&1 | Select-Object -First 120 (execute)","git show --name-only --format=\"\" 36a33e4^ 2\u003e&1 | Select-Object -First 5 (execute)","git log --oneline -n 10 -S \"skos:explanation\" 2\u003e&1 | Select-Object -First 15 (execute)","git log --oneline -n 10 -S \"dcterms:bibliographicCitation\" 2\u003e&1 | Select-Object -First 15 (execute)","git show --unified=0 d38a363 2\u003e&1 | Select-Object -First 200 (execute)","git log --oneline --all -n 20 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas\" (execute)","shell (execute)"]} -->
+
+## Archaeology result (what I found in git/files)
+- **“15-property-spec.json” was introduced as a new file** in:
+  - non-v4: commit `7ac7f99` (2026-12-08) added `copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json` with 15 props (namespace `hovoc:`).
+  - v4: commit `36a33e4` (2026-12-08) added `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json` with the same 15 (then `e97e9e0` later changed prefixes to `ho:`). No earlier commits in repo show that file or a prior version of that exact spec; these are the “installation” points of that 15-item spec.
+- **No evidence in those commits (or repo search) of adding back `skos:explanation` / `dcterms:bibliographicCitation` / `skos:editorialNote` / `skos:usageNote`** into the 15-spec; they do not appear in current 15-specs or in ho-def.ttl as the dropped/generic SKOS terms in that role (ho-def.ttl uses custom `ho:*Note` subproperties instead in places).
+- **A clear “original/settled” written set exists in** `01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md` (section “Standard SKOS Descriptive Properties per Concept (`skos:Concept`)”), stating (paraphrased from that file):
+  - Every concept carries: `skos:prefLabel`, `skos:altLabel`, `skos:definition`, `skos:scopeNote`, `skos:note`, `skos:usageNote`, `skos:example` / `skos:usageExample`, `skos:historyNote`, `dcterms:bibliographicCitation`, `skos:editorialNote`.
+  - Settled (author, 2026-11-28): `skos:usageNote`, `skos:usageExample`, `skos:editorialNote` included on every concept (may be empty until authored). Also notes “dcterms:source / prov:wasDerivedFrom: Citations and source provenance…” in that neighborhood and shows many examples using `dcterms:bibliographicCitation`.
+  - This is the closest in-repo “original” statement I found for concept (HarmCategory/PerspectivalHarmCategory concept records) descriptive properties.
+
+## How this maps to what you reported
+- You said: “skos:explanation, dcterms:bibliographicCitation were dropped/collapsed possibly along with skos:editorialNote and skos:usageNote”. The Draft Model shows **`dcterms:bibliographicCitation`, `skos:editorialNote`, `skos:usageNote`, `skos:usageExample`, and also `skos:note`, `skos:historyNote`** in that settled list (and mentions `dcterms:source/prov:wasDerivedFrom`). The 15-property-spec.json that was later installed replaced/simplified much of this into: `skos:scopeNote`, `skos:example` (singular naming in spec), added structural props (`broader/narrower/related`) and custom `ho:tradition/archetype/ontologyHistoryNote/traditionHistoryNote` plus `dcterms:source/created/contributor` — which is consistent with “dropped or collapsed” relative to the Draft Model’s settled SKOS/DC note/citation set.
+- I did **not** find `skos:explanation` written in the Draft Model’s listed set above; if it appeared elsewhere in your earlier design, it may be in notes not in this repo snapshot — but the pattern you described matches what the Draft Model shows was set then diverged by the 15-spec.
+
+## What this means for “find all original properties”
+The most concrete “original” list in-repo is the Draft Model section quoted above (plus the structural/contextual notes it gives). If you want, next step in discussion is: I can extract that Draft Model list into a proposed “canonical concept property set (pre-15 error)” and you tell me what to add/remove/rename (including whether `skos:explanation` was meant and whether `dcterms:source` vs `dcterms:bibliographicCitation` vs `prov:wasDerivedFrom` are the intended citation fields). I still will not change files until you explicitly say go.
+<!-- copilot-message {"tools":["git --version 2\u003e&1 | sed -n '1,2p' (execute)","git --version (execute)","git log --oneline -n 30 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" (execute)","git log --oneline -n 30 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json\" (execute)","git log --oneline -n 40 --all --grep=\"15\" (execute)","git show --name-only --format=\"\" 36a33e4 2\u003e&1 | sed -n '1,60p' (execute)","git show --name-only --format=\"\" 36a33e4 (execute)","git show --format=\"\" --patch -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 36a33e4 2\u003e&1 | Select-Object -First 200 (execute)","git show --format=\"\" -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 36a33e4 2\u003e&1 | Select-Object -First 10 (execute)","git show 36a33e4 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 2\u003e&1 | Select-Object -First 120 (execute)","git show e97e9e0 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json\" 2\u003e&1 | Select-Object -First 80 (execute)","git show 7ac7f99 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json\" 2\u003e&1 | Select-Object -First 120 (execute)","git show --name-only --format=\"\" 36a33e4^ 2\u003e&1 | Select-Object -First 5 (execute)","git log --oneline -n 10 -S \"skos:explanation\" 2\u003e&1 | Select-Object -First 15 (execute)","git log --oneline -n 10 -S \"dcterms:bibliographicCitation\" 2\u003e&1 | Select-Object -First 15 (execute)","git show --unified=0 d38a363 2\u003e&1 | Select-Object -First 200 (execute)","git log --oneline --all -n 20 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas\" (execute)","git log --oneline --all -n 20 -- \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas\" (execute)","git ls-tree --full-tree -r --name-only HEAD | Select-String \"property\" | Select-Object -First 30 (execute)","Get-Content \"copilot/copilot-conversations/harm upper property families.md\" -TotalCount 120 (execute)","[8 more tool calls]"]} -->
 [Timestamp: 2026/12/11 12:10:20]
+
+**user**: ok. looks like you are making progress.  you did find several of importance on the Draft Model .   i think you did not find skos:explanation because i am probably wrong.  it might be hov:explanation or hovoc:explanation.  i think this field may not have been skos: standard
+[Timestamp: 2026/12/11 12:57:41]
+
+**ai**: 
+
+## Draft Model (2026-11-28) “settled” concept properties (from the model doc)
+From `01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md` (“Standard SKOS Descriptive Properties per Concept…”):
+- `skos:prefLabel`, `skos:altLabel`, `skos:definition`, `skos:scopeNote`, `skos:note`
+- `skos:usageNote` (settled included on every concept; may be empty)
+- `skos:example` / `skos:usageExample` (settled `usageExample` included on every concept; may be empty)
+- `skos:historyNote`
+- `dcterms:bibliographicCitation` (examples show multiple values)
+- `skos:editorialNote` (settled included on every concept; may be empty)
+- Also noted nearby: `dcterms:source` / `prov:wasDerivedFrom` for citations/source provenance
+
+This is the clearest in-repo “settled then” list I found. The 15-property-spec.json introduced later (Dec 8) is a different, count-named list that dropped/renamed/collapsed several of these and added structural + custom `ho:*` fields.
+
+## Questions to resolve (discussion, no action)
+1. **What counts as “original properties of HarmCategory/concepts”?** Do you mean (a) the Draft Model Nov 28 SKOS/DC set above, plus (b) the `ho:*` concept-facing fields now declared/used in `ho-def.ttl` and exporter (e.g. `ho:authorFigure`, `ho:harmMechanism`, `ho:domainOfImpact`, `ho:debateOrigin`, `ho:neighborNote`/`ho:saturationNote`, `ho:status`, `ho:nodeType`, `ho:topConceptJustification`, `ho:tradition`, `ho:archetype`, `ho:ontologyHistoryNote`, `ho:traditionHistoryNote`), or some other combination?
+2. **Notes/history/citations mapping (where collapses likely happened):** Draft Model had generic `skos:note`, `skos:historyNote`, `skos:editorialNote`, plus `dcterms:bibliographicCitation` and mention of `dcterms:source/prov:wasDerivedFrom`. Current pipeline uses custom `ho:ontologyHistoryNote`/`ho:traditionHistoryNote` (subprops of `skos:historyNote`) and `ho:neighborNote`/`ho:saturationNote` (related to editorial/saturation). Do you want to (re)introduce the generic SKOS note terms alongside/custom instead of, and how should citations be represented (`dcterms:bibliographicCitation` vs `dcterms:source` vs both)?
+3. **`skos:explanation` / `hov*` “explanation”:** you said it might be `hov:explanation`/`hovoc:explanation` (not SKOS standard). If it was in an earlier design, do you want it restored as a custom property (and under which namespace), or was it dropped intentionally?
+4. **“No 15”:** if we rebuild the set, do you want the spec/field names to be count-agnostic (e.g. `concept-metadata-spec.json`, `metadata` object) so this can’t happen again?
+
+If you can answer (1)–(4) even partially (or point to any other doc/note that lists the intended full set), I can draft a concrete, reviewable property inventory (by source: Draft Model + ho-def.ttl + current exporter needs) for you to approve before any changes.
+[Timestamp: 2026/12/11 12:57:41]
