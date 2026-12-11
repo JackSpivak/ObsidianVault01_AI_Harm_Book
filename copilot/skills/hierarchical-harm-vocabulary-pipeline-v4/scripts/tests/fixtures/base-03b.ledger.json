@@ -1,0 +1,17 @@
+{
+  "_fixture": "Minimal base ledger for 03b gate tests. Not a real run. Six concepts, one hint-bearing inventory item pair. Built by new-03b-fixtures.ps1; edit the generator, not this file, to change cases.",
+  "run_id": "fixture-03b-base",
+  "raw_inventory": [
+    { "inventory_id": "INV-F-01", "prefLabel": "Harm to body", "tradition": "Fixture A", "archetype": "Fixture", "author_figure": "Fixture", "source_text": "fixture", "harm_mechanism": "fixture" },
+    { "inventory_id": "INV-F-02", "prefLabel": "Harm to psyche", "tradition": "Fixture B", "archetype": "Fixture", "author_figure": "Fixture", "source_text": "fixture", "harm_mechanism": "fixture" }
+  ],
+  "concepts": [
+    { "id": "AC-01", "prefLabel": "Concept one", "broader_ids": [], "top_concept_justification": "" },
+    { "id": "AC-02", "prefLabel": "Concept two", "broader_ids": [], "top_concept_justification": "" },
+    { "id": "AC-03", "prefLabel": "Concept three", "broader_ids": [], "top_concept_justification": "" },
+    { "id": "AC-04", "prefLabel": "Concept four", "broader_ids": [], "top_concept_justification": "" },
+    { "id": "AC-05", "prefLabel": "Concept five", "broader_ids": [], "top_concept_justification": "" },
+    { "id": "AC-06", "prefLabel": "Concept six", "broader_ids": [], "top_concept_justification": "" }
+  ],
+  "hint_rejections": []
+}
