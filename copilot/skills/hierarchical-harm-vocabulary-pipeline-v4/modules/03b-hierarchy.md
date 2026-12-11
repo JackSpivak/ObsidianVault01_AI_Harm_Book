@@ -57,15 +57,17 @@ For each rejected hint, write a rejection record to the ledger. Shape: `{ hint_i
 
 **G-H1 — Order.** Every leaf the stage would place exists in `ledger.concepts` and the 03 stage is recorded as completed. Fail if any concept is missing or 03 is incomplete.
 
-**G-H2 — Hint accounting (mechanical).** For every `hint_id` in `raw_inventory[].candidate_parent_hints`: it appears in at least one concept's `origin_hint_ids`, **or** it appears in a rejection record with a non-empty reason. Fail on any hint in neither state. Also fail on an `origin_hint_ids` entry that names a `hint_id` not present in the raw inventory (a dangling trace).
+**Entry point (the only call).** Run `scripts/run-03b-gates.ps1 <run_id>.ledger.json`. It runs G-H2, G-H3 and G-H6 and prints a per-gate table. Advance only on exit 0. Do not call the individual check scripts from the orchestrator; they are the implementations the runner calls. A passing run is not full 03b clearance: G-H1, G-H4 and G-H5 remain manual.
 
-**G-H3 — Placement.** Every concept is either placed (non-empty, resolving `broader_ids`) or top-level with a non-empty `top_concept_justification`. Fail on any concept with neither.
+**G-H2 — Hint accounting (mechanical, implemented).** Checked by `scripts/check-hint-accounting.ps1`, invoked through the runner. The script checks that every `hint_id` in `raw_inventory[].candidate_parent_hints` appears in a concept's `origin_hint_ids` or in `hint_rejections` with a non-empty reason; that no `origin_hint_ids` entry dangles; and that no `hint_id` is registered twice. It exits 1 and names each problem on failure, and 2 if the ledger cannot be read. The script judges accounting only, not the quality of a hint. Hand-checking G-H2 is not a substitute for running it.
+
+**G-H3 — Placement (mechanical, implemented with G-H6).** Every concept is either placed (non-empty, resolving `broader_ids`) or top-level with a non-empty `top_concept_justification`. Fail on any concept with neither. Run `scripts/check-hierarchy.ps1 <run_id>.ledger.json` and do not advance unless it exits 0. The script checks placement and resolution only; the quality of a justification is for G-H4 and review.
 
 **G-H4 — Suggested-node guards (Decision 1B).** Every concept with `node_type` = `editorialUpperClass` has a non-empty `top_concept_justification` and a stated falsifier, and no `ho:authorFigure` or `ho:verbOfInjury` is required of it. Fail on a suggested node missing any of these. A suggested node without the `editorialUpperClass` flag is a failure, not an attested node.
 
 **G-H5 — Citation of attested parents.** Every parent not flagged `editorialUpperClass` cites a `source_member_id` present in `ledger.roster` and a text that names the grouping. Fail on an attested parent with no citation.
 
-**G-H6 — Acyclic and resolving.** `broader_ids` resolves to existing concept ids, and the parent relation has no cycle. Fail on either.
+**G-H6 — Acyclic and resolving (mechanical, implemented with G-H3).** `broader_ids` resolves to existing concept ids, and the parent relation has no cycle; a self-loop counts as a cycle. Checked by the same `scripts/check-hierarchy.ps1` run as G-H3.
 
 ## Ledger output
 Write to `ledger.concepts`: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `node_type`, `top_concept_justification`, and any new suggested parent concepts. Write `ledger.hint_rejections[]` with the rejection records. Record `03b-hierarchy` in `ledger.completed_stages`; set `ledger.active_stage` to `"04-metadata-populator"` only when G-H1 to G-H6 all pass.
