@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":118096,"contextWindow":200000,"updatedAt":1797019101102}'
+usage: '{"usedTokens":121171,"contextWindow":200000,"updatedAt":1797019601232}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -265,3 +265,71 @@ This is the clearest in-repo “settled then” list I found. The 15-property-sp
 
 If you can answer (1)–(4) even partially (or point to any other doc/note that lists the intended full set), I can draft a concrete, reviewable property inventory (by source: Draft Model + ho-def.ttl + current exporter needs) for you to approve before any changes.
 [Timestamp: 2026/12/11 12:57:41]
+
+**user**: i believe that what is needed is all of the current properties used by the pipeline for process and state recording plus the various skos:  dcterms: and custom properties currently in the ho-def.ttl aand exporter ...   PLUS ... any additional properties that were dropped in the process you discovered and documented above
+
+the various properties (as far as i know serve to preserve state between modules, enable processes within modules, and capture rich descriptive text as values describing individual HarmCategories.
+[Timestamp: 2026/12/11 13:04:09]
+
+**ai**: 
+
+## Candidate “full” HarmCategory/concept property inventory (for discussion)
+This merges: (A) current pipeline/ledger+exporter concept fields in use, (B) concept-facing properties declared in `ho-def.ttl` (current), (C) properties named in Draft Model (2026-11-28 settled) that appear dropped/collapsed relative to later 15-spec. I’m not proposing changes — just listing so you can confirm what to keep/restore/reconcile.
+
+### (A) Current in pipeline/ledger + exporter (concepts)
+**Identity/labels (SKOS/core):** `skos:prefLabel`, `skos:altLabel` (from 15-spec / exporter)  
+**Core text (SKOS):** `skos:definition`, `skos:scopeNote`, `skos:example` (15-spec says `example`; exporter uses this key)  
+**Hierarchy/associations (SKOS/ledger arrays):** `skos:broader`, `skos:narrower`, `skos:related`, `skos:closeMatch` (ledger: `broader_ids`, `narrower_ids`, `related_ids`, `close_match_ids`; exporter maps them)  
+**Dublin Core / provenance (current):** `dcterms:source` (array in 15-spec/exporter), `dcterms:created`, `dcterms:contributor` (15-spec)  
+**Custom `ho:` (from 15-spec / exporter mappings):** `ho:tradition`, `ho:archetype` (also may appear as flat ledger fields filled if not in metadata block), `ho:ontologyHistoryNote`, `ho:traditionHistoryNote`  
+**Custom `ho:` / ledger flat fields mapped by exporter (concept):** `ho:authorFigure` (from `author_figure`), `ho:verbOfInjury` (declared in ho-def.ttl; appears in raw inventory/exporter context in practice?), `ho:harmMechanism` (`harm_mechanism`), `ho:domainOfImpact` (`domain_of_impact`), `ho:debateOrigin` (`debate_origin`), `ho:neighborNote` (`neighbor_notes`), `ho:saturationNote` (`saturation_notes`), `ho:status` (`status`)  
+**Structural/ontology control (declared in ho-def.ttl; used/needed per design/export notes):** `ho:nodeType` (e.g. `editorialUpperClass`), `ho:topConceptJustification` (placement gate rationale) — note design notes say exporter/schema wiring not fully aligned yet in some places, but these are declared/intent.  
+**Other ledger/concept fields that drive export/state:** `id`, `prefLabel` (also in metadata), `tradition`/`archetype` (also in metadata), `source_text` (raw→concept context), `harm_mechanism`, `domain_of_impact`, `debate_origin`, `neighbor_notes`, `saturation_notes`, `broader_ids/narrower_ids/related_ids/close_match_ids`, `status`, plus the `metadata_15` block container in current schema (the “15” container name is the problem you called out).
+
+### (B) Concept-facing properties declared in `ho-def.ttl` (current)
+From what I read: `ho:tradition`, `ho:archetype`, `ho:authorFigure`, `ho:verbOfInjury`, `ho:harmMechanism`, `ho:domainOfImpact`, `ho:debateOrigin`, `ho:neighborNote` (subPropertyOf `skos:editorialNote` in text), `ho:saturationNote` (subPropertyOf `skos:editorialNote`), `ho:status`, `ho:nodeType`, `ho:topConceptJustification`, `ho:ontologyHistoryNote` (subPropertyOf `skos:historyNote`), `ho:traditionHistoryNote` (subPropertyOf `skos:historyNote`). (Plus others like `ho:producedConcept` live on CouncilMember side; list above focuses on concept/HarmCategory-facing.)
+
+### (C) From Draft Model (2026-11-28, settled) that appear dropped/collapsed vs later 15-spec
+- `skos:note` (“General notes on the concept”)  
+- `skos:usageNote` (“Specific guidance on when and how to apply the concept in an assessment”) — settled included on every concept  
+- `skos:example` and/or `skos:usageExample` (Draft Model wrote “skos:example / skos:usageExample”; settled said `usageExample` included on every concept)  
+- `skos:historyNote` (generic) — now partially represented by `ho:ontologyHistoryNote`/`ho:traditionHistoryNote` (custom splits)  
+- `dcterms:bibliographicCitation` (used in examples; carried from v1 in that model) — current spec/export emphasize `dcterms:source` (and also mention `dcterms:source/prov:wasDerivedFrom` in Draft Model text)  
+- `skos:editorialNote` (“Editorial caveats, tensions, or open verification notes”) — settled included; now partially represented by `ho:neighborNote`/`ho:saturationNote` (custom splits)  
+- Possible custom/non-SKOS “explanation” you mentioned (`hov:`/`hovoc:` style) — not found in repo; only your recollection flagged it as possible (could be wrong). Also Draft Model did not list `skos:explanation`.
+
+## What I need from you to turn this into the “true” set (no guessing)
+1. For (C): do you want to **restore the generic SKOS terms** (`skos:note`, `skos:usageNote`, `skos:usageExample`, `skos:historyNote`, `skos:editorialNote`) **in addition to** or **instead of** the current `ho:*` split notes? (e.g. keep both, or map one to the other?)
+2. Citations: prefer `dcterms:source`, `dcterms:bibliographicCitation`, `prov:wasDerivedFrom`, or some combination? (Draft Model showed both ideas in different places.)
+3. Is there any other property you remember being dropped besides those in (C) (and the possible explanation you’re unsure about)? If not sure, that’s fine — but better to state uncertainty.
+4. Confirm scope: “properties that belong on HarmCategory/concepts” includes both the descriptive SKOS/DC/ho fields **and** the structural ones (`broader/narrower/related/closeMatch`) and process/state fields like `status`, `nodeType`, `topConceptJustification` that are stored/exported for those concept records? (Your earlier message said “properties that belong on HarmCategory…” which usually means descriptive/properties-on-the-resource; I want to be precise.)
+
+Once you answer (1)–(4) (even roughly), I can produce a single, count-agnostic “proposed canonical concept property inventory” table (name, namespace, kind: descriptive/structural/state, source: Draft Model/current ho-def/current exporter, notes) for your sign-off — still no file changes until you say go.
+[Timestamp: 2026/12/11 13:04:09]
+
+**user**: #1.  what are split notes
+[Timestamp: 2026/12/11 13:06:25]
+
+**ai**: “Split notes” means the design moved from a few generic SKOS note fields to several **more specific** note fields (custom `ho:*`), splitting one general category into named purposes.
+
+Examples from what’s in the repo:
+- **History split (from generic `skos:historyNote`)**: instead of one `skos:historyNote`, the model uses `ho:ontologyHistoryNote` (subPropertyOf `skos:historyNote`) for internal ontology/taxonomy/ledger lineage and `ho:traditionHistoryNote` (subPropertyOf `skos:historyNote`) for external doctrinal/tradition lineage. That’s a split of “history” into two scoped histories.
+- **Editorial/saturation-adjacent split**: `ho:saturationNote` is declared as subPropertyOf `skos:editorialNote` (why a branch stopped expanding / which stop-condition). `ho:neighborNote` is a distinct note about how a concept differs from its nearest confusing neighbor (also editorial-like in purpose). So rather than a single generic `skos:editorialNote` carrying mixed caveats, the pipeline uses these targeted note fields (and Draft Model had listed `skos:editorialNote` as a general one to include). 
+
+So “split notes” = replacing or supplementing broad SKOS note types with multiple specific note properties tied to pipeline/process meaning (and sometimes making them subproperties of the SKOS terms).
+[Timestamp: 2026/12/11 13:06:25]
+
+**user**: keep :
+History split (from generic skos:historyNote): instead of one skos:historyNote, the model uses ho:ontologyHistoryNote (subPropertyOf skos:historyNote) for internal ontology/taxonomy/ledger lineage and ho:traditionHistoryNote (subPropertyOf skos:historyNote) for external doctrinal/tradition lineage. That’s a split of “history” into two scoped histories.
+
+keep:
+Editorial/saturation-adjacent split: ho:saturationNote is declared as subPropertyOf skos:editorialNote (why a branch stopped expanding / which stop-condition). ho:neighborNote is a distinct note about how a concept differs from its nearest confusing neighbor (also editorial-like in purpose). So rather than a single generic skos:editorialNote carrying mixed caveats, the pipeline uses these targeted note fields (and Draft Model had listed skos:editorialNote as a general one to include).
+
+
+i am saying keep these because i am pretty sure that these are used by the modules.
+
+rather than asking me individually what to keep.  please present all the properties above in a table form and have a column showing whether it is used or not in the most current version.  also have a column for your recommendation to keep or not.  For example several of the fields that i have said i want restored might not yet have anything populating them.  do not recommend to delete them.  recommend instead to populate them - the explanation field and the skos:bibliographicCitation field are important examples of this
+[Timestamp: 2026/12/11 13:11:51]
+
+**ai**: 
+[Timestamp: 2026/12/11 13:11:51]
