@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":132557,"contextWindow":200000,"updatedAt":1797022132693}'
+usage: '{"usedTokens":136510,"contextWindow":200000,"updatedAt":1797022591876}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -449,5 +449,74 @@ what do we need to do in order to
 
 ## 3) Put rules/text budgets in the right places (authoritative locations)
 **Authoritative spec (machine-readable):** the new concept property spec file should contain for each property: `property`, `namespace/prefix`, `type`, `cardinality`, `rule`, and **numeric text budgets** where applicable (e.g. `max_words`, `max_words_per_item`, or min/max ranges). Examples to set explicitly (from Draft Model + your intent):
-- `skos:note` (if restored): set a clear budget (your recollection
+- `skos:note` (if restored): set a clear budget (your recollection implied ~150–250 words for “explanation-like” rich narrative — confirm and encode, e.g. `min_words`/`max_words` or a stated range in `rule` + numeric fields if you extend the schema).
+- `skos:usageNote`, `skos:editorialNote`: budgets if you want them (can be short or open; state explicitly).
+- Keep existing budgets already in current 15-spec (prefLabel/definition/scopeNote/example/tradition/archetype/history notes) and migrate them into the new spec.
+- For split `ho:*` notes you kept (`ontologyHistoryNote`, `traditionHistoryNote`, `neighborNote`, `saturationNote`): carry forward their current numeric rules/budgets into the new spec (and ho-def definitions stay consistent).
+
+**Ontology definitions (semantic):** update `ho-def.ttl` (and any SHACL/profiles) to declare/describe restored properties (e.g. `skos:note` usage notes in comments/definitions as appropriate, plus any custom props) and ensure subproperty relationships remain clear (`ontologyHistoryNote`/`traditionHistoryNote` under `skos:historyNote`, etc.). Add `skos:scopeNote`/definitions text that matches the spec rules.
+
+**Pipeline mechanics (where enforced):**
+- `modules/04-metadata-populator.md`: point to the new spec, list “properties defined in spec” (not “15”), describe batching/validation against spec (cardinality + budgets), and state how to handle restored fields (including allowing empty only where Draft Model said “may be empty until authored”, e.g. usageNote/usageExample/editorialNote if restored that way).
+- `modules/05-exporter.md` + `scripts/export-ttl.ps1`: update known key lists, mapping tables (ledger fields → predicates), coverage gate to read/validate against the new spec (or the new spec’s property list), handle new predicates (including generic SKOS notes and `dcterms:bibliographicCitation`/`prov:wasDerivedFrom` if added), and preserve deterministic ordering rules (extend predicate order rules as needed).
+- `modules/02/02b/03` (as relevant): if any stage must produce/populate or validate these fields (e.g. debate origin, saturation notes already flow; restored notes may be authored later), document where they are written and what gates apply. For hierarchical classifier work you discussed, ensure `ho:nodeType`/`ho:topConceptJustification` budgets/rules are in spec and enforced.
+
+**Ledger/schema:**
+- `ledger-schema.json`: replace `metadata_15` with the new metadata object name; add/adjust fields for restored properties (either inside metadata object per your design, or as explicit top-level concept fields if you keep the current hybrid style—be consistent). Define types/cardinality expectations matching the spec.
+- Sample ledgers: update examples to show the new structure and a couple of restored fields populated (or intentionally empty) to guide authors/agents.
+
+## 4) Wire and validate (so “mechanics are in place”)
+- Update exporter coverage/shape checks so unmapped populated fields fail clearly (and so restored fields are mapped or explicitly excluded by policy).
+- Add/adjust validation notes in modules: “word budget checked against <new spec>”, “may be empty until authored” list explicit.
+- Run a dry validation pass on an existing ledger copy after changes (counts, missing required fields, budget violations) before treating export as authoritative.
+
+## 5) Small but important decisions to lock (to avoid rework)
+- Exact name for the rich narrative field: `skos:note` (recommended if it matches your memory) vs a custom `explanation` (only if you find evidence). Lock this first.
+- Whether generics (`skos:note`, `skos:usageNote`, `skos:historyNote`, `skos:editorialNote`) coexist with splits (`ho:*Note` splits) or replace them (you approved keeping splits; decide coexistence rules).
+- Citation trio: final choice among `dcterms:source`, `dcterms:bibliographicCitation`, `prov:wasDerivedFrom` (and mapping rules).
+
+If you want, next message I can turn this into a concrete checklist with file-by-file edit targets (exact paths) once you confirm (a) `skos:note` vs `explanation`, and (b) coexistence choices for generics vs splits.
 [Timestamp: 2026/12/11 13:52:08]
+
+**user**: good.  lets do this in a fresh chat write session note and handoff
+[Timestamp: 2026/12/11 13:55:24]
+
+**ai**: 
+
+## Session note (draft) — save as e.g. `00_Admin_and_Decisions/Admin/Sessions/2026-12-11 HarmCategory property set recovery and 15-removal discussion.md`
+- **Date:** 2026-12-11
+- **Topic:** Repair direction for HarmCategory/concept property set; removal of misleading “15 properties” framing; recovery of dropped/shifted properties (from Draft Model + current pipeline needs).
+- **Context:** User wants hierarchical classification repair work continued in a fresh chat after agreeing on approach. This chat focused on: (a) “15 properties” incorrect assertion risk, (b) finding original/intended property set, (c) what to keep/restore and where rules/budgets live.
+- **Key findings (repo/Git archaeology):**
+  - `15-property-spec.json` introduced as new files in commits `7ac7f99` (non-v4, 2026-12-08) and `36a33e4` (v4, 2026-12-08); v4 later namespace tweak `e97e9e0` (ho). No earlier in-repo versions of that named spec found.
+  - Draft Model `01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md` (settled 2026-11-28) lists concept SKOS/DC set including: `skos:prefLabel, altLabel, definition, scopeNote, note, usageNote, example/usageExample, historyNote, dcterms:bibliographicCitation, editorialNote` (plus notes about `dcterms:source/prov:wasDerivedFrom`). This diverged from the later 15-item spec.
+  - Current v4 pipeline still centers “15”: `15-property-spec.json`, `metadata_15` in ledger/schema/sample, modules/scripts/exporter text. ho-def.ttl declares additional concept-facing `ho:*` props (tradition/archetype, authorFigure, verbOfInjury, harmMechanism, domainOfImpact, debateOrigin, neighborNote/saturationNote as editorial-related splits, status, nodeType, topConceptJustification, ontologyHistoryNote/traditionHistoryNote as history splits). Exporter maps extra flat ledger fields.
+  - User recalled possible custom `explanation` (~150–250 words) populated in v1; searched repo found no `explanation`/prefixed variants in ttl/md. User then clarified: **rich narrative likely lived in `skos:note`** in practice (not a separate `explanation` field) — treat `skos:note` as the primary candidate for that narrative unless v1 evidence shows otherwise.
+- **Decisions/agreements (this chat):**
+  - Do **not** want “15” as a fixed/authoritative count framing; remove/replace naming and prose (`15-property-spec.json` → count-agnostic spec name, `metadata_15` → `metadata`/`concept_metadata`, rewrite “all 15…” text).
+  - **Keep** the approved split-note patterns: `ho:ontologyHistoryNote` + `ho:traditionHistoryNote` (history split); `ho:neighborNote` + `ho:saturationNote` (editorial/saturation-adjacent splits). Keep them in active use.
+  - **Keep/restore intent**: include all current pipeline-used concept fields + all concept-facing props in current `ho-def.ttl`/exporter mappings + **restore dropped Draft Model items** where appropriate (e.g. `skos:note`, `skos:usageNote`, `skos:usageExample` clarification, `skos:historyNote`/`skos:editorialNote` generic considerations, `dcterms:bibliographicCitation`, and consider `prov:wasDerivedFrom`) **except** do not invent an unconfirmed custom `explanation` if `skos:note` is the real home. Do **not** recommend deleting anything from the recommended keep/restore set; recommend **populate/wire** instead.
+  - Text budgets/rules currently live mainly in `schemas/15-property-spec.json` and enforced by modules 04/05 (and persona budgets in module 01). For restored fields, budgets/rules must be placed in a **count-agnostic concept property spec** (and mirrored in ho-def/exporter validation as appropriate); `skos:note` rich narrative budget should be set explicitly (user recollected ~150–250 words in that context — to be confirmed/encoded).
+- **Open questions (for fresh chat):**
+  1. Confirm rich narrative field: `skos:note` (recommended) vs any evidence of custom `explanation` (prefix/namespace) from v1 artifacts outside this repo snapshot.
+  2. Coexistence: restore generic SKOS notes (`skos:note`, `skos:usageNote`, `skos:historyNote`, `skos:editorialNote`, `skos:usageExample`) alongside the kept `ho:*` splits, or replace/map? Define rules.
+  3. Citations: final choice/relationship among `dcterms:source`, `dcterms:bibliographicCitation`, `prov:wasDerivedFrom`.
+  4. Exact numeric budgets for restored fields (esp. `skos:note` min/max words), cardinalities, and “may be empty until authored” list.
+  5. Naming of new spec file and `metadata` object key; full file-by-file edit plan for v4 (and whether to mirror to non-v4).
+- **Proposed next steps (checklist):** finalize canonical inventory → create count-agnostic concept property spec → update ledger-schema/sample + rename `metadata_15` → update ho-def.ttl for restored props → update modules 02–05 text/rules → update exporter script + mapping/validation → dry-validate on a sample ledger → then proceed with hierarchical classification repairs using this corrected property foundation.
+
+## Handoff (paste into fresh chat)
+**Title:** Restore/fix HarmCategory concept property set (drop “15”), recover Draft Model fields, wire budgets/rules
+
+**Read first (in order):** this session note (above), `01_Harm_Ontology_Engine/v0.03.01/Harm Ontology v0.03.01 Draft Model.md` (section “Standard SKOS Descriptive Properties per Concept”), `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json`, `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/ledger-schema.json`, `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/modules/04-metadata-populator.md`, `modules/05-exporter.md`, `scripts/export-ttl.ps1`, `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl`.
+
+**Goal:** Replace the incorrect “15 properties” framing with a count-agnostic, complete concept property model for HarmCategory records: keep all current v4 used fields + all concept-facing `ho:*` in ho-def/exporter intent + restore dropped Draft Model fields as appropriate; keep approved split notes (`ho:ontologyHistoryNote`, `ho:traditionHistoryNote`, `ho:neighborNote`, `ho:saturationNote`). Treat rich narrative as `skos:note` unless evidence shows a custom `explanation` (search showed none in repo). Do not delete recommended items—wire/populate.
+
+**Decisions already made:** no “15” naming; keep the four split note props; restore intent from Draft Model (especially `skos:note`, `skos:usageNote`, `skos:usageExample`, `skos:historyNote`/`skos:editorialNote` coexistence to be decided, `dcterms:bibliographicCitation` to be reconciled with `dcterms:source`/`prov:wasDerivedFrom`); budgets/rules must live in the new count-agnostic spec and be enforced by modules/exporter/validated in ledger.
+
+**Open decisions for this chat:** (1) `skos:note` vs confirmed custom `explanation` (default to `skos:note`), (2) generics coexist with splits or map, (3) citation fields final set + mapping, (4) numeric budgets (set `skos:note` range explicitly, e.g. ~150–250 words if confirmed), (5) new spec filename + `metadata` field name + full file edit list (v4 first; mirror non-v4?).
+
+**Constraints:** edit vault files via proper tools (show diffs) not shell rewrites for note content except mechanical bulk moves; keep changes scoped; do not resurrect cross-run catalog merge behavior discussed earlier except in-run hierarchical classification context.
+
+**First task in fresh chat:** confirm the 5 open decisions, then produce a concrete file-by-file change plan (paths + what changes) and the new canonical property inventory table (with budgets/cardinalities), then implement stepwise with validation.
+[Timestamp: 2026/12/11 13:55:24]
