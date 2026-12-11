@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":85480,"contextWindow":200000,"updatedAt":1797015007449}'
+usage: '{"usedTokens":93903,"contextWindow":200000,"updatedAt":1797015932998}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -191,5 +191,34 @@ The properties we are talking about are the properties that belong on HarmCatego
 [Timestamp: 2026/12/11 11:54:31]
 
 **ai**: 
-<!-- copilot-message {"tools":["read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json","Get-ChildItem -Path \".\" -Recurse -Filter \"ho-def.ttl\" -ErrorAction SilentlyContinue | Select-Object -First 15 FullName (execute)","Get-ChildItem -Path \".\" -Recurse -Filter \"*harm*category*properties*\" -ErrorAction SilentlyContinue | Select-Object -First 20 FullName (execute)"]} -->
+
+## What I can infer from current repo (to ground the discussion)
+From `ho-def.ttl` (v0.03.01 schema), these `ho:` properties are declared and clearly relevant to concept/HarmCategory records (names as in TTL): `ho:tradition`, `ho:archetype`, `ho:authorFigure`, `ho:verbOfInjury`, `ho:harmMechanism`, `ho:domainOfImpact`, `ho:debateOrigin`, `ho:neighborNote` (subproperty of `skos:editorialNote` in effect? shown as AnnotationProperty), `ho:saturationNote` (subPropertyOf `skos:editorialNote`), `ho:status`, `ho:nodeType`, `ho:topConceptJustification`, `ho:ontologyHistoryNote` (subPropertyOf `skos:historyNote`), `ho:traditionHistoryNote` (subPropertyOf `skos:historyNote`). (There may be others; this is what I pulled from the relevant sections.)
+
+From current pipeline artifacts:
+- **“15-property-spec.json” (v4, count-named but treated as a block)** lists 15: `skos:prefLabel, skos:altLabel, skos:definition, skos:scopeNote, skos:example, skos:broader, skos:narrower, skos:related, dcterms:source, dcterms:created, dcterms:contributor, ho:tradition, ho:archetype, ho:ontologyHistoryNote, ho:traditionHistoryNote`. (Non-v4 had same list with `hovoc:` prefix.)
+- **Exporter (module 05) also maps additional flat ledger fields to concept triples** (outside that “metadata_15 authoritative” subset in practice): `author_figure→ho:authorFigure`, `harm_mechanism→ho:harmMechanism`, `domain_of_impact→ho:domainOfImpact`, `debate_origin→ho:debateOrigin`, `neighbor_notes→ho:neighborNote`, `saturation_notes→ho:saturationNote`, `status→ho:status`, plus structural arrays `broader_ids/narrower_ids/related_ids/close_match_ids→skos:broader/narrower/related/closeMatch`. (Some of these overlap conceptually with the 15 block, e.g. `tradition/archetype` can come from flat fields or from metadata_15.)
+
+So in practice the “concept properties” surface is larger/messier than “15”. The earlier mistake was treating a named 15-item block as if it were the complete, fixed set of HarmCategory properties and letting that drive drops/collapses (you mentioned `skos:explanation`, `dcterms:bibliographicCitation` as examples of things lost/collapsed). I do **not** see those two in the current 15-spec or in ho-def.ttl I scanned; I also don’t see them in exporter mappings. But I don’t have a recorded “original full list” in-repo from your prior analysis.
+
+## What I need from you (to move forward without guessing)
+1. **Do you have (or can you recall) the original/full intended property set for HarmCategory/concepts?** For example: a note, an old spec file, a chat message you can paste, or even a bullet list. If you tell me “the full set is A,B,C…” I can align everything to it.
+2. **Confirm the examples you gave:** you said `skos:explanation`, `dcterms:bibliographicCitation` were dropped/collapsed by the “15” error—do you want those restored now if they were in the original set? Any others you remember (e.g. `skos:note`, `dcterms:identifier`, custom fields)?
+3. **Naming/contract preference (discussed, not done):** do you want to keep any “15” naming, or go **count-agnostic** everywhere (rename spec file, rename `metadata_15` field, rewrite docs/modules to say “concept metadata properties defined in <spec>”)? This directly prevents the same class of error.
+
+If you want, I can also draft a **candidate full set** by combining: (a) everything in current `15-property-spec.json`, (b) all ho:* concept-facing props I listed from ho-def.ttl, (c) structural SKOS relations + key dcterms already used, and present it as a proposed list for you to edit/approve. Tell me which path you prefer (paste the original list, or review my candidate).
+<!-- copilot-message {"tools":["read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline/schemas/15-property-spec.json","Get-ChildItem -Path \".\" -Recurse -Filter \"ho-def.ttl\" -ErrorAction SilentlyContinue | Select-Object -First 15 FullName (execute)","Get-ChildItem -Path \".\" -Recurse -Filter \"*harm*category*properties*\" -ErrorAction SilentlyContinue | Select-Object -First 20 FullName (execute)","Select-String -Path \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\\ho-def.ttl\" -Pattern 'HarmCategory|harm category|skos:Concept' -CaseSensitive:$false -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 80 (execute)","Get-Content \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\\ho-def.ttl\" -TotalCount 300 | Select-Object -Index (73..220) (execute)","Select-String -Path \"01_Harm_Ontology_Engine\\v0.03.01\\05_Schema_and_Technical\\ho-def.ttl\" -Pattern '^ho:authorFigure|^ho:verbOfInjury|^ho:harmMechanism|^ho:domainOfImpact|^ho:debateOrigin|^ho:neighborNote|^ho:saturationNote|^ho:status|^ho:nodeType|^ho:topConceptJustification' -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 30 (execute)","Select-String -Path \"01_Harm_Ontology_Engine\\v0.03.01\\**\\*.md\" -Pattern 'properties of (a |the )?HarmCategory|HarmCategory properties|concept property list|full property set' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 30 Path, LineNumber, Line (execute)"]} -->
 [Timestamp: 2026/12/11 11:54:31]
+
+**user**: i Confirm the examples i gave: skos:explanation, dcterms:bibliographicCitation were dropped/collapsed possibly along with skos:editorialNote and skos:usageNote
+
+i cannot give you full list and i don't want to do a redesign based on what you think is needed..  i don't want to confirm something that is possibly missing something i don't remember from before
+
+please dig deeper into your analysis/archeology.  you found this perfectly yesterday or a couple days ago.
+
+i think you said you found in Git the exact time that the 15 property change was installed and then simply looked back just before that time and found the change that dropped several original properties
+[Timestamp: 2026/12/11 12:10:20]
+
+**ai**: 
+<!-- copilot-message {"tools":["git --version 2\u003e&1 | sed -n '1,2p' (execute)"]} -->
+[Timestamp: 2026/12/11 12:10:20]
