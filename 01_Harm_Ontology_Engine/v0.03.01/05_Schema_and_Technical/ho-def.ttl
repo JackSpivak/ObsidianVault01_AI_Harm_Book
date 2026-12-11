@@ -21,11 +21,17 @@
 #
 # Namespace IRI is provisional (D16): https://w3id.org/ho/def is not registered
 # and does not dereference. If it changes, change it here and in
-# schemas/15-property-spec.json; no other file hard-codes the namespace.
+# copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/concept-property-spec.json;
+# no other file hard-codes the namespace.
 #
-# NOT defined here, pending P9: ho:explanation, ho:usageNote, ho:usageExample,
-# ho:framedByPerspective, ho:perspectivallyFramesHarmConcept,
-# ho:remedialPosture. Omitted rather than guessed.
+# NOT defined here, pending P9: ho:explanation, ho:framedByPerspective,
+# ho:perspectivallyFramesHarmConcept, ho:remedialPosture. Omitted rather than
+# guessed.
+#
+# ho:usageNote and ho:usageExample were in that pending list. They are minted
+# here instead of under skos: because SKOS Reference defines neither term, and
+# the Draft Model's working names (skos:usageNote, skos:usageExample) would put
+# an undefined predicate in the skos: namespace (D14).
 
 @prefix ho:      <https://w3id.org/ho/def#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
@@ -38,8 +44,8 @@
 <https://w3id.org/ho/def> a owl:Ontology ;
     dcterms:title "Harm Ontology — model and schema layer"@en ;
     dcterms:description "Defines the classes and properties of the harm ontology model layer (ho:): the harm category record, the council member record, the dissent record, and the iteration record. Companion to the vocabulary layer (hov:, hovoc:) and the profiles layer (hosh:)."@en ;
-    owl:versionInfo "0.1" ;
-    owl:versionIRI <https://w3id.org/ho/def/0.1> ;
+    owl:versionInfo "0.2" ;
+    owl:versionIRI <https://w3id.org/ho/def/0.2> ;
     dcterms:created "2026-12-09"^^xsd:date ;
     dcterms:source "01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl" ;
     dcterms:source "01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md" ;
@@ -110,9 +116,24 @@ ho:debateOrigin a owl:AnnotationProperty ;
     skos:definition "The council exchange that produced the category: member, round, move. Records that a category was argued for rather than listed."@en .
 
 ho:neighborNote a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:editorialNote ;
     rdfs:label "neighbor note"@en ;
     rdfs:isDefinedBy <https://w3id.org/ho/def> ;
     skos:definition "How this category differs from the category it is most likely to be confused with, and why the boundary was drawn where it was."@en .
+
+ho:usageNote a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:note ;
+    rdfs:label "usage note"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "Guidance on when and how to apply the category in an assessment: the test an assessor runs, the evidence that settles it, and the mistake to avoid."@en ;
+    skos:scopeNote "Draft Model name: skos:usageNote. SKOS Reference does not define that term, so it is minted here (D14)."@en .
+
+ho:usageExample a owl:AnnotationProperty ;
+    rdfs:subPropertyOf skos:note ;
+    rdfs:label "usage example"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ho/def> ;
+    skos:definition "A worked application of the category: a case stated and then classified with this category, showing the reasoning that connects them."@en ;
+    skos:scopeNote "Draft Model name: skos:usageExample, minted here for the same reason as ho:usageNote. Distinct from skos:example, which instances the phenomenon rather than applying the label."@en .
 
 ho:saturationNote a owl:AnnotationProperty ;
     rdfs:subPropertyOf skos:editorialNote ;

@@ -250,8 +250,7 @@
           "prefLabel",
           "tradition",
           "archetype",
-          "status",
-          "metadata_15"
+          "status"
         ],
         "properties": {
           "id": { "type": "string" },
@@ -281,6 +280,15 @@
             "type": "array",
             "items": { "type": "string" }
           },
+          "node_type": {
+            "type": "string",
+            "enum": ["editorialUpperClass"],
+            "description": "Structural role when the node is not an ordinary text-anchored concept. editorialUpperClass marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set (P7). Assigned by stage 03."
+          },
+          "top_concept_justification": {
+            "type": "string",
+            "description": "Written reason for holding a concept at top level: which candidate parents were tested and why each failed containment. Required by the placement gate when no parent is adopted. Assigned by stage 03."
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -289,7 +297,17 @@
               "metadata_complete"
             ]
           },
-          "metadata_15": { "type": "object" }
+          "properties": {
+            "type": "object",
+            "description": "Canonical concept property block, keyed by prefixed property name (skos:, dcterms:, prov:, ho:). The authoritative property list, cardinalities and word budgets live in schemas/concept-property-spec.json; this schema does not enumerate them, so adding a property never requires editing the ledger schema. Structural links and lifecycle state are flat fields (broader_ids, narrower_ids, related_ids, close_match_ids, status, node_type, top_concept_justification), not entries here.",
+            "additionalProperties": true
+          },
+          "metadata_15": {
+            "type": "object",
+            "deprecated": true,
+            "description": "Pre-2026-12-11 name for the property block. Read as legacy by the exporter, which logs a migration repair; stage 04 writes concept.properties. The '15' was an approximate count, never a contract.",
+            "additionalProperties": true
+          }
         }
       }
     },

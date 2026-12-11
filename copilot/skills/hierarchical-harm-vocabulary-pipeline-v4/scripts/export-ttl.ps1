@@ -26,7 +26,8 @@
     ho-def.ttl. Defaults to the vault copy.
 
 .PARAMETER SpecPath
-    15-property-spec.json. Defaults to the skill copy.
+    concept-property-spec.json. Defaults to the skill copy. The single source for
+    property names, ledger field mapping, render form, cardinality and budgets.
 
 .PARAMETER Force
     Overwrite existing <run_id>.ttl / .roster.md. The report is always overwritten.
@@ -48,7 +49,7 @@ param(
 
     # D16 (parked): the ho: schema namespace is provisional and unregistered.
     # Single source for the IRI; a later rename is this one value plus ho-def.ttl
-    # and schemas/15-property-spec.json, then a regeneration.
+    # and schemas/concept-property-spec.json, then a regeneration.
     [string]$SchemaBaseIri = "https://w3id.org/ho/def",
 
     [switch]$Force
@@ -81,7 +82,7 @@ if (-not $SchemaPath) {
     $SchemaPath = Join-Path $vaultRoot "01_Harm_Ontology_Engine\v0.03.01\05_Schema_and_Technical\ho-def.ttl"
 }
 if (-not $SpecPath) {
-    $SpecPath = Join-Path $skillRoot "schemas\15-property-spec.json"
+    $SpecPath = Join-Path $skillRoot "schemas\concept-property-spec.json"
 }
 if (-not $OutDir) {
     $OutDir = Split-Path -Parent (Resolve-Path $LedgerPath).Path
@@ -189,7 +190,26 @@ if ($versionMatch.Success) { $schemaVersion = $versionMatch.Groups[1].Value }
 $schemaRef = "$SchemaBaseIri (ho-def.ttl, owl:versionInfo " + $schemaVersion + ")"
 
 $specProps = @{}
-foreach ($p in @($spec.properties)) { $specProps[$p.property] = $p }
+$specByLedgerField = @{}
+$specByArray = @($spec.properties)
+foreach ($p in $specByArray) {
+    $specProps[$p.property] = $p
+    $ledgerField = [string](Get-Prop $p 'ledger_field')
+    $inBlock = Get-Prop $p 'in_metadata_block'
+    if ($ledgerField -and ($null -eq $inBlock -or $inBlock -ne $false)) {
+        $specByLedgerField[$ledgerField] = $p
+    }
+}
+# Pre-2026-12-11 keys that were never SKOS terms are renamed on read, in addition
+# to the older hovoc: -> ho: migration in Resolve-MetadataKey.
+$legacyKeyAliases = @{}
+if (($spec.PSObject.Properties.Name -contains "legacy_key_aliases") -and $spec.legacy_key_aliases) {
+    foreach ($a in $spec.legacy_key_aliases.PSObject.Properties) { $legacyKeyAliases[[string]$a.Name] = [string]$a.Value }
+}
+$upperClassExempt = @()
+if ($spec.PSObject.Properties.Name -contains "editorial_upper_class_exemptions") {
+    $upperClassExempt = @($spec.editorial_upper_class_exemptions)
+}
 
 # Declared ho: predicates, in declaration order (this is the export order rule).
 $hoOrder = New-Object System.Collections.Generic.List[string]
@@ -202,11 +222,12 @@ foreach ($m in [regex]::Matches($schemaText, '(?m)^ho:([A-Za-z0-9_]+)\s+a\s+')) 
     }
 }
 
-$w3c = '^(skos|dcterms|rdf|rdfs|owl|xsd):'
+$w3c = '^(skos|dcterms|prov|rdf|rdfs|owl|xsd):'
 
 $rankEarly = @{
     'rdf:type' = 0; 'skos:prefLabel' = 1; 'skos:altLabel' = 2
-    'skos:definition' = 3; 'skos:scopeNote' = 4; 'skos:example' = 5
+    'skos:definition' = 3; 'skos:scopeNote' = 4; 'skos:note' = 5
+    'skos:example' = 6; 'skos:editorialNote' = 7; 'skos:historyNote' = 8
 }
 $rankLate = @{ 'skos:broader' = 70; 'skos:narrower' = 71; 'skos:related' = 72; 'skos:closeMatch' = 73 }
 
@@ -267,7 +288,7 @@ $knownInv = @('inventory_id', 'prefLabel', 'tradition', 'archetype', 'author_fig
     'verb_of_injury', 'harm_mechanism', 'domain_of_impact', 'extraction_notes')
 $knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text', 'harm_mechanism',
     'domain_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
-    'related_ids', 'close_match_ids', 'status', 'metadata_15')
+    'related_ids', 'close_match_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15')
 $knownDissent = @('dissent_id', 'concept_ids', 'member_ids', 'opposing_traditions', 'summary')
 $knownPass = @('pass_number', 'new_concepts_added', 'marginal_yield_pct', 'saturation_reached', 'saturation_gate', 'notes')
 
@@ -640,61 +661,130 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
     $m = New-PredMap
     Add-Triple $m "rdf:type" "skos:Concept"
 
+    # Canonical key is concept.properties. metadata_15 is the pre-2026-12-11 name;
+    # it is read as legacy with a repair recorded, never silently.
+    $metaSource = $null
+    $metaSourceName = ""
+    if (($c.PSObject.Properties.Name -contains "properties") -and $c.properties) {
+        $metaSource = $c.properties
+        $metaSourceName = "properties"
+    } elseif (($c.PSObject.Properties.Name -contains "metadata_15") -and $c.metadata_15) {
+        $metaSource = $c.metadata_15
+        $metaSourceName = "metadata_15"
+        Add-Repair "migrated" $id "concept.properties" "metadata_15" "legacy block name; read as concept.properties and to be rewritten on the next stage-04 pass"
+    }
+
     $meta = @{}
-    if (($c.PSObject.Properties.Name -contains "metadata_15") -and $c.metadata_15) {
-        foreach ($prop in $c.metadata_15.PSObject.Properties) {
-            $predicate = Resolve-MetadataKey $prop.Name $id
-            if (-not $specProps.ContainsKey($predicate)) {
-                $coverageErrors.Add("concepts[$id].metadata_15 key '$($prop.Name)' resolves to '$predicate', which is not in 15-property-spec.json")
+    if ($null -ne $metaSource) {
+        foreach ($prop in $metaSource.PSObject.Properties) {
+            $key = [string]$prop.Name
+            if ($legacyKeyAliases.ContainsKey($key)) {
+                $renamed = $legacyKeyAliases[$key]
+                Add-Repair "migrated" $id $key $renamed "legacy key is not a SKOS term; minted in ho: (D14)"
+                $key = $renamed
+            }
+            $predicate = Resolve-MetadataKey $key $id
+            $propSpec = $specProps[$predicate]
+            if (-not $propSpec) {
+                $coverageErrors.Add("concepts[$id].$metaSourceName key '$($prop.Name)' resolves to '$predicate', which is not in concept-property-spec.json")
                 continue
             }
-            $meta[$predicate] = $prop.Value
+            if ((Get-Prop $propSpec 'in_metadata_block') -eq $false) {
+                Add-Warning "structural_key_in_properties" "concepts[$id].$metaSourceName key '$predicate' is a structural/state property, not a properties entry; ignored" $id
+                continue
+            }
+            if ($meta.ContainsKey($predicate) -and -not (Is-Blank $meta[$predicate]) -and ([string]$meta[$predicate] -ne [string]$prop.Value)) {
+                Add-Warning "duplicate_metadata_key" "concepts[$id].$metaSourceName carries '$predicate' twice with different values; first kept" $id
+                continue
+            }
+            if (-not $meta.ContainsKey($predicate)) { $meta[$predicate] = $prop.Value }
         }
     }
 
-    # metadata_15 is authoritative; flat fields fill gaps; disagreement is logged.
-    $fill = [ordered]@{
-        'skos:prefLabel' = $c.prefLabel; 'ho:tradition' = $c.tradition; 'ho:archetype' = $c.archetype
-        'ho:authorFigure' = $c.author_figure; 'ho:harmMechanism' = $c.harm_mechanism
-        'ho:domainOfImpact' = $c.domain_of_impact; 'ho:debateOrigin' = $c.debate_origin
-        'ho:neighborNote' = $c.neighbor_notes; 'ho:saturationNote' = $c.saturation_notes
-    }
-    foreach ($k in $fill.Keys) {
-        if (Is-Blank $fill[$k]) { continue }
-        if ($meta.ContainsKey($k) -and -not (Is-Blank $meta[$k]) -and ([string]$meta[$k] -ne [string]$fill[$k])) {
-            Add-Warning "flat_metadata_disagreement" "concepts[$id].$k flat value differs from metadata_15; metadata_15 emitted" $id
+    # The properties block is authoritative; flat ledger fields fill gaps only,
+    # and a disagreement is logged rather than resolved silently.
+    foreach ($field in @($specByLedgerField.Keys | Sort-Object)) {
+        $value = Get-Prop $c $field
+        if (Is-Blank $value) { continue }
+        $predicate = [string]$specByLedgerField[$field].property
+        $metaVal = $null
+        if ($meta.ContainsKey($predicate)) { $metaVal = $meta[$predicate] }
+        $metaIsList = ($metaVal -is [System.Collections.IEnumerable]) -and -not ($metaVal -is [string])
+        $flatIsList = ($value -is [System.Collections.IEnumerable]) -and -not ($value -is [string])
+        if (-not $metaIsList -and -not $flatIsList -and -not (Is-Blank $metaVal) -and ([string]$metaVal -ne [string]$value)) {
+            Add-Warning "flat_metadata_disagreement" "concepts[$id].$field flat value differs from $metaSourceName; $metaSourceName emitted" $id
         }
-        if (-not $meta.ContainsKey($k) -or (Is-Blank $meta[$k])) { $meta[$k] = $fill[$k] }
+        if (-not $meta.ContainsKey($predicate) -or (Is-Blank $meta[$predicate])) { $meta[$predicate] = $value }
     }
 
-    # Flat mapping keys that are not metadata_15 shape: dcterms:source has no flat twin here.
+    # Emit the descriptive block in predicate rank, then declaration order.
+    # Structural edges are never read from here: they come from the edge sets.
     foreach ($k in @($meta.Keys | Sort-Object { Get-PredicateRank $_ }, { $_ })) {
         $v = $meta[$k]
-        if ($k -eq 'skos:broader' -or $k -eq 'skos:narrower' -or $k -eq 'skos:related' -or $k -eq 'skos:closeMatch') {
-            continue  # handled below from the authoritative edge sets
-        }
         if (Is-Blank $v) {
             Add-Warning "empty_metadata_value" "concepts[$id].$k is empty; no triple emitted" $id
             continue
         }
         $values = if ($v -is [System.Collections.IEnumerable] -and -not ($v -is [string])) { @($v) } else { @($v) }
+        $propSpec = $specProps[$k]
+        $render = "text"
+        if ($propSpec) {
+            $declaredRender = [string](Get-Prop $propSpec 'render')
+            if (-not [string]::IsNullOrWhiteSpace($declaredRender)) { $render = $declaredRender }
+        }
         foreach ($item in $values) {
             if (Is-Blank $item) { continue }
-            $propSpec = $specProps[$k]
-            # Datatyped literals are not language-tagged; the predicate's range decides the form.
-            if ($k -eq 'dcterms:created') {
-                $rendered = '"' + (Esc-Literal ([string]$item)) + '"^^xsd:date'
+            $text = [string]$item
+            $emitted = $false
+            if ($render -eq 'iri') {
+                # prov:wasDerivedFrom takes an IRI object. A literal or a bare local
+                # id is refused and logged; it is not turned into a string literal.
+                if ($text -match '^(https?|urn):\S+$') {
+                    Add-Triple $m $k ("<" + $text + ">")
+                    $emitted = $true
+                } else {
+                    Add-Repair "dropped" $id $k $text "object is not an absolute IRI; the predicate takes an IRI object"
+                    Add-Warning "invalid_iri_object" "concepts[$id].$k value '$text' is not an absolute IRI; no triple emitted" $id
+                }
+            } elseif ($render -eq 'plain') {
+                Add-Triple $m $k (Lit-Plain $text)
+                $emitted = $true
+            } elseif ($render -eq 'date') {
+                Add-Triple $m $k ('"' + (Esc-Literal $text) + '"^^xsd:date')
+                $emitted = $true
+            } elseif ($render -eq 'concept-iri') {
+                Add-Warning "structural_key_in_properties" "concepts[$id].$k is resolved from the edge sets, not the properties block; ignored" $id
             } else {
-                $rendered = Lit-Text ([string]$item)
+                Add-Triple $m $k (Lit-Text $text)
+                $emitted = $true
             }
-            Add-Triple $m $k $rendered
-            if ($propSpec -and $propSpec.PSObject.Properties.Name -contains "max_words" -and $null -ne $propSpec.max_words) {
-                $wc = Word-Count ([string]$item)
-                if ($wc -gt [int]$propSpec.max_words) {
-                    Add-Warning "word_budget_exceeded" "concepts[$id].$k is $wc words, spec max $($propSpec.max_words)" $id
+            if ($emitted -and $propSpec) {
+                $wc = Word-Count $text
+                $maxBudget = Get-Prop $propSpec 'max_words'
+                if ($null -eq $maxBudget) { $maxBudget = Get-Prop $propSpec 'max_words_per_item' }
+                $minBudget = Get-Prop $propSpec 'min_words'
+                if ($null -eq $minBudget) { $minBudget = Get-Prop $propSpec 'min_words_per_item' }
+                if ($null -ne $maxBudget -and $wc -gt [int]$maxBudget) {
+                    Add-Warning "word_budget_exceeded" "concepts[$id].$k is $wc words, spec max $maxBudget" $id
+                }
+                if ($null -ne $minBudget -and $wc -lt [int]$minBudget) {
+                    Add-Warning "word_budget_underflow" "concepts[$id].$k is $wc words, spec min $minBudget" $id
                 }
             }
         }
+    }
+
+    # Completeness report against the spec. Stage 04 is the hard gate; the
+    # exporter names gaps and never pads or rewrites a value.
+    $isUpperClass = ([string](Get-Prop $c 'node_type') -eq 'editorialUpperClass')
+    foreach ($p in $specByArray) {
+        if ([string](Get-Prop $p 'populated_by') -ne '04-metadata-populator') { continue }
+        if ((Get-Prop $p 'in_metadata_block') -eq $false) { continue }
+        $card = [string](Get-Prop $p 'cardinality')
+        if (-not $card.StartsWith('1')) { continue }
+        if ($isUpperClass -and ($upperClassExempt -contains [string]$p.property)) { continue }
+        if ($meta.ContainsKey([string]$p.property) -and -not (Is-Blank $meta[[string]$p.property])) { continue }
+        Add-Warning "missing_required_property" "concepts[$id] has no $($p.property) (cardinality $card); stage 04 must supply it" $id
     }
 
     foreach ($b in (Sort-Natural @($broader[$id]))) { Add-Triple $m "skos:broader" (Get-Iri $b) }
@@ -702,6 +792,34 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
     foreach ($n in (Sort-Natural $children)) { Add-Triple $m "skos:narrower" (Get-Iri $n) }
     foreach ($r in (Sort-Natural @($survivingRelated[$id]))) { Add-Triple $m "skos:related" (Get-Iri $r) }
     foreach ($r in (Sort-Natural @($closeMatch[$id]))) { Add-Triple $m "skos:closeMatch" (Get-Iri $r) }
+
+    # Structural state carried as flat ledger fields (populated_by 03-perspective-iterator).
+    $nodeType = [string](Get-Prop $c 'node_type')
+    if (-not (Is-Blank $nodeType)) {
+        $permitted = @()
+        if ($specProps.ContainsKey('ho:nodeType')) { $permitted = @(Get-Prop $specProps['ho:nodeType'] 'permitted_values') }
+        if ($permitted.Count -gt 0 -and ($permitted -notcontains $nodeType)) {
+            Add-Warning "invalid_node_type" "concepts[$id].node_type is '$nodeType'; permitted: $($permitted -join ', ')" $id
+        }
+        Add-Plain $m "ho:nodeType" $nodeType
+    }
+
+    $justification = [string](Get-Prop $c 'top_concept_justification')
+    if (-not (Is-Blank $justification)) {
+        Add-Text $m "ho:topConceptJustification" $justification
+        $jSpec = $specProps['ho:topConceptJustification']
+        if ($jSpec) {
+            $jwc = Word-Count $justification
+            $maxJ = Get-Prop $jSpec 'max_words'
+            $minJ = Get-Prop $jSpec 'min_words'
+            if ($null -ne $maxJ -and $jwc -gt [int]$maxJ) {
+                Add-Warning "word_budget_exceeded" "concepts[$id].top_concept_justification is $jwc words, spec max $maxJ" $id
+            }
+            if ($null -ne $minJ -and $jwc -lt [int]$minJ) {
+                Add-Warning "word_budget_underflow" "concepts[$id].top_concept_justification is $jwc words, spec min $minJ" $id
+            }
+        }
+    }
 
     Add-Plain $m "ho:status" $c.status
     if ([string]$c.status -ne "metadata_complete") {
@@ -793,6 +911,7 @@ $ttl.Append("`n@prefix ho:      <" + $SchemaBaseIri + "#> .") | Out-Null
 $ttl.Append("`n@prefix hovoc:   <" + $schemeIri + "> .") | Out-Null
 $ttl.Append("`n@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .") | Out-Null
 $ttl.Append("`n@prefix dcterms: <http://purl.org/dc/terms/> .") | Out-Null
+$ttl.Append("`n@prefix prov:    <http://www.w3.org/ns/prov#> .") | Out-Null
 $ttl.Append("`n@prefix owl:     <http://www.w3.org/2002/07/owl#> .") | Out-Null
 $ttl.Append("`n@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .") | Out-Null
 $ttl.Append("`n@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .") | Out-Null
