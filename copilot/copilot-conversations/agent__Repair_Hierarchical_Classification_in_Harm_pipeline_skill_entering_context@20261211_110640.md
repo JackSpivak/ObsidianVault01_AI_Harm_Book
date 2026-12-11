@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":130970,"contextWindow":200000,"updatedAt":1797021322540}'
+usage: '{"usedTokens":132557,"contextWindow":200000,"updatedAt":1797022132693}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -408,3 +408,46 @@ For **persona/dimension budgets** (different “fields”), see `modules/01-coun
 
 For the **`explanation`** field you want restored: I did **not** find its budget/rule text in the current repo (no hits in ttl/md for that property or for “150–250 words” tied to it). Your memory says ~150–250 words; that rule likely lived in earlier v1/design docs or was stated in prior conversations—so it needs to be recovered/re-stated when you reintroduce `explanation` (recommend putting the authoritative numeric rule into the canonical concept property spec/ho-def notes once chosen).
 [Timestamp: 2026/12/11 13:34:59]
+
+**user**: i have looked back as well and it looks like we have rich narrative in the skos:note field rather than an explanation field.
+[Timestamp: 2026/12/11 13:44:21]
+
+**ai**: That’s an important clarification. From the Draft Model (2026-11-28) list: `skos:note` is “General notes on the concept”. Your recollection of “rich narrative… ~150–250 words” could reasonably refer to `skos:note` (or to one of the other note fields). Also we saw Draft Model included `skos:note` alongside `usageNote`, `historyNote`, `editorialNote`.
+
+Given you said “rich narrative in the skos:note field rather than an explanation field”, the practical fix may be: **restore `skos:note` (and the other Draft Model note/citation fields you flagged earlier) as the carriers of that rich narrative**, rather than adding a new custom `explanation` property—unless you can point to a specific v1 artifact that used a different name.
+
+So in the inventory discussion: treat `skos:note` as a candidate to restore (dropped from the later 15-spec). If that matches what you remember populating in v1, that resolves the “explanation” mystery. Do you want to proceed with restoring `skos:note` (and keeping the approved split notes like `ho:neighborNote`/`ho:saturationNote`/history splits) as the note family, and drop the separate `explanation` idea unless you find evidence of it?
+[Timestamp: 2026/12/11 13:44:21]
+
+**user**: i think i am close.  it looks like your recommendation in the table is to keep everything except for explanation and the split fields i already told you to keep.  is htat correct?
+[Timestamp: 2026/12/11 13:48:30]
+
+**ai**: No — that’s the opposite of what the table recommends.
+
+From the table: I recommend **keep** (restore/populate/wire as noted) for almost everything in the inventory **including** the split fields you said to keep (`ho:ontologyHistoryNote`, `ho:traditionHistoryNote`, `ho:neighborNote`, `ho:saturationNote`) and **including** the Draft Model items you implied you want back (e.g. `skos:note`, `skos:usageNote`, `skos:usageExample`, `dcterms:bibliographicCitation`, and to consider `skos:historyNote`/`skos:editorialNote` generic alongside splits). The only item treated as uncertain/not to invent without confirmation is the possible custom **`explanation`** (and even then you later said “definitely need to keep explanation” then clarified it might be `skos:note`—so that needs to be resolved to either `skos:note` or a confirmed custom property). 
+
+So the recommendation is: **keep the split fields you specified + keep/restore the other dropped Draft Model/currently-missing properties you care about (notably `skos:note` as the likely rich-narrative home, plus citation/note variants as discussed) + keep all currently used fields**; do **not** delete the rest. Only avoid adding an unconfirmed custom `explanation` unless you find evidence for it (and if `skos:note` is the real home, that’s the fix).
+[Timestamp: 2026/12/11 13:48:30]
+
+**user**: yes. that's what i meant.
+what do we need to do in order to 
+1. keep/restore as you recommend
+2. make sure that all of the programmatic  and rule mechanics and text budgets are in place in the right locations to populate those fields correctly
+[Timestamp: 2026/12/11 13:52:08]
+
+**ai**: 
+
+## 1) Finalize the canonical set (so “keep/restore” is unambiguous)
+- Resolve the **rich narrative field name**: if it’s `skos:note` (your latest), treat `skos:note` as the restored long-form narrative property; only add a custom `explanation` if you find v1 evidence for that exact name/namespace. Record the decision in a short note/decision log.
+- Produce a **single canonical concept property inventory** (count-agnostic) from the table you approved: list each property (name, namespace, kind: descriptive/structural/state, cardinality, subproperty/notes), explicitly marking which were “restored from Draft Model” vs “already present”.
+- Decide **note/citation reconciliation** (documented): e.g. keep split history/editorial `ho:*` notes *and* restore generics `skos:note`/`skos:usageNote`/`skos:historyNote`/`skos:editorialNote`/`skos:usageExample` as you choose; and align `dcterms:bibliographicCitation` with `dcterms:source`/`prov:wasDerivedFrom` (coexist or map) with a written rule.
+
+## 2) Replace the “15” framing (avoid the same error)
+- Rename/retire `15-property-spec.json` → a **count-agnostic** spec (e.g. `concept-metadata-spec.json` or `concept-properties-spec.json`). Update all references (modules, scripts, docs).
+- Rename ledger field `metadata_15` → `metadata` (or `concept_metadata`) in `ledger-schema.json`, sample ledgers, modules, exporter, and any code. Add a short migration note in docs.
+- In all prose (“populate all 15…”) rewrite to “properties defined in the concept property spec”.
+
+## 3) Put rules/text budgets in the right places (authoritative locations)
+**Authoritative spec (machine-readable):** the new concept property spec file should contain for each property: `property`, `namespace/prefix`, `type`, `cardinality`, `rule`, and **numeric text budgets** where applicable (e.g. `max_words`, `max_words_per_item`, or min/max ranges). Examples to set explicitly (from Draft Model + your intent):
+- `skos:note` (if restored): set a clear budget (your recollection
+[Timestamp: 2026/12/11 13:52:08]
