@@ -86,9 +86,11 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Amendment 1: re-offer.** A claim that no member engaged in its own round is offered in the next round to a seeded responder drawn from every member except its author. The seed is the run seed with the round number in its derivation, so no new seed is introduced and the run stays replayable from one value.
 
+**Amendment 1a: natural dominance is allowed, but capped (author-stated 2026-12-11).** A round should not be balanced: some members will naturally be drawn into more exchanges than others, and that is a feature of the deliberation, not a fault. The cap is that no member may carry more than **three** engagement turns (`response`, `reoffer` or `follow_up`) in a single round. Dominance above three is a failure of the rule, because it means one perspective is answering the whole round. The cap is an invented floor, tuned after a real run.
+
 **Amendment 2a: word floors for substance (author-confirmed 2026-12-11).** A boolean `substantive` set by the model is an assertion, not a test; a one-sentence response could carry it, which reproduces the quota problem one level down. Substance is therefore measured by word count, on the `response` field alone:
 - **Initial engagement: at least 50 words.** The first response that engages a claim must name a specific premise, scope, mechanism or step, and carry its challenge or other response kind.
-- **Responsive follow-up: 100 to 150 words.** A follow-up prompted by an engagement must do more work than the engagement it answers, because it carries the exchange forward.
+- **Responsive follow-up: 100 words.** A follow-up prompted by an engagement must do more work than the engagement it answers, because it carries the exchange forward. The author set the floor at the lower bound of the range considered (100 to 150); the checker enforces 100. A follow-up of 100 to 149 words passes.
 - **Counted field: `response` only.** `steelman`, `latched_premise` and `anti_centroid_entry` are excluded, so structural fields cannot pad the total.
 - **Invented, not grounded.** Like the G-D5 turn floors, these figures are not derived from a source. They are labelled invented and are to be tuned after a real run.
 - **Scope.** The floor applies to turns that claim engagement (`response`, `reoffer`, `follow_up`). It does not apply to `opening` or `spontaneous` turns, which are not engagement.

@@ -50,6 +50,7 @@ foreach ($case in $manifest) {
         if ($summary -match 'G-D9 FAIL')  { $tripped += "G-D9" }
         if ($summary -match 'G-D10 FAIL') { $tripped += "G-D10" }
         if ($summary -match 'G-D11 FAIL') { $tripped += "G-D11" }
+        if ($summary -match 'G-D12 FAIL') { $tripped += "G-D12" }
     }
 
     $wantTrip = @($case.trips)

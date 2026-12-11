@@ -116,6 +116,24 @@ foreach ($t in $turns) {
     }
 }
 
+# ---- G-D12: natural dominance allowed, capped at 3 engagement turns per member per round (Decision 4, amendment 1a).
+# Invented cap; tuned after a real run.
+$d12Failures = New-Object System.Collections.Generic.List[string]
+$engagementRoundLoad = @{}
+foreach ($t in $turns) {
+    $kind = [string](Get-Field $t "turn_kind")
+    if (@("response", "reoffer", "follow_up") -notcontains $kind) { continue }
+    $key = [string]$t.round + "|" + [string]$t.speaker_member_id
+    if (-not $engagementRoundLoad.ContainsKey($key)) { $engagementRoundLoad[$key] = 0 }
+    $engagementRoundLoad[$key]++
+}
+foreach ($key in $engagementRoundLoad.Keys) {
+    if ($engagementRoundLoad[$key] -gt 3) {
+        $parts = $key.Split("|")
+        $d12Failures.Add("G-D12: member '$($parts[1])' carries $($engagementRoundLoad[$key]) engagement turns in round $($parts[0]) (cap is 3)")
+    }
+}
+
 # ---- G-D11: substance is measured by word count on the 'response' field (Decision 4, amendment 2a).
 # Floors are INVENTED, not grounded; tune after a real run.
 #   initial engagement ('response', 'reoffer'): at least 50 words
@@ -149,12 +167,14 @@ $engagementTotal = $engagementTurns.Count
 $failures.AddRange([string[]]$d9Failures)
 $failures.AddRange([string[]]$d10Failures)
 $failures.AddRange([string[]]$d11Failures)
+$failures.AddRange([string[]]$d12Failures)
 
 $r9 = if ($d9Failures.Count -eq 0) { "pass" } else { "FAIL" }
 $r10 = if ($d10Failures.Count -eq 0) { "pass" } else { "FAIL" }
 $r11 = if ($d11Failures.Count -eq 0) { "pass" } else { "FAIL" }
 
-Write-Output ("G-D9 " + $r9 + "  G-D10 " + $r10 + "  G-D11 " + $r11)
+$r12 = if ($d12Failures.Count -eq 0) { "pass" } else { "FAIL" }
+Write-Output ("G-D9 " + $r9 + "  G-D10 " + $r10 + "  G-D11 " + $r11 + "  G-D12 " + $r12)
 Write-Output ("Engagement turns: " + $engagementTotal + ", substantive: " + $substantiveTotal + " (non-substantive engagement does not count toward the quorum)")
 foreach ($f in $failures) { Write-Output ("  - " + $f) }
 

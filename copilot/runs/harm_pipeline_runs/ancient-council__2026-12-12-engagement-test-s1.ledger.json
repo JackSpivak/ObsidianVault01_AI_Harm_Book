@@ -612,6 +612,52 @@
     "saturation_notes":  "Stage 02b PARTIAL. Round 1 complete: 11 turns, one per seated member, seeded order (G-D9 pass). Round 2 NOT yet written: eleven re-offers are scheduled to seeded responders (see reoffer_schedule). Round 2 is the measurement of G-D10 and G-D11, which cannot be scored on round 1 alone because round 1 contains no engagement turns.",
     "trajectory_hash":  null,
     "_note":  "Fresh engagement-test run. Seed a3f1 matched to 0940Z so the only change is the 02b Phase 1 rule (Decision 4). Created from roster and raw_inventory only; all downstream stages cleared.",
+    "reoffer_schedule":  [
+                             {
+                                 "responder":  "R-05",
+                                 "claim":  "T-R1-01"
+                             },
+                             {
+                                 "responder":  "R-02",
+                                 "claim":  "T-R1-02"
+                             },
+                             {
+                                 "responder":  "R-11",
+                                 "claim":  "T-R1-03"
+                             },
+                             {
+                                 "responder":  "R-11",
+                                 "claim":  "T-R1-04"
+                             },
+                             {
+                                 "responder":  "R-10",
+                                 "claim":  "T-R1-05"
+                             },
+                             {
+                                 "responder":  "R-02",
+                                 "claim":  "T-R1-06"
+                             },
+                             {
+                                 "responder":  "R-02",
+                                 "claim":  "T-R1-07"
+                             },
+                             {
+                                 "responder":  "R-11",
+                                 "claim":  "T-R1-08"
+                             },
+                             {
+                                 "responder":  "R-03",
+                                 "claim":  "T-R1-09"
+                             },
+                             {
+                                 "responder":  "R-04",
+                                 "claim":  "T-R1-10"
+                             },
+                             {
+                                 "responder":  "R-07",
+                                 "claim":  "T-R1-11"
+                             }
+                         ],
     "turns":  [
                   {
                       "turn_id":  "T-R1-01",
@@ -876,52 +922,259 @@
                                       },
                       "override_reason":  null,
                       "grounded_in":  "INV-R08-01"
+                  },
+                  {
+                      "turn_id":  "T-R2-12",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-01",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-01), responder R-05",
+                      "speaker_member_id":  "R-05",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-01",
+                      "target_speaker_member_id":  "R-01",
+                      "target_claim":  "The grave harms of a character are formed by repetition, not by a single act: vice is a hexis that bends perception and desire away from the mean.",
+                      "steelman":  null,
+                      "latched_premise":  "the word \u0027hexis\u0027 as a settled state rather than an episode",
+                      "anti_centroid_entry":  null,
+                      "response":  "This responder does not dispute that repetition forms character, but the claim as stated moves from repetition to a settled hexis without showing the step between them. A habit that recurs is not yet a disposition: a disposition is one that the agent would act on when acting against it costs something. The text the claim rests on treats the hexis as the outcome of repeated voluntary acts, yet it does not say what makes an act voluntary across the repetitions, or whether a habit formed by compulsion also bends perception. The specific premise I would test is the word settled. If the state only appears settled under ordinary conditions, the claim has described a habit, not the character the argument needs. Engagement here is a challenge at scope: the claim is sound for habits and open for character.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-13",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-02",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-02), responder R-02",
+                      "speaker_member_id":  "R-02",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-02",
+                      "target_speaker_member_id":  "R-10",
+                      "target_claim":  "Ego-clinging is the root of harm: mind grasps appearances and self as solid.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027solid\u0027 as an assumption that the self is a stable object of grasping",
+                      "anti_centroid_entry":  null,
+                      "response":  "Clinging to appearances as solid is a diagnosis I can engage on its own terms, and the step that carries the weight is the move from grasping to harm. The claim says the mind grasps appearances and the self as solid, and that this generates fear, aggression and repetition. Yet grasping is a mental act, and the claim does not say why grasping produces harm to others rather than only distress to the one who grasps. A solid self that is protected may injure a neighbour in its defence, and that extension is the step the claim leaves unargued. The latched word solid is doing the work: if the self is solid only in the grasping, then harm to others is a consequence of an act, not of the ground. This is a request to extend the claim to the relational case, and until it does, its scope is the individual mind alone.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-14",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-03",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-03), responder R-11",
+                      "speaker_member_id":  "R-11",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-03",
+                      "target_speaker_member_id":  "R-03",
+                      "target_claim":  "Harm is disturbance of balance between body and regimen, showing as observable crisis.",
+                      "steelman":  null,
+                      "latched_premise":  "the humours as a balance that can be lost by excess or deficit of regimen",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim locates harm in the imbalance between body and regimen, and shows it as crisis. This responder accepts that proportion of diet, exertion and season can be lost, but the step to observable crisis is where the claim needs a condition. Imbalance can exist without a visible crisis for a long time, and the claim does not say what makes the imbalance become readable. The physician\u0027s own test is the timing of the crisis, which the claim takes for granted. So the specific premise to test is that crisis is the sign of harm rather than its late expression. If the crisis is only where the harm becomes visible, then the claim has described the diagnostic threshold, not the harm itself, and the category would need to be stated as the threshold.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-15",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-04",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-04), responder R-11",
+                      "speaker_member_id":  "R-11",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-04",
+                      "target_speaker_member_id":  "R-04",
+                      "target_claim":  "Injustice is worst for the agent who commits it, because it disorders the soul.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027soul\u0027 read as an ordering of parts, not a substance",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim is that injustice is worst for the one who commits it, because it disorders the soul. The step I would challenge is the ordering of the soul. The claim treats the soul as an arrangement of parts in which the rational part should govern, and injustice as the disorder of that arrangement. But the claim does not say how an act of injustice, done once, alters the ordering, as opposed to revealing one already present. If the disorder pre-exists the act, then the act is a symptom and the harm to the agent is not caused by the injustice. That is a scope question the claim has to answer before the category can be fixed to the act.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-16",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-05",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-05), responder R-10",
+                      "speaker_member_id":  "R-10",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-05",
+                      "target_speaker_member_id":  "R-07",
+                      "target_claim":  "Coercive overgovernance provokes the disorder it means to prevent.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027provoking\u0027 treated as a causal response rather than a moral failing",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim says coercive overgovernance provokes the disorder it means to prevent. This responder agrees that prohibition and taxation can call up resistance, but the claim moves from provocation to a general causal law without stating the scope of the law. Not every intervention provokes disorder, and the claim does not say which interventions do, or under what conditions of scarcity or trust. The latched word provoking is the point to test: it treats the response of the governed as a causal effect of the ruler\u0027s act. If the response is a choice by the governed, the harm is located in their resistance as well, and the category would need to say whose harm it is.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-17",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-06",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-06), responder R-02",
+                      "speaker_member_id":  "R-02",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-06",
+                      "target_speaker_member_id":  "R-11",
+                      "target_claim":  "Broken lineage transmission yields counterfeit realization.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027counterfeit\u0027 as a product of an unverified chain of transmission",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim is that broken lineage transmission yields counterfeit realization. I accept the mechanism of an unverified chain, but the step from unverified to counterfeit is where the claim needs evidence. A teaching may pass through an imperfect lineage and still produce genuine realization, and the claim does not say how a counterfeit is to be told from a genuine result produced by an imperfect chain. The specific premise under test is that the counterfeit is a product of the transmission. If the harm lies in the student\u0027s claim to realization rather than in the transmission, the category belongs under the realizer, not the lineage, and the claim has put the cause in the wrong place.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-18",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-07",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-07), responder R-02",
+                      "speaker_member_id":  "R-02",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-07",
+                      "target_speaker_member_id":  "R-09",
+                      "target_claim":  "When names and roles do not correspond, speech becomes unreliable and duties are evaded.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027names\u0027 as a claim the office must answer to",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim is that when names and roles do not correspond, speech becomes unreliable and duties are evaded. This responder engages the step from non-correspondence to evasion. A name that does not match an office can be a deliberate misrepresentation, or it can be an honest mistake that the office-holder corrects, and the claim treats the two as the same harm. The latched premise, that names make a claim the office must answer to, is the one to test: names bind only where the community recognises the naming. Without that recognition, a mismatch is not a failure of speech but a difference of usage. The category therefore needs the condition of shared recognition, and the claim does not yet supply it.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-19",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-08",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-08), responder R-11",
+                      "speaker_member_id":  "R-11",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-08",
+                      "target_speaker_member_id":  "R-02",
+                      "target_claim":  "Corrupted assent grants moral decisiveness to an indifferent external.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027assent\u0027 as the act that gives an impression its authority",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim is that corrupted assent grants moral decisiveness to an indifferent external. I challenge the location of the harm. The claim places it in the act of assent, which is the agent\u0027s judgment, but it also says the external is indifferent. If the external is indifferent, then assent to it cannot by itself produce a moral harm; the harm must come from what the assent leads the agent to do. The claim collapses two steps, the grant of authority and the action that follows, and only the second harms anyone. The specific premise to test is whether assent alone is harm, or whether it is harm only when acted upon. The answer decides whether the category is an inner state or an outer act.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-20",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-09",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-09), responder R-03",
+                      "speaker_member_id":  "R-03",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-09",
+                      "target_speaker_member_id":  "R-05",
+                      "target_claim":  "Acting against the rational common good injures the agent\u0027s own ruling faculty.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027ruling faculty\u0027 as the part of the agent that is harmed when the whole is torn",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim is that acting against the rational common good injures the agent\u0027s own ruling faculty. This responder accepts that betrayal of the whole can disorder the one who betrays, but the step from the common good to the ruling faculty assumes the whole is rational in the same sense as the agent. If the common good is itself contested, betrayal of it may be a reasonable act for some members, and the claim does not say how to distinguish a betrayal from a dissent. The latched premise, the ruling faculty as the part harmed when the whole is torn, depends on the unity of the whole. Where the whole is divided, the harm to the faculty cannot be assumed, and the category would need to specify which whole is meant.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-21",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-10",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-10), responder R-04",
+                      "speaker_member_id":  "R-04",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-10",
+                      "target_speaker_member_id":  "R-06",
+                      "target_claim":  "Bodily pain and disease are primary evils when they are not removed.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027primary\u0027 as the evil that the body feels without any mediating belief",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim is that bodily pain and disease are primary evils when they are not removed. I accept the primacy of bodily pain as evident, but the claim slides from evident to primary, and that step needs a condition. Pain is primary in the sense that it does not depend on belief, but the claim does not say whether primacy means priority in deliberation or in moral weight. A harm can be primary in experience and secondary in its moral consequence, and the claim treats the two as one. The premise to test is that the body\u0027s evil is the first measure of the good. If the measure is experience, the category is a psychological harm of pain; if it is moral weight, the claim needs an argument that it outranks the rest.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-22",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-11",
+                      "substantive":  true,
+                      "seeded_choice":  "reoffer schedule: derivation sha256(a3f1|2|\u003croster_index\u003e|T-R1-11), responder R-07",
+                      "speaker_member_id":  "R-07",
+                      "move":  null,
+                      "target_turn_id":  "T-R1-11",
+                      "target_speaker_member_id":  "R-08",
+                      "target_claim":  "A single standpoint imposed as universal mutilates alternative beings.",
+                      "steelman":  null,
+                      "latched_premise":  "\u0027mutilate\u0027 as the damage done when a name is treated as rigid",
+                      "anti_centroid_entry":  null,
+                      "response":  "The claim is that a single standpoint imposed as universal mutilates alternative beings. The step I test is the mutilation itself. The claim says that a fixed name, treated as universal, injures what it classifies, and it locates the injury in the classification rather than in the imposition. But classification does not injure the classified unless it is enforced, and the claim does not say what enforcement adds. A name held privately, or one offered as a standpoint among others, may classify without mutilating. The latched premise, that a name treated as rigid does the damage, makes the harm depend on rigidity, which is a property of how a name is held. The category therefore needs the condition of enforcement, and the claim has not stated it.",
+                      "consequence":  {
+                                          "ref":  "engagement: reoffer response recorded; claim engaged",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null
                   }
-              ],
-    "reoffer_schedule":  [
-                             {
-                                 "responder":  "R-05",
-                                 "claim":  "T-R1-01"
-                             },
-                             {
-                                 "responder":  "R-02",
-                                 "claim":  "T-R1-02"
-                             },
-                             {
-                                 "responder":  "R-11",
-                                 "claim":  "T-R1-03"
-                             },
-                             {
-                                 "responder":  "R-11",
-                                 "claim":  "T-R1-04"
-                             },
-                             {
-                                 "responder":  "R-10",
-                                 "claim":  "T-R1-05"
-                             },
-                             {
-                                 "responder":  "R-02",
-                                 "claim":  "T-R1-06"
-                             },
-                             {
-                                 "responder":  "R-02",
-                                 "claim":  "T-R1-07"
-                             },
-                             {
-                                 "responder":  "R-11",
-                                 "claim":  "T-R1-08"
-                             },
-                             {
-                                 "responder":  "R-03",
-                                 "claim":  "T-R1-09"
-                             },
-                             {
-                                 "responder":  "R-04",
-                                 "claim":  "T-R1-10"
-                             },
-                             {
-                                 "responder":  "R-07",
-                                 "claim":  "T-R1-11"
-                             }
-                         ]
+              ]
 }

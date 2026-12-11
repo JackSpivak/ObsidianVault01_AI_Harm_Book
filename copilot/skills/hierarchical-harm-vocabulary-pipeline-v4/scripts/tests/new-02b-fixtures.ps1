@@ -74,6 +74,20 @@ $Cases = @(
        # An engagement turn with no response text at all. That is a missing response, which fails.
        build = { param($l) (Get-Turn $l "T-R2-01").response = "" } },
 
+    @{ name = "22-d12-dominance-over-cap"; want = 1; trips = @("G-D12");
+       # The base has one round-2 engagement by R-02. Three added turns by R-02 make four in
+       # round 2, one over the cap of three. Each clears the 50-word floor and names a claim,
+       # so only the dominance cap trips.
+       build = { param($l)
+           $resp = "A substantive reply that names a specific step of the claim: the argument moves from an observed case to a general condition without showing that the observed case is representative, and the scope of the general condition is left open, so the claim cannot yet be tested against a contrary case that the condition would have to explain. The responsive point is that a single observed case cannot establish the condition for every case in its category, and the argument should either state the class of cases it covers or accept that the condition is local. Until the scope is stated, a contrary case that the condition would have to explain remains open, and the claim is only as general as its least general example."
+           # Every added turn engages the one claim that exists in the base (T-R1-01), as a
+           # follow-up prompted by the base's own engagement, so G-D10 does not trip.
+           $extra = @(
+             [pscustomobject]@{ turn_id = "T-R2-03"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; response = $resp },
+             [pscustomobject]@{ turn_id = "T-R2-04"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; response = $resp },
+             [pscustomobject]@{ turn_id = "T-R2-05"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; response = $resp })
+           $l.turns = @($l.turns) + $extra } },
+
     @{ name = "31-short-engagement-honest"; want = 0; trips = @();
        # A reoffer of 12 words is below the 50-word floor. It is honest and does NOT fail the
        # gate; it simply does not count toward the quorum (Decision 4). The checker must not punish it.
