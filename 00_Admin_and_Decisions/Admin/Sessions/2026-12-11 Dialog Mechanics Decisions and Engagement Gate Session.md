@@ -1,0 +1,106 @@
+---
+type: session
+status: developing
+tags:
+  - session/harm-ontology
+  - session/pipeline
+  - session/deliberation
+  - session/hierarchy
+aliases: [Engagement Gate Session, 03b and 02b Session, Dialog Mechanics Session]
+created: 2026-12-11
+session_date: "2026-12-11"
+participants: [Author, "Copilot: opencode/big-pickle"]
+workstream: Harm Ontology / v0.03.01 / pipeline v4 stages 02b and 03b
+harvested_through: 2026-12-11
+continued_in:
+topics: [enumeration, deliberation, engagement, reoffer, follow-up, engagement cap, reassignment, word floors, hierarchy stage 03b, hint capture, origin trace, suggested upper classes, abstraction, participation, G-H gates, G-D gates, regression suites]
+---
+
+# 2026-12-11 Dialog Mechanics Decisions and Engagement Gate
+
+## Summary
+
+A long session that moved from open design questions to implemented, tested gates. Four decision areas were settled with the author (suggested upper classes, abstraction as a second duty, hierarchy as a dedicated stage 03b, and participation in deliberation), then the deliberation rules were implemented in the 02b module and checked by mechanical gates with regression suites. A forced stress run exercised every path on one ledger.
+
+The central correction of the session: the author's principle that **engagement is not vetting**. The mechanism produces substantive engagement, not a judgement about claims, and all records use that wording.
+
+## Decisions (settled in the design note)
+
+Rationale lives in [[Design Note - Dialog and Enumeration Mechanics (decided)]]. The settled rows are in [[Decisions_Log]].
+
+- **1B.** Suggested upper classes admitted, flagged `editorialUpperClass`, with a mandatory justification and a stated falsifier.
+- **2B.** Abstraction is a second duty beside concreteness; a flat catalog is incomplete.
+- **3B.** Hierarchy is assigned by a dedicated stage, 03b, after all leaves exist. Hint signal captured, recorded and consumed; origin trace added as an amendment.
+- **4.** Every seated member speaks in the initial round. The rival graph governs responses, not access. Re-offer for two rounds. Substantive engagement by word floor: 50 for initial engagement, 100 for a responsive follow-up. Natural dominance allowed up to three engagement turns per member per round; at the cap, a turn is reassigned by seeded order, not the round failed. Engagement may seed a follow-up, which is an expansion of engagement's functions, not a change in them.
+
+## Labelling scheme adopted
+
+- **I-nn** issues (from the review note §5, with basis Finding or Hypothesis)
+- **D-nn** resolutions (the D-table in [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization]])
+- **§n / P-n** rationale
+
+The issue register is §7 of the settled note.
+
+## What was implemented and tested
+
+- **03b gates:** `check-hint-accounting.ps1` (G-H2), `check-hierarchy.ps1` (G-H3, G-H6), `run-03b-gates.ps1` as the single entry point. Eight regression cases.
+- **02b gates:** `check-deliberation.ps1` (G-D9 to G-D12). Eleven regression cases. Fixtures and generators live in `scripts/tests/` with a README.
+- **Schema and exporter** accept the new fields: `candidate_parent_hints`, `origin_hint_ids`, `hint_rejections`, `turn_kind`, `prompted_by_turn_id`, `engages_claim_turn_id`, `substantive`, `seeded_choice`, `reassigned_from`.
+
+## Defects found and fixed during testing
+
+Each was caught by a fixture built to fail one gate for one reason:
+
+- A wrapped empty array made every concept look placed in G-H3 (the first "pass" was false).
+- `$pid` collided with PowerShell's read-only `$PID`.
+- A roster read through `@(Get-Array ...)` became one joined string, so every member looked absent in G-D9.
+- The harness did not read G-D12, so a correct checker reported "none".
+- A cap-breach fixture referenced a claim that did not exist, tripping the wrong gate.
+- The reassignment was first applied once, not repeatedly, so a member stayed over the cap.
+- The reassignment fallback was a fixed list rather than the seeded order.
+- A dangling follow-up prompt passed G-D10 until a case exposed it.
+
+## Runs
+
+- **`ancient-council__2026-12-12-engagement-test-s1`** (natural, seed a3f1, same as 0940Z): round 1 (11 turns, every member once) and round 2 (11 re-offers) written. Passes G-D9 to G-D12. Round 2 was written before the cap and seeded fallback existed, and no follow-up was generated. Left unfinished at `active_stage: 02b-deliberator`.
+- **`ancient-council__2026-12-12-cap-stress-test`** (FORCED, labelled in `stress_test`): schedule concentrated onto R-02, R-11 and R-10 to breach the cap. The live rule reassigned two turns by seeded order to R-07. One follow-up (T-R2-23, prompted by T-R2-12, 178 words) by R-07. Passes G-D9 to G-D12. Its load and content are stress-test artefacts, not evidence of council behaviour.
+
+Neither run has been exported, and neither has reached stage 03.
+
+## What the session did not establish
+
+- **No unforced run has applied all paths.** The stress run is forced, and the natural run is incomplete.
+- **Word floors and the cap are invented.** 50, 100 and three are labelled as such and need tuning from real runs.
+- **A word count does not measure engagement quality.** A response can clear a floor and still be filler. The gate measures length, not substance.
+- **The verbatim check on hint `basis` is not implemented.** Nothing verifies a quoted hint matches a member's words.
+- **G-H1, G-H4 and G-H5 remain prose.** Order, editorial-node guards and attested citation are not mechanised.
+- **No stage 03 output exists for any run,** so 03b has never run on real data.
+
+## Artifacts touched
+
+- **Created:** this note; `modules/03b-hierarchy.md`; `scripts/run-03b-gates.ps1`, `check-hint-accounting.ps1`, `check-hierarchy.ps1`, `check-deliberation.ps1`; `scripts/tests/` (generators, runners, fixtures, README); the settled design note; the stress-test and engagement-test runs.
+- **Edited:** `modules/02b-deliberator.md` (Phase 1, turn record, gate table); `modules/02-domain-enumerator.md` (hint capture); `schemas/ledger-schema.json`; `scripts/export-ttl.ps1` (known keys); `SKILL.md`; `Decisions_Log.md`; the Generative Council design note (D20 to D25); the review note (dated pointer, §8).
+
+## Open questions for the author
+
+- Should the natural run be continued to completion, or closed as it stands?
+- Do the invented floors (50, 100, cap 3) stay as set until a real run, or should a tuning rule be recorded now?
+- When the verbatim `basis` check is built, should it compare against the member's turn text, or against a separate quote store?
+
+## Original wording
+
+> "engagement is important not only because it offers new HarmCategories"
+
+- **Attribution:** Author
+
+> "we don't actually have vetting. we have engagement that qualifies if it meets the criterion which we have established."
+
+- **Attribution:** Author
+
+> "i dont think a round should be balanced. natural dominance happens but not more than three"
+
+- **Attribution:** Author
+
+> "what happens if a member tries to respond more than 3 times and fails the gate? DOES THE ROUND FAIL OR JUST DEFAULT TO ANOTHER MEMBER OR WHAT?"
+
+- **Attribution:** Author

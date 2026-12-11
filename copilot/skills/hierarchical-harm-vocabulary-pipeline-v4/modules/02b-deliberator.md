@@ -57,6 +57,8 @@ The `b` in `02b` marks insertion order, not subordination. The stage is a peer g
 
 **Follow-up (Decision 4 amendment 3).** A substantive engagement may prompt a later response from another member. That response is `turn_kind` = `follow_up`, carries `prompted_by_turn_id` naming the engagement that prompted it, and may introduce a new HarmCategory. A follow-up is a new claim-chain and is not counted against the two-round re-offer bound.
 
+**Engagement cap and reassignment (Decision 4, amendment 1a).** No member may carry more than three engagement turns (`response`, `reoffer`, `follow_up`) in one round. When a member is selected for a fourth, do not fail the round and do not leave the claim unengaged. Reassign the turn to the next member in the seeded derivation `(run_seed, round, roster_index)` who has capacity in that round and is not the claim's author. **Repeat for every turn above three**, not only the first: reassignment continues until the member is at or under the cap. A member selected for a fifth turn is reassigned in the same way. Record `reassigned_from` (the originally selected member) on the turn. The reassignment is never chosen by the model. G-D12 fails a finished ledger that exceeds the cap, which means this rule was not applied.
+
 **Substantive engagement.** A turn counts as engagement only if it names a specific premise, scope, mechanism or step of the claim it responds to. The response may confirm, qualify, acknowledge, challenge, expand, extend or reframe. A bare "agreed" does not count. The list of response kinds is open.
 
 The model may override a seeded or rule-selected choice only on the record, with `override_reason`. The override does not erase the rule-derived choice; both are logged.

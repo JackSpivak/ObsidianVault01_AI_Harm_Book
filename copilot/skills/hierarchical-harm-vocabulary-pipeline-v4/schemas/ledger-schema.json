@@ -370,6 +370,7 @@
           "engages_claim_turn_id": { "type": ["string", "null"], "description": "For response, reoffer and follow_up: the turn whose claim is engaged." },
           "substantive": { "type": "boolean", "description": "True only if the turn names a specific premise, scope, mechanism or step of the engaged claim." },
           "seeded_choice": { "type": ["string", "null"], "description": "The derivation (run_seed, round, roster_index) and the result for the speaker chosen." },
+          "reassigned_from": { "type": ["string", "null"], "description": "Set when the turn was reassigned at the engagement cap (Decision 4, amendment 1a): the member originally selected for a fourth engagement turn in the round. Null otherwise." },
           "speaker_member_id": { "type": "string" },
           "move": {
             "type": "string",

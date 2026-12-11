@@ -112,6 +112,8 @@ foreach ($t in $turns) {
         $p = [string](Get-Field $t "prompted_by_turn_id")
         if ([string]::IsNullOrWhiteSpace($p)) {
             $d10Failures.Add("G-D10: follow_up '$($t.turn_id)' has no prompted_by_turn_id")
+        } elseif (-not $claimRound.ContainsKey($p)) {
+            $d10Failures.Add("G-D10: follow_up '$($t.turn_id)' is prompted by '$p', which is not a turn in this run (dangling prompt)")
         }
     }
 }

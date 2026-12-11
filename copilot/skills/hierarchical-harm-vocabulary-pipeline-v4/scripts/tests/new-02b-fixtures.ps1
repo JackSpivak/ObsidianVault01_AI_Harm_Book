@@ -88,6 +88,40 @@ $Cases = @(
              [pscustomobject]@{ turn_id = "T-R2-05"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; response = $resp })
            $l.turns = @($l.turns) + $extra } },
 
+    @{ name = "24-d10-dangling-prompt"; want = 1; trips = @("G-D10");
+       # A follow_up names a prompting turn (T-R9-99) that does not exist in the run. The prompt
+       # is present but dangling, which G-D10 must reject. The response clears the 100-word floor,
+       # so only the dangling prompt trips.
+       build = { param($l)
+           $resp = "A responsive follow-up that carries the exchange forward rather than restating the original claim. It takes up the step the earlier reply named and proposes the test that would establish or refute the condition, stated so that a later turn can engage it on its own terms. The test is to find a case within the category that the condition fails to explain. If the condition explains every such case, the scope it claims is the scope it has. If one case resists it, the claim must narrow its scope or name the further condition it depends on, and that is a concrete point of disagreement. The reply is written so that its premise is visible, which is what makes a follow-up responsive rather than merely additional, and the dependence on an unnamed prior turn is what this case is built to expose."
+           $l.turns = @($l.turns) + [pscustomobject]@{ turn_id = "T-R2-02"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-03"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R9-99"; response = $resp } } },
+
+    @{ name = "23-reassignment-repeats-to-cap"; want = 0; trips = @();
+       # Models the live cap rule (Decision 4, amendment 1a) applied repeatedly: R-02 is selected
+       # for five round-2 turns, including the base's own T-R2-01. The cap keeps three and
+       # reassigns the rest, with reassigned_from set. The result must PASS G-D12.
+       # A rule that reassigns only the first excess turn would leave R-02 at four and fail here.
+       build = { param($l)
+           $resp = "A substantive reply that names a specific step of the claim: the argument moves from an observed case to a general condition without showing that the observed case is representative, and the scope of the general condition is left open, so the claim cannot yet be tested against a contrary case that the condition would have to explain. The responsive point is that a single observed case cannot establish the condition for every case in its category, and the argument should either state the class of cases it covers or accept that the condition is local. Until the scope is stated, a contrary case that the condition would have to explain remains open, and the claim is only as general as its least general example."
+           $load = @{ "R-02" = 1 }
+           $members = @("R-03","R-04")
+           $added = @()
+           $n = 3
+           foreach ($i in 1..4) {
+               $id = "T-R2-" + $n.ToString("00"); $n++
+               if (-not $load.ContainsKey("R-02")) { $load["R-02"] = 0 }
+               if ($load["R-02"] -lt 3) {
+                   $load["R-02"]++
+                   $added += [pscustomobject]@{ turn_id=$id; round=2; turn_kind="follow_up"; speaker_member_id="R-02"; substantive=$true; engages_claim_turn_id="T-R1-01"; prompted_by_turn_id="T-R2-01"; response=$resp; reassigned_from=$null }
+               } else {
+                   $to = @($members | Where-Object { -not $load.ContainsKey($_) -or $load[$_] -lt 3 })[0]
+                   if (-not $load.ContainsKey($to)) { $load[$to] = 0 }
+                   $load[$to]++
+                   $added += [pscustomobject]@{ turn_id=$id; round=2; turn_kind="follow_up"; speaker_member_id=$to; substantive=$true; engages_claim_turn_id="T-R1-01"; prompted_by_turn_id="T-R2-01"; response=$resp; reassigned_from="R-02" }
+               }
+           }
+           $l.turns = @($l.turns) + $added } },
+
     @{ name = "31-short-engagement-honest"; want = 0; trips = @();
        # A reoffer of 12 words is below the 50-word floor. It is honest and does NOT fail the
        # gate; it simply does not count toward the quorum (Decision 4). The checker must not punish it.

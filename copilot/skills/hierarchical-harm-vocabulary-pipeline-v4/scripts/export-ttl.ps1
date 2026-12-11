@@ -312,7 +312,7 @@ $knownPass = @('pass_number', 'new_concepts_added', 'marginal_yield_pct', 'satur
 $knownTurn = @('turn_id', 'round', 'turn_kind', 'prompted_by_turn_id', 'engages_claim_turn_id', 'substantive',
     'speaker_member_id', 'move', 'target_turn_id', 'target_speaker_member_id',
     'target_claim', 'steelman', 'latched_premise', 'anti_centroid_entry', 'response', 'consequence',
-    'seeded_choice', 'override_reason')
+    'seeded_choice', 'override_reason', 'reassigned_from')
 $knownDelta = @('delta_id', 'turn_id', 'round', 'speaker_member_id', 'delta_type', 'target_concept_ids',
     'proposed_label', 'mechanism', 'evidence_anchor', 'rationale', 'disposition', 'disposition_reason',
     'merged_into_delta_id')
