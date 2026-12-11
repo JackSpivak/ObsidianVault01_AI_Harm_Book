@@ -294,17 +294,17 @@ $projections = Get-LedgerArray $ledger "projections"
 # ---------------------------------------------------------------------------
 
 $knownTop = @('run_id', 'domain', 'run_seed', 'deliberation_mode', 'active_stage', 'completed_stages',
-    'trajectory_hash', 'scheme', 'persona_budget', 'roster', 'raw_inventory', 'projections', 'turns',
+    'trajectory_hash', 'scheme', 'persona_budget', 'roster', 'raw_inventory', 'projections', 'turns', 'hint_rejections',
     'candidate_deltas', 'saturation_notes', 'iteration_log', 'concepts', 'dissents')
 $knownScheme = @('scheme_iri', 'scheme_label')
 $knownMember = @('id', 'historical_figure', 'tradition', 'archetype', 'dimensions',
     'dimension_word_counts', 'rival_ids', 'centroid_note')
 $knownDims = @('core_perspective', 'mental_models', 'communication_style', 'rules_of_engagement', 'blind_spots_and_friction')
 $knownInv = @('inventory_id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text',
-    'verb_of_injury', 'harm_mechanism', 'domain_of_impact', 'extraction_notes')
+    'verb_of_injury', 'harm_mechanism', 'domain_of_impact', 'extraction_notes', 'candidate_parent_hints')
 $knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text', 'harm_mechanism',
     'domain_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
-    'related_ids', 'close_match_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15')
+    'related_ids', 'close_match_ids', 'origin_hint_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15')
 $knownDissent = @('dissent_id', 'turn_ids', 'concept_ids', 'member_ids', 'opposing_traditions',
     'target_claim_or_recommendation', 'non_negotiable_principle', 'failure_mode',
     'conditions_under_which_it_holds', 'summary', 'disposition', 'disposition_reason')

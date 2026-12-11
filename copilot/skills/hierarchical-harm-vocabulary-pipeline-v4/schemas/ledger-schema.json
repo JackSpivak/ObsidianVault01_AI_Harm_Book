@@ -47,6 +47,7 @@
         "02-domain-enumerator",
         "02b-deliberator",
         "03-perspective-iterator",
+        "03b-hierarchy",
         "04-metadata-populator",
         "05-exporter",
         "completed"
@@ -213,7 +214,33 @@
           "verb_of_injury": { "type": "string" },
           "harm_mechanism": { "type": "string" },
           "domain_of_impact": { "type": "string" },
-          "extraction_notes": { "type": "string" }
+          "extraction_notes": { "type": "string" },
+          "candidate_parent_hints": {
+            "type": "array",
+            "description": "Optional. Recorded at stage 02 only when a council member's own words identify a higher-level group that this harm falls under, in any phrasing. Loose gate: a hint is a lead for stage 03b, not evidence of a grouping. Absent or empty means no hint was recorded, which is the normal state. Every hint is consumed by 03b and must be adopted or rejected there; none may be ignored.",
+            "items": {
+              "type": "object",
+              "required": ["hint_text", "source_member_id", "basis"],
+              "properties": {
+                "hint_id": { "type": "string", "description": "Stable id, e.g. HINT-001. Assigned at stage 02 and referenced by 03b when it adopts or rejects the hint." },
+                "hint_text": { "type": "string", "description": "The grouping as named, e.g. 'harms to the body'." },
+                "source_member_id": { "type": "string", "description": "Roster id of the member who named the grouping." },
+                "basis": { "type": "string", "description": "Quotation of the member's own words that name the grouping. Required. The enumerator must not paraphrase or infer it." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hint_rejections": {
+      "type": "array",
+      "description": "Written by 03b-hierarchy. One record per candidate_parent_hints entry that was rejected rather than adopted. Together with concepts[].origin_hint_ids this must account for every hint_id (gate G-H2). A rejection with no reason fails the gate.",
+      "items": {
+        "type": "object",
+        "required": ["hint_id", "reason"],
+        "properties": {
+          "hint_id": { "type": "string" },
+          "reason": { "type": "string", "minLength": 1, "description": "Which test the grouping failed: no children fit, a child contradicts it, or an existing parent already covers it." }
         }
       }
     },
@@ -267,6 +294,11 @@
           "broader_ids": {
             "type": "array",
             "items": { "type": "string" }
+          },
+          "origin_hint_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional. The hint_id values (from raw_inventory[].candidate_parent_hints) that this concept's parent was adopted from. Present only on a concept whose parent came from a hint. The 03b gate requires every hint_id to appear here or in a rejection record."
           },
           "narrower_ids": {
             "type": "array",

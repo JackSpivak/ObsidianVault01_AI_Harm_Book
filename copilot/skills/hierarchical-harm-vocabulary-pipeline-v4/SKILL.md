@@ -51,11 +51,18 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Advance: set `ledger.active_stage` to `"03-perspective-iterator"`. G-D6 (P14 delta consumption) is enforced in stage 03.
 
 4. `03-perspective-iterator` (`modules/03-perspective-iterator.md`)
+   - Note: stage 03 no longer places hierarchy. Placement belongs to `03b-hierarchy`.
    - Input: `ledger.roster`, `ledger.raw_inventory`, `ledger.turns[]`, `ledger.candidate_deltas[]`, `ledger.dissents[]`, and current `ledger.concepts`.
    - Output: Asymmetrical candidate concept tree/leaves in `ledger.concepts` (synthesis), plus additional non-overlapping leaves from uptake-driven sweeps; neighbor comparison/absorption/saturation notes; delta dispositions; dissent handling.
    - Gate: P14 consumption — every `candidate_delta` has a disposition in the same pass (`adopted` / `rejected` with reason / `merged_into`); no "deferred". P4 uptake — every node-critique names target node, steelmans mechanism/provenance, then states omission/misclassification/over-abstraction. Stop when marginal new leaf discovery drops below 10% across a full sweep **or** when Saturation & Convergence Gate conditions are met for remaining open branches (record which). Asymmetry and scope integrity must hold.
 
-5. `04-metadata-populator` (`modules/04-metadata-populator.md`)
+5. `03b-hierarchy` (`modules/03b-hierarchy.md`)
+   - Input: complete `ledger.concepts` (all leaves exist), `ledger.raw_inventory[].candidate_parent_hints`, `ledger.roster`, `ledger.turns`, `ledger.dissents`.
+   - Output: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `node_type`, `top_concept_justification` on `ledger.concepts`; suggested parent concepts; `ledger.hint_rejections[]`.
+   - Gate: G-H1 order; G-H2 hint accounting (every `hint_id` adopted via `origin_hint_ids` or rejected with reason); G-H3 placement (placed or justified top-level); G-H4 suggested-node guards (Decision 1B); G-H5 attested-parent citation; G-H6 acyclic and resolving.
+   - Advance: set `ledger.active_stage` to `"04-metadata-populator"` only when G-H1 to G-H6 all pass.
+
+6. `04-metadata-populator` (`modules/04-metadata-populator.md`)
    - Input: Merged `ledger.concepts` and `schemas/concept-property-spec.json`.
    - Output: Full records written to each concept's `properties` object in controlled batches (default: 4 concepts per turn), with `status: "metadata_complete"` once populated.
    - Gate: Every property the spec assigns to this stage is populated within its cardinality and word budget, every required property is present, and every `prov:wasDerivedFrom` object is an absolute IRI before marking `metadata_complete`.

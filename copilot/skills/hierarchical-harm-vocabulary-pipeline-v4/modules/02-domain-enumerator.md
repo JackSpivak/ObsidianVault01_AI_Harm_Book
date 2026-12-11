@@ -25,6 +25,16 @@ Run granular, source-grounded enumeration of candidate harm types across the cal
    - `verb_of_injury` or `harm_mechanism` (concise causal/mechanism statement)
    - `domain_of_impact` (as documented: physical, relational, political, epistemic, ontological, institutional, etc.)
    - `extraction_notes`
+   - `candidate_parent_hints` (optional; see step 5)
+5. **Hint capture (loose gate, stage 02 only).** Record a `candidate_parent_hint` on an inventory item when a council member's **own words** identify a higher-level group that this harm falls under, in any phrasing. Examples that qualify: "one of many possible harms to the body"; "a harm of the psyche, as opposed to the body"; "a kind of injury to the polity". Each hint carries:
+   - `hint_id` (e.g. `HINT-001`, stable within the run),
+   - `hint_text` (the grouping as named, e.g. "harms to the body"),
+   - `source_member_id` (the roster id of the member who named it),
+   - `basis` (a **verbatim quotation** of the member's words that name the grouping).
+   - **Never infer.** A grouping you notice yourself, because several items share a mechanism, is **not** a hint. Recording it would turn every shared mechanism into a "grouping". If no member said it, record nothing.
+   - **Empty is normal.** Most items carry no hints. Do not invent one to fill the field.
+   - **Do not drop a hint you have recorded.** Every hint is consumed by `03b-hierarchy` and must be adopted or rejected there with a reason. Recording one is a commitment that it will be used.
+   - A hint is a lead, not a conclusion. Do not treat it as a parent, do not write `broader`, and do not decide whether the grouping is correct: that is `03b`'s job.
 
 ### Phase 2 — Grounded Projections (No Cross-Examination, No Synthesis)
 1. For each roster member, record a brief projection grounded in their raw inventory items: the foundational mechanism(s) of harm they would foreground first, with inventory ids as anchors.
@@ -37,6 +47,7 @@ Run granular, source-grounded enumeration of candidate harm types across the cal
 - Preserve concrete impacts even when a tradition frames them as secondary.
 - Do not force a top-level branch per tradition; branches emerge from evidence.
 - Do not write `ledger.concepts` in this stage.
+- Record a grouping only when a council member's own words name it (`candidate_parent_hints`, Phase 1 step 5). Never infer one from shared mechanisms, and never drop a recorded hint: 03b must adopt or reject each.
 
 ## Ledger Output
 Write `ledger.raw_inventory` (and projection notes in `ledger.saturation_notes` or extraction notes as needed). Record `02-domain-enumerator` in `ledger.completed_stages`, and set `ledger.active_stage` to `"02b-deliberator"`. Do not append synthesized leaves to `ledger.concepts`.
