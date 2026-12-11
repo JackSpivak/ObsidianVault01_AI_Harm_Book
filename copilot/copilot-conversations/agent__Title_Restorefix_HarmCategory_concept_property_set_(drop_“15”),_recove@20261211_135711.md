@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
 tags:
   - copilot-conversation
 topic: "Restoring HarmCategory concept properties"
-usage: '{"usedTokens":221990,"contextWindow":1000000,"updatedAt":1797028320145}'
+usage: '{"usedTokens":224877,"contextWindow":1000000,"updatedAt":1797028915797}'
 ---
 
 **user**: Title: Restore/fix HarmCategory concept property set (drop “15”), recover Draft Model fields, wire budgets/rules
@@ -940,3 +940,46 @@ One thing I'd want to settle separately: whether a response that names a specifi
 
 Which do you choose, A or B, and do you agree on acknowledgement counting when it names the specific step?
 [Timestamp: 2026/12/11 15:31:54]
+
+**user**: you say a claim may never be vetted.  we don't actually have vetting.  we have engagement that qualifies if it meets the criterion which we have established.  you are right.  any engagement that counts needs to be substantive
+[Timestamp: 2026/12/11 15:39:24]
+
+**ai**: You're right, and the correction matters. I used "vetting" as if it were something the rule delivers. It isn't. What the rule can deliver is *engagement*, and only engagement that meets the substantive criterion counts toward anything. Vetting, in the strong sense, is a judgement about the claim, which the mechanism does not make and should not pretend to make. So I'll use "engaged" and "substantive engagement" from here on.
+
+Recording that:Recorded as an amendment to Decision 4, above the initial-round row.
+
+Where Decision 4 now stands:
+
+- **Initial round:** every seated member speaks once, seeded order, spontaneous openings bound by P2.
+- **Rival graph:** a target only once the rival has spoken; governs responses, not access.
+- **Re-offer:** an unengaged claim goes to a seeded responder from everyone except its author, in the next round, using the run seed with the round number.
+- **Substantive engagement:** a response counts only if it names a specific premise, scope, mechanism or step. Acknowledgement counts when it names the step. The vocabulary is confirmation, qualification, acknowledgement, challenge, expansion, extension and reframing, and the list is open.
+- **What it does not do:** it produces engagement, not vetting. The log now says so explicitly.
+
+I also need to flag one thing I got wrong in an earlier answer in this thread. I said a claim "may never be vetted", which implied the mechanism was supposed to vet. Your correction is the right one, and the log now carries it.
+
+**Not yet done:** the 02b module still has the old Phase 1, speaker selection still uses connection only, and G-D5 still counts turns, not engagement. Those are the implementation, and I haven't changed them.
+
+Before I edit 02b, one question only you can answer: should the re-offer rule apply to the *initial round's* unengaged claims only, or to any claim that is still unengaged after any later round? I'd default to "any later round, until engaged or the run's rounds end", but it changes how many turns a run produces, so I want your call.
+<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/11 15:39:24]
+
+**user**: lets go with the first two rounds.  irt if does not elicit engagement after two rounds stop offering.   Also, i think its important to note that engagement is important not only because it offers new HarmCategories
+[Timestamp: 2026/12/11 15:41:47]
+
+**ai**: Recording the two-round limit, and the reason you just gave.Recorded. The re-offer limit is now two rounds, and the log states that engagement is valued beyond the categories it yields.
+
+Decision 4 now has these parts, all recorded:
+
+- **Initial round:** every seated member speaks once, in seeded order, with spontaneous openings bound by P2.
+- **Rival graph:** governs responses. A rival is a target only after it has spoken.
+- **Re-offer:** an unengaged claim is offered in the next round and, if still unengaged, once more, then stops.
+- **Substantive engagement:** a response counts only if it names a specific premise, scope, mechanism or step. The response vocabulary is open.
+- **Purpose:** engagement tests and sharpens claims. New categories are one outcome of it, not the measure of it.
+
+Two things are still not done:
+
+- **Implementation.** The 02b module (Phase 1 and speaker selection) and G-D5 are unchanged, so no run yet behaves this way.
+- **A measurement caution.** I'd like to add, in the decision text itself, that the run's value is not reported by category count alone. The log now says it, but the exporter's report and the session summary do not yet reflect it. Shall I check whether any metric currently reports categories as the headline result?
+<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/11 15:41:47]
