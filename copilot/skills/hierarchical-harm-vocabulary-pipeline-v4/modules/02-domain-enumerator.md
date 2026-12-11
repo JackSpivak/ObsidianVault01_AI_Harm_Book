@@ -31,6 +31,8 @@ Run granular, source-grounded enumeration of candidate harm types across the cal
    - `hint_text` (the grouping as named, e.g. "harms to the body"),
    - `source_member_id` (the roster id of the member who named it),
    - `basis` (a **verbatim quotation** of the member's words that name the grouping).
+   - `quote_record` (**required**, written at the moment the hint is captured): `member_id` (the same as `source_member_id`), `words` (the exact words the member used, copied character for character, and equal to `basis` after whitespace normalisation), and `source` (where the words came from: a persona dimension such as `roster R-03 mental_models`, a projection, or a turn id). The quote record is what 03b checks against. A hint without one fails the verbatim check and cannot be accounted for.
+   - Copy the words from the member's own text. Do not reconstruct them from memory or from a summary. If the words cannot be located exactly in their source, the hint is not recorded.
    - **Never infer.** A grouping you notice yourself, because several items share a mechanism, is **not** a hint. Recording it would turn every shared mechanism into a "grouping". If no member said it, record nothing.
    - **Empty is normal.** Most items carry no hints. Do not invent one to fill the field.
    - **Do not drop a hint you have recorded.** Every hint is consumed by `03b-hierarchy` and must be adopted or rejected there with a reason. Recording one is a commitment that it will be used.

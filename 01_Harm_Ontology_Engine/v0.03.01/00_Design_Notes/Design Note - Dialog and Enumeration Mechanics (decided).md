@@ -72,6 +72,19 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Status.** Settled (design). Implemented: hint field, origin trace and rejection record in the schema and exporter; gates G-H2, G-H3 and G-H6 as scripts with eight passing regression cases; one runner. Prose only: G-H1 (order), G-H4 (editorial guards), G-H5 (attested citation). Not implemented: the verbatim check that `basis` quotes a member's words. No run has yet reached 03b.
 
+## 3a. Verbatim check on hint basis (author-confirmed 2026-12-11)
+
+**Decision.** The verbatim check compares a hint's `basis` against a **stored quote record**, captured when the hint is captured at stage 02. It does not compare against deliberation turn text.
+
+**Why.** A hint is captured at stage 02, before any deliberation turn exists. A member's words for a hint may never be repeated in a turn. Comparing against turn text would fail accurate quotes that were simply never repeated, so the check would measure whether a member happened to speak again, not whether the quote is true.
+
+**Mechanism.**
+1. At capture (stage 02), each `candidate_parent_hints` entry is written with its `basis` and a `quote_record`: the source member, the exact words, and the source the words came from (for example a turn, a projection, or a roster dimension).
+2. The verbatim check runs against `quote_record`, requiring the `basis` to match the stored words exactly after whitespace normalisation.
+3. The turn text is not a source for this check. It may be a source for a hint captured from a turn, and that is recorded in the quote record's source field.
+
+**Status.** Settled (author-confirmed). Implemented in the schema (`quote_record` required on every hint) and in `check-hint-accounting.ps1`, tested by cases 13 to 15. The stage 02 module now instructs the quote record at capture (step 5). Not verified: whether a live enumeration writes faithful records, since no run has yet been captured under the rule. The check confirms internal consistency; it cannot confirm the stored words are what the member said.
+
 ## 4. Participation and the initial round (Decision 4)
 
 **Decision.** Every seated member speaks once in the initial round. Silence cannot count toward the quorum.
@@ -134,6 +147,7 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 - **Verbatim `basis` check.** Not implemented. Nothing verifies a quoted hint matches a member's words.
 - **Real-run evidence.** No run has tested 02b under the new rules or reached 03b. Whether the hint field is populated in practice is unknown.
 - **Metric.** No report should present category count as the headline result of a run.
+- **Critiques are not produced by deliberation (open, found 2026-12-11).** Stage 03 Phase C needs P4 critiques of concepts (steelman, critique type, consequence). The 02b engagement rules produce responses to claims, not critiques of concepts, so a deliberation run supplies no input to Phase C. Phase C cannot run on the engagement test run (`ancient-council__2026-12-12-engagement-test-s1`), which stops at a partly complete stage 03 with saturation not reached. Open: whether 02b should emit concept critiques, or whether Phase C should generate its own, and who authors them.
 
 ## 7. Issue register
 

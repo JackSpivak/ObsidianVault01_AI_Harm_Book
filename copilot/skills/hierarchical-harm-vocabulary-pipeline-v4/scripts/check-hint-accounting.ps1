@@ -57,6 +57,25 @@ foreach ($item in $inventory) {
         } else {
             $register[$id] = $item.inventory_id
         }
+
+        # Verbatim check (Decision 3B amendment 2): basis must equal the stored quote record.
+        # Compared against the stored record captured at stage 02, not deliberation turn text.
+        $qr = $h.quote_record
+        if ($null -eq $qr) {
+            $failures.Add("hint '$id': no quote_record stored at capture, so the verbatim check cannot run")
+            continue
+        }
+        $norm = { param($s) (([string]$s) -replace '\s+', ' ').Trim() }
+        $basisNorm = & $norm $h.basis
+        $wordsNorm = & $norm $qr.words
+        if ([string]::IsNullOrWhiteSpace($wordsNorm)) {
+            $failures.Add("hint '$id': quote_record.words is empty")
+        } elseif ($basisNorm -ne $wordsNorm) {
+            $failures.Add("hint '$id': basis does not match its quote_record (not verbatim)")
+        }
+        if ([string]$qr.member_id -ne [string]$h.source_member_id) {
+            $failures.Add("hint '$id': quote_record.member_id '$($qr.member_id)' does not match source_member_id '$($h.source_member_id)'")
+        }
     }
 }
 

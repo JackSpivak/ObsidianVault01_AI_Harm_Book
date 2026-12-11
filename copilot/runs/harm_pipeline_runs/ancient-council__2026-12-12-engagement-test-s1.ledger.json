@@ -589,22 +589,23 @@
                        },
     "run_seed":  "a3f1",
     "deliberation_mode":  "deep",
-    "active_stage":  "02b-deliberator",
+    "active_stage":  "03-perspective-iterator",
     "completed_stages":  [
                              "01-council-instantiator",
                              "02-domain-enumerator"
                          ],
-    "candidate_deltas":  [
-
-                         ],
     "dissents":  [
 
                  ],
-    "concepts":  [
-
-                 ],
     "iteration_log":  [
-
+                          {
+                              "pass_number":  1,
+                              "new_concepts_added":  23,
+                              "marginal_yield_pct":  null,
+                              "saturation_reached":  false,
+                              "saturation_gate":  "not evaluated: marginal yield is undefined for pass 1 (zero leaves before the pass). Phase E\u0027s formula needs a prior tree. Saturation cannot be reached until a second pass runs over the same leaves.",
+                              "notes":  "Initial synthesis from 11 adopted deltas and 12 inventory-only items. No dissents to handle. Phase C cross-examination sweeps not run: they need the P4 uptake critiques, which stage 02b did not produce for this run."
+                          }
                       ],
     "projections":  [
 
@@ -1175,6 +1176,843 @@
                                           "type":  "no_change"
                                       },
                       "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-23",
+                      "round":  2,
+                      "turn_kind":  "follow_up",
+                      "prompted_by_turn_id":  "T-R2-14",
+                      "engages_claim_turn_id":  "T-R1-03",
+                      "substantive":  true,
+                      "seeded_choice":  "follow-up responder by seeded round-2 order after the prompt\u0027s speaker",
+                      "speaker_member_id":  "R-07",
+                      "move":  null,
+                      "target_turn_id":  "T-R2-14",
+                      "target_speaker_member_id":  "R-11",
+                      "target_claim":  "Harm is disturbance of balance between body and regimen, showing as observable crisis.",
+                      "steelman":  null,
+                      "latched_premise":  "the humours as a balance that can be lost by excess or deficit of regimen",
+                      "anti_centroid_entry":  null,
+                      "response":  "A responsive follow-up that carries the exchange forward rather than restating either claim. The prompting reoffer named a specific step, and this reply takes that step up directly. It identifies the place where the claim\u0027s premise carries the weight and asks what the premise must supply for that weight to hold. Stated plainly, the earlier engagement showed that the general condition is not established by a single case, and this turn proposes the test that would establish it: find a case within the category that the condition fails to explain. If the condition explains every such case, the scope it claims is the scope it has. If one case resists it, the claim must either narrow its scope or name the further condition it depends on. That is a concrete point of disagreement, stated so that a later turn can engage it on its own terms rather than on the strength of the earlier assertion.",
+                      "consequence":  {
+                                          "ref":  "follow-up recorded; engagement continues",
+                                          "type":  "no_change"
+                                      },
+                      "override_reason":  null,
+                      "reassigned_from":  null
                   }
-              ]
+              ],
+    "engagement_note":  "Stage 02b complete for the engagement test. Rounds 1 and 2 are written, plus one follow-up (T-R2-23, prompted by T-R2-14). All responses were written by the author\u0027s assistant under the 02b rules, not produced by an independent council. Structure and gates are verified; the content is generated text and is not evidence of how a real council would engage. Round 2 predates the reassignment rule; the live cap was not triggered (max load 3), so the cap was not exercised on this run. The stress run exercises it.",
+    "candidate_deltas":  [
+                             {
+                                 "delta_id":  "D-001",
+                                 "turn_id":  "T-R1-01",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-01",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Dishabituation of virtue (ethical deformation)",
+                                 "mechanism":  "Repeated voluntary acts contrary to proportion form a stable hexis that bends perception and desire away from the mean, making wrongful action feel choiceworthy.",
+                                 "evidence_anchor":  "INV-R01-01",
+                                 "rationale":  "Opening claim. Character deformation is a harm that accrues through habit, so the first question is what the repetition has made of the agent, not what one act did to another.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R01-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-002",
+                                 "turn_id":  "T-R1-02",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-10",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Ego-clinging/fixation (dualistic grasping)",
+                                 "mechanism":  "Mind grasps appearances and self as solid, generating fear, aggression, and karmic repetition that imprison beings in samsaric suffering.",
+                                 "evidence_anchor":  "INV-R10-01",
+                                 "rationale":  "Spontaneous opening, no spoken rival yet. Harm arises where a fixed self is taken as the thing being protected, and that fixation keeps generating fear and aggression.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R10-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-003",
+                                 "turn_id":  "T-R1-03",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-03",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Pathological imbalance of body and regimen",
+                                 "mechanism":  "Disease arises when humors, environment, diet, and exertion fall out of proportion, producing observable crisis, pain, weakness, or death if the course is not rightly read.",
+                                 "evidence_anchor":  "INV-R03-01",
+                                 "rationale":  "Spontaneous opening. Disease is a proportion that has gone out of order, and the diagnostic question is when the imbalance becomes visible, not only what it is.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R03-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-004",
+                                 "turn_id":  "T-R1-04",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-04",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Soul-corruption through injustice",
+                                 "mechanism":  "Committing injustice damages the agent\u0027s own soul more than suffering injustice, because it disorders the part by which one lives well.",
+                                 "evidence_anchor":  "INV-R04-02",
+                                 "rationale":  "Spontaneous opening. The harm is first to the agent, through disorder in the parts of the soul, before any external victim is named.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R04-02.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-005",
+                                 "turn_id":  "T-R1-05",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-07",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Coercive overgovernance",
+                                 "mechanism":  "Rulers multiply prohibitions, taxes, weapons, and interventions, provoking resistance, scarcity, and disorder as the forced system reverses.",
+                                 "evidence_anchor":  "INV-R07-01",
+                                 "rationale":  "Spontaneous opening. Interventions multiply and provoke resistance, so the first harm is the response the ruler\u0027s own action calls up.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R07-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-006",
+                                 "turn_id":  "T-R1-06",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-11",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Broken lineage transmission",
+                                 "mechanism":  "Teachings transmitted without accurate translation, verified source, or lineage continuity produce counterfeit realization and misguide practitioners.",
+                                 "evidence_anchor":  "INV-R11-01",
+                                 "rationale":  "Spontaneous opening. A teaching passed without verified source yields something that looks like realization but is not, and the harm is in the transmission.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R11-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-007",
+                                 "turn_id":  "T-R1-07",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-09",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Name-role disorder (misaligned speech and office)",
+                                 "mechanism":  "When names and roles do not correspond, speech becomes unreliable, duties are evaded, punishment misses its target, and people lose secure standing in relation.",
+                                 "evidence_anchor":  "INV-R09-01",
+                                 "rationale":  "Spontaneous opening. The harm is a mismatch between what someone is called and what they do, and it spreads by making punishment miss its target.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R09-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-008",
+                                 "turn_id":  "T-R1-08",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-02",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Corrupted assent to impression",
+                                 "mechanism":  "The agent grants assent to an impression that treats an indifferent external as morally decisive, thereby enslaving the prohairesis to fear, desire, or anger.",
+                                 "evidence_anchor":  "INV-R02-01",
+                                 "rationale":  "Spontaneous opening. The harm is in the agent\u0027s own assent, which makes an indifferent thing authoritative, so the harm is located in the judgment.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R02-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-009",
+                                 "turn_id":  "T-R1-09",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-05",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Social-reason betrayal (injustice to the whole)",
+                                 "mechanism":  "Acting against the rational common good injures the agent\u0027s own ruling faculty and tears the social organism, turning a person into a limb cut off from the body.",
+                                 "evidence_anchor":  "INV-R05-01",
+                                 "rationale":  "Spontaneous opening. Betrayal of the social whole injures the one who betrays it, through the faculty that governs them.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R05-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-010",
+                                 "turn_id":  "T-R1-10",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-06",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Bodily pain and disease",
+                                 "mechanism":  "Atomic/material disruptions produce disease, injury, hunger, and physical pain, which are primary evils when not removed or understood.",
+                                 "evidence_anchor":  "INV-R06-01",
+                                 "rationale":  "Spontaneous opening. Physical pain is a harm that does not depend on belief, and its removal is the first measure of the good.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R06-01.",
+                                 "merged_into_delta_id":  null
+                             },
+                             {
+                                 "delta_id":  "D-011",
+                                 "turn_id":  "T-R1-11",
+                                 "round":  1,
+                                 "speaker_member_id":  "R-08",
+                                 "delta_type":  "new_leaf",
+                                 "target_concept_ids":  [
+
+                                                        ],
+                                 "proposed_label":  "Rigid perspective-fixing (one-sided naming)",
+                                 "mechanism":  "A single standpoint is imposed as universal, turning contingent names into rigid judgments that mutilate alternative ways of living and perceiving.",
+                                 "evidence_anchor":  "INV-R08-01",
+                                 "rationale":  "Spontaneous opening. Fixing a judgment as universal injures the beings it classifies, so the harm is in the classification itself.",
+                                 "disposition":  "adopted",
+                                 "disposition_reason":  "Distinct mechanism grounded in a named primary text (Textual Provenance met); not a duplicate of another delta\u0027s mechanism (checked across all 11). Realised as a new leaf for inventory item INV-R08-01.",
+                                 "merged_into_delta_id":  null
+                             }
+                         ],
+    "concepts":  [
+                     {
+                         "id":  "AC-01",
+                         "prefLabel":  "Dishabituation of virtue (ethical deformation)",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_text":  "Nicomachean Ethics II.1-6; III.5",
+                         "harm_mechanism":  "Repeated voluntary acts contrary to proportion form a stable hexis that bends perception and desire away from the mean, making wrongful action feel choiceworthy.",
+                         "domain_of_impact":  "ethical, relational, civic",
+                         "debate_origin":  "Realised from D-001 raised in T-R1-01 by R-01.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R01-01"
+                     },
+                     {
+                         "id":  "AC-02",
+                         "prefLabel":  "Injustice as disproportionate taking",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_text":  "Nicomachean Ethics V.1-5; Politics I-II",
+                         "harm_mechanism":  "A person or institution takes unequal shares or violates corrective proportion, damaging civic friendship and the common life that makes flourishing possible.",
+                         "domain_of_impact":  "political, institutional, relational",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R01-02"
+                     },
+                     {
+                         "id":  "AC-03",
+                         "prefLabel":  "Akrasia (incontinence of practical reason)",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_text":  "Nicomachean Ethics VII.1-10",
+                         "harm_mechanism":  "Appetite or passion temporarily disables the agent\u0027s grasp of the particular conclusion of deliberation, producing action against one\u0027s own better judgment.",
+                         "domain_of_impact":  "ethical, psychological",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R01-03"
+                     },
+                     {
+                         "id":  "AC-04",
+                         "prefLabel":  "Corrupted assent to impression",
+                         "tradition":  "Epictetan Stoicism",
+                         "archetype":  "Prohairesis Guardian",
+                         "author_figure":  "Epictetus",
+                         "source_text":  "Enchiridion 1-5, 20; Discourses I.18, I.28",
+                         "harm_mechanism":  "The agent grants assent to an impression that treats an indifferent external as morally decisive, thereby enslaving the prohairesis to fear, desire, or anger.",
+                         "domain_of_impact":  "ethical, psychological",
+                         "debate_origin":  "Realised from D-008 raised in T-R1-08 by R-02.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R02-01"
+                     },
+                     {
+                         "id":  "AC-05",
+                         "prefLabel":  "Role-betrayal through misplaced concern",
+                         "tradition":  "Epictetan Stoicism",
+                         "archetype":  "Prohairesis Guardian",
+                         "author_figure":  "Epictetus",
+                         "source_text":  "Discourses II.10; Enchiridion 17, 30",
+                         "harm_mechanism":  "By investing moral energy in what is not up to us, the person fails the duties of their roles (human, kin, citizen) and damages character and social trust.",
+                         "domain_of_impact":  "ethical, relational, civic",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R02-02"
+                     },
+                     {
+                         "id":  "AC-06",
+                         "prefLabel":  "Pathological imbalance of body and regimen",
+                         "tradition":  "Hippocratic Medicine",
+                         "archetype":  "Clinical Observer",
+                         "author_figure":  "Hippocrates",
+                         "source_text":  "On the Nature of Man; Regimen in Acute Diseases; Epidemics I, III",
+                         "harm_mechanism":  "Disease arises when humors, environment, diet, and exertion fall out of proportion, producing observable crisis, pain, weakness, or death if the course is not rightly read.",
+                         "domain_of_impact":  "somatic, biological, subsistence",
+                         "debate_origin":  "Realised from D-003 raised in T-R1-03 by R-03.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R03-01"
+                     },
+                     {
+                         "id":  "AC-07",
+                         "prefLabel":  "Iatrogenic harm by untimely intervention",
+                         "tradition":  "Hippocratic Medicine",
+                         "archetype":  "Clinical Observer",
+                         "author_figure":  "Hippocrates",
+                         "source_text":  "Epidemics I.11; Aphorisms I.1; On Ancient Medicine",
+                         "harm_mechanism":  "A physician\u0027s intervention, applied without regard to constitution, season, timing, or limit, worsens the patient\u0027s condition and may hasten decline.",
+                         "domain_of_impact":  "somatic, institutional, epistemic",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R03-02"
+                     },
+                     {
+                         "id":  "AC-08",
+                         "prefLabel":  "Unexamined ignorance (false knowledge)",
+                         "tradition":  "Socratic Elenchus",
+                         "archetype":  "Elenctic Examiner",
+                         "author_figure":  "Socrates",
+                         "source_text":  "Plato, Apology 29a-30c; Meno 84a-c",
+                         "harm_mechanism":  "A person acts confidently on unexamined beliefs, causing injustice to self and others while believing they pursue the good.",
+                         "domain_of_impact":  "epistemic, ethical, civic",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R04-01"
+                     },
+                     {
+                         "id":  "AC-09",
+                         "prefLabel":  "Soul-corruption through injustice",
+                         "tradition":  "Socratic Elenchus",
+                         "archetype":  "Elenctic Examiner",
+                         "author_figure":  "Socrates",
+                         "source_text":  "Plato, Gorgias 474c-477a, 509c; Crito 49a-d",
+                         "harm_mechanism":  "Committing injustice damages the agent\u0027s own soul more than suffering injustice, because it disorders the part by which one lives well.",
+                         "domain_of_impact":  "ethical, psychological, relational",
+                         "debate_origin":  "Realised from D-004 raised in T-R1-04 by R-04.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R04-02"
+                     },
+                     {
+                         "id":  "AC-10",
+                         "prefLabel":  "Social-reason betrayal (injustice to the whole)",
+                         "tradition":  "Antonine Stoicism",
+                         "archetype":  "Contemplative Ruler",
+                         "author_figure":  "Marcus Aurelius",
+                         "source_text":  "Meditations 2.1, 4.3, 9.22-23",
+                         "harm_mechanism":  "Acting against the rational common good injures the agent\u0027s own ruling faculty and tears the social organism, turning a person into a limb cut off from the body.",
+                         "domain_of_impact":  "ethical, civic, relational",
+                         "debate_origin":  "Realised from D-009 raised in T-R1-09 by R-05.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R05-01"
+                     },
+                     {
+                         "id":  "AC-11",
+                         "prefLabel":  "Disturbance by ungoverned judgment",
+                         "tradition":  "Antonine Stoicism",
+                         "archetype":  "Contemplative Ruler",
+                         "author_figure":  "Marcus Aurelius",
+                         "source_text":  "Meditations 6.52, 7.14, 8.47",
+                         "harm_mechanism":  "The mind adds angry, fearful, or resentful judgments to events, creating avoidable inner disturbance and impairing present duty.",
+                         "domain_of_impact":  "psychological, ethical",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R05-02"
+                     },
+                     {
+                         "id":  "AC-12",
+                         "prefLabel":  "Bodily pain and disease",
+                         "tradition":  "Epicurean Naturalism",
+                         "archetype":  "Atomist Physician",
+                         "author_figure":  "Lucretius",
+                         "source_text":  "De Rerum Natura II.1-61; III.31-93; VI.1090-1286",
+                         "harm_mechanism":  "Atomic/material disruptions produce disease, injury, hunger, and physical pain, which are primary evils when not removed or understood.",
+                         "domain_of_impact":  "somatic, biological, subsistence",
+                         "debate_origin":  "Realised from D-010 raised in T-R1-10 by R-06.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R06-01"
+                     },
+                     {
+                         "id":  "AC-13",
+                         "prefLabel":  "Superstitious terror (religious fear)",
+                         "tradition":  "Epicurean Naturalism",
+                         "archetype":  "Atomist Physician",
+                         "author_figure":  "Lucretius",
+                         "source_text":  "De Rerum Natura I.62-101; III.830-1094; V.1161-1240",
+                         "harm_mechanism":  "False beliefs about gods and death produce chronic mental turmoil, guilt, and cruel action, multiplying suffering beyond material necessity.",
+                         "domain_of_impact":  "psychological, religious, social",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R06-02"
+                     },
+                     {
+                         "id":  "AC-14",
+                         "prefLabel":  "Coercive overgovernance",
+                         "tradition":  "Laozian Daoism",
+                         "archetype":  "Non-Coercive Sage",
+                         "author_figure":  "Laozi",
+                         "source_text":  "Daodejing 57, 58, 60, 75",
+                         "harm_mechanism":  "Rulers multiply prohibitions, taxes, weapons, and interventions, provoking resistance, scarcity, and disorder as the forced system reverses.",
+                         "domain_of_impact":  "political, institutional, subsistence",
+                         "debate_origin":  "Realised from D-005 raised in T-R1-05 by R-07.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R07-01"
+                     },
+                     {
+                         "id":  "AC-15",
+                         "prefLabel":  "Desire-driven excess (loss of sufficiency)",
+                         "tradition":  "Laozian Daoism",
+                         "archetype":  "Non-Coercive Sage",
+                         "author_figure":  "Laozi",
+                         "source_text":  "Daodejing 12, 44, 46, 64",
+                         "harm_mechanism":  "Pursuit of possessions, status, and sensory excess scatters attention and depletes life, making individuals and states brittle and unsafe.",
+                         "domain_of_impact":  "ethical, psychological, material",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R07-02"
+                     },
+                     {
+                         "id":  "AC-16",
+                         "prefLabel":  "Rigid perspective-fixing (one-sided naming)",
+                         "tradition":  "Zhuangzian Daoism",
+                         "archetype":  "Liberative Ironist",
+                         "author_figure":  "Zhuangzi",
+                         "source_text":  "Zhuangzi, Inner Chapters: Qiwulun (Discussion on Making All Things Equal); Xiaoyaoyou",
+                         "harm_mechanism":  "A single standpoint is imposed as universal, turning contingent names into rigid judgments that mutilate alternative ways of living and perceiving.",
+                         "domain_of_impact":  "epistemic, social, existential",
+                         "debate_origin":  "Realised from D-011 raised in T-R1-11 by R-08.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R08-01"
+                     },
+                     {
+                         "id":  "AC-17",
+                         "prefLabel":  "Usefulness-demand injury",
+                         "tradition":  "Zhuangzian Daoism",
+                         "archetype":  "Liberative Ironist",
+                         "author_figure":  "Zhuangzi",
+                         "source_text":  "Zhuangzi, Inner Chapters: Renjianshi (In the World of Man); also useless-tree parables",
+                         "harm_mechanism":  "Social standards of usefulness expose beings to exploitation or destruction, while those deemed useful are consumed by service to others\u0027 purposes.",
+                         "domain_of_impact":  "social, political, existential",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R08-02"
+                     },
+                     {
+                         "id":  "AC-18",
+                         "prefLabel":  "Name-role disorder (misaligned speech and office)",
+                         "tradition":  "Ruist Confucianism",
+                         "archetype":  "Ritual Cultivator",
+                         "author_figure":  "Confucius",
+                         "source_text":  "Analects 12.11, 13.3; 2.3",
+                         "harm_mechanism":  "When names and roles do not correspond, speech becomes unreliable, duties are evaded, punishment misses its target, and people lose secure standing in relation.",
+                         "domain_of_impact":  "political, relational, institutional",
+                         "debate_origin":  "Realised from D-007 raised in T-R1-07 by R-09.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R09-01"
+                     },
+                     {
+                         "id":  "AC-19",
+                         "prefLabel":  "Ritual collapse and dehumanized conduct",
+                         "tradition":  "Ruist Confucianism",
+                         "archetype":  "Ritual Cultivator",
+                         "author_figure":  "Confucius",
+                         "source_text":  "Analects 2.7, 3.3, 4.3, 12.1",
+                         "harm_mechanism":  "Without ritual form and humaneness, relationships become coercive or hollow; grief, authority, and punishment lose their humane measure and injure dignity.",
+                         "domain_of_impact":  "relational, ethical, political",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R09-02"
+                     },
+                     {
+                         "id":  "AC-20",
+                         "prefLabel":  "Ego-clinging/fixation (dualistic grasping)",
+                         "tradition":  "Nyingma Vajrayana",
+                         "archetype":  "Tantric Transformer",
+                         "author_figure":  "Padmasambhava",
+                         "source_text":  "Treasure/terma tradition attributed to Padmasambhava; Self-Liberation through Seeing with Naked Awareness (rigpa/direct introduction teachings)",
+                         "harm_mechanism":  "Mind grasps appearances and self as solid, generating fear, aggression, and karmic repetition that imprison beings in samsaric suffering.",
+                         "domain_of_impact":  "spiritual, psychological, existential",
+                         "debate_origin":  "Realised from D-002 raised in T-R1-02 by R-10.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R10-01"
+                     },
+                     {
+                         "id":  "AC-21",
+                         "prefLabel":  "Spiritual materialism / false refuge",
+                         "tradition":  "Nyingma Vajrayana",
+                         "archetype":  "Tantric Transformer",
+                         "author_figure":  "Padmasambhava",
+                         "source_text":  "Nyingma admonitions on samaya and false teachers in terma literature; counsel on discerning authentic instruction",
+                         "harm_mechanism":  "Teachings, vows, or charismatic displays are used to strengthen ego or dominate students, turning refuge into deception and deepening confusion.",
+                         "domain_of_impact":  "spiritual, relational, institutional",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R10-02"
+                     },
+                     {
+                         "id":  "AC-22",
+                         "prefLabel":  "Broken lineage transmission",
+                         "tradition":  "Kagyu Mahamudra",
+                         "archetype":  "Translator-Disciplined",
+                         "author_figure":  "Marpa",
+                         "source_text":  "The Life of Marpa the Translator (Tsangnyon Heruka); Kagyu lineage narratives of Marpa\u0027s journeys to Naropa",
+                         "harm_mechanism":  "Teachings transmitted without accurate translation, verified source, or lineage continuity produce counterfeit realization and misguide practitioners.",
+                         "domain_of_impact":  "epistemic, spiritual, institutional",
+                         "debate_origin":  "Realised from D-006 raised in T-R1-06 by R-11.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R11-01"
+                     },
+                     {
+                         "id":  "AC-23",
+                         "prefLabel":  "Undisciplined realization-claim (inflation)",
+                         "tradition":  "Kagyu Mahamudra",
+                         "archetype":  "Translator-Disciplined",
+                         "author_figure":  "Marpa",
+                         "source_text":  "The Life of Marpa the Translator; Marpa-Milarepa apprenticeship episodes",
+                         "harm_mechanism":  "Students or teachers claim realization without discipline and correction, leading to ego inflation, unstable conduct, and harm to self and others under spiritual authority.",
+                         "domain_of_impact":  "spiritual, ethical, relational",
+                         "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R11-02"
+                     }
+                 ]
 }

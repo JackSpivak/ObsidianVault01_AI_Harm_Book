@@ -52,7 +52,11 @@ function Set-Field($obj, [string]$name, $value) {
 }
 
 function New-Hint([string]$id, [string]$text, [string]$member, [string]$basis) {
-    [pscustomobject]@{ hint_id = $id; hint_text = $text; source_member_id = $member; basis = $basis }
+    # A correct hint: basis equals its stored quote record, attributed to the same member (Decision 3B amendment 2).
+    [pscustomobject]@{
+        hint_id = $id; hint_text = $text; source_member_id = $member; basis = $basis
+        quote_record = [pscustomobject]@{ member_id = $member; words = $basis; source = "fixture: roster dimension (captured at stage 02)" }
+    }
 }
 
 # Build a placed-and-justified base: AC-01 -> AC-02 placed; every other top-level concept justified.
@@ -78,6 +82,15 @@ function Add-Hints($l) {
 $Cases = @(
     @{ name = "00-clean";            want = 0; tests = "All three mechanical gates pass on a fully accounted, placed, acyclic ledger.";
        build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "no children fit the psyche grouping" }) } },
+
+    @{ name = "13-verbatim-no-quote-record"; want = 1; tests = "G-H2 verbatim check fails: HINT-001 has no quote_record stored at capture.";
+       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.raw_inventory[0].candidate_parent_hints[0].PSObject.Properties.Remove("quote_record") } },
+
+    @{ name = "14-verbatim-basis-differs"; want = 1; tests = "G-H2 verbatim check fails: HINT-001 basis is not the stored quote record's words.";
+       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.raw_inventory[0].candidate_parent_hints[0].basis = "one of many possible harms to the BODY, as it is later paraphrased" } },
+
+    @{ name = "15-verbatim-wrong-member"; want = 1; tests = "G-H2 verbatim check fails: the quote record is attributed to a different member than the hint's source.";
+       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.raw_inventory[0].candidate_parent_hints[0].quote_record.member_id = "M09" } },
 
     @{ name = "10-g-h2-unaccounted"; want = 1; tests = "G-H2 fails only: HINT-002 is neither adopted nor rejected (silently ignored).";
        build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001") } },

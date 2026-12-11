@@ -220,12 +220,22 @@
             "description": "Optional. Recorded at stage 02 only when a council member's own words identify a higher-level group that this harm falls under, in any phrasing. Loose gate: a hint is a lead for stage 03b, not evidence of a grouping. Absent or empty means no hint was recorded, which is the normal state. Every hint is consumed by 03b and must be adopted or rejected there; none may be ignored.",
             "items": {
               "type": "object",
-              "required": ["hint_text", "source_member_id", "basis"],
+              "required": ["hint_text", "source_member_id", "basis", "quote_record"],
               "properties": {
                 "hint_id": { "type": "string", "description": "Stable id, e.g. HINT-001. Assigned at stage 02 and referenced by 03b when it adopts or rejects the hint." },
                 "hint_text": { "type": "string", "description": "The grouping as named, e.g. 'harms to the body'." },
                 "source_member_id": { "type": "string", "description": "Roster id of the member who named the grouping." },
-                "basis": { "type": "string", "description": "Quotation of the member's own words that name the grouping. Required. The enumerator must not paraphrase or infer it." }
+                "basis": { "type": "string", "description": "Quotation of the member's own words that name the grouping. Required. The enumerator must not paraphrase or infer it. Must equal quote_record.words after whitespace normalisation (Decision 3B amendment 2)." },
+                "quote_record": {
+                  "type": "object",
+                  "required": ["member_id", "words", "source"],
+                  "description": "Stored at capture (stage 02). The verbatim check compares basis against this record, not against deliberation turn text, because a hint is captured before any turn exists.",
+                  "properties": {
+                    "member_id": { "type": "string", "description": "Roster id of the member whose words these are." },
+                    "words": { "type": "string", "minLength": 1, "description": "The exact words the member used, captured verbatim." },
+                    "source": { "type": "string", "minLength": 1, "description": "Where the words came from: a persona dimension (e.g. roster R-03 mental_models), a projection, or a turn id if captured from deliberation." }
+                  }
+                }
               }
             }
           }
