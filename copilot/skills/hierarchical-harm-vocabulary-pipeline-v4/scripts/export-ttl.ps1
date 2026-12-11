@@ -271,15 +271,31 @@ if ([string]::IsNullOrWhiteSpace($schemeIri)) {
 $members = @($ledger.roster)
 $inventory = @($ledger.raw_inventory)
 $concepts = @($ledger.concepts)
-$dissents = if ($ledger.PSObject.Properties.Name -contains "dissents") { @($ledger.dissents) } else { @() }
-$passes = if ($ledger.PSObject.Properties.Name -contains "iteration_log") { @($ledger.iteration_log) } else { @() }
+
+# An empty or absent array must become an empty array, never $null: an if-branch that
+# emits nothing assigns $null, and $null.Count throws under Set-StrictMode.
+function Get-LedgerArray {
+    param($ledger, [string]$name)
+    if ($ledger.PSObject.Properties.Name -contains $name -and $null -ne $ledger.$name) {
+        # Unary comma: PowerShell unrolls a returned array, so an empty one would become $null.
+        return , @($ledger.$name)
+    }
+    return , @()
+}
+
+$dissents = Get-LedgerArray $ledger "dissents"
+$passes = Get-LedgerArray $ledger "iteration_log"
+$turns = Get-LedgerArray $ledger "turns"
+$deltas = Get-LedgerArray $ledger "candidate_deltas"
+$projections = Get-LedgerArray $ledger "projections"
 
 # ---------------------------------------------------------------------------
 # Coverage gate - known keys per object type
 # ---------------------------------------------------------------------------
 
-$knownTop = @('run_id', 'domain', 'active_stage', 'completed_stages', 'scheme', 'persona_budget',
-    'roster', 'raw_inventory', 'iteration_log', 'concepts', 'dissents')
+$knownTop = @('run_id', 'domain', 'run_seed', 'deliberation_mode', 'active_stage', 'completed_stages',
+    'trajectory_hash', 'scheme', 'persona_budget', 'roster', 'raw_inventory', 'projections', 'turns',
+    'candidate_deltas', 'saturation_notes', 'iteration_log', 'concepts', 'dissents')
 $knownScheme = @('scheme_iri', 'scheme_label')
 $knownMember = @('id', 'historical_figure', 'tradition', 'archetype', 'dimensions',
     'dimension_word_counts', 'rival_ids', 'centroid_note')
@@ -289,8 +305,17 @@ $knownInv = @('inventory_id', 'prefLabel', 'tradition', 'archetype', 'author_fig
 $knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text', 'harm_mechanism',
     'domain_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
     'related_ids', 'close_match_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15')
-$knownDissent = @('dissent_id', 'concept_ids', 'member_ids', 'opposing_traditions', 'summary')
+$knownDissent = @('dissent_id', 'turn_ids', 'concept_ids', 'member_ids', 'opposing_traditions',
+    'target_claim_or_recommendation', 'non_negotiable_principle', 'failure_mode',
+    'conditions_under_which_it_holds', 'summary', 'disposition', 'disposition_reason')
 $knownPass = @('pass_number', 'new_concepts_added', 'marginal_yield_pct', 'saturation_reached', 'saturation_gate', 'notes')
+$knownTurn = @('turn_id', 'round', 'speaker_member_id', 'move', 'target_turn_id', 'target_speaker_member_id',
+    'target_claim', 'steelman', 'latched_premise', 'anti_centroid_entry', 'response', 'consequence',
+    'seeded_choice', 'override_reason')
+$knownDelta = @('delta_id', 'turn_id', 'round', 'speaker_member_id', 'delta_type', 'target_concept_ids',
+    'proposed_label', 'mechanism', 'evidence_anchor', 'rationale', 'disposition', 'disposition_reason',
+    'merged_into_delta_id')
+$knownProjection = @('member_id', 'grounded_in', 'projection')
 
 $coverageErrors = New-Object System.Collections.Generic.List[string]
 
@@ -318,6 +343,9 @@ foreach ($i in $inventory) { Test-Keys $i $knownInv ("raw_inventory[" + $i.inven
 foreach ($c in $concepts) { Test-Keys $c $knownConcept ("concepts[" + $c.id + "]") }
 foreach ($d in $dissents) { Test-Keys $d $knownDissent ("dissents[" + $d.dissent_id + "]") }
 foreach ($p in $passes) { Test-Keys $p $knownPass ("iteration_log[" + $p.pass_number + "]") }
+foreach ($t in $turns) { Test-Keys $t $knownTurn ("turns[" + $t.turn_id + "]") }
+foreach ($d in $deltas) { Test-Keys $d $knownDelta ("candidate_deltas[" + $d.delta_id + "]") }
+foreach ($pr in $projections) { Test-Keys $pr $knownProjection ("projections[" + $pr.member_id + "]") }
 
 # ---------------------------------------------------------------------------
 # Identity gate
