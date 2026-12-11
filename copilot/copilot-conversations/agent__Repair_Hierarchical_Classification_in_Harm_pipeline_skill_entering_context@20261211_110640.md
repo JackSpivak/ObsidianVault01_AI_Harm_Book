@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":126684,"contextWindow":200000,"updatedAt":1797020118084}'
+usage: '{"usedTokens":130163,"contextWindow":200000,"updatedAt":1797020717052}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -376,3 +376,23 @@ Legend: “Used now? (v4/current)” = present/used in current v4 pipeline artif
 **Process/state note (to be explicit):** the “properties” you asked about include both descriptive/annotation fields and structural/state fields stored on concept records (`broader/narrower/related/closeMatch`, `status`, `ho:nodeType`, `ho:topConceptJustification`, plus ledger/process fields like `debate_origin`, `saturation_notes`, etc.). All of these are part of preserving module state and enabling processes; the table treats them as part of the concept record/property surface to be preserved (keep) and, where missing wiring exists, wired/populated rather than removed.
 <!-- copilot-message {"tools":["python --version 2\u003e&1 | Select-Object -First 1 (execute)","echo \"table ready\" (execute)"]} -->
 [Timestamp: 2026/12/11 13:11:51]
+
+**user**: definitely need to keep explanation.  it is an essential source of rich narrative.  look on earlier rules controlling text length. i believe this was supposed to be from 150 to 250 words or somethng near that.  this is a firm decision do not continue to check. keep it. 
+Possible custom “explanation” (hov:/hovoc: or other)	custom (your recollection, uncertain)	You recalled possibly an explanation field (maybe not SKOS) it was original, restore and define it (namespace + semantics) and then populate;  the rules to populate it exist and should be found,  
+I am 100% sure that we populated this in the Interdisciplinary Harm Ontology v1.0.ttl    It got populated correctly back then
+[Timestamp: 2026/12/11 13:23:20]
+
+**ai**: I searched the repo (all `.ttl`/`.md`, including `01_Harm_Ontology_Engine/v0.01.00/...`) for `explanation`, `hov:explanation`, `hovoc:explanation`, `ho:explanation` and for “150–250 words” near explanation — **no matches found** in current files. So I cannot point to the exact v1.0 TTL/property declaration here from what’s in the workspace.
+
+But per your firm decision: **keep `explanation`** as an essential rich narrative property for HarmCategory/concept records.
+
+**What to record (for the inventory/repair work, when you proceed):**
+- **Property (to be recovered/defined):** `explanation` (custom). You said you’re unsure of prefix historically (`hov:`/`hovoc:` possible) and it may not be SKOS-standard — treat as custom in the ontology namespace you standardize on (e.g. `ho:`/`hovoc:` per current layering). **Do not drop.**
+- **Intended role:** long-form narrative explanation of the harm category (rich descriptive text), used to preserve/process state in modules and for human understanding.
+- **Length rule (from your memory):** **~150–250 words** (treat as a firm guideline/rule to recover precisely if found in old docs; apply that range unless you later change it).
+- **Population:** rules/process to populate it existed previously (you recall correct population in “Interdisciplinary Harm Ontology v1.0.ttl”). **Recommend populate** for concepts going forward (and backfill where possible); do not leave it out because it’s currently empty/unwired.
+- **Action needed when you’re ready:** locate the original v1.0 TTL/source that contained this property (name/path may differ from what I searched) and recover: exact prefixed name, namespace/definition, cardinality, and the authoritative word-count rule, then add it to the canonical concept property spec/ho-def/exporter/ledger flow (count-agnostic naming policy still applies).
+
+If you want, tell me any other known name variants you remember (e.g. `detailedExplanation`, different prefix) or where else v1 might live outside this repo snapshot, and I’ll search again narrowly.
+<!-- copilot-message {"tools":["Get-ChildItem -Path \".\" -Recurse -Filter \"*Interdisciplinary*Harm*Ontology*v1*\" -ErrorAction SilentlyContinue | Select-Object -First 30 FullName (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\**\\*\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 30 Path, LineNumber, Line (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\*\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Path | Split-Path -Leaf):$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 40 (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\**\\*.ttl\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Path):$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 40 (execute)","Select-String -Path \".\\**\\*.ttl\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 30 Path, LineNumber, Line (execute)","Select-String -Path \".\\**\\*.ttl\" -Pattern 'hovoc:explanation|hov:explanation|ho:explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 20 Path, LineNumber, Line (execute)","Select-String -Path \".\\**\\*.md\" -Pattern 'hovoc:explanation|hov:explanation|ho:explanation|explanation.*150.*250|150.*250.*word.*explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 30 Path, LineNumber, Line (execute)","Get-ChildItem -Path \".\" -Recurse -Filter \"*Interdisciplinary*Harm*Ontology*\" -ErrorAction SilentlyContinue | Select-Object FullName (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\*.ttl\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Path | Split-Path -Leaf):$($_.LineNumber): $($_.Line.Substring(0,[Math]::Min(120,$_.Line.Length)))\" } | Select-Object -First 20 (execute)"]} -->
+[Timestamp: 2026/12/11 13:23:20]
