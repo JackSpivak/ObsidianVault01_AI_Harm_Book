@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":130163,"contextWindow":200000,"updatedAt":1797020717052}'
+usage: '{"usedTokens":130970,"contextWindow":200000,"updatedAt":1797021322540}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -396,3 +396,15 @@ But per your firm decision: **keep `explanation`** as an essential rich narrativ
 If you want, tell me any other known name variants you remember (e.g. `detailedExplanation`, different prefix) or where else v1 might live outside this repo snapshot, and I’ll search again narrowly.
 <!-- copilot-message {"tools":["Get-ChildItem -Path \".\" -Recurse -Filter \"*Interdisciplinary*Harm*Ontology*v1*\" -ErrorAction SilentlyContinue | Select-Object -First 30 FullName (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\**\\*\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 30 Path, LineNumber, Line (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\*\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Path | Split-Path -Leaf):$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 40 (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\**\\*.ttl\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Path):$($_.LineNumber): $($_.Line.Trim())\" } | Select-Object -First 40 (execute)","Select-String -Path \".\\**\\*.ttl\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 30 Path, LineNumber, Line (execute)","Select-String -Path \".\\**\\*.ttl\" -Pattern 'hovoc:explanation|hov:explanation|ho:explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 20 Path, LineNumber, Line (execute)","Select-String -Path \".\\**\\*.md\" -Pattern 'hovoc:explanation|hov:explanation|ho:explanation|explanation.*150.*250|150.*250.*word.*explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | Select-Object -First 30 Path, LineNumber, Line (execute)","Get-ChildItem -Path \".\" -Recurse -Filter \"*Interdisciplinary*Harm*Ontology*\" -ErrorAction SilentlyContinue | Select-Object FullName (execute)","Select-String -Path \".\\01_Harm_Ontology_Engine\\v0.01.00\\05_Schema_and_Technical\\*.ttl\" -Pattern 'explanation' -CaseSensitive:$false -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Path | Split-Path -Leaf):$($_.LineNumber): $($_.Line.Substring(0,[Math]::Min(120,$_.Line.Length)))\" } | Select-Object -First 20 (execute)"]} -->
 [Timestamp: 2026/12/11 13:23:20]
+
+**user**: where do the rules live that specified the required text budgets for the fields
+[Timestamp: 2026/12/11 13:34:59]
+
+**ai**: In this repo, required text budgets/rules for concept (HarmCategory) fields live mainly in:
+- **`copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/15-property-spec.json`** (and the non-v4 counterpart): defines the `metadata_15`/spec’d properties with numeric limits like `max_words`, `max_words_per_item`, cardinalities, and `rule` text (e.g. prefLabel 10 words, definition 65, scopeNote 60, example items ≤45 words, tradition/archetype ≤6, ontologyHistoryNote 55, traditionHistoryNote 65). Modules **04** and **05** reference this file as the source of those rules/ceilings.
+- **Pipeline modules** that enforce them: e.g. `modules/04-metadata-populator.md` says populate per `schemas/15-property-spec.json` and pass spec rules; `modules/05-exporter.md` mentions it for permitted keys and word ceilings/checks.
+
+For **persona/dimension budgets** (different “fields”), see `modules/01-council-instantiator.md` (tables like core_perspective 75–140 words, etc.), enforced by that stage.
+
+For the **`explanation`** field you want restored: I did **not** find its budget/rule text in the current repo (no hits in ttl/md for that property or for “150–250 words” tied to it). Your memory says ~150–250 words; that rule likely lived in earlier v1/design docs or was stated in prior conversations—so it needs to be recovered/re-stated when you reintroduce `explanation` (recommend putting the authoritative numeric rule into the canonical concept property spec/ho-def notes once chosen).
+[Timestamp: 2026/12/11 13:34:59]
