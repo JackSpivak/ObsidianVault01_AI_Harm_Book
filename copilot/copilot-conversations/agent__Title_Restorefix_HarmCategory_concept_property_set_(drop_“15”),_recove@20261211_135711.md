@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
 tags:
   - copilot-conversation
 topic: "Restoring HarmCategory concept properties"
-usage: '{"usedTokens":127031,"contextWindow":1000000,"updatedAt":1797024745801}'
+usage: '{"usedTokens":132473,"contextWindow":1000000,"updatedAt":1797025318695}'
 ---
 
 **user**: Title: Restore/fix HarmCategory concept property set (drop “15”), recover Draft Model fields, wire budgets/rules
@@ -218,3 +218,103 @@ My recommendation is **B**. The 0940Z run had 6 turns across 11 members, so most
 
 **Your answers, in one line each**, e.g. `1B 2B 3C 4B`, or tell me which to change. I will then draft the Decisions_Log row for your confirmed choices, and you confirm it before I write it.
 [Timestamp: 2026/12/11 14:32:19]
+
+**user**: 1b. if a tradition does not name it give me an example of what would show up as the name of the broader node along with the rich narrative properties with example values
+[Timestamp: 2026/12/11 14:35:05]
+
+**ai**: Here is one concrete example, drawn from the 0940Z run's own concepts, so the illustration is grounded rather than invented from scratch.
+
+The three Peripatetic concepts AC-01 (habituated character deformation), AC-02 (disproportionate distribution / pleonexia) and AC-03 (akrasia) share a common genus that no tradition names. A suggested node would look like this:
+
+**Suggested broader node: `AC-XX`**
+
+| Property | Example value |
+|---|---|
+| `skos:prefLabel` | "Harm to the agent's own moral condition"@en |
+| `ho:nodeType` | "editorialUpperClass" |
+| `ho:topConceptJustification` | "No tradition in this run names a genus above the three Peripatetic harms. The grouping is suggested, not attested: AC-01, AC-02 and AC-03 each damage the agent's disposition or the agent's relation to the mean, which is a shared axis of classification (locus: the agent) rather than a shared mechanism. Included so that the three children are not left as undifferentiated top concepts. Not an assertion that any tradition classed them together." |
+| `skos:definition` | "Harm in which the agent's own settled dispositions, perception of the mean, or self-governance are distorted, so that the agent is worse in character without necessarily being worse off in outcome." |
+| `skos:note` (150–250 words) | Explains the locus test used to justify the grouping; states that the genus is editorial; names the two alternative groupings that were considered and rejected (by mechanism, which would split AC-02 away, and by remedy, which would merge AC-01 with an unrelated institutional harm); and records what would falsify the grouping, namely a tradition in the council drawing the line elsewhere. |
+| `ho:ontologyHistoryNote` (150–250 words) | Records that the node was added at stage 03 under the suggested-upper-class rule, which children it governs, and the 0940Z run identifier. |
+| `ho:traditionHistoryNote` | Notes that the node is exempt from the tradition requirement, per `editorial_upper_class_exemptions`, and that the children's traditions are unchanged. |
+| `skos:narrower` | AC-01, AC-02, AC-03 |
+| `dcterms:source` | "Editorial; grounded in Nicomachean Ethics II.1-6; III.5 as cited by the children" |
+
+Three points about this example that matter for the decision:
+
+1. **The label is editorial and says so.** The `skos:prefLabel` is a grouping name the pipeline coined, not a term any tradition used. That is what Option B permits and what the flag exists to show.
+2. **The justification carries the weight.** The `ho:topConceptJustification` and the `skos:note` are where a reader checks whether the grouping is defensible. If that text cannot be written honestly, the node should not be created.
+3. **It is exempt from the author-figure requirement**, which is why `ho:authorFigure` and `ho:verbOfInjury` are absent here. Without the exemption, stage 04 would have to invent an author for a node no author named.
+
+Two things this example does **not** settle: which locus axis is legitimate (the same issue as the P7 open question), and whether the 150–250 word notes for an editorial node should be held to the same budget as attested ones. I'd flag both for your answer alongside Decision 1.
+
+Shall I record 1B as a Decisions_Log row now, with the three guard conditions (flag mandatory, justification required, falsifier stated), or hold until you've looked at the example?
+[Timestamp: 2026/12/11 14:35:05]
+
+**user**: yes
+[Timestamp: 2026/12/11 14:37:55]
+
+**ai**: I'll record 1B now, with the three guard conditions as you confirmed them in the example.Logged as a new row at the top of [[Decisions_Log]].
+
+**Decision 1B is recorded** with the three guards and the example's implications:
+
+- `ho:nodeType` = `editorialUpperClass` is mandatory for any suggested class.
+- `ho:topConceptJustification` is required and must state the grouping's basis.
+- A falsifier must be named in that justification.
+- Editorial classes are exempt from author-figure and verb-of-injury, and their label is a coined grouping name.
+
+**Still open:**
+- Whether the 150–250 word budget applies to editorial nodes.
+- The legitimate locus axis (the P7 question). This is needed before stage 03 can actually create a suggested node, so it blocks implementation even though the decision itself is settled.
+- Decisions 2, 3 and 4 (abstraction as defect or duty; which stage owns hierarchy; participation in the quorum).
+
+One note on the record: the row marks 1B as "settled (design), not implemented." No suggested node exists in the 0940Z export yet, and I haven't written any stage-03 logic for one.
+
+Which next: Decision 2, the abstraction question, or the P7 locus axis?
+<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/11 14:37:55]
+
+**user**: decision 2.  i confirm b
+[Timestamp: 2026/12/11 14:39:33]
+
+**ai**: Logging Decision 2B now, using the same format as the 1B row.Logged **Decision 2B** at the top of [[Decisions_Log]].
+
+**What it settles:** abstraction is a second duty alongside concreteness. A flat catalog is incomplete, not a neutral result, so the 0940Z run's zero `broader` edges count as a defect to repair. Abstraction is admissible only when it carries a stated basis, which is exactly what 1B's guards enforce.
+
+**What it does not yet do:** the module wording and any placement gate are not edited. The Anti-Reductionist rule still reads as written in modules 02 and 03. I'll take that up once Decision 3 is settled, since the wording depends on which stage owns placement.
+
+**Still open:**
+- **Decision 3:** which stage owns hierarchy (02b, a restored merger, or 03). My recommendation was C, 03.
+- **Decision 4:** whether participation enters the quorum. My recommendation was B.
+- **The P7 locus axis:** needed before any suggested node can be created.
+
+Decision 3 is next. Shall I give the four-option brief again in the same form, or do you have an answer for `3C`?
+<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/11 14:39:33]
+
+**user**: isnt 03 already used for something else?  Why fold it in?  I thought we decided that a dedicated module was the way to go for hierarchy decision and assertion of the skos:broader?
+[Timestamp: 2026/12/11 14:41:51]
+
+**ai**: You're right on both counts, and I should check the record rather than rely on memory.
+
+Stage 03 is already the perspective iterator: it owns synthesis, P14 delta disposition, dissent disposition, and the `concepts` array. My recommendation of "C, 03" would have overloaded it, and I offered it without acknowledging that cost.
+
+On the decision you're recalling, let me verify it in the log before answering further.The log has no row recording a dedicated hierarchy module, so the decision you're recalling isn't in the record. The closest material is the design note's reference to a "restored hierarchy stage" (line 370), which is a proposal in a test plan, not a logged decision. I should not log a dedicated-module decision as settled on memory.
+
+Here is the corrected brief for Decision 3, with 03 removed as an option:
+
+## Decision 3: Which stage owns hierarchy?
+
+Stage numbering in use: 01 council, 02 enumerator, 02b deliberator, 03 perspective iterator (synthesis, dispositions, concepts), 04 metadata, 05 exporter.
+
+- **Option A: 02b.** The deliberator proposes upward moves as a new delta type. Cost: 02b is a turn log, and the 12-10 review found its vocabulary has no upward move at all, so this means adding one.
+- **Option B: a dedicated hierarchy module, a new stage between 03 and 04.** It reads the concept set, proposes genus nodes, writes `broader_ids`, and runs the placement gate. Cost: one more stage and one more ledger write; the stage-numbering scheme would need a suffix, as 02b already does.
+- **Option C: 04.** Metadata population also places concepts. Cost: 04 is a batched prose stage, and P7 says placement must precede it, so this inverts the required order.
+
+**My recommendation is B.** It is the only option that gives placement a single owner, keeps 03 synthesis-only, and runs before 04 as P7 requires. The cost is a new module, which is the price of separating the two jobs.
+
+Before you confirm B: the "dedicated module" you remember may be a decision from a session note I have not found yet. If you tell me which note, I'll check it. If not, B is a fresh decision and should be logged as one.
+
+Confirm `3B`, or say otherwise?
+<!-- copilot-message {"tools":["grep (search): 00_Admin_and_Decisions/Decisions_Log.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01"]} -->
+[Timestamp: 2026/12/11 14:41:51]
