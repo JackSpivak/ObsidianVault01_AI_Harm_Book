@@ -13,7 +13,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 `
     <path to run_id.ledger.json> `
     -OutDir <output directory>            # optional, defaults to the ledger's directory
     -SchemaPath <ho-def.ttl>              # optional, defaults to the vault copy
-    -SpecPath <15-property-spec.json>     # optional, defaults to the skill copy
+    -SpecPath <concept-property-spec.json>  # optional, defaults to the skill copy
     -Force                                # overwrite an existing .ttl / .roster.md
 ```
 
@@ -24,7 +24,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 `
 
 ## Inputs
 - `ledger` — the validated JSON state (`schemas/ledger-schema.json`). Must contain `scheme.scheme_iri`; without it the script stops (precondition gate).
-- `schemas/15-property-spec.json` — the permitted `metadata_15` keys and their word ceilings.
+- `schemas/concept-property-spec.json` — the property set: permitted keys, ledger field mapping, render form (text / plain / date / IRI), cardinalities and word budgets. The spec is read at run time; it is the only place a budget is stated numerically. `metadata_15` and its old spec are accepted as legacy on read.
 - `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` — the declared `ho:` classes and properties. The script parses `^ho:(\w+)\s+a\s+` to learn both the allowlist and the predicate order, so a schema edit automatically reorders the export; no script edit is needed to add a property.
 
 ## Territory
@@ -32,7 +32,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 `
 |---|---|
 | `ho:` | predicates only — every predicate this module writes that is not W3C-owned must be declared in `ho-def.ttl`. Plus `rdf:type` values that are `ho:` classes. |
 | `hovoc:` | individuals only — the catalog (`skos:ConceptScheme`) and its categories, members, dissents, raw items, passes. **Never a predicate.** |
-| `skos:`, `dcterms:`, `xsd:`, `owl:`, `rdfs:` | W3C-owned. Used, never redefined. |
+| `skos:`, `dcterms:`, `prov:`, `xsd:`, `owl:`, `rdfs:` | W3C-owned. Used, never redefined. |
 
 If a needed predicate is missing from `ho-def.ttl`, the fix is a decision plus a schema edit. It is never a local prefix, never an inline declaration in the export, and never a predicate minted inside `hovoc:`.
 
@@ -42,6 +42,7 @@ If a needed predicate is missing from `ho-def.ttl`, the fix is a decision plus a
 @prefix hovoc:   <CATALOG BASE> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -111,24 +112,37 @@ Every non-empty ledger field appears in this table or in *Explicitly not exporte
 | Ledger field | Predicate |
 |---|---|
 | `id` | subject IRI `<hovoc base>/<id>` |
-| `metadata_15.<key>` | the predicate named by `<key>` in `schemas/15-property-spec.json`; a legacy `hovoc:` key is migrated to `ho:` and logged |
-| `tradition` | `ho:tradition` (only when `metadata_15` does not supply it) |
-| `archetype` | `ho:archetype` (only when `metadata_15` does not supply it) |
-| `author_figure` | `ho:authorFigure` (fill only) |
-| `harm_mechanism` | `ho:harmMechanism` (fill only) |
-| `domain_of_impact` | `ho:domainOfImpact` (fill only) |
-| `debate_origin` | `ho:debateOrigin` (fill only) |
-| `neighbor_notes` | `ho:neighborNote` (fill only) |
-| `saturation_notes` | `ho:saturationNote` (fill only) |
+| `properties.<key>` | the predicate named by `<key>`, if the spec lists it (`schemas/concept-property-spec.json`) |
+| `metadata_15.<key>` | legacy name for `properties`; read the same way and logged `migrated` |
+| a flat field named by a spec entry's `ledger_field` | that entry's `property`, fill-only (for example `neighbor_notes` → `ho:neighborNote`, `tradition` → `ho:tradition`) |
+| `node_type` | `ho:nodeType` (plain literal; non-permitted value logged) |
+| `top_concept_justification` | `ho:topConceptJustification` (language-tagged text) |
 | `broader_ids[]` | `skos:broader` |
 | `narrower_ids[]` | `skos:narrower` |
 | `related_ids[]` | `skos:related` |
 | `close_match_ids[]` | `skos:closeMatch` |
 | `status` | `ho:status` (plain literal) |
 
-`metadata_15` is authoritative for anything it contains; the flat record fields fill gaps only. They must agree — on disagreement, the `metadata_15` value is emitted and the differing flat value is logged as warning `flat_metadata_disagreement`.
+The flat-field fill list is not hard-coded: the script derives it from each spec entry's `ledger_field`, skipping entries whose `in_metadata_block` is `false`. Adding a property with a flat twin therefore needs no script edit.
+
+`properties` is authoritative for anything it contains; the flat record fields fill gaps only. They must agree — on disagreement, the `properties` value is emitted and the differing flat value is logged as warning `flat_metadata_disagreement`. A `skos:`/`dcterms:`/`prov:`/`ho:` key that the spec does not list is a coverage error. A structural or state key typed into the block is ignored with warning `structural_key_in_properties`; edges are read only from the id arrays.
+
+The literal form is taken from the spec entry's `render`, not inferred from the predicate name:
+
+| `render` | Emitted form |
+|---|---|
+| `text` | `"..."@en` |
+| `plain` | `"..."` (enumerated codes, ids) |
+| `date` | `"YYYY-MM-DD"^^xsd:date` |
+| `iri` | `<absolute-iri>`; a non-IRI value is dropped, logged as `dropped` and warned `invalid_iri_object` |
+| `concept-iri` | never read from the block; resolved from the edge sets |
 
 A concept whose `status` is not `metadata_complete` is still exported, but logged as warning `concept_not_complete`. The exporter does not adjudicate completeness; it makes the state visible.
+
+### Budget and completeness reporting
+For every emitted property the script compares the value's word count with the spec's `min_words`/`max_words` (or `*_per_item` for arrays) and warns `word_budget_underflow` or `word_budget_exceeded`. For every required spec property (cardinality starting `1`, `populated_by: 04-metadata-populator`) that is absent, it warns `missing_required_property`, except when `node_type` is `editorialUpperClass` and the property is in the spec's `editorial_upper_class_exemptions`.
+
+These are warnings, not gate failures: the exporter reports what the ledger holds and never rewrites, pads or shortens prose. Stage 04 is where the same rules are a hard gate. A legacy record that predates a budget is exported and named; it is not refused.
 
 ### Dissent → `ho:Dissent`
 | Ledger field | Predicate |
@@ -153,7 +167,7 @@ A concept whose `status` is not `metadata_complete` is still exported, but logge
 ### Explicitly not exported
 - `roster[].dimensions` container object itself — its five children are exported, the object is not.
 - `roster[].centroid_note`, `roster[].dimension_word_counts`, `persona_budget` — gate data. Exporting them would publish a quality check as if it were a property of the thinker.
-- `metadata_15` keys absent from `15-property-spec.json` — treated as a coverage error, not silently dropped.
+- `properties` / `metadata_15` keys absent from `concept-property-spec.json` — treated as a coverage error, not silently dropped.
 - No field is ever dropped for being long, short, or empty of meaning. Empty or whitespace-only values emit no triple and are logged.
 
 ## Roster fidelity (verbatim, no compression)
@@ -176,17 +190,22 @@ The script never pads, never re-runs module 01, and never hides a legacy short r
 ## Determinism rules
 Two runs over the same ledger produce byte-identical TTL, and are verified so before the script is trusted (two temp directories, `Get-FileHash` on all three outputs). Therefore:
 1. **Fixed subject order** as above.
-2. **Fixed predicate order** per subject: `rdf:type`, `skos:prefLabel`, `skos:altLabel`, `skos:definition`, `skos:scopeNote`, `skos:example`, then the `ho:` predicates in the order they are declared in `ho-def.ttl`, then `skos:broader`/`narrower`/`related`/`closeMatch`, then `dcterms:`, then any remainder sorted by IRI as a string.
+2. **Fixed predicate order** per subject: `rdf:type`, `skos:prefLabel`, `skos:altLabel`, `skos:definition`, `skos:scopeNote`, `skos:note`, `skos:example`, `skos:editorialNote`, `skos:historyNote`, then the `ho:` predicates in the order they are declared in `ho-def.ttl`, then `skos:broader`/`narrower`/`related`/`closeMatch`, then `dcterms:`, then any remainder sorted by IRI as a string (`prov:` last).
 3. **Fixed object order** within a predicate: for literally-valued fields, the JSON array order; for IRI-valued fields, natural sort by local name.
 4. **Fixed formatting:** four-space continuation indent, one predicate per line, ` ;` terminator, `.` on the last, one blank line between subjects, UTF-8 without BOM, LF line endings.
-5. **Fixed literal form:** human-readable text is `"..."@en`; enumerated codes, ids and IRIs are plain `"..."`; dates are `"YYYY-MM-DD"^^xsd:date` (the historical 12-08 export's form); counts are `"N"^^xsd:integer`; yields `"N.NN"^^xsd:decimal` (invariant culture); booleans `"true"`/`"false"^^xsd:boolean`. A language tag or datatype is never inherited from the ledger.
+5. **Fixed literal form:** human-readable text is `"..."@en`; enumerated codes and ids are plain `"..."`; dates are `"YYYY-MM-DD"^^xsd:date` (the historical 12-08 export's form); counts are `"N"^^xsd:integer`; yields `"N.NN"^^xsd:decimal` (invariant culture); booleans `"true"`/`"false"^^xsd:boolean`; IRI objects are `<...>`, never a quoted string. A language tag or datatype is never inherited from the ledger.
 6. **Escaping:** backslash, double quote, tab and newline are escaped (`\\`, `\"`, `\t`, `\n`); all other characters are written as UTF-8. No literal may contain a raw newline.
 7. **No clocks, no randomness, no host paths.** No generation timestamp; the only date is `dcterms:created` from the ledger. The header names the *file name* of the source ledger, never its path. Subject IRIs are built from identifiers, never from run order.
 
 ## Integrity repairs (apply, then log — never silent)
 | Condition | Action |
 |---|---|
+| `metadata_15` block still used as the property block name | Read it as `concept.properties`; log `migrated` on the record |
 | `metadata_15` key still uses the legacy `hovoc:` prefix | Rename to `ho:` (D14) and log `migrated` |
+| key is `skos:usageNote` or `skos:usageExample` | Rename to `ho:usageNote` / `ho:usageExample` via the spec's `legacy_key_aliases`; log `migrated` |
+| structural key (`skos:broader` etc.) typed into the property block | Ignore it (edges come from the id arrays); log warning `structural_key_in_properties` |
+| the same property appears twice with different values in one block | Keep the first; log warning `duplicate_metadata_key` |
+| `prov:wasDerivedFrom` object is not an absolute `http`/`https`/`urn` IRI | Drop the triple, log `dropped`, warn `invalid_iri_object` |
 | `skos:related` asserted one-way | Assert the inverse; log `symmetrized` |
 | `skos:closeMatch` asserted one-way | Assert the inverse; log `symmetrized` |
 | `ho:clashesWith` asserted one-way | Assert the inverse (the property is symmetric); log `symmetrized` |
@@ -194,15 +213,15 @@ Two runs over the same ledger produce byte-identical TTL, and are verified so be
 | `broader_ids` and `narrower_ids` disagree | Treat `broader_ids` as authoritative, add the missing inverse where the child has no parent, log the disagreement |
 | `skos:broader`, `skos:related`, `skos:closeMatch` or a rival/dissent member id names a subject absent from the ledger | Drop the triple and log `dropped` with subject, predicate and target. Never create a stub concept or member. |
 | a `broader`/`related`/`clashesWith` edge is a self-loop | Drop and log |
-| `metadata_15` value is an empty string or empty array | No triple; log `empty_metadata_value` |
+| a property value is an empty string or empty array | No triple; log `empty_metadata_value` |
 | `pass_number` duplicated, or any id duplicated within its class | Stop. This is a ledger defect, not a repair. |
 
 Every repair appears in the export report with `kind`, `subject`, `predicate`, `object` and `reason`. The report is part of the artifact; a TTL whose repairs are unlisted is incomplete.
 
 ## Gates (all must pass; failure writes no file)
 1. **Precondition gate.** `run_id` present; `scheme.scheme_iri` present and ending in `/`. Missing catalog identity is fatal because it is never guessed.
-2. **Schema gate.** Every predicate emitted is either declared in `ho-def.ttl` or belongs to the W3C allowlist (`skos:`, `dcterms:`, `rdf:`, `rdfs:`, `owl:`, `xsd:`). Any other predicate fails the run with its IRI named.
-3. **Coverage gate.** Every field present on a ledger object is a known field for its class; every `metadata_15` key resolves to a property in `15-property-spec.json`. An unmapped populated field or an unlisted `metadata_15` key fails the run.
+2. **Schema gate.** Every predicate emitted is either declared in `ho-def.ttl` or belongs to the W3C allowlist (`skos:`, `dcterms:`, `prov:`, `rdf:`, `rdfs:`, `owl:`, `xsd:`). Any other predicate fails the run with its IRI named.
+3. **Coverage gate.** Every field present on a ledger object is a known field for its class; every `properties` (or legacy `metadata_15`) key resolves to a property in `concept-property-spec.json`. An unmapped populated field or an unlisted property key fails the run. Word budgets and missing required values do not fail it: they are warnings, because the exporter reports and stage 04 adjudicates.
 4. **Reference gate.** Every `hovoc:` IRI-valued object exists as a subject in the same export.
 5. **Identity gate.** Concept ids, dissent ids, roster ids and `pass_number`s are each unique and non-blank.
 6. **Fidelity gate.** Recomputed dimension word counts equal the stored `dimension_word_counts`; any roster member missing `dimensions` fails. The gate fails with a message naming member and dimension.
@@ -217,7 +236,7 @@ Run once, then read the report; do not re-run to "fix" prose. Checklist:
 1. `status` is `written`; every entry in `gates` is `pass`.
 2. `counts` match the ledger: concepts, roster members, raw items, dissents, passes.
 3. Read every entry in `repairs`. Each must be explainable from the ledger; an unexplained repair is a bug in the ledger or the script, never something to write around.
-4. Read every entry in `warnings`, grouped by `code`. `no_word_counts` means a pre-D17 ledger (expected for 12-08, never for a new run). `word_budget_exceeded`, `concept_not_complete`, `flat_metadata_disagreement` and `ambiguous_produced_concept` must be reported to the author, not silently accepted.
+4. Read every entry in `warnings`, grouped by `code`. `no_word_counts` means a pre-D17 ledger (expected for 12-08, never for a new run). `word_budget_exceeded` / `word_budget_underflow`, `missing_required_property`, `concept_not_complete`, `flat_metadata_disagreement`, `invalid_node_type`, `invalid_iri_object` and `ambiguous_produced_concept` must be reported to the author, not silently accepted. On a legacy record, `migrated` repairs for `metadata_15` and the usage keys are expected once and are not a defect.
 5. Open the TTL and the roster. Confirm the prefix block, the scheme subject, and that one sampled concept's literals equal the ledger's strings character for character (quotes, dashes, bullets).
 6. Report the one-line summary from the script output. The stage is done when the report is audited, not when the file exists.
 

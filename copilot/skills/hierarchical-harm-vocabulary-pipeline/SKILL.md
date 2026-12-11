@@ -5,6 +5,8 @@ description: Coordinate a multi-stage, cross-platform workflow that builds a cal
 
 # hierarchical-harm-vocabulary-pipeline
 
+> **Superseded.** This copy predates D14 (`hovoc:def#` is deleted) and the count-agnostic property spec. Use [[hierarchical-harm-vocabulary-pipeline-v4]] instead; this file is kept only so old links resolve.
+
 ## Purpose
 Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, enumerates and iterates harm concepts, merges them into a SKOS hierarchy, and populates a 15-property metadata schema while preserving full provenance in a single state ledger.
 

@@ -1,6 +1,10 @@
 {
   "run_id": "classical-philosophy-v4-sample",
   "domain": "Classical Philosophy Harm Taxonomy",
+  "scheme": {
+    "scheme_iri": "https://w3id.org/hovoc/classical-philosophy-sample/",
+    "scheme_label": "Classical Philosophy Harm Vocabulary"
+  },
   "active_stage": "04-metadata-populator",
   "completed_stages": [
     "01-council-instantiator",
@@ -76,7 +80,7 @@
       "related_ids": ["HP-02"],
       "close_match_ids": [],
       "status": "merged_metadata_pending",
-      "metadata_15": {}
+      "properties": {}
     },
     {
       "id": "HP-02",
@@ -95,7 +99,7 @@
       "related_ids": ["HP-01"],
       "close_match_ids": [],
       "status": "merged_metadata_pending",
-      "metadata_15": {}
+      "properties": {}
     }
   ],
   "dissents": []

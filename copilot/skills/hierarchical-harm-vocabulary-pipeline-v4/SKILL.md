@@ -1,12 +1,12 @@
 ---
 name: hierarchical-harm-vocabulary-pipeline-v4
-description: "V4: Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, performs granular source-text harm decomposition, runs anti-reductionist asymmetrical enumeration/iteration, and populates a 15-property metadata schema while preserving full provenance in a single state ledger. Use when building or extending a harm taxonomy/vocabulary with strict textual grounding, asymmetry, and saturation gates."
+description: "V4: Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, performs granular source-text harm decomposition, runs anti-reductionist asymmetrical enumeration/iteration, and populates a spec-defined concept property schema while preserving full provenance in a single state ledger. Use when building or extending a harm taxonomy/vocabulary with strict textual grounding, asymmetry, and saturation gates."
 ---
 
 # hierarchical-harm-vocabulary-pipeline-v4
 
 ## Purpose
-Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, decomposes primary texts into concrete harm mechanisms, synthesizes a strictly asymmetrical harm hierarchy, iterates to saturation, and populates a 15-property metadata schema while preserving full provenance in a single state ledger. Serialization is its own gated stage: the ledger is exported to SKOS/TTL only by `scripts/export-ttl.ps1` (stage `05-exporter`), using predicates declared in `ho-def.ttl`.
+Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, decomposes primary texts into concrete harm mechanisms, synthesizes a strictly asymmetrical harm hierarchy, iterates to saturation, and populates the concept property set declared in `schemas/concept-property-spec.json` while preserving full provenance in a single state ledger. The property set is count-agnostic: a property is added by adding a spec entry, never by renumbering a fixed block. Serialization is its own gated stage: the ledger is exported to SKOS/TTL only by `scripts/export-ttl.ps1` (stage `05-exporter`), using predicates declared in `ho-def.ttl`.
 
 This V4 pipeline prevents the common failure modes: high-altitude philosophical reductionism, symmetric/flat taxonomies, single-node compression of rich traditions, and summary-first generation.
 
@@ -56,12 +56,12 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Gate: P14 consumption — every `candidate_delta` has a disposition in the same pass (`adopted` / `rejected` with reason / `merged_into`); no "deferred". P4 uptake — every node-critique names target node, steelmans mechanism/provenance, then states omission/misclassification/over-abstraction. Stop when marginal new leaf discovery drops below 10% across a full sweep **or** when Saturation & Convergence Gate conditions are met for remaining open branches (record which). Asymmetry and scope integrity must hold.
 
 5. `04-metadata-populator` (`modules/04-metadata-populator.md`)
-   - Input: Merged `ledger.concepts` and `schemas/15-property-spec.json`.
-   - Output: Full 15-property records written to each concept's `metadata_15` object in controlled batches (default: 4 concepts per turn), with `status: "metadata_complete"` once populated.
-   - Gate: Every field in `schemas/15-property-spec.json` is populated within length/cardinality rules before marking `metadata_complete`.
+   - Input: Merged `ledger.concepts` and `schemas/concept-property-spec.json`.
+   - Output: Full records written to each concept's `properties` object in controlled batches (default: 4 concepts per turn), with `status: "metadata_complete"` once populated.
+   - Gate: Every property the spec assigns to this stage is populated within its cardinality and word budget, every required property is present, and every `prov:wasDerivedFrom` object is an absolute IRI before marking `metadata_complete`.
 
 6. `05-exporter` (`modules/05-exporter.md`, executed by `scripts/export-ttl.ps1`)
-   - Input: Validated `ledger`, `schemas/15-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties).
+   - Input: Validated `ledger`, `schemas/concept-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties).
    - Output: `<run_id>.ttl`, `<run_id>.export-report.json`, and `<run_id>.roster.md` (verbatim roster render), all written by the script.
    - Run: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 <ledger> -OutDir <dir>`. The stage's model half is auditing the report, not writing Turtle.
    - Gate: Precondition (`scheme.scheme_iri` present, ending in `/`); every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists; every roster dimension is byte-identical to the ledger and its recomputed word count matches the stored count. Failure writes no file, only the report. Hand-written TTL is not a pipeline artifact.

@@ -204,20 +204,20 @@ A catalog is a `skos:ConceptScheme`, representing the vocabulary layer for a sou
 7. `hovoc:CognitivePerspectiveVocab` a `skos:ConceptScheme` ; `skos:prefLabel "Cognitive Science & Theory of Mind Perspective Vocabulary"@en`
 
 ### Standard SKOS Descriptive Properties per Concept (`skos:Concept`)
-Every concept (`skos:Concept`) within these schemes carries the following annotation properties:
+Every concept (`skos:Concept`) within these schemes carries the descriptive properties declared in `copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/schemas/concept-property-spec.json`. That spec is authoritative for names, cardinality and word budgets; the list below records intent and must not be read as a fixed count.
 - `skos:prefLabel`: Primary preferred term for the category.
 - `skos:altLabel`: Alternative labels, domain-specific names, or phrasing from specific thinkers.
 - `skos:definition`: Formal boundary and definition of the category.
 - `skos:scopeNote`: Contextual scope and exclusions.
-- `skos:note`: General notes on the concept.
-- `skos:usageNote`: Specific guidance on when and how to apply the concept in an assessment.
-- `skos:example` / `skos:usageExample`: Real-world or illustrative examples of the harm category in practice.
-- `skos:historyNote`: Provenance, origin, and historical evolution (e.g., from council reviews or v1 sources).
-- `dcterms:bibliographicCitation`: Works cited for the category, carried verbatim from v1 (one value per work).
-- `skos:editorialNote`: Editorial caveats, tensions, or open verification notes.
+- `skos:note`: General notes on the concept; carries the rich narrative (150–250 words) rather than a second definition.
+- `skos:usageNote`: Specific guidance on when and how to apply the concept in an assessment. **Minted as `ho:usageNote`**: SKOS Reference defines no such term, so it is not written in the `skos:` namespace (D14).
+- `skos:example` / `skos:usageExample`: Real-world or illustrative examples of the harm category in practice (`skos:example`), and worked applications of the label (`ho:usageExample`). The usage example is minted in `ho:` for the same reason as the usage note.
+- `skos:historyNote`: Provenance, origin, and historical evolution (e.g., from council reviews or v1 sources). The pipeline splits this into `ho:ontologyHistoryNote` (lineage inside the ontology) and `ho:traditionHistoryNote` (lineage in the tradition), both `rdfs:subPropertyOf skos:historyNote`.
+- `dcterms:bibliographicCitation`: Works cited for the category, carried verbatim from v1 (one value per work). Distinct from `dcterms:source`, which names the working anchor (author, work, locus), and from `prov:wasDerivedFrom`, which links to the predecessor resource by IRI.
+- `skos:editorialNote`: Editorial caveats, tensions, or open verification notes. The pipeline splits off `ho:neighborNote` (difference from the nearest confusable category) and `ho:saturationNote` (why a branch stopped expanding), both `rdfs:subPropertyOf skos:editorialNote`.
 
-**Settled (author, 2026-11-28):** `skos:usageNote`, `skos:usageExample` and `skos:editorialNote` are included on every concept. v1 has no values for them, so they stay empty until authored. Namespace: the `hovoc:` prefix is the official prefix for the vocabulary layer (catalogs and their categories). Earlier drafts used `ex:`; all occurrences in this model now use `hovoc:`. The namespace IRI is still a placeholder.
-- `dcterms:source` / `prov:wasDerivedFrom`: Citations and source provenance linking back to original council transcripts or V1 notes.
+**Settled (author, 2026-11-28):** `skos:usageNote`, `skos:usageExample` and `skos:editorialNote` are included on every concept. v1 has no values for them, so they stay empty until authored. Namespace: the `hovoc:` prefix is the official prefix for the vocabulary layer (catalogs and their categories). Earlier drafts used `ex:`; all occurrences in this model now use `hovoc:`. The namespace IRI is still a placeholder. **Amended 2026-12-11 (D14):** the note properties themselves are schema, not vocabulary individuals, so the two usage terms are minted under `ho:`; a concept remains a `hovoc:` individual.
+- `dcterms:source` / `prov:wasDerivedFrom`: Citations and source provenance linking back to original council transcripts or V1 notes. `dcterms:source` takes a working reference string; `prov:wasDerivedFrom` takes an absolute IRI only.
 
 ### Attachment Rule (DUL Layer vs. Vocabulary Layer)
 - **Do concept schemes or skos:Concepts attach/subclass to `dul:Description`?** **No.** 

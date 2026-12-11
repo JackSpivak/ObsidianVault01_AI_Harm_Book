@@ -33,6 +33,8 @@ This is a review of the rules as written, read in the order they are executed. I
 
 **Revision 2026-12-10 (later the same day):** the first version of this note marked several claims as depending on sources I had not yet read. Those sources have now been read. Section 10 lists each claim that was confirmed, corrected or added. Two earlier statements were wrong or incomplete and are corrected below (the handoff's "silent" S27 drop, and the claim that test 9(a) had not been started).
 
+**Revision 2026-12-11:** the spec this note read as `schemas/15-property-spec.json` was retired and replaced by `schemas/concept-property-spec.json` (count-agnostic, 33 properties); the ledger block `metadata_15` is now `concept.properties` with the old name accepted on read. Reading the section-8 findings against that change: **(e)** is resolved — `node_type` and `top_concept_justification` are now in the spec, `ledger-schema.json` and the exporter. **(b)** stands: the S27 drop is still a logged repair, not a refusal. **(d)** stands: the exporter's top-level and dissent known-key lists still predate 02b, so both 12-10 ledgers still fail coverage. Findings are left as written; only this paragraph is new.
+
 ## 1. Run evidence (the observed outcome)
 
 From `ancient-council__2026-12-10T0940Z__sa3f1.ledger.json`:
