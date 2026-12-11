@@ -268,6 +268,8 @@ Two consequences for this review:
 
 ## 8. Open questions and test plan (no action taken)
 
+> **Update 2026-12-11.** The four author-owned questions below were decided on 2026-12-11 and are recorded, with their rationale, in [[Design Note - Dialog and Enumeration Mechanics (decided)]]: rung 3 admission (§1), abstraction as a second duty (§2), hierarchy ownership (§3), and participation (§4). This review still decides nothing; it describes the rules as they stood when it was written.
+
 **Decisions the author owns:**
 
 1. Does the catalog **admit rung 3** (suggested) classes, and under what flag? (Section 6)

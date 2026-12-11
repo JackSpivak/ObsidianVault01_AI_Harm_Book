@@ -1,0 +1,67 @@
+﻿{
+    "_fixture":  "Minimal base ledger for 02b engagement-gate tests (G-D9, G-D10, G-D11). Not a real run. Four seated members; round 1 has one turn each; round 2 has one reoffer. Built by new-02b-fixtures.ps1; edit the generator to change cases.",
+    "run_id":  "fixture-02b-base",
+    "deliberation_mode":  "deep",
+    "roster":  [
+                   {
+                       "id":  "R-01"
+                   },
+                   {
+                       "id":  "R-02"
+                   },
+                   {
+                       "id":  "R-03"
+                   },
+                   {
+                       "id":  "R-04"
+                   }
+               ],
+    "turns":  [
+                  {
+                      "turn_id":  "T-R1-01",
+                      "round":  1,
+                      "turn_kind":  "opening",
+                      "speaker_member_id":  "R-01",
+                      "substantive":  false,
+                      "engages_claim_turn_id":  null,
+                      "prompted_by_turn_id":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-02",
+                      "round":  1,
+                      "turn_kind":  "spontaneous",
+                      "speaker_member_id":  "R-02",
+                      "substantive":  false,
+                      "engages_claim_turn_id":  null,
+                      "prompted_by_turn_id":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-03",
+                      "round":  1,
+                      "turn_kind":  "spontaneous",
+                      "speaker_member_id":  "R-03",
+                      "substantive":  false,
+                      "engages_claim_turn_id":  null,
+                      "prompted_by_turn_id":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-04",
+                      "round":  1,
+                      "turn_kind":  "spontaneous",
+                      "speaker_member_id":  "R-04",
+                      "substantive":  false,
+                      "engages_claim_turn_id":  null,
+                      "prompted_by_turn_id":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-01",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "speaker_member_id":  "R-02",
+                      "substantive":  true,
+                      "engages_claim_turn_id":  "T-R1-01",
+                      "prompted_by_turn_id":  null,
+                      "response":  "Challenge to the claim at its scope. The first premise, that repetition forms the hexis, holds for habits of perception, but the claim slides from habit to character without showing the step between them. A single voluntary act repeated under the same conditions does not yet settle a disposition, so the argument needs the condition under which repetition becomes settled, and it does not supply it. That is the specific step I would test first, and it is where the claim is open."
+                  }
+              ]
+}

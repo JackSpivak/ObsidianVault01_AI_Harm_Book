@@ -86,6 +86,13 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Amendment 1: re-offer.** A claim that no member engaged in its own round is offered in the next round to a seeded responder drawn from every member except its author. The seed is the run seed with the round number in its derivation, so no new seed is introduced and the run stays replayable from one value.
 
+**Amendment 2a: word floors for substance (author-confirmed 2026-12-11).** A boolean `substantive` set by the model is an assertion, not a test; a one-sentence response could carry it, which reproduces the quota problem one level down. Substance is therefore measured by word count, on the `response` field alone:
+- **Initial engagement: at least 50 words.** The first response that engages a claim must name a specific premise, scope, mechanism or step, and carry its challenge or other response kind.
+- **Responsive follow-up: 100 to 150 words.** A follow-up prompted by an engagement must do more work than the engagement it answers, because it carries the exchange forward.
+- **Counted field: `response` only.** `steelman`, `latched_premise` and `anti_centroid_entry` are excluded, so structural fields cannot pad the total.
+- **Invented, not grounded.** Like the G-D5 turn floors, these figures are not derived from a source. They are labelled invented and are to be tuned after a real run.
+- **Scope.** The floor applies to turns that claim engagement (`response`, `reoffer`, `follow_up`). It does not apply to `opening` or `spontaneous` turns, which are not engagement.
+
 **Amendment 2: substantive engagement, and the limit.**
 - *Engagement is not vetting.* The mechanism produces engagement. Vetting would be a judgement about the claim, which the mechanism does not make. The log and modules use "engaged" and "substantive engagement", never "vetted".
 - *Substantive means naming the step.* A response counts only if it names a specific premise, scope, mechanism or step of the claim. A bare "agreed" does not count; an acknowledgement that names the step does. The guard exists because a quota on responses would reward manufactured agreement. The author's point was that the risk is a run tuned to produce hits to pass the gates, not a run that tests claims.
@@ -118,3 +125,26 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 - **Verbatim `basis` check.** Not implemented. Nothing verifies a quoted hint matches a member's words.
 - **Real-run evidence.** No run has tested 02b under the new rules or reached 03b. Whether the hint field is populated in practice is unknown.
 - **Metric.** No report should present category count as the headline result of a run.
+
+## 7. Issue register
+
+**Labelling scheme, used across the design notes and the decision log.**
+
+- **I-nn: Issue.** A defect, gap or open question, stated once, with its basis. *Finding* means read from an artifact; *Hypothesis* means a claim a test could refute. Issues come from the review note [[Design Note - Enumeration and Dialog Rules - Sequence, Rationale, Effects and Side Effects (review)]], section 5 and section 3.
+- **D-nn: Resolution.** What was decided or built. The D-table in [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization]] holds the row; the decision log holds the settled statement.
+- **§n / P-n: Rationale.** Why. The section of this note, or the P-item it rests on.
+
+A resolution names the issue it closes, and an issue names the resolution that answers it. The status is what is true today, not what was intended.
+
+| Issue | Statement | Basis | Resolution | Status (2026-12-11) |
+|---|---|---|---|---|
+| I-01 | No stage, move, delta type or gate asks for a class | Finding | D21 (1B); D23 (03b) | Resolved in design. Not implemented: no stage creates a suggested node. |
+| I-02 | The vocabulary of faults penalises abstraction | Finding (vocabulary); Hypothesis (behaviour) | D22 (2B) | Resolved in design. Module wording not yet changed. |
+| I-03 | Extraction is mechanism-shaped; no genus field; locus-of-injury test dropped | Finding | D23 (`candidate_parent_hints`, loose capture) | Partly resolved: hints captured. The locus axis (P7) is open and blocks creating a suggested node. |
+| I-04 | Textual Provenance filters classes with no named text, but not attested ones | Finding | D21 guards (justification, falsifier) | **Open.** The guards do not yet say whether an attested class must cite a named text. |
+| I-05 | The saturation metric cannot register structural gain | Finding | D25 (value of engagement beyond categories) | Stated. The metric itself is not changed. |
+| I-06 | Floors act as targets; partial participation; minimal rounds | Finding; the participation effect is Hypothesis | D24 (every member speaks once) | Resolved in design. Not implemented: 02b Phase 1 is rewritten but not yet run. |
+| I-07 | Randomness varies content but not the direction of output | Finding (revised from an earlier hypothesis) | None | **Open.** Not decided. |
+| I-08 | Exporter reports shape and never gates on it | Finding | Coverage gate now accepts `node_type` (`editorialUpperClass`) | Partly resolved. The `editorialUpperClass` rejection is fixed; shape is still warn-only, so a flat catalog still exports. |
+
+**What the register shows.** Of the eight issues, five are resolved in design, two are open (I-04, I-07), and one is partly resolved (I-08). The core issues, I-01 and I-06, are resolved in design but not in implementation: the rules exist and no run has tested them. I-07 was revised by the review itself, and it should stay open until a test shows what direction the output takes under the new rules.
