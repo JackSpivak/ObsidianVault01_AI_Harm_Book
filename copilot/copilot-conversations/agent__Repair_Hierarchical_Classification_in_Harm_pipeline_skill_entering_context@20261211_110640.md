@@ -6,7 +6,7 @@ sessionId: "ses_d99b8ec95ffefoeKowIHvKz7B9"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":121171,"contextWindow":200000,"updatedAt":1797019601232}'
+usage: '{"usedTokens":126684,"contextWindow":200000,"updatedAt":1797020118084}'
 topic: "Harm pipeline classification repair"
 ---
 
@@ -332,4 +332,47 @@ rather than asking me individually what to keep.  please present all the propert
 [Timestamp: 2026/12/11 13:11:51]
 
 **ai**: 
+
+## Table: concept/HarmCategory properties (current use + recommendation)
+Legend: “Used now? (v4/current)” = present/used in current v4 pipeline artifacts (schemas/modules/exporter/ho-def/ledger patterns) unless noted. “Recommend”: **keep** all listed; for anything you said to restore/recover, **do not delete**—**recommend populate** (and wire/schema/export if missing). Splits you approved are kept.
+
+| Property | Namespace / origin | Role (brief) | Used now? (v4/current) | Recommendation |
+|---|---|---|---|---|
+| `skos:prefLabel` | SKOS (Draft Model + 15-spec) | Preferred label | Yes (15-spec, ledger, exporter) | Keep; populate (required). |
+| `skos:altLabel` | SKOS | Alternative labels | Yes (15-spec, ledger, exporter) | Keep; populate as needed. |
+| `skos:definition` | SKOS | Core definition | Yes (15-spec, ledger, exporter) | Keep; populate (required). |
+| `skos:scopeNote` | SKOS | Scope/boundaries | Yes (15-spec, ledger, exporter) | Keep; populate (required). |
+| `skos:note` | SKOS (Draft Model, settled list) | General note | No (not in v4 15-spec/ho-def/exporter mappings) | **Keep (restore from Draft Model); recommend populate** when useful (do not drop). |
+| `skos:usageNote` | SKOS (Draft Model, settled “included on every concept”) | Guidance on when/how to apply | No in v4 artifacts | **Keep (restore); recommend populate** when authored (may be empty initially). |
+| `skos:example` | SKOS (Draft Model/15-spec) | Illustrative examples | Yes (15-spec allows 1–3; exporter uses) | Keep; populate per cardinality/rules. |
+| `skos:usageExample` | SKOS (Draft Model, settled “included on every concept”) | Usage examples (named separately) | No as separate key in v4 15-spec (only `skos:example`) | **Keep (restore/clarify)** vs `skos:example`; recommend populate when authored (do not drop). Define mapping if you merge them. |
+| `skos:historyNote` (generic) | SKOS (Draft Model) | Generic history/provenance note | No generic used; pipeline uses splits below | **Keep available if desired** (restore) but you approved splits for active use; recommend: prefer `ho:ontologyHistoryNote`/`ho:traditionHistoryNote` in pipeline flow, but **do not delete** generic if you want Draft Model alignment—clarify coexistence/mapping. |
+| `skos:editorialNote` (generic) | SKOS (Draft Model, settled) | Editorial caveats/tensions | No generic used; replaced in practice by splits below | You approved keeping split pattern **in use**. Recommend: **also keep/restore generic `skos:editorialNote`** for freeform editorial content not covered by splits; populate when useful (do not drop). |
+| `dcterms:source` | DC (15-spec/exporter; also mentioned in Draft Model context) | Citations/source provenance (current primary) | Yes (15-spec, exporter, raw inventory mapping) | Keep; populate (required per current spec). |
+| `dcterms:bibliographicCitation` | DC (Draft Model examples: “works cited… carried verbatim”) | Bibliographic citations (verbatim works) | No in v4 15-spec/ho-def/exporter mappings | **Keep (restore, important per you); recommend populate** (do not drop). Reconcile with `dcterms:source`/`prov:wasDerivedFrom` (document intended relationship). |
+| `dcterms:created` | DC (15-spec) | Creation date | Yes (15-spec, exporter) | Keep; populate (required). |
+| `dcterms:contributor` | DC (15-spec) | Contributors | Yes (15-spec, exporter) | Keep; populate (required). |
+| `skos:broader` | SKOS | Hierarchy parents | Yes (ledger arrays, exporter) | Keep; populate/build via in-run hierarchical classification (process/state). |
+| `skos:narrower` | SKOS | Hierarchy children | Yes (ledger arrays, exporter/inverse handling) | Keep; populate/maintain. |
+| `skos:related` | SKOS | Associative links | Yes (ledger arrays, exporter) | Keep; populate as needed. |
+| `skos:closeMatch` | SKOS | Mapping similarity | Yes in design/exporter mapping intent; ledger has `close_match_ids` | Keep; populate under mapping rules. |
+| `ho:tradition` | `ho:` (15-spec/ho-def.ttl) | Tradition from persona/header | Yes (15-spec, ledger, exporter) | Keep; populate (required). |
+| `ho:archetype` | `ho:` (15-spec/ho-def.ttl) | Archetype from persona/header | Yes (15-spec, ledger, exporter) | Keep; populate (required). |
+| `ho:ontologyHistoryNote` | `ho:` subPropertyOf `skos:historyNote` (ho-def.ttl) | Internal ontology/ledger history (split) | Yes (15-spec, ho-def, exporter/mappings) | **Keep (you approved split); recommend populate** (required by current spec rules). |
+| `ho:traditionHistoryNote` | `ho:` subPropertyOf `skos:historyNote` (ho-def.ttl) | External tradition/doctrinal history (split) | Yes (15-spec, ho-def, exporter) | **Keep (you approved split); recommend populate** (required by current spec rules). |
+| `ho:authorFigure` | `ho:` (ho-def.ttl; exporter maps `author_figure`) | Anchoring figure/source anchor context | Yes (declared + mapped in exporter) | Keep; **recommend populate** (key provenance). |
+| `ho:verbOfInjury` | `ho:` (ho-def.ttl) | Verb of injury from source text | Declared in ho-def.ttl; used in raw/inventory model context; concept-side export/mapping not fully spelled out in 15-spec block | Keep; **recommend populate** from extraction and ensure exporter/schema carry it (do not drop). |
+| `ho:harmMechanism` | `ho:` (ho-def.ttl; exporter maps `harm_mechanism`) | Causal mechanism | Yes (declared + mapped) | Keep; **recommend populate** (core). |
+| `ho:domainOfImpact` | `ho:` (ho-def.ttl; exporter maps `domain_of_impact`) | Domain/scope of impact | Yes (declared + mapped) | Keep; **recommend populate** (important for locus/grouping). |
+| `ho:debateOrigin` | `ho:` (ho-def.ttl; exporter maps `debate_origin`) | Origin in council debate/deltas | Yes (declared + mapped) | Keep; **recommend populate** (traceability). |
+| `ho:neighborNote` | `ho:` (related to `skos:editorialNote` in intent; ho-def.ttl) | Distinction from nearest neighbor (split) | Yes (declared + mapped as `neighbor_notes`) | **Keep (you approved split); recommend populate** when needed. |
+| `ho:saturationNote` | `ho:` subPropertyOf `skos:editorialNote` (ho-def.ttl; exporter maps `saturation_notes`) | Stop-condition/saturation rationale (split) | Yes (declared + mapped) | **Keep (you approved split); recommend populate** when applicable. |
+| `ho:status` | `ho:` (ho-def.ttl; exporter) | Lifecycle/status in pipeline | Yes (ledger + exporter) | Keep; **recommend populate/maintain** (process/state). |
+| `ho:nodeType` | `ho:` (ho-def.ttl) | Structural role (e.g. `editorialUpperClass`) | Declared; design notes indicate wiring gaps in some v4 artifacts | **Keep (critical for hierarchical classification); recommend populate/wire** into ledger schema + spec/exporter (do not drop). |
+| `ho:topConceptJustification` | `ho:` (ho-def.ttl) | Justification for top-level placement | Declared; intended for placement gate | **Keep (critical for placement policy); recommend populate/wire** where used (do not drop). |
+| `prov:wasDerivedFrom` | PROV (mentioned in Draft Model) | Source/provenance linkage | Not clearly wired in current v4 exporter/spec mappings | **Keep in consideration** (restore intent if it was original practice); **recommend populate/map** if you adopt PROV alignment, otherwise represent via `dcterms:source`/`bibliographicCitation` with documented choice (do not silently drop the intent). |
+| Possible custom “explanation” (`hov:`/`hovoc:` or other) | custom (your recollection, uncertain) | You recalled possibly an explanation field (maybe not SKOS) | No evidence in repo now | **Do not invent.** If you locate/confirm it was original, **restore and define** it (namespace + semantics) and then **populate**; if not confirmed, leave out. |
+
+**Process/state note (to be explicit):** the “properties” you asked about include both descriptive/annotation fields and structural/state fields stored on concept records (`broader/narrower/related/closeMatch`, `status`, `ho:nodeType`, `ho:topConceptJustification`, plus ledger/process fields like `debate_origin`, `saturation_notes`, etc.). All of these are part of preserving module state and enabling processes; the table treats them as part of the concept record/property surface to be preserved (keep) and, where missing wiring exists, wired/populated rather than removed.
+<!-- copilot-message {"tools":["python --version 2\u003e&1 | Select-Object -First 1 (execute)","echo \"table ready\" (execute)"]} -->
 [Timestamp: 2026/12/11 13:11:51]
