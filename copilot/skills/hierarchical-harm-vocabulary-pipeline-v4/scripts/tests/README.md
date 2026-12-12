@@ -1,16 +1,16 @@
 ---
 type: test-readme
-scope: hierarchical-harm-vocabulary-pipeline-v4 / 03b-hierarchy gates
+scope: hierarchical-harm-vocabulary-pipeline-v4 / gate tests (03b hierarchy, 02b deliberation, 03a critic)
 status: active
 ---
 
-# 03b gate tests
+# Gate tests
 
 ## Purpose
-Show that the mechanical 03b gates (G-H2 hint accounting, G-H3 placement, G-H6 acyclic and resolving) pass a clean ledger and fail each gate for its own reason, through the single entry point `scripts/run-03b-gates.ps1`.
+Show that each mechanical gate passes a clean ledger and fails for its own reason. Three suites live here: 03b hierarchy (G-H2, G-H3, G-H6), 02b deliberation (G-D9 to G-D12) and 03a critic (G-C1 to G-C8). Each has its own base fixture, generator and runner; none shares state with another.
 
 ## Rationale
-A checker can report a pass while checking nothing. This already happened during development: a wrapped empty array disabled the G-H3 branch, so every concept looked placed. A test that fails only on the intended gate is the only evidence that a gate is live.
+A checker can report a pass while checking nothing. This already happened during development more than once: a wrapped empty array disabled the G-H3 branch, so every concept looked placed, and a roster collapsed to one string disabled part of G-D9. A test that fails only on the intended gate is the only evidence that a gate is live.
 
 The test asserts per-gate attribution, not only the overall exit code. A runner that fails for the wrong gate would still exit 1 and hide the error.
 

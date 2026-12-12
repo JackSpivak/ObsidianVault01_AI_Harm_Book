@@ -1,25 +1,30 @@
 {
-  "_fixture": "Minimal base ledger for 03a critic gate tests (G-C1 to G-C6). Not a real run. Two concepts from two traditions, two roster critics from different traditions, and one critique per concept, each a valid reasoned critique. Built by new-03a-fixtures.ps1; edit the generator to change cases.",
+  "_fixture": "Minimal base ledger for 03a critic gate tests (G-C1 to G-C8). Not a real run. Two concepts from two traditions, two roster critics from different traditions, and one critique per concept. Each critique quotes wording that exists in its concept ('fixture'), so it passes G-C7; CR-001 is a scope_collapse and names two scopes, and CR-002 is an omission ending in a reasoned null, so both pass G-C8. Built by new-03a-fixtures.ps1; edit the generator to change cases.",
   "run_id": "fixture-03a-base",
   "roster": [
     { "id": "R-01", "tradition": "Fixture Alpha" },
     { "id": "R-02", "tradition": "Fixture Beta" }
   ],
   "concepts": [
-    { "id": "AC-01", "prefLabel": "Concept one", "tradition": "Fixture Alpha", "source_text": "fixture", "harm_mechanism": "fixture", "neighbor_notes": "" },
-    { "id": "AC-02", "prefLabel": "Concept two", "tradition": "Fixture Beta", "source_text": "fixture", "harm_mechanism": "fixture", "neighbor_notes": "" }
+    { "id": "AC-01", "prefLabel": "Concept one", "tradition": "Fixture Alpha", "source_text": "fixture", "harm_mechanism": "fixture mechanism for concept one", "neighbor_notes": "" },
+    { "id": "AC-02", "prefLabel": "Concept two", "tradition": "Fixture Beta", "source_text": "fixture", "harm_mechanism": "fixture mechanism for concept two", "neighbor_notes": "" }
   ],
   "critiques": [
     { "critique_id": "CR-001", "target_concept_id": "AC-01", "critic_member_id": "R-02",
       "steelman": "The concept names a real mechanism grounded in its source, and the mechanism is distinct from the neighbouring concept.",
       "critique_type": "scope_collapse",
       "response": "The concept treats one occasion as if it fixed the scope of the whole category; the scope it claims is wider than its single example supports.",
-      "consequence": "new_leaf", "stop_condition": null, "reason": null },
+      "faulted_quote": "fixture mechanism for concept one",
+      "collapsed_scopes": ["the single occasion", "the whole category"],
+      "duplicate_of": null, "misclassified_as": null, "should_be": null, "split_into": null,
+      "consequence": "new_leaf", "stop_condition": null, "reason": null, "seeded_choice": null },
     { "critique_id": "CR-002", "target_concept_id": "AC-02", "critic_member_id": "R-01",
       "steelman": "The concept captures a distinct failure of the other tradition, grounded in its named text.",
       "critique_type": "omission",
       "response": "The concept omits the condition under which the failure becomes harmful rather than merely unfortunate, so its harm claim is incomplete.",
-      "consequence": "no_change", "stop_condition": "textual_provenance_fail", "reason": "The omitted condition is not stated in the named text, so the critique cannot anchor it; the concept stands as written." }
+      "faulted_quote": "fixture mechanism for concept two",
+      "collapsed_scopes": null, "duplicate_of": null, "misclassified_as": null, "should_be": null, "split_into": null,
+      "consequence": "no_change", "stop_condition": "textual_provenance_fail", "reason": "The omitted condition is not stated in the named text, so the critique cannot anchor it; the concept stands as written.", "seeded_choice": null }
   ],
   "iteration_log": [
     { "pass_number": 1, "new_concepts_added": 2, "marginal_yield_pct": null, "saturation_reached": false, "saturation_gate": "not evaluated", "notes": "fixture" }

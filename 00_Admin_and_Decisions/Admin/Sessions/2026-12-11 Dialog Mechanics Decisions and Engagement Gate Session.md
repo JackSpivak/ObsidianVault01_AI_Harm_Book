@@ -67,6 +67,15 @@ Each was caught by a fixture built to fail one gate for one reason:
 
 Neither run has been exported, and neither has reached stage 03.
 
+## Critic stage (03a) and the first live batch
+
+- **Built:** `modules/03a-critic.md` (runs between 03 and 03b), `scripts/check-critiques.ps1`, `scripts/tests/test-03a-gates.ps1` (20 cases, all as expected), and `critiques[]` in `ledger-schema.json` plus the exporter known-keys. The exporter accepts a ledger carrying critiques and does not publish them: 0940Z still exports 931 triples, unchanged.
+- **Critic load capped at three concepts per member** (author-confirmed), overflow reassigned by seeded order. 23 concepts spread across 8 critics; maximum load 3.
+- **First batch: 6 of 23 concepts.** R-07 on AC-01 to AC-03, R-09 on AC-04 to AC-06. The batch passed G-C1 to G-C6 and was wrong. CR-001 faulted wording AC-01 does not contain ("repetition always bends perception away from the mean"); AC-01 restricts habituation to acts "contrary to proportion". CR-004 was typed `duplicate` while arguing an omission, and CR-006 `scope_collapse` while asking for a concept the tree lacks.
+- **G-C7 (located fault) and G-C8 (type-specific evidence) were added.** Run against the uncorrected record they produce six findings each; the six critiques had no `faulted_quote` at all and no type evidence where the type requires it. After correction: three splits, two reasoned nulls, one dissent (D-001).
+- **The REVIEW flag** prints when a pass contains no `no_change`. It does not change the exit code. It exists because six of six first-batch critiques were splits, and a critic that never lets a concept stand is not discriminating.
+- **Finding:** all 23 concepts carry the same 27-word `neighbor_notes` template, asserting distinctness by a lexical overlap check. It is below the spec's 40-word minimum and cannot separate "settled" from "momentary" — opposites that share most of their vocabulary. CR-003's split rests on that defect.
+
 ## What the session did not establish
 
 - **No unforced run has applied all paths.** The stress run is forced, and the natural run is incomplete.
@@ -75,6 +84,8 @@ Neither run has been exported, and neither has reached stage 03.
 - **The verbatim check on hint `basis` is not implemented.** Nothing verifies a quoted hint matches a member's words.
 - **G-H1, G-H4 and G-H5 remain prose.** Order, editorial-node guards and attested citation are not mechanised.
 - **No stage 03 output exists for any run,** so 03b has never run on real data.
+- **17 of 23 concepts are uncritiqued.** G-C1 fails on them by design; the critic pass is a sixth complete.
+- **The critic gates measure the record, not the judgement.** A quote can be located and still be the wrong quote. G-C7 and G-C8 narrow the space for an unanchored critique; they do not close it.
 
 ## Artifacts touched
 

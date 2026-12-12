@@ -1,20 +1,22 @@
 <#
 .SYNOPSIS
-    Regression test for the 03a critic gates (G-C1 to G-C6).
+    Regression test for the 03a critic gates (G-C1 to G-C8).
 
 .PURPOSE
     Shows that check-critiques.ps1 passes a clean critique record and fails each gate for its own
-    rule, including the null rule (a null is reasoned, and is not saturation).
+    rule, including the null rule (a null is reasoned, and is not saturation), the located fault
+    (a critique must quote wording the concept contains), and type-specific evidence.
 
 .RATIONALE
     A checker can report a pass while checking nothing. Every checker in this suite has had that
-    defect at least once. Attribution is tested per gate, not just the overall exit.
+    defect at least once. Attribution is tested per gate, not just the overall exit, and the
+    non-gate REVIEW flag is tested too, since a flag nobody verifies is decoration.
 
 .INPUT
     Generates its own cases from fixtures/base-03a.ledger.json via new-03a-fixtures.ps1.
 
 .OUTPUT
-    A table of cases (expected vs actual exit, gates tripped), then a summary.
+    A table of cases (expected vs actual exit, gates tripped, review flag), then a summary.
     Exit 0 = every case as expected; 1 = at least one was not.
 
 .RUN
@@ -37,7 +39,7 @@ if ($LASTEXITCODE -ne 0) { Write-Output "FATAL: fixture generation failed"; exit
 $manifest = Get-Content -LiteralPath (Join-Path $OutDir "manifest.json") -Raw | ConvertFrom-Json
 $allOk = $true
 $rows = @()
-$gateNames = @("G-C1","G-C2","G-C3","G-C4","G-C5","G-C6")
+$gateNames = @("G-C1","G-C2","G-C3","G-C4","G-C5","G-C6","G-C7","G-C8")
 
 foreach ($case in $manifest) {
     $path = Join-Path $OutDir $case.ledger
@@ -52,10 +54,13 @@ foreach ($case in $manifest) {
         }
     }
 
+    $sawReview = (@($out | Where-Object { $_ -match '^REVIEW: ' }).Count -gt 0)
+
     $wantTrip = @($case.trips)
     $exitOk = ($code -eq $case.want_exit)
     $tripOk = (($tripped | Sort-Object) -join ",") -eq (($wantTrip | Sort-Object) -join ",")
-    $ok = $exitOk -and $tripOk
+    $reviewOk = ($sawReview -eq [bool]$case.want_review)
+    $ok = $exitOk -and $tripOk -and $reviewOk
     if (-not $ok) { $allOk = $false }
 
     $rows += [pscustomobject]@{
@@ -63,6 +68,7 @@ foreach ($case in $manifest) {
         exit    = "$code (want $($case.want_exit))"
         tripped = if ($tripped.Count) { $tripped -join "," } else { "none" }
         want    = if ($wantTrip.Count) { $wantTrip -join "," } else { "none" }
+        review  = if ($sawReview) { "yes" } else { "no" }
         result  = if ($ok) { "OK" } else { "MISMATCH" }
     }
 }

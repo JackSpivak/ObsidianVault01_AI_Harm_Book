@@ -54,7 +54,8 @@ For each concept, select a critic from the roster by seeded choice, `(run_seed, 
 Write the `steelman` first, from the concept's own `source_text` and `harm_mechanism`. If the steelman cannot be grounded in the source text, the concept has a `textual_provenance_fail` and is not critiqued on mechanism. Record that as the critique's `stop_condition`.
 
 ### Step 3 — Critique
-Name one specific failure of the type the critic chooses. A critique that names no specific step, or that repeats the concept's own label back as the failure, is not a critique and must be redone.
+Read the concept text and copy the exact wording the critique faults into `faulted_quote` before writing the response. If the fault cannot be anchored to wording the concept actually contains, the critique is aimed at the wrong thing: either the concept already excludes it, or the fault belongs to a concept the tree lacks. Both are recorded as their own outcome, not as a fault in this concept.
+Then name one specific failure of the type the critic chooses, and supply that type's evidence field (`duplicate_of`, or `misclassified_as` + `should_be`, or `collapsed_scopes`). A critique that names no specific step, or that repeats the concept's own label back as the failure, is not a critique and must be redone.
 
 ### Step 4 — Consequence
 - `new_leaf`: the critique reveals a distinct mechanism the tree lacks. Record the proposed leaf for stage 03 to realise, or for this stage to flag if already realised.
@@ -77,11 +78,17 @@ Name one specific failure of the type the critic chooses. A critique that names 
 
 **G-C6 — Null is not saturation.** The gate result must not describe a pass in which every critique is a null as saturated. A pass made only of reasoned nulls is recorded with `saturation_reached: false` and a note that it does not establish completeness.
 
+**G-C7 — Located fault.** Every critique has a non-empty `faulted_quote`, and that quote appears in the target concept's `harm_mechanism`, `source_text` or `neighbor_notes` (case-insensitive, whitespace normalised). A quote of wording the concept does not contain fails: the critique is then faulting a definition of its own making.
+
+**G-C8 — Type-specific evidence.** `duplicate` names a `duplicate_of` concept that exists and is not the target; `misclassification` names both `misclassified_as` and `should_be`; `scope_collapse` names at least two `collapsed_scopes`. In addition the consequence must be permitted for the type: `omission` → `new_leaf` or `split`; `misclassification` → `split`; `over_abstraction` → `split`; `scope_collapse` → `split` or `new_leaf`; `duplicate` → `absorb` or `split`. `no_change` and `dissent` are permitted with every type, since a critique may be answered or held without a change.
+
+**Review flag (not a gate).** Where a pass contains no `no_change` critique, the checker prints `REVIEW: no concept survived a critique this pass`. The exit code is unaffected. The flag records the pattern, not a rule violation.
+
 ## Gate enforcement
-Run `scripts/check-critiques.ps1 <run_id>.ledger.json` (once implemented). Advance `ledger.active_stage` to `03b-hierarchy` only on exit 0.
+Run `scripts/check-critiques.ps1 <run_id>.ledger.json`. Advance `ledger.active_stage` to `03b-hierarchy` only on exit 0, with no unresolved review flag recorded against the pass.
 
 ## Ledger output
-Write `ledger.critiques[]` and any `dissents[]` entries. Record `03a-critic` in `ledger.completed_stages`. Set `ledger.active_stage` to `"03b-hierarchy"` only when G-C1 to G-C6 pass. Do not write `ledger.concepts` except to record a `neighbor_notes` rationale for a null.
+Write `ledger.critiques[]` and any `dissents[]` entries. Record `03a-critic` in `ledger.completed_stages`. Set `ledger.active_stage` to `"03b-hierarchy"` only when G-C1 to G-C8 pass. Do not write `ledger.concepts` except to record a `neighbor_notes` rationale for a null.
 
 ## What this stage does not do
 - It does not realise new leaves itself. A `new_leaf` consequence is recorded for the synthesis stage to act on, and the stage reports whether it was realised.

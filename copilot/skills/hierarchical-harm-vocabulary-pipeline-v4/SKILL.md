@@ -56,6 +56,14 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Output: Asymmetrical candidate concept tree/leaves in `ledger.concepts` (synthesis), plus additional non-overlapping leaves from uptake-driven sweeps; neighbor comparison/absorption/saturation notes; delta dispositions; dissent handling.
    - Gate: P14 consumption — every `candidate_delta` has a disposition in the same pass (`adopted` / `rejected` with reason / `merged_into`); no "deferred". P4 uptake — every node-critique names target node, steelmans mechanism/provenance, then states omission/misclassification/over-abstraction. Stop when marginal new leaf discovery drops below 10% across a full sweep **or** when Saturation & Convergence Gate conditions are met for remaining open branches (record which). Asymmetry and scope integrity must hold.
 
+4a. `03a-critic` (`modules/03a-critic.md`)
+   - Note: runs after 03 and before 03b. A critique can add, split or absorb a leaf, so placement sees the final leaf set once.
+   - Input: complete `ledger.concepts`, `ledger.raw_inventory` (textual anchors), `ledger.roster`, `ledger.turns`, `ledger.dissents`.
+   - Output: `ledger.critiques[]` (one per concept: `steelman`, `critique_type`, `response`, `faulted_quote`, type evidence, `consequence`), `dissents[]` entries where a critique ends in dissent, and a `neighbor_notes` rationale for each reasoned null.
+   - Gate: G-C1 coverage (silence is not a pass); G-C2 independence (the critic's tradition differs from the concept's); G-C3 P4 uptake (steelman and response present); G-C4 reasoned null (permitted `stop_condition` and a reason); G-C5 consequence closed; G-C6 a null pass is not saturation; G-C7 located fault (the `faulted_quote` appears in the target concept); G-C8 type-specific evidence and a permitted type/consequence pairing. Critic load is capped at three concepts per member, overflow reassigned by seeded order.
+   - Advance: set `ledger.active_stage` to `"03b-hierarchy"` only when G-C1 to G-C8 pass. A pass containing no `no_change` prints a REVIEW flag; it is not a gate and does not change the exit code.
+   - Open: `new_leaf`/`split` consequences are recorded for stage 03 to realise, and no mechanism yet realises them, so a batch that produces them leaves the leaf set unsettled.
+
 5. `03b-hierarchy` (`modules/03b-hierarchy.md`)
    - Input: complete `ledger.concepts` (all leaves exist), `ledger.raw_inventory[].candidate_parent_hints`, `ledger.roster`, `ledger.turns`, `ledger.dissents`.
    - Output: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `node_type`, `top_concept_justification` on `ledger.concepts`; suggested parent concepts; `ledger.hint_rejections[]`.
