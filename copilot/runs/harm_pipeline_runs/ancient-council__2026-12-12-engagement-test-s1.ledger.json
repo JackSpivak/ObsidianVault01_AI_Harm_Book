@@ -2016,6 +2016,41 @@
                      }
                  ],
     "critiques":  [
-
+                      {
+                          "critique_id":  "CR-001",
+                          "target_concept_id":  "AC-01",
+                          "critic_member_id":  "R-07",
+                          "critique_type":  "scope_collapse",
+                          "steelman":  "The concept names a real and distinctive mechanism: a stable settled state, formed by repetition, that changes what the agent perceives as choiceworthy. Nicomachean Ethics II.1-6 supports the claim that character is made by repeated acts, and the concept captures that the harm is in the agent\u0027s disposition, not only in any one act.",
+                          "response":  "The concept treats hexis as the mechanism of harm, but the critic\u0027s own tradition reads habit as something that follows the grain of the situation rather than fixing it: a repeated act is shaped by circumstances as much as it shapes the agent. The concept\u0027s scope claims that repetition always bends perception away from the mean, which generalises from settled vice to every repeated act. Habit that arises from following a situation well would fall under the same definition, so the concept collapses the difference between formed vice and formed skill.",
+                          "consequence":  "split",
+                          "stop_condition":  null,
+                          "reason":  null,
+                          "seeded_choice":  "critic pass seeded order; cap 3; first seeded non-tradition member R-07"
+                      },
+                      {
+                          "critique_id":  "CR-002",
+                          "target_concept_id":  "AC-02",
+                          "critic_member_id":  "R-07",
+                          "critique_type":  "over_abstraction",
+                          "steelman":  "The concept identifies a genuine harm of unequal taking that damages the shared life of a community, grounded in the Nicomachean discussion of justice and the Politics on the polis. Its claim that the harm falls on common life, not only on the one who is wronged, is the concept\u0027s strongest point.",
+                          "response":  "The concept abstracts from particular takings to a general notion of disproportion, so that taking, rule and distribution all fall under one mechanism. The critic\u0027s tradition would not hold that unequal shares are wrong in themselves: wanting and taking are the ground of much disorder, and the harm lies in the wanting that is not cut back by sufficiency. The abstraction hides the difference between a taking that is unjust and one that is merely unequal, and the concept does not say which it means. The critique identifies the distinction the concept merges: taking that is unjust, and inequality of shares that is not a taking. The concept should split those, rather than treat them as one mechanism. Recorded as a split, not a null: no existing concept holds the distinction, so the null justification does not apply.",
+                          "consequence":  "split",
+                          "stop_condition":  null,
+                          "reason":  null,
+                          "seeded_choice":  "critic pass seeded order; cap 3; first seeded non-tradition member R-07"
+                      },
+                      {
+                          "critique_id":  "CR-003",
+                          "target_concept_id":  "AC-03",
+                          "critic_member_id":  "R-07",
+                          "critique_type":  "duplicate",
+                          "steelman":  "The concept isolates a real and different failure from habit: passion that disables the agent\u0027s grasp of a conclusion they already hold, in the moment of action. Nicomachean Ethics VII.1-10 distinguishes this from settled vice, and the concept keeps that distinction.",
+                          "response":  "The concept is distinct from AC-01 in its mechanism, but its critique-relevant content overlaps with it: both describe the agent\u0027s perception and grasp being distorted, and the critic\u0027s tradition would treat momentary and settled distortion as one movement of the mind rather than two harms. The concept would be more defensible if it stated the condition that separates a passing lapse from a formed disposition, since otherwise it risks duplicating AC-01 under a different label. Recorded as a split, not a null: the distinction the critique asks for (a settled disposition formed by repetition versus a momentary failure of grasp) is not yet stated in the concept, so the concept must be split or restated to carry it. A distinction that is needed but unstated is a change to the concept, not a reason to leave it as it is.",
+                          "consequence":  "split",
+                          "stop_condition":  null,
+                          "reason":  null,
+                          "seeded_choice":  "critic pass seeded order; cap 3; first seeded non-tradition member R-07"
+                      }
                   ]
 }
