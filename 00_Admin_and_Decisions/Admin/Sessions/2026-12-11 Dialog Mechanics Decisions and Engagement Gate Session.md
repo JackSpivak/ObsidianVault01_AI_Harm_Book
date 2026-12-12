@@ -85,6 +85,7 @@ Neither run has been exported, and neither has reached stage 03.
 - **Record:** 24 concepts (was 23), 11 critiques, 2 dissents, `active_stage: 03a-critic`.
 - **Tests:** `test-03a-gates.ps1` now 26 cases, all as expected; 02b 11 and 03b 11 still pass. The new cases include an unrealised split, a realised_by naming a missing concept, a null claiming a realisation, a stale critique, and a superseded quote that must not fail.
 - **Export:** the live ledger still fails coverage on pre-existing unmapped keys (`_note`, `reoffer_schedule`, `engagement_note`, and `origin_inventory_id` on now 24 concepts), not on any critique or realisation field. On the passing 0940Z base, `last_changed_pass` and `absorbed_into` are accepted by the exporter and do not reach the TTL: 931 triples, unchanged.
+- **Provenance label:** the critiques, realisation edits and dissents were written by the assistant under the 03/03a rules, not produced by independent council members. `engagement_note` says so. They verify the gates and the loop; they are not a record of how any named figure would actually criticise these concepts.
 
 ## What the session did not establish
 

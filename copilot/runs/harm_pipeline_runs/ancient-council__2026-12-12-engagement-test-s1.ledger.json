@@ -1214,7 +1214,6 @@
                       "reassigned_from":  null
                   }
               ],
-    "engagement_note":  "Stage 02b complete for the engagement test. Rounds 1 and 2 are written, plus one follow-up (T-R2-23, prompted by T-R2-14). All responses were written by the author\u0027s assistant under the 02b rules, not produced by an independent council. Structure and gates are verified; the content is generated text and is not evidence of how a real council would engage. Round 2 predates the reassignment rule; the live cap was not triggered (max load 3), so the cap was not exercised on this run. The stress run exercises it.",
     "candidate_deltas":  [
                              {
                                  "delta_id":  "D-001",
@@ -2352,5 +2351,6 @@
                          "summary":  "Antonine dissent from the private classification of corrupted assent (critique CR-010). Recorded, not resolved."
                      }
                  ],
-    "active_stage":  "03a-critic"
+    "active_stage":  "03a-critic",
+    "engagement_note":  "Stage 02b complete for the engagement test. Rounds 1 and 2 are written, plus one follow-up (T-R2-23, prompted by T-R2-14). All responses were written by the author\u0027s assistant under the 02b rules, not produced by an independent council. Structure and gates are verified; the content is generated text and is not evidence of how a real council would engage. Round 2 predates the reassignment rule; the live cap was not triggered (max load 3), so the cap was not exercised on this run. The stress run exercises it. Stage 03a critiques (CR-001 to CR-011), the realisation edits to AC-02, AC-03 and AC-04 and the new AC-24, and the two dissents were likewise written by the author\u0027s assistant under the 03/03a rules, not produced by independent council members. They show that the critique gates, the realisation contract and the loop work; they are not a record of how any named figure would actually criticise these concepts. A real run needs a model instance per member."
 }
