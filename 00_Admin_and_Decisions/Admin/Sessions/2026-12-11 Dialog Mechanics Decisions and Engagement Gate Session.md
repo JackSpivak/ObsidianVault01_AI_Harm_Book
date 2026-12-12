@@ -8,12 +8,12 @@ tags:
   - session/hierarchy
 aliases: [Engagement Gate Session, 03b and 02b Session, Dialog Mechanics Session]
 created: 2026-12-11
-session_date: "2026-12-11"
+session_date: "2026-12-11 to 2026-12-12"
 participants: [Author, "Copilot: opencode/big-pickle"]
-workstream: Harm Ontology / v0.03.01 / pipeline v4 stages 02b and 03b
-harvested_through: 2026-12-11
+workstream: Harm Ontology / v0.03.01 / pipeline v4 stages 02b, 03a and 03b
+harvested_through: 2026-12-12
 continued_in:
-topics: [enumeration, deliberation, engagement, reoffer, follow-up, engagement cap, reassignment, word floors, hierarchy stage 03b, hint capture, origin trace, suggested upper classes, abstraction, participation, G-H gates, G-D gates, regression suites]
+topics: [enumeration, deliberation, engagement, reoffer, follow-up, engagement cap, reassignment, word floors, hierarchy stage 03b, hint capture, origin trace, suggested upper classes, abstraction, participation, G-H gates, G-D gates, G-C gates, regression suites, provenance, attested versus editorial]
 ---
 
 # 2026-12-11 Dialog Mechanics Decisions and Engagement Gate
@@ -23,6 +23,8 @@ topics: [enumeration, deliberation, engagement, reoffer, follow-up, engagement c
 A long session that moved from open design questions to implemented, tested gates. Four decision areas were settled with the author (suggested upper classes, abstraction as a second duty, hierarchy as a dedicated stage 03b, and participation in deliberation), then the deliberation rules were implemented in the 02b module and checked by mechanical gates with regression suites. A forced stress run exercised every path on one ledger.
 
 The central correction of the session: the author's principle that **engagement is not vetting**. The mechanism produces substantive engagement, not a judgement about claims, and all records use that wording.
+
+The session continued on 2026-12-12 through the critic stage, the realisation loop and the first hierarchy run. Two findings shaped the second half: the hint channel has never had data to carry, and the two genera created in 03b are **council-attested in text but editor-asserted in the graph** — a distinction the ledger cannot yet express as a field.
 
 ## Decisions (settled in the design note)
 
@@ -102,6 +104,18 @@ Neither run has been exported, and neither has reached stage 03.
 - **Record:** `completed_stages` = 01, 02, 03, 03a, 03b; `active_stage: 04-metadata-populator`.
 - **Provenance.** AC-25, AC-26, the placements and the 22 justifications were written by the assistant under the 03b rules. The citations are real council texts, but the grouping choice is not a seated member's utterance; no new turn was added to the ledger to pretend otherwise.
 
+## Visual check and provenance challenge (2026-12-12)
+
+The 03b result was rendered as a text tree and then interrogated on authorship. Both passes changed what the record can honestly claim.
+
+- **The diagram showed stored data, not a rendering of it.** Each line was `id · prefLabel [tradition]`, read from the ledger. The root was display only: the TTL has a `skos:ConceptScheme` (line 17) but **no `skos:inScheme` and no `skos:hasTopConcept`**, so the 22 top-level concepts are top-level because `broader_ids` is empty, not because membership or top-concept status is asserted. Drawing them under the scheme was a reading aid.
+- **The challenge: did the council assert the two genera?** No turn and no delta names `AC-25`, `AC-26` or a "genus"; all 23 turns and 11 deltas were scanned, zero hits. I created both nodes in 03b. The correct description is **council-attested in text, editor-asserted in the graph**: the groupings are named in the Peripatetic and Socratic corpora, which is why neither carries `node_type: editorialUpperClass` — that flag means "no tradition names this", not "an editor made the node".
+- **The pair is not symmetric.** R-04's turn T-R1-04 opens on "disorder in the parts of the soul" and became D-004 → AC-09, so AC-26 completes a line the seated member actually opened. R-01's only turn, T-R1-01, is about habituation and became D-001 → AC-01; R-01 never mentions distributive or corrective justice in the run. AC-25 rests on the corpus alone, and the ledger renders both genera identically.
+- **Label provenance, traced.** 22 of 24 leaves carry a `prefLabel` byte-identical to their inventory row or their delta's `proposed_label`. Two were renamed when CR-002 split the single "disproportionate taking" concept: AC-02 and AC-24. Two were written outright: AC-25 and AC-26. So the diagram title is always the stored label, but four of the 26 stored labels are editorial writing.
+- **"Written" means model-written, and not by summarising.** No primary text was loaded during the run: `raw_inventory[].source_text` holds citation strings, not excerpts. The labels and the locators (`1130b30-1131a9`, `477e-478b`) came from model knowledge and are unverified here. The grouping itself was not novel — [[CP-01 Civic injustice]] (2026-12-08 run) already says "Covers distributive, corrective, and legal injustice in the polis", cited to *Nicomachean Ethics V*. I grounded the split in the corpus from memory instead of in the vault antecedent that already made the move: a verifiable artefact bypassed for an unverifiable citation.
+- **Defect found, not yet fixed.** `engagement_note` states that the 03a critiques, the realisation edits and AC-24 are assistant-written, but it was written before 03b ran, so it does not cover AC-25, AC-26 or the two relabels. A reader who opens AC-26 sees a roster member, a real passage and a null `node_type`, and nothing in the run says an editor created the node. Proposed fixes, author's call: (a) extend `engagement_note` with a sentence naming the genera and relabels and stating that `source_member_id` records the text a grouping is attributed to, not a member who proposed the node; (b) add `origin_kind` (`member_delta` | `critic_split` | `editor_03b`) to the concept schema, populated by 03, 03a and 03b and checked against `candidate_deltas`; (c) let `split_into` carry the full proposed label so a rename has a stored proposal to verify against.
+- **The ledger was left untouched.** These findings are recorded here rather than patched into the run, because the provenance wording is a decision, not a typo.
+
 ## What the session did not establish
 
 - **No unforced run has exercised every path.** The stress run is forced. The engagement test run is now complete through 03b, but it used no hints, created no suggested node, and realised no `new_leaf` or `absorb`.
@@ -118,11 +132,14 @@ Neither run has been exported, and neither has reached stage 03.
 - **Fifteen `neighbor_notes` are still 31-word templates** (AC-05, AC-07, AC-10–AC-18, AC-20–AC-23). They no longer claim "not yet placed", but they are below the 40-word floor and were left to stage 04. AC-08 and AC-09, the two placed Socratic leaves, were rewritten.
 - **The export fails coverage on 27 pre-existing keys.** `_note`, `reoffer_schedule` and `engagement_note` at top level, plus `origin_inventory_id` on 24 concepts. Emission is verified on a copy stripped of those keys (763 triples). `ho:RawInventoryItem` exists in `ho-def.ttl`, so `origin_inventory_id` could be mapped instead of removed — undecided.
 - **`origin_inventory_id` is now misaligned in three places.** AC-24 duplicates `INV-R01-02` from AC-02, and AC-25 and AC-26 carry none because they are not inventory-derived. Both genera use `status: enumerated_unmerged` because no status value fits a structural genus.
+- **Every label in the catalog is model-written.** The 22 "copied" labels were generated at stage 02 and reused; the other four were written in 03 and 03b. No human authored a `prefLabel`, and the ledger has no field recording which route a label took.
+- **G-H5 cannot tell a citation from an attribution.** It checks that `source_member_id` resolves and `source_text` is non-empty. A fabricated passage with a real member id would pass. Whether the cited text names the grouping is a manual reading, and nothing in the record shows whether that reading happened.
+- **`split_into` stores phrases, not labels.** CR-002 records "distributive injustice (unequal shares in distribution)", while the realised `prefLabel` is "Distributive injustice (unequal shares)". A rename therefore has no stored proposal to compare against, and G-C9 checks ids only.
 
 ## Artifacts touched
 
 - **Created:** this note; `modules/03b-hierarchy.md`; `scripts/run-03b-gates.ps1`, `check-hint-accounting.ps1`, `check-hierarchy.ps1`, `check-deliberation.ps1`; `scripts/tests/` (generators, runners, fixtures, README); the settled design note; the stress-test and engagement-test runs.
-- **Edited:** `modules/02b-deliberator.md` (Phase 1, turn record, gate table; `grounded_in` and `reassigned_from` added to the turn-record list); `modules/03b-hierarchy.md` (G-H5 mechanical, `source_member_id` in Step 3 and output, entry-point wording); `modules/02-domain-enumerator.md` (hint capture); `schemas/ledger-schema.json` (`source_member_id`; turn `grounded_in`); `scripts/export-ttl.ps1` (known keys for `source_member_id` and `grounded_in`); `scripts/check-hierarchy.ps1` (G-H5); `scripts/run-03b-gates.ps1` (G-H5 in the table); `schemas/concept-property-spec.json` (structural `populated_by` now 03b); `modules/03-perspective-iterator.md` (Phase B no longer writes ids); `modules/04-metadata-populator.md` (owner wording); `scripts/tests/new-03b-fixtures.ps1`, `test-03b-gates.ps1`, `fixtures/base-03b.ledger.json` (roster and citations); `SKILL.md`; `scripts/tests/README.md`; `Decisions_Log.md`; the Generative Council design note (D20 to D25); the review note (dated pointer, §8).
+- **Edited:** `modules/02b-deliberator.md` (Phase 1, turn record, gate table; `grounded_in` and `reassigned_from` added to the turn-record list); `modules/03b-hierarchy.md` (G-H5 mechanical, `source_member_id` in Step 3 and output, entry-point wording); `modules/02-domain-enumerator.md` (hint capture); `schemas/ledger-schema.json` (`source_member_id`; turn `grounded_in`); `scripts/export-ttl.ps1` (known keys for `source_member_id` and `grounded_in`); `scripts/check-hierarchy.ps1` (G-H5); `scripts/run-03b-gates.ps1` (G-H5 in the table); `schemas/concept-property-spec.json` (structural `populated_by` now 03b); `modules/03-perspective-iterator.md` (Phase B no longer writes ids); `modules/04-metadata-populator.md` (owner wording); `scripts/tests/new-03b-fixtures.ps1`, `test-03b-gates.ps1`, `fixtures/base-03b.ledger.json` (roster and citations); `SKILL.md`; `scripts/tests/README.md`; `Decisions_Log.md`; the Generative Council design note (D20 to D25); the review note (dated pointer, §8); `Handoff - Deliberation Stage.md` (rewritten at session close, now covering 02b, 03a, 03 Phase C and 03b).
 
 ## Open questions for the author
 
@@ -132,6 +149,7 @@ Neither run has been exported, and neither has reached stage 03.
 - P7: which axis (mechanism, locus or remedy) should the containment test name, so a suggested class can be created? Until this is answered, the suggested path stays unbuilt.
 - Should `origin_inventory_id` be mapped to `ho:RawInventoryItem` rather than left as an unmapped key, and what `status` fits a structural genus?
 - Should the 15 templated `neighbor_notes` block stage 04, or be accepted as stage 04's first task?
+- How should the 03b provenance gap be closed: extend `engagement_note`, add an `origin_kind` field (`member_delta` | `critic_split` | `editor_03b`), make `split_into` carry full labels, or some combination? Answering this first avoids a second pass over every concept record.
 
 ## Original wording
 
