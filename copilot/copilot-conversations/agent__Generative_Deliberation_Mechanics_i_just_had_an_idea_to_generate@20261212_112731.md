@@ -1072,6 +1072,36 @@ Positions 1 to 6 are recorded. The remaining are position 7, R-02 (rival R-01 an
 
 **Consequence:** split. Bodily disturbance stays a dispreferred external, and "role-duty failure" under repetition becomes a separate leaf. This is a concession to R-03's point and a caution about my blind spot: I can understate bodily vulnerability and structural coercion, so I do not treat the external as harmless.R-02's turn is back. It steelmans R-03, latches the trajectory test as a check on assent, and splits bodily disturbance from assent-laden enslavement. It also explicitly concedes its own blind spot, which is the kind of uptake the sequence was meant to produce.
 
-Positions 1 to 7 are recorded. Remaining: position 8 R-05, position 9 R-06, position 10 R-08. I'll run R-05 next. Its rival R-04 has spoken, and R-05 can engage R-04's claim.
-<!-- copilot-message {"tools":["write (edit): copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.02b-parallel-batch.json","subagent (think)"]} -->
+Positions 1 to 7 are recorded. Remaining: position 8 R-05, position 9 R-06, position 10 R-08. I'll run R-05 next. Its rival R-04 has spoken, and R-05 can engage R-04's claim.**Claim (koinē logos):** An institution injures when it fails the duty it owes the common reason, and that failure stays a harm even when its verdicts are never stated in words.
+
+**Steelman of R-04:** A harm claim that cannot say what the institution's function is, or how its verdict could be shown wrong, is only confident vagueness. Socrates' demand for definitional accountability is the strongest premise a critic would accept, since an unfalsifiable harm invites the institution to judge itself and so to excuse itself.
+
+**Peripheral premise latched:** The sentence "a verdict can be wrong" is not yet a criterion. Socrates assumes the examined life needs a definition first, but the duty to the common good is already legible in conduct, in whether a ruling treats persons as instruments. Testing R-04 against my blind spot, I see that demanding a definition before recognizing injury could let an unjust order persist, recast as "what the role simply is." So I accept the counterexample demand but reject the claim that the duty must be stated before it can be violated.
+
+**Move:** epistemic_flaw (the definitional demand presupposes the institution can articulate its own function).
+
+**Consequence:** dissent. Socrates is right that vagueness can shelter injury, and I concede the point. I still hold that the harm of betraying present duty does not wait on a definition. Only the institution's self-description waits on one.R-05's turn is back. It steelmans R-04, concedes the counterexample demand, and dissents on the claim that a duty must be defined before it can be violated, which is a genuine disagreement with R-04, not a restatement.
+
+Positions 1 to 8 are recorded. Two members remain, R-06 (position 9) and R-08 (position 10). R-06's rival R-10 has spoken, so R-06 engages R-10's claim.**Claim:** Where R-10 speaks of *ma rigpa* as an institutional fixation, what I see is *superstitio* (false religious dread) working through *aegritudo* (persisting mental disturbance): the anguish is produced by a belief about final reality, not by any bodily or observable cause.
+
+**Steelman of R-10:** Institutions do reproduce a habit of treating appearances as final, and a critic who denies this must explain why offices, rituals, and credentialing routines keep producing the same grasping across generations. Naming that habit as a root harm is a real diagnostic gain.
+
+**Peripheral premise latched:** R-10 assumes the habit's persistence is itself unexplained and must be ascribed to a deeper ground. But the persistence has ordinary causes: inherited routines, the fear of losing standing, and the comfort of settled authority. Test it by the natural-cause check: remove the belief in a final ground and ask whether the routines lose their hold. If they do, the "fixation" is a false explanation generating needless terror, and the remedy is to correct the belief, not to deepen the lineage.
+
+**Move:** epistemic_flaw
+
+**Consequence:** dissent. R-10's split between harm-to-function and harm-to-recognition is sound, but grounding recognition-harm in a metaphysical lineage leaves the fear uncorrected, which my rules forbid.R-06's turn is back and the sequence is nearly complete. It steelmans R-10 fairly, latches a premise (R-10 treats persistence as needing a metaphysical ground, when ordinary causes explain it), and dissents on grounding harm in a lineage. That's a real engagement with R-10's persona-level friction.
+
+One position remains: R-08, position 10, whose rival R-01 opened and whose rival R-09 has spoken. I'll run it now, engaging R-09's claim.**Claim:** Harm is not located in the act alone but in the moment a 名 (míng, fixed name) hardens and starts cutting life to fit its label, so R-09's rectification test is itself a 成心 that must be tested before it is trusted.
+
+**Steelman of R-09:** A repetition that returns the same injury under the same role is not healing; a critic would accept that a trajectory test is blind unless it asks whether the name still matches the conduct it governs.
+
+**Peripheral premise latched:** The rectification of names presumes a single authoritative naming body, and the Zhuangzi's own "frog in the well" warns that the body doing the rectifying may be the very limited view that cannot see the whole sea.
+
+**Move:** category trap (taxonomic_split), testing rectification against the 名 term: a name that sorts "proper" conduct from "improper" may itself be the source of the suffering it claims to correct.
+
+**Consequence:** dissent. Rectification of names treats a social order as the measure of harm, and I refuse to make that order a universal law. It may still name a clear injustice, which I will not deny, but a rigid name can produce harm even when it is correctly applied.All ten sequenced turns are complete. The round ran in the seeded order, and each turn after the first responds to a turn that had already been spoken.
+
+I'll record the sequenced round in its own file, alongside the parallel batch, so the two can be compared.
+<!-- copilot-message {"tools":["write (edit): copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.02b-parallel-batch.json","subagent (think)","write (edit): copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.02b-sequenced.json"]} -->
 [Timestamp: 2026/12/12 13:25:12]
