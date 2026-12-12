@@ -14,6 +14,9 @@ The stage is owned by [[Design Note - Dialog and Enumeration Mechanics (decided)
 - **A null is a reasoned outcome, not a default.** A critique that changes nothing must say so with a stop-condition and a reason. Silence is never a null.
 - **A null is not saturation.** A reasoned null means one concept survived one challenge. It is recorded per concept and does not by itself mark a pass as saturated. Saturation is measured separately (Phase E of stage 03).
 - **No tree writes.** This stage writes critiques and their consequences. Adding a leaf or a split is a consequence recorded here, realised as a concept by the stage that owns it.
+- **Locate the fault.** A critique must quote the concept wording it faults, in `faulted_quote`, and that wording must actually appear in the concept. A critique of wording the concept does not contain is not a critique, however well formed it reads. This rule exists because six critiques in the engagement test run faulted definitions their concepts did not have, and every structural gate passed them.
+- **Type and consequence must fit.** The type names what kind of fault was found and the consequence names what follows. A `duplicate` finding needs a named concept it duplicates and leads to `absorb` or `split`; a `misclassification` finding names the category used and the category it belongs to. A type asserted without its evidence is a label, and labels are what P4 forbids.
+- **A pass with no nulls is flagged for review.** Not failed: a pass can legitimately find a fault in every concept. But a critic that never lets a concept stand is not discriminating, and a batch written in one sitting is the likeliest place for that to go unnoticed. The checker prints the flag and the exit code is unchanged.
 
 ## Input
 - `ledger.concepts` (complete for this pass; the critic reads them)
@@ -33,6 +36,11 @@ Each critique is one entry in `ledger.critiques[]`:
 | `steelman` | yes | The strongest version of the concept's mechanism and provenance, grounded in its `source_text`. |
 | `critique_type` | yes | One of `omission`, `misclassification`, `over_abstraction`, `scope_collapse`, `duplicate`. |
 | `response` | yes | The specific omission, misclassification, abstraction, collapse or duplication. |
+| `faulted_quote` | yes | The concept wording the critique faults, copied verbatim from the target's `harm_mechanism`, `source_text` or `neighbor_notes`. Enforced by G-C7. |
+| `duplicate_of` | required if `critique_type` is `duplicate` | The existing concept id this concept duplicates. Enforced by G-C8. |
+| `misclassified_as` | required if `critique_type` is `misclassification` | The category the concept currently uses. Enforced by G-C8. |
+| `should_be` | required if `critique_type` is `misclassification` | The category the concept belongs under. Enforced by G-C8. |
+| `collapsed_scopes` | required if `critique_type` is `scope_collapse` | Two or more scopes the concept is said to collapse into one. Enforced by G-C8. |
 | `consequence` | yes | One of `new_leaf`, `split`, `absorb`, `no_change`, `dissent`. |
 | `stop_condition` | required if `consequence` is `no_change` | One of `ontological_distinction_fail`, `textual_provenance_fail`, `inter_council_saturation`. |
 | `reason` | required if `consequence` is `no_change` | Why the critique changes nothing, recorded in the concept's `neighbor_notes` as well. |
