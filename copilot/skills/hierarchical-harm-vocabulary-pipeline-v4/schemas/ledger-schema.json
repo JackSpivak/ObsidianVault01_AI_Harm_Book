@@ -524,6 +524,26 @@
         }
       }
     },
+    "critiques": {
+      "type": "array",
+      "description": "Written by 03a-critic (Decision 3b). One record per P4 critique of a concept. Checked by scripts/check-critiques.ps1 (G-C1 to G-C6). A null consequence (no_change) requires a permitted stop_condition and a reason.",
+      "items": {
+        "type": "object",
+        "required": ["critique_id", "target_concept_id", "critic_member_id", "steelman", "critique_type", "response", "consequence"],
+        "properties": {
+          "critique_id": { "type": "string" },
+          "target_concept_id": { "type": "string" },
+          "critic_member_id": { "type": "string" },
+          "steelman": { "type": "string", "minLength": 1 },
+          "critique_type": { "type": "string", "enum": ["omission", "misclassification", "over_abstraction", "scope_collapse", "duplicate"] },
+          "response": { "type": "string", "minLength": 1 },
+          "consequence": { "type": "string", "enum": ["new_leaf", "split", "absorb", "no_change", "dissent"] },
+          "stop_condition": { "type": ["string", "null"], "enum": ["ontological_distinction_fail", "textual_provenance_fail", "inter_council_saturation", null] },
+          "reason": { "type": ["string", "null"] },
+          "seeded_choice": { "type": ["string", "null"], "description": "Derivation (run_seed, round, roster_index) of the critic chosen (module 03a, Step 1)." }
+        }
+      }
+    },
     "dissents": {
       "type": "array",
       "items": {

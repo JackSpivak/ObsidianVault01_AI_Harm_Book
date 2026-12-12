@@ -93,6 +93,7 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 - *Why the council.* The seated members already hold distinct traditions, so a critique from the member whose tradition sits closest to, or furthest from, a concept gives Phase C real perspective rather than one model's view.
 - *Why a stage and not 02b.* 02b is designed to produce turns about claims. Making it also produce concept critiques would blur its purpose.
 - *Cost.* One more stage. Accepted.
+- *Position: between 03 and 03b.* A critique can add, split or absorb a leaf. If the critic ran after 03b, a leaf it added would arrive unplaced and need a second 03b pass. Running the critic before 03b means placement sees the final leaf set once, which is the same reason 03b runs after all leaves exist. Sequence: 03, then critic, then 03b.
 
 **Decision 2: a null critique is not evidence of saturation.** A reasoned null means one specific critique failed to change one specific concept, under a named reason. That is evidence about that concept under that challenge. Saturation is a separate measure: no new distinct leaves across a full pass (Phase E). A run can reach saturation with null critiques, and can have null critiques without saturation. A pass of reasoned nulls from a weak critic must not be read as a complete catalogue.
 
@@ -101,7 +102,9 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 - A critique with no steelman is rejected. A null with no stop-condition is rejected. A rejected critique is a hole, as an undisposed delta is.
 - An unreasoned null is a failure, not a finding. Silence about Phase C is never read as "passed."
 
-**Status.** Settled (author-confirmed). Not implemented: the critic stage has no module, no ledger field for critiques, and no checker. The engagement test run cannot be completed through Phase C until the critic stage exists.
+**Status.** Settled (author-confirmed). Implemented 2026-12-11: `modules/03a-critic.md`, `scripts/check-critiques.ps1` (G-C1 to G-C6), and eleven regression cases. Not yet implemented: the `critiques[]` field in `ledger-schema.json` and the exporter known-key, and no live run. The engagement test run cannot be completed through Phase C until a live critic pass exists.
+
+**Limit found in testing.** G-C6 blocks only a pass made entirely of reasoned nulls that records saturation. It does not test whether saturation on a mixed pass is justified. That needs a separate measure, which Phase E's yield formula is meant to supply.
 
 ## 4. Participation and the initial round (Decision 4)
 

@@ -1,0 +1,81 @@
+# Module 03a: Critic (V4)
+
+## Objective
+Produce a reasoned critique of every concept in the tree, so that each concept has been challenged by a member other than the one that built it. This stage owns Phase C of stage 03 (the P4 uptake sweeps). It does not build the tree and does not place concepts.
+
+It runs after `03-perspective-iterator` and before `03b-hierarchy`. Reason: a critique can add, split or absorb a leaf. Running the critic before placement means 03b places the final leaf set once.
+
+The stage is owned by [[Design Note - Dialog and Enumeration Mechanics (decided)]] §3b (author-confirmed 2026-12-11).
+
+## Core rules (must hold)
+
+- **Independence.** The critic is a seated council member, never the synthesiser. A critic may not critique a concept whose tradition is its own (the critic's tradition must differ from the concept's `tradition`).
+- **P4 uptake.** A critic may not dismiss or revise a concept by label alone. Every critique names the target concept, steelmans its mechanism and provenance, and then states one specific failure.
+- **A null is a reasoned outcome, not a default.** A critique that changes nothing must say so with a stop-condition and a reason. Silence is never a null.
+- **A null is not saturation.** A reasoned null means one concept survived one challenge. It is recorded per concept and does not by itself mark a pass as saturated. Saturation is measured separately (Phase E of stage 03).
+- **No tree writes.** This stage writes critiques and their consequences. Adding a leaf or a split is a consequence recorded here, realised as a concept by the stage that owns it.
+
+## Input
+- `ledger.concepts` (complete for this pass; the critic reads them)
+- `ledger.raw_inventory` (for `source_text` and `inventory_id`, the textual anchor a critique must respect)
+- `ledger.roster` (the critics; each member's `tradition` and `archetype`)
+- `ledger.candidate_deltas` and `ledger.dissents` (read-only context; already disposed by 03)
+
+## Critique record
+
+Each critique is one entry in `ledger.critiques[]`:
+
+| Field | Required | Content |
+|---|---|---|
+| `critique_id` | yes | Stable id, e.g. `CR-001`. |
+| `target_concept_id` | yes | The concept criticised. |
+| `critic_member_id` | yes | A roster member id. Must not be the concept's own tradition (independence). |
+| `steelman` | yes | The strongest version of the concept's mechanism and provenance, grounded in its `source_text`. |
+| `critique_type` | yes | One of `omission`, `misclassification`, `over_abstraction`, `scope_collapse`, `duplicate`. |
+| `response` | yes | The specific omission, misclassification, abstraction, collapse or duplication. |
+| `consequence` | yes | One of `new_leaf`, `split`, `absorb`, `no_change`, `dissent`. |
+| `stop_condition` | required if `consequence` is `no_change` | One of `ontological_distinction_fail`, `textual_provenance_fail`, `inter_council_saturation`. |
+| `reason` | required if `consequence` is `no_change` | Why the critique changes nothing, recorded in the concept's `neighbor_notes` as well. |
+
+## Procedure
+
+### Step 1 — Assign critics
+For each concept, select a critic from the roster by seeded choice, `(run_seed, round, roster_index)` on the critique pass, excluding any member whose tradition matches the concept's `tradition`. Log the derivation on the critique record.
+
+### Step 2 — Steelman before critiquing
+Write the `steelman` first, from the concept's own `source_text` and `harm_mechanism`. If the steelman cannot be grounded in the source text, the concept has a `textual_provenance_fail` and is not critiqued on mechanism. Record that as the critique's `stop_condition`.
+
+### Step 3 — Critique
+Name one specific failure of the type the critic chooses. A critique that names no specific step, or that repeats the concept's own label back as the failure, is not a critique and must be redone.
+
+### Step 4 — Consequence
+- `new_leaf`: the critique reveals a distinct mechanism the tree lacks. Record the proposed leaf for stage 03 to realise, or for this stage to flag if already realised.
+- `split`: the concept holds two mechanisms. Record the proposed split.
+- `absorb`: the concept duplicates another. Record which concept absorbs it.
+- `no_change`: the concept survives. Requires `stop_condition` and `reason`.
+- `dissent`: the critic holds that the concept is wrong and no consequence resolves it. Record a `dissents[]` entry.
+
+## Gates
+
+**G-C1 — Coverage.** Every concept in `ledger.concepts` has at least one critique. A concept with none fails the gate. Silence is not a pass.
+
+**G-C2 — Independence.** No critique's `critic_member_id` shares the concept's `tradition`.
+
+**G-C3 — P4 uptake.** Every critique has a non-empty `steelman` and a non-empty `response`, and `critique_type` is one of the five permitted values.
+
+**G-C4 — Reasoned null.** Every `no_change` consequence has a `stop_condition` from the permitted list and a non-empty `reason`. A null with no stop-condition, or with a stop-condition not in the list, fails.
+
+**G-C5 — Consequence closed.** Every `consequence` is one of the five permitted values. No other outcome exists.
+
+**G-C6 — Null is not saturation.** The gate result must not describe a pass in which every critique is a null as saturated. A pass made only of reasoned nulls is recorded with `saturation_reached: false` and a note that it does not establish completeness.
+
+## Gate enforcement
+Run `scripts/check-critiques.ps1 <run_id>.ledger.json` (once implemented). Advance `ledger.active_stage` to `03b-hierarchy` only on exit 0.
+
+## Ledger output
+Write `ledger.critiques[]` and any `dissents[]` entries. Record `03a-critic` in `ledger.completed_stages`. Set `ledger.active_stage` to `"03b-hierarchy"` only when G-C1 to G-C6 pass. Do not write `ledger.concepts` except to record a `neighbor_notes` rationale for a null.
+
+## What this stage does not do
+- It does not realise new leaves itself. A `new_leaf` consequence is recorded for the synthesis stage to act on, and the stage reports whether it was realised.
+- It does not place concepts in the hierarchy. That is 03b.
+- It does not judge whether a critique is correct in the abstract. It checks the structure of the record and the null rule.
