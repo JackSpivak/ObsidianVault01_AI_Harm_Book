@@ -345,7 +345,12 @@
 
                         ],
     "completed_stages":  [
-                             "01-council-instantiator"
+                             "01-council-instantiator",
+                             "02-domain-enumerator"
                          ],
-    "active_stage":  "02-domain-enumerator"
+    "active_stage":  "02b-deliberator",
+    "stage02_inventory_file":  "copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.stage02.json",
+    "issues":  [
+                   "00_Admin_and_Decisions/Issue - Persona Drift and Trace Quality in Stage 02 (Opening Share Test).md"
+               ]
 }
