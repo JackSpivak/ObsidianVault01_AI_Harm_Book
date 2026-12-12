@@ -3,14 +3,16 @@
     Generates the 03b gate test ledgers from the committed base fixture.
 
 .PURPOSE
-    The 03b gates (G-H2, G-H3, G-H6) are mechanical checks. They are only trustworthy
-    if each one has been shown to fail for its own reason. This generator builds one
-    ledger per case from a small committed base, so the cases are reproducible from
-    source and nothing large is stored in the repository.
+    The 03b gates (G-H2, G-H3, G-H5, G-H6) are mechanical checks. They are only
+    trustworthy if each one has been shown to fail for its own reason. This
+    generator builds one ledger per case from a small committed base, so the
+    cases are reproducible from source and nothing large is stored in the
+    repository.
 
 .RATIONALE
-    - A committed base (fixtures/base-03b.ledger.json) is ~1 KB. Eleven copies of a
-      real 208 KB run would bloat the repo and tie the tests to a run that may change.
+    - A committed base (fixtures/base-03b.ledger.json) is ~1.5 KB. Fourteen copies
+      of a real 208 KB run would bloat the repo and tie the tests to a run that
+      may change.
     - Each case mutates exactly one thing from a clean base, so a failure in a case
       points at the one property that case was built to test.
     - Generated files go to a scratch directory outside the repository by default,
@@ -63,6 +65,13 @@ function New-Hint([string]$id, [string]$text, [string]$member, [string]$basis) {
 function Set-PlacedBase($l) {
     # Every concept carries origin_hint_ids (empty by default), so cases can assign it directly.
     foreach ($c in $l.concepts) { Set-Field $c "origin_hint_ids" @() }
+    # Every concept also carries a citation, so that a case which turns a concept into a
+    # parent (the cycle cases place AC-01 or AC-03 under something) fails G-H6 alone and
+    # not G-H5 as well. G-H5 reads the citation only where a concept actually has children.
+    foreach ($c in $l.concepts) {
+        if ($c.PSObject.Properties.Name -notcontains "source_member_id") { Set-Field $c "source_member_id" "M01" }
+        if (-not ($c.PSObject.Properties.Name -contains "source_text")) { Set-Field $c "source_text" "Fixture A, Discussion 1.1 (fixture citation)" }
+    }
     $ids = @($l.concepts | ForEach-Object { [string]$_.id })
     $l.concepts[0].broader_ids = @($ids[1])
     foreach ($c in $l.concepts) {
@@ -111,7 +120,16 @@ $Cases = @(
        build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.concepts[1].broader_ids = @("AC-01") } },
 
     @{ name = "32-g-h6-self-loop";  want = 1; tests = "G-H6 fails only: AC-03 is its own parent (a cycle of length one).";
-       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.concepts[2].broader_ids = @("AC-03") } }
+       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.concepts[2].broader_ids = @("AC-03") } },
+
+    @{ name = "40-g-h5-no-member";  want = 1; tests = "G-H5 fails only: the attested parent AC-02 carries no source_member_id, so its grouping is uncited.";
+       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.concepts[1].PSObject.Properties.Remove("source_member_id") } },
+
+    @{ name = "41-g-h5-unknown-member"; want = 1; tests = "G-H5 fails only: AC-02 cites M99, which is not in ledger.roster, so the citation does not resolve.";
+       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.concepts[1].source_member_id = "M99" } },
+
+    @{ name = "42-g-h5-no-text";    want = 1; tests = "G-H5 fails only: AC-02 names a member but no text, so nothing names the grouping.";
+       build = { param($l) Set-PlacedBase $l; Add-Hints $l; $l.concepts[0].origin_hint_ids = @("HINT-001"); Set-Field $l "hint_rejections" @([pscustomobject]@{ hint_id = "HINT-002"; reason = "rejected for test" }); $l.concepts[1].source_text = "" } }
 )
 
 $manifest = @()

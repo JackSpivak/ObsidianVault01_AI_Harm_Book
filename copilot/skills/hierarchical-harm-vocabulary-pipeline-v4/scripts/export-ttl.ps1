@@ -302,7 +302,7 @@ $knownMember = @('id', 'historical_figure', 'tradition', 'archetype', 'dimension
 $knownDims = @('core_perspective', 'mental_models', 'communication_style', 'rules_of_engagement', 'blind_spots_and_friction')
 $knownInv = @('inventory_id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text',
     'verb_of_injury', 'harm_mechanism', 'domain_of_impact', 'extraction_notes', 'candidate_parent_hints')
-$knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text', 'harm_mechanism',
+$knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_member_id', 'source_text', 'harm_mechanism',
     'domain_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
     'related_ids', 'close_match_ids', 'origin_hint_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15',
     'last_changed_pass', 'absorbed_into')
@@ -313,7 +313,7 @@ $knownPass = @('pass_number', 'new_concepts_added', 'marginal_yield_pct', 'satur
 $knownTurn = @('turn_id', 'round', 'turn_kind', 'prompted_by_turn_id', 'engages_claim_turn_id', 'substantive',
     'speaker_member_id', 'move', 'target_turn_id', 'target_speaker_member_id',
     'target_claim', 'steelman', 'latched_premise', 'anti_centroid_entry', 'response', 'consequence',
-    'seeded_choice', 'override_reason', 'reassigned_from')
+    'seeded_choice', 'override_reason', 'reassigned_from', 'grounded_in')
 $knownDelta = @('delta_id', 'turn_id', 'round', 'speaker_member_id', 'delta_type', 'target_concept_ids',
     'proposed_label', 'mechanism', 'evidence_anchor', 'rationale', 'disposition', 'disposition_reason',
     'merged_into_delta_id')

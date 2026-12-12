@@ -6,9 +6,14 @@
     Reads a pipeline ledger and checks the concept graph only:
       G-H3  every concept is either placed (non-empty broader_ids) or top-level
             with a non-empty top_concept_justification.
+      G-H5  every attested parent (a concept that has children and is not
+            flagged node_type = editorialUpperClass) cites a source_member_id
+            that resolves to ledger.roster[].id and a non-empty source_text.
       G-H6  every broader_ids entry resolves to an existing concept id, and the
             broader relation has no cycle (a self-loop counts as a cycle).
 
+    G-H5 checks that a citation exists and resolves. It cannot check that the
+    cited text actually names the grouping; that stays a manual reading.
     It does not judge whether a parent is correct. That is a placement question.
     Exit 0 = pass, 1 = fail, 2 = unreadable ledger.
 
@@ -107,21 +112,55 @@ foreach ($start in ($byId.Keys | Sort-Object)) {
     }
 }
 
+# G-H5: every attested parent cites a council member and a text.
+# A "parent" is a concept that some other concept names in broader_ids and that
+# exists in the ledger. An editorialUpperClass node is exempt; G-H4 governs it.
+$rosterIds = @{}
+foreach ($m in (Get-Array $ledger "roster")) {
+    $mid = [string]$m.id
+    if (-not [string]::IsNullOrWhiteSpace($mid)) { $rosterIds[$mid] = $true }
+}
+
+$hasChildren = @{}
+foreach ($id in $parents.Keys) {
+    foreach ($p in @($parents[$id])) { $hasChildren[[string]$p] = $true }
+}
+
+foreach ($id in ($hasChildren.Keys | Sort-Object)) {
+    $c = $byId[$id]
+    $nodeType = if ($c.PSObject.Properties.Name -contains "node_type") { [string]$c.node_type } else { "" }
+    if ($nodeType -eq "editorialUpperClass") { continue }
+
+    $member = if ($c.PSObject.Properties.Name -contains "source_member_id") { [string]$c.source_member_id } else { "" }
+    if ([string]::IsNullOrWhiteSpace($member)) {
+        $failures.Add("G-H5: parent '$id' has no source_member_id, so its grouping is uncited")
+    } elseif (-not $rosterIds.ContainsKey($member)) {
+        $failures.Add("G-H5: parent '$id' cites source_member_id '$member', which is not in ledger.roster")
+    }
+
+    $text = if ($c.PSObject.Properties.Name -contains "source_text") { [string]$c.source_text } else { "" }
+    if ([string]::IsNullOrWhiteSpace($text)) {
+        $failures.Add("G-H5: parent '$id' has no source_text naming the grouping")
+    }
+}
+
 # Per-gate status is emitted as explicit lines the runner reads, not encoded in the exit code.
-# Exit code: 0 = all pass, 1 = at least one of G-H3/G-H6 failed, 2 = unreadable ledger.
+# Exit code: 0 = all pass, 1 = at least one of G-H3/G-H5/G-H6 failed, 2 = unreadable ledger.
 $h3 = @($failures | Where-Object { $_ -like "G-H3:*" }).Count
+$h5 = @($failures | Where-Object { $_ -like "G-H5:*" }).Count
 $h6 = @($failures | Where-Object { $_ -like "G-H6:*" }).Count
 $h3State = if ($h3 -eq 0) { "pass" } else { "FAIL" }
+$h5State = if ($h5 -eq 0) { "pass" } else { "FAIL" }
 $h6State = if ($h6 -eq 0) { "pass" } else { "FAIL" }
 
 if ($failures.Count -eq 0) {
     $placed = @($byId.Keys | Where-Object { @($parents[$_]).Count -gt 0 }).Count
-    Write-Output ("G-H3/G-H6 - pass: " + $byId.Count + " concept(s), " + $placed + " placed, " + ($byId.Count - $placed) + " top-level with justification, graph acyclic and resolving")
-    Write-Output "GATE-STATUS G-H3=pass G-H6=pass"
+    Write-Output ("G-H3/G-H5/G-H6 - pass: " + $byId.Count + " concept(s), " + $placed + " placed, " + $hasChildren.Count + " parent(s) cited and resolving, " + ($byId.Count - $placed) + " top-level with justification, graph acyclic")
+    Write-Output "GATE-STATUS G-H3=pass G-H5=pass G-H6=pass"
     exit 0
 } else {
-    Write-Output ("G-H3/G-H6 - FAIL: " + $failures.Count + " problem(s)")
+    Write-Output ("G-H3/G-H5/G-H6 - FAIL: " + $failures.Count + " problem(s)")
     foreach ($f in $failures) { Write-Output ("  - " + $f) }
-    Write-Output ("GATE-STATUS G-H3=" + $h3State + " G-H6=" + $h6State)
+    Write-Output ("GATE-STATUS G-H3=" + $h3State + " G-H5=" + $h5State + " G-H6=" + $h6State)
     exit 1
 }

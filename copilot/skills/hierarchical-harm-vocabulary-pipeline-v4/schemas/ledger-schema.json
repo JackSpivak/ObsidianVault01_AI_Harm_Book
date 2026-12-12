@@ -296,6 +296,7 @@
           "tradition": { "type": "string" },
           "archetype": { "type": "string" },
           "author_figure": { "type": "string" },
+          "source_member_id": { "type": "string", "description": "Council member id (ledger.roster[].id) whose tradition names this grouping. Required on an attested parent: the citation G-H5 checks. Ledger-only, not exported as a triple. Absent on a leaf and on an editorialUpperClass node." },
           "source_text": { "type": "string" },
           "harm_mechanism": { "type": "string" },
           "domain_of_impact": { "type": "string" },
@@ -397,6 +398,7 @@
           },
           "target_turn_id": { "type": ["string", "null"] },
           "target_speaker_member_id": { "type": ["string", "null"] },
+          "grounded_in": { "type": "string", "description": "raw_inventory[].inventory_id whose extracted harm this turn is anchored to. Ledger-only: turns are not emitted as triples, so this is allowlisted, not mapped." },
           "target_claim": { "type": "string" },
           "steelman": {
             "type": "string",

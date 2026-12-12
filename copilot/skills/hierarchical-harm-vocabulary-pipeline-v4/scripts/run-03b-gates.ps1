@@ -6,11 +6,12 @@
     Runs, in order:
       G-H2  check-hint-accounting.ps1   every hint adopted or rejected
       G-H3  check-hierarchy.ps1         every concept placed or justified
+      G-H5  check-hierarchy.ps1         every attested parent cites a member and text
       G-H6  check-hierarchy.ps1         broader_ids resolves, no cycle
 
     Exit 0 only if every mechanical gate passes. The output states plainly that
-    G-H1, G-H4 and G-H5 are NOT checked here (prose-only), so a green result is
-    not full clearance for stage 03b.
+    G-H1 and G-H4 are NOT checked here (prose-only), so a green result is not
+    full clearance for stage 03b.
 
     The stage must advance only on exit 0 from this script.
     Exit 0 = all pass, 1 = a gate failed, 2 = ledger unreadable.
@@ -47,9 +48,10 @@ Write-Output $hierOut
 # check-hierarchy reports per-gate status on a GATE-STATUS line; read it directly.
 $statusLine = @($hierOut | Where-Object { $_ -like "GATE-STATUS*" }) | Select-Object -First 1
 if ($hierCode -eq 2 -or -not $statusLine) {
-    $results["G-H3"] = 2; $results["G-H6"] = 2
+    $results["G-H3"] = 2; $results["G-H5"] = 2; $results["G-H6"] = 2
 } else {
     $results["G-H3"] = if ($statusLine -match "G-H3=pass") { 0 } else { 1 }
+    $results["G-H5"] = if ($statusLine -match "G-H5=pass") { 0 } else { 1 }
     $results["G-H6"] = if ($statusLine -match "G-H6=pass") { 0 } else { 1 }
 }
 
@@ -70,11 +72,10 @@ foreach ($g in $results.Keys) {
 }
 Write-Output "  G-H1  NOT CHECKED here (order; prose-only)"
 Write-Output "  G-H4  NOT CHECKED here (editorial-node guards; prose-only)"
-Write-Output "  G-H5  NOT CHECKED here (attested citation; prose-only)"
 
 if ($failed.Count -eq 0) {
     Write-Output ""
-    Write-Output "Mechanical gates pass. This is NOT full 03b clearance: G-H1, G-H4 and G-H5 remain manual."
+    Write-Output "Mechanical gates pass. This is NOT full 03b clearance: G-H1 and G-H4 remain manual."
     exit 0
 } else {
     Write-Output ""

@@ -589,10 +589,6 @@
                        },
     "run_seed":  "a3f1",
     "deliberation_mode":  "deep",
-    "completed_stages":  [
-                             "01-council-instantiator",
-                             "02-domain-enumerator"
-                         ],
     "iteration_log":  [
                           {
                               "pass_number":  1,
@@ -1445,7 +1441,8 @@
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
                          "origin_inventory_id":  "INV-R01-01",
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b. Critic R-07 (CR-001) held that hexis may not be the right unit of harm. Answered on the text: the concept restricts habituation to acts contrary to proportion, so formed skill is excluded. Reasoned null (ontological_distinction_fail)."
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the Gorgias genus names a standing condition of the soul, while this concept names the process by which a disposition is formed, so subsuming the process would lose the habituation the text asserts. Tested against particular injustice (AC-25): no second party is required, since the deformation is of the agent\u0027s own perception and desire. Held top-level: the Peripatetic leaves share no named genus.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested. Critic R-07 (CR-001) held that hexis may not be the right unit of harm. Answered on the text: the concept restricts habituation to acts contrary to proportion, so formed skill is excluded. Reasoned null (ontological_distinction_fail)."
                      },
                      {
                          "id":  "AC-02",
@@ -1455,9 +1452,6 @@
                          "source_text":  "Nicomachean Ethics V.1-5; Politics I-II",
                          "domain_of_impact":  "political, institutional, relational",
                          "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
-                         "broader_ids":  [
-
-                                         ],
                          "narrower_ids":  [
 
                                           ],
@@ -1473,7 +1467,10 @@
                          "prefLabel":  "Distributive injustice (unequal shares)",
                          "harm_mechanism":  "An agent or institution distributing honours, goods, or burdens gives unequal shares to persons who stand in the same relation to the distribution, so that what each receives does not answer to the merit or need the distribution exists to track. The damage is to civic friendship and to the common life that makes flourishing possible.",
                          "neighbor_notes":  "Distinct from AC-24 (corrective injustice), which concerns a two-party exchange or injury in which the balance between what each party holds has been broken and must be restored. Here the fault is in the division of a common stock among several claimants, and the remedy is a different distribution rather than a return to a prior position. Unequal shares are the fault only relative to what the distribution exists to track; inequality in the abstract is not a harm by this concept\u0027s own standard. Narrowed in pass 2 from a leaf that joined both relations (critique CR-002).",
-                         "last_changed_pass":  2
+                         "last_changed_pass":  2,
+                         "broader_ids":  [
+                                             "AC-25"
+                                         ]
                      },
                      {
                          "id":  "AC-03",
@@ -1501,7 +1498,8 @@
                          "origin_inventory_id":  "INV-R01-03",
                          "harm_mechanism":  "Appetite or passion temporarily disables the agent\u0027s grasp of the particular conclusion of deliberation, so the agent acts against the better judgment the agent still holds. The settled disposition is not what fails: it remains what it was before the occasion and after it, and the failure is the single act in which the particular conclusion is lost. The harm is the gap between judgment and action, and it closes when the occasion passes.",
                          "neighbor_notes":  "Distinct from AC-01, which names a settled disposition formed by repeated acts and persisting between occasions; here the disposition is intact and only the particular conclusion of deliberation is lost, so the failure is episodic and reversible. The two concepts share most of their vocabulary (hexis, prohairesis, deliberation) and are separated by what is damaged and for how long, not by the words used. Restated in pass 2 to carry the contrast explicitly (critique CR-003).",
-                         "last_changed_pass":  2
+                         "last_changed_pass":  2,
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): here the settled disposition is intact and only the particular conclusion of deliberation is lost, whereas the Gorgias genus names a condition that persists. Tested against dishabituation of virtue (AC-01): that concept requires a hexis formed by repeated acts, and this one is episodic and reversible. Tested against harm to the ruling faculty: the judgment itself is correct, so no faculty is corrupted; the failure lies between judgment and action."
                      },
                      {
                          "id":  "AC-04",
@@ -1529,7 +1527,8 @@
                          "origin_inventory_id":  "INV-R02-01",
                          "harm_mechanism":  "The agent grants assent to an impression that treats an indifferent external as morally decisive, and the prohairesis is thereby enslaved to fear, desire, or anger. The enslavement is complete at the moment of assent: the agent\u0027s governing choice has already defected. It becomes an injury to others only when that corrupted assent then governs what the agent does toward them, so the inward disorder and the outward wrong are two moments of one mechanism rather than two harms.",
                          "neighbor_notes":  "Distinct from AC-05, which names the harm that misplaced concern does to role-duties and social trust: there the relational wrong is the harm itself, while here the assent is the harm and the injury to others is its later expression. Distinct from AC-11, which names the disturbance that follows when judgment is added to events; here the fault is the assent given, not the judgment added. Restated in pass 2 to say where the harm completes (critique CR-004).",
-                         "last_changed_pass":  2
+                         "last_changed_pass":  2,
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the Gorgias genus makes the disordered condition the harm, while Epictetus makes the single act of assent the harm, complete at the moment it is given. Tested against social-reason betrayal (AC-10): the corrupted assent is inward and precedes any effect on others, and this concept treats the outward wrong as a second moment of one mechanism, so a social genus would take that moment for the whole."
                      },
                      {
                          "id":  "AC-05",
@@ -1553,10 +1552,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R02-02"
+                         "origin_inventory_id":  "INV-R02-02",
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the harm here is specified by the role relation, human, kin or citizen, and the genus has no term for a role; nor is the failure a disorder of the soul but a misplaced concern for what is not up to us. Tested against particular injustice (AC-25): no share is distributed or restored, and the wrong is to the duties attaching to a position. Tested against corrupted assent (AC-04): the assent may be sound while the role is betrayed by attention given elsewhere.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-06",
@@ -1583,7 +1583,8 @@
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
                          "origin_inventory_id":  "INV-R03-01",
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b. Critic R-09 (CR-006) held that the relational burden of illness is not captured here. That burden is a distinct concept the tree lacks, not a collapse of this scope; recorded for a future pass. Reasoned null (ontological_distinction_fail)."
+                         "top_concept_justification":  "Tested against bodily pain and disease (AC-12): AC-12 treats material disruption and pain as the primary evil, while this concept names the humoral, seasonal and dietary disproportion that produces the crisis, a different explanans that atomism denies. Tested against disease of the soul (AC-26): the harm is of the body and no vice is at issue. Tested against iatrogenic harm (AC-07): the cause here is the constitution and the regimen, not an agent\u0027s intervention.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested. Critic R-09 (CR-006) held that the relational burden of illness is not captured here. That burden is a distinct concept the tree lacks, not a collapse of this scope; recorded for a future pass. Reasoned null (ontological_distinction_fail)."
                      },
                      {
                          "id":  "AC-07",
@@ -1607,10 +1608,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R03-02"
+                         "origin_inventory_id":  "INV-R03-02",
+                         "top_concept_justification":  "Tested against pathological imbalance (AC-06): there the constitution, season and regimen produce the crisis, while here a named agent\u0027s intervention is the cause and a correctly treated patient is not imbalanced. Tested against bodily pain and disease (AC-12): AC-12 names material disruption without an agent and has no term for timing or limit, which is the whole fault here. Tested against disease of the soul (AC-26): the injury is somatic and the physician\u0027s error is technical, not a vice of the patient.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-08",
@@ -1622,9 +1624,6 @@
                          "harm_mechanism":  "A person acts confidently on unexamined beliefs, causing injustice to self and others while believing they pursue the good.",
                          "domain_of_impact":  "epistemic, ethical, civic",
                          "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
-                         "broader_ids":  [
-
-                                         ],
                          "narrower_ids":  [
 
                                           ],
@@ -1634,10 +1633,13 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R04-01"
+                         "origin_inventory_id":  "INV-R04-01",
+                         "broader_ids":  [
+                                             "AC-26"
+                                         ],
+                         "neighbor_notes":  "Placed under AC-26 in stage 03b: the Gorgias counts ignorance among the diseases of the soul, so unexamined belief is a species of that condition. Distinct from AC-09, which is the injustice the condition consists in rather than the false belief that accompanies it, and from AC-13, where the false belief is transmitted doctrine about the gods rather than the agent\u0027s own unexamined conviction."
                      },
                      {
                          "id":  "AC-09",
@@ -1649,9 +1651,6 @@
                          "harm_mechanism":  "Committing injustice damages the agent\u0027s own soul more than suffering injustice, because it disorders the part by which one lives well.",
                          "domain_of_impact":  "ethical, psychological, relational",
                          "debate_origin":  "Realised from D-004 raised in T-R1-04 by R-04.",
-                         "broader_ids":  [
-
-                                         ],
                          "narrower_ids":  [
 
                                           ],
@@ -1661,10 +1660,13 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R04-02"
+                         "origin_inventory_id":  "INV-R04-02",
+                         "broader_ids":  [
+                                             "AC-26"
+                                         ],
+                         "neighbor_notes":  "Placed under AC-26 in stage 03b: committing injustice is the disease of the soul the Gorgias names, and the ranking of doing over suffering injustice is its symptom. Distinct from AC-08, which is the ignorance that accompanies the condition rather than the condition itself, and from AC-10, where the wrong is measured against the common reason of the community rather than against the agent\u0027s own soul."
                      },
                      {
                          "id":  "AC-10",
@@ -1688,10 +1690,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R05-01"
+                         "origin_inventory_id":  "INV-R05-01",
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the Gorgias disease is of the agent alone, while this harm is twofold, the ruling faculty and the social organism, and the second is not a condition of anyone\u0027s soul. Tested against particular injustice (AC-25): the wrong is not a share between determinate parties but a defection from the reason that constitutes the community, and its measure is conformity to that reason rather than proportional equality. Held top-level.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-11",
@@ -1715,10 +1718,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R05-02"
+                         "origin_inventory_id":  "INV-R05-02",
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the disturbance is produced by a judgment added to an event and is removable by withdrawing that judgment, whereas the Gorgias disease requires a correction of the soul\u0027s condition. Tested against corrupted assent (AC-04): AC-04 is complete at assent to an impression about externals, and here the impression may be accepted as indifferent while the harm is the judgment added afterwards, which AC-04 does not name. Tested against social-reason betrayal (AC-10): no other party is injured.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-12",
@@ -1742,10 +1746,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R06-01"
+                         "origin_inventory_id":  "INV-R06-01",
+                         "top_concept_justification":  "Tested against pathological imbalance (AC-06): this concept\u0027s cause is atomic and material disruption, explicitly not humoral proportion, and Epicurean naturalism denies the explanatory framework of the Hippocratic genus. Tested against disease of the soul (AC-26): the harm is of the body, and the soul\u0027s disease is named elsewhere. Tested against iatrogenic harm (AC-07): no agent intervenes, and the harm occurs whether or not anyone acts. Held top-level because no council text names a genus over it.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-13",
@@ -1769,10 +1774,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R06-02"
+                         "origin_inventory_id":  "INV-R06-02",
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the terror is produced by a false doctrine about the gods and death and is removed by argument against that doctrine, while the Gorgias genus is a condition cured by practice. Tested against unexamined ignorance (AC-08): AC-08 is the agent\u0027s own unexamined belief, corrigible by elenchus, and here the belief is transmitted teaching whose harm includes cruel action done under it, which AC-08 does not specify.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-14",
@@ -1796,10 +1802,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R07-01"
+                         "origin_inventory_id":  "INV-R07-01",
+                         "top_concept_justification":  "Tested against particular injustice (AC-25): the harm is not a share misallocated among claimants but a self-reversing dynamic of the forced system, and the Daoist text denies the proportional measure that genus presupposes. Tested against disease of the soul (AC-26): the harm is political and systemic, and while the ruler\u0027s desire is a condition of it, the injury falls on the governed and on the system. Tested against desire-driven excess (AC-15): there the cause is desire, here the multiplied prohibition.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-15",
@@ -1823,10 +1830,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R07-02"
+                         "origin_inventory_id":  "INV-R07-02",
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the depletion is of attention and life and its remedy is sufficiency rather than the practice of justice; the Gorgias genus would also make the desire a vice, which the Daodejing does not. Tested against coercive overgovernance (AC-14): there the cause is the ruler\u0027s multiplied prohibitions, while here it is desire in a person or a state, and a minimal state can still be made brittle by excess. Held top-level.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-16",
@@ -1850,10 +1858,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R08-01"
+                         "origin_inventory_id":  "INV-R08-01",
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): the harm falls on the alternatives the fixed standpoint mutilates, not on the holder\u0027s soul, and the holder may be wholly coherent. Tested against name-role disorder (AC-18): AC-18 requires names that fail to answer to offices and duties, whereas here the fault is the claim to universality itself, made by a name that corresponds to nothing fixed. Tested against superstitious terror (AC-13): no false doctrine about gods or death is required.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-17",
@@ -1877,10 +1886,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R08-02"
+                         "origin_inventory_id":  "INV-R08-02",
+                         "top_concept_justification":  "Tested against coercive overgovernance (AC-14): AC-14 names a ruler\u0027s multiplied interventions and the system\u0027s reversal, while this concept names a standard of usefulness applied by anyone and the harm done to the being deemed useful. Tested against name-role disorder (AC-18): no office or duty is misassigned, since the standard is applied to a being that holds no role in the order at all. Tested against rigid perspective-fixing (AC-16): the fault is the demand to be useful, not the universality of the standpoint.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-18",
@@ -1904,10 +1914,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R09-01"
+                         "origin_inventory_id":  "INV-R09-01",
+                         "top_concept_justification":  "Tested against ritual collapse (AC-19): AC-19 concerns humaneness and the form of conduct, while this chain runs from names to speech to duties to punishment, and rites can be performed under correct names with the concern absent. Tested against particular injustice (AC-25): the failure is in the correspondence of word and office, not in a share. Tested against rigid perspective-fixing (AC-16): here the names are meant to correspond and do not, whereas there no correspondence is claimed.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-19",
@@ -1935,7 +1946,8 @@
                          "origin_inventory_id":  "INV-R09-02",
                          "harm_mechanism":  "Without humaneness, ritual form is an empty performance, and without ritual form humaneness has no measure in conduct. The order runs from the concern to its expression: humaneness is the condition, ritual the form that carries it, so a relationship that keeps the form while losing the concern becomes coercive or hollow, and grief, authority, and punishment lose their humane measure and injure dignity.",
                          "neighbor_notes":  "The order is taken from Analects 3.3, where ritual is asked about only after humaneness, and 12.1, where returning to the rites is how humaneness is practised: humaneness is the condition, ritual its expression. Distinct from AC-18 (name-role disorder), which concerns names and offices failing to correspond; here the failure is in the concern and the form of conduct, and a name can be correct while the conduct remains hollow. Restated in pass 5 to state the order (critique CR-024).",
-                         "last_changed_pass":  5
+                         "last_changed_pass":  5,
+                         "top_concept_justification":  "Tested against name-role disorder (AC-18): AC-18\u0027s fault is representational, a name that does not answer to an office, while this fault is practical and affective, the concern absent from the form, so a name can be right and the conduct hollow. Tested against disease of the soul (AC-26): humaneness is a condition of the soul, but the harm named here is relational and institutional, grief, authority and punishment losing their measure, and the Gorgias genus has no term for the rite."
                      },
                      {
                          "id":  "AC-20",
@@ -1959,10 +1971,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R10-01"
+                         "origin_inventory_id":  "INV-R10-01",
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): grasping is not a vice curable by practising justice but the root affliction from which the other affections arise, and its remedy is the recognition of awareness. Tested against superstitious terror (AC-13): the fear and aggression here are produced by grasping itself, not by a doctrine about gods and death. Tested against spiritual materialism (AC-21): AC-21 names a relation between teacher and student, which is not a species of the inner act of grasping but a use made of it.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-21",
@@ -1986,10 +1999,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R10-02"
+                         "origin_inventory_id":  "INV-R10-02",
+                         "top_concept_justification":  "Tested against ego-clinging (AC-20): while grasping is the root, AC-20 names the inner act by which appearances and self are taken as solid, whereas the harm here is an institutional relation, deception and domination, which survives where a teacher deceives without grasping anything. Tested against role-betrayal (AC-05): AC-05 is misplaced concern for externals, not the use of a specific form, refuge, as an instrument. Tested against broken lineage (AC-22): the transmission there may be doctrinally accurate and still counterfeit.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-22",
@@ -2013,10 +2027,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R11-01"
+                         "origin_inventory_id":  "INV-R11-01",
+                         "top_concept_justification":  "Tested against spiritual materialism (AC-21): AC-21 requires ego-inflation or domination, while counterfeit realization can be produced by an inaccurate transmission delivered by a modest and well-meaning teacher. Tested against unexamined ignorance (AC-08): the practitioner\u0027s ignorance here is produced by a defective source, and the fault lies with the transmitter rather than with a failure to examine. Tested against undisciplined realization-claim (AC-23): the fault there is the claim without correction, not the accuracy of what was transmitted.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-23",
@@ -2040,10 +2055,11 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R11-02"
+                         "origin_inventory_id":  "INV-R11-02",
+                         "top_concept_justification":  "Tested against broken lineage (AC-22): AC-22\u0027s fault is transmitted inaccuracy, while a transmission can be textually accurate and the claimant still undisciplined. Tested against spiritual materialism (AC-21): AC-21 requires refuge turned to deception or domination, whereas this concept includes the claimant\u0027s own inflation and unstable conduct before any student is misled. Tested against ego-clinging (AC-20): the inflation under spiritual authority is a social position, not the inner act of grasping.",
+                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Held at top level in stage 03b; its top_concept_justification records the candidate parents tested."
                      },
                      {
                          "id":  "AC-24",
@@ -2054,9 +2070,6 @@
                          "source_text":  "Nicomachean Ethics V.2-5 (to diorthotikon dikaion)",
                          "domain_of_impact":  "relational, legal, institutional",
                          "debate_origin":  "Realised from critique CR-002 (pass 1, critic R-07): AC-02 joined distributive and corrective injustice with \u0027or\u0027, and the over-abstraction was resolved by splitting the leaf.",
-                         "broader_ids":  [
-
-                                         ],
                          "narrower_ids":  [
 
                                           ],
@@ -2071,7 +2084,74 @@
                          "origin_inventory_id":  "INV-R01-02",
                          "harm_mechanism":  "An exchange, injury, or transaction leaves one party holding more and another holding less than each held before, and the party or institution that ought to restore the balance does not. The wrong is the arithmetic inequality between the two parties, measured against the position each occupied before the transaction. That measure has a limit: a prior position that was itself the product of an earlier wrong cannot be restored but only reopened, and restoring it would convert corrective justice into a defence of an unjust baseline.",
                          "neighbor_notes":  "Distinct from AC-02 (distributive injustice): AC-02 asks whether a division among several claimants answers to merit or need, while this concept asks whether a two-party exchange left the parties where they stood before. The measure is the prior position and the remedy is restoration rather than redistribution, so the parties need not stand in any common distribution at all. The limit stated here is part of the concept rather than a qualification of it: restoration is owed only to a baseline that can be restored without re-enacting an earlier wrong. Revised in pass 3 to carry that limit (critique CR-009).",
-                         "last_changed_pass":  3
+                         "last_changed_pass":  3,
+                         "broader_ids":  [
+                                             "AC-25"
+                                         ]
+                     },
+                     {
+                         "id":  "AC-25",
+                         "prefLabel":  "Particular injustice (violated proportional equality)",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_member_id":  "R-01",
+                         "source_text":  "Nicomachean Ethics V.2-3 (1130b30-1131a9), V.4; Politics III.9, III.12",
+                         "harm_mechanism":  "A distribution or a transaction leaves the shares held by the parties out of proportion to the ground on which they are compared, merit or need in a division among several claimants, prior position in an exchange between two. The fault is relational: it is measured between persons, not against a standard the agent holds alone, and it is complete whether or not the agent\u0027s own character is disordered.",
+                         "domain_of_impact":  "relational, political, legal",
+                         "debate_origin":  "Created by stage 03b as the attested genus over AC-02 and AC-24, both species of particular justice in Nicomachean Ethics V.",
+                         "neighbor_notes":  "A genus, not a leaf: both species are named in the same chapters of the Nicomachean Ethics, where particular justice is divided into the distributive and the corrective. It is not a harm to the agent\u0027s own character (AC-01, AC-03), which can occur without any second party, and it is not the Stoic betrayal of common reason (AC-10), which is measured by conformity to reason rather than by proportional equality between shares. Placed at top level in stage 03b.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+                                              "AC-02",
+                                              "AC-24"
+                                          ],
+                         "origin_hint_ids":  [
+
+                                             ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "node_type":  null,
+                         "top_concept_justification":  "Tested against disease of the soul (AC-26): particular injustice is a wrong to another, measured between parties, while the Gorgias genus is a condition of the agent\u0027s own soul; a just distribution can be demanded of a disordered agent and an unjust one can be done by a sound one. Tested against social-reason betrayal (AC-10): the Stoic measure is conformity to common reason, not proportional equality between shares. Held top-level because no council text names a wider genus over both species.",
+                         "status":  "enumerated_unmerged"
+                     },
+                     {
+                         "id":  "AC-26",
+                         "prefLabel":  "Disease of the soul (vice as injury)",
+                         "tradition":  "Socratic Elenchus",
+                         "archetype":  "Elenctic Examiner",
+                         "author_figure":  "Socrates",
+                         "source_member_id":  "R-04",
+                         "source_text":  "Plato, Gorgias 477e-478b, 480b; Republic IV.444d-e",
+                         "harm_mechanism":  "Vice is a disease of the soul: injustice, intemperance, cowardice and ignorance are conditions in which the part by which a person lives well is disordered, and the disorder is the harm whether or not it issues in outward injury. Because it is a condition and not an event, it is not ended by the ending of the act, and its cure is the practice of justice rather than the repair of a loss.",
+                         "domain_of_impact":  "ethical, psychological",
+                         "debate_origin":  "Created by stage 03b as the attested genus over AC-08 and AC-09, both of which the Gorgias names among the diseases of the soul.",
+                         "neighbor_notes":  "A genus, not a leaf: the Gorgias treats injustice and ignorance as diseases of the soul, so the condition is the harm and not merely its cause. It differs from AC-01, which names the process of habituation that forms a disposition, and from AC-25, which measures a wrong between parties; here nothing need be distributed or exchanged. Its two species are AC-08 (ignorance) and AC-09 (injustice). Placed at top level in stage 03b.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+                                              "AC-08",
+                                              "AC-09"
+                                          ],
+                         "origin_hint_ids":  [
+
+                                             ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "node_type":  null,
+                         "top_concept_justification":  "Tested against particular injustice (AC-25): the disease is of the agent and is not a relation between parties, and no share need be at issue. Tested against dishabituation of virtue (AC-01): AC-01 names the process by which a disposition is formed, while this names the condition itself, which the Gorgias treats as present whatever formed it, and which includes ignorance that habituation does not explain. Tested against ego-clinging (AC-20): the Buddhist root affliction is not a vice cured by justice.",
+                         "status":  "enumerated_unmerged"
                      }
                  ],
     "critiques":  [
@@ -2872,5 +2952,15 @@
                      }
                  ],
     "engagement_note":  "Stage 02b complete for the engagement test. Rounds 1 and 2 are written, plus one follow-up (T-R2-23, prompted by T-R2-14). All responses were written by the author\u0027s assistant under the 02b rules, not produced by an independent council. Structure and gates are verified; the content is generated text and is not evidence of how a real council would engage. Round 2 predates the reassignment rule; the live cap was not triggered (max load 3), so the cap was not exercised on this run. The stress run exercises it. Stage 03a critiques (CR-001 to CR-011), the realisation edits to AC-02, AC-03 and AC-04 and the new AC-24, and the two dissents were likewise written by the author\u0027s assistant under the 03/03a rules, not produced by independent council members. They show that the critique gates, the realisation contract and the loop work; they are not a record of how any named figure would actually criticise these concepts. A real run needs a model instance per member.",
-    "active_stage":  "03b-hierarchy"
+    "active_stage":  "04-metadata-populator",
+    "hint_rejections":  [
+
+                        ],
+    "completed_stages":  [
+                             "01-council-instantiator",
+                             "02-domain-enumerator",
+                             "03-perspective-iterator",
+                             "03a-critic",
+                             "03b-hierarchy"
+                         ]
 }

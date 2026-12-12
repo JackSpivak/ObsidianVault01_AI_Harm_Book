@@ -56,6 +56,9 @@ $expectedFail = @{
     "30-g-h6-dangling-parent" = @("G-H6")
     "31-g-h6-two-cycle"    = @("G-H6")
     "32-g-h6-self-loop"    = @("G-H6")
+    "40-g-h5-no-member"    = @("G-H5")
+    "41-g-h5-unknown-member" = @("G-H5")
+    "42-g-h5-no-text"      = @("G-H5")
 }
 
 $allOk = $true
@@ -68,7 +71,7 @@ foreach ($case in $manifest) {
 
     # Read the per-gate table the runner printed.
     $actualFail = @()
-    foreach ($g in @("G-H2", "G-H3", "G-H6")) {
+    foreach ($g in @("G-H2", "G-H3", "G-H5", "G-H6")) {
         $row = @($out | Where-Object { $_ -match ("^\s+" + [regex]::Escape($g) + "\s+(pass|FAIL)") }) | Select-Object -First 1
         if ($row -and $row -match "FAIL") { $actualFail += $g }
     }
