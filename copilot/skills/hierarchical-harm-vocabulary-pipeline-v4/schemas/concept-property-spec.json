@@ -11,7 +11,7 @@
     "stage_04": "Hard gate. A concept is marked metadata_complete only when every property with populated_by 04-metadata-populator satisfies its cardinality and word budget. Out-of-range prose is rewritten, not accepted.",
     "stage_05": "Report, do not adjudicate. The exporter emits what the ledger holds and warns on empty, missing-required, over-budget and under-budget values. It never rewrites prose, pads it, or fails a run for a short note.",
     "ledger": "concept.properties is the canonical block, keyed by the prefixed property name. The pre-2026-12-11 name metadata_15 is accepted on read and logged as migrated.",
-    "scope": "Stage 04 writes only populator-owned entries. Structural links and lifecycle state belong to 03-perspective-iterator and are carried as flat ledger fields, not typed into the properties block."
+    "scope": "Stage 04 writes only populator-owned entries. Structural placement (broader, narrower, nodeType, topConceptJustification) belongs to 03b-hierarchy; the remaining structural and lifecycle state (related, closeMatch, status, saturationNote) belongs to 03-perspective-iterator. Both are carried as flat ledger fields, not typed into the properties block."
   },
   "namespace_prefixes": {
     "skos": "http://www.w3.org/2004/02/skos/core#",
@@ -380,12 +380,12 @@
       "kind": "structural",
       "type": "array<concept-id>",
       "cardinality": "0..n",
-      "populated_by": "03-perspective-iterator",
+      "populated_by": "03b-hierarchy",
       "ledger_field": "broader_ids",
       "render": "concept-iri",
       "in_metadata_block": false,
       "budget_source": "ledger + 05-exporter",
-      "rule": "Immediate parent concepts, stored as ids in broader_ids and resolved to hovoc: IRIs at export. Authoritative over narrower_ids when the two disagree. Never written by the metadata pass."
+      "rule": "Immediate parent concepts, stored as ids in broader_ids and resolved to hovoc: IRIs at export. Written only by 03b-hierarchy (Decision 3B); stage 03 never places. Authoritative over narrower_ids when the two disagree."
     },
     {
       "property": "skos:narrower",
@@ -393,12 +393,12 @@
       "kind": "structural",
       "type": "array<concept-id>",
       "cardinality": "0..n",
-      "populated_by": "03-perspective-iterator",
+      "populated_by": "03b-hierarchy",
       "ledger_field": "narrower_ids",
       "render": "concept-iri",
       "in_metadata_block": false,
       "budget_source": "ledger + 05-exporter",
-      "rule": "Immediate child concepts. Emitted from the resolved broader graph, so an asserted narrower that contradicts a child's broader is dropped and logged."
+      "rule": "Immediate child concepts, written by 03b-hierarchy alongside broader_ids. Emitted from the resolved broader graph, so an asserted narrower that contradicts a child's broader is dropped and logged."
     },
     {
       "property": "skos:related",
@@ -432,13 +432,13 @@
       "kind": "state",
       "type": "string (enum)",
       "cardinality": "0..1",
-      "populated_by": "03-perspective-iterator",
+      "populated_by": "03b-hierarchy",
       "ledger_field": "node_type",
       "render": "plain",
       "in_metadata_block": false,
       "permitted_values": ["editorialUpperClass"],
       "budget_source": "ho-def.ttl declaration (P7)",
-      "rule": "Structural role when the node is not an ordinary text-anchored concept. editorialUpperClass marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set."
+      "rule": "Structural role when the node is not an ordinary text-anchored concept. editorialUpperClass marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set. Set by 03b-hierarchy when it creates the node (Decision 1B); no such node exists yet."
     },
     {
       "property": "ho:topConceptJustification",
@@ -446,14 +446,14 @@
       "kind": "state",
       "type": "string",
       "cardinality": "0..1",
-      "populated_by": "03-perspective-iterator",
+      "populated_by": "03b-hierarchy",
       "ledger_field": "top_concept_justification",
       "render": "text",
       "in_metadata_block": false,
       "min_words": 25,
       "max_words": 120,
       "budget_source": "ho-def.ttl declaration (P7); budget set 2026-12-11",
-      "rule": "Written reason for holding a concept at top level: which candidate parents were tested and why each failed the containment test. Required by the placement gate when no parent is adopted."
+      "rule": "Written reason for holding a concept at top level: which candidate parents were tested and why each failed the containment test. Written by 03b-hierarchy. Required by the placement gate when no parent is adopted."
     },
     {
       "property": "ho:status",

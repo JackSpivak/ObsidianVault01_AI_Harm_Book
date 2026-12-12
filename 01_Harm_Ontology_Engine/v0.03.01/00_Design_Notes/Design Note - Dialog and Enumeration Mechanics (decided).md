@@ -41,7 +41,7 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Open within this decision.** Whether the 150–250 word budget applies to editorial nodes. And the locus axis: P7's containment test must name its axis (mechanism, locus or remedy) before it can accept a locus genus such as "harm to the polity". Without that, a suggested node cannot yet be created.
 
-**Status.** Settled (design). Not implemented: no stage creates a suggested node.
+**Status.** Settled (design). Not implemented: no stage creates a suggested node. The first 03b run (2026-12-12) created only attested genera, because P7 is unresolved; see §3.
 
 ## 2. Abstraction as a second duty (Decision 2B)
 
@@ -70,7 +70,13 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Amendment: origin trace.** A concept whose parent was adopted from a hint records the adopted `hint_id`s in `origin_hint_ids`. `broader_ids` keeps its shape, so the exporter and existing consumers are unaffected. This is what makes the no-silent-ignore rule checkable.
 
-**Status.** Settled (design). Implemented: hint field, origin trace and rejection record in the schema and exporter; gates G-H2, G-H3 and G-H6 as scripts with eight passing regression cases; one runner. Prose only: G-H1 (order), G-H4 (editorial guards), G-H5 (attested citation). Not implemented: the verbatim check that `basis` quotes a member's words. No run has yet reached 03b.
+**Status.** Settled (design). Implemented: hint field, origin trace and rejection record in the schema and exporter; gates G-H2, G-H3, G-H5 and G-H6 as scripts with fourteen passing regression cases; one runner; the verbatim check that `basis` equals the stored `quote_record`. Prose only: G-H1 (order) and G-H4 (editorial guards).
+
+**First run (engagement test s1, 2026-12-12).** Twenty-four leaves, five passes, ten critic gates green. Placement created two attested genera and nothing else: **AC-25** particular injustice, governing AC-02 and AC-24 (Nicomachean Ethics V.2-4, R-01); **AC-26** disease of the soul, governing AC-08 and AC-09 (Gorgias 477e-478b, R-04). Four concepts are placed; twenty-two stand top-level with a written containment test naming the candidates rejected and why. No suggested node was created, because the P7 locus axis is unresolved: the 1B guards cannot be met without naming the axis the containment test uses. Both new nodes cite a `source_member_id`, so G-H5 runs on real data for the first time.
+
+**Hint gap found by the same run.** `raw_inventory` carries no `candidate_parent_hints` at all (stage 02 ran before the field existed), so G-H2 passes vacuously: 0 hints, 0 adopted, 0 rejected. The hint channel is exercised only by the fixture suite, not by a run. The next enumerator run must capture hints, or the channel stays untested end to end.
+
+**Drift found while exporting.** `turns[].grounded_in` was written by the deliberation pass but added to neither the schema nor the exporter's allowlist, so eleven turns failed the coverage gate for a field the module also did not list. Fixed in all three places. The lesson matches the hint gap: a new ledger field must land in the schema, the exporter and the module in the same edit.
 
 ## 3a. Verbatim check on hint basis (author-confirmed 2026-12-11)
 
@@ -181,18 +187,18 @@ A third change is not a gate. Where a pass contains no `no_change`, the checker 
 | 02 enumerator | raw inventory, `candidate_parent_hints` | place concepts, build `concepts`, infer groupings |
 | 02b deliberator | turns, engagement, deltas, dissents | write `concepts` or `broader_ids` |
 | 03 iterator | concepts (synthesis), delta dispositions | place hierarchy |
-| 03b hierarchy | `broader_ids`, `origin_hint_ids`, suggested parents, `hint_rejections` | add leaves |
+| 03b hierarchy | `broader_ids`, `origin_hint_ids`, `source_member_id`, suggested parents, `hint_rejections` | add leaves |
 | 04 metadata | prose properties | assign structure |
 | 05 exporter | TTL, report | adjudicate content |
 
 ## 6. Open items
 
-- **Locus axis (P7).** Needed before a suggested node can be created. Blocks 1B in practice.
-- **Word budget for editorial nodes.** Not decided.
-- **Verbatim `basis` check.** Not implemented. Nothing verifies a quoted hint matches a member's words.
-- **Real-run evidence.** No run has tested 02b under the new rules or reached 03b. Whether the hint field is populated in practice is unknown.
+- **Locus axis (P7).** Needed before a suggested node can be created. Blocks 1B in practice, and the first 03b run (2026-12-12) created only attested genera because of it.
+- **Word budget for editorial nodes.** Not decided. Still blocks nothing, because no editorial node exists.
+- **Verbatim `basis` check.** Implemented: `check-hint-accounting.ps1` compares `basis` to the stored `quote_record` and its member. It has never run against a real hint, because the run carries none.
+- **Real-run evidence (partly answered 2026-12-12).** The engagement test run has now exercised 02b over five passes and reached 03b: 26 concepts (24 leaves, 2 attested genera), 4 placed, 29 critiques, 6 dissents. What remains untested in a run is hint capture (0 hints) and editorial-node guards (0 such nodes).
 - **Metric.** No report should present category count as the headline result of a run.
-- **Critiques are not produced by deliberation (open, found 2026-12-11).** Stage 03 Phase C needs P4 critiques of concepts (steelman, critique type, consequence). The 02b engagement rules produce responses to claims, not critiques of concepts, so a deliberation run supplies no input to Phase C. Phase C cannot run on the engagement test run (`ancient-council__2026-12-12-engagement-test-s1`), which stops at a partly complete stage 03 with saturation not reached. Open: whether 02b should emit concept critiques, or whether Phase C should generate its own, and who authors them.
+- **Critiques are not produced by deliberation (answered in practice 2026-12-12, open in principle).** Phase C ran on the engagement test run, but its critiques, dissents and restatements were written by the assistant under the 03a rules and labelled `engagement_note`, not produced by seated members. They verify the gates and the 03 ↔ 03a loop; they are not evidence of council behaviour. Open: whether 02b should emit concept critiques, or Phase C generate its own, and who authors them.
 
 ## 7. Issue register
 
@@ -204,15 +210,15 @@ A third change is not a gate. Where a pass contains no `no_change`, the checker 
 
 A resolution names the issue it closes, and an issue names the resolution that answers it. The status is what is true today, not what was intended.
 
-| Issue | Statement | Basis | Resolution | Status (2026-12-11) |
+| Issue | Statement | Basis | Resolution | Status (2026-12-12) |
 |---|---|---|---|---|
-| I-01 | No stage, move, delta type or gate asks for a class | Finding | D21 (1B); D23 (03b) | Resolved in design. Not implemented: no stage creates a suggested node. |
+| I-01 | No stage, move, delta type or gate asks for a class | Finding | D21 (1B); D23 (03b) | Resolved in design and implemented for attested classes (03b, 2026-12-12). Suggested classes still blocked by P7. |
 | I-02 | The vocabulary of faults penalises abstraction | Finding (vocabulary); Hypothesis (behaviour) | D22 (2B) | Resolved in design. Module wording not yet changed. |
-| I-03 | Extraction is mechanism-shaped; no genus field; locus-of-injury test dropped | Finding | D23 (`candidate_parent_hints`, loose capture) | Partly resolved: hints captured. The locus axis (P7) is open and blocks creating a suggested node. |
-| I-04 | Textual Provenance filters classes with no named text, but not attested ones | Finding | D21 guards (justification, falsifier) | **Open.** The guards do not yet say whether an attested class must cite a named text. |
+| I-03 | Extraction is mechanism-shaped; no genus field; locus-of-injury test dropped | Finding | D23 (`candidate_parent_hints`, loose capture) | Partly resolved: hint field in schema and gate, but the one run to reach 03b captured no hints. P7 still blocks a suggested node. |
+| I-04 | Textual Provenance filters classes with no named text, but not attested ones | Finding | D21 guards (justification, falsifier) | **Resolved mechanically (2026-12-12).** G-H5 requires every attested parent to cite a roster member and a text. Whether the cited text names the grouping is still a manual reading. |
 | I-05 | The saturation metric cannot register structural gain | Finding | D25 (value of engagement beyond categories) | Stated. The metric itself is not changed. |
-| I-06 | Floors act as targets; partial participation; minimal rounds | Finding; the participation effect is Hypothesis | D24 (every member speaks once) | Resolved in design. Not implemented: 02b Phase 1 is rewritten but not yet run. |
+| I-06 | Floors act as targets; partial participation; minimal rounds | Finding; the participation effect is Hypothesis | D24 (every member speaks once) | Implemented and run (2026-12-12): 5 passes, 23 turns, all members engaged. Whether floors still act as targets is unmeasured. |
 | I-07 | Randomness varies content but not the direction of output | Finding (revised from an earlier hypothesis) | None | **Open.** Not decided. |
 | I-08 | Exporter reports shape and never gates on it | Finding | Coverage gate now accepts `node_type` (`editorialUpperClass`) | Partly resolved. The `editorialUpperClass` rejection is fixed; shape is still warn-only, so a flat catalog still exports. |
 
-**What the register shows.** Of the eight issues, five are resolved in design, two are open (I-04, I-07), and one is partly resolved (I-08). The core issues, I-01 and I-06, are resolved in design but not in implementation: the rules exist and no run has tested them. I-07 was revised by the review itself, and it should stay open until a test shows what direction the output takes under the new rules.
+**What the register shows.** I-01, I-02, I-04 and I-06 have moved from design to implementation, with the caveats stated in their rows: no suggested class has been created (P7), the 2B wording is unchanged, G-H5 checks the citation but not the reading, and the participation effect is unmeasured. I-03 and I-08 are partly resolved, I-05 is stated but not acted on, and I-07 stays open. The largest remaining gap is not a rule but evidence: the one run to reach 03b carries no hints and no editorial nodes, so two channels that are built and tested in fixtures have never run on real data.

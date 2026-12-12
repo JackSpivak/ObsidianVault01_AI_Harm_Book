@@ -823,7 +823,7 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
     foreach ($r in (Sort-Natural @($survivingRelated[$id]))) { Add-Triple $m "skos:related" (Get-Iri $r) }
     foreach ($r in (Sort-Natural @($closeMatch[$id]))) { Add-Triple $m "skos:closeMatch" (Get-Iri $r) }
 
-    # Structural state carried as flat ledger fields (populated_by 03-perspective-iterator).
+    # Structural state carried as flat ledger fields (populated_by 03b-hierarchy).
     $nodeType = [string](Get-Prop $c 'node_type')
     if (-not (Is-Blank $nodeType)) {
         $permitted = @()

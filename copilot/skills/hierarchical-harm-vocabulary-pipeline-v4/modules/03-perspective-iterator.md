@@ -43,7 +43,7 @@ This stage owns tree construction. Stage 02 produces inventory; stage 02b produc
    - `harm_mechanism`
    - `domain_of_impact`
    - `debate_origin` (include turn/delta refs where applicable)
-   - `broader_ids` / `narrower_ids` (asymmetrical; may be empty)
+   - `broader_ids` / `narrower_ids`: leave empty. Stage 03 does not place; 03b-hierarchy is the only writer of `broader_ids` and `narrower_ids` (Decision 3B).
    - `neighbor_notes` (distinctions, absorption rationale, stop-condition)
    - `status`: `"enumerated_unmerged"`
 4. Apply Saturation Gates before adding a child node: do not add synonyms, scale variants, ungrounded speculation, or cross-tradition duplicates.

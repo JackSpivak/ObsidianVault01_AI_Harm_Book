@@ -68,8 +68,9 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 
 5. `03b-hierarchy` (`modules/03b-hierarchy.md`)
    - Input: complete `ledger.concepts` (all leaves exist), `ledger.raw_inventory[].candidate_parent_hints`, `ledger.roster`, `ledger.turns`, `ledger.dissents`.
-   - Output: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `node_type`, `top_concept_justification` on `ledger.concepts`; suggested parent concepts; `ledger.hint_rejections[]`.
-   - Gate: G-H1 order; G-H2 hint accounting (every `hint_id` adopted via `origin_hint_ids` or rejected with reason); G-H3 placement (placed or justified top-level); G-H4 suggested-node guards (Decision 1B); G-H5 attested-parent citation; G-H6 acyclic and resolving.
+   - Output: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `source_member_id`, `node_type`, `top_concept_justification` on `ledger.concepts`; suggested parent concepts; `ledger.hint_rejections[]`.
+   - Gate: G-H1 order (manual); G-H2 hint accounting (every `hint_id` adopted via `origin_hint_ids` or rejected with reason); G-H3 placement (placed or justified top-level); G-H4 suggested-node guards (Decision 1B, manual, vacuous while no editorial node exists); G-H5 attested-parent citation (`source_member_id` resolving to `ledger.roster[].id` plus non-empty `source_text`); G-H6 acyclic and resolving.
+   - Mechanical entry point: `scripts/run-03b-gates.ps1 <run_id>.ledger.json` runs G-H2, G-H3, G-H5 and G-H6. Its output names G-H1 and G-H4 as manual, so exit 0 is not full clearance.
    - Advance: set `ledger.active_stage` to `"04-metadata-populator"` only when G-H1 to G-H6 all pass.
 
 6. `04-metadata-populator` (`modules/04-metadata-populator.md`)

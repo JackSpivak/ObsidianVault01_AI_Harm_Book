@@ -37,7 +37,7 @@ A hint may be adopted into an existing parent that a different hint produced. Re
 ### Step 3 — Propose and justify a parent
 For each adopted grouping:
 1. Determine the children: the concepts the grouping would govern. The grouping must hold over those children; a child that does not fit is not a child.
-2. Decide attested or suggested. Attested: a tradition names this grouping, and the citation is recorded. Suggested: no tradition names it; apply the Decision 1B guards.
+2. Decide attested or suggested. Attested: a tradition names this grouping, and the citation is recorded in `source_member_id` (a `ledger.roster[].id`) and `source_text` (the passage that names it). Suggested: no tradition names it; apply the Decision 1B guards.
 3. Write `ho:topConceptJustification` (for a top-level parent) and `skos:note` (for the parent's rationale) within budget.
 4. Create or update the parent concept. Set `broader_ids` on each child to the parent id, and `narrower_ids` on the parent. Set `origin_hint_ids` on each child that was placed under it because of a hint, listing the contributing `hint_id` values.
 
@@ -57,7 +57,7 @@ For each rejected hint, write a rejection record to the ledger. Shape: `{ hint_i
 
 **G-H1 — Order.** Every leaf the stage would place exists in `ledger.concepts` and the 03 stage is recorded as completed. Fail if any concept is missing or 03 is incomplete.
 
-**Entry point (the only call).** Run `scripts/run-03b-gates.ps1 <run_id>.ledger.json`. It runs G-H2, G-H3 and G-H6 and prints a per-gate table. Advance only on exit 0. Do not call the individual check scripts from the orchestrator; they are the implementations the runner calls. A passing run is not full 03b clearance: G-H1, G-H4 and G-H5 remain manual.
+**Entry point (the only call).** Run `scripts/run-03b-gates.ps1 <run_id>.ledger.json`. It runs G-H2, G-H3, G-H5 and G-H6 and prints a per-gate table. Advance only on exit 0. Do not call the individual check scripts from the orchestrator; they are the implementations the runner calls. A passing run is not full 03b clearance: G-H1 and G-H4 remain manual.
 
 **G-H2 — Hint accounting (mechanical, implemented).** Checked by `scripts/check-hint-accounting.ps1`, invoked through the runner. The script checks that every `hint_id` in `raw_inventory[].candidate_parent_hints` appears in a concept's `origin_hint_ids` or in `hint_rejections` with a non-empty reason; that no `origin_hint_ids` entry dangles; and that no `hint_id` is registered twice. It exits 1 and names each problem on failure, and 2 if the ledger cannot be read. The script judges accounting only, not the quality of a hint. Hand-checking G-H2 is not a substitute for running it.
 
@@ -65,12 +65,12 @@ For each rejected hint, write a rejection record to the ledger. Shape: `{ hint_i
 
 **G-H4 — Suggested-node guards (Decision 1B).** Every concept with `node_type` = `editorialUpperClass` has a non-empty `top_concept_justification` and a stated falsifier, and no `ho:authorFigure` or `ho:verbOfInjury` is required of it. Fail on a suggested node missing any of these. A suggested node without the `editorialUpperClass` flag is a failure, not an attested node.
 
-**G-H5 — Citation of attested parents.** Every parent not flagged `editorialUpperClass` cites a `source_member_id` present in `ledger.roster` and a text that names the grouping. Fail on an attested parent with no citation.
+**G-H5 — Citation of attested parents (mechanical, implemented with G-H3/G-H6).** Every parent not flagged `editorialUpperClass` cites a `source_member_id` present in `ledger.roster[].id` and a non-empty `source_text`. A parent is any concept that another concept names in `broader_ids`. Checked by the same `scripts/check-hierarchy.ps1` run that checks G-H3 and G-H6. The gate checks that a citation exists and resolves, not that the cited passage names the grouping; that reading stays manual.
 
 **G-H6 — Acyclic and resolving (mechanical, implemented with G-H3).** `broader_ids` resolves to existing concept ids, and the parent relation has no cycle; a self-loop counts as a cycle. Checked by the same `scripts/check-hierarchy.ps1` run as G-H3.
 
 ## Ledger output
-Write to `ledger.concepts`: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `node_type`, `top_concept_justification`, and any new suggested parent concepts. Write `ledger.hint_rejections[]` with the rejection records. Record `03b-hierarchy` in `ledger.completed_stages`; set `ledger.active_stage` to `"04-metadata-populator"` only when G-H1 to G-H6 all pass.
+Write to `ledger.concepts`: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `source_member_id`, `node_type`, `top_concept_justification`, and any new suggested parent concepts. Write `ledger.hint_rejections[]` with the rejection records. Record `03b-hierarchy` in `ledger.completed_stages`; set `ledger.active_stage` to `"04-metadata-populator"` only when G-H1 to G-H6 all pass.
 
 If any gate fails, do not advance. Report the failing gate and the specific ids.
 
