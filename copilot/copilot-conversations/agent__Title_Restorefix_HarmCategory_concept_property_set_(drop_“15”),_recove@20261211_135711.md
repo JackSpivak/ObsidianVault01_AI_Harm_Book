@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Restoring HarmCategory concept properties"
-usage: '{"usedTokens":115636,"contextWindow":200000,"updatedAt":1797093186872}'
+usage: '{"usedTokens":122443,"contextWindow":200000,"updatedAt":1797094326077}'
 lastAccessedAt: 1797052793592
 ---
 
@@ -2401,3 +2401,52 @@ So: *the diagram title is always the stored `prefLabel`; the stored `prefLabel` 
 If you want label provenance to be auditable rather than inferable, the cheap fix is to let `split_into` carry the full label proposed for each new concept (instead of a phrase), and require the realised `prefLabel` to match it — the same shape as the `basis`/`quote_record` verbatim check already used for hints. Want me to design that, or is the current "label lives in `prefLabel`, history lives in prose" acceptable?
 <!-- copilot-message {"tools":["$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json $inv = @{}; foreach ($r in $l.raw_inventory) { $inv[$r.inventory_id] = $r } $deltas = @{}; foreach ($d in $l.candidate_deltas) { $deltas[$d.delta_id] = $d } \"id | prefLabel | source match\" \"-------|----------------------------------------|-------------\" @($l.concepts) | Sort-Object { [int]($_.id -replace 'AC-','') } | ForEach-Object { $c = $_ $src = \"\" $match = \"n/a\" if ($c.PSObject.Properties.Name -contains 'origin_inventory_id' -and $c.origin_inventory_id) { $r = $inv[[string]$c.origin_inventory_id] if ($r) { $src = \"inv:\" + $r.prefLabel; $match = if ($r.prefLabel -eq $c.prefLabel) { \"exact\" } else { \"DIFFERS\" } } } elseif ([string]$c.debate_origin -match '(D-\\d{3})') { $d = $deltas[$Matches[1]] if ($d) { $src = \"delta:\" + $d.proposed_label; $match = if ($d.proposed_label -eq $c.prefLabel) { \"exact\" } else { \"DIFFERS\" } } } \"{0,-6} | {1,-38} | {2} {3}\" -f $c.id, $c.prefLabel, $match, $(if ($match -eq 'DIFFERS') { \"($src)\" } else { \"\" }) } (execute)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json $cr = @($l.critiques | Where-Object { $_.critique_id -eq 'CR-002' })[0] \"CR-002 split_into:\"; $cr.split_into | ConvertTo-Json -Depth 4 \"`nCR-002 response (first 400):\"; ([string]$cr.response).Substring(0, [Math]::Min(400, ([string]$cr.response).Length)) \"`n-- prefLabel word counts \u003e 8:\" @($l.concepts) | ForEach-Object { $w = (([string]$_.prefLabel) -split '\\s+').Count; if ($w -gt 8) { \" {0}: {1} words — {2}\" -f $_.id, $w, $_.prefLabel } } \"`n-- export: prefLabel emission path:\" Select-String -LiteralPath \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1\" -Pattern 'skos:prefLabel' | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\inspect-labels.ps1\" (execute)","Select-String -LiteralPath \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1\" -Pattern 'prefLabel|label' | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)","Select-String -LiteralPath \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1\" -Pattern \"Get-Prop \\`$c |conceptProp|propertyMap|`$map\" | Select-Object -First 25 | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1"]} -->
 [Timestamp: 2026/12/12 09:31:34]
+
+**user**: so if you wrote the final preflabel did you do that by summarizing text using your llm
+[Timestamp: 2026/12/12 09:48:14]
+
+**ai**: Honest answer requires checking what was actually in front of me, so let me see whether any primary text exists in the vault to have summarised.Yes — the labels are model-written. But "summarising text" overstates what happened, in three specific ways that matter for how much warrant they carry.
+
+## 1. Nothing was summarised from a loaded text
+
+No primary source was opened during this run. `raw_inventory[].source_text` holds citation strings (`"Nicomachean Ethics V.1-5; Politics I-II"`), not excerpts. So when I wrote "Distributive injustice (unequal shares)" or "Particular injustice (violated proportional equality)", there was no passage in front of me to compress. The source was parametric knowledge of the corpus plus the concept prose already in the ledger.
+
+That makes it naming, not summarising: a category name chosen from what the model knows about the text, not a shortening of a passage it read. Two consequences:
+
+- The labels are not traceable to a passage. `source_text` points at one; the label was not derived from it in-run.
+- The precise locators — `1130b30-1131a9`, `477e-478b` — are recalled, not checked. They look authoritative and G-H5 cannot tell a correct Bekker number from a fabricated one. It only checks that the member id resolves and the string is non-empty.
+
+## 2. The distinction was not novel — and I cited the weaker source
+
+The vault already contains the move. [[CP-01 Civic injustice]] (2026-12-08 run) says:
+
+> "Covers distributive, corrective, and legal injustice in the polis"
+
+cited to *Nicomachean Ethics V*. So AC-02/AC-24's split continues a cataloguing decision that already existed in your notes. I grounded it in NE V from memory instead of pointing at the vault note that already made it — verifiable artefact bypassed for an unverifiable citation. That is a defect in how I wrote `source_text`, not in the grouping.
+
+## 3. "Copied" labels were not human either
+
+When I said 22 of 24 labels match their inventory row exactly, that means a later model instance reused an earlier model instance's output. The stage 02 labels were generated the same way. So the honest split is not *generated vs. inherited*, it is *which stage generated it*:
+
+| Origin | Count | Author |
+|---|---|---|
+| Stage 02 inventory label, reused verbatim | 22 leaves | model (earlier instance) |
+| Relabelled at a critique's split | AC-02, AC-24 | model (this run, 03 Phase C) |
+| Written with no upstream source | AC-25, AC-26 | model (this run, 03b) |
+
+The only human contributions are the rules, the gates, and acceptance of the result. Nothing in the concept set is human-authored prose.
+
+## The provenance defect this exposes
+
+`engagement_note` already says the 03a critiques and "the realisation edits to AC-02, AC-03 and AC-04 and the new AC-24" were assistant-written. It does **not** mention AC-25/AC-26 or the two relabels, because it was written before 03b ran.
+
+So a reader who opens AC-26 sees `source_member_id: R-01… R-04`, `node_type: null`, a real passage, and no statement in the run that an editor created the node. The note that exists to prevent exactly this misreading stops one stage too early.
+
+Two ways to close it:
+
+1. **Cheap:** extend `engagement_note` with a sentence naming the two genera and the two relabels as assistant-written in 03b, and state that `source_member_id` records the text the grouping is attributed to, not a member who proposed the node.
+2. **Structural:** the `origin_kind` field I floated last turn (`member_delta` | `critic_split` | `editor_03b`), so the distinction is machine-visible instead of prose.
+
+I would do both, and (1) now, since it is a factual omission in a provenance label rather than a design change. Shall I amend the note?
+<!-- copilot-message {"tools":["\"== vault files mentioning Gorgias / Nicomachean:\" Get-ChildItem -Recurse -File -Include *.md,*.txt,*.ttl -ErrorAction SilentlyContinue | Select-String -Pattern 'Gorgias|Nicomachean' -List -ErrorAction SilentlyContinue | Select-Object -First 20 | ForEach-Object { \" \" + $_.Path.Replace((Get-Location).Path + \"\\\",\"\") } (execute)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json \"== engagement_note:\" $l.engagement_note \"`n== _note:\" $l._note (execute)","\"== 'distributive' / 'corrective' in the vault:\" Get-ChildItem -Recurse -File -Include *.md -ErrorAction SilentlyContinue | Select-String -Pattern 'distributive|corrective justice|particular justice' -List -ErrorAction SilentlyContinue | ForEach-Object { \" \" + $_.Path.Replace((Get-Location).Path + \"\\\",\"\") } \"`n== HO-012 lines mentioning them:\" Select-String -LiteralPath \"01_Harm_Ontology_Engine/Ontology Ideas/HO-012 Classical Philosophy Harm Taxonomy.md\" -Pattern 'distributive|corrective|particular justice|disease of the soul' | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)","read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Ancient_Council_Vocabulary/Concepts/CP-01 Civic injustice.md"]} -->
+[Timestamp: 2026/12/12 09:48:14]
