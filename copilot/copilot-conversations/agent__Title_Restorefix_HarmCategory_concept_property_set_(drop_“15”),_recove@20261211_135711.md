@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Restoring HarmCategory concept properties"
-usage: '{"usedTokens":103327,"contextWindow":200000,"updatedAt":1797092435904}'
+usage: '{"usedTokens":115636,"contextWindow":200000,"updatedAt":1797093186872}'
 lastAccessedAt: 1797052793592
 ---
 
@@ -2313,3 +2313,91 @@ catalog (display root - not a concept; no triple)
 The generator I used for the diagram is a scratch script in temp, not in the vault. If you want this tree as a note (say `00_Admin_and_Decisions/Admin/03b Hierarchy Result - engagement-test-s1.md`), I can write it with a provenance header stating the TTL came from a stripped ledger copy and that the root edge is not asserted.
 <!-- copilot-message {"tools":["$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json @($l.concepts) | Sort-Object { [int]($_.id -replace 'AC-','') } | ForEach-Object { \"{0}|{1}|{2}|b={3}|n={4}|nt={5}\" -f $_.id, $_.prefLabel, $_.tradition, (@($_.broader_ids) -join ','), (@($_.narrower_ids) -join ','), ([string]$_.node_type) } (execute)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json $byId = @{}; foreach ($c in $l.concepts) { $byId[$c.id] = $c } $col = 62 function Row([string]$prefix, $c, [string]$note) { $name = \"$($c.id) · $($c.prefLabel)\" $pad = $col - $prefix.Length - $name.Length if ($pad -lt 1) { $pad = 1 } $prefix + $name + (\" \" * $pad) + \"[$($c.tradition)]\" + $note } \"ho:ConceptScheme (display root - not a concept, no triple emitted)\" \"|\" $placedTop = @($l.concepts | Where-Object { @($_.narrower_ids).Count -gt 0 } | Sort-Object { [int]($_.id -replace 'AC-','') }) $flat = @($l.concepts | Where-Object { @($_.broader_ids).Count -eq 0 -and @($_.narrower_ids).Count -eq 0 } | Sort-Object { $_.tradition }, { [int]($_.id -replace 'AC-','') }) $topCount = $placedTop.Count + $flat.Count $i = 0 foreach ($c in $placedTop) { $i++ $branch = if ($i -lt $topCount) { \"├── \" } else { \"└── \" } Row $branch $c \" ← genus\" $kids = @($c.narrower_ids | Sort-Object { [int]($_ -replace 'AC-','') }) for ($k = 0; $k -lt $kids.Count; $k++) { $cont = if ($i -lt $topCount) { \"│ \" } else { \" \" } $kb = if ($k -lt $kids.Count - 1) { \"├── \" } else { \"└── \" } Row ($cont + $kb) $byId[$kids[$k]] \"\" } } foreach ($c in $flat) { $i++ $branch = if ($i -lt $topCount) { \"├── \" } else { \"└── \" } Row $branch $c \"\" } (execute)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json $byId = @{}; foreach ($c in $l.concepts) { $byId[$c.id] = $c } $col = 60 $out = New-Object System.Collections.Generic.List[string] function Row([string]$prefix, $c, [string]$note) { $name = \"$($c.id) · $($c.prefLabel)\" $pad = $col - $prefix.Length - $name.Length if ($pad -lt 1) { $pad = 1 } $script:out.Add($prefix + $name + (\" \" * $pad) + \"[\" + $c.tradition + \"]\" + $note) } $out.Add(\"catalog (display root - not a concept; no triple)\") $out.Add(\"│\") $placedTop = @($l.concepts | Where-Object { @($_.narrower_ids).Count -gt 0 } | Sort-Object { [int]($_.id -replace 'AC-','') }) $flat = @($l.concepts | Where-Object { @($_.broader_ids).Count -eq 0 -and @($_.narrower_ids).Count -eq 0 } | Sort-Object { $_.tradition }, { [int]($_.id -replace 'AC-','') }) $topCount = $placedTop.Count + $flat.Count $i = 0 foreach ($c in $placedTop) { $i++ $branch = if ($i -lt $topCount) { \"├── \" } else { \"└── \" } Row $branch $c \" ← attested genus\" $kids = @($c.narrower_ids | Sort-Object { [int]($_ -replace 'AC-','') }) for ($k = 0; $k -lt $kids.Count; $k++) { $cont = if ($i -lt $topCount) { \"│ \" } else { \" \" } $kb = if ($k -lt $kids.Count - 1) { \"├── \" } else { \"└── \" } Row ($cont + $kb) $byId[$kids[$k]] \"\" } } foreach ($c in $flat) { $i++ $branch = if ($i -lt $topCount) { \"├── \" } else { \"└── \" } Row $branch $c \"\" } $path = Join-Path $env:TEMP \"harm-tree.txt\" Set-Content -LiteralPath $path -Value $out -Encoding UTF8 \"written: $path lines=$($out.Count)\" (execute)","read (read)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json \"scheme: \" + ($l.scheme | ConvertTo-Json -Compress) $ttl = Join-Path $env:TEMP \"s1-export-stripped\\ancient-council__2026-12-12-engagement-test-s1.ttl\" \"`nConceptScheme / inScheme / topConcept in TTL:\" Select-String -LiteralPath $ttl -Pattern 'ConceptScheme|inScheme|hasTopConcept' | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)"]} -->
 [Timestamp: 2026/12/12 09:19:03]
+
+**user**: were the two genera asserted editatorially or by the council
+[Timestamp: 2026/12/12 09:27:46]
+
+**ai**: That distinction is exactly where the ledger is weakest, so let me check the record rather than answer from memory.Neither, in the strict sense — and the distinction is worth separating into two layers, because the ledger blurs them.
+
+## 1. In the graph, I asserted them
+
+I created AC-25 and AC-26 while executing stage 03b. Evidence, from the record rather than my recollection:
+
+- No turn and no delta mentions `AC-25`, `AC-26` or a "genus" — I scanned all 23 turns and all 11 candidate deltas, zero hits.
+- `debate_origin` on AC-25 reads: *"Created by stage 03b as the attested genus over AC-02 and AC-24…"* — a field I wrote in that stage.
+- The other leaves mostly trace to a speaker: AC-01 → *"Realised from D-001 raised in T-R1-01 by R-01"*, AC-09 → *"D-004 raised in T-R1-04 by R-04"*, AC-24 → a critic's split, CR-002 by R-07. The two genera carry no such line.
+
+So on the question "did a seated member propose this node?", the answer is **no, the editor did** — for both.
+
+## 2. In the tradition's text, the council attests them
+
+That is a different claim, and it is true: the Peripatetic corpus divides particular justice into distributive and corrective (NE V.2-3), and the Gorgias calls injustice a disease of the soul (477e-478b). Both are recorded as `source_member_id` (R-01 = Aristotle, R-04 = Socrates) with the passage.
+
+This is why neither carries `node_type: editorialUpperClass`. That flag does **not** mean "an editor created this node"; under Decision 1B it means "no tradition names this grouping." Both groupings are named, so the flag is correctly absent. The vocabulary answers a question about the text, not about authorship of the node.
+
+## 3. Where that leaves the honest reading
+
+> **Council-attested in text, editor-asserted in the graph.**
+
+The gate cannot see the difference. G-H5 checks that `source_member_id` resolves to a roster id and that `source_text` is non-empty. It would pass on a false attribution — "Aristotle, De Anima 999z" — as readily as a true one. The only thing separating a real citation from a fabricated one is that I read the passages.
+
+## A real asymmetry inside the pair
+
+- **AC-26** has substance behind it in this run. R-04's turn T-R1-04 says *"The harm is first to the agent, through disorder in the parts of the soul, before any external victim is named"* — that became D-004 → AC-09, and AC-26 generalises the strand the member actually spoke.
+- **AC-25** has nothing behind it in this run. R-01's only turn, T-R1-01, is about habituation and character deformation, and became D-001 → AC-01. R-01 never discussed distributive or corrective justice. The NE V citation rests entirely on the corpus, not on anything the seated member did.
+
+So the pair is not uniform: one genus completes a line the council opened, the other imports a division the council happened not to discuss. The ledger renders both identically.
+
+## The gap this exposes
+
+There is no field distinguishing `member_delta` / `critic_split` / `editor_03b` as the assertion route. `debate_origin` carries it in prose, and nothing gates prose. Three options if you want it fixed:
+
+1. **Add `origin_kind`** to the concept schema (`member_delta` | `critic_split` | `editor_03b`), populated by 03, 03a and 03b respectively, and checked: a concept with `source_member_id` must not also claim `member_delta` unless a delta resolves to it.
+2. **Rename the flag** so the vocabulary stops misleading — e.g. `editorialUpperClass` (no tradition names it) vs a new `attestedGenus` (tradition names it, node created in 03b).
+3. **Record nothing more**, and accept that `debate_origin` is where a reader learns the truth.
+
+I would take (1): it is one field, it is checkable against `candidate_deltas`, and it closes the same class of hole as the `origin_inventory_id` misalignment — the ledger currently cannot express provenance kinds it actually needs. Shall I add it?
+<!-- copilot-message {"tools":["$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json \"== any turn or delta naming AC-25 / AC-26 / 'genus':\" @($l.turns) | Where-Object { ($_ | ConvertTo-Json -Depth 6) -match 'AC-25|AC-26|genus' } | ForEach-Object { \" turn {0} ({1})\" -f $_.turn_id, $_.speaker_member_id } @($l.candidate_deltas) | Where-Object { ($_ | ConvertTo-Json -Depth 6) -match 'AC-25|AC-26|genus' } | ForEach-Object { \" delta {0} ({1})\" -f $_.delta_id, $_.speaker_member_id } \" (none above = no turn or delta proposes either node)\" \"`n== turns by R-01 and R-04:\" @($l.turns) | Where-Object { $_.speaker_member_id -in @('R-01','R-04') } | ForEach-Object { \"--- {0} | {1} | grounded_in={2}`n{3}`n\" -f $_.turn_id, $_.speaker_member_id, $_.grounded_in, $_.response } (execute)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json \"== roster R-01 / R-04:\" @($l.roster) | Where-Object { $_.id -in @('R-01','R-04') } | ForEach-Object { \" {0} = {1} ({2})\" -f $_.id, $_.historical_figure, $_.tradition } \"`n== how each concept originated (debate_origin first clause):\" @($l.concepts) | Sort-Object { [int]($_.id -replace 'AC-','') } | ForEach-Object { $d = ([string]$_.debate_origin) $tag = if ($d -match 'no delta') { 'inventory (no delta)' } elseif ($d -match 'delta') { 'delta' } elseif ($d -match '03b') { 'created 03b' } else { 'other' } \" {0,-6} {1}\" -f $_.id, $tag } \"`n== deltas by type:\" @($l.candidate_deltas) | Group-Object { [string]$_.delta_type } | ForEach-Object { \" {0}: {1}\" -f $_.Name, $_.Count } (execute)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json foreach ($id in @('AC-01','AC-09','AC-24','AC-25')) { $c = @($l.concepts | Where-Object { $_.id -eq $id })[0] \"--- $id`n$($c.debate_origin)`n\" } \"== delta -\u003e concept mapping:\" @($l.candidate_deltas) | ForEach-Object { \" {0} ({1}) {2} -\u003e disposition={3} {4}\" -f $_.delta_id, $_.speaker_member_id, $_.delta_type, $_.disposition, (@($_.target_concept_ids) -join ',') } (execute)"]} -->
+[Timestamp: 2026/12/12 09:27:46]
+
+**user**: is the title of the leaf generated from the prefLabel? or do you do that on the fly?
+[Timestamp: 2026/12/12 09:31:34]
+
+**ai**: The diagram text is stored data, not something I invented — but the stored label itself has upstream origins worth tracing. Let me verify.Not generated at display time. The middle string in every diagram line is the ledger's `prefLabel`, printed verbatim — `ID · prefLabel [tradition]`. Nothing was paraphrased, title-cased or shortened for the diagram. The only things I authored in that drawing were the ordering, the column padding, the `← attested genus` tag, and the "catalog" root.
+
+## The path from store to screen
+
+```
+raw_inventory[].prefLabel  ──┐
+candidate_deltas[].proposed_label ──┼──> concepts[].prefLabel ──> skos:prefLabel
+critique split               ──┘         (ledger)              (TTL)
+```
+
+Export does no transformation: the concept's `prefLabel` is a flat ledger field mapped 1:1 through the spec (`ledger_field: prefLabel` → `skos:prefLabel`) by the promotion loop at `export-ttl.ps1` lines 736–739. Diagram = ledger = TTL, character for character. There is no separate "title" anywhere — `skos:prefLabel` is the only label property populated; no `altLabel` was written.
+
+## But the stored label is usually a copy, and four are not
+
+I compared every concept to whatever created it:
+
+| | |
+|---|---|
+| 22 of 24 leaves | `prefLabel` byte-identical to their `raw_inventory[].prefLabel` or their delta's `proposed_label`. Copied at creation, not written later. |
+| AC-02 | Relabelled. Inventory row says **"Injustice as disproportionate taking"**; the leaf now says **"Distributive injustice (unequal shares)"**. |
+| AC-24 | Relabelled, same source row `INV-R01-02`. |
+| AC-25, AC-26 | No upstream source at all. Labels written by me in stage 03b. |
+
+AC-02 and AC-24 were renamed when CR-002 split the single "disproportionate taking" concept into the two Peripatetic species. That rename was an editorial act in 03 Phase C, and the audit trail for it is thin:
+
+- `split_into` on CR-002 holds only **"distributive injustice (unequal shares in distribution)"** and **"corrective injustice (proportion violated in exchange)"** — phrasings, not the final labels.
+- The final labels appear nowhere as a stored proposal. I wrote them during realisation; `debate_origin` records that the split happened, not that the wording changed.
+
+So: *the diagram title is always the stored `prefLabel`; the stored `prefLabel` is not always inherited.* Four of the 26 are editorial writing — two relabels, two new nodes — and in the two relabels the record shows the split but not the label decision.
+
+## Two small consequences
+
+- **`skos:prefLabel` has a 10-word cap in the spec**, and the exporter only warns on overflow. All 26 labels are under it now, but a future relabel could silently breach it; nothing in 03 or 03a checks label length when it rewrites a target.
+- **G-C9 checks ids, not wording.** A split can produce correct ids with misleading labels and pass every gate.
+
+If you want label provenance to be auditable rather than inferable, the cheap fix is to let `split_into` carry the full label proposed for each new concept (instead of a phrase), and require the realised `prefLabel` to match it — the same shape as the `basis`/`quote_record` verbatim check already used for hints. Want me to design that, or is the current "label lives in `prefLabel`, history lives in prose" acceptable?
+<!-- copilot-message {"tools":["$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json $inv = @{}; foreach ($r in $l.raw_inventory) { $inv[$r.inventory_id] = $r } $deltas = @{}; foreach ($d in $l.candidate_deltas) { $deltas[$d.delta_id] = $d } \"id | prefLabel | source match\" \"-------|----------------------------------------|-------------\" @($l.concepts) | Sort-Object { [int]($_.id -replace 'AC-','') } | ForEach-Object { $c = $_ $src = \"\" $match = \"n/a\" if ($c.PSObject.Properties.Name -contains 'origin_inventory_id' -and $c.origin_inventory_id) { $r = $inv[[string]$c.origin_inventory_id] if ($r) { $src = \"inv:\" + $r.prefLabel; $match = if ($r.prefLabel -eq $c.prefLabel) { \"exact\" } else { \"DIFFERS\" } } } elseif ([string]$c.debate_origin -match '(D-\\d{3})') { $d = $deltas[$Matches[1]] if ($d) { $src = \"delta:\" + $d.proposed_label; $match = if ($d.proposed_label -eq $c.prefLabel) { \"exact\" } else { \"DIFFERS\" } } } \"{0,-6} | {1,-38} | {2} {3}\" -f $c.id, $c.prefLabel, $match, $(if ($match -eq 'DIFFERS') { \"($src)\" } else { \"\" }) } (execute)","$p = \"copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-engagement-test-s1.ledger.json\" $l = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json $cr = @($l.critiques | Where-Object { $_.critique_id -eq 'CR-002' })[0] \"CR-002 split_into:\"; $cr.split_into | ConvertTo-Json -Depth 4 \"`nCR-002 response (first 400):\"; ([string]$cr.response).Substring(0, [Math]::Min(400, ([string]$cr.response).Length)) \"`n-- prefLabel word counts \u003e 8:\" @($l.concepts) | ForEach-Object { $w = (([string]$_.prefLabel) -split '\\s+').Count; if ($w -gt 8) { \" {0}: {1} words — {2}\" -f $_.id, $w, $_.prefLabel } } \"`n-- export: prefLabel emission path:\" Select-String -LiteralPath \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1\" -Pattern 'skos:prefLabel' | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\inspect-labels.ps1\" (execute)","Select-String -LiteralPath \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1\" -Pattern 'prefLabel|label' | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)","Select-String -LiteralPath \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1\" -Pattern \"Get-Prop \\`$c |conceptProp|propertyMap|`$map\" | Select-Object -First 25 | ForEach-Object { \" {0}: {1}\" -f $_.LineNumber, $_.Line.Trim() } (execute)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v4/scripts/export-ttl.ps1"]} -->
+[Timestamp: 2026/12/12 09:31:34]
