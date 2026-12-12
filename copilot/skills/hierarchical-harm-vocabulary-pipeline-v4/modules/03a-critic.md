@@ -55,6 +55,8 @@ Each critique is one entry in `ledger.critiques[]`:
 ### Step 1 — Assign critics
 For each concept, select a critic from the roster by seeded choice, `(run_seed, round, roster_index)` on the critique pass, excluding any member whose tradition matches the concept's `tradition`. Log the derivation on the critique record.
 
+No member critiques more than three concepts in one pass; a fourth assignment is reassigned by the same seeded order to the next eligible member, exactly as an over-cap engagement turn is reassigned in 02b. The cap is procedural, not a gate: a finished ledger whose load exceeds three means the rule was not applied.
+
 ### Step 2 — Steelman before critiquing
 Write the `steelman` first, from the concept's own `source_text` and `harm_mechanism`. If the steelman cannot be grounded in the source text, the concept has a `textual_provenance_fail` and is not critiqued on mechanism. Record that as the critique's `stop_condition`.
 
@@ -63,11 +65,13 @@ Read the concept text and copy the exact wording the critique faults into `fault
 Then name one specific failure of the type the critic chooses, and supply that type's evidence field (`duplicate_of`, or `misclassified_as` + `should_be`, or `collapsed_scopes`). A critique that names no specific step, or that repeats the concept's own label back as the failure, is not a critique and must be redone.
 
 ### Step 4 — Consequence
-- `new_leaf`: the critique reveals a distinct mechanism the tree lacks. Record the proposed leaf for stage 03 to realise, or for this stage to flag if already realised.
-- `split`: the concept holds two mechanisms. Record the proposed split.
-- `absorb`: the concept duplicates another. Record which concept absorbs it.
+- `new_leaf`: the critique reveals a distinct mechanism the tree lacks. Record the proposed leaf; stage 03 Phase C creates it.
+- `split`: the concept holds two mechanisms. Record the proposed division and the `split_form` (`two_concepts` or `restatement`); stage 03 Phase C realises it.
+- `absorb`: the concept duplicates another. Record which concept absorbs it; stage 03 Phase C merges it.
 - `no_change`: the concept survives. Requires `stop_condition` and `reason`.
 - `dissent`: the critic holds that the concept is wrong and no consequence resolves it. Record a `dissents[]` entry.
+
+This stage records consequences; it never writes them into the tree. Stage 03 Phase C owns `realised_by` and `last_changed_pass`, and the pair iterates until a pass produces nothing to realise. G-C9 and G-C10 fail a ledger where that loop did not close.
 
 ## Gates
 

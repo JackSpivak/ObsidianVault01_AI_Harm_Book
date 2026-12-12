@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Regression test for the 03a critic gates (G-C1 to G-C8).
 
@@ -39,7 +39,7 @@ if ($LASTEXITCODE -ne 0) { Write-Output "FATAL: fixture generation failed"; exit
 $manifest = Get-Content -LiteralPath (Join-Path $OutDir "manifest.json") -Raw | ConvertFrom-Json
 $allOk = $true
 $rows = @()
-$gateNames = @("G-C1","G-C2","G-C3","G-C4","G-C5","G-C6","G-C7","G-C8")
+$gateNames = @("G-C1","G-C2","G-C3","G-C4","G-C5","G-C6","G-C7","G-C8","G-C9","G-C10")
 
 foreach ($case in $manifest) {
     $path = Join-Path $OutDir $case.ledger
@@ -76,3 +76,4 @@ foreach ($case in $manifest) {
 $rows | Format-Table -AutoSize | Out-String | Write-Output
 Write-Output ("Cases: " + $rows.Count + "   All as expected: " + $allOk)
 if ($allOk) { exit 0 } else { exit 1 }
+

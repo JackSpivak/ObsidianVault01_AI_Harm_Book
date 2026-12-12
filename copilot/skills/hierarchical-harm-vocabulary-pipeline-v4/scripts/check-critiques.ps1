@@ -146,8 +146,20 @@ foreach ($cr in $critiques) {
     }
 
     # G-C7: located fault. The quoted wording must appear in the target concept.
+    # A critique superseded by a later rewrite of the target is history: G-C10 already demands a
+    # fresh critique for a changed concept, so the stale quote is not re-validated against new text.
+    $superseded = $false
+    if ($conceptById.ContainsKey($target)) {
+        $lc = Get-Field $conceptById[$target] "last_changed_pass"
+        $pn = Get-Field $cr "pass_number"
+        if ($null -ne $lc -and $null -ne $pn -and -not [string]::IsNullOrWhiteSpace([string]$pn)) {
+            if ([int]$lc -gt [int]$pn) { $superseded = $true }
+        }
+    }
     $quote = Normalize-Text ([string](Get-Field $cr "faulted_quote"))
-    if ([string]::IsNullOrWhiteSpace($quote)) {
+    if ($superseded) {
+        # no G-C7 finding; the fresh critique carries the check
+    } elseif ([string]::IsNullOrWhiteSpace($quote)) {
         $g7.Add("G-C7: critique '$cid' has no faulted_quote (a critique must quote the wording it faults)")
     } elseif (-not $conceptById.ContainsKey($target)) {
         $g7.Add("G-C7: critique '$cid' targets '$target', which is not in concepts; the quote cannot be located")

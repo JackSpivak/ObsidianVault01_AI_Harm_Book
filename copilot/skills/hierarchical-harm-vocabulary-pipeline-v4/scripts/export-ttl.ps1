@@ -304,7 +304,8 @@ $knownInv = @('inventory_id', 'prefLabel', 'tradition', 'archetype', 'author_fig
     'verb_of_injury', 'harm_mechanism', 'domain_of_impact', 'extraction_notes', 'candidate_parent_hints')
 $knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text', 'harm_mechanism',
     'domain_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
-    'related_ids', 'close_match_ids', 'origin_hint_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15')
+    'related_ids', 'close_match_ids', 'origin_hint_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15',
+    'last_changed_pass', 'absorbed_into')
 $knownDissent = @('dissent_id', 'turn_ids', 'concept_ids', 'member_ids', 'opposing_traditions',
     'target_claim_or_recommendation', 'non_negotiable_principle', 'failure_mode',
     'conditions_under_which_it_holds', 'summary', 'disposition', 'disposition_reason')

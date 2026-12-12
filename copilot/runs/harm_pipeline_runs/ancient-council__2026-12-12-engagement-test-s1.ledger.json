@@ -589,7 +589,6 @@
                        },
     "run_seed":  "a3f1",
     "deliberation_mode":  "deep",
-    "active_stage":  "03-perspective-iterator",
     "completed_stages":  [
                              "01-council-instantiator",
                              "02-domain-enumerator"
@@ -602,6 +601,22 @@
                               "saturation_reached":  false,
                               "saturation_gate":  "not evaluated: marginal yield is undefined for pass 1 (zero leaves before the pass). Phase E\u0027s formula needs a prior tree. Saturation cannot be reached until a second pass runs over the same leaves.",
                               "notes":  "Initial synthesis from 11 adopted deltas and 12 inventory-only items. No dissents to handle. Phase C cross-examination sweeps not run: they need the P4 uptake critiques, which stage 02b did not produce for this run."
+                          },
+                          {
+                              "pass_number":  2,
+                              "new_concepts_added":  1,
+                              "marginal_yield_pct":  null,
+                              "saturation_reached":  false,
+                              "saturation_gate":  "not evaluated",
+                              "notes":  "Phase C loop iteration 2. Realised the three split consequences of pass 1: AC-02 narrowed to distributive and AC-24 created for CR-002; AC-03 and AC-04 restated for CR-003 and CR-004. Re-critiqued every concept changed or created (CR-007 to CR-010): two reasoned nulls, one restatement, one dissent (D-002)."
+                          },
+                          {
+                              "pass_number":  3,
+                              "new_concepts_added":  0,
+                              "marginal_yield_pct":  null,
+                              "saturation_reached":  false,
+                              "saturation_gate":  "not evaluated",
+                              "notes":  "Loop iteration 3. Realising CR-009\u0027s restatement changed AC-24, so AC-24 was re-critiqued (CR-011), which returned a reasoned null. The loop terminates for the six critiqued concepts. Saturation is not reached: AC-07 to AC-23 remain uncritiqued, so G-C1 still fails and the tree is not ready for 03b."
                           }
                       ],
     "projections":  [
@@ -1419,12 +1434,10 @@
                      },
                      {
                          "id":  "AC-02",
-                         "prefLabel":  "Injustice as disproportionate taking",
                          "tradition":  "Peripatetic Ethics",
                          "archetype":  "Teleological Diagnostician",
                          "author_figure":  "Aristotle",
                          "source_text":  "Nicomachean Ethics V.1-5; Politics I-II",
-                         "harm_mechanism":  "A person or institution takes unequal shares or violates corrective proportion, damaging civic friendship and the common life that makes flourishing possible.",
                          "domain_of_impact":  "political, institutional, relational",
                          "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
                          "broader_ids":  [
@@ -1439,10 +1452,13 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R01-02"
+                         "origin_inventory_id":  "INV-R01-02",
+                         "prefLabel":  "Distributive injustice (unequal shares)",
+                         "harm_mechanism":  "An agent or institution distributing honours, goods, or burdens gives unequal shares to persons who stand in the same relation to the distribution, so that what each receives does not answer to the merit or need the distribution exists to track. The damage is to civic friendship and to the common life that makes flourishing possible.",
+                         "neighbor_notes":  "Distinct from AC-24 (corrective injustice), which concerns a two-party exchange or injury in which the balance between what each party holds has been broken and must be restored. Here the fault is in the division of a common stock among several claimants, and the remedy is a different distribution rather than a return to a prior position. Unequal shares are the fault only relative to what the distribution exists to track; inequality in the abstract is not a harm by this concept\u0027s own standard. Narrowed in pass 2 from a leaf that joined both relations (critique CR-002).",
+                         "last_changed_pass":  2
                      },
                      {
                          "id":  "AC-03",
@@ -1451,7 +1467,6 @@
                          "archetype":  "Teleological Diagnostician",
                          "author_figure":  "Aristotle",
                          "source_text":  "Nicomachean Ethics VII.1-10",
-                         "harm_mechanism":  "Appetite or passion temporarily disables the agent\u0027s grasp of the particular conclusion of deliberation, producing action against one\u0027s own better judgment.",
                          "domain_of_impact":  "ethical, psychological",
                          "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
                          "broader_ids":  [
@@ -1466,10 +1481,12 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R01-03"
+                         "origin_inventory_id":  "INV-R01-03",
+                         "harm_mechanism":  "Appetite or passion temporarily disables the agent\u0027s grasp of the particular conclusion of deliberation, so the agent acts against the better judgment the agent still holds. The settled disposition is not what fails: it remains what it was before the occasion and after it, and the failure is the single act in which the particular conclusion is lost. The harm is the gap between judgment and action, and it closes when the occasion passes.",
+                         "neighbor_notes":  "Distinct from AC-01, which names a settled disposition formed by repeated acts and persisting between occasions; here the disposition is intact and only the particular conclusion of deliberation is lost, so the failure is episodic and reversible. The two concepts share most of their vocabulary (hexis, prohairesis, deliberation) and are separated by what is damaged and for how long, not by the words used. Restated in pass 2 to carry the contrast explicitly (critique CR-003).",
+                         "last_changed_pass":  2
                      },
                      {
                          "id":  "AC-04",
@@ -1478,7 +1495,6 @@
                          "archetype":  "Prohairesis Guardian",
                          "author_figure":  "Epictetus",
                          "source_text":  "Enchiridion 1-5, 20; Discourses I.18, I.28",
-                         "harm_mechanism":  "The agent grants assent to an impression that treats an indifferent external as morally decisive, thereby enslaving the prohairesis to fear, desire, or anger.",
                          "domain_of_impact":  "ethical, psychological",
                          "debate_origin":  "Realised from D-008 raised in T-R1-08 by R-02.",
                          "broader_ids":  [
@@ -1493,10 +1509,12 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R02-01"
+                         "origin_inventory_id":  "INV-R02-01",
+                         "harm_mechanism":  "The agent grants assent to an impression that treats an indifferent external as morally decisive, and the prohairesis is thereby enslaved to fear, desire, or anger. The enslavement is complete at the moment of assent: the agent\u0027s governing choice has already defected. It becomes an injury to others only when that corrupted assent then governs what the agent does toward them, so the inward disorder and the outward wrong are two moments of one mechanism rather than two harms.",
+                         "neighbor_notes":  "Distinct from AC-05, which names the harm that misplaced concern does to role-duties and social trust: there the relational wrong is the harm itself, while here the assent is the harm and the injury to others is its later expression. Distinct from AC-11, which names the disturbance that follows when judgment is added to events; here the fault is the assent given, not the judgment added. Restated in pass 2 to say where the harm completes (critique CR-004).",
+                         "last_changed_pass":  2
                      },
                      {
                          "id":  "AC-05",
@@ -2010,6 +2028,34 @@
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
                          "origin_inventory_id":  "INV-R11-02"
+                     },
+                     {
+                         "id":  "AC-24",
+                         "prefLabel":  "Corrective injustice (violated proportion in exchange)",
+                         "tradition":  "Peripatetic Ethics",
+                         "archetype":  "Teleological Diagnostician",
+                         "author_figure":  "Aristotle",
+                         "source_text":  "Nicomachean Ethics V.2-5 (to diorthotikon dikaion)",
+                         "domain_of_impact":  "relational, legal, institutional",
+                         "debate_origin":  "Realised from critique CR-002 (pass 1, critic R-07): AC-02 joined distributive and corrective injustice with \u0027or\u0027, and the over-abstraction was resolved by splitting the leaf.",
+                         "broader_ids":  [
+
+                                         ],
+                         "narrower_ids":  [
+
+                                          ],
+                         "related_ids":  [
+
+                                         ],
+                         "close_match_ids":  [
+
+                                             ],
+                         "saturation_notes":  "",
+                         "status":  "enumerated_unmerged",
+                         "origin_inventory_id":  "INV-R01-02",
+                         "harm_mechanism":  "An exchange, injury, or transaction leaves one party holding more and another holding less than each held before, and the party or institution that ought to restore the balance does not. The wrong is the arithmetic inequality between the two parties, measured against the position each occupied before the transaction. That measure has a limit: a prior position that was itself the product of an earlier wrong cannot be restored but only reopened, and restoring it would convert corrective justice into a defence of an unjust baseline.",
+                         "neighbor_notes":  "Distinct from AC-02 (distributive injustice): AC-02 asks whether a division among several claimants answers to merit or need, while this concept asks whether a two-party exchange left the parties where they stood before. The measure is the prior position and the remedy is restoration rather than redistribution, so the parties need not stand in any common distribution at all. The limit stated here is part of the concept rather than a qualification of it: restoration is owed only to a baseline that can be restored without re-enacting an earlier wrong. Revised in pass 3 to carry that limit (critique CR-009).",
+                         "last_changed_pass":  3
                      }
                  ],
     "critiques":  [
@@ -2029,7 +2075,11 @@
                           "consequence":  "no_change",
                           "stop_condition":  "ontological_distinction_fail",
                           "reason":  "The concept restricts habituation to acts contrary to proportion, so formed skill is excluded by the definition itself. The collapse claim fails on the text. The residual disagreement is about the unit of harm, not about a distinction the concept lacks.",
-                          "split_into":  null
+                          "split_into":  null,
+                          "pass_number":  1,
+                          "realised_by":  [
+
+                                          ]
                       },
                       {
                           "critique_id":  "CR-002",
@@ -2046,7 +2096,13 @@
                           "split_into":  [
                                              "distributive injustice (unequal shares in distribution)",
                                              "corrective injustice (proportion violated in exchange)"
-                                         ]
+                                         ],
+                          "pass_number":  1,
+                          "split_form":  "two_concepts",
+                          "realised_by":  [
+                                              "AC-02",
+                                              "AC-24"
+                                          ]
                       },
                       {
                           "critique_id":  "CR-003",
@@ -2064,7 +2120,12 @@
                           "split_into":  [
                                              "momentary failure of grasp in action (akrasia)",
                                              "settled disposition formed by repetition (AC-01)"
-                                         ]
+                                         ],
+                          "pass_number":  1,
+                          "split_form":  "restatement",
+                          "realised_by":  [
+                                              "AC-03"
+                                          ]
                       },
                       {
                           "critique_id":  "CR-004",
@@ -2081,7 +2142,12 @@
                           "split_into":  [
                                              "harm complete at the moment of assent (inward enslavement)",
                                              "harm arising when assent governs action toward others"
-                                         ]
+                                         ],
+                          "pass_number":  1,
+                          "split_form":  "restatement",
+                          "realised_by":  [
+                                              "AC-04"
+                                          ]
                       },
                       {
                           "critique_id":  "CR-005",
@@ -2097,7 +2163,11 @@
                           "consequence":  "dissent",
                           "stop_condition":  null,
                           "reason":  null,
-                          "split_into":  null
+                          "split_into":  null,
+                          "pass_number":  1,
+                          "realised_by":  [
+
+                                          ]
                       },
                       {
                           "critique_id":  "CR-006",
@@ -2115,7 +2185,129 @@
                           "consequence":  "no_change",
                           "stop_condition":  "ontological_distinction_fail",
                           "reason":  "The two scopes are not collapsed into one: the concept\u0027s scope is the patient\u0027s body by its own sources, and the relational burden is a distinct harm the tree does not yet carry. A critique aimed at a concept the tree lacks cannot be a fault in this concept, so it stands. The missing concept is recorded in neighbor_notes for a future pass, not manufactured here.",
-                          "split_into":  null
+                          "split_into":  null,
+                          "pass_number":  1,
+                          "realised_by":  [
+
+                                          ]
+                      },
+                      {
+                          "critique_id":  "CR-007",
+                          "target_concept_id":  "AC-02",
+                          "critic_member_id":  "R-08",
+                          "pass_number":  2,
+                          "steelman":  "The narrowed concept now names one relation and one measure: shares among claimants must answer to what the distribution exists to track, and the harm is the mismatch between share and ground. That is a real mechanism with a named source in Nicomachean Ethics V.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "The concept presupposes that a distribution has one determinate ground, merit or need, for shares to track. A Zhuangzian reading holds that such a ground is a convention that elevates one perspective into the measure for all, so the harm the concept names presupposes a standard it cannot ground. This is not an omitted mechanism inside the concept: the objection is to the coherence of measured distribution itself, and the specific harm of imposing a single measure on a plurality is already carried by AC-16 (rigid perspective-fixing).",
+                          "faulted_quote":  "does not answer to the merit or need the distribution exists to track",
+                          "duplicate_of":  null,
+                          "misclassified_as":  null,
+                          "should_be":  null,
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The remaining objection attacks the ground of distribution rather than a distinction this concept lacks, and the harm of fixing one measure on a plurality is carried by AC-16. The concept stands as written.",
+                          "split_into":  null,
+                          "split_form":  null,
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-008",
+                          "target_concept_id":  "AC-03",
+                          "critic_member_id":  "R-06",
+                          "pass_number":  2,
+                          "steelman":  "The concept now separates a momentary failure of grasp from a settled disposition, and says where the harm sits: the gap between judgment and act, closing when the occasion passes. The distinction from AC-01 is explicit and no longer rests on a lexical measure.",
+                          "critique_type":  "omission",
+                          "response":  "An Epicurean reading would add a condition the concept does not state: the appetite that disables the conclusion is itself produced by a false belief about what is pleasant, so the harm begins before the occasion, in the belief, and the momentary failure is its symptom. On that account the concept describes the symptom and omits the cause.",
+                          "faulted_quote":  "Appetite or passion temporarily disables the agent\u0027s grasp of the particular conclusion of deliberation",
+                          "duplicate_of":  null,
+                          "misclassified_as":  null,
+                          "should_be":  null,
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "textual_provenance_fail",
+                          "reason":  "Nicomachean Ethics VII does not state that the appetite is generated by a false belief about pleasure; that causal claim belongs to the Epicurean account. The critique cannot be anchored in the concept\u0027s named text, so the concept stands as written.",
+                          "split_into":  null,
+                          "split_form":  null,
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-009",
+                          "target_concept_id":  "AC-24",
+                          "critic_member_id":  "R-11",
+                          "pass_number":  2,
+                          "steelman":  "The concept isolates the second relation cleanly: a two-party wrong measured against prior holdings, with restoration as the remedy. That is the distinction between distributive and corrective justice, and the concept no longer blurs it.",
+                          "critique_type":  "omission",
+                          "response":  "The concept measures the wrong against the position each party held before the transaction and stops there, as though any prior position can be restored. It says nothing about a baseline that is itself the product of an earlier wrong: restoring such a position would re-enact the earlier injustice, and corrective justice then has to reopen the baseline rather than restore it. That limit belongs to the mechanism, not outside it.",
+                          "faulted_quote":  "measured against the position each occupied before the transaction",
+                          "duplicate_of":  null,
+                          "misclassified_as":  null,
+                          "should_be":  null,
+                          "collapsed_scopes":  null,
+                          "consequence":  "split",
+                          "stop_condition":  null,
+                          "reason":  null,
+                          "split_into":  [
+                                             "restoration of the prior position between the parties",
+                                             "the limit: a prior position that was itself unjust cannot be restored but only reopened"
+                                         ],
+                          "split_form":  "restatement",
+                          "realised_by":  [
+                                              "AC-24"
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-010",
+                          "target_concept_id":  "AC-04",
+                          "critic_member_id":  "R-05",
+                          "pass_number":  2,
+                          "steelman":  "The concept locates the harm precisely: the assent is where the governing choice defects, and the wrong done to others is its later expression. That ordering is defensible and it is Epictetus\u0027s own.",
+                          "critique_type":  "misclassification",
+                          "response":  "Marcus Aurelius would file the harm differently. On his account the reason an assent defies is not the agent\u0027s private possession but the common reason the agent shares with citizens, so the wrong is a defection from that shared order and the inward enslavement is how the defection appears to the agent. The concept is not missing content: it names both the assent and the injury to others. What is at issue is which is primary, and neither a split nor a restatement settles it, because the concept already carries the relations.",
+                          "faulted_quote":  "The enslavement is complete at the moment of assent",
+                          "duplicate_of":  null,
+                          "misclassified_as":  "harm to the agent\u0027s governing choice (prohairesis)",
+                          "should_be":  "defection from the common reason that binds citizens",
+                          "collapsed_scopes":  null,
+                          "consequence":  "dissent",
+                          "stop_condition":  null,
+                          "reason":  null,
+                          "split_into":  null,
+                          "split_form":  null,
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-011",
+                          "target_concept_id":  "AC-24",
+                          "critic_member_id":  "R-10",
+                          "pass_number":  3,
+                          "steelman":  "The revised concept carries both restoration and its limit, and the limit is stated as part of the mechanism: a baseline that was itself unjust can only be reopened. That closes the omission CR-009 found.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "A Nyingma reading would hold that restoring and reopening alike treat the parties as fixed selves whose holdings can be compared, and that the harm lies in that reification rather than in any inequality between them. But this objection is to the reality of the parties, not to a distinction the concept lacks, and the specific harm of reifying selves is already carried by AC-20 (ego-clinging).",
+                          "faulted_quote":  "cannot be restored but only reopened",
+                          "duplicate_of":  null,
+                          "misclassified_as":  null,
+                          "should_be":  null,
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The objection concerns the standing of the parties rather than a distinction this concept lacks; the harm it names is carried by AC-20. The concept stands as revised.",
+                          "split_into":  null,
+                          "split_form":  null,
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
                       }
                   ],
     "dissents":  [
@@ -2138,6 +2330,27 @@
                          "failure_mode":  "The concept names role-duties and social trust but files the harm under character, so the other-regarding wrong is recorded as a symptom of inner disorder.",
                          "conditions_under_which_it_holds":  "Holds where the harm is borne by others (kin, citizens) rather than only by the agent. Does not hold where the duty is defined solely by the agent\u0027s own disposition.",
                          "summary":  "Ruist dissent from the character classification of role-betrayal (critique CR-005). Recorded, not resolved; it is a disagreement about which category is primary, not a missing distinction."
+                     },
+                     {
+                         "dissent_id":  "D-002",
+                         "turn_ids":  [
+
+                                      ],
+                         "concept_ids":  [
+                                             "AC-04"
+                                         ],
+                         "member_ids":  [
+                                            "R-05"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Epictetan Stoicism"
+                                                 ],
+                         "target_claim_or_recommendation":  "AC-04 classifies the harm of corrupted assent as a harm to the agent\u0027s governing choice, with injury to others as its later expression.",
+                         "non_negotiable_principle":  "The reason an assent defies is common, not private: a wrong against it is a wrong against the order the agent shares with others, and the inward disorder is that wrong as the agent experiences it.",
+                         "failure_mode":  "The concept treats the prohairesis as the site of the harm and the relation to others as downstream, so a defection from common reason is recorded as a private disorder.",
+                         "conditions_under_which_it_holds":  "Holds where the agent\u0027s reason is understood as shared with other citizens, as in the Meditations\u0027 account of reason as common. Does not hold on a strictly private conception of prohairesis, where the shared order has no standing.",
+                         "summary":  "Antonine dissent from the private classification of corrupted assent (critique CR-010). Recorded, not resolved."
                      }
-                 ]
+                 ],
+    "active_stage":  "03a-critic"
 }
