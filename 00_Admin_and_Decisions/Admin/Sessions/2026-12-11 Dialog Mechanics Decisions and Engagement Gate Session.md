@@ -76,6 +76,16 @@ Neither run has been exported, and neither has reached stage 03.
 - **The REVIEW flag** prints when a pass contains no `no_change`. It does not change the exit code. It exists because six of six first-batch critiques were splits, and a critic that never lets a concept stand is not discriminating.
 - **Finding:** all 23 concepts carry the same 27-word `neighbor_notes` template, asserting distinctness by a lexical overlap check. It is below the spec's 40-word minimum and cannot separate "settled" from "momentary" — opposites that share most of their vocabulary. CR-003's split rests on that defect.
 
+## Realisation and the 03 ↔ 03a loop
+
+- **The gap:** the first batch recorded three splits and nothing consumed them. Stage 03a runs after 03 and cannot write the tree; stage 03 had no input channel for a critique. The leaf set could not be called settled, so 03b could not place a tree.
+- **The contract now:** stage 03 Phase C owns realisation and is the only writer of `realised_by` and `last_changed_pass`. `split_form` is chosen when the critique is written: `two_concepts` narrows the target and creates one concept per remaining division; `restatement` rewrites the target to carry both parts. `new_leaf` creates one concept; `absorb` merges the target into `duplicate_of` (`status: absorbed`, `absorbed_into` set, neither placed nor exported).
+- **G-C9** requires every `new_leaf`/`split`/`absorb` to carry a `realised_by` whose ids exist and match the form, and forbids one on a null or dissent. **G-C10** requires a concept changed after its critique to be critiqued again (`last_changed_pass` vs the highest `pass_number`). **G-C7** now skips a critique superseded by a later rewrite: its quote is history, and G-C10 already forces a fresh critique.
+- **Run on `engagement-test-s1`:** pass 1 six critiques; pass 2 realised the three splits (AC-02 narrowed to distributive, AC-24 created for corrective, AC-03 and AC-04 restated) and re-critiqued the four changed or created concepts (CR-007 to CR-010: two nulls, one restatement, one dissent D-002); pass 3 realised CR-009's restatement on AC-24 and re-critiqued it (CR-011, null). The loop closed. G-C2 to G-C10 pass; G-C1 fails on AC-07 to AC-23.
+- **Record:** 24 concepts (was 23), 11 critiques, 2 dissents, `active_stage: 03a-critic`.
+- **Tests:** `test-03a-gates.ps1` now 26 cases, all as expected; 02b 11 and 03b 11 still pass. The new cases include an unrealised split, a realised_by naming a missing concept, a null claiming a realisation, a stale critique, and a superseded quote that must not fail.
+- **Export:** the live ledger still fails coverage on pre-existing unmapped keys (`_note`, `reoffer_schedule`, `engagement_note`, and `origin_inventory_id` on now 24 concepts), not on any critique or realisation field. On the passing 0940Z base, `last_changed_pass` and `absorbed_into` are accepted by the exporter and do not reach the TTL: 931 triples, unchanged.
+
 ## What the session did not establish
 
 - **No unforced run has applied all paths.** The stress run is forced, and the natural run is incomplete.
@@ -86,6 +96,8 @@ Neither run has been exported, and neither has reached stage 03.
 - **No stage 03 output exists for any run,** so 03b has never run on real data.
 - **17 of 23 concepts are uncritiqued.** G-C1 fails on them by design; the critic pass is a sixth complete.
 - **The critic gates measure the record, not the judgement.** A quote can be located and still be the wrong quote. G-C7 and G-C8 narrow the space for an unanchored critique; they do not close it.
+- **The realisation loop has not run at scale.** It closed on four concepts. Seventeen remain, and no `new_leaf` or `absorb` consequence has yet been realised, so those two branches are written but unexercised on real data.
+- **`absorb` has no live case.** Its gate (G-C9) is tested on fixtures; no run has absorbed a concept, so `status: absorbed` and `absorbed_into` are unproven on a real ledger.
 
 ## Artifacts touched
 

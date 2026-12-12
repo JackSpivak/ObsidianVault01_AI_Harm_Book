@@ -55,6 +55,8 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Input: `ledger.roster`, `ledger.raw_inventory`, `ledger.turns[]`, `ledger.candidate_deltas[]`, `ledger.dissents[]`, and current `ledger.concepts`.
    - Output: Asymmetrical candidate concept tree/leaves in `ledger.concepts` (synthesis), plus additional non-overlapping leaves from uptake-driven sweeps; neighbor comparison/absorption/saturation notes; delta dispositions; dissent handling.
    - Gate: P14 consumption — every `candidate_delta` has a disposition in the same pass (`adopted` / `rejected` with reason / `merged_into`); no "deferred". P4 uptake — every node-critique names target node, steelmans mechanism/provenance, then states omission/misclassification/over-abstraction. Stop when marginal new leaf discovery drops below 10% across a full sweep **or** when Saturation & Convergence Gate conditions are met for remaining open branches (record which). Asymmetry and scope integrity must hold.
+   - Phase C: this stage owns the realisation of critique consequences (`new_leaf`, `split` as `two_concepts` or `restatement`, `absorb`), writing `realised_by` and `last_changed_pass`. It iterates with `03a-critic` to a fixed point.
+   - Advance: set `ledger.active_stage` to `"03a-critic"` on exit from Phase C; `"03b-hierarchy"` only once no critique has an unrealised consequence.
 
 4a. `03a-critic` (`modules/03a-critic.md`)
    - Note: runs after 03 and before 03b. A critique can add, split or absorb a leaf, so placement sees the final leaf set once.

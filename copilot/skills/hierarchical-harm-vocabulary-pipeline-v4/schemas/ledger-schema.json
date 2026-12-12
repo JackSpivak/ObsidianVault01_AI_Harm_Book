@@ -47,6 +47,7 @@
         "02-domain-enumerator",
         "02b-deliberator",
         "03-perspective-iterator",
+        "03a-critic",
         "03b-hierarchy",
         "04-metadata-populator",
         "05-exporter",
