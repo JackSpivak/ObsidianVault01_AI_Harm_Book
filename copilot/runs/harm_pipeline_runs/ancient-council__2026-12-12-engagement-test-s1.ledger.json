@@ -617,6 +617,22 @@
                               "saturation_reached":  false,
                               "saturation_gate":  "not evaluated",
                               "notes":  "Loop iteration 3. Realising CR-009\u0027s restatement changed AC-24, so AC-24 was re-critiqued (CR-011), which returned a reasoned null. The loop terminates for the six critiqued concepts. Saturation is not reached: AC-07 to AC-23 remain uncritiqued, so G-C1 still fails and the tree is not ready for 03b."
+                          },
+                          {
+                              "pass_number":  4,
+                              "new_concepts_added":  0,
+                              "marginal_yield_pct":  null,
+                              "saturation_reached":  false,
+                              "saturation_gate":  "not evaluated",
+                              "notes":  "Critique of the remaining 17 concepts (AC-07 to AC-23) by seeded assignment, cap 3, independence held. 12 reasoned nulls, 4 dissents (D-003 to D-006), 1 restatement (CR-024 on AC-19). No concept rewritten in this pass."
+                          },
+                          {
+                              "pass_number":  5,
+                              "new_concepts_added":  0,
+                              "marginal_yield_pct":  null,
+                              "saturation_reached":  false,
+                              "saturation_gate":  "not evaluated",
+                              "notes":  "Realised CR-024 by restating AC-19 (humaneness as condition, ritual as its expression) and re-critiqued it (CR-029, reasoned null). Critique coverage is now complete for all 24 concepts; no consequence remains unrealised; no critique is stale. Phase C closes for this tree; the next stage is 03b placement."
                           }
                       ],
     "projections":  [
@@ -1900,7 +1916,6 @@
                          "archetype":  "Ritual Cultivator",
                          "author_figure":  "Confucius",
                          "source_text":  "Analects 2.7, 3.3, 4.3, 12.1",
-                         "harm_mechanism":  "Without ritual form and humaneness, relationships become coercive or hollow; grief, authority, and punishment lose their humane measure and injure dignity.",
                          "domain_of_impact":  "relational, ethical, political",
                          "debate_origin":  "Not raised by any deliberation turn; included from the raw inventory, which Phase B builds the tree from (no delta proposed it).",
                          "broader_ids":  [
@@ -1915,10 +1930,12 @@
                          "close_match_ids":  [
 
                                              ],
-                         "neighbor_notes":  "Distinct from the other leaves by mechanism (lexical overlap check, low on all pairs; see iteration note). Not yet placed in hierarchy: placement belongs to stage 03b.",
                          "saturation_notes":  "",
                          "status":  "enumerated_unmerged",
-                         "origin_inventory_id":  "INV-R09-02"
+                         "origin_inventory_id":  "INV-R09-02",
+                         "harm_mechanism":  "Without humaneness, ritual form is an empty performance, and without ritual form humaneness has no measure in conduct. The order runs from the concern to its expression: humaneness is the condition, ritual the form that carries it, so a relationship that keeps the form while losing the concern becomes coercive or hollow, and grief, authority, and punishment lose their humane measure and injure dignity.",
+                         "neighbor_notes":  "The order is taken from Analects 3.3, where ritual is asked about only after humaneness, and 12.1, where returning to the rites is how humaneness is practised: humaneness is the condition, ritual its expression. Distinct from AC-18 (name-role disorder), which concerns names and offices failing to correspond; here the failure is in the concern and the form of conduct, and a name can be correct while the conduct remains hollow. Restated in pass 5 to state the order (critique CR-024).",
+                         "last_changed_pass":  5
                      },
                      {
                          "id":  "AC-20",
@@ -2307,6 +2324,429 @@
 
                                           ],
                           "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-012",
+                          "target_concept_id":  "AC-07",
+                          "critic_member_id":  "R-06",
+                          "pass_number":  4,
+                          "steelman":  "The concept names a real and specific failure: the physician acts on the disease and not on the patient\u0027s constitution, season or stage, and the intervention that should help instead adds damage. The aphorisms cited are about harm done by the untimely, and the mechanism is distinct from the disease itself.",
+                          "critique_type":  "misclassification",
+                          "response":  "The concept files the harm under the hastening of decline, which an Epicurean account does not accept as a harm: death is not an evil, and a shorter life is not by itself a loss. What the physician adds is pain, fear and disturbance, and those are the harms the concept should name. As written, a treatment that shortens a painful dying would count as harm while a painful survival would not, and no split or restatement repairs that: the measure itself is wrong.",
+                          "faulted_quote":  "worsens the patient\u0027s condition and may hasten decline",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "harm measured by hastened decline",
+                          "should_be":  "harm measured by the pain, fear and disturbance the intervention adds",
+                          "collapsed_scopes":  null,
+                          "consequence":  "dissent",
+                          "stop_condition":  "",
+                          "reason":  "",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-013",
+                          "target_concept_id":  "AC-08",
+                          "critic_member_id":  "R-11",
+                          "pass_number":  4,
+                          "steelman":  "The concept captures the Socratic diagnosis exactly: the confident agent is not wicked but uninformed, and the harm is done while the agent believes it pursues the good. That is a mechanism and not a label, and it is anchored in the Apology and the Meno.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "A Mahamudra reading would say the concept stops at the content of belief. The agent\u0027s confidence is not produced by a missing proposition but by the failure to recognise the awareness in which propositions arise, and examining beliefs leaves the examiner intact. The harm the concept names is not denied by that; the disagreement is about how deep the diagnosis goes.",
+                          "faulted_quote":  "causing injustice to self and others while believing they pursue the good",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The harm the concept names is not denied; the deeper root is a different claim about the mind, carried by AC-20, not a distinction this concept lacks.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-014",
+                          "target_concept_id":  "AC-09",
+                          "critic_member_id":  "R-07",
+                          "pass_number":  4,
+                          "steelman":  "The concept states the Socratic paradox with precision: the agent who does injustice is harmed more than the agent who suffers it, because the injury is to the part by which one lives well. That is the argument of the Gorgias, and it is not a preference between two evils.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "A Laozian reading would refuse the comparison. Ranking doing against suffering already assumes that lives are measured against one another, and the Daodejing\u0027s position is that the contrivance of such a measure is itself the disturbance. The concept\u0027s ranking is therefore contested at its root rather than incomplete in its parts.",
+                          "faulted_quote":  "damages the agent\u0027s own soul more than suffering injustice",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "textual_provenance_fail",
+                          "reason":  "The refusal of ranking is not stated in the Gorgias or the Crito, where the comparison is the argument; the critique cannot be anchored as an omission in the concept\u0027s named text.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-015",
+                          "target_concept_id":  "AC-10",
+                          "critic_member_id":  "R-06",
+                          "pass_number":  4,
+                          "steelman":  "The concept is Marcus\u0027s own: the wrong against the common good is first a wrong against the reason the agent shares, and the image of the limb cut from the body is exact. Its source is named and the mechanism is distinct from mere social disapproval.",
+                          "critique_type":  "misclassification",
+                          "response":  "An Epicurean account denies that injustice injures the agent\u0027s ruling faculty. The harm of injustice is the fear of discovery and the disturbance that fear produces; an unjust act that is never found and never troubles the agent harms the agent not at all, though it may harm others. The concept files the harm under a metaphysical injury, and so records a harm where the agent\u0027s own experience shows none.",
+                          "faulted_quote":  "injures the agent\u0027s own ruling faculty and tears the social organism",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "injury to the agent\u0027s ruling faculty",
+                          "should_be":  "disturbance arising from the fear of discovery",
+                          "collapsed_scopes":  null,
+                          "consequence":  "dissent",
+                          "stop_condition":  "",
+                          "reason":  "",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-016",
+                          "target_concept_id":  "AC-11",
+                          "critic_member_id":  "R-04",
+                          "pass_number":  4,
+                          "steelman":  "The concept names the mechanism precisely: nothing in the event compels the disturbance; the mind\u0027s added judgment does. The three sources cited all turn on that addition, and the harm is located in present duty, which is where a Stoic would put it.",
+                          "critique_type":  "omission",
+                          "response":  "The concept says that a judgment is added but not what makes one agent add it and another not. Socrates would ask what the agent takes the event to be, and the answer is a belief about what is good, held without examination. Without that condition the concept describes the disturbance and cannot say where it comes from, and the remedy it implies, to stop adding, is not available to an agent who does not know the belief is false.",
+                          "faulted_quote":  "creating avoidable inner disturbance",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The missing condition is a Socratic claim about unexamined belief, and that concept is already in the tree as AC-08; the concept under critique is the disturbance itself, whose mechanism it states correctly.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-017",
+                          "target_concept_id":  "AC-12",
+                          "critic_member_id":  "R-02",
+                          "pass_number":  4,
+                          "steelman":  "The concept names material disruption as the common cause of disease, injury, hunger and pain, and it does not spiritualise them. The clause \u0027when not removed or understood\u0027 is Lucretius\u0027s own qualification, and it keeps the concept from claiming that pain is always evil.",
+                          "critique_type":  "scope_collapse",
+                          "response":  "The concept lists bodily pain and hunger under one heading, and a Stoic reader would separate them: pain is a sensation to be judged, hunger a deprivation that removes the conditions of action. The concept appears to collapse two different relations between the agent and the body into one. What survives the objection is the single causal claim, that both arise from material disruption; what the concept does not settle is what the agent is to do about either.",
+                          "faulted_quote":  "disease, injury, hunger, and physical pain, which are primary evils",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  [
+                                                   "bodily pain as a sensation to be judged",
+                                                   "hunger as a deprivation that removes the conditions of action"
+                                               ],
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The concept claims one cause, not one remedy, and pain and hunger share that cause; the distinction the critique asks for belongs to the response, not to the mechanism.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-018",
+                          "target_concept_id":  "AC-13",
+                          "critic_member_id":  "R-01",
+                          "pass_number":  4,
+                          "steelman":  "The concept gives the Epicurean diagnosis of religion its due: the harm is not impiety but false belief, and the harm is real, turmoil, guilt, and cruelty done under the belief. The cited books of the De Rerum Natura support each part.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "The concept abstracts the beliefs into one cause. Fear of death and fear of the gods are not one belief: the first is about what death is, the second about what the gods attend to. A Peripatetic would add that the receptivity to either is a state of character, cowardice or impiety, not a proposition. The concept\u0027s claim that belief produces the harm survives, because it does not deny the character state; what it cannot say is why one agent is terrified and another is not.",
+                          "faulted_quote":  "False beliefs about gods and death produce chronic mental turmoil",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The character state explains receptivity, not the harm; the concept claims the causal path from belief to turmoil and cruelty, and that path is the same for both fears. Adding the disposition would be a different concept.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-019",
+                          "target_concept_id":  "AC-14",
+                          "critic_member_id":  "R-01",
+                          "pass_number":  4,
+                          "steelman":  "The concept states Laozi\u0027s political observation in its own terms: prohibitions multiply and people grow poorer, weapons multiply and the state grows disordered. The reversal is a claim about how forced systems behave, not a moral preference, and the cited chapters say exactly that.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "The concept treats intervention as such as self-reversing, and a Peripatetic account cannot accept that. Law and regulation are what make a polis possible: the harm lies in rule without practical wisdom, framed for the ruler\u0027s advantage and enforced without consent, not in rule as such. Because the concept has one category for all intervention, it records the necessary conditions of civic life as their own cause of disorder, and no split repairs that, since the missing element is a judgement about the end of the rule, which the concept refuses to make.",
+                          "faulted_quote":  "provoking resistance, scarcity, and disorder as the forced system reverses",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "dissent",
+                          "stop_condition":  "",
+                          "reason":  "",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-020",
+                          "target_concept_id":  "AC-15",
+                          "critic_member_id":  "R-04",
+                          "pass_number":  4,
+                          "steelman":  "The concept names Laozi\u0027s diagnosis of desire: possessions and status scatter attention, and the state as much as the person becomes brittle when it cannot stop. The chapters cited carry both the personal and the political form.",
+                          "critique_type":  "omission",
+                          "response":  "The concept names the pursuit but not the belief that makes it compelling: the agent pursues these things as goods, and Socrates would ask whether the agent knows what is good. If the belief were corrected the pursuit would stop, so the belief is a condition of the mechanism rather than a comment on it. The concept\u0027s remedy, sufficiency, is a discipline of desire; the Socratic remedy is knowledge, and the concept does not say which does the work.",
+                          "faulted_quote":  "scatters attention and depletes life",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "textual_provenance_fail",
+                          "reason":  "The Daodejing chapters cited do not state that the pursuit rests on a false belief about the good; the concept\u0027s remedy is a discipline of desire, and the epistemic condition is a Socratic claim that cannot be anchored in this text.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-021",
+                          "target_concept_id":  "AC-16",
+                          "critic_member_id":  "R-05",
+                          "pass_number":  4,
+                          "steelman":  "The concept states Zhuangzi\u0027s point sharply: a standpoint becomes harmful when it is fixed as the measure for all, and the harm is not error but mutilation, the narrowing of what others can be and do. The Qiwulun supports it.",
+                          "critique_type":  "misclassification",
+                          "response":  "Marcus would file this differently. There is a common reason shared by rational beings, and a standpoint is one-sided not because it is universal but because it departs from that reason. The concept has no way to tell a true universal from a contingent one, so it condemns the only standard by which one-sidedness could be judged. Its harm is real where the claimed universal is a local convention, and misdescribed wherever the universal is the common reason.",
+                          "faulted_quote":  "turning contingent names into rigid judgments that mutilate alternative ways of living",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "harm as the imposition of any universal standpoint",
+                          "should_be":  "harm as departure from the common reason",
+                          "collapsed_scopes":  null,
+                          "consequence":  "dissent",
+                          "stop_condition":  "",
+                          "reason":  "",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-022",
+                          "target_concept_id":  "AC-17",
+                          "critic_member_id":  "R-01",
+                          "pass_number":  4,
+                          "steelman":  "The concept names a real structure: a standard of usefulness is applied from outside the being, and the being is then consumed or destroyed according to it. The useless-tree parables are exactly about that, and the harm is not imaginary.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "The concept says the useful are consumed by service to others\u0027 purposes, which is true of the ox and the timber and false of the friend and the citizen. A Peripatetic would say being used well, by someone entitled to it and for an end one shares, is part of flourishing rather than a harm. The second clause therefore abstracts over a distinction the concept needs, imposed usefulness and shared service.",
+                          "faulted_quote":  "those deemed useful are consumed by service to others\u0027 purposes",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The first clause already restricts the concept to standards that expose a being to exploitation or destruction; service freely given for a shared end is not exposure, so the distinction is carried by the text rather than missing from it.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-023",
+                          "target_concept_id":  "AC-18",
+                          "critic_member_id":  "R-03",
+                          "pass_number":  4,
+                          "steelman":  "The concept states the rectification of names as a causal chain: names fail, speech becomes unreliable, duties are evaded, punishment misses, and people lose standing. That is a social mechanism with a named source, not merely a doctrine of correct words.",
+                          "critique_type":  "omission",
+                          "response":  "The concept leaves the body out. A physician would say that a person\u0027s standing in relation depends on health and regimen: illness makes speech unreliable and duty impossible before any name is disordered, and a humoral disturbance can produce exactly the evasion the concept attributes to misnaming. The chain is real, but it is one of two paths to the same harm.",
+                          "faulted_quote":  "duties are evaded, punishment misses its target",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The somatic path is a different concept, AC-06, not a condition missing from this one; the causal chain holds where names are disordered, and the two paths coexist without this concept being incomplete.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-024",
+                          "target_concept_id":  "AC-19",
+                          "critic_member_id":  "R-04",
+                          "pass_number":  4,
+                          "steelman":  "The concept names what happens when ritual and humaneness fail together: relationships become coercive or hollow, and grief, authority and punishment lose their humane measure. That is the Analects\u0027 own concern, and the harm is specific.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "The concept joins ritual form and humaneness as coordinate conditions, and the text does not. Analects 3.3 asks what a person without humaneness has to do with ritual, which puts humaneness first; 12.1 makes the practice of the rites the way humaneness is realised, which makes the form its expression. As written the concept cannot say which failure produces the hollow relationship, because it does not state the order. The two are stages of one mechanism, so the concept needs restating rather than dividing.",
+                          "faulted_quote":  "grief, authority, and punishment lose their humane measure and injure dignity",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "split",
+                          "stop_condition":  "",
+                          "reason":  "",
+                          "split_into":  [
+                                             "humaneness (ren) as the condition of humane measure",
+                                             "ritual form (li) as the expression that carries it"
+                                         ],
+                          "split_form":  "restatement",
+                          "seeded_choice":  null,
+                          "realised_by":  [
+                                              "AC-19"
+                                          ]
+                      },
+                      {
+                          "critique_id":  "CR-025",
+                          "target_concept_id":  "AC-20",
+                          "critic_member_id":  "R-11",
+                          "pass_number":  4,
+                          "steelman":  "The concept states the Nyingma account of samsara without softening it: appearances and self are grasped as solid, and from that grasping come fear, aggression and repetition. Each term is doing work, and the harm is not metaphorical.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "A Mahamudra reading would add that the grasping mind is not other than the awareness that recognises it, so the mechanism described is never the whole story: the same act of grasping, seen through, is liberation. The concept presents the mechanism as necessarily imprisoning. That is a claim about the remedy rather than a missing part of the harm, and the concept does not deny that recognition is possible; it describes what happens without it.",
+                          "faulted_quote":  "generating fear, aggression, and karmic repetition",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The claim that grasping is self-liberating concerns the remedy; the concept\u0027s scope is the mechanism of imprisonment, which it states correctly.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-026",
+                          "target_concept_id":  "AC-21",
+                          "critic_member_id":  "R-03",
+                          "pass_number":  4,
+                          "steelman":  "The concept names a real corruption: the apparatus of refuge is turned to the teacher\u0027s ego or to domination, and the student\u0027s trust is used against them. The harm is specific to the institutional form, which is why it is not ordinary deception.",
+                          "critique_type":  "scope_collapse",
+                          "response":  "The concept describes one relation from both ends, the teacher\u0027s inflation and the student\u0027s subjection. A physician would want them separated, because the harms differ and so do the remedies, and a single concept cannot say which one a case exhibits. But a relation is not two scopes: describing it from both ends is what makes it one mechanism, and separating them would lose the dependence of the student\u0027s harm on the teacher\u0027s position.",
+                          "faulted_quote":  "turning refuge into deception and deepening confusion",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  [
+                                                   "the teacher\u0027s ego-inflation",
+                                                   "the student\u0027s subjection"
+                                               ],
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The two ends are one relation, and the harm consists in the relation; splitting them would keep the terms and lose the mechanism.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-027",
+                          "target_concept_id":  "AC-22",
+                          "critic_member_id":  "R-09",
+                          "pass_number":  4,
+                          "steelman":  "The concept names a specific failure of transmission: text without accurate translation, source without verification, teaching without continuity, and the result is a realisation that is counterfeit and practitioners who are misled. The harm is not the absence of a lineage but the false confidence it produces.",
+                          "critique_type":  "over_abstraction",
+                          "response":  "A Ruist would ask what makes a transmission valid at all. The answer in the Analects is fidelity in speech and conduct and the practice of the rites, not an unbroken personal succession; on that account a lineage can be intact and the transmission still corrupt, and a lineage can be broken and the teaching still carried. The concept assumes continuity is what is missing, when what is missing may be fidelity.",
+                          "faulted_quote":  "produce counterfeit realization and misguide practitioners",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The concept\u0027s claim is conditional, and a Ruist can accept it while disputing which condition is essential; the dispute concerns the ground of validity, a question for a different concept, not content missing here.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-028",
+                          "target_concept_id":  "AC-23",
+                          "critic_member_id":  "R-05",
+                          "pass_number":  4,
+                          "steelman":  "The concept names the harm that follows a claim without correction: the claimant inflates, conduct becomes unstable, and others are harmed under the authority the claim confers. The Marpa-Milarepa material is exactly about the correction the apprenticeship supplies.",
+                          "critique_type":  "omission",
+                          "response":  "The concept centres the claimant and treats the harm to followers as a consequence. Marcus would say the followers\u0027 harm is the greater and is not a consequence but the thing itself: they order their lives by a claim that is false, and the false opinion harms them whether or not the claimant is inflated. The concept records the inflation and leaves the followers\u0027 false opinion unstated.",
+                          "faulted_quote":  "leading to ego inflation, unstable conduct",
+                          "duplicate_of":  "",
+                          "misclassified_as":  "",
+                          "should_be":  "",
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The followers\u0027 false opinion is the mechanism of AC-21 (false refuge), and this concept\u0027s scope is the claimant\u0027s inflation under spiritual authority; the two harms are distinct and both are carried.",
+                          "split_into":  null,
+                          "split_form":  "",
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
+                      },
+                      {
+                          "critique_id":  "CR-029",
+                          "target_concept_id":  "AC-19",
+                          "critic_member_id":  "R-04",
+                          "pass_number":  5,
+                          "steelman":  "The restated concept now says which condition fails first and why: humaneness is the condition, ritual its form, so the hollow relationship is explained rather than merely named. The cited passages support that order.",
+                          "critique_type":  "omission",
+                          "response":  "The restatement makes ritual merely instrumental, and the text does not: 12.1 makes the practice of the rites the way humaneness is realised, so the two are mutually constituting rather than one prior and one merely expressive. On that reading the order holds for the case the concept describes and fails for the practice it is drawn from.",
+                          "faulted_quote":  "humaneness is the condition, ritual the form that carries it",
+                          "duplicate_of":  null,
+                          "misclassified_as":  null,
+                          "should_be":  null,
+                          "collapsed_scopes":  null,
+                          "consequence":  "no_change",
+                          "stop_condition":  "ontological_distinction_fail",
+                          "reason":  "The order is stated to explain which failure produces the hollow form, and it does not deny that ritual is how humaneness is practised; mutual constitution and priority of condition are compatible. No change.",
+                          "split_into":  null,
+                          "split_form":  null,
+                          "realised_by":  [
+
+                                          ],
+                          "seeded_choice":  null
                       }
                   ],
     "dissents":  [
@@ -2349,8 +2789,88 @@
                          "failure_mode":  "The concept treats the prohairesis as the site of the harm and the relation to others as downstream, so a defection from common reason is recorded as a private disorder.",
                          "conditions_under_which_it_holds":  "Holds where the agent\u0027s reason is understood as shared with other citizens, as in the Meditations\u0027 account of reason as common. Does not hold on a strictly private conception of prohairesis, where the shared order has no standing.",
                          "summary":  "Antonine dissent from the private classification of corrupted assent (critique CR-010). Recorded, not resolved."
+                     },
+                     {
+                         "dissent_id":  "D-003",
+                         "turn_ids":  [
+
+                                      ],
+                         "concept_ids":  [
+                                             "AC-07"
+                                         ],
+                         "member_ids":  [
+                                            "R-06"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Hippocratic Medicine"
+                                                 ],
+                         "target_claim_or_recommendation":  "AC-07 treats an intervention that hastens a patient\u0027s decline as a harm in itself.",
+                         "non_negotiable_principle":  "Death is not an evil and a shorter life is not by itself a harm; only pain and disturbance are.",
+                         "failure_mode":  "The concept measures the harm by the shortening of life, so a timely death that relieves suffering counts as harm and a painful survival counts as none.",
+                         "conditions_under_which_it_holds":  "Holds where the patient\u0027s condition is incurable and the pain added by treatment exceeds the pain it removes. Does not hold where the intervention adds pain, which the concept also names.",
+                         "summary":  "Epicurean dissent from measuring iatrogenic harm by hastened decline (critique CR-012). Recorded, not resolved."
+                     },
+                     {
+                         "dissent_id":  "D-004",
+                         "turn_ids":  [
+
+                                      ],
+                         "concept_ids":  [
+                                             "AC-10"
+                                         ],
+                         "member_ids":  [
+                                            "R-06"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Antonine Stoicism"
+                                                 ],
+                         "target_claim_or_recommendation":  "AC-10 locates the harm of injustice to the common good in the agent\u0027s own ruling faculty and in the torn social organism.",
+                         "non_negotiable_principle":  "Injustice is not a harm to the agent\u0027s soul; its harm is the fear of detection and the disturbance that fear produces.",
+                         "failure_mode":  "The concept treats a metaphysical injury to the ruling faculty as the harm, so an unjust act that is never discovered and never troubles the agent still counts as a harm to the agent.",
+                         "conditions_under_which_it_holds":  "Holds where the agent\u0027s own experience is the measure of the agent\u0027s harm. Does not hold where the harm is to others, which the concept also names.",
+                         "summary":  "Epicurean dissent from the ruling-faculty account of injustice (critique CR-015). Recorded, not resolved."
+                     },
+                     {
+                         "dissent_id":  "D-005",
+                         "turn_ids":  [
+
+                                      ],
+                         "concept_ids":  [
+                                             "AC-14"
+                                         ],
+                         "member_ids":  [
+                                            "R-01"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Laozian Daoism"
+                                                 ],
+                         "target_claim_or_recommendation":  "AC-14 treats multiplied prohibitions, taxes and interventions as self-reversing, producing resistance and disorder by the nature of forced rule.",
+                         "non_negotiable_principle":  "Law and regulation are what make a polis possible; the harm lies in rule without practical wisdom, not in rule as such.",
+                         "failure_mode":  "The concept has one category for all intervention, so it records the necessary conditions of civic life as their own cause of disorder and cannot distinguish a measured law from an excessive one.",
+                         "conditions_under_which_it_holds":  "Holds where the measures are framed with practical wisdom and enforced by consent. Does not hold where measures are multiplied for the ruler\u0027s advantage, which the cited chapters describe.",
+                         "summary":  "Peripatetic dissent from the self-reversing account of rule (critique CR-019). Recorded, not resolved."
+                     },
+                     {
+                         "dissent_id":  "D-006",
+                         "turn_ids":  [
+
+                                      ],
+                         "concept_ids":  [
+                                             "AC-16"
+                                         ],
+                         "member_ids":  [
+                                            "R-05"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Zhuangzian Daoism"
+                                                 ],
+                         "target_claim_or_recommendation":  "AC-16 treats the imposition of a single standpoint as universal as a harm, because it mutilates alternative ways of living.",
+                         "non_negotiable_principle":  "There is a common reason shared by rational beings; a standpoint is one-sided not because it is universal but because it departs from that common reason.",
+                         "failure_mode":  "The concept cannot distinguish a true universal from a contingent one, so it condemns the only standard by which one-sidedness could be judged.",
+                         "conditions_under_which_it_holds":  "Holds where the standpoint claimed as universal is a local convention. Does not hold where the claimed universal is the common reason itself.",
+                         "summary":  "Antonine dissent from the harm of universal standpoint as such (critique CR-021). Recorded, not resolved."
                      }
                  ],
-    "active_stage":  "03a-critic",
-    "engagement_note":  "Stage 02b complete for the engagement test. Rounds 1 and 2 are written, plus one follow-up (T-R2-23, prompted by T-R2-14). All responses were written by the author\u0027s assistant under the 02b rules, not produced by an independent council. Structure and gates are verified; the content is generated text and is not evidence of how a real council would engage. Round 2 predates the reassignment rule; the live cap was not triggered (max load 3), so the cap was not exercised on this run. The stress run exercises it. Stage 03a critiques (CR-001 to CR-011), the realisation edits to AC-02, AC-03 and AC-04 and the new AC-24, and the two dissents were likewise written by the author\u0027s assistant under the 03/03a rules, not produced by independent council members. They show that the critique gates, the realisation contract and the loop work; they are not a record of how any named figure would actually criticise these concepts. A real run needs a model instance per member."
+    "engagement_note":  "Stage 02b complete for the engagement test. Rounds 1 and 2 are written, plus one follow-up (T-R2-23, prompted by T-R2-14). All responses were written by the author\u0027s assistant under the 02b rules, not produced by an independent council. Structure and gates are verified; the content is generated text and is not evidence of how a real council would engage. Round 2 predates the reassignment rule; the live cap was not triggered (max load 3), so the cap was not exercised on this run. The stress run exercises it. Stage 03a critiques (CR-001 to CR-011), the realisation edits to AC-02, AC-03 and AC-04 and the new AC-24, and the two dissents were likewise written by the author\u0027s assistant under the 03/03a rules, not produced by independent council members. They show that the critique gates, the realisation contract and the loop work; they are not a record of how any named figure would actually criticise these concepts. A real run needs a model instance per member.",
+    "active_stage":  "03b-hierarchy"
 }
