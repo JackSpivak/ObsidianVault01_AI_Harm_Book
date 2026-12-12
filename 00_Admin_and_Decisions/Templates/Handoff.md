@@ -22,6 +22,11 @@ latest_session: <link to latest session note>
 ## Pending (proposed, not decided)
 -
 
+## Experiment check (if a deliberation rule is on trial)
+- Rule under test / flag state (e.g. `opening_share_rule`):
+- Off vs on: distinct categories · evidence-traceable · parent conflicts · generic parents · new gaps · copying
+- Verdict and Decisions_Log link:
+
 ## Next step
 -
 
