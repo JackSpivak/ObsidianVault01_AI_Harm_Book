@@ -346,11 +346,19 @@
                         ],
     "completed_stages":  [
                              "01-council-instantiator",
-                             "02-domain-enumerator"
+                             "02-domain-enumerator",
+                             "02b-deliberator"
                          ],
-    "active_stage":  "02b-deliberator",
+    "active_stage":  "03-perspective-iterator",
     "stage02_inventory_file":  "copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.stage02.json",
     "issues":  [
                    "00_Admin_and_Decisions/Issue - Persona Drift and Trace Quality in Stage 02 (Opening Share Test).md"
-               ]
+               ],
+    "stage02b_outputs":  {
+                             "round2":  "copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.02b-round2.json",
+                             "deltas":  "copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.02b-deltas.json",
+                             "sequenced":  "copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.02b-sequenced.json",
+                             "parallel_batch_not_a_source":  "copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.02b-parallel-batch.json"
+                         },
+    "handoff_to_03":  "copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.handoff-03.md"
 }
