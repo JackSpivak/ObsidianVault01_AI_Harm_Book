@@ -104,6 +104,8 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Status.** Settled (author-confirmed). Implemented 2026-12-11: `modules/03a-critic.md`, `scripts/check-critiques.ps1` (G-C1 to G-C6), and eleven regression cases. Not yet implemented: the `critiques[]` field in `ledger-schema.json` and the exporter known-key, and no live run. The engagement test run cannot be completed through Phase C until a live critic pass exists.
 
+**Critic load cap (author-confirmed 2026-12-11).** No member critiques more than three concepts in a critique pass. This is the same principle as the engagement cap (Decision 4, amendment 1a): one member answering most of the tree is the imbalance the deliberation rules exist to remove. Overflow is reassigned by seeded order, the same mechanism as the engagement cap, to the next seeded member who has capacity and is not of the concept's tradition. The figure three is invented, to be tuned after a real run.
+
 **Limit found in testing.** G-C6 blocks only a pass made entirely of reasoned nulls that records saturation. It does not test whether saturation on a mixed pass is justified. That needs a separate measure, which Phase E's yield formula is meant to supply.
 
 ## 4. Participation and the initial round (Decision 4)
