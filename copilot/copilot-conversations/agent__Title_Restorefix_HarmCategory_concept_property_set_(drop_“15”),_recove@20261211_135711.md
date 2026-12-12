@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
 tags:
   - copilot-conversation
 topic: "Restoring HarmCategory concept properties"
-usage: '{"usedTokens":394266,"contextWindow":1000000,"updatedAt":1797031969693}'
+usage: '{"usedTokens":396859,"contextWindow":1000000,"updatedAt":1797032114545}'
 ---
 
 **user**: Title: Restore/fix HarmCategory concept property set (drop “15”), recover Draft Model fields, wire budgets/rules
@@ -1776,3 +1776,51 @@ I haven't recorded anything on this. Before I do, two things need your decision,
 Which of these do you want to decide first?
 <!-- copilot-message {"tools":["$skill = \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v4\" \"== P4 critique schema and null/no-change rules in stage 03:\" Select-String -Path \"$skill/modules/03-perspective-iterator.md\" -Pattern 'critique|no_change|stop-condition|omission|steelman' | ForEach-Object { \"L$($_.LineNumber): \" + $_.Line.Trim().Substring(0,[Math]::Min(160,$_.Line.Trim().Length)) } \"`n== where P4 / uptake is defined in the design note:\" Select-String -Path \"01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md\" -Pattern '^### P4|critique' | ForEach-Object { \"L$($_.LineNumber): \" + $_.Line.Trim().Substring(0,[Math]::Min(160,$_.Line.Trim().Length)) } \"`n== does 02b Phase 2 or 3 ask for any concept critique?\" Select-String -Path \"$skill/modules/02b-deliberator.md\" -Pattern 'critique|concept' | ForEach-Object { \"L$($_.LineNumber): \" + $_.Line.Trim().Substring(0,[Math]::Min(160,$_.Line.Trim().Length)) } (execute)"]} -->
 [Timestamp: 2026/12/11 16:32:39]
+
+**user**: what are your recommend for 2,1
+[Timestamp: 2026/12/11 16:34:42]
+
+**ai**: **On 2: does a null critique count as evidence of saturation?** My recommendation is **no**, not on its own, and here is why.
+
+A reasoned null says a specific critique failed to change a specific concept. That is real evidence about that concept under that critique. But saturation, as the module defines it, is about *new leaves*: marginal yield below 10% across a full pass. A pass of reasoned nulls could still come from a critic that only tests what it was already asked to test. If every critique is a null, the run has shown that the critiques didn't bite, which is different from showing the catalogue is complete.
+
+So I'd keep the two measures separate:
+
+- **Null critique:** the concept survived this specific challenge, with a named reason.
+- **Saturation:** no new distinct leaves appear across a full pass.
+
+A run can reach saturation with null critiques, and a run can have null critiques without saturation. Treating one as the other would let a weak critic produce a false "complete."
+
+**On 1: who produces the critiques?** My recommendation is a **separate critic stage after 03**, with the critic drawn from the seated council, not the synthesiser. Three reasons:
+
+- **It keeps the critic independent of the tree it critiques.** Stage 03 builds the tree, so if 03 also critiques it, the same process is judging its own output, which P4 is meant to prevent.
+- **It reuses the council.** The members already hold distinct traditions, so a critique from the member whose tradition is closest to, or furthest from, a concept gives the critiques real perspective instead of one model's view.
+- **It fits the stage pattern.** Each stage owns one job. Phase C is a separate job from building the tree, and currently it sits inside 03 with no owner for its input.
+
+The cost is one more stage. I'd accept that, because the alternatives either put the critic inside the synthesiser (which P4 rules out) or make 02b produce critiques it was not designed for, which blurs the deliberation's purpose.
+
+These two recommendations fit together: the critic stage produces the critiques, and a null from that stage counts toward per-concept scrutiny, while saturation is measured separately from new leaves.
+
+Do you want to adopt both, or change either?
+[Timestamp: 2026/12/11 16:34:42]
+
+**user**: both of yours
+[Timestamp: 2026/12/11 16:35:03]
+
+**ai**: I'll record both decisions in the design note and the log, and then mark what is not yet built.Both decisions are recorded in the design note (§3b) and the log.
+
+**Adopted**
+- **A separate critic stage after 03.** Critics come from the seated council, so the process that builds the tree does not judge its own output.
+- **A null critique is not saturation.** Nulls answer one concept under one challenge. Saturation is measured separately, by new leaves across a full pass.
+- **Nulls must be reasoned.** A null needs one of the three stop-conditions and a stated reason. A critique with no steelman, or a null with no stop-condition, is rejected.
+
+**Not built**
+- The critic stage has no module.
+- The ledger has no field for critiques.
+- No checker enforces the null rule.
+
+So Phase C still cannot run, and the engagement test run stays where it is, at a partly complete stage 03.
+
+The next piece is the critic stage's contract: its inputs, the critique record shape, and the null rule as a gate. I'd write it as a module the same way 03b was written, then build a checker and regression cases. Shall I start on that?
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Dialog and Enumeration Mechanics (decided).md","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/11 16:35:03]

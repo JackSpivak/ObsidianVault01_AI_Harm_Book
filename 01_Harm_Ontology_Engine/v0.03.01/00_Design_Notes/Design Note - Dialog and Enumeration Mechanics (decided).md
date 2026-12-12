@@ -85,6 +85,24 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Status.** Settled (author-confirmed). Implemented in the schema (`quote_record` required on every hint) and in `check-hint-accounting.ps1`, tested by cases 13 to 15. The stage 02 module now instructs the quote record at capture (step 5). Not verified: whether a live enumeration writes faithful records, since no run has yet been captured under the rule. The check confirms internal consistency; it cannot confirm the stored words are what the member said.
 
+## 3b. Critiques, nulls and saturation (author-confirmed 2026-12-11)
+
+**Decision 1: a separate critic stage after 03.** Concept critiques (P4) are produced by a dedicated stage that runs after `03-perspective-iterator`, with the critics drawn from the seated council, not from the synthesiser.
+
+- *Why separate.* Stage 03 builds the tree. If it also critiques the tree, the process that built the tree judges its own output, which P4 rules out. A separate stage keeps the critic independent of the tree it critiques.
+- *Why the council.* The seated members already hold distinct traditions, so a critique from the member whose tradition sits closest to, or furthest from, a concept gives Phase C real perspective rather than one model's view.
+- *Why a stage and not 02b.* 02b is designed to produce turns about claims. Making it also produce concept critiques would blur its purpose.
+- *Cost.* One more stage. Accepted.
+
+**Decision 2: a null critique is not evidence of saturation.** A reasoned null means one specific critique failed to change one specific concept, under a named reason. That is evidence about that concept under that challenge. Saturation is a separate measure: no new distinct leaves across a full pass (Phase E). A run can reach saturation with null critiques, and can have null critiques without saturation. A pass of reasoned nulls from a weak critic must not be read as a complete catalogue.
+
+**Null rule (consistent with P4 and the stop-conditions).**
+- A null critique is valid only if it names one stop-condition (`ontological_distinction_fail`, `textual_provenance_fail`, or `inter_council_saturation`) and states the reason in `neighbor_notes`.
+- A critique with no steelman is rejected. A null with no stop-condition is rejected. A rejected critique is a hole, as an undisposed delta is.
+- An unreasoned null is a failure, not a finding. Silence about Phase C is never read as "passed."
+
+**Status.** Settled (author-confirmed). Not implemented: the critic stage has no module, no ledger field for critiques, and no checker. The engagement test run cannot be completed through Phase C until the critic stage exists.
+
 ## 4. Participation and the initial round (Decision 4)
 
 **Decision.** Every seated member speaks once in the initial round. Silence cannot count toward the quorum.
