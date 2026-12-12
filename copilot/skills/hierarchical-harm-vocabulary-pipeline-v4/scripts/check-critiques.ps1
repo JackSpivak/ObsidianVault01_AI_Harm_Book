@@ -89,6 +89,8 @@ $g5 = New-Object System.Collections.Generic.List[string]
 $g6 = New-Object System.Collections.Generic.List[string]
 $g7 = New-Object System.Collections.Generic.List[string]
 $g8 = New-Object System.Collections.Generic.List[string]
+$g9 = New-Object System.Collections.Generic.List[string]
+$g10 = New-Object System.Collections.Generic.List[string]
 
 # G-C1: coverage. Every concept must be critiqued at least once.
 $critiquedIds = @{}
@@ -191,6 +193,62 @@ foreach ($cr in $critiques) {
             $g8.Add("G-C8: critique '$cid' pairs type '$ctype' with consequence '$cons'; permitted for that type: $($consequenceForType[$ctype] -join ', ')")
         }
     }
+
+    # G-C9: consequences realised by stage 03 Phase C.
+    $realisedRaw = Get-Field $cr "realised_by"
+    $realised = @()
+    if ($null -ne $realisedRaw) { $realised = @($realisedRaw | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) } | ForEach-Object { [string]$_ }) }
+    if ($cons -in @("new_leaf", "split", "absorb")) {
+        if ($realised.Count -eq 0) {
+            $g9.Add("G-C9: critique '$cid' has consequence '$cons' and no realised_by (recorded, never realised)")
+        } else {
+            foreach ($rid in $realised) {
+                if (-not $conceptById.ContainsKey($rid)) {
+                    $g9.Add("G-C9: critique '$cid' names realised_by '$rid', which is not in concepts")
+                }
+            }
+            switch ($cons) {
+                "new_leaf" {
+                    if ($realised.Count -ne 1) { $g9.Add("G-C9: new_leaf '$cid' names $($realised.Count) concepts; exactly one is required") }
+                    if ($realised -contains $target) { $g9.Add("G-C9: new_leaf '$cid' names its own target as the realised leaf") }
+                }
+                "absorb" {
+                    if ($realised.Count -ne 1) { $g9.Add("G-C9: absorb '$cid' names $($realised.Count) concepts; exactly one is required") }
+                    if ($realised -contains $target) { $g9.Add("G-C9: absorb '$cid' names its own target as the absorbing concept") }
+                }
+                "split" {
+                    $form = [string](Get-Field $cr "split_form")
+                    if ($form -notin @("two_concepts", "restatement")) {
+                        $g9.Add("G-C9: split '$cid' has split_form '$form', not two_concepts or restatement")
+                    } elseif ($form -eq "two_concepts") {
+                        if ($realised.Count -lt 2) { $g9.Add("G-C9: split '$cid' is two_concepts but realised_by names $($realised.Count) concept(s); the target and at least one new concept are required") }
+                        if (-not ($realised -contains $target)) { $g9.Add("G-C9: split '$cid' is two_concepts but its realised_by does not include the narrowed target '$target'") }
+                    } else {
+                        if ($realised.Count -ne 1 -or $realised[0] -ne $target) { $g9.Add("G-C9: split '$cid' is restatement, so realised_by must name the target '$target' alone") }
+                    }
+                }
+            }
+        }
+    } elseif ($cons -in @("no_change", "dissent")) {
+        if ($realised.Count -gt 0) {
+            $g9.Add("G-C9: critique '$cid' has consequence '$cons' but names realised_by; a null or dissent realises nothing")
+        }
+    }
+}
+
+# G-C9 also needs the split_form to be present where required; that is covered above per critique.
+
+# G-C10: no stale critique. A concept changed after its last critique must be critiqued again.
+foreach ($id in ($conceptById.Keys | Sort-Object)) {
+    $conc = $conceptById[$id]
+    $lastChanged = Get-Field $conc "last_changed_pass"
+    if ($null -eq $lastChanged -or [string]::IsNullOrWhiteSpace([string]$lastChanged)) { continue }
+    $passNums = @($critiques | Where-Object { [string](Get-Field $_ "target_concept_id") -eq $id } | ForEach-Object { $p = Get-Field $_ "pass_number"; if ($null -ne $p -and -not [string]::IsNullOrWhiteSpace([string]$p)) { [int]$p } })
+    if ($passNums.Count -eq 0) { continue }   # no critique at all is G-C1's finding, not a stale one
+    $latest = ($passNums | Measure-Object -Maximum).Maximum
+    if ([int]$lastChanged -gt $latest) {
+        $g10.Add("G-C10: concept '$id' changed in pass $lastChanged but its latest critique is pass $latest (stale critique)")
+    }
 }
 
 # G-C6: a pass made only of reasoned nulls must not be recorded as saturated.
@@ -204,6 +262,7 @@ if ($allNull -and $null -ne $lastPass -and ([string](Get-Field $lastPass "satura
 $gates = [ordered]@{
     "G-C1" = $g1; "G-C2" = $g2; "G-C3" = $g3; "G-C4" = $g4
     "G-C5" = $g5; "G-C6" = $g6; "G-C7" = $g7; "G-C8" = $g8
+    "G-C9" = $g9; "G-C10" = $g10
 }
 $failures = New-Object System.Collections.Generic.List[string]
 foreach ($k in $gates.Keys) { $failures.AddRange([string[]]$gates[$k]) }

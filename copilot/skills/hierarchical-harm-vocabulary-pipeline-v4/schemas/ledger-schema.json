@@ -301,6 +301,8 @@
           "debate_origin": { "type": "string" },
           "neighbor_notes": { "type": "string" },
           "saturation_notes": { "type": "string" },
+          "last_changed_pass": { "type": ["integer", "null"], "description": "The pass in which stage 03 last created or rewrote this concept. G-C10 fails if it exceeds the highest pass_number among the concept's critiques." },
+          "absorbed_into": { "type": ["string", "null"], "description": "Set when a critique's absorb consequence is realised: the id of the concept that absorbed this one. An absorbed concept is not placed or exported." },
           "broader_ids": {
             "type": "array",
             "items": { "type": "string" }
@@ -543,6 +545,9 @@
           "should_be": { "type": ["string", "null"], "description": "Required when critique_type is misclassification: the category the concept belongs under. Enforced by G-C8." },
           "collapsed_scopes": { "type": "array", "items": { "type": "string" }, "description": "Required when critique_type is scope_collapse: two or more scopes said to be collapsed into one. Enforced by G-C8." },
           "split_into": { "type": "array", "items": { "type": "string" }, "description": "When consequence is split: the proposed division, recorded for stage 03 to realise." },
+          "pass_number": { "type": "integer", "minimum": 1, "description": "Critique pass this record belongs to. Read by G-C10." },
+          "split_form": { "type": ["string", "null"], "enum": ["two_concepts", "restatement", null], "description": "Required when consequence is split. two_concepts: narrow the target and create siblings. restatement: rewrite the target to carry both parts. Read by G-C9." },
+          "realised_by": { "type": "array", "items": { "type": "string" }, "description": "Concept ids that realise the consequence, written by stage 03 Phase C. Required for new_leaf, split and absorb; empty otherwise. Read by G-C9." },
           "consequence": { "type": "string", "enum": ["new_leaf", "split", "absorb", "no_change", "dissent"] },
           "stop_condition": { "type": ["string", "null"], "enum": ["ontological_distinction_fail", "textual_provenance_fail", "inter_council_saturation", null] },
           "reason": { "type": ["string", "null"] },

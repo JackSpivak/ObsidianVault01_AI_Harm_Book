@@ -19,6 +19,7 @@ This stage owns tree construction. Stage 02 produces inventory; stage 02b produc
 - `ledger.turns[]` (read-only trajectory context)
 - `ledger.candidate_deltas[]`
 - `ledger.dissents[]`
+- `ledger.critiques[]` (consequences to realise; Phase C)
 - `ledger.concepts` (current tree; may be empty on first synthesis)
 
 ## Procedure
@@ -48,21 +49,19 @@ This stage owns tree construction. Stage 02 produces inventory; stage 02b produc
 4. Apply Saturation Gates before adding a child node: do not add synonyms, scale variants, ungrounded speculation, or cross-tradition duplicates.
 5. **No single-child compression:** do not collapse two distinct extracted mechanisms into one node for neatness. If a node remains single-child, justify by Textual Provenance Gate.
 
-### Phase C — Uptake-driven cross-examination sweeps
-1. Execute sweeps along Dimension 5 friction lines using the P4 uptake schema. For each critique:
-   - `target_node_id` / target concept
-   - `steelman` — strongest version of the node's mechanism and provenance (what the node gets right, grounded in its source text)
-   - `critique_type` — `omission` | `misclassification` | `over_abstraction` | `scope_collapse` | `duplicate`
-   - `response` — the specific omission/misclassification/over-abstraction
-   - `consequence` — `new_leaf` | `split` | `absorb` | `no_change` (with stop-condition) | `dissent`
-2. Re-check each tradition's primary texts for documented impacts missing from the current tree (scope-integrity sweep).
-3. Compare close neighbors to verify distinct causal mechanism / normative failure mode vs overlap/absorption case.
-4. Add genuinely distinct new leaves with new IDs and `status: "enumerated_unmerged"`. For each new leaf, also append/link its source extraction in `ledger.raw_inventory` (or record `inventory_id`/notes) so discovery remains split from formatting.
-5. When a candidate overlaps an existing leaf, keep the stronger canonical leaf and record comparison/absorption rationale in `neighbor_notes` rather than duplicating near-identical leaves.
-6. When expansion is refused, record the stop-condition in `neighbor_notes` / iteration notes:
-   - `ontological_distinction_fail` (synonym/scale/style only)
-   - `textual_provenance_fail` (no primary-text anchor)
-   - `inter_council_saturation` (already accounted for; no fresh tension)
+### Phase C — Critique and realisation (the 03 ↔ 03a loop)
+Critiques are produced by `modules/03a-critic.md`; **this stage owns their realisation.** The pair runs to a fixed point: critique, realise, re-critique what changed, repeat. The sweep mechanics (steelman, critique types, stop-conditions) live in 03a and are not repeated here.
+
+1. **Critic pass.** Run 03a over the concepts that are new or whose content changed since they were last critiqued (G-C10). Each critique carries `pass_number`.
+2. **Realisation.** For each critique whose `consequence` is `new_leaf`, `split` or `absorb` and whose `realised_by` is still empty:
+   - `new_leaf` — create one concept carrying the proposed mechanism: new id, `status: "enumerated_unmerged"`, `neighbor_notes` stating what distinguishes it from its closest neighbour. `realised_by` = `[new_id]`.
+   - `split` — the form is recorded on the critique as `split_form`:
+     - `two_concepts` — the target held two mechanisms. Narrow the target to `split_into[0]`, and create one concept per remaining entry. `realised_by` includes the target and every new id.
+     - `restatement` — the parts are stages of one mechanism, or one part is an existing concept. Rewrite the target's `harm_mechanism` (and `neighbor_notes`) to carry both parts explicitly. No new concept. `realised_by` = `[target_id]`.
+   - `absorb` — the target is merged into `duplicate_of`: `status: "absorbed"`, `absorbed_into`, `realised_by` = `[absorbing id]`. An absorbed concept is neither placed nor exported.
+3. Every concept this stage writes, creates or rewrites gets `last_changed_pass` = the current pass number.
+4. **Termination.** The loop stops when a critique pass produces no `new_leaf`, `split` or `absorb` (every consequence `no_change` or `dissent`), or when Phase E's yield rule fires. Record each iteration in `iteration_log`.
+5. No advance to 03b while any critique has an unrealised consequence (G-C9).
 
 ### Phase D — Dissent handling (D8)
 1. For each dissent produced by 02b, determine whether it implies a candidate split/revision.
@@ -84,4 +83,4 @@ This stage owns tree construction. Stage 02 produces inventory; stage 02b produc
 - No undisposed candidate delta.
 
 ## Ledger Output
-Update `ledger.concepts`, `ledger.raw_inventory`, `ledger.candidate_deltas[]` (dispositions), `ledger.dissents[]` (handling/reasons), and `ledger.iteration_log`. Record `03-perspective-iterator` in `ledger.completed_stages`; advance `ledger.active_stage` to `"04-metadata-populator"` once saturation or pass limits are met.
+Update `ledger.concepts` (including `last_changed_pass` and any `realised_by` consequences), `ledger.raw_inventory`, `ledger.candidate_deltas[]` (dispositions), `ledger.dissents[]` (handling/reasons), `ledger.critiques[]` (realisation), and `ledger.iteration_log`. Record `03-perspective-iterator` in `ledger.completed_stages`; advance `ledger.active_stage` to `"03a-critic"` on exit from Phase C, and to `"03b-hierarchy"` only once no critique has an unrealised consequence and saturation or pass limits are met.
