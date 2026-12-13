@@ -18,6 +18,12 @@
 - harm_mechanism: a judgment of "that's it / that's not it" made from a fixed standpoint and taken as universal, producing conflict and suffering. Correct naming does not remove the harm.
 - last_changed_pass 5. status enumerated_unmerged. broader/narrower empty.
 
+## Author decision: CP-18 settled
+The author has decided to settle CP-18 on the current evidence. Recorded as a **decision**, not as verification. The evidence level is stated on the concept:
+- CP-18 evidence level: **commentary-grounded** (Qiwulun ch. 2 as quoted, plus Guo Xiang and Hansen). **Not passage-verified** against the full chapter.
+- Any citation of CP-18 must state this evidence level.
+- A primary-text check of Qiwulun ch. 2 remains open and can reopen CP-18 if it contradicts the mechanism.
+
 ## Caveats carried as flags (not resolved)
 1. **CP-18 is commentary-grounded.** Qiwulun ch. 2 was read as a quotation plus secondary readings (Guo Xiang, Hansen, the Nanhua commentary). It is **not passage-verified** against the full chapter. Treat CP-18 as provisional until the primary text is checked.
 2. **The split rule is met on its wording but not in spirit for CP-18.** Both mechanisms have a source in the record, but one is primary (Analects 13.3) and one is secondary (Qiwulun). The rule permits the split; the weaker source should be stated wherever CP-18 is cited.
