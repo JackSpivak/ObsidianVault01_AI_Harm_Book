@@ -1,7 +1,7 @@
 ---
 fileClass: DesignIdea
 type: design-idea
-status: seed
+status: tested (failed comparison; not adopted)
 decision_ref:
 bookmark: draft
 canonical_id:
@@ -11,6 +11,7 @@ tags: [deliberation, experiment]
 aliases: [Opening Share Rule]
 opening_share_rule: off
 created: 2026-12-12
+decision_ref: "[[Decisions_Log|2026-12-12 Opening Share Rule test failed; not adopted]]"
 ---
 
 # Design Idea - Opening Share Rule for Generative Deliberation
@@ -70,7 +71,13 @@ Notes:
 - Is a third arm worth running (rule on, without the blind pass)?
 
 ## Development notes
-### 2026-12-12 - Seeded
+### 2026-12-12 — Tested, failed comparison
+- Run: `ancient-council__2026-12-12-opening-share-fresh` (Haiku 5.5, seed a3f1) against the baseline `ancient-council__2026-12-12-engagement-test-s1` (big-pickle).
+- Result: the rule-on tree is almost entirely editorial. No grouping is attested by a roster member. The hint channel never ran.
+- Confounds: model mismatch; inventory shape mismatch; untested hint channel; persona drift (R-10); untraced output (R-11).
+- Outcome logged in Decisions_Log. The rule is not adopted and no conclusion about generativity is drawn. A matched rerun and a hint-capturing stage 02 would be needed to re-ask the question.
+
+### 2026-12-12 — Seeded
 Idea from the author; floor of 3 and cap of 5 set at creation.
 
 ## Related
