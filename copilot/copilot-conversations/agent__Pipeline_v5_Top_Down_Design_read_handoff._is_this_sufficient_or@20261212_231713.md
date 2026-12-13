@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 handoff sufficiency"
-usage: '{"usedTokens":133772,"contextWindow":200000,"updatedAt":1797145620320}'
+usage: '{"usedTokens":35859,"contextWindow":200000,"updatedAt":1797145862845}'
 ---
 
 **user**: Pipeline v5 Top_Down Design
@@ -560,6 +560,21 @@ Say go and I'll write it.
 maybe we don't need a new session file for this chat
 [Timestamp: 2026/12/13 00:08:43]
 
-**ai**: 
-<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Handoff - Pipeline v5 Top-Down Proposal.md"]} -->
+**ai**: Written into [[Handoff - Pipeline v5 Top-Down Proposal]] — no new session note.
+
+**Added: `## Settlement so far (2026-12-13)`**, between "Where we are" and "Next step", with a reading key ("where earlier text says class, read HarmCategory", so the untouched "Where we are" paragraph still parses).
+
+| Block | Contents |
+|---|---|
+| Confirmed (6) | HarmCategories all the way up, citing [[Classes and Concepts - How Elements Are Represented]]; one `concept_proposals[]`; admission as recorded deliberation outcome (option 1), stage 02's no-`concepts` contract intact; 02b preserved in slot with the six element changes; five as proposal cap, not branch quota; terminology rule + renamed token |
+| Capacity finding | Round 1 anchors to a member's proposal batch, not one proposal; three-turn cap is structural under-coverage |
+| Agreed in principle (2) | Untraced proposals rejected with `textual_provenance_fail` + `trace_attests: grouping \| instance` (labelled recommendation, not verdict); proposal-grade fields at 02, full obligations at 04, boundary statement kept as scope note |
+| Open (3) | Disposition locus (03 Phase 0 vs own stage); whether Decision 1B's editorial broader HarmCategory survives, with the live contradiction over `editorial_broader_harm_category_exemptions`; rule 4's placement under "apply to all stages" |
+
+**Rewrote `## Next step`** to two steps: settle the three open items in order (the first two change the table), then build the stage-by-stage table — preserved/replaced/dropped per v4 stage and gate, with the traceability gate replacing the leaf-level source check named explicitly.
+
+Two small corrections to my own first draft, rather than leaving them: I had written that a member with fewer than five groupings "says so", which was my invention and contradicted Next step asking for that rule — item 5 now marks it unsettled; and "no stored leaf/class type" became "no stored node type", naming `class_proposals[]` only as the rejected v4-era key.
+
+Frontmatter `updated: 2026-12-13`. Nothing else in the vault touched.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Handoff - Pipeline v5 Top-Down Proposal.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Handoff - Pipeline v5 Top-Down Proposal.md"]} -->
 [Timestamp: 2026/12/13 00:08:43]

@@ -4,7 +4,7 @@ status: developing
 tags: [handoff, pipeline-v5, proposal, top-down]
 aliases: [Pipeline v5 Top-Down Handoff]
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 workstream: Harm Ontology / pipeline v5 (top-down, tradition-attested classes)
 latest_session: "[[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]]"
 parent_handoff: "[[Handoff - Harm Ontology]]"
@@ -16,7 +16,7 @@ parent_handoff: "[[Handoff - Harm Ontology]]"
 
 ## Status
 - v5 is a **revision of v4**, not a rebuild. The skill is copied to `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/` (28 files), v4 is unchanged, and the first edit (v4 references replaced with v5) is recorded in `CHANGELOG.md`.
-- The **top-down proposal** is recorded as a direction, not a decision: see [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]].
+- The **top-down proposal** is recorded as a direction, not a decision: see [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]]. What has since been decided is in Settlement so far, below.
 - The **design note** for v5 is [[Design Note - Pipeline v5 - Design Process and Test Results]], draft-in-design. Its §3 gap list and §5 open decisions still apply, and this proposal changes how several of them are answered.
 
 ## Where we are
@@ -24,14 +24,49 @@ parent_handoff: "[[Handoff - Harm Ontology]]"
 - The proposal reverses the order. Stage 02 produces **provisional high-level classes**, each sourced to the tradition's own classification literature. Leaves are then proposed against those classes in a round, and the council deliberates their inclusion under the `skos:broader` classes.
 - The author's goals: preserve the modular structure, the dialog mechanics, the balance of generation and friction, and source traceability, as far as possible. Modification is expected.
 
-## Next step (first task in the new conversation)
-**Propose a specific approach** for the top-down pipeline, meeting the four goals. For each v4 stage and gate, state whether it is **preserved**, **replaced** or **dropped**, and why. In particular:
+## Settlement so far (2026-12-13)
 
-1. **Stage 02 (class inventory).** Each member surfaces 5 high-level groupings documented in its tradition's literature for classifying subordinate harm. Define the output schema, including a required source trace for the grouping itself (not only for a leaf).
-2. **The class-proposal round.** Members propose 3 to 5 provisional HarmCategories against the inventoried classes, each tagged with the class or classes it would sit under. Define the tagging and how an untagged candidate is treated.
-3. **The deliberation round.** Define how members deliberate inclusion under `skos:broader` classes, which dialog mechanics apply (rival targets, move menu, anti-centroid rule, re-offer bound), and what friction looks like against a class.
-4. **Gates.** Which of G-C7 to G-C10, G-H2, G-H3, G-H5 and G-H6 are preserved, replaced or dropped. Name the traceability gate that replaces the leaf-level source check for classes.
-5. **Overlap.** Several members may name the same class (for example "harm to the person"). Define how overlap is recorded, and that it is resolved in deliberation, not by restricting stage 02.
+Everything below was settled in the 2026-12-12/13 design conversation and is not re-litigated by a new session. Where the earlier text of this note says "class", read **HarmCategory**.
+
+### Confirmed by the author
+
+1. **HarmCategories all the way up.** A broader HarmCategory is a `skos:Concept` in the same scheme as a narrower one — not an `owl:Class`, not a separate layer. The tradition's classification literature is the *source* of a grouping; the grouping becomes a concept like any other. Test and rationale: [[Classes and Concepts - How Elements Are Represented]]. No level numbers in the vocabulary; generality is read from edges.
+2. **One proposals array.** Stage 02 writes `concept_proposals[]`. The v4-era `class_proposals[]` key is not carried forward, and there is no stored node type: generality is read from `proposed_broader_ids`, and a node's role is derived at export from `broader_ids`/`narrower_ids`.
+3. **Admission is a recorded deliberation outcome, not a stage-02 side effect (option 1).** Stage 02 writes proposals only; 02b deliberates them; a later stage writes `concepts`. Stage 02's existing "no `concepts` writes" contract is preserved intact. A proposal that is never admitted still exists in the record as a rejected proposal.
+4. **02b is preserved in its slot with its target changed, not run twice.** Element changes already agreed:
+   - `grounded_in_proposal_ids[]` alongside `grounded_in` (a member may anchor a turn to a proposal, not only to a concept);
+   - `target_proposal_ids` alongside `target_concept_ids`;
+   - `new_leaf` → `new_concept`;
+   - `proposal_ids` on dissents, so a dissent can name the proposal it disputes;
+   - G-D4's banned opening re-reads as cross-tradition overlap on a HarmCategory;
+   - `trajectory_hash` field order updated to match.
+5. **Five per member is a proposal cap, not a branch quota.** The v4 branch-quota reading is dropped: a member is not required to end with five admitted children, and a stage does not fail for having fewer. Anti-Symmetry rule 2 (the re-offer/withdrawal bound) stays in force. *What a member records when its tradition documents fewer than five groupings is not settled here* — it is schema work, listed under Next step.
+6. **Terminology rule in force** (`SKILL.md` Core V5 Rules 4): in prose about HarmCategory or `skos:Concept` vocabulary, a HarmCategory is never called a class at any generality. The `ho:nodeType` token was renamed to match: `editorialUpperClass` → `editorialBroaderHarmCategory`, key `editorial_broader_harm_category_exemptions`. Recorded in the v5 `CHANGELOG.md`, Edit 2.
+
+### Capacity finding (decided by the above, but worth stating)
+
+02b's round 1 is one turn per member. With up to ~55 proposals from five members, one opening turn cannot cover the batch. The anchor is therefore **the member's proposal batch as a whole**, not one proposal, and the cap of three engagement turns per member per round is a structural under-coverage, not a tuning choice. Any stage table must say how batch-level anchoring is recorded.
+
+### Agreed in principle, verdict not stated explicitly
+
+- **Untraced proposals are rejected in place**, with `textual_provenance_fail` and a `trace_attests` value of `grouping` or `instance`, rather than silently promoted or dropped. The author has not said "yes" in so many words; treat as a recommendation until confirmed.
+- **Proposal-grade fields at stage 02, full obligations only on admission.** Stage 02 proposals carry what is needed to judge them (label, gloss, proposed broader ids, the cited passage); the full property set is populated at 04, after admission. A boundary statement (what the proposal excludes) is retained after admission as the concept's scope note.
+
+### Open — settle these before writing the stage table
+
+1. **Disposition locus.** Does 03 Phase 0 carry out admission (current recommendation), or is admission its own stage between 02b and 03?
+2. **Decision 1B.** Does [[Design Note - Dialog and Enumeration Mechanics (decided)]] §1's editorial broader HarmCategory survive at all now that any member may propose a broader HarmCategory with a grouping trace? If it does, does it keep its exemptions? Today `editorial_broader_harm_category_exemptions` still exists in the spec, which contradicts "every admitted concept carries `authorFigure` and `verbOfInjury`". Recorded as a contradiction, not resolved.
+3. **Rule 4's placement.** It sits under "Core V5 Rules (apply to all stages)" while declaring that it does not govern the model layer. Move it to its own section, or qualify the heading.
+
+## Next step (first task in the new conversation)
+
+1. **Settle the three open items above** — disposition locus, Decision 1B, rule 4 placement — in that order, since the first two change the stage table.
+2. **Build the stage-by-stage table.** For each v4 stage and gate, state **preserved**, **replaced** or **dropped**, and why. In particular:
+   - **Stage 02** — the grouping inventory. Output schema for `concept_proposals[]`, including a required trace on the grouping itself (`trace_attests: grouping`). Define what a member does when its tradition documents fewer than five groupings.
+   - **The proposal round** — how a proposal is tagged to a broader HarmCategory, and how an untagged candidate is treated.
+   - **Stage 02b** — the deliberation round against proposals, applying the settled element changes and stating what friction looks like against a broader HarmCategory rather than a leaf.
+   - **Gates** — which of G-C7 to G-C10, G-H2, G-H3, G-H5 and G-H6 are preserved, replaced or dropped. **Name the traceability gate that replaces the leaf-level source check for a broader HarmCategory.** This is the gate the whole proposal turns on: a grouping without a grouping statement may not carry a `skos:broader` edge as if attested.
+   - **Overlap** — several members naming the same broader HarmCategory is the expected case, resolved in deliberation (not by restricting stage 02), and recorded.
 
 ## Decisions the new conversation must respect
 - The proposal is **not decided**. The new conversation proposes; the author decides.
