@@ -39,7 +39,7 @@ Two conventions hold throughout. A HarmCategory is never called a class, at any 
 1. **The proposal's own trace fails.** There is no concept. The proposal is rejected in place.
 2. **The proposal's tag fails, while its own trace holds.** The concept is admitted; the **edge** is rejected with `textual_provenance_fail`. A leaf proposed with two tags, one attested and one not, is admitted under the attested one.
 
-Rejecting a concept for a weak tag would delete a sourced injury. Rejecting a weak edge only removes an unsupported containment. The record must say which object failed: `proposal_rejections[]` for (1), `edge_decisions[]` for (2).
+Rejecting a concept for a weak tag would delete a sourced injury. Rejecting a weak edge only removes an unsupported containment. The record must say which object failed: the proposal's own `status` and `rejection_reason` for (1), `admission[].edge_decisions[]` for (2).
 
 **Why this does not break settled rule 3.** Rule 3 says admission is a recorded deliberation outcome, not a stage-02 side effect. A validity rejection is not an admission decision. It tests whether the record is well formed — a resolvable quote, a permitted `trace_attests` value, a source inside the member's `tradition_boundary` — not whether the council accepts the claim. The line is:
 
@@ -59,6 +59,8 @@ A proposal, in full:
   "proposal_round": "grouping",
   "prefLabel": "harm to the body",
   "gloss": "One sentence, the member's own wording where possible.",
+  "harm_mechanism": "One line: the injury this leaf names. Required for a leaf.",
+  "domain_of_impact": "physical | relational | political | epistemic | institutional | ontological",
   "proposed_broader_ids": [],
   "untagged_reason": null,
   "trace_attests": "grouping",
@@ -77,6 +79,7 @@ A proposal, in full:
 ```
 
 - `proposal_round` is `grouping` or `leaf`. It records which pass produced the proposal, not a node type: generality is still read from `proposed_broader_ids` (settled 2).
+- `harm_mechanism` and `domain_of_impact` are required for a leaf and optional for a grouping. They are the claim the critic argues against; without them the judgement would move to 04, where the record is written and cannot be tested.
 - `trace_attests` says what the cited passage attests: a grouping, or an instance of harm. It is the field G-A2 reads and the field that conditions 04's obligations (§4).
 - `quote_record` reuses the v4 hint shape, so the verbatim comparison carries over unchanged; the script does not, because G-P2 replaces G-H2 (§6).
 - `boundary_statement` is required for a grouping and recommended for a leaf. After admission it becomes the concept's `skos:scopeNote`.
@@ -187,7 +190,8 @@ Reading: **Preserved** — the v4 rule survives, changed only where the row says
 | `02` — grouping inventory | New, Pass A | ≤5 grouping proposals per member; `trace_attests: grouping`; grouping statement; boundary; containment axis; `proposal_shortfall` when fewer. | The top-down product. Its trace is a passage that states a grouping, not one that names an injury. |
 | `02` Phase 2 — projections | Dropped | Replaced by each member's opening turn in 02b. | Projections were discovery context for a deliberation that now opens on the proposal batch. Keeping both duplicates the opening. |
 | `02` — hint capture | Replaced | `candidate_parent_hints` and `hint_rejections[]` removed. A member-named grouping becomes a grouping proposal; a leaf's tag becomes `proposed_broader_ids`. `check-hint-accounting.ps1` retired. | The hint channel's function is now the primary route. Promoted from a lead to a proposal, it cannot pass vacuously as G-H2 did on zero hints. |
-| `02` — proposal round | New, Pass B | 3–5 leaf proposals per member, each tagged to a resolving grouping proposal id or explicitly `untagged` with a reason; `trace_attests: instance`; cites `inventory_id`s. | The 2026-12-12 "round proposal". It runs after Pass A so members can see the inventory: the one deliberate loss of independence. |
+| `02` — proposal round | New, Pass B | 3–5 leaf proposals per member, each tagged to a resolving grouping proposal id or explicitly `untagged` with a reason; `trace_attests: instance`; `harm_mechanism`; cites `inventory_id`s. | The 2026-12-12 "round proposal". It runs after Pass A so members can see the inventory: the one deliberate loss of independence. |
+| `02` — Opening Share Rule (optional variant) | Replaced | Its two halves are now the stage's fixed structure: Pass A is the "one higher grouping", Pass B the three to five traced near-neighbours. There is nothing left to toggle. | The 2026-12-12 test failed the rule as an optional opening. As fixed structure the halves are separated and each is gated. This supersedes the design note's "kept as an optional, flagged variant". |
 | `02b-deliberator` | Preserved, target changed | Same seed and rounds; G-D1 to G-D5, G-D7 and G-D8 keep their form. Unit of deliberation is a grouping and the candidates under it. `candidate_deltas[]` becomes `admission_recommendations[]` (proposed rename). | Settled items 3 and 4, plus the capacity finding: roughly 50 proposals cannot each get a turn; ~10 groupings can. |
 | `03` Phase 0 — admission | New | Converts proposals into `concepts`; writes node verdicts and edge verdicts; writes `broader_ids` from attested tags. | The one `concepts` creator stays one creator (§1.3). |
 | `03` — synthesis sweep | Dropped | No initial synthesis; the concept set is the admitted set. | The proposal round and admission are the synthesis. A sweep would re-enumerate what was just admitted. |
@@ -304,7 +308,7 @@ The reading itself is recorded, not judged mechanically:
 
 Each step is one `CHANGELOG.md` edit in the v5 copy, in this order, because later steps read earlier fields.
 
-1. **Schema.** Add `concept_proposals[]`, `proposal_batches[]`, `trace_readings[]`, `admission[]`, `rejection_summary`; add `turns[].batch_id`, `target_proposal_ids[]`, `grounded_in_proposal_ids[]`, `batch_outcome`, `proposal_ids` on dissents; remove `candidate_parent_hints`, `hint_rejections[]`, `origin_hint_ids`; `new_leaf` → `new_concept`.
+1. **Schema.** Add `concept_proposals[]`, `proposal_batches[]`, `trace_readings[]`, `admission[]` (each record carrying `edge_decisions[]`), `rejection_summary`; add `turns[].batch_id`, `target_proposal_ids[]`, `grounded_in_proposal_ids[]`, `batch_outcome`, `proposal_ids` on dissents; remove `candidate_parent_hints`, `hint_rejections[]`, `origin_hint_ids`; `new_leaf` → `new_concept`.
 2. **Module 02.** Pass A and Pass B, the shortfall record, the `tradition_boundary` check.
 3. **Module 02b.** Grouping-level anchoring, the re-read gates, `admission_recommendations[]`.
 4. **Module 03.** Phase 0 admission, the one-way boundary to realisation, the distinctness check on a split.

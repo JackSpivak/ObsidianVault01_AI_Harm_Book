@@ -8,6 +8,7 @@ workstream: Harm Ontology / pipeline v5 (top-down, settlement and stage table)
 tags: [session, pipeline-v5, top-down, settlement, stage-table, admission]
 related:
   - "[[Design Note - Pipeline v5 - Top-Down Stage Table]]"
+  - "[[Design Note - Pipeline v5 - Module Function Brief]]"
   - "[[Handoff - Pipeline v5 Top-Down Proposal]]"
   - "[[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]]"
   - "[[Design Note - Pipeline v5 - Design Process and Test Results]]"
@@ -37,6 +38,7 @@ The handoff's two "agreed in principle" items were confirmed as verdicts, the di
 - **Decision 1B dropped** from the pipeline, with the fallback and its three affected rows stated. If kept, G-H4 survives and is dormant.
 - **The `verbOfInjury` contradiction resolved by condition on `trace_attests`**, not by an exemption on node type.
 - **Rule 4 moved** out of "Core V5 Rules (apply to all stages)" into its own section.
+- **The module function brief** ([[Design Note - Pipeline v5 - Module Function Brief]]): eight modules, purpose / rationale / mechanics, 02's four-step deliberative sequence, and the gates whose function v5 changes. No new decision; it restates the table in module order and is what the rewrites will be written from. Added with it: `harm_mechanism` and `domain_of_impact` on the proposal record, and an Opening Share row in the stage table (its two halves are Pass A and Pass B, fixed structure rather than a switch).
 
 ## Not settled
 
@@ -48,4 +50,4 @@ The handoff's two "agreed in principle" items were confirmed as verdicts, the di
 
 ## Next
 
-The author accepts, amends or rejects §5 and §6. If accepted, implementation starts at schema (design note §9, step 1), one changelog edit at a time. No skill file, schema or script was touched in this session.
+The author accepts or amends §5 and §6 of the stage table and the module brief, which take one verdict. If accepted, implementation starts at schema (design note §9, step 1), one changelog edit at a time. No skill file, schema or script was touched in this session.

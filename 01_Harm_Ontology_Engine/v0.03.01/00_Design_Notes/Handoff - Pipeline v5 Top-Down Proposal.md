@@ -18,6 +18,7 @@ parent_handoff: "[[Handoff - Harm Ontology]]"
 - v5 is a **revision of v4**, not a rebuild. The skill is copied to `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/` (28 files), v4 is unchanged, and the first edit (v4 references replaced with v5) is recorded in `CHANGELOG.md`.
 - The **top-down proposal** is recorded as a direction, not a decision: see [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]]. What has since been decided is in Settlement so far, below.
 - The **stage table** is drafted, not accepted: [[Design Note - Pipeline v5 - Top-Down Stage Table]]. It settles the untraced-proposal verdict, the proposal-grade-field verdict and the disposition locus, and proposes the stage and gate mapping. The author has not yet accepted or amended it.
+- The **module function brief** is drafted alongside it: [[Design Note - Pipeline v5 - Module Function Brief]]. Eight modules, purpose / rationale / mechanics each, 02's deliberative sequence, and the remaining proposed or residual gates. It adds no decision and restates the stage table in the order the modules run.
 - The **design note** for v5 is [[Design Note - Pipeline v5 - Design Process and Test Results]], draft-in-design. Its §3 gap list and §5 open decisions still apply, and this proposal changes how several of them are answered.
 
 ## Where we are
@@ -63,8 +64,9 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
 ## Next step
 
 1. **The author accepts, amends or rejects the stage table** — [[Design Note - Pipeline v5 - Top-Down Stage Table]] §5 and §6. It covers every v4 stage and gate, states what friction becomes against a broader HarmCategory, resolves overlap, and names **G-A2, the Grouping Statement Gate**: a non-editorial `skos:broader` edge requires `trace_attests: grouping`, a grouping statement, and a recorded reading by a member other than the proposer.
-2. **On acceptance, implement in the order in §9 of that note**: schema, module 02, 02b, 03, 03b, 04/05 and the spec, then scripts and fixtures. Each step is one `CHANGELOG.md` edit.
-3. **Do not implement before acceptance.** No skill file, schema or script was touched in the settling session.
+2. **The author accepts or amends the module function brief** — [[Design Note - Pipeline v5 - Module Function Brief]]. It is the same proposal in module order, and is what a module rewrite is written from. Both notes take the same verdict; a change to one is a change to the other.
+3. **On acceptance, implement in the order in §9 of the stage table note**: schema, module 02, 02b, 03, 03b, 04/05 and the spec, then scripts and fixtures. Each step is one `CHANGELOG.md` edit.
+4. **Do not implement before acceptance.** No skill file, schema or script was touched in the settling session.
 
 ## Decisions the new conversation must respect
 - The proposal is **not decided**. The new conversation proposes; the author decides.
@@ -83,12 +85,13 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
 
 ## Read first
 1. [[Design Note - Pipeline v5 - Top-Down Stage Table]] — the settlements, the stage and gate tables, G-A2, and the implementation order.
-2. [[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]] — the short record of what was settled and what awaits the author.
-3. [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]] — the proposal as stated, and the points left for the next session.
-4. [[Design Note - Pipeline v5 - Design Process and Test Results]] — the test results and the v5 gap list.
-5. `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md` — what has changed in the v5 copy so far.
-6. [[Design Note - Dialog and Enumeration Mechanics (decided)]] — the v4 dialog mechanics to preserve or adapt.
-7. [[Decisions_Log]] — the 2026-12-12 failed-comparison entry.
+2. [[Design Note - Pipeline v5 - Module Function Brief]] — the same design module by module: purpose, rationale, mechanics, 02's sequence, and the changed gates.
+3. [[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]] — the short record of what was settled and what awaits the author.
+4. [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]] — the proposal as stated, and the points left for the next session.
+5. [[Design Note - Pipeline v5 - Design Process and Test Results]] — the test results and the v5 gap list.
+6. `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md` — what has changed in the v5 copy so far.
+7. [[Design Note - Dialog and Enumeration Mechanics (decided)]] — the v4 dialog mechanics to preserve or adapt.
+8. [[Decisions_Log]] — the 2026-12-12 failed-comparison entry.
 
 ## Previous sessions
 - [[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]] — the three verdicts and the stage table, proposed.
