@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
 tags:
   - copilot-conversation
 topic: "Generative deliberation share rule"
-usage: '{"usedTokens":522681,"contextWindow":1000000,"updatedAt":1797126100669}'
+usage: '{"usedTokens":529961,"contextWindow":1000000,"updatedAt":1797135572498}'
 ---
 
 **user**: Generative Deliberation Mechanics
@@ -2328,5 +2328,94 @@ I'd recommend resolving the CP-05 paraphrase and the CP-07 Zhuangzi question bef
 **user**: yes
 [Timestamp: 2026/12/12 21:18:12]
 
-**ai**: 
+**ai**: I'll fetch Qiwulun first, since the CP-07 rigid-name claim is the one open question where a source could settle the concept either way.The Qiwulun results are in, and they do bear on CP-07, though not the way the concept states it.
+
+**What Qiwulun says:**
+- The problem is the *chengxin* (formed or completed heart-mind): fixed judgments of "that's it" and "that's not it" that create conflict and suffering. Commentators (Guo Xiang, Hansen) read it as a biased standpoint that treats its own judgment as the teacher.
+- The harm is not located in a name being applied rigidly. It's located in the *standpoint* from which a judgment is made and taken as universal, which the chapter calls the source of disputes.
+
+**What this means for CP-07:**
+- Qiwulun supports a mechanism close to the R-08 inventory's *chengxin* (fixed mind), the judgment that cuts living cases to fit a standpoint. That is not quite the "rigid name, correctly applied" mechanism CP-07 states. The name is a symptom; the standpoint is the source.
+- So the rigid-name mechanism can now be sourced, but to a different claim: fixed judgment from a single standpoint, rather than correct naming applied rigidly. That's a real restatement, and it has a source, which the CP-07 record did not have.
+- The Qiwulun source is a secondary-commentary reading for the most part (Guo, Hansen, the Nanhua commentary). I have the Watson-tradition text only as quoted, not the full chapter.
+
+I'll record this and mark exactly how far the source goes.Qiwulun is recorded, and it changes CP-07's status. The rigid-name mechanism now has a source, but it's a different mechanism from the one the concept states. The source supports *chengxin*: fixed judgment from a single standpoint, not a correctly applied name.
+
+The honest state of the source:
+- I have Qiwulun as quoted in secondary sources and commentary (Guo Xiang, Hansen, the Nanhua commentary), not the full chapter in a translation I've read.
+- So the claim is supported at the level of the commentary, not passage-verified. The record says so.
+
+I'd recommend CP-07 be restated again, from "rigid name, correctly applied" to "fixed judgment from a single standpoint (chengxin)," with the Analects 13.3 misnaming mechanism kept as a separate, sourced concept.
+
+Before any re-critique, the question is yours: should the chengxin mechanism be restated into CP-07, or kept as a new concept? The pass-4 record treats a restatement as the rule's fallback. But this is a different mechanism, and the rule says a split needs its own source, which Qiwulun now supplies. Do you want the restatement pass to decide that, or do you want to decide it?
+<!-- copilot-message {"tools":["websearch (other)","edit (edit): copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.sources-fetched.md"]} -->
 [Timestamp: 2026/12/12 21:18:12]
+
+**user**: yes
+[Timestamp: 2026/12/12 21:19:01]
+
+**ai**: I'll hand the CP-07 decision to a synthesis pass, as with the earlier realisation and restatement passes. The question for it is whether the Qiwulun chengxin mechanism goes into CP-07 as a restatement, or becomes a separate concept.DECISION: Option B (split)
+
+REASON: Misnaming harm (Analects 13.3) locates the harm in a mismatch between a name and the thing named: when names are not correct, language fails to track reality and affairs and punishments fail. Chengxin harm (Qiwulun ch. 2, as quoted and read through Guo Xiang and Hansen) locates the harm in a standpoint, the formed heart-mind, from which a "that's it / that's not it" judgment is made and then treated as universal. In the chengxin case the name is a symptom, not the cause; the same standpoint would generate harm even with every name correctly applied. Because the two proposals have different causal structures, merging them under one concept would make CP-07 carry two mechanisms under one label. Both mechanisms now have a source in the record, so a split is permitted. Restating CP-07 to chengxin (Option A) would drop the only passage-verified source (Analects 13.3), which is not allowed, and the chengxin mechanism is not the same proposal the concept carries.
+
+SAME-OR-DIFFERENT: The two are different proposals: one is a failure of correspondence between names and things, the other is an unexamined standpoint universalized through judgment, with the name being a downstream symptom.
+
+CONCEPTS WRITTEN:
+
+- id: CP-07
+  prefLabel: "Misnaming harm (rigid-name harm, unsourced)"
+  tradition: Confucian
+  author_figure: Confucius (Analects)
+  source_text: "Analects 13.3 (Legge, verified text)"
+  harm_mechanism: "Harm arises when names are not correct: 'If names be not correct, language is not in accordance with the truth of things... affairs cannot be carried on to success.' The mechanism is non-correspondence between name and thing, which propagates to failed affairs and misapplied punishment."
+  neighbor_notes: "Narrowed in pass 5. The Zhuangzian rigid-name reading is removed from this concept; it is not supported by the fetched text. Sits in a split with the chengxin concept (new id below), which carries the Qiwulun mechanism."
+  status: "enumerated_unmerged"
+  broader_ids: []
+  narrower_ids: []
+  last_changed_pass: 5
+  flags: "Source passage-verified (Analects 13.3, Legge). Zhuangzi attribution removed from source_text. Earlier textual_provenance_fail from R-05 pass 1 should be re-checked against the narrowed source. Mechanism not yet critiqued."
+
+- id: NEW (CP-07 split; assign next free id, e.g. CP-XX)
+  prefLabel: "Chengxin harm (formed heart-mind as universalized standpoint)"
+  tradition: Daoist
+  author_figure: Zhuangzi (Qiwulun ch. 2), with commentary by Guo Xiang and Hansen
+  source_text: "Zhuangzi Qiwulun ch. 2, as quoted (not passage-verified against the full chapter); secondary readings: Guo Xiang on the 'formed mind' ('A mind that is sufficient to control the activities of a single person is called the formed mind'); Hansen on chengxin as the standpoint one already occupies; Nanhua commentary."
+  harm_mechanism: "Harm arises when a judgment of 'that's it / that's not it' is made from a fixed standpoint (the formed heart-mind) and taken as universal, producing conflict and suffering. The name is a symptom; the harm is located in the standpoint from which the judgment is made."
+  neighbor_notes: "Distinct from CP-07 misnaming: here correct naming would not remove the harm. Relates to CP-07 only as a contrast between correspondence failure and standpoint universalization."
+  status: "enumerated_unmerged"
+  broader_ids: []
+  narrower_ids: []
+  last_changed_pass: 5
+  flags: "Commentary-grounded: the source is the chapter as quoted plus secondary readings, NOT passage-verified. Do not treat as passage-verified. Requires a primary-text fetch of Qiwulun ch. 2 before the mechanism can be considered verified. Mechanism not yet critiqued."
+
+ISSUES:
+- The Qiwulun source is not passage-verified; the chengxin concept is grounded in quotation and secondary commentary only and must be flagged as such until the full chapter is fetched.
+- The new concept has no verified primary text in the record, so the split is permitted by the "both have a source" rule but the second source is weaker than the first.
+- The new concept's id is not assigned here; it must be allocated from the next free id in the concept register.
+- The R-05 textual_provenance_fail from pass 1 was on the original mixed source_text; it has not been re-run against the narrowed CP-07 and should be re-critiqued.
+- No source was added; the record does not contain a fetched Qiwulun text.
+- The record does not show whether Hansen's and Guo Xiang's readings are independent sources or one interpretive line; they are treated here as one secondary tradition.The decision pass chose a split, and I'll check it before recording it, because one part of its reasoning is off.
+
+**Sound:** the two mechanisms are different proposals. Misnaming is a failure of correspondence between names and things. Chengxin is a standpoint taken as universal, where correct naming wouldn't remove the harm. A split is the right form, and the pass flags that the Qiwulun source is commentary-grounded, not passage-verified.
+
+**Off:** the pass says the split is "permitted by the 'both have a source' rule," but its own issues section admits the second source is weaker, and that the primary chapter hasn't been checked. The rule requires both sources to be in the record. Qiwulun is in the record, but only as commentary. So the split is permissible on the rule's wording, yet it rests on a secondary reading for one of its two concepts. That should be recorded, not read as a clean result.
+
+Also, the new concept's id is unassigned. I'll assign it CP-18, the next free id (CP-17 was withdrawn and is not reused).
+
+I'll record the decision with these caveats, and I won't mark CP-07's chengxin concept as verified.The CP-07 decision is recorded. It's a split: CP-07 keeps the sourced misnaming mechanism from Analects 13.3, and the chengxin mechanism becomes CP-18.
+
+Three caveats matter, and I've left them flagged rather than resolved:
+
+- **CP-18 is commentary-grounded.** I read Qiwulun through quotations and secondary commentary (Guo Xiang, Hansen), not the full chapter. Its mechanism is plausible, but it isn't passage-verified, and it should not be treated as verified until the primary text is checked.
+- **The split meets the rule on its wording**, since both mechanisms have a source in the record. But one source is primary and the other is secondary, so the split is weaker than a clean two-source split.
+- **The earlier provenance failure for CP-07 hasn't been re-run.** It has to be, against the narrowed concept.
+
+**Where the loop stands.** Four concepts changed in passes 4 and 5 and still need critique: CP-02, CP-05, CP-14 (from the restatement) and CP-07 with its new CP-18. Termination isn't reached, and the record doesn't close the loop yet.
+
+**Before the next critique pass, two things are open for you:**
+1. Do you want CP-18 promoted now on commentary, or held until the Qiwulun primary text is checked?
+2. Two earlier items are still unconfirmed: the "moral faculty" paraphrase in CP-05, and the NE II.3 reference for CP-02.
+
+I'd suggest deciding the CP-18 question first, since it determines whether the pass-6 critics test a provisional or a settled concept.
+<!-- copilot-message {"tools":["subagent (think)","write (edit): copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.03c-pass5-cp07.md"]} -->
+[Timestamp: 2026/12/12 21:19:01]

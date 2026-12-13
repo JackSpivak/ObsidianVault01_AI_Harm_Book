@@ -35,6 +35,13 @@ Fetched to ground the terms the 03a critics flagged as imported ("role", "functi
 - **Consequence:** supports the R-07 inventory's higher category, loss of the Way (失道), and the forced-action concepts. The forced-action reading is textually anchored here.
 - **Consequence for CP-07:** this is a Laozi chapter, not Zhuangzi. It does not support CP-07, whose Analects citation is also misaligned (see 13.3). CP-07's source is still open.
 
+## Zhuangzi Qiwulun (ch. 2; Watson as quoted; Nanhua commentary and Guo Xiang, Hansen, as cited secondary readings)
+- The problem is the *chengxin* (formed / completed heart-mind): fixed judgments of "that's it" and "that's not it" that create conflict and suffering. The text: "If a man follows the mind given him and makes it his teacher, then who can be without a teacher?"
+- Commentators (Guo Xiang: "A mind that is sufficient to control the activities of a single person is called the formed mind"; Hansen: chengxin as the standpoint one already occupies) read it as a biased standpoint taken as universal.
+- The harm is located in the standpoint from which a judgment is made and taken as universal, which the chapter calls the source of disputes. The name is a symptom; the standpoint is the source.
+- **Consequence for CP-07:** the rigid-name mechanism can now be sourced, but to a different claim. The sourced mechanism is fixed judgment from a single standpoint (chengxin), not "a rigid name, correctly applied." This is a real restatement, not a repair of the old wording.
+- **Limit:** I have the chapter as quoted, plus secondary commentary, not the full Watson text. Passage-level checking is not done.
+
 ## Summary of fetch set
 All four passages planned are fetched: NE II.6; Enchiridion 30–33 (with 14, 17); Discourses 2.10; Analects 13.3; Daodejing 38.
 - CP-02: "role" is not in NE II.6; the grounded term is *ergon* and "the mean relative to us." The critics were right.
