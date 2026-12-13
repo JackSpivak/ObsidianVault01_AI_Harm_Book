@@ -806,7 +806,7 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
 
     # Completeness report against the spec. Stage 04 is the hard gate; the
     # exporter names gaps and never pads or rewrites a value.
-    $isUpperClass = ([string](Get-Prop $c 'node_type') -eq 'editorialUpperClass')
+    $isUpperClass = ([string](Get-Prop $c 'node_type') -eq 'editorialBroaderHarmCategory')
     foreach ($p in $specByArray) {
         if ([string](Get-Prop $p 'populated_by') -ne '04-metadata-populator') { continue }
         if ((Get-Prop $p 'in_metadata_block') -eq $false) { continue }

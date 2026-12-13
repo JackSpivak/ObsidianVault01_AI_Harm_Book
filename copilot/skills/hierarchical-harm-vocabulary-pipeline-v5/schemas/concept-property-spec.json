@@ -436,9 +436,9 @@
       "ledger_field": "node_type",
       "render": "plain",
       "in_metadata_block": false,
-      "permitted_values": ["editorialUpperClass"],
+      "permitted_values": ["editorialBroaderHarmCategory"],
       "budget_source": "ho-def.ttl declaration (P7)",
-      "rule": "Structural role when the node is not an ordinary text-anchored concept. editorialUpperClass marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set. Set by 03b-hierarchy when it creates the node (Decision 1B); no such node exists yet."
+      "rule": "Structural role when the node is not an ordinary text-anchored concept. editorialBroaderHarmCategory marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set. Set by 03b-hierarchy when it creates the node (Decision 1B); no such node exists yet."
     },
     {
       "property": "ho:topConceptJustification",

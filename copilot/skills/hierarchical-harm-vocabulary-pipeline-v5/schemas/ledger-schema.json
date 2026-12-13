@@ -296,7 +296,7 @@
           "tradition": { "type": "string" },
           "archetype": { "type": "string" },
           "author_figure": { "type": "string" },
-          "source_member_id": { "type": "string", "description": "Council member id (ledger.roster[].id) whose tradition names this grouping. Required on an attested parent: the citation G-H5 checks. Ledger-only, not exported as a triple. Absent on a leaf and on an editorialUpperClass node." },
+          "source_member_id": { "type": "string", "description": "Council member id (ledger.roster[].id) whose tradition names this grouping. Required on an attested parent: the citation G-H5 checks. Ledger-only, not exported as a triple. Absent on a leaf and on an editorialBroaderHarmCategory node." },
           "source_text": { "type": "string" },
           "harm_mechanism": { "type": "string" },
           "domain_of_impact": { "type": "string" },
@@ -328,8 +328,8 @@
           },
           "node_type": {
             "type": "string",
-            "enum": ["editorialUpperClass"],
-            "description": "Structural role when the node is not an ordinary text-anchored concept. editorialUpperClass marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set (P7). Assigned by stage 03."
+            "enum": ["editorialBroaderHarmCategory"],
+            "description": "Structural role when the node is not an ordinary text-anchored concept. editorialBroaderHarmCategory marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set (P7). Assigned by stage 03."
           },
           "top_concept_justification": {
             "type": "string",

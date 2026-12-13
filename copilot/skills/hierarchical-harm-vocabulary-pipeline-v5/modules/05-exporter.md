@@ -25,12 +25,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 `
 ## Inputs
 - `ledger` — the validated JSON state (`schemas/ledger-schema.json`). Must contain `scheme.scheme_iri`; without it the script stops (precondition gate).
 - `schemas/concept-property-spec.json` — the property set: permitted keys, ledger field mapping, render form (text / plain / date / IRI), cardinalities and word budgets. The spec is read at run time; it is the only place a budget is stated numerically. `metadata_15` and its old spec are accepted as legacy on read.
-- `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` — the declared `ho:` classes and properties. <!-- terminology-ok: model layer --> The script parses `^ho:(\w+)\s+a\s+` to learn both the allowlist and the predicate order, so a schema edit automatically reorders the export; no script edit is needed to add a property.
+- `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` — the declared `ho:` classes and properties. The script parses `^ho:(\w+)\s+a\s+` to learn both the allowlist and the predicate order, so a schema edit automatically reorders the export; no script edit is needed to add a property.
 
 ## Territory
 | Namespace | Contents in the export |
 |---|---|
-| `ho:` | predicates only — every predicate this module writes that is not W3C-owned must be declared in `ho-def.ttl`. Plus `rdf:type` values that are `ho:` classes. <!-- terminology-ok: model layer --> |
+| `ho:` | predicates only — every predicate this module writes that is not W3C-owned must be declared in `ho-def.ttl`. Plus `rdf:type` values that are `ho:` classes. |
 | `hovoc:` | individuals only — the catalog (`skos:ConceptScheme`) and its categories, members, dissents, raw items, passes. **Never a predicate.** |
 | `skos:`, `dcterms:`, `prov:`, `xsd:`, `owl:`, `rdfs:` | W3C-owned. Used, never redefined. |
 
@@ -140,7 +140,7 @@ The literal form is taken from the spec entry's `render`, not inferred from the 
 A concept whose `status` is not `metadata_complete` is still exported, but logged as warning `concept_not_complete`. The exporter does not adjudicate completeness; it makes the state visible.
 
 ### Budget and completeness reporting
-For every emitted property the script compares the value's word count with the spec's `min_words`/`max_words` (or `*_per_item` for arrays) and warns `word_budget_underflow` or `word_budget_exceeded`. For every required spec property (cardinality starting `1`, `populated_by: 04-metadata-populator`) that is absent, it warns `missing_required_property`, except when `node_type` is `editorialUpperClass` and the property is in the spec's `editorial_upper_class_exemptions`.
+For every emitted property the script compares the value's word count with the spec's `min_words`/`max_words` (or `*_per_item` for arrays) and warns `word_budget_underflow` or `word_budget_exceeded`. For every required spec property (cardinality starting `1`, `populated_by: 04-metadata-populator`) that is absent, it warns `missing_required_property`, except when `node_type` is `editorialBroaderHarmCategory` and the property is in the spec's `editorial_upper_class_exemptions`.
 
 These are warnings, not gate failures: the exporter reports what the ledger holds and never rewrites, pads or shortens prose. Stage 04 is where the same rules are a hard gate. A legacy record that predates a budget is exported and named; it is not refused.
 

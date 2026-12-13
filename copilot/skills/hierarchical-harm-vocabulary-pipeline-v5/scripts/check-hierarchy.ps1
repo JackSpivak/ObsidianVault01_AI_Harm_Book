@@ -7,7 +7,7 @@
       G-H3  every concept is either placed (non-empty broader_ids) or top-level
             with a non-empty top_concept_justification.
       G-H5  every attested parent (a concept that has children and is not
-            flagged node_type = editorialUpperClass) cites a source_member_id
+            flagged node_type = editorialBroaderHarmCategory) cites a source_member_id
             that resolves to ledger.roster[].id and a non-empty source_text.
       G-H6  every broader_ids entry resolves to an existing concept id, and the
             broader relation has no cycle (a self-loop counts as a cycle).
@@ -114,7 +114,7 @@ foreach ($start in ($byId.Keys | Sort-Object)) {
 
 # G-H5: every attested parent cites a council member and a text.
 # A "parent" is a concept that some other concept names in broader_ids and that
-# exists in the ledger. An editorialUpperClass node is exempt; G-H4 governs it.
+# exists in the ledger. An editorialBroaderHarmCategory node is exempt; G-H4 governs it.
 $rosterIds = @{}
 foreach ($m in (Get-Array $ledger "roster")) {
     $mid = [string]$m.id
@@ -129,7 +129,7 @@ foreach ($id in $parents.Keys) {
 foreach ($id in ($hasChildren.Keys | Sort-Object)) {
     $c = $byId[$id]
     $nodeType = if ($c.PSObject.Properties.Name -contains "node_type") { [string]$c.node_type } else { "" }
-    if ($nodeType -eq "editorialUpperClass") { continue }
+    if ($nodeType -eq "editorialBroaderHarmCategory") { continue }
 
     $member = if ($c.PSObject.Properties.Name -contains "source_member_id") { [string]$c.source_member_id } else { "" }
     if ([string]::IsNullOrWhiteSpace($member)) {

@@ -96,7 +96,7 @@ The generator gives every concept a citation, so a case that turns a concept int
 The last column is the non-gate `REVIEW` flag: it prints when a pass contains no `no_change`. Two cases expect it while exiting 1 (10 and 81) because removing the only null is a side effect of the mutation that trips the gate; case 90 expects it while exiting 0, which is the flag's real purpose. Case 105 is the opposite check on the same mechanism: a critique whose target was rewritten later keeps a quote the rewrite removed, and G-C7 must not fail it, because G-C10 already demands a fresh critique.
 
 ## Known limits
-- 03b: G-H1 (order) and G-H4 (editorial guards) are not tested, because they are not implemented. G-H4 is also vacuous until a node is flagged `editorialUpperClass`.
+- 03b: G-H1 (order) and G-H4 (editorial guards) are not tested, because they are not implemented. G-H4 is also vacuous until a node is flagged `editorialBroaderHarmCategory`.
 - 03b: G-H5 checks that a parent's citation exists and resolves against `ledger.roster`. It cannot check that the cited passage names the grouping; that stays a manual reading.
 - 03a: G-C6 catches only an all-null saturated pass. A mixed pass can still record saturation without justification, and no case covers that because no gate does.
 - 03a: G-C7 proves the quoted wording exists in the target. It cannot prove the quote is the wording at fault. A critique can be located and still be the wrong critique; only review catches that.
