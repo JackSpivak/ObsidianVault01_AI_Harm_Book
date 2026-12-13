@@ -140,7 +140,7 @@ The literal form is taken from the spec entry's `render`, not inferred from the 
 A concept whose `status` is not `metadata_complete` is still exported, but logged as warning `concept_not_complete`. The exporter does not adjudicate completeness; it makes the state visible.
 
 ### Budget and completeness reporting
-For every emitted property the script compares the value's word count with the spec's `min_words`/`max_words` (or `*_per_item` for arrays) and warns `word_budget_underflow` or `word_budget_exceeded`. For every required spec property (cardinality starting `1`, `populated_by: 04-metadata-populator`) that is absent, it warns `missing_required_property`, except when `node_type` is `editorialBroaderHarmCategory` and the property is in the spec's `editorial_upper_class_exemptions`.
+For every emitted property the script compares the value's word count with the spec's `min_words`/`max_words` (or `*_per_item` for arrays) and warns `word_budget_underflow` or `word_budget_exceeded`. For every required spec property (cardinality starting `1`, `populated_by: 04-metadata-populator`) that is absent, it warns `missing_required_property`, except when `node_type` is `editorialBroaderHarmCategory` and the property is in the spec's `editorial_broader_harm_category_exemptions`.
 
 These are warnings, not gate failures: the exporter reports what the ledger holds and never rewrites, pads or shortens prose. Stage 04 is where the same rules are a hard gate. A legacy record that predates a budget is exported and named; it is not refused.
 

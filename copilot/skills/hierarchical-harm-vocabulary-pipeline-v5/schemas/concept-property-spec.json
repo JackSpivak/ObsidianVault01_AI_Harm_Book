@@ -23,7 +23,7 @@
     "skos:usageNote": "ho:usageNote",
     "skos:usageExample": "ho:usageExample"
   },
-  "editorial_upper_class_exemptions": [
+  "editorial_broader_harm_category_exemptions": [
     "ho:tradition",
     "ho:archetype",
     "ho:authorFigure",
@@ -438,7 +438,7 @@
       "in_metadata_block": false,
       "permitted_values": ["editorialBroaderHarmCategory"],
       "budget_source": "ho-def.ttl declaration (P7)",
-      "rule": "Structural role when the node is not an ordinary text-anchored concept. editorialBroaderHarmCategory marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set. Set by 03b-hierarchy when it creates the node (Decision 1B); no such node exists yet."
+      "rule": "Structural role when the node is not an ordinary text-anchored concept. editorialBroaderHarmCategory marks a broader HarmCategory that no tradition in the council names: exempt from the Textual Provenance Gate and from the text-anchored property set. Set by 03b-hierarchy when it creates the node (Decision 1B); no such node exists yet."
     },
     {
       "property": "ho:topConceptJustification",

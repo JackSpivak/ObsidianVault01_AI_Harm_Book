@@ -36,7 +36,7 @@ Populate the descriptive, provenance and citation properties of every `skos:Conc
 | `ho:traditionHistoryNote` | 1 | 150–250 | The tradition's own treatment of the harm across its texts and commentaries. |
 | `ho:tradition` | 1 | 1–6 | The roster member's tradition, copied from the persona header. |
 | `ho:archetype` | 1 | 1–6 | The functional archetype from the persona header, not the figure's name. |
-| `ho:authorFigure` | 0..1 | ≤ 8 | The figure whose text anchors the category. Required for every text-anchored concept; exempt for an editorial superordinate. |
+| `ho:authorFigure` | 0..1 | ≤ 8 | The figure whose text anchors the category. Required for every text-anchored concept; exempt for an editorial broader HarmCategory. |
 | `ho:verbOfInjury` | 0..1 | ≤ 12 | The verb the primary text uses, kept in the text's vocabulary. |
 | `ho:harmMechanism` | 1 | 12–60 | The causal pathway as the source states it. Siblings share an effect, not a mechanism. |
 | `ho:domainOfImpact` | 1 | 1–8 | Controlled phrase: bodily, psychic, relational, political, material, spiritual. |
@@ -52,7 +52,7 @@ Populate the descriptive, provenance and citation properties of every `skos:Conc
 ## Required vs. allowed-empty
 - **Required** (cardinality starts with `1`): `skos:prefLabel`, `skos:definition`, `skos:scopeNote`, `skos:note`, `skos:example`, `ho:ontologyHistoryNote`, `ho:traditionHistoryNote`, `ho:tradition`, `ho:archetype`, `ho:harmMechanism`, `ho:domainOfImpact`, `ho:debateOrigin`, `dcterms:source`, `dcterms:created`, `dcterms:contributor`.
 - **Allowed empty** (cardinality starts with `0`): `skos:altLabel`, `ho:usageNote`, `ho:usageExample`, `skos:editorialNote`, `ho:neighborNote`, `skos:historyNote`, `ho:verbOfInjury`, `dcterms:bibliographicCitation`, `prov:wasDerivedFrom`. "Allowed empty" means the record is valid without it, not that an available value may be discarded. A usage note or citation that exists in the source is written, not omitted to save budget.
-- **Conditional:** `ho:authorFigure` is required for a text-anchored concept and exempt when `node_type` is `editorialBroaderHarmCategory`. The exemptions listed in the spec (`editorial_upper_class_exemptions`) apply only to that node type.
+- **Conditional:** `ho:authorFigure` is required for a text-anchored concept and exempt when `node_type` is `editorialBroaderHarmCategory`. The exemptions listed in the spec (`editorial_broader_harm_category_exemptions`) apply only to that node type.
 
 ## Field semantics that are easy to collapse
 - **Rich narrative goes in `skos:note`.** It is the only property budgeted at 150–250 words of explanation. It may range across experience, stakes and consequence; it must not become a second definition.

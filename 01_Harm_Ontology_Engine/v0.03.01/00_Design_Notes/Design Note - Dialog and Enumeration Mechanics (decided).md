@@ -28,6 +28,8 @@ The settled rows live in [[Decisions_Log]] (2026-12-11). This note holds the rea
 
 **Decision.** A catalog may hold an upper class that no tradition in the council names, provided the traditions are consistent with it. Such a class is flagged `ho:nodeType` = `editorialUpperClass`.
 
+> **Token superseded (v5, 2026-12-12).** `editorialUpperClass` is the v3/v4 name. The v5 schema permits only `editorialBroaderHarmCategory` (exemption key `editorial_broader_harm_category_exemptions`), and no ledger carries the old value. Recorded in `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md`, Edit 2. This note is otherwise unchanged.
+
 **Why.** The 2026-12-10 run produced 21 concepts and zero `skos:broader` edges. Under attested-only admission, nothing above the concepts could ever be created, so the flat result was guaranteed by the rule, not discovered in the traditions. Admitting suggested classes is the only way to give the catalog a hierarchy without inventing content silently.
 
 **Guards (all required).**

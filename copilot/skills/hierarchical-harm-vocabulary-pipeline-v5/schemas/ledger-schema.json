@@ -329,7 +329,7 @@
           "node_type": {
             "type": "string",
             "enum": ["editorialBroaderHarmCategory"],
-            "description": "Structural role when the node is not an ordinary text-anchored concept. editorialBroaderHarmCategory marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set (P7). Assigned by stage 03."
+            "description": "Structural role when the node is not an ordinary text-anchored concept. editorialBroaderHarmCategory marks a broader HarmCategory that no tradition in the council names: exempt from the Textual Provenance Gate and from the text-anchored property set (P7). Assigned by stage 03."
           },
           "top_concept_justification": {
             "type": "string",

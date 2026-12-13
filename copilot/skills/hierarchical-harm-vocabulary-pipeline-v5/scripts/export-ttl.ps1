@@ -206,9 +206,9 @@ $legacyKeyAliases = @{}
 if (($spec.PSObject.Properties.Name -contains "legacy_key_aliases") -and $spec.legacy_key_aliases) {
     foreach ($a in $spec.legacy_key_aliases.PSObject.Properties) { $legacyKeyAliases[[string]$a.Name] = [string]$a.Value }
 }
-$upperClassExempt = @()
-if ($spec.PSObject.Properties.Name -contains "editorial_upper_class_exemptions") {
-    $upperClassExempt = @($spec.editorial_upper_class_exemptions)
+$broaderCategoryExempt = @()
+if ($spec.PSObject.Properties.Name -contains "editorial_broader_harm_category_exemptions") {
+    $broaderCategoryExempt = @($spec.editorial_broader_harm_category_exemptions)
 }
 
 # Declared ho: predicates, in declaration order (this is the export order rule).
@@ -806,13 +806,13 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
 
     # Completeness report against the spec. Stage 04 is the hard gate; the
     # exporter names gaps and never pads or rewrites a value.
-    $isUpperClass = ([string](Get-Prop $c 'node_type') -eq 'editorialBroaderHarmCategory')
+    $isEditorialBroader = ([string](Get-Prop $c 'node_type') -eq 'editorialBroaderHarmCategory')
     foreach ($p in $specByArray) {
         if ([string](Get-Prop $p 'populated_by') -ne '04-metadata-populator') { continue }
         if ((Get-Prop $p 'in_metadata_block') -eq $false) { continue }
         $card = [string](Get-Prop $p 'cardinality')
         if (-not $card.StartsWith('1')) { continue }
-        if ($isUpperClass -and ($upperClassExempt -contains [string]$p.property)) { continue }
+        if ($isEditorialBroader -and ($broaderCategoryExempt -contains [string]$p.property)) { continue }
         if ($meta.ContainsKey([string]$p.property) -and -not (Is-Blank $meta[[string]$p.property])) { continue }
         Add-Warning "missing_required_property" "concepts[$id] has no $($p.property) (cardinality $card); stage 04 must supply it" $id
     }

@@ -13,6 +13,8 @@ latest_session: "[[2026-12-11 Dialog Mechanics Decisions and Engagement Gate Ses
 
 # Handoff — Deliberation, Critique and Hierarchy Stages
 
+> **Token superseded (v5, 2026-12-12).** `editorialUpperClass` is the v3/v4 name; the v5 schema permits only `editorialBroaderHarmCategory`, and no ledger carries the old value. Where this note says `editorialUpperClass`, read the v5 token. See `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md`, Edit 2.
+
 *Rolling, forward-facing note. Overwrite it at each session close; history lives in the session notes and in git. Attach this note to start a new chat.*
 
 **The question this workstream has to answer:** can the pipeline build a hierarchy that is *evidenced* rather than invented, and can the ledger distinguish what a council asserted from what an editor wrote? The stages now exist and have run once. The open question is no longer whether placement is possible; it is whether the record can prove who did the placing.

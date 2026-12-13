@@ -151,7 +151,7 @@ ho:nodeType a owl:AnnotationProperty ;
     rdfs:label "node type"@en ;
     rdfs:isDefinedBy <https://w3id.org/ho/def> ;
     skos:definition "Structural role of a node when it is not an ordinary text-anchored concept."@en ;
-    skos:scopeNote "Permitted value at present: editorialUpperClass — a superordinate introduced by the editors to give cross-tradition depth. Such a node is exempt from the Textual Provenance Gate and may be single-child (P7 override), because it has no primary text to cite."@en .
+    skos:scopeNote "Permitted value at present: editorialBroaderHarmCategory - a broader HarmCategory introduced by the editors to give cross-tradition depth. Such a node is exempt from the Textual Provenance Gate and may be single-child (P7 override), because it has no primary text to cite. Renamed in v5 from editorialUpperClass, the v3/v4 name, which no ledger carries."@en .
 
 ho:topConceptJustification a owl:AnnotationProperty ;
     rdfs:label "top concept justification"@en ;

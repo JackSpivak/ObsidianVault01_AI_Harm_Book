@@ -35,7 +35,7 @@ This rule governs prose whose subject is HarmCategory or `skos:Concept` vocabula
 1. **In that subject a HarmCategory is never called a class**, at any generality. Write **HarmCategory**, or **broader** / **narrower** / **top** HarmCategory, matching `skos:broader`; do not use level numbers. A tradition's documented grouping is a **grouping**; the passage that states it is a **grouping statement**.
 2. **Outside that subject, class is an ordinary word** and is used plainly: the model layer's `owl:Class` elements, class hierarchies, class-versus-individual decisions, domain and range.
 3. **In mixed prose**, qualify once and then be consistent: "the model's OWL classes" and "the vocabulary's HarmCategories".
-4. **Tokens follow the same line.** A vocabulary-layer token must not contain class. A model-layer token may: `ho:nodeType` values name a node's structural role, so `editorialUpperClass` stands (see the v5 CHANGELOG, Edit 2).
+4. **Tokens follow the same line.** A vocabulary-layer token must not contain class. A model-layer token may: `ho:nodeType` values name a node's structural role. `editorialBroaderHarmCategory` replaced `editorialUpperClass` on 2026-12-12, because the old name carried the confusion into the schema (v5 CHANGELOG, Edit 2).
 5. **No lint.** A word check was written and deleted on 2026-12-12: it flagged model-layer prose, never the confusion that prompted the rule, which occurs in design conversation rather than in module text. The rule is held by the author and by the handoff constraint each new session reads.
 
 ## Stage Sequence & Gates
