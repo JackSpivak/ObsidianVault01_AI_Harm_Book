@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 handoff sufficiency"
-usage: '{"usedTokens":51297,"contextWindow":200000,"updatedAt":1797143323020}'
+usage: '{"usedTokens":66189,"contextWindow":200000,"updatedAt":1797143783883}'
 ---
 
 **user**: Pipeline v5 Top_Down Design
@@ -160,3 +160,88 @@ Everything structural: object kind, array shape, admission route, deliberation s
 
 Confirm these three and I'll record the whole settlement — your (1) confirmation, the anti-symmetry sentence, and these — in the handoff and the v5 changelog, then build the stage-by-stage table.
 [Timestamp: 2026/12/12 23:27:49]
+
+**user**: i confirm and agree in principle, directionally and operationally we implement in the following general way (recognizing and advising that elements other than "target" may need to be revised or adjusted):
+1. Stage 02b's fate
+Verdict: 02b is preserved, in the same sequence slot, with its target changed. It does not run twice.
+[Timestamp: 2026/12/12 23:31:48]
+
+**ai**: Confirmed on 1. And you're right that `target` is not the only element — it drags five others with it, plus one capacity problem that the leaf-round shape was hiding.
+
+## Elements of 02b that change with the target
+
+| Element | Change | Why |
+|---|---|---|
+| Input / Output | add `ledger.concept_proposals` (read-only); output list unchanged | 02b deliberates the proposals, still writes no `concepts` |
+| `turns[].grounded_in` | keep as inventory anchor; **add `grounded_in_proposal_ids[]`** | see capacity, below |
+| `candidate_deltas[].target_concept_ids` | **add `target_proposal_ids`**, exactly one of the two non-empty | a proposal is not a concept yet; both fields, one invariant, no type enum |
+| `delta_type` and `turns[].consequence` | **rename `new_leaf` → `new_concept`** | "leaf" is false for a class; one rename serves both rounds, no new values |
+| `candidate_deltas[].mechanism` | description widened: a harm mechanism for a leaf, a grouping boundary plus its axis for a class | shape unchanged, meaning made honest |
+| `dissents[].concept_ids` | **add `proposal_ids`** | a dissent about a grouping can exist before any concept does |
+| G-D4 | the banned opening is named as the cross-tradition overlap class; the entry must differ in axis or locus | the centroid moved up a level, so the rule gets harder, not vacuous |
+| `trajectory_hash` | canonical field order must include the new fields | otherwise replay diverges silently and G-D8 still passes |
+
+Each of those lands in **schema, exporter allowlist and module in one edit** — the rule the `turns[].grounded_in` drift already cost you once (decided note, §3).
+
+Unchanged: Phase 1 round mechanics, the cap of three, the two-round re-offer bound, latching, G-D1, D2, D3, D5, D7, D8, D9–D12, and "no `concepts` writes."
+
+## The capacity problem
+
+v4's opening turn is anchored to one inventory item, and round 1 is one turn per member. Eleven members cover eleven objects. The class round starts with up to fifty-five, so a one-proposal-per-opening-turn shape leaves four fifths of the inventory undeliberated — and the engagement cap then makes the deficit structural, not incidental.
+
+So an opening turn in the class round is anchored to **the member's class set**, not to one proposal. Hence `grounded_in_proposal_ids[]` rather than a widened singular: it holds the batch on an opening turn and a single id on a response. `grounded_in` keeps its inventory meaning, because the classes still rest on extracted harms.
+
+## The one thing I won't decide for you
+
+Where class deltas are **disposed**. `P14` consumption is 03's job today, and 02b's own doctrine is "one producer, one owner per stage of the field's life" — so 02b must not both argue and adjudicate.
+
+- **03 gains a Phase 0** that disposes class deltas and admits the class concepts before any leaf is proposed. Cost: 03 becomes two-phase, and must say in writing that no class is admitted mid-leaf-round.
+- **A new `02c-class-admission`** does it. Cost: a stage whose only job is one array transition, and two stages writing `concepts` at different levels.
+
+I recommend 03 Phase 0 — it keeps one disposer, and admission is already the thing P14 was built to force. But it is the least "modular" of the two, which is your call.
+
+Holding on recording: you confirmed 1, but the untraced-proposal verdict and the budget verdict from my previous message are still unconfirmed. Send those two and I'll write the whole settlement into the handoff and the changelog as one edit, then do the stage table.
+<!-- copilot-message {"tools":["read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02b-deliberator.md","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-deliberation.ps1"]} -->
+[Timestamp: 2026/12/12 23:31:48]
+
+**user**: Can we make a strong rule for this design process somehow that we stop the confusing and confounding process of speaking about classes here entirely unless we are trying to distinguish something from an owl:Class?
+What do I have to do or say to ensure this.  You seem to be getting directionally worse rather than better at this since my last clarification
+[Timestamp: 2026/12/12 23:35:48]
+
+**ai**: You're right, and the drift is mine: I built `class_proposals`, then argued for `concept_proposals`, and kept saying "class" in the same breath. The rename didn't fix the sentence, because the word was doing the thinking.
+
+## The rule, as text you can hold me to
+
+> **Terminology rule (v5).** A HarmCategory is a SKOS concept. In v5 prose and tokens, call it a **HarmCategory**. When generality matters, use **broader**, **narrower** and **top** HarmCategory, matching `skos:broader` — never a level number. A tradition's documented grouping is a **grouping**; the passage that states it is a **grouping statement**. The word **class** appears only where the referent is an `owl:Class` (the ontology layer: Discipline, PerspectiveType, ConceptualTerritory), and there it is written `owl:Class`. No node in the vocabulary is ever called a class, at any generality.
+
+## Say / don't say
+
+| Don't | Do |
+|---|---|
+| upper class, higher class | broader HarmCategory |
+| subclass, class hierarchy | narrower HarmCategory, the `skos:broader` hierarchy |
+| class inventory | grouping inventory |
+| class-proposal round | proposal round |
+| class trace | grouping trace |
+| class admission | admission of a HarmCategory |
+| `editorialUpperClass` | `editorialUpperCategory` |
+
+That last row matters: the existing token *asserts* the confusion, by implying membership in `owl:Class`. It is a naming defect in the schema, not just in my prose.
+
+## What actually ensures it
+
+A chat instruction doesn't survive the session — your own discipline says record, don't rely on chat. So three placements and one check:
+
+1. **`SKILL.md` Core V5 Rules** — the rule as a numbered rule, so every stage reads it.
+2. **The handoff's "Decisions the new conversation must respect"** — so the next session inherits it before it writes anything.
+3. **The changelog** — as a named edit, with the token rename `editorialUpperClass` → `editorialUpperCategory` and the prose sweep of modules 02, 02b, 03, 03b.
+4. **`scripts/check-terminology.ps1`** — greps module and `SKILL.md` prose for `\bclass(es)?\b`, allowlisting lines that contain `owl:Class` or the marker `<!-- terminology-ok -->`. Non-zero exit on any other hit. Same principle you already applied to traceability: a rule that matters is a gate, not a promise. Then a slip is caught by the script, not by your attention.
+
+## The open question, restated in the corrected vocabulary
+
+> Where are the proposal deltas disposed? Either 03 gains a Phase 0 that disposes them and admits the HarmCategories before any leaf is proposed, or a new stage does it. I recommend 03 Phase 0: one disposer, and admission is already what P14 exists to force.
+
+No "class" in it, and nothing was lost.
+
+**What to say:** nothing further in chat — say "do it" and I'll write all four placements, with the script, as one recorded edit. That is the only form of the rule that will still be in force next week.
+[Timestamp: 2026/12/12 23:35:48]
