@@ -1,0 +1,594 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HOVOC Pipeline Ledger Schema (V5)",
+  "type": "object",
+  "required": [
+    "run_id",
+    "domain",
+    "active_stage",
+    "completed_stages",
+    "roster",
+    "raw_inventory",
+    "concepts",
+    "dissents"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Unique identifier for this pipeline run or council integration pass."
+    },
+    "domain": {
+      "type": "string",
+      "description": "Target harm domain or disciplinary council scope."
+    },
+    "run_seed": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{4}$",
+      "description": "4 lowercase hex chars assigned once at stage 01. Stored in the ledger and reused as P11's <seed4> in run_id; filename and ledger must agree. Never re-derived from the clock."
+    },
+    "deliberation_mode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "single-round",
+        "deep"
+      ],
+      "description": "Deliberation depth for stage 02b. 'none' requires a recorded reason in saturation_notes; 'single-round' is a limited pass; 'deep' requires >=2 consecutive valid rounds and may iterate until no new delta."
+    },
+    "trajectory_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hex over the canonical turn log only (fixed field order, no insignificant whitespace, member ids not names). Excludes the tree and dissents so a changed tree does not read as a changed path."
+    },
+    "active_stage": {
+      "type": "string",
+      "enum": [
+        "01-council-instantiator",
+        "02-domain-enumerator",
+        "02b-deliberator",
+        "03-perspective-iterator",
+        "03a-critic",
+        "03b-hierarchy",
+        "04-metadata-populator",
+        "05-exporter",
+        "completed"
+      ]
+    },
+    "scheme": {
+      "type": "object",
+      "description": "Catalog identity. Required before export: module 05 refuses to guess an IRI.",
+      "properties": {
+        "scheme_iri": {
+          "type": "string",
+          "description": "Base IRI of the catalog, e.g. https://w3id.org/hovoc/ancient-council/. Individuals are minted as <scheme_iri><local_id>. No trailing slash is added."
+        },
+        "scheme_label": {
+          "type": "string",
+          "description": "Preferred label of the skos:ConceptScheme."
+        }
+      }
+    },
+    "completed_stages": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "persona_budget": {
+      "type": "object",
+      "description": "The persona specification this run was judged against (module 01). Recorded so the gate can be re-run; a run that does not state its budget cannot be re-tested.",
+      "properties": {
+        "core_perspective_words": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Inclusive [min, max] word range.",
+          "default": [75, 140]
+        },
+        "mental_models_bullets": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [3, 4]
+        },
+        "communication_style_words": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [90, 160]
+        },
+        "rules_of_engagement_bullets": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [3, 4]
+        },
+        "blind_spots_words": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [80, 150]
+        },
+        "bullet_min_words": {
+          "type": "integer",
+          "default": 15
+        },
+        "bullet_total_min_words": {
+          "type": "integer",
+          "default": 60
+        },
+        "tradition_max_words": {
+          "type": "integer",
+          "default": 3
+        },
+        "requires_named_rival": {
+          "type": "boolean",
+          "default": true
+        },
+        "requires_tradition_prohibition": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "roster": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "historical_figure",
+          "tradition",
+          "archetype",
+          "dimensions"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "historical_figure": { "type": "string" },
+          "tradition": { "type": "string" },
+          "archetype": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "required": [
+              "core_perspective",
+              "mental_models",
+              "communication_style",
+              "rules_of_engagement",
+              "blind_spots_and_friction"
+            ],
+            "properties": {
+              "core_perspective": { "type": "string" },
+              "mental_models": { "type": "string" },
+              "communication_style": { "type": "string" },
+              "rules_of_engagement": { "type": "string" },
+              "blind_spots_and_friction": { "type": "string" }
+            },
+            "description": "Full-budget prose. Bullet and paragraph breaks are preserved as newlines inside the string: structure is content. Never truncated, summarized, or re-wrapped downstream."
+          },
+          "dimension_word_counts": {
+            "type": "object",
+            "description": "Derived at gate time and recomputed at export; a mismatch means the text was edited after the gate and the member must be re-tested. Whitespace-split tokens after removing list markers.",
+            "properties": {
+              "core_perspective": { "type": "integer" },
+              "mental_models": { "type": "integer" },
+              "communication_style": { "type": "integer" },
+              "rules_of_engagement": { "type": "integer" },
+              "blind_spots_and_friction": { "type": "integer" }
+            }
+          },
+          "rival_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Roster ids of the members this persona clashes with, as named in blind_spots_and_friction. Resolves the rival by identity, not by tradition string."
+          },
+          "centroid_note": {
+            "type": "string",
+            "description": "One sentence stating a claim this persona would make that at least one other roster member would reject. The anti-centroid test."
+          }
+        }
+      }
+    },
+    "raw_inventory": {
+      "type": "array",
+      "description": "V5 Phase 1 flat extraction inventory. Must exist before hierarchy synthesis.",
+      "items": {
+        "type": "object",
+        "required": [
+          "inventory_id",
+          "prefLabel",
+          "tradition",
+          "archetype",
+          "author_figure",
+          "source_text",
+          "harm_mechanism"
+        ],
+        "properties": {
+          "inventory_id": { "type": "string" },
+          "prefLabel": { "type": "string" },
+          "tradition": { "type": "string" },
+          "archetype": { "type": "string" },
+          "author_figure": { "type": "string" },
+          "source_text": { "type": "string" },
+          "verb_of_injury": { "type": "string" },
+          "harm_mechanism": { "type": "string" },
+          "domain_of_impact": { "type": "string" },
+          "extraction_notes": { "type": "string" },
+          "candidate_parent_hints": {
+            "type": "array",
+            "description": "Optional. Recorded at stage 02 only when a council member's own words identify a higher-level group that this harm falls under, in any phrasing. Loose gate: a hint is a lead for stage 03b, not evidence of a grouping. Absent or empty means no hint was recorded, which is the normal state. Every hint is consumed by 03b and must be adopted or rejected there; none may be ignored.",
+            "items": {
+              "type": "object",
+              "required": ["hint_text", "source_member_id", "basis", "quote_record"],
+              "properties": {
+                "hint_id": { "type": "string", "description": "Stable id, e.g. HINT-001. Assigned at stage 02 and referenced by 03b when it adopts or rejects the hint." },
+                "hint_text": { "type": "string", "description": "The grouping as named, e.g. 'harms to the body'." },
+                "source_member_id": { "type": "string", "description": "Roster id of the member who named the grouping." },
+                "basis": { "type": "string", "description": "Quotation of the member's own words that name the grouping. Required. The enumerator must not paraphrase or infer it. Must equal quote_record.words after whitespace normalisation (Decision 3B amendment 2)." },
+                "quote_record": {
+                  "type": "object",
+                  "required": ["member_id", "words", "source"],
+                  "description": "Stored at capture (stage 02). The verbatim check compares basis against this record, not against deliberation turn text, because a hint is captured before any turn exists.",
+                  "properties": {
+                    "member_id": { "type": "string", "description": "Roster id of the member whose words these are." },
+                    "words": { "type": "string", "minLength": 1, "description": "The exact words the member used, captured verbatim." },
+                    "source": { "type": "string", "minLength": 1, "description": "Where the words came from: a persona dimension (e.g. roster R-03 mental_models), a projection, or a turn id if captured from deliberation." }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hint_rejections": {
+      "type": "array",
+      "description": "Written by 03b-hierarchy. One record per candidate_parent_hints entry that was rejected rather than adopted. Together with concepts[].origin_hint_ids this must account for every hint_id (gate G-H2). A rejection with no reason fails the gate.",
+      "items": {
+        "type": "object",
+        "required": ["hint_id", "reason"],
+        "properties": {
+          "hint_id": { "type": "string" },
+          "reason": { "type": "string", "minLength": 1, "description": "Which test the grouping failed: no children fit, a child contradicts it, or an existing parent already covers it." }
+        }
+      }
+    },
+    "iteration_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pass_number": { "type": "integer" },
+          "new_concepts_added": { "type": "integer" },
+          "marginal_yield_pct": { "type": "number" },
+          "saturation_reached": { "type": "boolean" },
+          "saturation_gate": {
+            "type": "string",
+            "enum": [
+              "marginal_yield_below_10pct",
+              "ontological_distinction_fail",
+              "textual_provenance_fail",
+              "inter_council_saturation",
+              "max_passes_reached",
+              "not_reached"
+            ]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "prefLabel",
+          "tradition",
+          "archetype",
+          "status"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "prefLabel": { "type": "string" },
+          "tradition": { "type": "string" },
+          "archetype": { "type": "string" },
+          "author_figure": { "type": "string" },
+          "source_member_id": { "type": "string", "description": "Council member id (ledger.roster[].id) whose tradition names this grouping. Required on an attested parent: the citation G-H5 checks. Ledger-only, not exported as a triple. Absent on a leaf and on an editorialUpperClass node." },
+          "source_text": { "type": "string" },
+          "harm_mechanism": { "type": "string" },
+          "domain_of_impact": { "type": "string" },
+          "debate_origin": { "type": "string" },
+          "neighbor_notes": { "type": "string" },
+          "saturation_notes": { "type": "string" },
+          "last_changed_pass": { "type": ["integer", "null"], "description": "The pass in which stage 03 last created or rewrote this concept. G-C10 fails if it exceeds the highest pass_number among the concept's critiques." },
+          "absorbed_into": { "type": ["string", "null"], "description": "Set when a critique's absorb consequence is realised: the id of the concept that absorbed this one. An absorbed concept is not placed or exported." },
+          "broader_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "origin_hint_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional. The hint_id values (from raw_inventory[].candidate_parent_hints) that this concept's parent was adopted from. Present only on a concept whose parent came from a hint. The 03b gate requires every hint_id to appear here or in a rejection record."
+          },
+          "narrower_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "related_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "close_match_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "node_type": {
+            "type": "string",
+            "enum": ["editorialUpperClass"],
+            "description": "Structural role when the node is not an ordinary text-anchored concept. editorialUpperClass marks an editorial superordinate: exempt from the Textual Provenance Gate and from the text-anchored property set (P7). Assigned by stage 03."
+          },
+          "top_concept_justification": {
+            "type": "string",
+            "description": "Written reason for holding a concept at top level: which candidate parents were tested and why each failed containment. Required by the placement gate when no parent is adopted. Assigned by stage 03."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "enumerated_unmerged",
+              "merged_metadata_pending",
+              "metadata_complete"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "description": "Canonical concept property block, keyed by prefixed property name (skos:, dcterms:, prov:, ho:). The authoritative property list, cardinalities and word budgets live in schemas/concept-property-spec.json; this schema does not enumerate them, so adding a property never requires editing the ledger schema. Structural links and lifecycle state are flat fields (broader_ids, narrower_ids, related_ids, close_match_ids, status, node_type, top_concept_justification), not entries here.",
+            "additionalProperties": true
+          },
+          "metadata_15": {
+            "type": "object",
+            "deprecated": true,
+            "description": "Pre-2026-12-11 name for the property block. Read as legacy by the exporter, which logs a migration repair; stage 04 writes concept.properties. The '15' was an approximate count, never a contract.",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "turns": {
+      "type": "array",
+      "description": "Append-only deliberation trajectory log (stage 02b). Each turn record is the utterance; no debate is performed in chat and then summarised here.",
+      "items": {
+        "type": "object",
+        "required": [
+          "turn_id",
+          "round",
+          "turn_kind",
+          "speaker_member_id",
+          "move",
+          "anti_centroid_entry",
+          "response",
+          "consequence"
+        ],
+        "properties": {
+          "turn_id": { "type": "string" },
+          "round": { "type": "integer", "minimum": 1 },
+          "turn_kind": {
+            "type": "string",
+            "enum": ["opening", "spontaneous", "response", "reoffer", "follow_up"],
+            "description": "opening: first turn of round 1. spontaneous: a member with no live target speaks in the initial round. response: attacks or answers a spoken turn. reoffer: engages an unengaged claim from a prior round (max two rounds after its own). follow_up: a later response prompted by an earlier substantive engagement."
+          },
+          "prompted_by_turn_id": { "type": ["string", "null"], "description": "Required for follow_up; the engagement that prompted it." },
+          "engages_claim_turn_id": { "type": ["string", "null"], "description": "For response, reoffer and follow_up: the turn whose claim is engaged." },
+          "substantive": { "type": "boolean", "description": "True only if the turn names a specific premise, scope, mechanism or step of the engaged claim." },
+          "seeded_choice": { "type": ["string", "null"], "description": "The derivation (run_seed, round, roster_index) and the result for the speaker chosen." },
+          "reassigned_from": { "type": ["string", "null"], "description": "Set when the turn was reassigned at the engagement cap (Decision 4, amendment 1a): the member originally selected for a fourth engagement turn in the round. Null otherwise." },
+          "speaker_member_id": { "type": "string" },
+          "move": {
+            "type": "string",
+            "enum": [
+              "epistemic_flaw",
+              "historical_textual_case",
+              "domain_analogy",
+              "edge_case_stress_test",
+              "taxonomic_split"
+            ]
+          },
+          "target_turn_id": { "type": ["string", "null"] },
+          "target_speaker_member_id": { "type": ["string", "null"] },
+          "grounded_in": { "type": "string", "description": "raw_inventory[].inventory_id whose extracted harm this turn is anchored to. Ledger-only: turns are not emitted as triples, so this is allowlisted, not mapped." },
+          "target_claim": { "type": "string" },
+          "steelman": {
+            "type": "string",
+            "description": "1-2 sentences naming the strongest premise the target would accept. Required for non-opening turns."
+          },
+          "latched_premise": {
+            "type": "string",
+            "description": "One peripheral premise/metaphor/unstated causal assumption/scope limit from the target turn. Must not paraphrase target_claim."
+          },
+          "anti_centroid_entry": {
+            "type": "object",
+            "required": [
+              "banned_opening",
+              "entry_used"
+            ],
+            "properties": {
+              "banned_opening": {
+                "type": "string",
+                "description": "The most obvious opening for the speaker's tradition on this claim."
+              },
+              "entry_used": {
+                "type": "string",
+                "description": "The secondary principle, diagnostic, or textual case actually used instead."
+              },
+              "why_different_entry": {
+                "type": "string",
+                "description": "Why entry_used is a different entry, not different phrasing."
+              }
+            }
+          },
+          "response": {
+            "type": "string",
+            "description": "Short argument (2-4 sentences) ending in the consequence."
+          },
+          "consequence": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "new_leaf",
+                  "split",
+                  "absorb",
+                  "no_change",
+                  "dissent"
+                ]
+              },
+              "ref": {
+                "type": "string",
+                "description": "Reference to delta/dissent/stop-condition as applicable."
+              },
+              "stop_condition": {
+                "type": "string",
+                "description": "Required when type is no_change: the stop-condition reason."
+              }
+            }
+          },
+          "seeded_choice": {
+            "type": "object",
+            "description": "Logged structural choice derived from (run_seed, round, roster_index).",
+            "properties": {
+              "basis": { "type": "string" },
+              "selected_member_id": { "type": "string" },
+              "alternatives_considered": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "override_reason": {
+            "type": ["string", "null"],
+            "description": "Non-null when the model overrides a seeded/rule-selected structural choice; the rule-derived choice remains logged."
+          }
+        }
+      }
+    },
+    "candidate_deltas": {
+      "type": "array",
+      "description": "Proposed tree changes produced by 02b. Each delta is traceable to a turn. Stage 03 must dispose of every delta (P14): adopted, rejected with reason, or merged_into.",
+      "items": {
+        "type": "object",
+        "required": [
+          "delta_id",
+          "turn_id",
+          "speaker_member_id",
+          "delta_type",
+          "rationale"
+        ],
+        "properties": {
+          "delta_id": { "type": "string" },
+          "turn_id": { "type": "string" },
+          "round": { "type": "integer", "minimum": 1 },
+          "speaker_member_id": { "type": "string" },
+          "delta_type": {
+            "type": "string",
+            "enum": [
+              "new_leaf",
+              "split",
+              "absorb",
+              "reject",
+              "no_change"
+            ]
+          },
+          "target_concept_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "proposed_label": { "type": "string" },
+          "mechanism": { "type": "string" },
+          "evidence_anchor": {
+            "type": "string",
+            "description": "Inventory id or source-text pointer grounding the proposal."
+          },
+          "rationale": { "type": "string" },
+          "disposition": {
+            "type": ["string", "null"],
+            "enum": [
+              "adopted",
+              "rejected",
+              "merged_into",
+              null
+            ],
+            "description": "Set by stage 03. Null until disposed of; a null disposition after 03 is a gate failure (P14)."
+          },
+          "disposition_reason": { "type": ["string", "null"] },
+          "merged_into_delta_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "critiques": {
+      "type": "array",
+      "description": "Written by 03a-critic (Decision 3b). One record per P4 critique of a concept. Checked by scripts/check-critiques.ps1 (G-C1 to G-C6). A null consequence (no_change) requires a permitted stop_condition and a reason.",
+      "items": {
+        "type": "object",
+        "required": ["critique_id", "target_concept_id", "critic_member_id", "steelman", "critique_type", "response", "consequence"],
+        "properties": {
+          "critique_id": { "type": "string" },
+          "target_concept_id": { "type": "string" },
+          "critic_member_id": { "type": "string" },
+          "steelman": { "type": "string", "minLength": 1 },
+          "critique_type": { "type": "string", "enum": ["omission", "misclassification", "over_abstraction", "scope_collapse", "duplicate"] },
+          "response": { "type": "string", "minLength": 1 },
+          "faulted_quote": { "type": "string", "minLength": 1, "description": "Verbatim concept wording the critique faults; must appear in the target's harm_mechanism, source_text or neighbor_notes. Enforced by G-C7." },
+          "duplicate_of": { "type": ["string", "null"], "description": "Required when critique_type is duplicate: the existing concept duplicated. Enforced by G-C8." },
+          "misclassified_as": { "type": ["string", "null"], "description": "Required when critique_type is misclassification: the category the concept uses. Enforced by G-C8." },
+          "should_be": { "type": ["string", "null"], "description": "Required when critique_type is misclassification: the category the concept belongs under. Enforced by G-C8." },
+          "collapsed_scopes": { "type": "array", "items": { "type": "string" }, "description": "Required when critique_type is scope_collapse: two or more scopes said to be collapsed into one. Enforced by G-C8." },
+          "split_into": { "type": "array", "items": { "type": "string" }, "description": "When consequence is split: the proposed division, recorded for stage 03 to realise." },
+          "pass_number": { "type": "integer", "minimum": 1, "description": "Critique pass this record belongs to. Read by G-C10." },
+          "split_form": { "type": ["string", "null"], "enum": ["two_concepts", "restatement", null], "description": "Required when consequence is split. two_concepts: narrow the target and create siblings. restatement: rewrite the target to carry both parts. Read by G-C9." },
+          "realised_by": { "type": "array", "items": { "type": "string" }, "description": "Concept ids that realise the consequence, written by stage 03 Phase C. Required for new_leaf, split and absorb; empty otherwise. Read by G-C9." },
+          "consequence": { "type": "string", "enum": ["new_leaf", "split", "absorb", "no_change", "dissent"] },
+          "stop_condition": { "type": ["string", "null"], "enum": ["ontological_distinction_fail", "textual_provenance_fail", "inter_council_saturation", null] },
+          "reason": { "type": ["string", "null"] },
+          "seeded_choice": { "type": ["string", "null"], "description": "Derivation (run_seed, round, roster_index) of the critic chosen (module 03a, Step 1)." }
+        }
+      }
+    },
+    "dissents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dissent_id": { "type": "string" },
+          "turn_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Turn ids that produced or sustain this dissent."
+          },
+          "concept_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "member_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Roster ids of the members who dissent. Use this rather than matching opposing_traditions by string: two members may share a tradition label."
+          },
+          "opposing_traditions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "target_claim_or_recommendation": { "type": "string" },
+          "non_negotiable_principle": { "type": "string" },
+          "failure_mode": { "type": "string" },
+          "conditions_under_which_it_holds": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}
