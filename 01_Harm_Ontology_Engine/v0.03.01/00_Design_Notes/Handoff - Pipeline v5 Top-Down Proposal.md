@@ -39,6 +39,7 @@ parent_handoff: "[[Handoff - Harm Ontology]]"
 - **Do not restore the editorial-parent route as the default.** Decision 1B editorial parents are an option the author has not settled (design note §5.1). The proposal exists to avoid relying on them.
 - **Do not overwrite v4.** All v5 work stays in the v5 folder and is recorded in its changelog.
 - **Record, do not rely on chat.** Each stage's output is a record in the ledger, as in v4.
+- **Terminology (scoped).** In prose about HarmCategory or `skos:Concept` vocabulary, a HarmCategory is never called a class at any generality: write **broader / narrower / top HarmCategory**, and call a tradition's documented grouping a **grouping**. Outside that subject the word is ordinary (the model layer, `owl:Class`, class hierarchies). Stated in `SKILL.md` Core rule 4 and checked by `scripts/check-terminology.ps1`; a scoped check cannot police this note, so the rule holds here by hand.
 
 ## Flags carried from v4 (do not resolve silently)
 - Persona drift: R-10's terma persona drew on Pali/Sanskrit Buddhism. Stage 02 needs a persona constraint.

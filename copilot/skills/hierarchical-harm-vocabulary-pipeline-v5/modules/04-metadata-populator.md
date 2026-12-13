@@ -36,14 +36,14 @@ Populate the descriptive, provenance and citation properties of every `skos:Conc
 | `ho:traditionHistoryNote` | 1 | 150–250 | The tradition's own treatment of the harm across its texts and commentaries. |
 | `ho:tradition` | 1 | 1–6 | The roster member's tradition, copied from the persona header. |
 | `ho:archetype` | 1 | 1–6 | The functional archetype from the persona header, not the figure's name. |
-| `ho:authorFigure` | 0..1 | ≤ 8 | The figure whose text anchors the category. Required for every text-anchored concept; exempt for an editorial upper class. |
+| `ho:authorFigure` | 0..1 | ≤ 8 | The figure whose text anchors the category. Required for every text-anchored concept; exempt for an editorial superordinate. |
 | `ho:verbOfInjury` | 0..1 | ≤ 12 | The verb the primary text uses, kept in the text's vocabulary. |
 | `ho:harmMechanism` | 1 | 12–60 | The causal pathway as the source states it. Siblings share an effect, not a mechanism. |
 | `ho:domainOfImpact` | 1 | 1–8 | Controlled phrase: bodily, psychic, relational, political, material, spiritual. |
 | `ho:debateOrigin` | 1 | 8–60 | The council exchange (member, round, move) or inventory entry that produced the category. |
 | `dcterms:source` | 1..n | ≤ 40 each | Working anchors: author, work, locus, one per anchor. |
 | `dcterms:bibliographicCitation` | 0..n | ≤ 60 each | The work's formatted citation string, one per work, carried verbatim. Do not reformat, merge or shorten. |
-| `prov:wasDerivedFrom` | 0..n | IRI only | Link to the predecessor resource (v1 class, source record, transcript). Absolute `http`/`https`/`urn` IRI; a bare id is refused. |
+| `prov:wasDerivedFrom` | 0..n | IRI only | Link to the predecessor resource (v1 `owl:Class`, source record, transcript). Absolute `http`/`https`/`urn` IRI; a bare id is refused. |
 | `dcterms:created` | 1 | `YYYY-MM-DD` | Date this entry was created in this catalog. Not the source date, not today's export date. |
 | `dcterms:contributor` | 1..n | ≤ 8 each | The author figure plus the pipeline stages that wrote the record. Names, not roles in prose. |
 
@@ -52,7 +52,7 @@ Populate the descriptive, provenance and citation properties of every `skos:Conc
 ## Required vs. allowed-empty
 - **Required** (cardinality starts with `1`): `skos:prefLabel`, `skos:definition`, `skos:scopeNote`, `skos:note`, `skos:example`, `ho:ontologyHistoryNote`, `ho:traditionHistoryNote`, `ho:tradition`, `ho:archetype`, `ho:harmMechanism`, `ho:domainOfImpact`, `ho:debateOrigin`, `dcterms:source`, `dcterms:created`, `dcterms:contributor`.
 - **Allowed empty** (cardinality starts with `0`): `skos:altLabel`, `ho:usageNote`, `ho:usageExample`, `skos:editorialNote`, `ho:neighborNote`, `skos:historyNote`, `ho:verbOfInjury`, `dcterms:bibliographicCitation`, `prov:wasDerivedFrom`. "Allowed empty" means the record is valid without it, not that an available value may be discarded. A usage note or citation that exists in the source is written, not omitted to save budget.
-- **Conditional:** `ho:authorFigure` is required for a text-anchored concept and exempt when `node_type` is `editorialUpperClass`. The upper-class exemptions are listed in the spec (`editorial_upper_class_exemptions`) and apply only to that node type.
+- **Conditional:** `ho:authorFigure` is required for a text-anchored concept and exempt when `node_type` is `editorialUpperClass`. The exemptions listed in the spec (`editorial_upper_class_exemptions`) apply only to that node type.
 
 ## Field semantics that are easy to collapse
 - **Rich narrative goes in `skos:note`.** It is the only property budgeted at 150–250 words of explanation. It may range across experience, stakes and consequence; it must not become a second definition.

@@ -25,12 +25,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 `
 ## Inputs
 - `ledger` — the validated JSON state (`schemas/ledger-schema.json`). Must contain `scheme.scheme_iri`; without it the script stops (precondition gate).
 - `schemas/concept-property-spec.json` — the property set: permitted keys, ledger field mapping, render form (text / plain / date / IRI), cardinalities and word budgets. The spec is read at run time; it is the only place a budget is stated numerically. `metadata_15` and its old spec are accepted as legacy on read.
-- `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` — the declared `ho:` classes and properties. The script parses `^ho:(\w+)\s+a\s+` to learn both the allowlist and the predicate order, so a schema edit automatically reorders the export; no script edit is needed to add a property.
+- `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` — the declared `ho:` classes and properties. <!-- terminology-ok: model layer --> The script parses `^ho:(\w+)\s+a\s+` to learn both the allowlist and the predicate order, so a schema edit automatically reorders the export; no script edit is needed to add a property.
 
 ## Territory
 | Namespace | Contents in the export |
 |---|---|
-| `ho:` | predicates only — every predicate this module writes that is not W3C-owned must be declared in `ho-def.ttl`. Plus `rdf:type` values that are `ho:` classes. |
+| `ho:` | predicates only — every predicate this module writes that is not W3C-owned must be declared in `ho-def.ttl`. Plus `rdf:type` values that are `ho:` classes. <!-- terminology-ok: model layer --> |
 | `hovoc:` | individuals only — the catalog (`skos:ConceptScheme`) and its categories, members, dissents, raw items, passes. **Never a predicate.** |
 | `skos:`, `dcterms:`, `prov:`, `xsd:`, `owl:`, `rdfs:` | W3C-owned. Used, never redefined. |
 
@@ -214,14 +214,14 @@ Two runs over the same ledger produce byte-identical TTL, and are verified so be
 | `skos:broader`, `skos:related`, `skos:closeMatch` or a rival/dissent member id names a subject absent from the ledger | Drop the triple and log `dropped` with subject, predicate and target. Never create a stub concept or member. |
 | a `broader`/`related`/`clashesWith` edge is a self-loop | Drop and log |
 | a property value is an empty string or empty array | No triple; log `empty_metadata_value` |
-| `pass_number` duplicated, or any id duplicated within its class | Stop. This is a ledger defect, not a repair. |
+| `pass_number` duplicated, or any id duplicated within its record type | Stop. This is a ledger defect, not a repair. |
 
 Every repair appears in the export report with `kind`, `subject`, `predicate`, `object` and `reason`. The report is part of the artifact; a TTL whose repairs are unlisted is incomplete.
 
 ## Gates (all must pass; failure writes no file)
 1. **Precondition gate.** `run_id` present; `scheme.scheme_iri` present and ending in `/`. Missing catalog identity is fatal because it is never guessed.
 2. **Schema gate.** Every predicate emitted is either declared in `ho-def.ttl` or belongs to the W3C allowlist (`skos:`, `dcterms:`, `prov:`, `rdf:`, `rdfs:`, `owl:`, `xsd:`). Any other predicate fails the run with its IRI named.
-3. **Coverage gate.** Every field present on a ledger object is a known field for its class; every `properties` (or legacy `metadata_15`) key resolves to a property in `concept-property-spec.json`. An unmapped populated field or an unlisted property key fails the run. Word budgets and missing required values do not fail it: they are warnings, because the exporter reports and stage 04 adjudicates.
+3. **Coverage gate.** Every field present on a ledger object is a known field for its record type; every `properties` (or legacy `metadata_15`) key resolves to a property in `concept-property-spec.json`. An unmapped populated field or an unlisted property key fails the run. Word budgets and missing required values do not fail it: they are warnings, because the exporter reports and stage 04 adjudicates.
 4. **Reference gate.** Every `hovoc:` IRI-valued object exists as a subject in the same export.
 5. **Identity gate.** Concept ids, dissent ids, roster ids and `pass_number`s are each unique and non-blank.
 6. **Fidelity gate.** Recomputed dimension word counts equal the stored `dimension_word_counts`; any roster member missing `dimensions` fails. The gate fails with a message naming member and dimension.

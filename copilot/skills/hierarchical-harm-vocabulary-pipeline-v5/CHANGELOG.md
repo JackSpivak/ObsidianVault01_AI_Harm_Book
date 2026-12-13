@@ -11,6 +11,14 @@
 - `scripts/export-ttl.ps1`: header line "05-exporter (V5)".
 - `scripts/tests/README.md`: scope line.
 
+### Edit 2 — terminology rule (scoped), and its check
+- `SKILL.md`: Core V5 Rules gains rule 4. It applies to prose whose subject is HarmCategory or `skos:Concept` vocabulary; outside that subject the word "class" is ordinary and stays in use (the model layer, `owl:Class`, class hierarchies, class-versus-individual decisions).
+- New `scripts/check-terminology.ps1`. Reads `SKILL.md` and modules 02, 02b, 03, 03a, 03b, 04, 05 — a fixed list, not a tree. Flags the standalone word, allows `owl:Class` or the marker `<!-- terminology-ok -->` on the line, skips the rule block between `<!-- terminology-check:off -->` and `<!-- terminology-check:on -->`, and does not flag identifiers (a CamelCase or snake_case token has no word boundary at "class").
+- Prose fixed where the subject is vocabulary: 04 "exempt for an editorial upper class" → "exempt for an editorial superordinate"; 04 "The upper-class exemptions are listed" → "The exemptions listed"; 04 "(v1 class, source record, transcript)" → "(v1 `owl:Class`, ...)"; 05 "any id duplicated within its class" → "within its record type"; model-layer lines in `SKILL.md` and 05 marked `<!-- terminology-ok -->`.
+- **Token decision: `editorialUpperClass` and `editorial_upper_class_exemptions` are kept.** `ho:nodeType` is model-layer (`ho:` is "the model/schema layer" per the namespace rule), and its value names a node's structural role rather than a kind of vocabulary object, which is what rule 4 branch 4 exempts. Renaming would also desynchronise `ho-def.ttl`, whose `skos:scopeNote` states the permitted value, and would rewrite historical records in `copilot/runs`.
+- Scope of the check: module 01 and `schemas/*.json` are excluded; the roster and the model layer are their subject.
+- **Open.** Whether `ho:` values should follow vocabulary naming after all. If yes, the rename needs `ho-def.ttl`, `concept-property-spec.json`, `ledger-schema.json`, `check-hierarchy.ps1`, `export-ttl.ps1` and modules 03b, 04, 05 in one edit, with the run records left as history.
+
 ### References to v4 deliberately kept
 These name existing data or record history. Renaming them would break a link or falsely attribute a source.
 - `schemas/concept-property-spec.json`, `budget_source` fields ("v4 spec (2026-12-08)" and similar). These record where each word budget came from. The v4 spec is the source, so the attribution is correct.

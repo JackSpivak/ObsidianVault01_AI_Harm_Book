@@ -30,6 +30,16 @@ A branch or sub-branch stops expanding only when it satisfies one of these three
 
 Record the applicable stop-condition in `neighbor_notes` / `saturation_notes` when a branch is held back.
 
+### 4. Terminology Rule (Scoped to Vocabulary Prose)
+<!-- terminology-check:off -->
+This rule governs prose whose subject is HarmCategory or `skos:Concept` vocabulary development. It does not govern the model layer.
+1. **In that subject a HarmCategory is never called a class**, at any generality. Write **HarmCategory**, or **broader** / **narrower** / **top** HarmCategory, matching `skos:broader`; do not use level numbers. A tradition's documented grouping is a **grouping**; the passage that states it is a **grouping statement**.
+2. **Outside that subject, class is an ordinary word** and is used plainly: the model layer's `owl:Class` elements, class hierarchies, class-versus-individual decisions, domain and range.
+3. **In mixed prose**, qualify once and then be consistent: "the model's OWL classes" and "the vocabulary's HarmCategories".
+4. **Tokens follow the same line.** A vocabulary-layer token must not contain class. A model-layer token may: `ho:nodeType` values name a node's structural role, so `editorialUpperClass` stands (see the v5 CHANGELOG, Edit 2).
+5. **The rule is checked, not promised.** `scripts/check-terminology.ps1` reads this file and modules 02, 02b, 03, 03a, 03b, 04, 05. It skips this block and allows a line that carries `owl:Class` or the marker `<!-- terminology-ok -->`.
+<!-- terminology-check:on -->
+
 ## Stage Sequence & Gates
 Run stages strictly in order unless explicitly resuming from a saved ledger state:
 
@@ -79,7 +89,7 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Gate: Every property the spec assigns to this stage is populated within its cardinality and word budget, every required property is present, and every `prov:wasDerivedFrom` object is an absolute IRI before marking `metadata_complete`.
 
 6. `05-exporter` (`modules/05-exporter.md`, executed by `scripts/export-ttl.ps1`)
-   - Input: Validated `ledger`, `schemas/concept-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties).
+   - Input: Validated `ledger`, `schemas/concept-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties). <!-- terminology-ok: ho: is the model layer -->
    - Output: `<run_id>.ttl`, `<run_id>.export-report.json`, and `<run_id>.roster.md` (verbatim roster render), all written by the script.
    - Run: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 <ledger> -OutDir <dir>`. The stage's model half is auditing the report, not writing Turtle.
    - Gate: Precondition (`scheme.scheme_iri` present, ending in `/`); every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists; every roster dimension is byte-identical to the ledger and its recomputed word count matches the stored count. Failure writes no file, only the report. Hand-written TTL is not a pipeline artifact.
@@ -88,10 +98,10 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 Persona prose written at stage 01 is reproduced, never summarised. A roster member is stored and printed at full budget: all five dimensions, complete, with bullet and paragraph breaks intact. No stage, and no output renderer, may shorten, paraphrase, reflow, tabulate, or "highlight" a dimension, and no run may enter a roster member who failed stage 01's budget gate on the promise of later enrichment. Where a legacy roster is already short, the exporter prints it and reports the shortfall; it never pads it.
 
 ## Namespace Rule (applies to stages 01–05)
-- `ho:` — the model/schema layer: classes **and properties**, annotation properties included. Every predicate the pipeline writes is defined here, once.
+- `ho:` — the model/schema layer: classes **and properties**, annotation properties included. Every predicate the pipeline writes is defined here, once. <!-- terminology-ok: model layer -->
 - `hosh:` — the profiles layer (SHACL shapes).
 - `hov:` — vocabulary hubs (concepts).
-- `hovoc:` — vocabulary catalogs and their categories, **individuals only**. Never a property, never a class.
+- `hovoc:` — vocabulary catalogs and their categories, **individuals only**. Never a property, never an `owl:Class`.
 - `skos:`, `dcterms:` — W3C-owned; used, never redefined.
 
 A property is defined where the ontology is defined, not where it is used. If a predicate has no declaration in `ho-def.ttl`, that is a missing decision, not a licence to mint it locally.
