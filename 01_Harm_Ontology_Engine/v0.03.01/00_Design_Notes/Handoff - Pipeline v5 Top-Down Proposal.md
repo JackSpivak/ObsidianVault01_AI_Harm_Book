@@ -6,7 +6,7 @@ aliases: [Pipeline v5 Top-Down Handoff]
 created: 2026-12-12
 updated: 2026-12-13
 workstream: Harm Ontology / pipeline v5 (top-down, tradition-attested classes)
-latest_session: "[[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]]"
+latest_session: "[[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]]"
 parent_handoff: "[[Handoff - Harm Ontology]]"
 ---
 
@@ -17,11 +17,12 @@ parent_handoff: "[[Handoff - Harm Ontology]]"
 ## Status
 - v5 is a **revision of v4**, not a rebuild. The skill is copied to `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/` (28 files), v4 is unchanged, and the first edit (v4 references replaced with v5) is recorded in `CHANGELOG.md`.
 - The **top-down proposal** is recorded as a direction, not a decision: see [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]]. What has since been decided is in Settlement so far, below.
+- The **stage table** is drafted, not accepted: [[Design Note - Pipeline v5 - Top-Down Stage Table]]. It settles the untraced-proposal verdict, the proposal-grade-field verdict and the disposition locus, and proposes the stage and gate mapping. The author has not yet accepted or amended it.
 - The **design note** for v5 is [[Design Note - Pipeline v5 - Design Process and Test Results]], draft-in-design. Its §3 gap list and §5 open decisions still apply, and this proposal changes how several of them are answered.
 
 ## Where we are
 - v4's bottom-up order produced, on the last run, a tree with no roster-attested parent: two editorial groupings over eight placed concepts. See [[Decisions_Log]] (2026-12-12, failed comparison).
-- The proposal reverses the order. Stage 02 produces **provisional high-level classes**, each sourced to the tradition's own classification literature. Leaves are then proposed against those classes in a round, and the council deliberates their inclusion under the `skos:broader` classes.
+- The proposal reverses the order. Stage 02 produces **provisional high-level HarmCategories**, each sourced to the tradition's own classification literature. Leaves are then proposed against those groupings in a round, and the council deliberates their inclusion under the `skos:broader` groupings.
 - The author's goals: preserve the modular structure, the dialog mechanics, the balance of generation and friction, and source traceability, as far as possible. Modification is expected.
 
 ## Settlement so far (2026-12-13)
@@ -40,56 +41,56 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
    - `proposal_ids` on dissents, so a dissent can name the proposal it disputes;
    - G-D4's banned opening re-reads as cross-tradition overlap on a HarmCategory;
    - `trajectory_hash` field order updated to match.
-5. **Five per member is a proposal cap, not a branch quota.** The v4 branch-quota reading is dropped: a member is not required to end with five admitted children, and a stage does not fail for having fewer. Anti-Symmetry rule 2 (the re-offer/withdrawal bound) stays in force. *What a member records when its tradition documents fewer than five groupings is not settled here* — it is schema work, listed under Next step.
+5. **Five per member is a proposal cap, not a branch quota.** The v4 branch-quota reading is dropped: a member is not required to end with five admitted children, and a stage does not fail for having fewer. Anti-Symmetry rule 2 (the re-offer/withdrawal bound) stays in force. *What a member records when its tradition documents fewer than five groupings is now settled*: a `proposal_shortfall` record, no stage failure, no re-offer. See the stage table, §5.
 6. **Terminology rule in force** (`SKILL.md` Core V5 Rules 4): in prose about HarmCategory or `skos:Concept` vocabulary, a HarmCategory is never called a class at any generality. The `ho:nodeType` token was renamed to match: `editorialUpperClass` → `editorialBroaderHarmCategory`, key `editorial_broader_harm_category_exemptions`. Recorded in the v5 `CHANGELOG.md`, Edit 2.
+
+### Settled 2026-12-13, second pass
+
+7. **Untraced proposals are rejected in place** — verdict confirmed, with one distinction added. A proposal whose own trace fails is rejected in place with `textual_provenance_fail` and the claimed `trace_attests` value (`grouping` or `instance`). A proposal whose own trace holds but whose tag fails is admitted, and the **edge** is rejected. Stage 02 may reject a malformed proposal; only admission may reject a well-formed one, which is why this does not breach item 3. Reasoning and record shapes: [[Design Note - Pipeline v5 - Top-Down Stage Table]] §1.1.
+8. **Proposal-grade fields at stage 02, full obligations only at 04** — verdict confirmed. The proposal record, and the fields deliberately excluded from it, are fixed in the same note, §1.2. The boundary statement survives admission as the concept's scope note.
+9. **Admission is 03 Phase 0, not a separate stage** — settled. One creator for the admitted set (v4 split it between 03 for leaves and 03b for inferred parents); admission is followed immediately by critique coverage of what it admitted; the gate boundary is kept by ordering; admission never edits an admitted concept and realisation never creates one without an `admitted_from_proposal_id`.
 
 ### Capacity finding (decided by the above, but worth stating)
 
-02b's round 1 is one turn per member. With up to ~55 proposals from five members, one opening turn cannot cover the batch. The anchor is therefore **the member's proposal batch as a whole**, not one proposal, and the cap of three engagement turns per member per round is a structural under-coverage, not a tuning choice. Any stage table must say how batch-level anchoring is recorded.
+02b's round 1 is one turn per member. With up to ~55 proposals from five members, one opening turn cannot cover the batch. The anchor is therefore **the member's proposal batch as a whole**, not one proposal, and the cap of three engagement turns per member per round is a structural under-coverage, not a tuning choice. Any stage table must say how batch-level anchoring is recorded. *Done, in the stage table §2:* one `proposal_batches[]` record per round, `turns[].batch_id` and `target_proposal_ids[]`, and a `batch_outcome` that lists the ids it dispositions.
 
-### Agreed in principle, verdict not stated explicitly
+### Open — after the table
 
-- **Untraced proposals are rejected in place**, with `textual_provenance_fail` and a `trace_attests` value of `grouping` or `instance`, rather than silently promoted or dropped. The author has not said "yes" in so many words; treat as a recommendation until confirmed.
-- **Proposal-grade fields at stage 02, full obligations only on admission.** Stage 02 proposals carry what is needed to judge them (label, gloss, proposed broader ids, the cited passage); the full property set is populated at 04, after admission. A boundary statement (what the proposal excludes) is retained after admission as the concept's scope note.
+1. **Decision 1B.** Recommended dropped, with the fallback and the three rows it changes stated in the stage table, §4. The `verbOfInjury` contradiction is resolvable either way by conditioning the obligation on `trace_attests`, not on `node_type`: a grouping names no injury, attested or editorial.
+2. **Rule 4's placement.** Recommended: move it out of "Core V5 Rules (apply to all stages)" into its own section, and drop "apply to all stages" from its heading, because the heading asserts the universality the rule denies. One-line edit, no effect on the table.
+3. **P7's containment axis.** Now required per grouping and used to resolve overlap; the axis vocabulary (`mechanism`, `locus`, `remedy`) is still a proposal, not a decision.
 
-### Open — settle these before writing the stage table
+## Next step
 
-1. **Disposition locus.** Does 03 Phase 0 carry out admission (current recommendation), or is admission its own stage between 02b and 03?
-2. **Decision 1B.** Does [[Design Note - Dialog and Enumeration Mechanics (decided)]] §1's editorial broader HarmCategory survive at all now that any member may propose a broader HarmCategory with a grouping trace? If it does, does it keep its exemptions? Today `editorial_broader_harm_category_exemptions` still exists in the spec, which contradicts "every admitted concept carries `authorFigure` and `verbOfInjury`". Recorded as a contradiction, not resolved.
-3. **Rule 4's placement.** It sits under "Core V5 Rules (apply to all stages)" while declaring that it does not govern the model layer. Move it to its own section, or qualify the heading.
-
-## Next step (first task in the new conversation)
-
-1. **Settle the three open items above** — disposition locus, Decision 1B, rule 4 placement — in that order, since the first two change the stage table.
-2. **Build the stage-by-stage table.** For each v4 stage and gate, state **preserved**, **replaced** or **dropped**, and why. In particular:
-   - **Stage 02** — the grouping inventory. Output schema for `concept_proposals[]`, including a required trace on the grouping itself (`trace_attests: grouping`). Define what a member does when its tradition documents fewer than five groupings.
-   - **The proposal round** — how a proposal is tagged to a broader HarmCategory, and how an untagged candidate is treated.
-   - **Stage 02b** — the deliberation round against proposals, applying the settled element changes and stating what friction looks like against a broader HarmCategory rather than a leaf.
-   - **Gates** — which of G-C7 to G-C10, G-H2, G-H3, G-H5 and G-H6 are preserved, replaced or dropped. **Name the traceability gate that replaces the leaf-level source check for a broader HarmCategory.** This is the gate the whole proposal turns on: a grouping without a grouping statement may not carry a `skos:broader` edge as if attested.
-   - **Overlap** — several members naming the same broader HarmCategory is the expected case, resolved in deliberation (not by restricting stage 02), and recorded.
+1. **The author accepts, amends or rejects the stage table** — [[Design Note - Pipeline v5 - Top-Down Stage Table]] §5 and §6. It covers every v4 stage and gate, states what friction becomes against a broader HarmCategory, resolves overlap, and names **G-A2, the Grouping Statement Gate**: a non-editorial `skos:broader` edge requires `trace_attests: grouping`, a grouping statement, and a recorded reading by a member other than the proposer.
+2. **On acceptance, implement in the order in §9 of that note**: schema, module 02, 02b, 03, 03b, 04/05 and the spec, then scripts and fixtures. Each step is one `CHANGELOG.md` edit.
+3. **Do not implement before acceptance.** No skill file, schema or script was touched in the settling session.
 
 ## Decisions the new conversation must respect
 - The proposal is **not decided**. The new conversation proposes; the author decides.
-- **Source traceability is required.** A class must be sourced to a passage that states the grouping. A class without one is `untraced` and may not carry a `skos:broader` edge as if attested.
+- **Source traceability is required.** A HarmCategory must be sourced to a passage that states the grouping. A grouping without one is `untraced` and may not carry a `skos:broader` edge as if attested.
 - **Do not restore the editorial-parent route as the default.** Decision 1B editorial parents are an option the author has not settled (design note §5.1). The proposal exists to avoid relying on them.
 - **Do not overwrite v4.** All v5 work stays in the v5 folder and is recorded in its changelog.
 - **Record, do not rely on chat.** Each stage's output is a record in the ledger, as in v4.
 - **Terminology (scoped).** In prose about HarmCategory or `skos:Concept` vocabulary, a HarmCategory is never called a class at any generality: write **broader / narrower / top HarmCategory**, and call a tradition's documented grouping a **grouping**. Outside that subject the word is ordinary (the model layer, `owl:Class`, class hierarchies). Stated in `SKILL.md` Core rule 4. There is no lint, so this rule is held by hand, in this note and in every session.
 
 ## Flags carried from v4 (do not resolve silently)
-- Persona drift: R-10's terma persona drew on Pali/Sanskrit Buddhism. Stage 02 needs a persona constraint.
-- Untraced output: R-11 returned all-untraced material. Traceability must be a gate, not prose.
-- Hint channel: never exercised. A top-down stage 02 still needs a hint-equivalent, or the claim that the channel is preserved is false.
-- Imported terms: "role" and "function" were used without their sources. The class inventory must not repeat this.
-- Confounds from the 2026-12-12 comparison (model mismatch, inventory shape) apply to any test of v5: a matched rerun is needed before v5 is compared with v4.
+- Persona drift: R-10's terma persona drew on Pali/Sanskrit Buddhism. Stage 02 needs a persona constraint. *Addressed in the stage table:* `tradition_boundary` on each roster member, checked by G-P1.
+- Untraced output: R-11 returned all-untraced material. Traceability must be a gate, not prose. *Addressed:* G-P1 rejects in place and a counted `rejection_summary` reports it.
+- Hint channel: never exercised. A top-down stage 02 still needs a hint-equivalent, or the claim that the channel is preserved is false. *Replaced, not merely kept:* a member-named grouping is now a grouping proposal, and a leaf's tag is `proposed_broader_ids`; G-P2 cannot pass vacuously.
+- Imported terms: "role" and "function" were used without their sources. The grouping inventory must not repeat this. *Still open* (design note §5.4).
+- Confounds from the 2026-12-12 comparison (model mismatch, inventory shape) apply to any test of v5: a matched rerun is needed before v5 is compared with v4. *Still open.*
 
 ## Read first
-1. [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]] — the proposal as stated, and the points left for the next session.
-2. [[Design Note - Pipeline v5 - Design Process and Test Results]] — the test results and the v5 gap list.
-3. `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md` — what has changed in the v5 copy so far.
-4. [[Design Note - Dialog and Enumeration Mechanics (decided)]] — the v4 dialog mechanics to preserve or adapt.
-5. [[Decisions_Log]] — the 2026-12-12 failed-comparison entry.
+1. [[Design Note - Pipeline v5 - Top-Down Stage Table]] — the settlements, the stage and gate tables, G-A2, and the implementation order.
+2. [[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]] — the short record of what was settled and what awaits the author.
+3. [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]] — the proposal as stated, and the points left for the next session.
+4. [[Design Note - Pipeline v5 - Design Process and Test Results]] — the test results and the v5 gap list.
+5. `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md` — what has changed in the v5 copy so far.
+6. [[Design Note - Dialog and Enumeration Mechanics (decided)]] — the v4 dialog mechanics to preserve or adapt.
+7. [[Decisions_Log]] — the 2026-12-12 failed-comparison entry.
 
 ## Previous sessions
+- [[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]] — the three verdicts and the stage table, proposed.
 - [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]] — the top-down proposal, recorded as a direction.
 - 2026-12-12 — the Opening Share test, its failed comparison, and the v5 copy (see the design note and the Decisions_Log).

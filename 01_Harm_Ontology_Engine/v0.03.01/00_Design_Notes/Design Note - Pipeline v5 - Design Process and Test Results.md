@@ -85,7 +85,7 @@ Each gap below was found by the test. v5 is not complete until each is closed or
 
 ## 5. Open decisions for the author
 
-1. **Editorial parents (Decision 1B).** The test produced two thin suggested groupings and no attested ones. Should v5 keep the editorial-parent machinery, restrict it, or drop it?
+1. **Editorial parents (Decision 1B).** The test produced two thin suggested groupings and no attested ones. Should v5 keep the editorial-parent machinery, restrict it, or drop it? *2026-12-13: recommended dropped, with the fallback stated. Not decided by the author. See [[Design Note - Pipeline v5 - Top-Down Stage Table]] §4.*
 2. **The test corpus.** Should the Adikia, Stoic, Daoist and Buddhist material from the 2026-12-12 run be carried into v5 as a test corpus, with its flags attached?
 3. **Matched rerun.** Should v5's first test be a matched rerun of the Opening Share comparison (both arms on one model), to re-ask the generativity question properly?
 4. **Source-grounded terms.** Should "role" and "function" be defined from the source texts before v5 stage 03 uses them, or should each concept carry its term's source?
