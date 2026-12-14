@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Organizing ontology docs in vault"
-usage: '{"usedTokens":13307,"contextWindow":200000,"updatedAt":1797276910575}'
+usage: '{"usedTokens":32867,"contextWindow":200000,"updatedAt":1797277827622}'
 ---
 
 **user**: i am thinking about how to more valuably organize architectural discussions about the ontology concerning issues, ideas, design considerations, decisions, etc.  which are overall considerations and guiding light (core compass?) for the effort as a whole and which belong more specifically in the individual version subfolder?
@@ -326,6 +326,71 @@ If you move the **three session/handoff notes** proposed for relocation, these p
 **user**: lets do it
 [Timestamp: 2026/12/14 12:36:17]
 
-**ai**: 
+**ai**: Implemented the B-lite/no-drift proposal (no filename renames; no ledger duplication).
+
+**Created (vault edits)**
+- `01_Harm_Ontology_Engine/00_Architecture/README.md` — engine-wide architecture scope + decision rule (global compass vs architecture vs version vs decision log vs ledger).
+- `01_Harm_Ontology_Engine/00_Architecture/Harm Ontology - Architectural Compass.md` — cross-version guiding-light/constitution note; includes the no-drift ledger rule.
+- `01_Harm_Ontology_Engine/v0.03.01/_Indexes_and_Ledgers/Release Plan - v0.03.01.md` — version-scope **view only** pointing to the canonical global ledger (no copied status/priority rows).
+
+**Edited (vault edits)**
+- `01_Harm_Ontology_Engine/_Harm Ontology Bookmark Index.md` — added an Architecture pointer ([[Harm Ontology - Architectural Compass]]) + canonical ledger pointer.
+- `01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md` — added [[Release Plan - v0.03.01]] as a view-only link next to the canonical ledger.
+
+**Moved (shell move; filenames unchanged)**
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes).md` -> `00_Admin_and_Decisions/Admin/Sessions/Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes).md`
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Session - 2026-12-13 Pipeline v5 Top-Down Settlement.md` -> `00_Admin_and_Decisions/Admin/Sessions/Session - 2026-12-13 Pipeline v5 Top-Down Settlement.md`
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Handoff - Pipeline v5 Top-Down Proposal.md` -> `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md`
+
+**Not changed (intentional)**
+- [[v0.03.01 - Feature Roadmap and Change Ledger]] kept in place/name as the canonical global ledger (no rename; no alias change).
+- Bookmark indexes needed no refactor for the moves (they use note-name wikilinks, not paths).
+- Did not touch `copilot/copilot-conversations/` history, `ho-def.ttl`, or `.obsidian/workspace.json` (workspace.json contains stale local tab paths to the moved notes; Obsidian will refresh it naturally, and it’s not a note link).
+
+**No-drift rule now in place:** global canonical ledger in `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/`; version release plan is a view only; if ever generated, generate read-only from the global ledger.
 <!-- copilot-message {"tools":["Get-ChildItem \"00_Admin_and_Decisions\\Admin\\Sessions\" | Select-Object -ExpandProperty Name | Select-Object -Last 10 (execute)","Get-ChildItem \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\" | Select-Object -ExpandProperty Name (execute)","Get-ChildItem \"01_Harm_Ontology_Engine\\v0.03.01\" | Select-Object -ExpandProperty Name (execute)","Get-ChildItem \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\" | ForEach-Object { $_.Name } | ForEach-Object { $_ + \" | \" + [int][char]$_.ToCharArray()[10] } (execute)","Get-Content \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\\v0.03.01 - Feature Roadmap and Change Ledger.md\" -TotalCount 20 (execute)","Get-ChildItem \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\" | ForEach-Object { \"`\"$($_.Name)`\"\" } (execute)","$file = Get-ChildItem \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\" | Where-Object { $_.Name -like '*Feature Roadmap*' }; Get-Content -LiteralPath $file.FullName -TotalCount 25 (execute)","New-Item -ItemType Directory -Force -Path \"01_Harm_Ontology_Engine\\00_Architecture\" | Out-Null; New-Item -ItemType Directory -Force -Path \"01_Harm_Ontology_Engine\\v0.03.01\\_Indexes_and_Ledgers\" | Out-Null; \"ok\" (execute)","write (edit): 01_Harm_Ontology_Engine/00_Architecture/README.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/Harm Ontology - Architectural Compass.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/_Indexes_and_Ledgers/Release Plan - v0.03.01.md","$moves = @( @{ Src = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes).md\"; Dst = \"00_Admin_and_Decisions\\Admin\\Sessions\\Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes).md\" }, @{ Src = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Session - 2026-12-13 Pipeline v5 Top-Down Settlement.md\"; Dst = \"00_Admin_and_Decisions\\Admin\\Sessions\\Session - 2026-12-13 Pipeline v5 Top-Down Settlement.md\" }, @{ Src = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Handoff - Pipeline v5 Top-Down Proposal.md\"; Dst = \"01_Harm_Ontology_Engine\\_Indexes_and_Ledgers\\Handoff - Pipeline v5 Top-Down Proposal.md\" } ) foreach ($m in $moves) { if (!(Test-Path -LiteralPath $m.Src)) { throw \"Missing source: $($m.Src)\" } if (Test-Path -LiteralPath $m.Dst) { throw \"Destination exists: $($m.Dst)\" } } foreach ($m in $moves) { Move-Item -LiteralPath $m.Src -Destination $m.Dst \"moved: $($m.Src) -\u003e $($m.Dst)\" } (execute)","Get-Content \"01_Harm_Ontology_Engine\\_Harm Ontology Bookmark Index.md\" -TotalCount 80 (execute)","Get-Content \"01_Harm_Ontology_Engine\\v0.03.01\\_Harm Ontology v0.03.01 Bookmark Index.md\" -TotalCount 80 (execute)","edit (edit): 01_Harm_Ontology_Engine/_Harm Ontology Bookmark Index.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","$file = Get-ChildItem \"01_Harm_Ontology_Engine\\v0.03.01\" | Where-Object { $_.Name -like '*Bookmark Index*' }; $lines = Get-Content -LiteralPath $file.FullName; $lines[20..28] | ForEach-Object { $_ } (execute)"]} -->
 [Timestamp: 2026/12/14 12:36:17]
+
+**user**: i dont see anything under 00_architercture
+├── 00_Architecture/                          # version-transcending, slow-changing
+│   ├── 00-ontology-overview.md               # layers, data/assessment flow, boundaries
+│   ├── 01-core-invariants.md                 # "harm is assessment", neutrality, perspective-relative
+│   ├── 02-naming-and-modeling-conventions.md # Assessment/Determination, hub/spoke, DUL rules
+│   ├── 03-schema-vocabulary-boundary.md      # ho:/hosh:/hov:/hovoc: split (or link to crosswalk)
+│   └── adr/    
+
+is that because its there but doesnt show since its empty?
+[Timestamp: 2026/12/14 12:47:34]
+
+**ai**: It’s not empty — the files are there:
+
+`01_Harm_Ontology_Engine/00_Architecture/`
+- `README.md`
+- `Harm Ontology - Architectural Compass.md`
+
+If you don’t see them in Obsidian, it’s usually a view/refresh issue (or you’re looking at a different `00_Architecture` location). This folder is inside `01_Harm_Ontology_Engine/`, not at the vault root.
+
+The tree you pasted ( `00-ontology-overview.md`, `01-core-invariants.md`, `adr/`, etc.) was the earlier *example* structure from the proposal; I didn’t create that full scaffold. I implemented the lighter B-lite version we settled on: a README + the [[Harm Ontology - Architectural Compass]] note as the global/cross-version home, plus the version [[Release Plan - v0.03.01]] view. If you want, I can expand it into that fuller scaffold (overview/invariants/conventions/adr folder) next.
+<!-- copilot-message {"tools":["Get-ChildItem \"01_Harm_Ontology_Engine\\00_Architecture\" | Select-Object Name,Length (execute)"]} -->
+[Timestamp: 2026/12/14 12:47:34]
+
+**user**: yes do that. does it rearrange any notes?
+[Timestamp: 2026/12/14 12:48:59]
+
+**ai**: No notes were rearranged, moved, renamed, or link-repointed. This only **added** scaffold files under `01_Harm_Ontology_Engine/00_Architecture/`.
+
+**Created**
+- `01_Harm_Ontology_Engine/00_Architecture/00-ontology-overview.md`
+- `01_Harm_Ontology_Engine/00_Architecture/01-core-invariants.md`
+- `01_Harm_Ontology_Engine/00_Architecture/02-naming-and-modeling-conventions.md`
+- `01_Harm_Ontology_Engine/00_Architecture/03-schema-vocabulary-boundary.md`
+- `01_Harm_Ontology_Engine/00_Architecture/adr/README.md`
+
+**Edited**
+- `01_Harm_Ontology_Engine/00_Architecture/README.md` — added the scaffold contents/index.
+
+**Notes**
+- The new notes are lightweight cross-version stubs that point to existing canonical sources ([[Decisions_Log]], [[v0.03.01 - Feature Roadmap and Change Ledger]], [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]], etc.) to avoid drift.
+- No bookmark-index refactor was needed (and none done beyond the earlier small pointers).
+<!-- copilot-message {"tools":["New-Item -ItemType Directory -Force -Path \"01_Harm_Ontology_Engine\\00_Architecture\\adr\" | Out-Null; \"ok\" (execute)","write (edit): 01_Harm_Ontology_Engine/00_Architecture/00-ontology-overview.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/01-core-invariants.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/02-naming-and-modeling-conventions.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/03-schema-vocabulary-boundary.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/adr/README.md","edit (edit): 01_Harm_Ontology_Engine/00_Architecture/README.md"]} -->
+[Timestamp: 2026/12/14 12:48:59]

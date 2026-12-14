@@ -2,6 +2,14 @@
 
 This folder holds **engine-wide, version-transcending** architecture notes: the guiding light, structural decisions, and design constraints that apply across ontology versions.
 
+## Contents (scaffold)
+- [[Harm Ontology - Architectural Compass]] — overall guiding light / no-drift rule
+- [[00-ontology-overview]] — layers, flow, boundaries
+- [[01-core-invariants]] — cross-version non-negotiables
+- [[02-naming-and-modeling-conventions]] — naming/modeling rules
+- [[03-schema-vocabulary-boundary]] — `ho:` / `hosh:` / `hov:` / `hovoc:` boundary
+- `adr/` — focused architecture decision records (see `adr/README.md`)
+
 ## What belongs here
 - Architectural compass / constitution (overall direction and non-negotiables)
 - Cross-version architecture decisions and rationale (when not yet settled into [[Decisions_Log]])
