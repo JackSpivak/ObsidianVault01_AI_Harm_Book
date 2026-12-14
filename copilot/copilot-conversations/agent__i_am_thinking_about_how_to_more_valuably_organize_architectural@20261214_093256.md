@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Organizing ontology docs in vault"
-usage: '{"usedTokens":52384,"contextWindow":200000,"updatedAt":1797278249069}'
+usage: '{"usedTokens":76737,"contextWindow":200000,"updatedAt":1797279005554}'
 ---
 
 **user**: i am thinking about how to more valuably organize architectural discussions about the ontology concerning issues, ideas, design considerations, decisions, etc.  which are overall considerations and guiding light (core compass?) for the effort as a whole and which belong more specifically in the individual version subfolder?
@@ -443,3 +443,93 @@ Suggested compendium rule at the top: “Living document. Update in place to ref
 If you want, I can draft both: (1) a tightened “genuine” v0.03.01 Design Guide structure, and (2) a v0.03.01 Compendium skeleton with that reconciliation rule and status fields. I’d keep it no-drift (new files / in-place rewrite only where intended, no note moves).
 <!-- copilot-message {"tools":["Get-Content \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md\" -TotalCount 90 (execute)","Get-Content \"01_Harm_Ontology_Engine\\v0.01.00\\01_Core_Model\\Interdisciplinary_Harm_Ontology_Compendium.md\" -TotalCount 80 (execute)","Get-Content \"04_Resources\\Research\\AI Governance & Safety\\Interdisciplinary_Harm_Ontology_Compendium v2.md\" -TotalCount 80 (execute)"]} -->
 [Timestamp: 2026/12/14 12:56:33]
+
+**user**: i am drawn two ways.  we don't yet have a ttl built to call a single source of truth. that rule makes sense to me retrospectively once a design - envisioned in the design guide and implemented conceptually in the compendium has actually been instantiated as ttl. i dont anticipate doing that lift (and redoing it as it  becomes stale) until later in the design process
+[Timestamp: 2026/12/14 13:02:55]
+
+**ai**: That makes sense, and it’s a reasonable call.
+
+The 2026-11-15 rule (“TTL is single source of truth; compendium generated”) is the right *end state* for an instantiated model. Right now you’re in an earlier phase: design intent and conceptual implementation are moving faster than a stable TTL. Forcing TTL-as-source-of-truth now would create busywork and stale artifacts.
+
+A clean two-stage rule would be:
+
+- **Now (design phase):**
+  - **Design Guide** = normative intent (what we mean to build / rules and commitments).
+  - **Compendium** = living working spec / conceptual implementation record (what is currently decided and coherently modeled). It is hand-maintained, updated in place, and inconsistencies are resolved rather than appended.
+  - **TTL** = partial/experimental only where useful; not the global source of truth yet.
+- **Later (instantiation phase, per scope):**
+  - When a part of the model is actually instantiated in TTL and stabilized, that TTL becomes authoritative for that scope.
+  - The compendium for that scope becomes generated or mechanically checked against TTL (and stops being freely hand-edited for that scope).
+
+To keep this no-drift, I’d put an explicit banner in the v0.03.01 compendium (and a note in the design guide), e.g.:
+
+> Status: living working spec (pre-TTL). Reconciled in place. Authoritative for current conceptual/decided model until corresponding TTL is instantiated; once instantiated, TTL becomes source of truth and this becomes a generated/checked view.
+
+Also worth making this an explicit Decisions_Log entry when you’re ready, so it doesn’t look like an accidental violation of the 2026-11-15 decision.
+
+If you want, next I can create the v0.03.01 compendium skeleton (with that banner + reconciliation rules + status fields) and tighten the existing design guide into the “genuine” design guide. No note moves needed.
+[Timestamp: 2026/12/14 13:02:55]
+
+**user**: yes lets call it a decision
+[Timestamp: 2026/12/14 13:03:43]
+
+**ai**: Logged it in [[Decisions_Log]] (top row, 2026-12-14) as a settled, author-confirmed decision.
+
+**Decision (summary):** for v0.03.01 pre-TTL work, the Design Guide is normative intent and the Compendium is a living, hand-maintained working spec (reconciled in place, not append-only), authoritative for the current decided/conceptual model until corresponding TTL is instantiated. When a scope is instantiated in stable TTL, TTL becomes source of truth for that scope and the compendium becomes generated/checked for that scope. This narrows the timing of the 2026-11-15 “TTL source of truth / compendium generated” rule without rejecting its end state.
+
+**Changed file**
+- `00_Admin_and_Decisions/Decisions_Log.md`
+<!-- copilot-message {"tools":["Get-Content \"00_Admin_and_Decisions\\Decisions_Log.md\" -TotalCount 60 (execute)","Get-Content \"00_Admin_and_Decisions\\Decisions_Log.md\" -TotalCount 15 (execute)","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/14 13:03:43]
+
+**user**: is there anything sufficiently settled - that is currently scattered among notes - that is worthy to centralize in our design guide?
+[Timestamp: 2026/12/14 13:08:05]
+
+**ai**: Yes. A few settled items are central to the v0.03.01 model and are either missing from [[Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale]] or only implied there. The guide currently states the vision/invariants, but not the settled model rules that make those invariants operational.
+
+## Worth centralizing in the Design Guide (high value)
+
+1. **Assessment / Determination lifecycle** (settled 2026-12-02, [[Decisions_Log]])
+   - `HarmAssessment` is an ongoing activity/process; completion is determined by the presence of a linked `HarmDetermination` artifact (no internal state machine).
+   - `HarmDetermination` outcomes: (a) positive assignment of a `PerspectivalHarmCategory` (leaf or mid-tier), (b) neutral/non-harmful finding, (c) failed/inconclusive investigation.
+   - Why in guide: this is core to “harm is an assessment” and prevents divergent implementations.
+   - Currently scattered in: Decisions_Log + [[Harm Ontology v0.03.01 Draft Model]].
+
+2. **Category/catalog structure and perspective plurality** (settled 2026-12-02, revised/superseding 2026-11-28 “one shared broader tree for now”)
+   - Category hierarchies may be perspective-unique; some core concepts may span perspectives.
+   - Catalogs/concept schemes may host perspective-specific branches alongside shared core concepts.
+   - Why in guide: it resolves the real modeling tension the guide currently gestures at but doesn’t specify.
+   - Currently scattered in: Decisions_Log (2026-11-28 row superseded by 2026-12-02 row) + draft model.
+
+3. **Vocabulary/catalog ownership rule (Adopt A, settled 2026-12-07; amended 2026-12-10)**
+   - One home per `PerspectivalHarmCategory` (one catalog/scheme home via `PerspectiveType hasVocabulary skos:ConceptScheme`).
+   - Sharing is stated only by mapping edges, not by shared category membership.
+   - No asserted `skos:broader` crossing catalogs; cross-catalog hierarchy uses `broadMatch`/`narrowMatch` (per amendment). `exactMatch` never inside one catalog; `closeMatch` may be used carefully per the amended rule.
+   - Why in guide: this is a major settled design commitment; without it the guide underspecifies perspective vocabularies.
+   - Currently scattered in: Decisions_Log (2026-12-07 + 2026-12-10 amendment) + hub/spoke handoffs.
+
+4. **Membership/source-of-record rule for category use** (settled 2026-11-28)
+   - `PerspectiveType usesHarmCategory PerspectivalHarmCategory` is the single stored membership record; `skos:inScheme` is generated/checked (not hand-maintained drift-prone duplicate).
+   - Why in guide: short but important “one fact, one place” rule.
+   - Currently scattered in: Decisions_Log only.
+
+5. **Pre-TTL source-of-truth / living-doc rule** (settled 2026-12-14, today)
+   - Design Guide = normative intent; Compendium = living reconciled working spec until TTL instantiation; TTL becomes source of truth per instantiated scope.
+   - Why in guide: prevents the doc pair from drifting or conflicting with the 2026-11-15 end-state rule.
+   - Currently scattered in: Decisions_Log only.
+
+## Centralize, but mostly by pointer (already has a better home)
+- **Namespace/layer split (`ho:` / `hosh:` / `hov:` / `hovoc:`), property definitions in `ho:`** (settled 2026-11-28, 2026-12-09). Already captured in [[03-schema-vocabulary-boundary]] / [[Harm Ontology - Architectural Compass]]; the Design Guide should state the rule briefly and point there, not duplicate the full boundary spec.
+- **Naming/modeling conventions** (Assessment vs Determination, causal boundary vs temporal horizon). Already partly in [[02-naming-and-modeling-conventions]]; guide should include the key ones that affect model meaning.
+
+## Not for the Design Guide (wrong level)
+- Pipeline/process mechanics (engagement caps, gate IDs, exporter batching, critic loops, seeded turn rules) — these are implementation/procedure decisions, not ontology design commitments.
+- Detailed SKOS pair-discipline edge cases beyond the core catalog rule (keep in schema/vocab boundary or a technical note; guide can give the principle).
+
+## Caution (to avoid reintroducing drift)
+- Do **not** centralize the 2026-11-28 “one shared `skos:broader` tree for all categories (for now)” as current policy; it was reopened/superseded by the 2026-12-02 perspective-unique-branches decision.
+- When centralizing, the guide should summarize the settled rule and link to the [[Decisions_Log]] row / source note, rather than copying full rationale text.
+
+If you want, I can draft a tightened v0.03.01 Design Guide (in place, reconciled) that adds these settled sections with Decisions_Log links and a clear “living pre-TTL” banner.
+<!-- copilot-message {"tools":["Select-String -Path \"00_Admin_and_Decisions\\Decisions_Log.md\" -Pattern \"Settled\" | Where-Object { $_.Line -match \"v0.03.01|Harm|Assessment|Determination|hierarchy|catalog|perspective|namespace|hovoc|ho:|compendium|design guide|TTL|source of truth|category|broader|HarmCategory|Factor|CausalRole|Effect\" } | Select-Object -First 40 -ExpandProperty Line | ForEach-Object { $_.Substring(0, [Math]::Min(260, $_.Length)) } (execute)","$patterns = @( 'Reopened & Revised: Category hierarchy can be perspective-unique', 'Assessment completion and HarmDetermination outcomes', 'Single record for perspective-category membership', 'Vocabulary-layer namespace is `hovoc:`', 'Hierarchy: one shared `skos:broader` tree for all categories', 'Adopt A in the vocabulary layer', 'Property definitions live in `ho:`', \"A's mapping clause is amended\", 'Pair discipline: at most one relation per ordered pair' ) $lines = Get-Content \"00_Admin_and_Decisions\\Decisions_Log.md\" foreach ($p in $patterns) { $m = $lines | Where-Object { $_ -like \"*$p*\" } | Select-Object -First 1 if ($m) { \"---\"; $m.Substring(0,[Math]::Min(900,$m.Length)) } } (execute)"]} -->
+[Timestamp: 2026/12/14 13:08:05]
