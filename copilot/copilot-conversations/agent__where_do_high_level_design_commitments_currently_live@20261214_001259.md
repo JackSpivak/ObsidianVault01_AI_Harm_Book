@@ -6,7 +6,7 @@ sessionId: "ses_d8c9b7c61ffesVPWOTC9iZViV4"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":85159,"contextWindow":200000,"updatedAt":1797260679696}'
+usage: '{"usedTokens":86297,"contextWindow":200000,"updatedAt":1797261424712}'
 topic: "High-level design commitments location"
 ---
 
@@ -164,3 +164,10 @@ File kept at the same path (so the index link I added still resolves): `01_Harm_
 Still needs your answer for provenance (recorded in the note): was the §Original-wording text your own writing, or a model answer you pasted as material? If it was a model answer, tell me which model/session so I can attribute it precisely.
 <!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Templates/Design Idea.md","read (read): 00_Admin_and_Decisions/FileClasses/DesignIdea.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md"]} -->
 [Timestamp: 2026/12/14 08:02:03]
+
+**user**: provenance: the pasted text came from Gemini (selection auto, probably Flash or Flash-light)
+[Timestamp: 2026/12/14 08:11:51]
+
+**ai**: Updated. Provenance now reads: Gemini (Google; model selection “auto”, probably Flash or Flash-Lite — exact variant not confirmed), pasted by the author as source material; original Gemini session not recorded. Added a dated development-notes entry for the clarification.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md"]} -->
+[Timestamp: 2026/12/14 08:11:51]

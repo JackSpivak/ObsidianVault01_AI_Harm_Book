@@ -104,8 +104,8 @@ When a spoke vocabulary is mapped into the hub, do we assert a `*Match` edge for
 >
 > Edges that survive both passes with the same predicate can be auto-staged for light review; edges where the two passes disagree on predicate strength (e.g., closeMatch vs. relatedMatch) get flagged for your manual adjudication.
 
-- **Attribution:** Author (material supplied to the vault). The text's own authorship — the author's own words, or a model answer pasted as source material — is not stated; confirm before treating as author-authored prose.
-- **Source:** Obsidian Copilot agent session, 2026-12-14 — [[agent__where_do_high_level_design_commitments_currently_live@20261214_001259|agent__where_do_high_level_design_commitments_currently_live@20261214_001259]].
+- **Attribution:** Gemini (Google; model selection "auto", probably Flash or Flash-Lite — exact variant not confirmed), pasted by the author as source material. Not the author's own prose; not this session's output.
+- **Source:** Pasted into Obsidian Copilot agent session, 2026-12-14 — [[agent__where_do_high_level_design_commitments_currently_live@20261214_001259|agent__where_do_high_level_design_commitments_currently_live@20261214_001259]]. Original Gemini session not recorded.
 - **External references:** W3C SKOS Reference (mapping properties, S22/S27/S41/S44/S45/S46 as cited in [[Decisions_Log]] 2026-12-10); LogMap and AgreementMakerLight named in the text (not verified here).
 
 ## Real-world examples
@@ -143,6 +143,9 @@ When a spoke vocabulary is mapped into the hub, do we assert a `*Match` edge for
   - **Rubric self-check.** The `closeMatch` example (`legal:FraudulentMisrepresentation ↔ hub:EpistemicDistortion`) reads as subtype/instantiation by the `narrowMatch` row's own condition; the `exactMatch` example (`UnauthorizedDataDisclosure ↔ UnlawfulDisclosureOfPII`) fails the interchangeability condition (authorised/unlawful and unauthorised/lawful are both possible). The rubric needs examples that pass their own row, or the rows need tightening.
   - **Guardrail D is the strongest contribution.** Backward check tests hub exclusions, not spoke resemblance. Disagreements on predicate strength should be recorded, not collapsed.
 - Placement in Design Guide (when rewritten): new numbered section after §2, working title *Mapping between layers: hub, spoke, and the alignment pass*. Do not append to §2 (which would silently re-baseline the 2026-11-24 commitments list).
+
+### 2026-12-14 — Provenance clarified (author)
+- Author confirmed the pasted text came from Gemini (Google; model selection "auto", probably Flash or Flash-Lite; exact variant not confirmed). Original Gemini session not recorded. Attribution in Original wording updated to match.
 
 ## Follow-on notes
 - 
