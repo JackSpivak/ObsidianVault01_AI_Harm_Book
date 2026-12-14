@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Organizing ontology docs in vault"
-usage: '{"usedTokens":80817,"contextWindow":200000,"updatedAt":1797267088157}'
+usage: '{"usedTokens":106347,"contextWindow":200000,"updatedAt":1797268707105}'
 ---
 
 **user**: i am thinking about how to more valuably organize architectural discussions about the ontology concerning issues, ideas, design considerations, decisions, etc.  which are overall considerations and guiding light (core compass?) for the effort as a whole and which belong more specifically in the individual version subfolder?
@@ -191,3 +191,105 @@ That gives you a global backlog/prioritization surface *and* a version-specific 
 - Decision rule: a priority/target decision that commits the project is logged in [[Decisions_Log]]; the ledger holds the backlog and its current disposition. That keeps “planned” (ledger) distinct from “committed” (log).
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers"]} -->
 [Timestamp: 2026/12/14 09:50:36]
+
+**user**: if we were to gAther existing notes accordingly can you propose homes for existing notes in thAt visual tree?
+[Timestamp: 2026/12/14 10:12:35]
+
+**ai**: 
+
+## Proposed homes for existing notes (B-lite, no-drift ledger)
+
+Legend: **keep** = already right · **move** = relocate · **promote/link** = make engine-level (alias/leave stub if moved) · **new** = small note to add
+
+```text
+00_Admin_and_Decisions/
+├── Decisions_Log.md                                      [keep] canonical settled decisions
+├── Architecture_Master_Plan - Engine and Writers Room Separation.md  [keep] vault-architecture (not ontology)
+├── Handoff - Architecture Master Plan.md                 [keep]
+├── 2026-12-02 Architecture Master Plan Session.md        [keep]
+└── Admin/
+    └── Sessions/
+        ├── 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes).md   [move from v0.03.01/00_Design_Notes/]
+        └── 2026-12-13 Pipeline v5 Top-Down Settlement.md                               [move from v0.03.01/00_Design_Notes/]
+
+00_Core_Compass/                                          [keep] vault-wide guiding light (CC-*), not feature planning
+
+01_Harm_Ontology_Engine/
+├── _Harm Ontology Bookmark Index.md                      [keep] topic index (HO-*)
+├── 00_Architecture/                                      [new folder] version-transcending ontology architecture
+│   ├── 00 - Ontology Architecture Overview.md            [new] layers/boundaries/data+assessment flow; links down to version notes
+│   ├── 01 - Ontology Invariants and Commitments.md       [promote/link] distilled from Design Guide + HO-000/HO-premise
+│   │      (or move/alias the Design Guide here if you want one constitution file)
+│   ├── 02 - Naming and Modeling Conventions.md           [new/promote] Assessment/Determination, neutrality, DUL rules
+│   └── 03 - Schema-Vocabulary-Profile Boundary.md        [promote/link] points to Vocabulary Crosswalk / hub-spoke decisions
+│
+├── _Indexes_and_Ledgers/
+│   ├── Ontology Roadmap and Feature Ledger.md            [keep/rename] CANONICAL global ledger (currently
+│   │      "v0.03.01 — Feature Roadmap and Change Ledger.md"; keep old name as alias)
+│   │      - owns prioritization across versions: Target, Priority, Disposition, Decision link
+│   ├── Handoff - Harm Ontology.md                        [keep]
+│   └── Handoff - Pipeline v5 Top-Down Proposal.md        [move from v0.03.01/00_Design_Notes/] (cross-workstream handoff)
+│
+├── v0.01.00/                                             [keep] frozen archive
+└── v0.03.01/
+    ├── _Harm Ontology v0.03.01 Bookmark Index.md         [keep]
+    ├── Harm Ontology v0.03.01 Draft Model.md             [keep] release-root model
+    ├── Release Plan - v0.03.01.md                        [new] VIEW ONLY (no duplicated items): goals, exit criteria,
+    │      and links to accepted ledger IDs for this line; regenerated/curated from canonical ledger
+    │
+    ├── 00_Design_Notes/                                  [keep] release-line design work
+    │   ├── Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md  [keep here OR promote to 00_Architecture/]
+    │   ├── Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations.md  [keep; link from 00_Architecture/]
+    │   ├── Harm Ontology v0.03.01 Design Notes - Part 2 - Harmfulness, Imagined Harm and Causal Chains.md    [keep; link from 00_Architecture/]
+    │   │
+    │   ├── decisions/  (optional subfolder)              [optional] settled-for-this-line notes
+    │   │   └── Design Note - Dialog and Enumeration Mechanics (decided).md                 [move]
+    │   │
+    │   ├── proposals/ (optional subfolder)               [optional] open proposals/questions
+    │   │   ├── Design Idea - Vocabulary Placement - Narrative, OWL Classes or Mixed.md     [move]
+    │   │   ├── Design Note - Perspectives, Disciplines, Traditions and Agency (open).md    [move]
+    │   │   ├── Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md  [move]
+    │   │   ├── Design Note - Remedy as Perspectival Classification (proposal).md           [move]
+    │   │   ├── Design Note - Enumeration and Dialog Rules - Sequence, Rationale, Effects and Side Effects (review).md  [move]
+    │   │   └── Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization.md  [move]
+    │   │
+    │   ├── pipeline-v5/ (optional subfolder)             [optional] one workstream's cluster
+    │   │   ├── Design Note - Pipeline v5 - Design Process and Test Results.md              [move]
+    │   │   ├── Design Note - Pipeline v5 - Top-Down Stage Table.md                         [move]
+    │   │   └── Design Note - Pipeline v5 - Module Function Brief.md                        [move]
+    │   │
+    │   └── assessments/ (optional subfolder)             [optional]
+    │       ├── design-note-harm-ontology-v0.03.01-gap-assessment.md                       [move]
+    │       └── design-note-harm-ontology-v0.03.01-structured-inquiry-synthesis.md          [move]
+    │
+    ├── 01_Core_Model/ ... 06_Testing_and_Stress_Tests/  [keep]
+```
+
+## Notes on the key choices
+
+- **Global vs version ledger (no drift):** the canonical ledger is the one in `_Indexes_and_Ledgers/`. `Release Plan - v0.03.01.md` is a *view* (links to IDs / filtered list), never a second editable copy of item rows. If you generate it, generate the version file from the global ledger and mark it read-only; do not generate the global one.
+- **Design Guide placement:** either keep it in `v0.03.01/00_Design_Notes/` (release lineage) and make `00_Architecture/01 - Ontology Invariants...` a thin overview that links to it, or promote the Guide to `00_Architecture/` and alias the old name. Promoting is cleaner long-term but is a move+alias.
+- **Sessions:** the two Pipeline v5 session notes fit your decided convention (sessions centralized) better in `00_Admin_and_Decisions/Admin/Sessions/`, linked from the Pipeline v5 notes/index.
+- **Handoff:** `Handoff - Pipeline v5 Top-Down Proposal.md` fits `_Indexes_and_Ledgers/` beside the other engine handoff/ledger artifacts.
+- **Optional subfolders** inside `00_Design_Notes/` are only for scanability; they don’t change the version/global rule. If you prefer flat folders, keep them flat and rely on the release index + frontmatter `status`.
+[Timestamp: 2026/12/14 10:12:35]
+
+**user**: does this proposal involve any refactoring or repointing any links or hardcoded paths?  or is it simpler since is just reorganizes informative notes?
+[Timestamp: 2026/12/14 10:17:49]
+
+**ai**: Mostly simple — it’s a reorganization of informative notes — with a few small caveats:
+
+- **No hardcoded path/config refactor needed for the notes themselves.** I didn’t find path-based wikilinks to the specific notes proposed for moves (the session/handoff/ledger). References are by note name (e.g. `[[Handoff - Pipeline v5 Top-Down Proposal]]`, `[[v0.03.01 — Feature Roadmap and Change Ledger]]`), so moving a file while keeping its **filename the same** keeps those links working in Obsidian.
+- **No `.base` / script / plugin config changes** are implicated by this proposal (unlike the vault migration). The migration log mentions the ledger, but that’s a historical record, not a live dependency.
+- **Copilot conversation transcripts** contain old path strings in their text; they’re historical logs and shouldn’t be rewritten.
+
+What *would* count as light refactor (only if you choose it):
+
+1. **Renaming the ledger file** (e.g. to a version-neutral name). Avoid unless needed. Safer: keep the filename `v0.03.01 — Feature Roadmap and Change Ledger.md` and just add an alias like `Ontology Roadmap and Feature Ledger`; zero link changes.
+2. **Moving the Design Guide** into `00_Architecture/`. Safe if filename stays the same (name-based links still resolve); add/keep aliases. If any note links to it by full path, that link would need updating (worth a quick grep before moving).
+3. **Subfoldering inside `00_Design_Notes/`** (optional). Same rule: keep filenames unchanged => no wikilink refactor. Folder moves can touch Obsidian’s own cache, but not note content.
+4. **New notes/folders** (`00_Architecture/`, `Release Plan - v0.03.01.md`, overview notes) are additive — no repointing.
+
+So the safe version of this proposal is: **add folders/notes, move only where useful, keep filenames/aliases stable, don’t rename the ledger file**. If you want, I can do a quick pre-move check for path-based links to any specific note before you move it.
+<!-- copilot-message {"tools":["grep (search): ."]} -->
+[Timestamp: 2026/12/14 10:17:49]
