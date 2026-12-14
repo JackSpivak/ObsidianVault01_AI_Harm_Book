@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Organizing ontology docs in vault"
-usage: '{"usedTokens":66990,"contextWindow":200000,"updatedAt":1797266087464}'
+usage: '{"usedTokens":80817,"contextWindow":200000,"updatedAt":1797267088157}'
 ---
 
 **user**: i am thinking about how to more valuably organize architectural discussions about the ontology concerning issues, ideas, design considerations, decisions, etc.  which are overall considerations and guiding light (core compass?) for the effort as a whole and which belong more specifically in the individual version subfolder?
@@ -139,3 +139,55 @@ For this vault, **B-lite** fits best (close to your instinct, minimal disruption
 The litmus test: *would this still be true if v0.03.01 were frozen and v0.04.00 opened?* If yes, it belongs at engine level (`00_Architecture/` or `_Indexes_and_Ledgers/`); if no, it belongs under the version folder. If it orients the whole vault, it belongs in `00_Core_Compass/`. If it is a settled commitment, it must leave a trace in `Decisions_Log.md`.
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_search (other)","glob (search)","grep (search): .","read (read): 00_Admin_and_Decisions/Architecture_Master_Plan - Engine and Writers Room Separation.md","read (read): 00_Admin_and_Decisions/Handoff - Architecture Master Plan.md","read (read): 00_Core_Compass/_README.md","read (read): 00_Core_Compass/_Core Compass Bookmark Index.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","read (read): 01_Harm_Ontology_Engine/_Harm Ontology Bookmark Index.md"]} -->
 [Timestamp: 2026/12/14 09:32:56]
+
+**user**: our feature ledger doesnt yet formalize decisions of what to prioritize for subsequent updates and full versions
+i am thinking that maybe a global ledger would exist at the overall level (core compass or other?) while a version specific ledger might exist at the level of the individual version folder?  maybe one would be generated and readonly so that the two versions don't drift apart?
+[Timestamp: 2026/12/14 09:50:36]
+
+**ai**: 
+
+## Where the ledger belongs
+
+Not `00_Core_Compass/`. The compass holds orientation (vision/principles/framings); a feature/prioritization ledger is planning and delivery. Mixing them blurs “what we stand for” with “what we do next.”
+
+The natural global home is where it already is: `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` (cross-version, engine-wide). The version folder is the right home for *release-specific* scope/acceptance, not for a second copy of the same items.
+
+## The drift problem
+
+Two editable ledgers will drift (same item, different status/priority/target). So the rule should be:
+
+> **One canonical item register; version ledgers are views, not copies.**
+
+That gives you a global backlog/prioritization surface *and* a version-specific plan, with a single source of truth.
+
+## Options
+
+### 1. One canonical ledger + version “release plan” views (recommended, no tooling)
+- **Canonical (global):** keep a single ledger in `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/` (your current [[v0.03.01 — Feature Roadmap and Change Ledger]]). Consider a version-neutral filename/alias over time (e.g. `Ontology Roadmap and Feature Ledger`) since it already carries items that target v4/later.
+- **Version-specific:** add `v0.03.01/` (e.g. `00_Design_Notes/` or a `Release Plan - v0.03.01.md` next to the release index) containing only the *release scope*: “accepted for this line” = links to ledger IDs, plus release goals/exit criteria. No duplicated item descriptions/status.
+- **Prioritization:** formalize it in the canonical ledger, not per copy. Add explicit fields (columns) such as:
+  - `Target` (v0.03.01 / v0.03.x / v0.04.00 / later / unassigned)
+  - `Priority` (P0 must / P1 should / P2 could / P3 later — or Now/Next/Later)
+  - `Disposition` (proposed / accepted-for-target / deferred / dropped) — separate from work `Status`
+  - `Decision` (link to `Decisions_Log` row when accepted/dropped)
+  - `Rationale / value` (one line) and existing `Blocks/Blocked by`
+- **Pros:** minimal change, no drift by construction. **Cons:** the version “plan” is a curated list (manual), but it’s small.
+
+### 2. One canonical ledger + generated read-only version extract (your idea)
+- Canonical stays global; a small script emits `v0.03.01/Release Ledger (generated).md` filtered by `Target = v0.03.01` (or accepted-for-v0.03.01).
+- Mark the extract as generated/read-only (header + `.md` is still editable in Obsidian, so “read-only” is a convention; the real guard is “regenerate, don’t hand-edit”).
+- **Pros:** version folder gets a concrete snapshot; no drift if people obey the rule. **Cons:** needs a script + a regeneration habit; generated files can confuse search/links unless clearly named.
+
+### 3. Atomic item notes + Bases views (zero-drift, higher structure)
+- Make each item (HD/S/…) its own note with frontmatter (`id, type, status, target, priority, disposition, blocks, decision`). 
+- One global Base/view in `_Indexes_and_Ledgers/` (all items, prioritized) and one filtered Base/view in `v0.03.01/` (`target = v0.03.01`). Both read the same notes.
+- **Pros:** no duplication, real filtered “version ledger” views, works with Obsidian Bases. **Cons:** migration effort from the current single-table ledger.
+
+## Practical suggestion
+
+- Treat the **global** ledger as canonical at the engine level (`_Indexes_and_Ledgers/`) — it owns prioritization across versions.
+- Treat the **version** artifact as a *release plan/scope view* for that folder (links/filtered view), not a second ledger.
+- If you want the “generated/read-only” safety: do option 2 only for the version extract, never the other way round (global stays the hand-edited source; version file is derived). Option 3 is the clean end-state if the ledger keeps growing.
+- Decision rule: a priority/target decision that commits the project is logged in [[Decisions_Log]]; the ledger holds the backlog and its current disposition. That keeps “planned” (ledger) distinct from “committed” (log).
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers"]} -->
+[Timestamp: 2026/12/14 09:50:36]
