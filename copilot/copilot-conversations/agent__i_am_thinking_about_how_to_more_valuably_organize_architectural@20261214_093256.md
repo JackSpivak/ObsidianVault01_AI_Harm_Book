@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Organizing ontology docs in vault"
-usage: '{"usedTokens":32867,"contextWindow":200000,"updatedAt":1797277827622}'
+usage: '{"usedTokens":52384,"contextWindow":200000,"updatedAt":1797278249069}'
 ---
 
 **user**: i am thinking about how to more valuably organize architectural discussions about the ontology concerning issues, ideas, design considerations, decisions, etc.  which are overall considerations and guiding light (core compass?) for the effort as a whole and which belong more specifically in the individual version subfolder?
@@ -394,3 +394,52 @@ The tree you pasted ( `00-ontology-overview.md`, `01-core-invariants.md`, `adr/`
 - No bookmark-index refactor was needed (and none done beyond the earlier small pointers).
 <!-- copilot-message {"tools":["New-Item -ItemType Directory -Force -Path \"01_Harm_Ontology_Engine\\00_Architecture\\adr\" | Out-Null; \"ok\" (execute)","write (edit): 01_Harm_Ontology_Engine/00_Architecture/00-ontology-overview.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/01-core-invariants.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/02-naming-and-modeling-conventions.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/03-schema-vocabulary-boundary.md","write (edit): 01_Harm_Ontology_Engine/00_Architecture/adr/README.md","edit (edit): 01_Harm_Ontology_Engine/00_Architecture/README.md"]} -->
 [Timestamp: 2026/12/14 12:48:59]
+
+**user**: great. now im imagining a genuine design guide for v0.03.01 and also a v0.03.01 compendium similar to the v1 and v2 compendium that could be a living document reflecting the accomplished decided implementations of the design guide.  i would want to keep the compendio
+[Timestamp: 2026/12/14 12:54:01]
+
+**ai**: 
+<!-- copilot-message {"tools":["grep (search): .","grep (search): 01_Harm_Ontology_Engine"]} -->
+[Timestamp: 2026/12/14 12:54:01]
+
+**user**: great. now im imagining a genuine design guide for v0.03.01 and also a v0.03.01 compendium similar to the v1 and v2 compendium that could be a living document reflecting the accomplished decided implementations of the design guide. i would want to keep the compendium alive and changing rather than simply accumulating appended content. add new content but resolve inconsistancies with what is already listed
+does this make sense? good idea?
+[Timestamp: 2026/12/14 12:56:33]
+
+**ai**: Yes, it makes sense. It’s a good split, as long as the two documents have different jobs and you make the “source of truth” rule explicit.
+
+## The split
+- **Design Guide (normative / intended design)** — why and by what rules the model is built: vision, commitments, invariants, architecture, naming/modeling rules, what counts as a valid change. It should change only when a real design decision changes. It answers “what are we trying to build, and what must remain true?”
+- **Compendium (living descriptive spec / current implemented-decided state)** — what the model currently contains: layers, classes/properties/relations, definitions, scope notes, examples, status, and links to the decision/ledger/TTL that backs each part. It should be reconciled in place, not append-only. It answers “what is the model right now?”
+
+That gives you a clean pair: guide = constitution/intended design; compendium = current body of the ontology.
+
+## Why “living, reconciled” is the right rule for the compendium
+- Append-only compendiums accumulate contradictions (old definition + new note + exception + “see also”).
+- A reconciled living compendium keeps one current statement per element, with:
+  - current definition/label/scope
+  - status (`Proposed` / `Settled` / `Implemented in TTL` / `Superseded`)
+  - source links ([[Decisions_Log]] entry, ledger ID, design note, TTL/schema location)
+  - a short change note only when needed (not a running log)
+- History belongs in git, [[Decisions_Log]], and [[v0.03.01 - Feature Roadmap and Change Ledger]] — not by leaving stale text in place.
+
+## One thing to resolve explicitly (important)
+There is an earlier settled decision (2026-11-15, in [[Decisions_Log]]) that the `.ttl` is the single source of truth and the readable compendium is generated from the `.ttl`, never hand-edited. That fits v1’s migration/generation goal, but v0.03.01 currently looks more like a working model with partial schema/design artifacts.
+
+So pick one explicit rule for v0.03.01:
+
+1. **Working-spec rule (practical now):** the v0.03.01 compendium is a hand-maintained living spec; `ho-def.ttl`/schema files must be brought into alignment with it, and later a generated view can replace or check it. (Requires consciously superseding/narrowing the 2026-11-15 “never hand-edited” rule for this phase.)
+2. **Generated-rule (strict):** keep the compendium generated/read-only from TTL; don’t hand-edit it. Then the “living” work happens in TTL + small design notes, and the compendium is a build artifact.
+3. **Hybrid (clear but disciplined):** hand-maintained compendium is the human spec until the TTL/generator catches up; mark it `working spec, not generated`. Once generation exists, freeze or replace it with generated output.
+
+My recommendation: **3 (hybrid, explicitly labeled)**. It gives you a genuine living v0.03.01 compendium now, without silently violating the old decision.
+
+## Concrete shape (fits your vault)
+- **Design Guide (normative):** keep/promote [[Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale]] as the genuine design guide (rewrite in place for coherence). Home: `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/` (or link it from `00_Architecture/` as version-specific).
+- **Compendium (living current-state spec):** new note, e.g. `01_Harm_Ontology_Engine/v0.03.01/01_Core_Model/Harm Ontology v0.03.01 Compendium.md` (same role as v1/v2 compendiums, but for v0.03.01). It should mirror the useful v1/v2 compendium structure where it still fits (overview, layer map, taxonomy/model elements, properties/attributes, definitions, citations/provenance), but organized around the v0.03.01 assessment-first model rather than the old v1 meta-category-as-harm structure.
+
+Suggested compendium rule at the top: “Living document. Update in place to reflect the current decided/implemented model; resolve inconsistencies instead of appending contradictory notes. Every non-trivial claim should link to a decision, ledger item, schema artifact, or design note.”
+
+If you want, I can draft both: (1) a tightened “genuine” v0.03.01 Design Guide structure, and (2) a v0.03.01 Compendium skeleton with that reconciliation rule and status fields. I’d keep it no-drift (new files / in-place rewrite only where intended, no note moves).
+<!-- copilot-message {"tools":["Get-Content \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md\" -TotalCount 90 (execute)","Get-Content \"01_Harm_Ontology_Engine\\v0.01.00\\01_Core_Model\\Interdisciplinary_Harm_Ontology_Compendium.md\" -TotalCount 80 (execute)","Get-Content \"04_Resources\\Research\\AI Governance & Safety\\Interdisciplinary_Harm_Ontology_Compendium v2.md\" -TotalCount 80 (execute)"]} -->
+[Timestamp: 2026/12/14 12:56:33]
