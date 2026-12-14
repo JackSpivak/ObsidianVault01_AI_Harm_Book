@@ -6,7 +6,7 @@ sessionId: "ses_d8c9b7c61ffesVPWOTC9iZViV4"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":69380,"contextWindow":200000,"updatedAt":1797233225405}'
+usage: '{"usedTokens":77727,"contextWindow":200000,"updatedAt":1797260074054}'
 topic: "High-level design commitments location"
 ---
 
@@ -139,6 +139,12 @@ Have the LLM evaluate each candidate edge in two directions:
 Edges that survive both passes with the same predicate can be auto-staged for light review; edges where the two passes disagree on predicate strength (e.g., closeMatch vs. relatedMatch) get flagged for your manual adjudication.
 [Timestamp: 2026/12/14 00:27:05]
 
-**ai**: 
-<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","grep (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md"]} -->
+**ai**: Created: [[Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open)]] (`01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/`, `type: design-note`, `status: draft`).
+
+- Your supplied markdown is in **§1 verbatim** (I corrected one table-separator typo I introduced while drafting the file; the text content is unchanged). I didn't reword or relocate any of it.
+- My framing is outside §1: §2 states the two claims and the four guardrails as commitments; §3 notes where the architecture already agrees ([[HO-II.d.3 Hub and Spoke Pattern]], the 2026-12-10 mapping-grade row in [[Decisions_Log]]); §4 flags the load-bearing technical gap (SKOS mapping properties are not inherited, so "map at the highest valid branch" works as a reading convention, not as entailment — the note proposes exporter-side closure as the fix); §5 lists conflicts with settled decisions (`exactMatch` vs one-home-per-category, pair discipline, the exporter/namespace/provenance rules, `hub:` as an undecided prefix); §6–§8 cover rubric repair and open items; §9 says how it enters the Design Guide (a new section after §2, not an append into the 2026-11-24 list).
+- Added to [[_Harm Ontology v0.03.01 Bookmark Index]] under §2 Design notes and decisions.
+
+One provenance point I need you to confirm (I recorded it as unresolved in the note, per the "ask, don't guess" rule): is the §1 text **your own writing**, or **a model answer you pasted in as material**? The attribution line currently reads "supplied by the author, 2026-12-14" and flags the authorship as unstated; I'll make it precise once you tell me. If it was a model answer, I should also record which model/session produced it.
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","grep (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md"]} -->
 [Timestamp: 2026/12/14 00:27:05]
