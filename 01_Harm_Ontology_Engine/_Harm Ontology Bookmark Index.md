@@ -13,6 +13,8 @@ created: 2026-11-14
 
 **Releases:** [[_Harm Ontology v0.03.01 Bookmark Index|v0.03.01]] (active). The frozen v1.0 archive (`v0.01.00/`) gets its own iteration index when the archive is created.
 
+**Architecture (cross-version):** [[Harm Ontology - Architectural Compass]] (guiding light / organization rule) · folder `01_Harm_Ontology_Engine/00_Architecture/` · canonical ledger [[v0.03.01 - Feature Roadmap and Change Ledger]]
+
 ## Bookmarks
 Click the arrow beside an item to open or close its branch.
 

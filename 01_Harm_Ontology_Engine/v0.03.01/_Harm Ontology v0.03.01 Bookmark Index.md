@@ -22,6 +22,8 @@ Status key: **Settled** = logged in the decisions log · **Proposed** = drafted,
   - Temporal split (AssessedHarm past or present, AssessedImaginedHarm future); harmfulness as assessment; causal chains as occurrent structures; modular TBox over a shared ABox.
 - [[Harm Ontology v3.1 - Feature Roadmap and Change Ledger|Change ledger (features S1 to S41, K1 to K5, and others)]] · Proposed
   - Open items with status, blockers and source. Inherited from v3.1; new v0.03.01 items should be added here.
+- [[Release Plan - v0.03.01|Release plan (view only, no-drift)]] A� View
+  - Version-scope pointer to the canonical global ledger; not a second editable ledger.
 - [[Design Note - Generative Council Instrument - Persona Instantiation Conversational Dynamics and Modularization|Design note: generative council instrument (persona, deliberation, modularization)]] · Proposed
   - P1–P9 (persona fidelity, anti-centroid, stochastic turns, uptake, stage separation, generativity, hierarchy, namespace and export, metadata fidelity draft) and decisions D1–D19. P1 is implemented (D17); its budgets now gate stage 01. D19 (§3.1) makes the council an **agent, not a set**: stage 01 assembles it and declares the lens it holds, stages 02–03 the method it follows; the draft model's `Council` becomes a specification (`dul:Collection` rejected).
 - [[Design Note - Remedy as Perspectival Classification (proposal)|Design note: remedy as perspectival classification]] · Draft proposal
