@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Organizing ontology docs in vault"
-usage: '{"usedTokens":76737,"contextWindow":200000,"updatedAt":1797279005554}'
+usage: '{"usedTokens":85716,"contextWindow":200000,"updatedAt":1797279517755}'
 ---
 
 **user**: i am thinking about how to more valuably organize architectural discussions about the ontology concerning issues, ideas, design considerations, decisions, etc.  which are overall considerations and guiding light (core compass?) for the effort as a whole and which belong more specifically in the individual version subfolder?
@@ -533,3 +533,54 @@ If you want, next I can create the v0.03.01 compendium skeleton (with that banne
 If you want, I can draft a tightened v0.03.01 Design Guide (in place, reconciled) that adds these settled sections with Decisions_Log links and a clear “living pre-TTL” banner.
 <!-- copilot-message {"tools":["Select-String -Path \"00_Admin_and_Decisions\\Decisions_Log.md\" -Pattern \"Settled\" | Where-Object { $_.Line -match \"v0.03.01|Harm|Assessment|Determination|hierarchy|catalog|perspective|namespace|hovoc|ho:|compendium|design guide|TTL|source of truth|category|broader|HarmCategory|Factor|CausalRole|Effect\" } | Select-Object -First 40 -ExpandProperty Line | ForEach-Object { $_.Substring(0, [Math]::Min(260, $_.Length)) } (execute)","$patterns = @( 'Reopened & Revised: Category hierarchy can be perspective-unique', 'Assessment completion and HarmDetermination outcomes', 'Single record for perspective-category membership', 'Vocabulary-layer namespace is `hovoc:`', 'Hierarchy: one shared `skos:broader` tree for all categories', 'Adopt A in the vocabulary layer', 'Property definitions live in `ho:`', \"A's mapping clause is amended\", 'Pair discipline: at most one relation per ordered pair' ) $lines = Get-Content \"00_Admin_and_Decisions\\Decisions_Log.md\" foreach ($p in $patterns) { $m = $lines | Where-Object { $_ -like \"*$p*\" } | Select-Object -First 1 if ($m) { \"---\"; $m.Substring(0,[Math]::Min(900,$m.Length)) } } (execute)"]} -->
 [Timestamp: 2026/12/14 13:08:05]
+
+**user**: how about our continuing commitment to hub and spoke as a model for the vocabulary layer?  I will want v0.03.01 to instantiate the details of how we recognize and instantiate hubs as "facets" or orthogonal views or maybe classifications of spoke vocabularies.  also want to instantiate the mechanism for attaching these hubs and appropriate bridgiing mechanisms to the core model so that we can actually test v0.03.01 by mapping against example texts of real world situations/scenarios
+[Timestamp: 2026/12/14 13:14:14]
+
+**ai**: Yes — it belongs in the Design Guide, but split into two layers: a **settled commitment** and a **v0.03.01 instantiation target**.
+
+## 1) Settled commitment (centralize now)
+The guide should state this plainly:
+
+- The vocabulary layer uses a **hub-and-spoke** model (see [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]]).
+- **Hubs** are cross-discipline reconciliation points (plain-named concept hubs); **spokes** preserve discipline/tradition-local terms and meanings.
+- Discipline/tradition vocabularies are not flattened into one universal taxonomy.
+- Per **Adopt A** (2026-12-07, amended 2026-12-10, [[Decisions_Log]]): one home per `PerspectivalHarmCategory` in a perspective/tradition scheme; sharing/similarity is expressed by mapping edges, not duplicate/shared category membership; cross-catalog hierarchy uses mapping (`broadMatch`/`narrowMatch`) rather than asserted cross-catalog `broader`.
+- The vocabulary layer is separate from core ontology structure (`ho:` / `hosh:` / `hov:` / `hovoc:` boundary; see [[03-schema-vocabulary-boundary]]).
+
+That is already supported by vault decisions/notes; the Design Guide just doesn’t currently say it.
+
+## 2) v0.03.01 instantiation target (centralize as target, not as already-settled mechanism)
+What you described is a good v0.03.01 objective, but parts of it still need to be made explicit:
+
+- **Instantiate hub semantics**: define what a hub *is* in v0.03.01 operationally — e.g. a facet, an orthogonal view axis, a classification lens over spoke vocabularies, or a typed mix. (The “facet / orthogonal view / classification” choice is not yet a settled decision; it should become one.)
+- **Instantiate hub construction/recognition rules**: how hubs are identified, named, scoped, versioned, and related to spoke terms (including mapping-grade rules).
+- **Instantiate the bridge to the core model**: explicit mechanism linking spoke/hub vocabulary terms to core-model/judging-layer entities (e.g. category assignments, assessments, factors/roles/effects/cases) so mappings are queryable/testable, not just documented.
+- **Testability goal**: v0.03.01 should be testable by mapping real-world situation/scenario texts against the model through those hub/spoke bridges (producing traceable mappings, gaps, and divergences).
+
+I’d put this in the Design Guide as a “v0.03.01 Commitments / Instantiation Targets” section (clearly marked as target/open design where needed), and also track the concrete mechanism work in the canonical ledger ([[v0.03.01 - Feature Roadmap and Change Ledger]]) as implementation/design items.
+
+A useful rule of thumb: **hub-and-spoke commitment = settled now**; **hub typing + bridge mechanism + scenario-mapping test procedure = v0.03.01 targets to formalize and then settle**.
+<!-- copilot-message {"tools":["Select-String -Path \"00_Admin_and_Decisions\\Decisions_Log.md\" -Pattern \"hub-and-spoke|hub and spoke|spoke\" | Select-Object -First 10 -ExpandProperty Line | ForEach-Object { $_.Substring(0,[Math]::Min(320,$_.Length)) } (execute)","Get-Content \"01_Harm_Ontology_Engine\\v0.03.01\\03_Perspectives_and_Catalogs\\Vocabulary Crosswalk - Concept Hubs and Discipline Schemes.md\" -TotalCount 70 (execute)","Select-String -Path \"00_Admin_and_Decisions\\Decisions_Log.md\" -Pattern \"hub-and-spoke|Vocabulary layer uses\" | Select-Object -ExpandProperty Line | ForEach-Object { $_.Substring(0,[Math]::Min(420,$_.Length)) } (execute)"]} -->
+[Timestamp: 2026/12/14 13:14:14]
+
+**user**: yes. do it.
+I am about to import a conversation with a great deal of detail about the structure, implementation and examples to better flesh out that hub and spoke intention.
+after i do that would it make more sense to add narrative to this target section with links to the discussio?
+[Timestamp: 2026/12/14 13:17:12]
+
+**ai**: Updated [[Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale]] in place (reconciled, not appended).
+
+**What I added/changed**
+- Added the pre-TTL living-doc banner (matches the 2026-12-14 [[Decisions_Log]] decision).
+- Fixed index link to [[_Harm Ontology v0.03.01 Bookmark Index]] and added architecture links.
+- Centralized settled model commitments (with Decisions_Log links): Assessment/Determination lifecycle (2026-12-02), perspective-unique category branches (2026-12-02, superseding the 2026-11-28 shared-tree rule), Adopt A one-home-per-category + 2026-12-10 mapping amendment, membership source-of-record, and `ho:`/`hovoc:` boundary.
+- Added a clear **Hub-and-Spoke Commitment (settled direction)** section (grounded in [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]] / Adopt A / handoffs).
+- Added **v0.03.01 Instantiation Targets** (explicitly marked as targets/open where not yet settled): hub semantics/recognition rules, core-model bridge for traceable mapping, and real-world scenario/text mapping tests.
+
+**Changed file**
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md`
+
+**On your follow-up question:** yes. After you import that conversation, the best pattern is to add a short reconciled narrative in the target section and link to the imported discussion note(s) as the detailed source (and to any resulting design-note/decision/ledger items). Don’t paste the raw transcript into the guide; keep the guide as the stable summary and the imported note as the evidence/detail. I left a placeholder line in section 7 for exactly that.
+<!-- copilot-message {"tools":["Get-Content \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md\" -TotalCount 220 (execute)","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Guide - Vision, Principles, Commitments, Rationale.md"]} -->
+[Timestamp: 2026/12/14 13:17:12]
