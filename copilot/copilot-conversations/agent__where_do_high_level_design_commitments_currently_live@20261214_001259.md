@@ -6,7 +6,7 @@ sessionId: "ses_d8c9b7c61ffesVPWOTC9iZViV4"
 model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
-usage: '{"usedTokens":77727,"contextWindow":200000,"updatedAt":1797260074054}'
+usage: '{"usedTokens":85159,"contextWindow":200000,"updatedAt":1797260679696}'
 topic: "High-level design commitments location"
 ---
 
@@ -148,3 +148,19 @@ Edges that survive both passes with the same predicate can be auto-staged for li
 One provenance point I need you to confirm (I recorded it as unresolved in the note, per the "ask, don't guess" rule): is the §1 text **your own writing**, or **a model answer you pasted in as material**? The attribution line currently reads "supplied by the author, 2026-12-14" and flags the authorship as unstated; I'll make it precise once you tell me. If it was a model answer, I should also record which model/session produced it.
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/HO-II.d.3 Hub and Spoke Pattern.md","grep (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","read (read): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/_Harm Ontology v0.03.01 Bookmark Index.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md"]} -->
 [Timestamp: 2026/12/14 00:27:05]
+
+**user**: except for the frontmatter, this design note is missing all the standard template structure
+[Timestamp: 2026/12/14 08:02:03]
+
+**ai**: Restructured to the `DesignIdea` template (`fileClass: DesignIdea`, `type: design-idea`, `status: seed`, `bookmark: draft`).
+
+What moved where:
+- Your supplied markdown is now in **Original wording** (the template's required verbatim section). Text unchanged except the one table-separator typo I introduced earlier and fixed.
+- My framing is distributed into the standard sections: **Why this is distinct / Anticipated direction / Conceptual territory / The choice / Options considered / Summary / Real-world examples / Why it matters to the book / Open questions / Implementation / Development notes / Follow-on notes / Related**.
+- The detailed technical checks (SKOS inheritance/closure, settled-rule conflicts, rubric self-check, provenance/format cost) sit in the dated **Development notes** entry so the template's top sections stay readable.
+
+File kept at the same path (so the index link I added still resolves): `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md`. The filename still says "Design Note" while the fileClass is `DesignIdea` — consistent with the mixed naming already in that folder; I didn't rename it because renames break links outside Obsidian.
+
+Still needs your answer for provenance (recorded in the note): was the §Original-wording text your own writing, or a model answer you pasted as material? If it was a model answer, tell me which model/session so I can attribute it precisely.
+<!-- copilot-message {"tools":["read (read): 00_Admin_and_Decisions/Templates/Design Idea.md","read (read): 00_Admin_and_Decisions/FileClasses/DesignIdea.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open).md"]} -->
+[Timestamp: 2026/12/14 08:02:03]
