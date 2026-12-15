@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Ontology harvest format origin"
-usage: '{"usedTokens":63880,"contextWindow":200000,"updatedAt":1797355529095}'
+usage: '{"usedTokens":64996,"contextWindow":200000,"updatedAt":1797356011225}'
 ---
 
 **user**: i want to harvest a session. at one point we somehow generated an excellent resulting format that extends what is already in our design idea template.
@@ -191,5 +191,35 @@ updated: 2026-12-15
 **user**: what do you think of this?  do you think this conversation has sufficient realization density to be an applicable distiller target?
 [Timestamp: 2026/12/15 10:26:58]
 
-**ai**: 
+**ai**: Borderline, on the low side - but useful as a small specimen.
+
+**Why it qualifies (barely):**
+- There are a few real distinctions, not just notes: capture/routing vs. distillation; "good format" vs. "wrong default"; "design session" as a topic label vs. realization density as a structural signal.
+- The items connect: provenance recovery -> boundary between jobs -> applicability test.
+- The Part 1/Part 2 archaeology did real evidentiary work (the transcript lines showed the format was user-directed, not a skill feature).
+- It is pre-decision, with open codification questions.
+
+**Why it's thin compared with Part 1/Part 2:**
+- Only ~3 realizations, and they are methodological/reflective rather than structurally consequential to the ontology. Part 1/2 changed what the model could represent; this changes how you might run a workflow.
+- Little live reframing pressure. The main correction was "not the harvester skill," then the rest was clarification.
+- The examples are mostly the same single case (Part 1/2) reused three ways, not multiple independent cases testing the distinction.
+- Entry 1 is partly archaeology/provenance; valuable, but closer to evidence than to a design resolution.
+
+**Judgment:** sufficient as a *worked example* for inspection/codification, not as strong a natural target as the 2026-11-22/23 sessions. A good rule of thumb from this: if you can only produce 2-3 entries without padding, it's borderline; if the entries would be conclusions without representational consequences or concrete pressure-tests, use a normal note/harvest instead.
 [Timestamp: 2026/12/15 10:26:58]
+
+**user**: ok.  lets repeat what we know now to generate the actual markdown note for part 3 in the previous Part1/Part2 sequence. i would also like to keep the title pattern so that the whole sequence follows the pattern. lt looks like it was given the type "note" and the fileclass : "idea"
+
+I will now upload the note (containing the conversation session) that I would like to harvest. it continues part 2 in discovering and categorizing different causal chain approaches. please wait for upload before responding
+[Timestamp: 2026/12/15 10:33:26]
+
+**ai**: Understood. I’ll wait for the session note upload. When it’s here, I’ll harvest it into a Part 3 note in the same sequence/pattern as Part 1 and Part 2 (same structure, `fileClass: Idea`, `type: note`, matching title/frontmatter style).
+[Timestamp: 2026/12/15 10:33:26]
+
+**user**: done
+<!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
+[Timestamp: 2026/12/15 10:34:07]
+
+**ai**: 
+<!-- copilot-message {"tools":["read (read): 00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
+[Timestamp: 2026/12/15 10:34:07]
