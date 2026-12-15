@@ -100,8 +100,8 @@ ho:verbOfInjury a owl:AnnotationProperty ;
     rdfs:isDefinedBy <https://w3id.org/ho/def> ;
     skos:definition "The verb the primary text itself uses for the injuring act, kept in the text's vocabulary instead of being translated into a generic harm word."@en .
 
-ho:harmMechanism a owl:AnnotationProperty ;
-    rdfs:label "harm mechanism"@en ;
+ho:harmCategoryMechanism a owl:AnnotationProperty ;
+    rdfs:label "harm category mechanism"@en ;
     rdfs:isDefinedBy <https://w3id.org/ho/def> ;
     skos:definition "The causal pathway by which the harm is produced, as the primary text states it. Separates sibling categories that share an effect but not a mechanism."@en .
 

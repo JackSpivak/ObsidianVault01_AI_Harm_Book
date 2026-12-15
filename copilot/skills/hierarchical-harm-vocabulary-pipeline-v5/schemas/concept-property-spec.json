@@ -275,13 +275,13 @@
       "rule": "The verb the primary text itself uses for the injuring act, kept in the text's vocabulary. Optional: legal and institutional sources often name the injury without a verb."
     },
     {
-      "property": "ho:harmMechanism",
+      "property": "ho:harmCategoryMechanism",
       "namespace": "ho",
       "kind": "descriptive",
       "type": "string",
       "cardinality": "1",
       "populated_by": "04-metadata-populator",
-      "ledger_field": "harm_mechanism",
+      "ledger_field": "harm_category_mechanism",
       "render": "text",
       "min_words": 12,
       "max_words": 60,

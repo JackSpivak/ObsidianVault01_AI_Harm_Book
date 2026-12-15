@@ -35,7 +35,7 @@
       "author_figure": "Hippocrates of Kos",
       "source_text": "Corpus Hippocraticum, On Ancient Medicine / The Nature of Man",
       "verb_of_injury": "imbalance, corruption, fever, wasting",
-      "harm_mechanism": "Systemic metabolic imbalance of cardinal body fluids causing disease.",
+      "harm_category_mechanism": "Systemic metabolic imbalance of cardinal body fluids causing disease.",
       "domain_of_impact": "somatic/physiological",
       "extraction_notes": "Distinct mechanism from mechanical trauma; do not collapse into generic illness."
     },
@@ -47,7 +47,7 @@
       "author_figure": "Hippocrates of Kos",
       "source_text": "Corpus Hippocraticum, Wounds in the Head / On Joints",
       "verb_of_injury": "wound, fracture, lacerate, crush",
-      "harm_mechanism": "Direct external force causing tissue laceration and bone fracture.",
+      "harm_category_mechanism": "Direct external force causing tissue laceration and bone fracture.",
       "domain_of_impact": "somatic/physical",
       "extraction_notes": "Separate causal mechanism from internal humoral pathology."
     }
@@ -70,7 +70,7 @@
       "archetype": "Somatic & Humoral Pathologist",
       "author_figure": "Hippocrates of Kos",
       "source_text": "Corpus Hippocraticum, On Ancient Medicine / The Nature of Man",
-      "harm_mechanism": "Systemic metabolic imbalance of cardinal body fluids causing disease.",
+      "harm_category_mechanism": "Systemic metabolic imbalance of cardinal body fluids causing disease.",
       "domain_of_impact": "somatic/physiological",
       "debate_origin": "Phase 1 decomposition; preserved against Stoic reduction by scope-integrity rule.",
       "neighbor_notes": "Distinct from acute mechanical trauma (different causal mechanism).",
@@ -89,7 +89,7 @@
       "archetype": "Somatic & Humoral Pathologist",
       "author_figure": "Hippocrates of Kos",
       "source_text": "Corpus Hippocraticum, Wounds in the Head / On Joints",
-      "harm_mechanism": "Direct external force causing tissue laceration and bone fracture.",
+      "harm_category_mechanism": "Direct external force causing tissue laceration and bone fracture.",
       "domain_of_impact": "somatic/physical",
       "debate_origin": "Phase 1 decomposition; mandatory multi-node generation.",
       "neighbor_notes": "Distinct from humoral dyscrasia (external mechanical cause vs internal imbalance).",

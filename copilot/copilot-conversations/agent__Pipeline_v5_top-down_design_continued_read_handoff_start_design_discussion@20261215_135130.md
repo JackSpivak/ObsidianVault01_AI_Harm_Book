@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":65205,"contextWindow":200000,"updatedAt":1797374646740}'
+usage: '{"usedTokens":66637,"contextWindow":200000,"updatedAt":1797375024723}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -671,3 +671,69 @@ This also resolves the earlier draft drift: the v5 proposal’s “injury this l
 
 Would you like to test this distinction across the other fields that feel ambiguous (`domainOfImpact`, `harmfuleffectlocus`, violated good, object class)? That’s probably the fastest way to see if the category-vs-assessed split is general.
 [Timestamp: 2026/12/15 15:43:34]
+
+**user**: ok.  we don't renamae ho:harmMechanism to "assessed..." we do rename it to ho:harmCategoryMechanism.  and please explain in more detail why we keep the schema namespace?  is it a general rule that all properties are "part of" the schema? regardless if they only apply to the vocabulary?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 15:49:59]
+
+**ai**: 
+
+## Why we keep the `ho:` (schema/definition) namespace
+
+In this project the two namespaces have different jobs:
+
+- **`ho:` = `https://w3id.org/ho/def#`** — the ontology *definition* namespace. It defines the terms of the model: classes, properties, their labels/definitions/domain-range intent. (`ho-def.ttl` is this.)
+- **`hovoc:`** — the vocabulary/catalog *instance* namespace. It identifies HarmCategory concept individuals (the `skos:Concept`s in the catalog), e.g. a specific HarmCategory IRI emitted at export.
+
+So a property belongs where the **term is defined**, not where its **subjects live**.
+
+`ho:harmCategoryMechanism` would be a property *about* a HarmCategory concept (subject is a `hovoc:` concept), but the property itself is a term in the ontology definition. That’s why it stays in `ho:`.
+
+## Is this a general rule?
+
+Yes, as the default rule in this stack:
+
+- **Properties / classes / defined terms** go in the schema/ontology namespace (`ho:`, like `skos:`, `dcterms:`, `prov:`).
+- **Instances / concept individuals** go in the instance/vocabulary namespace (`hovoc:` concepts).
+
+This is the same pattern you already have:
+- `skos:prefLabel` is a SKOS property (schema namespace) used on a concept.
+- `dcterms:source` is a DCTERMS property used on a concept.
+- `ho:authorFigure`, `ho:nodeType`, `ho:saturationNote` are `ho:` properties used on `hovoc:` HarmCategory concepts.
+
+A property can apply *only* to vocabulary concepts and still be a schema term. “Applies to vocabulary items” describes its domain/use; it doesn’t mean its IRI belongs in the vocabulary instance namespace.
+
+## What would go in `hovoc:` instead
+
+`hovoc:` would be used for the concept itself, e.g. (illustrative):
+
+```turtle
+hovoc:epistemic-coercion a skos:Concept ;
+  skos:prefLabel "Epistemic coercion" ;
+  ho:harmCategoryMechanism "..." .
+```
+
+Not:
+
+```turtle
+hovoc:epistemic-coercion hovoc:harmCategoryMechanism "..." .  # wrong namespace for the property term
+```
+
+## Practical implication of your rename decision
+
+Renaming `ho:harmMechanism` → `ho:harmCategoryMechanism` is a **core schema change** (not just a skill note change), because it touches:
+- `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` (term definition)
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json`
+- module 04 / any modules referencing it
+- any ledger/export/script/fixture expectations that use the old key
+
+So the rule is clear; the rename is also a migration. (No changes made now.)
+[Timestamp: 2026/12/15 15:49:59]
+
+**user**: got it.  is that a change we can make right now so that we don't need to decide "officially" and implement later.  it seems like the right thing to do
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 15:53:28]
+
+**ai**: 
+<!-- copilot-message {"tools":["grep (search)","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/sample-ledger.json"]} -->
+[Timestamp: 2026/12/15 15:53:28]

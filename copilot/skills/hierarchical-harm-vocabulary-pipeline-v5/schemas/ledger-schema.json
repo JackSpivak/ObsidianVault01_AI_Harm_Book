@@ -203,7 +203,7 @@
           "archetype",
           "author_figure",
           "source_text",
-          "harm_mechanism"
+          "harm_category_mechanism"
         ],
         "properties": {
           "inventory_id": { "type": "string" },
@@ -213,7 +213,7 @@
           "author_figure": { "type": "string" },
           "source_text": { "type": "string" },
           "verb_of_injury": { "type": "string" },
-          "harm_mechanism": { "type": "string" },
+          "harm_category_mechanism": { "type": "string" },
           "domain_of_impact": { "type": "string" },
           "extraction_notes": { "type": "string" },
           "candidate_parent_hints": {
@@ -298,7 +298,7 @@
           "author_figure": { "type": "string" },
           "source_member_id": { "type": "string", "description": "Council member id (ledger.roster[].id) whose tradition names this grouping. Required on an attested parent: the citation G-H5 checks. Ledger-only, not exported as a triple. Absent on a leaf and on an editorialBroaderHarmCategory node." },
           "source_text": { "type": "string" },
-          "harm_mechanism": { "type": "string" },
+          "harm_category_mechanism": { "type": "string" },
           "domain_of_impact": { "type": "string" },
           "debate_origin": { "type": "string" },
           "neighbor_notes": { "type": "string" },
@@ -542,7 +542,7 @@
           "steelman": { "type": "string", "minLength": 1 },
           "critique_type": { "type": "string", "enum": ["omission", "misclassification", "over_abstraction", "scope_collapse", "duplicate"] },
           "response": { "type": "string", "minLength": 1 },
-          "faulted_quote": { "type": "string", "minLength": 1, "description": "Verbatim concept wording the critique faults; must appear in the target's harm_mechanism, source_text or neighbor_notes. Enforced by G-C7." },
+          "faulted_quote": { "type": "string", "minLength": 1, "description": "Verbatim concept wording the critique faults; must appear in the target's harm_category_mechanism, source_text or neighbor_notes. Enforced by G-C7." },
           "duplicate_of": { "type": ["string", "null"], "description": "Required when critique_type is duplicate: the existing concept duplicated. Enforced by G-C8." },
           "misclassified_as": { "type": ["string", "null"], "description": "Required when critique_type is misclassification: the category the concept uses. Enforced by G-C8." },
           "should_be": { "type": ["string", "null"], "description": "Required when critique_type is misclassification: the category the concept belongs under. Enforced by G-C8." },
