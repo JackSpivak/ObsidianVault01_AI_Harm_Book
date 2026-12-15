@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Ontology harvest format origin"
-usage: '{"usedTokens":64996,"contextWindow":200000,"updatedAt":1797356011225}'
+usage: '{"usedTokens":78873,"contextWindow":200000,"updatedAt":1797356587795}'
 ---
 
 **user**: i want to harvest a session. at one point we somehow generated an excellent resulting format that extends what is already in our design idea template.
@@ -220,6 +220,18 @@ I will now upload the note (containing the conversation session) that I would li
 <!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
 [Timestamp: 2026/12/15 10:34:07]
 
-**ai**: 
+**ai**: Created [[Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk]] at `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md`.
+
+Kept the Part 1/Part 2 pattern: same frontmatter shape (`fileClass: Idea`, `type: note`, `status: developing`, `bookmark: draft`), same intro structure, per-entry source quote + the four framings (**extended / accomplished / enabled the model to represent / distinctive**) + **Discussion**, then open items. I also kept the side-by-side crosswalk table and cited the source note ([[00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3|Harm Categories Causal Chain Methodology Part 3]]).
+
+One small deliberate deviation: the entries use **Source wording** instead of **Session wording** because the uploaded material is a source note/content extract, not a timestamped chat transcript. If you want strict pattern consistency, I can rename that label to “Session wording” (or “Session/source wording”).
 <!-- copilot-message {"tools":["read (read): 00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
 [Timestamp: 2026/12/15 10:34:07]
+
+**user**: this is mostly great. can you edit the markdown to preserve the bulleted lists in the original discussion?  also preserve the table structure at the end
+<!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
+[Timestamp: 2026/12/15 10:41:27]
+
+**ai**: Updated [[Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk]] to preserve the original bulleted lists for each disciplinary framing (entries 2–6) and kept the side-by-side crosswalk table at the end intact.
+<!-- copilot-message {"tools":["$path = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md\"; (Get-Content -LiteralPath $path -Encoding UTF8 | Select-Object -First 5) | Out-Null; \"ok\" (execute)","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
+[Timestamp: 2026/12/15 10:41:27]
