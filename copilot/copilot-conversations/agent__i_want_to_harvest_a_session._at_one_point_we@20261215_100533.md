@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Ontology harvest format origin"
-usage: '{"usedTokens":78873,"contextWindow":200000,"updatedAt":1797356587795}'
+usage: '{"usedTokens":81894,"contextWindow":200000,"updatedAt":1797364953248}'
 ---
 
 **user**: i want to harvest a session. at one point we somehow generated an excellent resulting format that extends what is already in our design idea template.
@@ -250,3 +250,10 @@ it needs to
 **ai**: 
 <!-- copilot-message {"tools":["Get-ChildItem \"copilot\\skills\" -Directory | Select-Object -ExpandProperty Name (execute)","New-Item -ItemType Directory -Force -Path \"copilot\\skills\\design-session-distiller\" | Out-Null; \"ok\" (execute)","write (edit): copilot/skills/design-session-distiller/SKILL.md"]} -->
 [Timestamp: 2026/12/15 10:52:26]
+
+**user**: something happened did we finish?
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
+[Timestamp: 2026/12/15 13:02:58]
+
+**ai**: 
+[Timestamp: 2026/12/15 13:02:58]
