@@ -7,7 +7,8 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harvest Hub and Spoke conversation"
-usage: '{"usedTokens":74546,"contextWindow":200000,"updatedAt":1797281057250}'
+usage: '{"usedTokens":100190,"contextWindow":200000,"updatedAt":1797281934724}'
+lastAccessedAt: 1797281764343
 ---
 
 **user**: i am wanting a new design note (or possibly several regarding Hub and Spoke) harvested from a conversation saved as a markdown file.
@@ -48,6 +49,38 @@ Status is `seed` / `bookmark: draft` (external proposal, not adopted; no `Decisi
 also there is another discussion of ideas for populating the rich narrative properties
 [Timestamp: 2026/12/14 13:49:21]
 
-**ai**: 
-<!-- copilot-message {"tools":["$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; for ($i=0; $i -lt $lines.Count; $i++) { if ($lines[$i] -match 'discover|additional branches|leaves|narrative|populate|rich text|scopeNote|definition|editorial|LLM.*match|test.*match|Match properties') { \"LINE $($i+1): \" + $lines[$i].Substring(0,[Math]::Min(200,$lines[$i].Length)) } } | Select-Object -First 60 (execute)","grep (search): Hub and Spoke design in Harm Vocabulary Layer.md","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; for ($i=0; $i -lt $lines.Count; $i++) { if ($lines[$i] -match 'discover|branch|leaf|populate|narrative|candidate|propos|test.*match|match.*test|confidence') { \"L$($i+1): \" + $lines[$i].Substring(0,[Math]::Min(160,$lines[$i].Length)) } } | Select-Object -First 80 (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[814..960] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[959..1105] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[1378..1422] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[1142..1265] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[1265..1378] -join \"`n\" (execute)","write (edit)"]} -->
+**ai**: Added a second harvest note for the parts you pointed out:
+
+- [[Design Note - LLM Spoke Expansion, Narrative Enrichment, and Match Testing (open)]] (`01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - LLM Spoke Expansion, Narrative Enrichment, and Match Testing (open).md`)
+
+It captures (from [[Hub and Spoke design in Harm Vocabulary Layer]] + linked to [[Design Note - Hub and Spoke Mapping Edges - Sparse Authoring and LLM Alignment (open)]]):
+- **LLM discovery/expansion of spoke branches & leaves**: propose candidate narrower concepts (label/definition/scopeNote/parent/source/rationale), place under the most specific parent, use lump/split differentia checks, keep as staged candidates until reviewed.
+- **Rich narrative enrichment (prerequisite)**: minimum narrative bundle for matchable concepts (`prefLabel`, `altLabel`, `definition`, `scopeNote`, `example`, `historyNote`/source, mapping rationale) so matches are based on meaning, not labels.
+- **Multiple `skos:*Match` testing methods**: 9-dimension qualitative identity test, subsumption/category-placement test, predicate-rubric test, forward/backward narrative check, project rule constraints (Adopt A / no in-catalog `exactMatch` / one relation per pair / no asserted cross-catalog `broader`), and provenance/review gating.
+
+Status is `seed` / `bookmark: draft` (no decisions or index updates). If you want, I can also split this into two separate notes (one for spoke expansion+narrative enrichment, one for match-testing methods).
+<!-- copilot-message {"tools":["$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; for ($i=0; $i -lt $lines.Count; $i++) { if ($lines[$i] -match 'discover|additional branches|leaves|narrative|populate|rich text|scopeNote|definition|editorial|LLM.*match|test.*match|Match properties') { \"LINE $($i+1): \" + $lines[$i].Substring(0,[Math]::Min(200,$lines[$i].Length)) } } | Select-Object -First 60 (execute)","grep (search): Hub and Spoke design in Harm Vocabulary Layer.md","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; for ($i=0; $i -lt $lines.Count; $i++) { if ($lines[$i] -match 'discover|branch|leaf|populate|narrative|candidate|propos|test.*match|match.*test|confidence') { \"L$($i+1): \" + $lines[$i].Substring(0,[Math]::Min(160,$lines[$i].Length)) } } | Select-Object -First 80 (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[814..960] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[959..1105] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[1378..1422] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[1142..1265] -join \"`n\" (execute)","$lines = Get-Content \"Hub and Spoke design in Harm Vocabulary Layer.md\" -Encoding UTF8; $lines[1265..1378] -join \"`n\" (execute)","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - LLM Spoke Expansion, Narrative Enrichment, and Match Testing (open).md"]} -->
 [Timestamp: 2026/12/14 13:49:21]
+
+**user**: i thought our template/convention was to include source text supporting the summary b saved verbatim.  where is the source text saved.  Is there an uploaded reference copy somewhere? is it linked in the notes?
+[Timestamp: 2026/12/14 13:54:41]
+
+**user**: i thought our template/convention was to include source text supporting the summary b saved verbatim. where is the source text saved. Is there an uploaded reference copy somewhere? is it linked in the notes?
+[Timestamp: 2026/12/14 13:56:22]
+
+**ai**: You’re right to call that out — I’d included selected excerpts, not the full verbatim source in the notes. I fixed the notes to make the source explicit.
+
+**Where the full verbatim source is saved (reference copies, already in vault):**
+
+- **Gemini/Hub-and-Spoke transcript (full verbatim):** [[Hub and Spoke design in Harm Vocabulary Layer]] (`Hub and Spoke design in Harm Vocabulary Layer.md`, vault root). This is the preserved source copy; it also contains the Gemini link (`https://gemini.google.com/app/023f7e1d8826466a`).
+- **2026-12-07 Copilot conversation (full verbatim):** [[agent__Hub_and_Spoke_Vocab_Catalog_-_resolving_tradition_vocab@20261207_134701]] (`copilot/copilot-conversations/agent__Hub_and_Spoke_Vocab_Catalog_-_resolving_tradition_vocab@20261207_134701.md`).
+
+**Linked in the notes:** yes (and I just updated the “Original wording” sections to state “Full source text (verbatim): …” in all four harvested notes):
+- [[Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open)]] → links [[Hub and Spoke design in Harm Vocabulary Layer]]
+- [[Design Note - LLM Spoke Expansion, Narrative Enrichment, and Match Testing (open)]] → links [[Hub and Spoke design in Harm Vocabulary Layer]]
+- [[Design Note - Catalog Attachment and Category Identity - Origin Home Use (open)]] → links [[agent__Hub_and_Spoke_Vocab_Catalog_-_resolving_tradition_vocab@20261207_134701]]
+- [[Design Note - Council as Generation Profile, Not Owner (open)]] → links [[agent__Hub_and_Spoke_Vocab_Catalog_-_resolving_tradition_vocab@20261207_134701]]
+
+**Convention note:** for the 1422-line transcript I treated the existing vault-root file as the verbatim reference copy (to avoid duplicating/drifting a huge transcript inside multiple notes) and kept selected verbatim prompts/excerpts in the notes. If you want, I can also add a dedicated “Source Appendix” note that embeds the full transcript verbatim under a standard `## Original wording` block (or duplicate the full block into one of the design notes) to match the mapping-edges note pattern more literally.
+<!-- copilot-message {"tools":["edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open).md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - LLM Spoke Expansion, Narrative Enrichment, and Match Testing (open).md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Catalog Attachment and Category Identity - Origin Home Use (open).md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Council as Generation Profile, Not Owner (open).md"]} -->
+[Timestamp: 2026/12/14 13:56:22]

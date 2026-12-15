@@ -80,11 +80,15 @@ The transcript proposes a central OWL class (`HarmType` / `HarmOccurrence`) with
 - **Impossibility-of-complete-harm-specification framing:** cites Young (2025, as named in transcript) to motivate bounded/inspectable structure over completeness.
 
 ## Original wording
-- Author (file title/context): "Hub and Spoke design in Harm Vocabulary Layer" / "First explore an example of a radically divergent perspective/lens on harm (Greek Stoic Tradition) to see how Hub and Spoke mappings might work or break and reflect on design and implementation issues"
-- User prompt (in transcript): "Propose a generic but exhaustive upper level skos:topConcept root for a skos:ConceptSchema specifically designed to be a \"hub\" mapping individual discipline vocabularies describing HarmCategories from various discipline/tradition perspectives"
-- User prompt (in transcript): "these all seem to be organized around the object or target of harm. would i need an entirely different hub if i wanted to organize around, say cause of harm? where would this hub attach to the owl model?"
-- User prompt (in transcript): "would the choice of organizing principle for a hub then be equivalent to \"facets\" or \"aspects\" of the HarmCategories? or am i misusing the terms"
-- Source: [[Hub and Spoke design in Harm Vocabulary Layer]] (vault root). The file contains a Gemini conversation transcript (includes Gemini link: https://gemini.google.com/app/023f7e1d8826466a) and Gemini responses; those responses are external proposal material, not vault decisions.
+- **Full source text (verbatim):** [[Hub and Spoke design in Harm Vocabulary Layer]] (vault root). This is the preserved reference copy/transcript; the note above is a harvest/summary, not a replacement.
+- **Source provenance (from file):** Gemini conversation transcript (link in source file: https://gemini.google.com/app/023f7e1d8826466a). Gemini responses are external proposal material, not vault decisions.
+
+Selected verbatim prompts (from source):
+- "Hub and Spoke design in Harm Vocabulary Layer"
+- "First explore an example of a radically divergent perspective/lens on harm (Greek Stoic Tradition) to see how Hub and Spoke mappings might work or break and reflect on design and implementation issues"
+- "Propose a generic but exhaustive upper level skos:topConcept root for a skos:ConceptSchema specifically designed to be a \"hub\" mapping individual discipline vocabularies describing HarmCategories from various discipline/tradition perspectives"
+- "these all seem to be organized around the object or target of harm. would i need an entirely different hub if i wanted to organize around, say cause of harm? where would this hub attach to the owl model?"
+- "would the choice of organizing principle for a hub then be equivalent to \"facets\" or \"aspects\" of the HarmCategories? or am i misusing the terms"
 
 ## Real-world examples
 - Stoic *kakia* (moral vice/corruption of ruling center) vs bodily/material dispreferred indifferents: same tradition splits "true harm" and "disvalue" by evaluative lens; a locus hub can crosswalk loci while spoke preserves axiology.

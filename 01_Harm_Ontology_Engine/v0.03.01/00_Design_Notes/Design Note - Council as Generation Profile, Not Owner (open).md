@@ -54,6 +54,9 @@ When a fictional council is used to generate a perspective vocabulary, what is t
 - The catalog needs (a) a frame it is for (`PerspectiveType`), (b) an evidence chain ending in documents, and (c) generation provenance (real agent(s), method/profile, time/saturation). A fiction can appear only as (c)'s profile, visibly marked.
 
 ## Original wording
+- **Full source text (verbatim):** [[agent__Hub_and_Spoke_Vocab_Catalog_-_resolving_tradition_vocab@20261207_134701|Copilot agent conversation, 2026-12-07 13:47:01]] (`copilot/copilot-conversations/agent__Hub_and_Spoke_Vocab_Catalog_-_resolving_tradition_vocab@20261207_134701.md`, sessionId `ses_daea5d488ffemcw4rgQ6CS1i2d`). The note above is a harvest/summary; the conversation file is the preserved verbatim record.
+
+Selected verbatim excerpts (from source):
 - Author (2026-12-07): "so here is a tension in my view of the world that possibly breaks the integrity of the ontology itself.
 the councils are all fictitious. they are generative fictional devices used procedurally to artificially operate from a set of perspectival principles and stylistic rules to generate a
 0. classified catalog of harm types that would be
@@ -61,7 +64,6 @@ the councils are all fictitious. they are generative fictional devices used proc
 2. historically and academically grounded in cited evidence
 3. comprehensive - iteratively assembled with a residual sequential value added endpoint"
 - Author (2026-12-07): "any claim that a council owns or produces a catalog of harms would be identical with saying that a perspective owns or produces the catalog because the fictitious council is simply a name for the perspectival and stylistic rules around which it is constructed"
-- Source: [[agent__Hub_and_Spoke_Vocab_Catalog_-_resolving_tradition_vocab@20261207_134701|Copilot agent conversation, 2026-12-07 13:47:01]] (sessionId `ses_daea5d488ffemcw4rgQ6CS1i2d`).
 
 ## Real-world examples
 - Legal council vocabulary run: the "Legal Council" names a procedure for generating legal-perspective harm categories; the real attributable actors are the human author and the model run(s), while the legal tradition is the perspective frame and cited legal sources are the evidence base.
