@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Ontology harvest format origin"
-usage: '{"usedTokens":59643,"contextWindow":200000,"updatedAt":1797354772022}'
+usage: '{"usedTokens":63880,"contextWindow":200000,"updatedAt":1797355529095}'
 ---
 
 **user**: i want to harvest a session. at one point we somehow generated an excellent resulting format that extends what is already in our design idea template.
@@ -68,3 +68,128 @@ A practical split:
 
 If you ever codify it, the key ingredients to preserve would be: session-sourced quotes (with cuts marked), the four framings only where they genuinely apply, a Discussion grounded in concrete examples/intent, and an explicit provenance/caution line about reconstruction vs. transcript-checked wording.
 [Timestamp: 2026/12/15 10:12:27]
+
+**user**: i agree it is a significant distinct pattern. before codifying it i would like to better understand and document what distinction lives in a "design session" as you observe that would enable me to know when it is applicable
+[Timestamp: 2026/12/15 10:17:04]
+
+**ai**: 
+
+## What makes a "design session" (in this sense)
+
+Based on the Part 1/Part 2 example, a design session is not "a session where design was discussed." It is a conversation where the model's *structure* changed under pressure from examples. The output is not a list of ideas to file; it is a set of **realizations** that reshape what the ontology/method can represent.
+
+### Distinguishing signals (observable)
+
+A session is a design session when most of these are true:
+
+- **The unit of progress is a distinction or resolution**, not a task completed or a fact found. (e.g. "ontology as resource, not autonomous judge"; "standard vs. principle"; "AssessedHarm is past/present only".)
+- **Each move extends a prior commitment.** You can point to what it extended, corrected, or split. The entries in Part 1/2 all have a clear "Extended:" anchor.
+- **The move changes representational capacity.** The key test from your own prompt: it enables the model to represent something it previously blurred, dropped, or forced (divergence, projection vs. record, lawful harm, non-agent causal origin).
+- **Examples do real work.** The example is not illustration after the fact; it exposes the flaw or proves the distinction (OSHA violation with no injury; EU/US regulatory divergence; storm sensor error; impaired witness testimony).
+- **The items are connected.** Later entries depend on earlier ones (verdicts -> outputs -> standard/principle -> principles-and-standards pattern -> legal-but-harmful -> enforceability). A flat inbox stub would lose that chain.
+- **There is live reframing/correction.** The user or assistant catches a conflation, renames it, or tightens the role of a concept ("harmfulness is not an ontic property; it is an assessment"). The value is partly in the corrected wording.
+- **It produces open structural commitments**, not just ideas. The note ends with open items / pending decisions / "nothing logged in Decisions_Log yet" - material that may become design ideas or decisions later.
+
+### What it produces (and what it is not)
+
+- Produces: **realizations, distinctions, structural resolutions**, with rationale and representational consequences. The artifact is a consolidated design-notes record.
+- Not the same as: a *Design Idea* (a choice between options, per the harvester/template) - though a design session may surface design ideas/decisions. Not a *harvest* of new atomic topics. Not a status/ledger/admin session (your 2026-11-22 session note is partly that; the design-notes came from the conceptual stretches inside/around it).
+
+### Applicability test (quick)
+
+Use this distillation pattern when you can answer "yes" to most of these:
+
+1. Did the session yield distinctions/resolutions that changed what the model can represent?
+2. Would a reader need the *reasoning and examples* to understand why the change matters (not just the conclusion)?
+3. Do the items form a connected thread that would be weakened if split into unrelated inbox stubs?
+4. Are there verbatim moments (a definition, analogy, example) worth preserving as evidence of intent?
+5. Is the material still pre-decision / pre-log (a record of realizations), rather than already settled?
+
+If the answers are mostly "no" - e.g. the session produced independent ideas, tasks, references, or one-off choices - normal harvesting (or a plain design-idea note) is the better fit.
+
+### A useful name for the distinction
+
+The distinction is **realization density**: how many structurally consequential distinctions the session produced, and how tightly they depend on each other. High realization density -> distill into design notes. Low density / independent items -> harvest as stubs.
+[Timestamp: 2026/12/15 10:17:04]
+
+**user**: this session would be a great example.  it is the beginning of framing the applicability, signals, output and nature of a design session distillation skill.
+
+but the beginning is just archeology trying to find the behavior that led to the method we have the opportunity to codify.  if we ran a similar distiller instruction on the body of this present conversation can you produce for inspection the output that such a distilled note in the format of Harm Ontology v0.03.01 Design Notes - Part 2 - Harmfulness, Imagined Harm and Causal Chains
+[Timestamp: 2026/12/15 10:24:34]
+
+**ai**: 
+
+```markdown
+---
+fileClass: Idea
+type: note
+status: seed
+bookmark: draft
+canonical_id: design-session-distillation-pattern
+tags: [method, harvesting, design-notes, distillation]
+aliases: [Design Session Distillation Pattern, Design Notes Distillation Format]
+created: 2026-12-15
+updated: 2026-12-15
+---
+
+# Design Notes - Design Session Distillation Pattern (Applicability and Format)
+
+*Record of the realizations from the 2026-12-15 session. Each entry gives the wording from the session (quoted, with cuts marked "…"), then four framings: what it **extended**, what it **accomplished**, what it **enabled the model to represent**, and what was **distinctive**. A **Discussion** follows each entry. This is a draft produced for inspection, not a logged method decision. Source conversation: this session (harvest/design-notes format archaeology). Related: [[Harm Ontology v0.03.01 Design Notes - Part 1 - Assessment Architecture and Core Realizations]], [[Harm Ontology v0.03.01 Design Notes - Part 2 - Harmfulness, Imagined Harm and Causal Chains]], [[copilot/skills/idea-harvester/SKILL.md|idea-harvester skill]].*
+
+---
+
+## 1. The design-notes format was a user-directed distillation, not a harvester output
+
+**Session wording (author):** "i want to harvest a session. at one point we somehow generated an excellent resulting format that extends what is already in our design idea template. … How was this note generated in this way. I don't believe this framing/format was in our harvester skilll"
+
+**Session wording (recovered from the source conversation, 2026-11-23):** "each time you recognized a significant insight, distinction, structural resolution etc you typically described ... what it extended, what it accomplished, what it enabled and what was expecially good or distinctive about it - especially in terms of what it enabled the model to represent. … can you redo that file and capture your words verbatim or nearly verbatim to frame each idea …"
+
+- **Extended:** the idea of "harvesting" from a generic capture action into two distinguishable actions: capture/routing and session distillation.
+- **Accomplished:** it located the origin of the Part 1/Part 2 format in an explicit in-chat instruction, not in `idea-harvester` or in the Idea/Design Idea templates.
+- **Enabled the model to represent:** the format as a recoverable method choice with provenance (who asked for it, where, and by what sequence of prompts), rather than as an undocumented skill behavior.
+- **Distinctive:** the method was recovered by archaeology of the producing conversation, so the format's rules can be traced to the user's own prompt rather than inferred from the resulting note alone.
+
+**Discussion.** The Part 1 note looked like it might have come from a harvester run because it was produced from a session and carried structured sections. Reading the producing conversation showed a different origin. The user first asked the assistant to redo the design note around four questions: what an insight extended, what it accomplished, what it enabled, and what was distinctive, especially what it enabled the model to represent. The assistant then rewrote the note with those four framings and quoted its own session wording. The user then asked for a 150–200 word Discussion per entry to recapture wording and intent, and then asked for verbatim excerpts (the photographic analogy; the standards-vs-enforceable-rules examples) to be placed after the session wording. The resulting format was therefore assembled stepwise, under user direction, in response to a specific quality of that session. This matters because a format recovered by inspection alone could be copied as surface structure. Recovered by provenance, it keeps its constraints: quoted session wording, marked cuts, explicit framings, discussion grounded in examples, and a caution when wording is reconstructed rather than transcript-checked.
+
+## 2. Capture/routing and design-session distillation are different jobs
+
+**Session wording (author):** "i am not certain if this framing would be a good general extension of the harvester skill or whether it was more narrowlly applicable to the particular discussion which i anticipated would Benefit from a more Nuanced Instruction."
+
+**Session wording (assistant):** "It reads as **narrowly applicable**, not a good default extension of the harvester. … The harvester captures and routes *discrete* candidates into inbox stubs … This format is a *synthesis* of one design thread into a single durable record."
+
+- **Extended:** the harvester's existing boundary ("creates notes only in the inbox; filing is done by bookmark-index-maintainer") into a second boundary between capture and distillation.
+- **Accomplished:** it identified the main misfit: making distillation the default would mix routing of atomic candidates with interpretive synthesis of a connected thread.
+- **Enabled the model to represent:** two different outputs as legitimate - inbox stubs for later filing, and a consolidated design-notes record for realization-dense sessions - without forcing one workflow to do both.
+- **Distinctive:** the decision rests on the job and the risk, not on whether the format is "good"; the format can be excellent and still be wrong as a default.
+
+**Discussion.** The harvester's job is to answer "what is new here?" or "structure this raw material?" and place candidates where they can be deduped and filed. Its outputs are small, typed stubs with blank/todo sections where judgment is not justified by the source. The design-notes format does something else. It selects connected realizations, preserves wording, and explains why each realization mattered. That is valuable when the session's reasoning would otherwise collapse into conclusions. It is a poor default because many harvested items do not have an "extended / accomplished / enabled / distinctive" shape, and forcing them into it would produce filler. It also carries a reconstruction risk: Part 1 records that wording was reconstructed from chat replies and not checked against the saved transcript, and that some discussion paragraphs elaborated intent. That caution is manageable in a deliberate distillation pass, but dangerous if hidden inside routine harvesting. The practical split is to keep `idea-harvester` for capture/routing and use a separate, explicitly invoked distillation pattern when the session warrants it.
+
+## 3. Realization density is the applicability test for design-session distillation
+
+**Session wording (author):** "before codifying it i would like to better understand and document what distinction lives in a \"design session\" as you observe that would enable me to know when it is applicable"
+
+**Session wording (assistant):** "A design session is not \"a session where design was discussed.\" It is a conversation where the model's *structure* changed under pressure from examples. … The distinction is **realization density**..."
+
+- **Extended:** the earlier "narrowly applicable" judgment into an observable applicability test.
+- **Accomplished:** it named realization density as the marker: structurally consequential distinctions, tightly connected, grounded in examples, and carrying representational consequences.
+- **Enabled the model to represent:** a decision rule for choosing distillation over harvest, based on signals in the conversation rather than on topic labels like "design."
+- **Distinctive:** the test is about the shape of progress in the session (distinctions/resolutions that change what can be represented), not about the session's name, folder, or domain.
+
+**Discussion.** A session can mention design and still be unsuitable for distillation. An admin/ledger session may produce decisions about tracking, while a design session in this sense produces distinctions that alter the model. The observable signals are: the unit of progress is a distinction or resolution; each move extends, corrects, or splits a prior commitment; the move changes representational capacity; examples expose the flaw or prove the distinction; later items depend on earlier ones; live reframing or correction occurs; and the result is pre-decision material with open structural commitments. When those signals are strong, splitting the thread into atomic inbox stubs loses the dependency chain and the reason the distinction mattered. When they are weak - independent ideas, tasks, references, or one-off choices - normal harvest or a plain design-idea note is the better fit. This gives a codification target: a distillation pattern should be invoked by realization density, not by the mere presence of design vocabulary.
+
+---
+
+## Open items arising from these notes
+- What is the right artifact type for a distillation note (Idea, DesignIdea, a new "Design Notes/Distillation" type, or a session-adjacent record)?
+- Should the four framings be required for every entry, or only when they genuinely apply?
+- How strict should provenance be: transcript-checked quotes only, or reconstructed wording allowed with an explicit caution?
+- What trigger/invocation should start the pattern (named mode, separate skill, or manual instruction)?
+- Should the pattern emit follow-on candidates (DesignIdea / Pending Decision) as a final step, or remain record-only?
+```
+[Timestamp: 2026/12/15 10:24:34]
+
+**user**: what do you think of this?  do you think this conversation has sufficient realization density to be an applicable distiller target?
+[Timestamp: 2026/12/15 10:26:58]
+
+**ai**: 
+[Timestamp: 2026/12/15 10:26:58]
