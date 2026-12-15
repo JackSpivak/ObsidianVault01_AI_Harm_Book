@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":56869,"contextWindow":200000,"updatedAt":1797372151957}'
+usage: '{"usedTokens":58419,"contextWindow":200000,"updatedAt":1797373092669}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -470,5 +470,67 @@ The fields that should **not** be finalized early: `ho:neighborNote`, `ho:ontolo
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
 [Timestamp: 2026/12/15 15:09:23]
 
-**ai**: 
+**ai**: Close, but I’d split it into four buckets. Carrying *all* of the table fields as provisional annotations on the proposal would overstate some of them.
+
+## 1. Judgment / placement signature (the 9-dimension set from the note)
+Yes — this is the type-identity/subsumption signature used to judge: same type? distinct? belongs? where?
+
+1. Object Class
+2. Mechanism Type
+3. Cause Type
+4. Violated Good
+5. Evaluative Lens
+6. Modal/Temporal Profile
+7. Agential/Consent Posture
+8. Baseline Type
+9. Emergent Scope
+
+These are primarily **placement-judgment evidence** (thing 1). Some also feed narrative, but their main job is comparability/subsumption.
+
+Small mapping note: current spec already has `ho:harmMechanism` (≈ #2) and `ho:domainOfImpact` (partly touches #1/#9), but not the full 9 as explicit fields. So “plus nine” means adding/defining that signature, not just reusing existing two.
+
+## 2. Source/trace anchor (shared, required early)
+Not one of the 9, but required for both judgment and narrative:
+- citation/locator (`dcterms:source`, `bibliographicCitation` candidate)
+- quote record / grouping statement / attested passage
+- `tradition_boundary` fit / proposer identity
+- `tradition`, `archetype`, `authorFigure` (where attested)
+
+## 3. Early-finalized source-grounded narrative/provenance material
+Yes — carry these early (finalized/frozen as source material), because they’re visible at source and placement-independent:
+- `altLabel`
+- source-grounded content for `skos:note` (rich explanation, no placement claims)
+- source-grounded mechanism content for `skos:definition` (no parent/sibling wording)
+- `skos:example`
+- `ho:usageNote`, `ho:usageExample` (if available)
+- `ho:traditionHistoryNote`
+- `ho:verbOfInjury` (when attested)
+- `ho:harmMechanism`, `ho:domainOfImpact` (and any other attested signature facts)
+- provenance facts/terms as attested
+
+These are the “module 04 can populate/map, not go looking” fields.
+
+## 4. Seeded / later-derived fields (do **not** finalize on proposal)
+Carry only as placeholders/refs or leave empty until the right stage:
+- `ho:neighborNote` (placement-dependent)
+- neighbor-pointing part of `skos:scopeNote` (boundary facts early; neighbor wording later)
+- `ho:ontologyHistoryNote` (process-dependent)
+- `ho:debateOrigin` (process-dependent)
+- `dcterms:created` (set at record creation)
+- `dcterms:contributor` (accumulates)
+- final `prov:wasDerivedFrom` IRIs (process/export-dependent)
+- `ho:saturationNote`, `ho:topConceptJustification`, `skos:broader/narrower`, status (admission/03b/03-owned)
+
+## So the corrected model
+
+A proposed HarmCategory carries:
+
+- **A. Trace/identity anchor** (required)
+- **B. 9-dimension judgment signature** (required/`open` as defined) 
+- **C. Early-finalized source-grounded narrative/provenance material** (placement-independent)
+- **D. Placeholders for placement/process-derived fields** (not finalized)
+
+That’s a bit more precise than “all the above plus nine judgement/assessment fields,” because some of “the above” belong in D, not as provisional finalized proposal annotations. 
+
+One decision this exposes: do you want the 9 dimensions stored as a structured `signature` block (machine-comparable for subsumption tests), separate from the human-readable narrative fields? That would make the admission/promotion gates much cleaner.
 [Timestamp: 2026/12/15 15:09:23]
