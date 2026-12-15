@@ -465,3 +465,10 @@ The clean early-finalize set (source-grounded, placement-independent): `altLabel
 The fields that should **not** be finalized early: `ho:neighborNote`, `ho:ontologyHistoryNote`, `ho:debateOrigin`, `dcterms:created`, `dcterms:contributor`, `prov:wasDerivedFrom` (final IRIs), `ho:saturationNote`, `ho:topConceptJustification`, and any neighbor/parent wording inside `scopeNote`/`definition`.
 <!-- copilot-message {"tools":["glob (search)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/04-metadata-populator.md"]} -->
 [Timestamp: 2026/12/15 15:01:20]
+
+**user**: this looks good to me for now.  so at this point in time we are carrying on a proposed harmcategory:(as provisional annotations) all the above plus nine "judgement/assessment" related fields.  is this correct?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 15:09:23]
+
+**ai**: 
+[Timestamp: 2026/12/15 15:09:23]
