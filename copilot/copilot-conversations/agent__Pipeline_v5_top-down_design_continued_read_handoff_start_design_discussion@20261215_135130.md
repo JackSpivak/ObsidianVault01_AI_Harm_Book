@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":37821,"contextWindow":200000,"updatedAt":1797370967014}'
+usage: '{"usedTokens":39962,"contextWindow":200000,"updatedAt":1797371394083}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -237,3 +237,70 @@ The only thing I’d avoid is making every 9-dimension field mandatory for every
 
 If this fits your thinking, the next concrete step (when you’re ready) is to draft a “proposal evidence bundle” field list and mark each field as: *required at candidate admission*, *required before promotion*, or *04-composed only*. That would connect cleanly to where you said we should start next. Which of those three timing tiers do you want to define first?
 [Timestamp: 2026/12/15 14:41:07]
+
+**user**: i think you speak of "capturing" As though it is one thing. I'm not convinced that it is. I think we have two very distinct things that we need to capture. One is evidence that is judgable for. Whether or not a given harm category belongs in the inventory, and if it does, what level does it belong at?. I think a second thing. That's distinct that we need to capture is. Some notion of what? The. Rich narrative material should be for a particular harm category.. You point out that It might not be best to capture that narrative at this point, but rather some evidence of it. What is that evidence? Is it simply a citation? Record.?  Am I correct in understanding that there are two quite different things we are speaking about when we talk about capturing?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 14:49:13]
+
+**ai**: You’re right — they’re distinct. I collapsed them under “capture,” and that blurs a real boundary.
+
+## Two different things
+
+### 1. Placement-judgment evidence
+**Question it answers:** Does this proposed HarmCategory belong in the inventory at all, and if so where does it belong (top sibling, child of X, merge with Y)? 
+
+**Consumers:** 02b deliberation, admission (03 Phase 0), 03b verification, subsumption/placement checks.
+
+**What it contains (comparative/decisive):**
+- The claim being made: grouping or leaf HarmCategory; proposed placement (`top` / narrower under candidate X).
+- Source trace that makes it *judgable* as attested (grouping statement or instance attestation, quote record, source locator, `tradition_boundary` fit).
+- Boundary/containment: what it covers / does not cover; containment axis.
+- The structural signature needed for comparison: the dimensions that distinguish it (e.g. harm mechanism, harm source/cause type, harmful-effect locus/object class, violated good, evaluative lens, modal/temporal profile, consent posture, baseline, emergent scope — whichever are constrained for this claim).
+- Distinctness/subsumption basis: why not equivalent to an existing candidate; if child, which parent constraints it satisfies/conflicts with.
+
+**“Enough” means:** another member can judge admit/reject/merge/retag/place without guessing.
+
+### 2. Narrative-grounding material
+**Question it answers:** What grounded material should 04 draw on when it composes the rich `skos:`/`dcterms:`/hovoc narrative for this HarmCategory?
+
+**Consumers:** 04 metadata populator (and later human review/export audit).
+
+**What it contains (compositional/source material):**
+- Citation/locator bundle (work, section, page/anchor; stable ids where possible).
+- The relevant verbatim passage(s) / key terms in the tradition’s own wording (not just “see source”).
+- The proposer’s gloss/paraphrase of what the source is saying (seed, not final definition).
+- Scope/boundary notes, including what must not be claimed.
+- Attested labels/aliases/term variants, if present.
+- Any provenance facts 04 must render (author/figure, tradition, perspective/archetype) as attested facts, not inferred prose.
+- Notes on narrative obligations: e.g. “this is a grouping, no verbOfInjury”; “risk/probabilistic profile”; “cross-cutting property, not spine”.
+
+**“Enough” means:** 04 can compose spec-compliant narrative by *rendering captured material*, not by searching the tradition again and deciding what it probably meant.
+
+## Why they’re not the same
+
+| | Placement-judgment evidence | Narrative-grounding material |
+|---|---|---|
+| Main question | Belongs? Where? Distinct? | What should the finished description say, grounded in what? |
+| Used by | deliberation/admission/placement gates | metadata composition (04) |
+| Shape | comparative, structured, gate-readable | source-rich, compositional, renderable |
+| Failure mode if missing | bad admission/placement (wrong tree) | ungrounded/drifting prose (wrong record) |
+| Can be minimal for rejected items? | Yes — must exist to judge | Can be thinner, but the anchors must already be there if captured at proposal time |
+
+They overlap (source, quote, boundary, provenance), but their sufficiency tests differ: a citation plus a dimension-signature may be enough to judge placement, while the same citation may be too thin for 04 to write a good scope note/definition without going back to the text.
+
+## Direct answer to your question
+
+No — it’s not simply a citation record.
+
+A **citation record** is the anchor for both. But:
+- for **placement judgment**, citation alone is insufficient; you also need the structural claim (signature/boundary/placement claim) that the citation is supposed to support.
+- for **narrative grounding**, citation alone is also insufficient; you need the specific passage/terms/gloss/scope/provenance facts that the narrative will be composed from. Otherwise 04 has a pointer but still has to “go looking,” which is the drift you’re worried about.
+
+So I’d name three layers, not one:
+
+1. **Citation/trace anchor** (shared) — where it comes from.
+2. **Judgment evidence** — why it belongs here.
+3. **Narrative grounding material** — what 04 can faithfully say from it.
+
+Layer 1 is necessary for both; layers 2 and 3 are distinct. The design question then becomes: which parts of layer 3 must be captured at proposal time (because they’re only visible at the source), and which can safely be composed later by 04 from layers 1–2? Where do you want to draw that line?
+[Timestamp: 2026/12/15 14:49:13]
