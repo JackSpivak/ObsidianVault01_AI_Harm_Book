@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":26766,"contextWindow":200000,"updatedAt":1797367964827}'
+usage: '{"usedTokens":37821,"contextWindow":200000,"updatedAt":1797370967014}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -86,5 +86,154 @@ build on prior pipeline structure and new available replica in v5 by
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
 [Timestamp: 2026/12/15 14:34:30]
 
-**ai**: 
+**ai**: Read the attached note ([[Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests]]). No files changed.
+
+## What the note gives us (usable test machinery)
+
+The note supplies a concrete test stack we can build gating around (sourced to the pasted snippet, not yet logged in [[Decisions_Log]]):
+
+- **Identity split (§1).** “Same harm” is ambiguous: *token* identity (same event) vs *type* identity (same kind of harm). The pipeline mostly needs type identity; token identity matters only if we ever represent co-occurring distinct harms from one event.
+- **9-dimension type signature (§2).** Type identity is a sufficiency test over: (1) Object Class, (2) Mechanism Type, (3) Cause Type, (4) Violated Good, (5) Evaluative Lens, (6) Modal/Temporal Profile, (7) Agential/Consent Posture, (8) Baseline Type, (9) Emergent Scope. Divergence on any dimension => subtype, orthogonal cross-classification, or distinct taxon (not “same type”).
+- **Subsumption, not equivalence (§3).** Category membership is $Harm_{candidate} \sqsubseteq Category_{existing}$: candidate must satisfy every constrained dimension of the target category and contradict none. Per dimension: specialize/pass, conflict/fail, open/inherit.
+- **Placement tests (§4).** Beyond “does it fit?”: genus–differentia (lowest satisfying parent), spine-vs-attribute choice for cross-cutting harms (polyhierarchy pressure), lump-vs-split when 8/9 match but one conflicts, and a 4-step workflow (profile → filter by lens+violated good → constraint check → resolve granularity).
+- **Open items (§5).** Spine choice, which dimensions are mandatory at which tier, evaluative lens as identity vs assessment layer, cause/perpetrator required-vs-abstracted, core-constraint rule for lump/split, risk-harm handling.
+
+This is structural/semantic machinery. It does not replace the v5 settlement that a HarmCategory/grouping claim needs source traceability (a passage that states the grouping/attestation). The two have to compose: a proposal can be structurally well-formed and still untraced.
+
+## Your rough sketch (0–6), mapped to that machinery
+
+Reading your sketch as a discussion seed (not a proposal):
+
+- **0/0a keep council instantiator, replace 02 enumeration.** Fits: 01 gives `tradition_boundary` (already a v5 settlement); 02 is the right place to change the generation object.
+- **1. Round 1 — each member searches its tradition literature and proposes the most comprehensive list of top-level HarmCategories** (top concepts of a hierarchical vocabulary). This is the top-down move. Two tensions to surface: “most comprehensive list” presses against the cap/shortfall discipline (v5 settled: five is a cap, not a quota; shortfall recorded, no re-offer). And “top-level” is undefined until we pick a provisional spine/constraint profile (top by violated good? by evaluative lens? by emergent scope?).
+- **2. Record proposals in inventory with provenance** (author, tradition, perspective, archetype, literature citation, harmmechanism, harmsource, harmfuleffectlocus, etc.). Good fit with v5 proposal-grade fields + trace. The named fields overlap but don’t identical-match the 9 dimensions (e.g. harmsource ~ cause type; harmfuleffectlocus ~ object class/locus; harmmechanism maps directly; violated good / evaluative lens / baseline / consent posture / modal profile are not named). That’s a design choice, not a bug.
+- **3. Tests for distinctness / other criteria for candidate-list admission.** This is where the note plugs in directly: distinctness = not type-equivalent to an existing candidate (or else synonym/merge); admission = has minimum signature + trace + boundary. The 9-dimension signature gives the comparison surface.
+- **4. Round 2 — deliberation + offer (attack, acknowledge, confirm, expand) one target claim, then offer own comprehensive highest-level claims** (add `skos:narrower` to existing branch or add sibling top node). This is a genuinely new dynamic: it mixes deliberation on a target with generation of next claims in the same turn. It also makes growth moves explicit (child vs sibling-top). Needs a record shape so “attack/acknowledge/confirm/expand” is auditable, not just chat.
+- **5. Test new nodes for subsumption claim** if child of a higher branch. Direct match to note §3/§4: subsumption check on constrained dimensions + genus–differentia (lowest satisfying parent) + lump/split rule on conflict.
+- **6. Iterate to build hierarchy** by finding highest possible siblings or adding children and assessing after each iteration. This gives an iterative growth loop. The open question is the stopping/coverage rule and what “assessing after each iteration” gates (candidate stays? promoted? split?).
+
+## The design choices I think we need to make (to turn this into a v5 framing)
+
+I’d separate the discussion into five objects/decisions. Each one can be settled independently.
+
+### A. The proposal object (what a HarmCategory claim must carry)
+Minimum for *candidate inventory* admission vs. for *promotion/final*. The note suggests a 9-dimension profile; v5 already requires trace/provenance/boundary. We need to decide:
+- Which of the 9 dimensions are required at proposal time, which are “open/inherited” for top groupings, which wait for promotion?
+- How your named fields map (harmmechanism, harmsource, harmfuleffectlocus, etc.) to the 9-dimension signature — are they aliases, a subset, or a parallel schema?
+- Does a top-level grouping proposal need `trace_attests: grouping` (a passage that states the grouping) *and* a dimension profile, or can one substitute early?
+
+### B. Candidate-inventory admission tests (gate into inventory)
+A small, mechanical gate. Candidate possibilities (for discussion):
+- **Trace gate** (v5 settled): resolvable grouping/attestation, inside `tradition_boundary`.
+- **Signature minimum**: enough dimensions filled to be comparable (which ones?).
+- **Distinctness / non-equivalence**: not type-identical to an existing candidate across the required dimensions (else merge/synonym). This uses §2’s sufficiency rule.
+- **Boundary statement**: what the grouping does not cover (already in v5 draft).
+- **Placement intent**: proposed as top sibling, or proposed as child under named candidate (declares the subsumption claim being made).
+
+### C. Conversation dynamics (the new deliberation shape)
+Your sketch proposes: pick one target claim → attack/acknowledge/confirm/expand → offer own claim (sibling top or narrower child). That’s different from 02b batch-anchored turns. Things to decide:
+- Is the unit one target claim per turn, or one grouping + its children (current 02b)?
+- What does each move mean as a record? (e.g. `attack` = dimension-conflict or trace-fail; `acknowledge` = constrained-match; `confirm` = subsumption passes / trace attested; `expand` = propose narrower child or split).
+- Can a member both deliberate and generate in the same turn (your sketch says yes) — and if so, how do we keep generation auditable (the old v4/v5 “no concepts/edges in deliberation” boundary was there for a reason)?
+- How do we preserve anti-centroid / anti-symmetry / no-repeat friction with these new move types?
+
+### D. Subsumption / promotion tests (candidate → final/promoted)
+This is where note §3–§4 becomes the gate:
+- **Subsumption test** (for child placement): every constrained dimension of parent satisfied or specialized; no constrained dimension conflicts. Record per-dimension outcome (specialize / conflict / open).
+- **Genus–differentia**: placed under lowest satisfying parent, not just any satisfying ancestor.
+- **Lump/split rule**: on conflict, widen parent only if accidental over-restriction; otherwise sibling/split. Needs a “core constraint” criterion (note open item 5).
+- **Spine check**: if cross-cutting, which dimension is the tree spine and which are properties (note §4.2, open item 2).
+- **Trace/promotion gate**: still needs G-A2-like attested grouping reading for a `skos:broader` edge? (I’d say yes, but worth stating.)
+- **Critique**: does 03a-style fault-finding still run on promoted HarmCategories?
+
+### E. Iteration / growth rule
+- When does the council add a **top sibling** vs. a **narrower child**?
+- What triggers another round (unread/unresolved target, new child proposed, split required, coverage shortfall)?
+- Stopping condition: saturation? no unresolved proposals? depth/cap? (v5 dropped 10% marginal discovery because the sweep was removed; iteration reintroduces a stopping question.)
+- What is “final”? (e.g. admitted + metadata complete + critique-closed + exportable — or a distinct promoted status?)
+
+## A concrete tension to resolve early
+
+The biggest fork I see: your sketch makes round 4 do *both* deliberation and generation (“attack/confirm… then offer their own…”). The v5 settlement deliberately separated proposal (02), deliberation (02b), and admission/creation (03 Phase 0). If we merge them, we gain conversational momentum but we lose the clean “02 writes no concepts / admission writes no edits” boundary and make replay/gating harder. If we keep them separate, we need to define how the new move types map onto the existing stage boundaries.
+
+I don’t have a recommendation yet — it depends on which property you value more: live iterative growth in one conversational loop, or auditable stage-gated records.
+
+## Where to start?
+
+My suggestion for the next step (discussion only): pick **one** of these and we pin it down before touching the others.
+
+1. **Define the HarmCategory proposal signature** (A) — map your field list to the note’s 9 dimensions and decide required-vs-open by tier. This will make the tests concrete.
+2. **Define candidate-admission vs promotion gates** (B/D) — decide what gets into inventory and what “final” means.
+3. **Define the conversation dynamic** (C/E) — the round structure, move types, and how generation+deliberation coexist with record boundaries.
+
+Which one do you want to think through first? Or if you’d rather, I can take your 0–6 sketch and rewrite it as a neutral “option frame” (keeping your steps, making the implied record/gate points explicit) so we have a single object to mark up.
+<!-- copilot-message {"tools":["read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
 [Timestamp: 2026/12/15 14:34:30]
+
+**user**: lets come back toi where to start in a minute.
+first another open question for me.
+
+Module 4 (i think) is a metadata populator that provides values for rich text narrative regarding collection of skos: dcterms: and hovoc properties that describe each HarmCategory in detail.  I am thinking that it makes sense (and avoids later drift and rework) to extract the necessary values for those rich text fields and store them by category in the inventory.  this is overhead for items that might never be promoted from proposed to accepted/landed.  However i am concerned that if we don't handle the extraction at this stage there may be "ungrounded" search space later if we want the metadata populator to Provide values, and those values have not yet been established.. Somehow it would have to go looking for them and. And reconcile them against whatever is in the inventory which Might be a lossy or drifting process. What do you think?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 14:41:07]
+
+**ai**: Yes — this is a real risk, and the v5 draft already contains a partial answer, but not a full one.
+
+## The tension (as v5 currently frames it)
+
+The stage table settles a split:
+- **02 proposal** carries what is needed to *judge* the claim (trace, quote, boundary, harm_mechanism/domain for leaves, etc.), and explicitly excludes “`skos:definition` in final form, `skos:altLabel`, examples, `dcterms:bibliographicCitation`, usage notes, tradition history, and any `prov:wasDerivedFrom` IRI.”
+- **04 metadata populator** is the only stage judged against `concept-property-spec.json`; it composes the full record. The draft already carries two evidence-to-metadata bridges: `boundary_statement` becomes `skos:scopeNote`, and `gloss` seeds `skos:definition` (rewritten to budget, not copied as final).
+
+The reason for the split is good: if 02 writes full records, rejected proposals become expensive and 04 has nothing real to gate. But your concern points at the gap in that split: **“don’t compose final narrative early” is different from “don’t capture the evidence early.”**
+
+## My view
+
+I think you’re right to capture the *necessary values* early, but they should be stored as **grounded evidence slots** (structured captures), not as 04’s finished rich-text fields.
+
+That gives you the thing you want:
+- 04 has a grounded input bundle per HarmCategory; it **renders/composes** rather than **goes looking**.
+- No ungrounded search space later, no reconciliation against a possibly lossy/drifting inventory memory.
+- The evidence is captured at the moment it is closest to the source (proposal/deliberation), which is when traceability is strongest.
+
+And it avoids the thing the current split is protecting:
+- 04 still owns narrative form, word budgets, cardinality, and spec conformance (`metadata_complete` means the spec is satisfied).
+- A rejected candidate still carries a cheap structured claim, not polished SKOS/dcterms prose.
+- We don’t turn 02 into a metadata stage.
+
+So the rule I’d propose for discussion:
+
+> **Capture evidence at proposal/admission time; compose metadata at 04.**  
+> A proposal/candidate record must hold the source-linked values 04 will need, but 04 remains the only writer of spec-compliant narrative fields.
+
+## What that would mean concretely
+
+For each candidate HarmCategory, the inventory would carry an “evidence bundle” (names tentative) alongside the judgment fields:
+
+- **Identity/provenance evidence**: source member/tradition/perspective/archetype, `source_text`, `quote_record` / grouping statement, author/figure where attested, `tradition_boundary` basis.
+- **Signature evidence** (from the note + your list): harm mechanism, harm source/cause type, harmful-effect locus/object class, violated good, evaluative lens, modal/temporal profile, agential/consent posture, baseline type, emergent scope — with “open / not attested / not applicable” allowed where the tier genuinely doesn’t constrain it.
+- **Placement evidence**: boundary statement, containment axis, proposed parent/child relation claim, why-this-not-that note (lowest satisfying parent / lump-split rationale when relevant).
+- **Promotion evidence**: trace reading id, subsumption check outcome per constrained dimension, dissent/objection refs.
+
+Then 04’s job becomes deterministic in input, not in wording:
+- `skos:definition` ← composed from gloss + signature evidence (within budget)
+- `skos:scopeNote` ← boundary statement (+ placement caveat if needed)
+- `dcterms:bibliographicCitation` / `prov:wasDerivedFrom` ← from captured source/quote/proposal ids
+- `ho:verbOfInjury` / `ho:authorFigure` etc. ← from captured attestation/signature fields (with the `trace_attests` condition)
+
+## The overhead tradeoff
+
+Your overhead concern is real, but it can be bounded:
+- Make the evidence bundle **minimal-but-sufficient** (required slots, small values, citations/ids over prose).
+- Allow explicit nulls like `not_attested` / `open` rather than invented content.
+- Don’t require polished altLabels/examples/usage notes until promotion (or until 04).
+- Optionally mark fields as `needed_for_judgment` vs `needed_for_metadata` so we can see what’s truly extra.
+
+The cost of *not* capturing is worse in the direction you named: 04 would reconstruct from memory/search, which is exactly where ungrounded prose, citation drift, and “looks plausible” values creep in. That’s the same failure mode v5 has been trying to eliminate with trace gates.
+
+## One small design caution
+
+The only thing I’d avoid is making every 9-dimension field mandatory for every top-level grouping at proposal time. Top groupings will often be intentionally “open” on some dimensions (the note’s own §3/§4 point). So the capture rule should be: **required where constrained or attested; explicit `open` where the grouping inherits generality; never invented to fill a slot.**
+
+If this fits your thinking, the next concrete step (when you’re ready) is to draft a “proposal evidence bundle” field list and mark each field as: *required at candidate admission*, *required before promotion*, or *04-composed only*. That would connect cleanly to where you said we should start next. Which of those three timing tiers do you want to define first?
+[Timestamp: 2026/12/15 14:41:07]
