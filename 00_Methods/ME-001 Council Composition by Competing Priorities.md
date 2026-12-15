@@ -66,7 +66,7 @@ The trigger sentence itself:
 > Ensure the experts represent genuinely competing priorities so their advice creates productive tension rather than consensus.
 
 - **Attribution:** Gemini: model and version not recorded (the transcript's final turn refers to the Gemini desktop app).
-- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 2–4 — [[Classical Philosophy Harm Taxonomy Council - Verbatim Transcript]]
+- **Source:** Classical Philosophy Harm Taxonomy Council, exported transcript with no timestamps, turns 2–4 — [[Design Experiment - Classical Philosophy Harm Taxonomy Council - Verbatim Transcript]]
 - **External references:** none in the source.
 
 ## Real-world examples
