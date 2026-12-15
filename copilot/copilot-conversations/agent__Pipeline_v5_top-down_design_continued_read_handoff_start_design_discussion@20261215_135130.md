@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":39962,"contextWindow":200000,"updatedAt":1797371394083}'
+usage: '{"usedTokens":56869,"contextWindow":200000,"updatedAt":1797372151957}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -304,3 +304,164 @@ So I’d name three layers, not one:
 
 Layer 1 is necessary for both; layers 2 and 3 are distinct. The design question then becomes: which parts of layer 3 must be captured at proposal time (because they’re only visible at the source), and which can safely be composed later by 04 from layers 1–2? Where do you want to draw that line?
 [Timestamp: 2026/12/15 14:49:13]
+
+**user**: i am not sure where to draw that line.  It seems to me that there is only up-side to gathering (and essentially finalizing) narrative data immediately because they are only visible at the source.  So composing them later by V 04, sorry not V04 by module 04 from layers one and two seems to invite drift and. Ungrounded prose. Basically the wrong record or content.
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 14:55:11]
+
+**ai**: I think the instinct is right, but “finalize narrative data” hides an important split. The upside is real only for material that is *source-visible*. The risk comes when we also finalize material that is *placement-dependent*.
+
+## Three cases
+
+### 1. Source-visible narrative material — capture immediately, and treat as frozen
+This is the part I agree should be finalized at extraction time (or as close to it as possible), because only the proposing member has the source in view.
+
+Examples:
+- verbatim passage(s) / grouping statement (quote record)
+- full citation locator (work, section, page/anchor)
+- tradition’s own terms/labels for the HarmCategory
+- attested facts stated by the source (author/figure, mechanism, locus, who is harmed, what is violated, modality/risk, etc.)
+- the proposer’s own gloss in their words
+- boundary statement (what it does not cover)
+- “must say / must not say” notes when the source is easy to misread
+
+This should be stored in the inventory record and treated as **evidence of record**. Later stages may reference it, but shouldn’t quietly rewrite it. This directly prevents the drift you’re worried about.
+
+### 2. Placement-dependent narrative — do not finalize until placement is stable
+Some narrative content depends on where the HarmCategory lands:
+
+- a definition that says “a form of…” / “a narrower kind of…” (depends on parent)
+- scope notes that distinguish it from a sibling (depends on which siblings survive)
+- merge notes / “equivalent to / distinct from” wording (depends on admission outcomes)
+- any text that presupposes top vs narrower status
+
+If we finalize this at proposal time, we risk the opposite wrong record: **well-grounded prose attached to the wrong placement**. Top-down iteration makes this likely (retag, merge, split, promote-to-top, demote-to-child).
+
+### 3. Spec-compliant metadata fields — compose late, but constrain tightly
+These are the finished `skos:` / `dcterms:` / hovoc fields (`skos:definition` within budget, `skos:scopeNote`, citation fields, `prov:wasDerivedFrom`, etc.).
+
+I wouldn’t “finalize” these at proposal time. I’d make module 04 a **constrained renderer**, not a researcher:
+
+- 04 may compose only from the frozen source-visible material (case 1) + the admitted placement/edge decisions (case 2).
+- 04 may not add new claims, new citations, or new mechanism/violated-good facts that aren’t already in the captured record.
+- If required narrative material is missing, 04 fails/gaps the field rather than inventing it.
+
+That gives you the upside you want (no “go looking,” no ungrounded prose) without making 02/03 responsible for final spec formatting before the concept is stable.
+
+## So the line I’d draw
+
+- **Finalize now:** source-visible evidence/material (layer 1 + the source-grounded part of layer 3). Immutable except for correcting an obvious transcription error.
+- **Derive later:** placement-sensitive wording and spec-shaped fields (module 04), but mechanically constrained to finalized material.
+- **Never do:** let 04 search/reconstruct narrative meaning from outside the captured record.
+
+The key question back to you: when you say “narrative data,” do you mean (a) the source passages/terms/facts/gloss that 04 should render from, or (b) the actual finished `skos:definition`/`scopeNote` text? 
+
+If (a), I’m fully with you — capture/freeze it immediately. If (b), I’d only finalize after admission/placement is settled, with 04 limited to constrained rendering. Which of those did you have in mind?
+[Timestamp: 2026/12/15 14:55:11]
+
+**user**: good point.  but placement independant narrative - explanation, bibliographicCitation, traditionHistoryNote, tradition, archetype, perspective etc. should and could be inventoried and finalized early so that Module04 simply uses it to populate triples.  do you agree?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 14:58:25]
+
+**ai**: I agree, with one guardrail.
+
+## Agreement
+
+For fields whose truth does not depend on where the HarmCategory ends up in the tree, early capture + early finalization is better than late composition. It avoids the exact drift you’re pointing at, and it makes module 04 mostly a **populator/validator** (map fields to triples, check spec/cardinality/format) instead of a prose author.
+
+The fields you named mostly fit:
+
+- `bibliographicCitation` — source fact; finalize early.
+- `tradition` — source/roster fact; finalize early.
+- `archetype`, `perspective` — proposal/context facts (as long as they’re the proposing tradition’s attested framing, not an inferred label); finalize early.
+- `traditionHistoryNote` — usually source-grounded and placement-independent; finalize early if it states how the tradition frames the category.
+- `explanation` — often can be finalized early *if* it explains the category on its own terms, grounded in the source.
+
+## The guardrail (placement-independence test)
+
+A field is safe to finalize early only if it stays true under these changes: retagged to a different parent, promoted to top, moved as a sibling, or merged with an equivalent proposal.
+
+So the rule would be:
+
+> Finalize early when the field is **source-grounded and placement-independent**.  
+> Defer (or store as constrained seed) when the field embeds a **placement claim**.
+
+Examples of placement claims that can sneak in:
+- “a narrower kind of X…” / “under Y…”
+- “unlike sibling Z…” (sibling set may change)
+- “this top-level category…” (may not remain top)
+- merge-dependent wording (“combines A and B…”)
+
+So `explanation` / `traditionHistoryNote` should be finalized early, but with a simple writing constraint: no parent/sibling/level language unless that relation is itself an attested fact being recorded separately.
+
+## What this means for module 04
+
+Module 04 would then:
+- **copy/map** finalized placement-independent fields into the right `skos:`/`dcterms:`/hovoc properties;
+- **check** requiredness, format, cardinality, and word/shape constraints;
+- **compose only** the small residue that is genuinely placement-dependent (or derived from admitted edge decisions);
+- **fail/gap** if a required source-grounded field is missing, rather than inventing it.
+
+That keeps the record grounded and makes 04’s work auditable.
+
+The one thing I’d make explicit in the schema is a field status like `finalized_at_source` vs `derived_after_placement` (or equivalent). That way we don’t lose the distinction you just clarified. Do you want `explanation` treated as fully `finalized_at_source` in your model, or as `finalized_at_source` with a “no placement claims” constraint?
+[Timestamp: 2026/12/15 14:58:25]
+
+**user**: please list a table of all the rich narrative annotation fields and their design status as placement dependant/independant and why.
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 15:01:20]
+
+**ai**: Based on the current v5 spec (`copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json`) and [[04-metadata-populator]] (module 04). “Placement” here means the HarmCategory’s eventual tree position: top sibling vs narrower child, which parent, merge/split/retag outcomes.
+
+## Legend
+- **Independent** — stays true if the category is retagged, promoted to top, moved, or merged (assuming the merged concept is the same harm).
+- **Placement-dependent** — depends on tree position, neighbors, or branch decisions.
+- **Process-dependent** — not about tree placement, but not fully knowable at initial proposal time (depends on pipeline events/timing).
+- **Mixed** — core content is source-grounded, but the field can easily absorb placement/process claims.
+
+| Field | 04 card. | Status | Why | Early-finalize? |
+|---|---|---|---|---|
+| `skos:prefLabel` | 1 | Mixed | The name is source/proposer-grounded, but a merge or boundary clarification can force a rename. | Finalize a provisional label early; allow revision on merge/split. |
+| `skos:altLabel` | 0..n | Independent | Synonyms/terms of art come from the source tradition; not a tree-position claim. | Yes (as attested). |
+| `skos:definition` | 1 | Mixed | Spec requires mechanism/pathway (“what is done, to what, by what pathway”) — source-grounded. But it becomes placement-dependent if written as “a form of X…” or to contrast a parent/sibling. | Finalize the **mechanism content/facts** early; render final spec text after placement, with a no-placement-claim constraint. |
+| `skos:scopeNote` | 1 | Placement-dependent | Spec says “inclusion criteria and the near cases this category excludes; points outward to the neighbour”. Neighbors/boundaries change with placement, merge, or split. | Capture source-grounded boundary/exclusion facts early; finalize the neighbor-pointing note after placement stabilizes. |
+| `skos:note` | 1 | Mixed (should be independent) | Rich narrative about why it counts as harm/how lived/what turns on it. Core is source-grounded, but writers can smuggle in hierarchy/neighbor claims. | Yes, early, if constrained to source-grounded explanation (no parent/sibling/level claims). |
+| `skos:example` | 1..3 | Independent | Concrete world instances of the phenomenon; not tree placement. | Yes (source-grounded/attested examples). |
+| `ho:usageNote` | 0..1 | Independent | Assessor test/evidence/mistake-to-avoid; about applying the category, not where it sits. | Yes. |
+| `ho:usageExample` | 0..2 | Independent | Worked application/case classification; not tree placement. | Yes. |
+| `skos:editorialNote` | 0..1 | Mixed | Caveats/tensions may be source-related (independent) or about unresolved placement/merge (process/placement). | Capture source caveats early; add placement/merge caveats after deliberation. |
+| `ho:neighborNote` | 0..1 | Placement-dependent | Explicitly names “the category it is most likely to be confused with” and boundary. The nearest confusable neighbor can change. | No (or only provisional). Finalize after placement/neighbor set is known. |
+| `skos:historyNote` | 0..1 | Mostly independent | General reception/reuse/reclassification in later scholarship; external. “Reclassification” is historical, not this tree’s placement. | Yes, when grounded in sources. |
+| `ho:ontologyHistoryNote` | 1 | Process-dependent | Internal ontology life: pass, merge, split, absorption, reversal, and why. Many events happen after proposal/admission. | No. Seed/start early if useful, but finalize only after placement/admission/critique events settle. |
+| `ho:traditionHistoryNote` | 1 | Independent | Doctrinal lineage: how the tradition treats the harm across texts/commentaries. Source-grounded; not this pipeline’s tree. | Yes (this is a strong early-capture candidate). |
+| `ho:tradition` | 1 | Independent | Roster/persona tradition; source/proposal fact. | Yes. |
+| `ho:archetype` | 1 | Independent | Functional archetype from persona header; proposal fact. | Yes. |
+| `ho:authorFigure` | 0..1 | Independent | Historical figure anchoring the text; source fact. (Conditional under current spec: required for text-anchored concept; exempt for editorial broader HarmCategory.) | Yes. |
+| `ho:verbOfInjury` | 0..1 | Independent | The primary text’s own verb; source fact. (v5 draft also conditions this on `trace_attests: instance`.) | Yes, when attested. |
+| `ho:harmMechanism` | 1 | Independent | Causal pathway as the source states it; core identity/signature evidence. | Yes. |
+| `ho:domainOfImpact` | 1 | Mostly independent | Sphere of life harmed (bodily/psychic/relational/political/material/spiritual). Source-grounded, though scoping can interact with merge. | Yes, provisional-to-final early. |
+| `ho:debateOrigin` | 1 | Process-dependent | Council exchange/member/round/move or inventory entry that produced the category. Not knowable until deliberation/admission occurs. | No. Record incrementally; finalize at/after admission. |
+| `dcterms:source` | 1..n | Independent | Working anchors (author/work/locus); source fact. | Yes. |
+| `dcterms:bibliographicCitation` | 0..n | Independent | Formatted work citation, carried verbatim; source fact. | Yes. |
+| `prov:wasDerivedFrom` | 0..n | Mixed / process-dependent | Points to predecessor resource IRIs. The *source/proposal record* identity may be known early; final concept/predecessor IRIs or cross-record links may be known only at/after admission/export. | Capture source-record/proposal ids early; finalize IRIs at admission/export. |
+| `dcterms:created` | 1 | Process-dependent | Date entry created in this catalog (not source date). | Set when the catalog record is created (admission/record creation), not at source reading. |
+| `dcterms:contributor` | 1..n | Process-dependent | Author figure plus pipeline stages that wrote the record. Stages/contributors accumulate through the pipeline. | Seed with author figure/proposer early; finalize when record is complete. |
+
+## Not 04-populated (but relevant to the same question)
+
+| Field | Populated by | Status | Why |
+|---|---|---|---|
+| `ho:saturationNote` | 03-perspective-iterator | Placement/process-dependent | Explains why a branch was not expanded further; depends on branch growth decisions. |
+| `ho:topConceptJustification` | 03b-hierarchy | Placement-dependent | Written only when held at top; names candidate parents tested and why they failed. |
+| `skos:broader` / `skos:narrower` | 03b-hierarchy (v4) / admission+03b (v5 draft) | Placement-dependent | The placement itself. |
+| `skos:related` / `skos:closeMatch` | 03-perspective-iterator | Placement/identity-dependent | Non-hierarchical links depend on the final concept set and boundaries. |
+| `ho:nodeType` | 03b-hierarchy | Placement/type-dependent | Structural role; also under Decision 1B reconsideration in v5. |
+| `ho:status` | 03-perspective-iterator / 04 | Process-dependent | Lifecycle state. |
+
+## Practical read
+
+The clean early-finalize set (source-grounded, placement-independent): `altLabel`, `example`, `usageNote`, `usageExample`, `traditionHistoryNote`, `tradition`, `archetype`, `authorFigure`, `verbOfInjury`, `harmMechanism`, `domainOfImpact`, `dcterms:source`, `dcterms:bibliographicCitation`, plus the source-visible *content* behind `skos:note` and `skos:definition`.
+
+The fields that should **not** be finalized early: `ho:neighborNote`, `ho:ontologyHistoryNote`, `ho:debateOrigin`, `dcterms:created`, `dcterms:contributor`, `prov:wasDerivedFrom` (final IRIs), `ho:saturationNote`, `ho:topConceptJustification`, and any neighbor/parent wording inside `scopeNote`/`definition`.
+<!-- copilot-message {"tools":["glob (search)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/04-metadata-populator.md"]} -->
+[Timestamp: 2026/12/15 15:01:20]
