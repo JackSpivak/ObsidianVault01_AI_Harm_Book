@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":63317,"contextWindow":200000,"updatedAt":1797374003381}'
+usage: '{"usedTokens":65205,"contextWindow":200000,"updatedAt":1797374646740}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -619,3 +619,55 @@ For each of the 9 dimensions, we need to pick one:
 My initial take: `ho:harmMechanism` aligns most with #2 but should remain the source-stated pathway (core schema meaning). #2 Mechanism Type may need to be a separate judgment-signature value (or a controlled derivation). `ho:domainOfImpact` is its own schema field (sphere of life) and should not be repurposed to mean Object Class (#1) or Emergent Scope (#9). But we should map all 9 explicitly before deciding. Want to do that mapping table next?
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","read (read): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl"]} -->
 [Timestamp: 2026/12/15 15:32:27]
+
+**user**: wondering if this helps.
+i am thinking that the ho:harmMechanism is actually part  the much larger epistemic endeavor to discover, identify and assess harm.  in that regard it might be more properly and expressively named (in semantic alignment with its function) as ho:assessedHarmMechanism.  the mechanism we are speaking of here is an attribute of a HarmCategory which is quite different from an assessed harm (which might be identified with and characterized by a HarmCategory). So perhaps we need a distinct name more like hovoc:harmCategoryMechanism? to also keep it in the vocabulary namespace
+
+is this overcomplexifying or is this a clarifying insight?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 15:43:34]
+
+**ai**: It’s a clarifying insight — specifically because it forces the token/type (assessed-harm vs. HarmCategory) distinction into the property names. But I’d adjust the direction.
+
+## Why the insight is real
+
+The note’s §1 split applies here:
+- **HarmCategory** = type-level concept in the vocabulary (`skos:Concept` in a `hovoc:` catalog). Its properties describe what *kind* of harm this is.
+- **Assessed harm** = a particular identified/characterized harm (instance/claim in an assessment context). Its properties describe what happened / was assessed in that case.
+
+Those are different subjects. A mechanism stated for a category (“this kind of harm is produced by…” ) is not the same thing as a mechanism observed in an assessed case (“this harm was produced by…”). Same relation shape, different level.
+
+## But the current `ho:harmMechanism` is already category-level
+
+Current `ho-def.ttl` definition:
+
+> “The causal pathway by which the harm is produced, as the primary text states it. Separates sibling categories that share an effect but not a mechanism.”
+
+That is category-level (separates sibling categories). The spec also places it on catalog category records. So renaming *this* property to `ho:assessedHarmMechanism` would move it in the wrong direction relative to its current definition/use.
+
+## So the clarification is
+
+There are (at least) two distinct things that need distinct names:
+
+| Thing | Subject | What it means | Naming direction |
+|---|---|---|---|
+| Category mechanism (what we have now) | HarmCategory (`skos:Concept`) | The causal pathway characteristic of this *kind* of harm, as the source states it; distinguishes sibling categories. | Current `ho:harmMechanism` is already this in meaning. If renamed for clarity, something like `ho:harmCategoryMechanism` / keep name but tighten definition to “category-level”. |
+| Assessed-harm mechanism (future/other layer) | An assessed harm instance/claim | The causal pathway by which *this particular assessed harm* was produced/characterized. | This would be the `ho:assessedHarmMechanism`-like name. Different subject, likely different layer. |
+
+## Namespace note (small but important)
+
+`ho:` (in this project) is the ontology/definition namespace (`https://w3id.org/ho/def#`) used for predicates/properties. `hovoc:` is used for vocabulary/catalog concept IRIs. So a property would normally be minted as `ho:...`, not `hovoc:...` — even if it applies to a HarmCategory. The “category vs assessed” distinction belongs in the property name/definition, not in swapping `ho:`/`hovoc:` prefix.
+
+## My take
+
+Not overcomplexifying — it’s a real semantic distinction. The adjustment I’d make:
+
+- Don’t rename current `ho:harmMechanism` to “assessed…”; its definition is category-facing.
+- Do make the category-level subject explicit in our v5 language (and consider whether the `ho:` definition should say “for this HarmCategory / harm type”).
+- Reserve “assessed…” naming for instance/assessment-level properties if/when that layer is modeled.
+- Apply the same check to `ho:domainOfImpact` (sphere of life of the harm type/category vs. domain impacted in a specific assessed case) and to the 9 signature dimensions.
+
+This also resolves the earlier draft drift: the v5 proposal’s “injury this leaf names” was neither a category mechanism pathway nor an assessed mechanism — it was a third thing. 
+
+Would you like to test this distinction across the other fields that feel ambiguous (`domainOfImpact`, `harmfuleffectlocus`, violated good, object class)? That’s probably the fastest way to see if the category-vs-assessed split is general.
+[Timestamp: 2026/12/15 15:43:34]
