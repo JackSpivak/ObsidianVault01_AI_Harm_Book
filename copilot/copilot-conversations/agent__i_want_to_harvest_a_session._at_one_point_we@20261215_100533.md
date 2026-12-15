@@ -257,3 +257,10 @@ it needs to
 
 **ai**: 
 [Timestamp: 2026/12/15 13:02:58]
+
+**user**: something must be happening behind the scenes.  i asked last turn and the indicator says still working
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
+[Timestamp: 2026/12/15 13:18:05]
+
+**ai**: 
+[Timestamp: 2026/12/15 13:18:05]
