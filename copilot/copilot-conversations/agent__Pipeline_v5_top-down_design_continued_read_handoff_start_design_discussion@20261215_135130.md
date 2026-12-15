@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":83736,"contextWindow":200000,"updatedAt":1797375411525}'
+usage: '{"usedTokens":106594,"contextWindow":200000,"updatedAt":1797378289023}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -796,6 +796,11 @@ Main sources: `ho-def.ttl`, `concept-property-spec.json`, [[Vocabulary Crosswalk
 These sit on different subjects:
 
 - **HarmCategory-level (type signature):** `ho:domainOfImpact` (sphere of life harmed), mechanism, object class, emergent scope, violated good etc. — describes *this kind of harm*.
-- **Perspective/lens-level:** `socialScope`, `developmentalAltitude`, `moralCircle`, `spatialScope`, `scaleValidity`
+- **Perspective/lens-level:** `socialScope`, `developmentalAltitude`, `moralCircle`, `spatialScope`, `scaleValidity` — describes *the lens/assessor*.
+- **Assessed-harm/instance-level (future):** where a particular assessed harm fell, for whom, at what scale.
+
+So `domainOfImpact` should not be replaced by altitude/moralCircle/socialScope; they answer different questions. The cleanup needed is: (1) fix the `domain_of_impact` enum drift against core schema (or deliberately revise the core schema enum), and (2) decide whether HarmCategory needs separate fields for *object class / effected entity kind* and *emergent scope* (note dims #1/#9) in addition to `ho:domainOfImpact` (sphere of life). 
+
+Which of those two do you want to tackle first: reconciling `domainOfImpact`’s enum/meaning, or mapping the note’s #1/#9 (“object class / emergent scope”) against it?
 <!-- copilot-message {"tools":["grep (search)","glob (search)","grep (search): 01_Harm_Ontology_Engine","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Module Function Brief.md"]} -->
 [Timestamp: 2026/12/15 16:42:40]
