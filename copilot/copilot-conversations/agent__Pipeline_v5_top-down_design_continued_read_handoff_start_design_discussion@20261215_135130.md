@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":58419,"contextWindow":200000,"updatedAt":1797373092669}'
+usage: '{"usedTokens":63317,"contextWindow":200000,"updatedAt":1797374003381}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -534,3 +534,88 @@ That’s a bit more precise than “all the above plus nine judgement/assessment
 
 One decision this exposes: do you want the 9 dimensions stored as a structured `signature` block (machine-comparable for subsumption tests), separate from the human-readable narrative fields? That would make the admission/promotion gates much cleaner.
 [Timestamp: 2026/12/15 15:09:23]
+
+**user**: when you say structure signature block - do you still mean human readable json that is also machine readable/consumable because it is structured as a "judgement signature" block in the json?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 15:26:12]
+
+**ai**: Yes — exactly that.
+
+I mean a normal JSON object in the record (human-readable in the ledger/notes) with stable field names, so the same block can be:
+- read and argued over by people,
+- checked mechanically by gates/scripts (presence, allowed values, dimension-by-dimension subsumption, conflict detection).
+
+Not prose-only, and not something non-human. Just structured JSON.
+
+For example (illustrative only):
+
+```json
+"judgment_signature": {
+  "object_class": { "value": "individual person", "status": "constrained", "source": "quote/proposal ref" },
+  "mechanism_type": { "value": "deception", "status": "constrained", "source": "..." },
+  "cause_type": { "value": "human agent or institution", "status": "open", "source": "..." },
+  "violated_good": { "value": "epistemic autonomy", "status": "constrained", "source": "..." },
+  "evaluative_lens": { "value": "capability / epistemic justice", "status": "constrained", "source": "..." },
+  "modal_temporal_profile": { "value": "chronic / cumulative", "status": "constrained", "source": "..." },
+  "agential_consent_posture": { "value": "non-consensual manipulation", "status": "constrained", "source": "..." },
+  "baseline_type": { "value": "counterfactual worsening", "status": "constrained", "source": "..." },
+  "emergent_scope": { "value": "individual", "status": "constrained", "source": "..." }
+}
+```
+
+The exact shape is debatable (flat strings vs objects with `status/source`), but the idea is the same: human-readable values, fixed keys, machine-checkable structure. That fits the existing v5 pattern (proposal/admission/turn records are also JSON blocks in the design).
+[Timestamp: 2026/12/15 15:26:12]
+
+**user**: lets resolve harmMechanism question before deciding
+ho:harmMechanism is in core schema namespace.
+I think we need to determine if the core schema property is exactly the same "thing" we are talking about here in the skill because if we populate it it will be used elsewhere as well.  also, ho:domainOfImpact has a similar issue. maybe i am confused - they seem to be quite distinct from your table:
+ho:harmMechanism	1	Independent	Causal pathway as the source states it; core identity/signature evidence.	Yes.
+ho:domainOfImpact	1	Mostly independent	Sphere of life harmed (bodily/psychic/relational/political/material/spiritual). Source-grounded, though scoping can interact with merge.	Yes, provisional-to-final early.
+
+can you explain your concern in more detail
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 15:32:27]
+
+**ai**: The concern is name collision + schema commitment.
+
+`ho:harmMechanism` and `ho:domainOfImpact` are **core ontology properties** (declared in `ho-def.ttl`, with downstream use). If the skill populates them with a meaning different from the schema definition, we create silent drift: the same predicate will carry different kinds of values depending on where it was produced.
+
+## What the core schema actually says
+
+From `ho-def.ttl`:
+
+- **`ho:harmMechanism`** — “The causal pathway by which the harm is produced, as the primary text states it. Separates sibling categories that share an effect but not a mechanism.” (Spec: 12–60 words, required.)
+- **`ho:domainOfImpact`** — “The sphere of life the harm falls on: bodily, psychic, relational, political, material, spiritual. Used to test whether two concepts share a unit of analysis.” (Spec: 1–8 words, controlled short phrase.)
+
+## Where the collision shows up
+
+| Term in play | What it means there | Same as core `ho:` property? |
+|---|---|---|
+| `ho:harmMechanism` (core schema) | Causal **pathway** as the source states it (narrative, 12–60 words); separates siblings sharing an effect but not a mechanism. | — (authoritative) |
+| v5 draft proposal `harm_mechanism` (stage table §1.2) | “One line: the injury this **leaf names**. Required for a leaf.” | **No.** “Injury named” drifts toward violated good / harm description, not causal pathway. This is a semantic drift in the draft. |
+| Note dimension #2 Mechanism Type | **Type** of process (coercion, deception, physical force) for identity/subsumption comparison. | **Close, but different grain.** #2 is a classificatory type label; `ho:harmMechanism` is the source-stated pathway description. Related (one can inform the other), not identical. |
+| `ho:domainOfImpact` (core schema) | **Sphere of life** harmed: bodily, psychic, relational, political, material, spiritual. | — (authoritative) |
+| v5 draft proposal `domain_of_impact` (stage table §1.2) | Enum `physical \| relational \| political \| epistemic \| institutional \| ontological`. | **Conflicts.** Different value set from the schema/spec. Also mixes “sphere of life” with epistemic/institutional/ontological categories. |
+| Note dimension #1 Object Class | **Kind of entity affected** (individual, ecosystem, institution). | **No.** Entity kind ≠ sphere of life. |
+| Note dimension #9 Emergent Scope | Individual vs systemic/relational/group-level impairment. | **No.** Overlaps intuitively, but not the same test. |
+| Your “harmful effect locus” (sketch) | Ambiguous: where the effect lands? | **Unclear.** Could be read as object class, domain of impact, or locus of harm — needs mapping. |
+
+## Why this matters
+
+1. **Downstream corruption.** `ho:harmMechanism` / `ho:domainOfImpact` are used elsewhere as schema properties. If the skill stores a “mechanism type label” or “injury named” under `ho:harmMechanism`, consumers won’t know which semantics they’re getting.
+2. **Comparison grain mismatch.** The 9-dimension signature needs values that are comparable for subsumption (type-level: “deception”, “coercion”). The `ho:` fields need source-stated pathway/sphere descriptions. A type label can be derived from a pathway, but replacing the pathway with the label loses source fidelity.
+3. **Enum conflict already exists.** The v5 draft’s `domain_of_impact` enum disagrees with `ho-def.ttl`/spec. That has to be resolved before we treat it as the same field.
+4. **Coverage gaps.** The 9 dimensions include Violated Good, Evaluative Lens, Baseline, Consent Posture, Modal/Temporal, Emergent Scope — none of which map to `ho:harmMechanism` or `ho:domainOfImpact`. So the two `ho:` fields are not “the 9 dimensions”; they’re at most partial overlaps.
+
+## The decision this forces
+
+For each of the 9 dimensions, we need to pick one:
+
+- **Map to existing `ho:` field** (same meaning, same value shape) — reuse it.
+- **Derive from existing `ho:` field** (e.g. a mechanism-type label derived from `ho:harmMechanism` pathway) — store separately, don’t overwrite the `ho:` field.
+- **New proposal-only judgment field** (not in core schema) — keep in the judgment signature block; don’t mint as `ho:` unless/until schema decides.
+- **New core-schema candidate** — only if it’s truly the same thing the ontology needs everywhere.
+
+My initial take: `ho:harmMechanism` aligns most with #2 but should remain the source-stated pathway (core schema meaning). #2 Mechanism Type may need to be a separate judgment-signature value (or a controlled derivation). `ho:domainOfImpact` is its own schema field (sphere of life) and should not be repurposed to mean Object Class (#1) or Emergent Scope (#9). But we should map all 9 explicitly before deciding. Want to do that mapping table next?
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","read (read): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl"]} -->
+[Timestamp: 2026/12/15 15:32:27]
