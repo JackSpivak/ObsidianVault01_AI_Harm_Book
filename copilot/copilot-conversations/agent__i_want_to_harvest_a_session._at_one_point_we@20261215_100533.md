@@ -235,3 +235,18 @@ One small deliberate deviation: the entries use **Source wording** instead of **
 **ai**: Updated [[Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk]] to preserve the original bulleted lists for each disciplinary framing (entries 2–6) and kept the side-by-side crosswalk table at the end intact.
 <!-- copilot-message {"tools":["$path = \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md\"; (Get-Content -LiteralPath $path -Encoding UTF8 | Select-Object -First 5) | Out-Null; \"ok\" (execute)","write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
 [Timestamp: 2026/12/15 10:41:27]
+
+**user**: I think we have enough to go on to build a design distiller
+it needs to 
+0. preview the conversation looking for the applicability signals above and advise with a choice to continue or not
+1. replicate the formating we used here
+2. include the yaml frontmatter
+3. include the provenance record statement following the frontmatter
+4. preserve any bulleting and tables or other visual/structural devices the original discussion used for clarity or grouping
+5. reference the current design level in the title (as in the current example)
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
+[Timestamp: 2026/12/15 10:52:26]
+
+**ai**: 
+<!-- copilot-message {"tools":["Get-ChildItem \"copilot\\skills\" -Directory | Select-Object -ExpandProperty Name (execute)","New-Item -ItemType Directory -Force -Path \"copilot\\skills\\design-session-distiller\" | Out-Null; \"ok\" (execute)","write (edit): copilot/skills/design-session-distiller/SKILL.md"]} -->
+[Timestamp: 2026/12/15 10:52:26]
