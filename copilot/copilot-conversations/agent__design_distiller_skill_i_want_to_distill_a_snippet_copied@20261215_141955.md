@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Snippet input for design distiller"
-usage: '{"usedTokens":25947,"contextWindow":200000,"updatedAt":1797369708949}'
+usage: '{"usedTokens":33345,"contextWindow":200000,"updatedAt":1797370017088}'
 ---
 
 **user**: design distiller skill
@@ -288,3 +288,16 @@ If a core constraint conflicts
 Continue with distillation? Reply with **yes** (and any subtitle/Part/placement changes), **adjust** (tell me what to change), or **cancel**.
 <!-- copilot-message {"tools":["glob (search)","grep (search): 01_Harm_Ontology_Engine"]} -->
 [Timestamp: 2026/12/15 14:20:45]
+
+**user**: Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md
+[Timestamp: 2026/12/15 14:24:43]
+
+**ai**: Created the distillation note (Step 0 preview confirmed by your target-name reply):
+
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md|Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests]]
+
+Placement: alongside the v5 skill in `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/` (no existing v5 design-notes sequence was found). I kept the exact title/filename you specified.
+
+Provenance/format notes (per the skill): source is recorded as the pasted conversation snippet from this session (not a saved transcript file), quotes are taken from that snippet with `…` cuts, and the note includes the four framings + Discussion for each of the 4 entries, plus open items. I noted the likely voice-to-text “arms/horn” → “harms/harm” in the provenance. Nothing was logged to [[Decisions_Log]] and I did not file/bookmark-index the note.
+<!-- copilot-message {"tools":["glob (search)","grep (search): .","Get-ChildItem -Path \"copilot/skills\" -Directory | Select-Object -ExpandProperty Name (execute)","Get-ChildItem -Path \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5\" -Recurse -File | Select-Object -ExpandProperty FullName | ForEach-Object { $_.Replace((Get-Location).Path + '\\','') } (execute)","write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 14:24:43]
