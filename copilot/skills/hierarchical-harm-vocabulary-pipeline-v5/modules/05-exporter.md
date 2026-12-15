@@ -104,7 +104,7 @@ Every non-empty ledger field appears in this table or in *Explicitly not exporte
 | `author_figure` | `ho:authorFigure` |
 | `source_text` | `dcterms:source` |
 | `verb_of_injury` | `ho:verbOfInjury` |
-| `harm_mechanism` | `ho:harmMechanism` |
+| `harm_category_mechanism` | `ho:harmCategoryMechanism` |
 | `domain_of_impact` | `ho:domainOfImpact` |
 | `extraction_notes` | `skos:note` |
 

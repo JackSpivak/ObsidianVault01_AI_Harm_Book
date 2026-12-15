@@ -301,8 +301,8 @@ $knownMember = @('id', 'historical_figure', 'tradition', 'archetype', 'dimension
     'dimension_word_counts', 'rival_ids', 'centroid_note')
 $knownDims = @('core_perspective', 'mental_models', 'communication_style', 'rules_of_engagement', 'blind_spots_and_friction')
 $knownInv = @('inventory_id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text',
-    'verb_of_injury', 'harm_mechanism', 'domain_of_impact', 'extraction_notes', 'candidate_parent_hints')
-$knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_member_id', 'source_text', 'harm_mechanism',
+    'verb_of_injury', 'harm_category_mechanism', 'domain_of_impact', 'extraction_notes', 'candidate_parent_hints')
+$knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_member_id', 'source_text', 'harm_category_mechanism',
     'domain_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
     'related_ids', 'close_match_ids', 'origin_hint_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15',
     'last_changed_pass', 'absorbed_into')
@@ -676,7 +676,7 @@ foreach ($item in (Sort-Obj-Natural $inventory 'inventory_id')) {
     Add-Text $m "ho:authorFigure" $item.author_figure
     Add-Text $m "dcterms:source" $item.source_text
     Add-Text $m "ho:verbOfInjury" $item.verb_of_injury
-    Add-Text $m "ho:harmMechanism" $item.harm_mechanism
+    Add-Text $m "ho:harmCategoryMechanism" $item.harm_category_mechanism
     Add-Text $m "ho:domainOfImpact" $item.domain_of_impact
     Add-Text $m "skos:note" $item.extraction_notes
     Add-Subject (Get-Iri $id) $m

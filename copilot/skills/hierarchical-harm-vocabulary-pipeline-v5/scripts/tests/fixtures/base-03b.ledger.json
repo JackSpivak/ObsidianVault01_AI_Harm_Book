@@ -6,8 +6,8 @@
     { "id": "M02", "historical_figure": "Fixture B", "tradition": "Fixture B", "archetype": "Fixture" }
   ],
   "raw_inventory": [
-    { "inventory_id": "INV-F-01", "prefLabel": "Harm to body", "tradition": "Fixture A", "archetype": "Fixture", "author_figure": "Fixture", "source_text": "fixture", "harm_mechanism": "fixture" },
-    { "inventory_id": "INV-F-02", "prefLabel": "Harm to psyche", "tradition": "Fixture B", "archetype": "Fixture", "author_figure": "Fixture", "source_text": "fixture", "harm_mechanism": "fixture" }
+    { "inventory_id": "INV-F-01", "prefLabel": "Harm to body", "tradition": "Fixture A", "archetype": "Fixture", "author_figure": "Fixture", "source_text": "fixture", "harm_category_mechanism": "fixture" },
+    { "inventory_id": "INV-F-02", "prefLabel": "Harm to psyche", "tradition": "Fixture B", "archetype": "Fixture", "author_figure": "Fixture", "source_text": "fixture", "harm_category_mechanism": "fixture" }
   ],
   "concepts": [
     { "id": "AC-01", "prefLabel": "Concept one", "broader_ids": [], "top_concept_justification": "" },

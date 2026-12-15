@@ -6,8 +6,8 @@
     { "id": "R-02", "tradition": "Fixture Beta" }
   ],
   "concepts": [
-    { "id": "AC-01", "prefLabel": "Concept one", "tradition": "Fixture Alpha", "source_text": "fixture", "harm_mechanism": "fixture mechanism for concept one", "neighbor_notes": "", "last_changed_pass": 1 },
-    { "id": "AC-02", "prefLabel": "Concept two", "tradition": "Fixture Beta", "source_text": "fixture", "harm_mechanism": "fixture mechanism for concept two", "neighbor_notes": "", "last_changed_pass": 1 }
+    { "id": "AC-01", "prefLabel": "Concept one", "tradition": "Fixture Alpha", "source_text": "fixture", "harm_category_mechanism": "fixture mechanism for concept one", "neighbor_notes": "", "last_changed_pass": 1 },
+    { "id": "AC-02", "prefLabel": "Concept two", "tradition": "Fixture Beta", "source_text": "fixture", "harm_category_mechanism": "fixture mechanism for concept two", "neighbor_notes": "", "last_changed_pass": 1 }
   ],
   "critiques": [
     { "critique_id": "CR-001", "target_concept_id": "AC-01", "critic_member_id": "R-02", "pass_number": 1,

@@ -38,7 +38,7 @@ Each critique is one entry in `ledger.critiques[]`:
 | `steelman` | yes | The strongest version of the concept's mechanism and provenance, grounded in its `source_text`. |
 | `critique_type` | yes | One of `omission`, `misclassification`, `over_abstraction`, `scope_collapse`, `duplicate`. |
 | `response` | yes | The specific omission, misclassification, abstraction, collapse or duplication. |
-| `faulted_quote` | yes | The concept wording the critique faults, copied verbatim from the target's `harm_mechanism`, `source_text` or `neighbor_notes`. Enforced by G-C7. |
+| `faulted_quote` | yes | The concept wording the critique faults, copied verbatim from the target's `harm_category_mechanism`, `source_text` or `neighbor_notes`. Enforced by G-C7. |
 | `duplicate_of` | required if `critique_type` is `duplicate` | The existing concept id this concept duplicates. Enforced by G-C8. |
 | `misclassified_as` | required if `critique_type` is `misclassification` | The category the concept currently uses. Enforced by G-C8. |
 | `should_be` | required if `critique_type` is `misclassification` | The category the concept belongs under. Enforced by G-C8. |
@@ -58,7 +58,7 @@ For each concept, select a critic from the roster by seeded choice, `(run_seed, 
 No member critiques more than three concepts in one pass; a fourth assignment is reassigned by the same seeded order to the next eligible member, exactly as an over-cap engagement turn is reassigned in 02b. The cap is procedural, not a gate: a finished ledger whose load exceeds three means the rule was not applied.
 
 ### Step 2 — Steelman before critiquing
-Write the `steelman` first, from the concept's own `source_text` and `harm_mechanism`. If the steelman cannot be grounded in the source text, the concept has a `textual_provenance_fail` and is not critiqued on mechanism. Record that as the critique's `stop_condition`.
+Write the `steelman` first, from the concept's own `source_text` and `harm_category_mechanism`. If the steelman cannot be grounded in the source text, the concept has a `textual_provenance_fail` and is not critiqued on mechanism. Record that as the critique's `stop_condition`.
 
 ### Step 3 — Critique
 Read the concept text and copy the exact wording the critique faults into `faulted_quote` before writing the response. If the fault cannot be anchored to wording the concept actually contains, the critique is aimed at the wrong thing: either the concept already excludes it, or the fault belongs to a concept the tree lacks. Both are recorded as their own outcome, not as a fault in this concept.
@@ -87,7 +87,7 @@ This stage records consequences; it never writes them into the tree. Stage 03 Ph
 
 **G-C6 — Null is not saturation.** The gate result must not describe a pass in which every critique is a null as saturated. A pass made only of reasoned nulls is recorded with `saturation_reached: false` and a note that it does not establish completeness.
 
-**G-C7 — Located fault.** Every critique has a non-empty `faulted_quote`, and that quote appears in the target concept's `harm_mechanism`, `source_text` or `neighbor_notes` (case-insensitive, whitespace normalised). A quote of wording the concept does not contain fails: the critique is then faulting a definition of its own making.
+**G-C7 — Located fault.** Every critique has a non-empty `faulted_quote`, and that quote appears in the target concept's `harm_category_mechanism`, `source_text` or `neighbor_notes` (case-insensitive, whitespace normalised). A quote of wording the concept does not contain fails: the critique is then faulting a definition of its own making.
 
 **G-C8 — Type-specific evidence.** `duplicate` names a `duplicate_of` concept that exists and is not the target; `misclassification` names both `misclassified_as` and `should_be`; `scope_collapse` names at least two `collapsed_scopes`. In addition the consequence must be permitted for the type: `omission` → `new_leaf` or `split`; `misclassification` → `split`; `over_abstraction` → `split`; `scope_collapse` → `split` or `new_leaf`; `duplicate` → `absorb` or `split`. `no_change` and `dissent` are permitted with every type, since a critique may be answered or held without a change.
 

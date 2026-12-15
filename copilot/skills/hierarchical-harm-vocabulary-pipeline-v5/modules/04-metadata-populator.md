@@ -7,7 +7,7 @@ Populate the descriptive, provenance and citation properties of every `skos:Conc
 - `schemas/concept-property-spec.json` — property names, cardinality, word budgets, citation rules and the `legacy_key_aliases` map. This file is the single source; the module paraphrases it, it does not replace it.
 - `schemas/ledger-schema.json` — the record shape. The block to write is `concept.properties`, keyed by prefixed property name.
 - `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` — the declared predicates. A `ho:` key that is not declared there must not be written.
-- The concept's own `source_text`, `harm_mechanism`, `domain_of_impact`, `tradition`, `archetype`, `author_figure` and `debate_origin` — the evidence the prose must stay inside.
+- The concept's own `source_text`, `harm_category_mechanism`, `domain_of_impact`, `tradition`, `archetype`, `author_figure` and `debate_origin` — the evidence the prose must stay inside.
 
 ## Procedure
 1. Read the spec and take only the entries whose `populated_by` is `04-metadata-populator` and whose `in_metadata_block` is not `false`. Structural links (`skos:broader`, `skos:narrower`, `skos:related`, `skos:closeMatch`) and lifecycle state (`ho:status`, `ho:nodeType`, `ho:topConceptJustification`) belong to stage 03 and 03b and are carried as flat ledger fields; never type them into `properties`. Placement (`skos:broader`, `skos:narrower`, `ho:nodeType`, `ho:topConceptJustification`) is written only by 03b.
@@ -38,7 +38,7 @@ Populate the descriptive, provenance and citation properties of every `skos:Conc
 | `ho:archetype` | 1 | 1–6 | The functional archetype from the persona header, not the figure's name. |
 | `ho:authorFigure` | 0..1 | ≤ 8 | The figure whose text anchors the category. Required for every text-anchored concept; exempt for an editorial broader HarmCategory. |
 | `ho:verbOfInjury` | 0..1 | ≤ 12 | The verb the primary text uses, kept in the text's vocabulary. |
-| `ho:harmMechanism` | 1 | 12–60 | The causal pathway as the source states it. Siblings share an effect, not a mechanism. |
+| `ho:harmCategoryMechanism` | 1 | 12–60 | The causal pathway as the source states it. Siblings share an effect, not a mechanism. |
 | `ho:domainOfImpact` | 1 | 1–8 | Controlled phrase: bodily, psychic, relational, political, material, spiritual. |
 | `ho:debateOrigin` | 1 | 8–60 | The council exchange (member, round, move) or inventory entry that produced the category. |
 | `dcterms:source` | 1..n | ≤ 40 each | Working anchors: author, work, locus, one per anchor. |
@@ -50,7 +50,7 @@ Populate the descriptive, provenance and citation properties of every `skos:Conc
 `ho:saturationNote` is populated by `03-perspective-iterator` and carried through; 04 must not invent or overwrite it. If the flat field `saturation_notes` already holds a value, leave it in place.
 
 ## Required vs. allowed-empty
-- **Required** (cardinality starts with `1`): `skos:prefLabel`, `skos:definition`, `skos:scopeNote`, `skos:note`, `skos:example`, `ho:ontologyHistoryNote`, `ho:traditionHistoryNote`, `ho:tradition`, `ho:archetype`, `ho:harmMechanism`, `ho:domainOfImpact`, `ho:debateOrigin`, `dcterms:source`, `dcterms:created`, `dcterms:contributor`.
+- **Required** (cardinality starts with `1`): `skos:prefLabel`, `skos:definition`, `skos:scopeNote`, `skos:note`, `skos:example`, `ho:ontologyHistoryNote`, `ho:traditionHistoryNote`, `ho:tradition`, `ho:archetype`, `ho:harmCategoryMechanism`, `ho:domainOfImpact`, `ho:debateOrigin`, `dcterms:source`, `dcterms:created`, `dcterms:contributor`.
 - **Allowed empty** (cardinality starts with `0`): `skos:altLabel`, `ho:usageNote`, `ho:usageExample`, `skos:editorialNote`, `ho:neighborNote`, `skos:historyNote`, `ho:verbOfInjury`, `dcterms:bibliographicCitation`, `prov:wasDerivedFrom`. "Allowed empty" means the record is valid without it, not that an available value may be discarded. A usage note or citation that exists in the source is written, not omitted to save budget.
 - **Conditional:** `ho:authorFigure` is required for a text-anchored concept and exempt when `node_type` is `editorialBroaderHarmCategory`. The exemptions listed in the spec (`editorial_broader_harm_category_exemptions`) apply only to that node type.
 

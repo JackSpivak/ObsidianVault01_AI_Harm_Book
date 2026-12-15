@@ -40,7 +40,7 @@ This stage owns tree construction. Stage 02 produces inventory; stage 02b produc
    - `prefLabel`
    - `tradition` / `archetype` / `author_figure`
    - `source_text`
-   - `harm_mechanism`
+   - `harm_category_mechanism`
    - `domain_of_impact`
    - `debate_origin` (include turn/delta refs where applicable)
    - `broader_ids` / `narrower_ids`: leave empty. Stage 03 does not place; 03b-hierarchy is the only writer of `broader_ids` and `narrower_ids` (Decision 3B).
@@ -57,7 +57,7 @@ Critiques are produced by `modules/03a-critic.md`; **this stage owns their reali
    - `new_leaf` — create one concept carrying the proposed mechanism: new id, `status: "enumerated_unmerged"`, `neighbor_notes` stating what distinguishes it from its closest neighbour. `realised_by` = `[new_id]`.
    - `split` — the form is recorded on the critique as `split_form`:
      - `two_concepts` — the target held two mechanisms. Narrow the target to `split_into[0]`, and create one concept per remaining entry. `realised_by` includes the target and every new id.
-     - `restatement` — the parts are stages of one mechanism, or one part is an existing concept. Rewrite the target's `harm_mechanism` (and `neighbor_notes`) to carry both parts explicitly. No new concept. `realised_by` = `[target_id]`.
+     - `restatement` — the parts are stages of one mechanism, or one part is an existing concept. Rewrite the target's `harm_category_mechanism` (and `neighbor_notes`) to carry both parts explicitly. No new concept. `realised_by` = `[target_id]`.
    - `absorb` — the target is merged into `duplicate_of`: `status: "absorbed"`, `absorbed_into`, `realised_by` = `[absorbing id]`. An absorbed concept is neither placed nor exported.
 3. Every concept this stage writes, creates or rewrites gets `last_changed_pass` = the current pass number.
 4. **Termination.** The loop stops when a critique pass produces no `new_leaf`, `split` or `absorb` (every consequence `no_change` or `dissent`), or when Phase E's yield rule fires. Record each iteration in `iteration_log`.

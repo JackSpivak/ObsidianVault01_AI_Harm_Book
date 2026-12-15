@@ -165,7 +165,7 @@ foreach ($cr in $critiques) {
         $g7.Add("G-C7: critique '$cid' targets '$target', which is not in concepts; the quote cannot be located")
     } else {
         $t = $conceptById[$target]
-        $corpus = Normalize-Text ((([string](Get-Field $t "harm_mechanism")) + " " + ([string](Get-Field $t "source_text")) + " " + ([string](Get-Field $t "neighbor_notes"))))
+        $corpus = Normalize-Text ((([string](Get-Field $t "harm_category_mechanism")) + " " + ([string](Get-Field $t "source_text")) + " " + ([string](Get-Field $t "neighbor_notes"))))
         if (-not $corpus.Contains($quote)) {
             $g7.Add("G-C7: critique '$cid' faults wording '$quote' that does not appear in '$target' (the critique is aimed at a definition the concept does not have)")
         }

@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":66637,"contextWindow":200000,"updatedAt":1797375024723}'
+usage: '{"usedTokens":83736,"contextWindow":200000,"updatedAt":1797375411525}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -734,6 +734,28 @@ So the rule is clear; the rename is also a migration. (No changes made now.)
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
 [Timestamp: 2026/12/15 15:53:28]
 
-**ai**: 
-<!-- copilot-message {"tools":["grep (search)","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/sample-ledger.json"]} -->
+**ai**: Made the rename now (no v4/history rewrites).
+
+**Changed files (v5 + core schema only):**
+- `01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl` — `ho:harmMechanism` → `ho:harmCategoryMechanism`, label → "harm category mechanism" (definition kept; it was already category-level).
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json` — property key + `ledger_field` (`harm_mechanism` → `harm_category_mechanism`).
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/sample-ledger.json`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03-perspective-iterator.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03a-critic.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/04-metadata-populator.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/05-exporter.md`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/export-ttl.ps1`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-critiques.ps1`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/tests/fixtures/base-03a.ledger.json`
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/tests/fixtures/base-03b.ledger.json`
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md` (proposal-field name aligned)
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Module Function Brief.md` (proposal-field name aligned)
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md` (Edit 3 recorded)
+
+**Not changed (intentional):** v4 skill, historical run ledgers/TTLs under `copilot/runs/`, and session/history notes — those are records of what existed at the time.
+
+**One thing left for decision (not changed):** the v5 draft proposal description still says `harm_category_mechanism` is “the injury this leaf names” (stage table §1.2 / module brief). That conflicts with the core schema meaning (“causal pathway by which the harm is produced…”). We renamed the field consistently, but the semantic description should be corrected to match the schema (or deliberately split into a different field). Also `domain_of_impact` still has the draft enum conflict I flagged earlier (`physical/epistemic/institutional/ontological` in draft vs `bodily/psychic/relational/political/material/spiritual` in core schema). Want to resolve those next?
+<!-- copilot-message {"tools":["grep (search)","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/sample-ledger.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/04-metadata-populator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03-perspective-iterator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03a-critic.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/05-exporter.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/export-ttl.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-critiques.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/tests/fixtures/base-03a.ledger.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/tests/fixtures/base-03b.ledger.json","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Module Function Brief.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md"]} -->
 [Timestamp: 2026/12/15 15:53:28]

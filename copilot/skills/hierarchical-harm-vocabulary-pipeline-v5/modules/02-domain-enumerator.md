@@ -22,7 +22,7 @@ Run granular, source-grounded enumeration of candidate harm types across the cal
    - `archetype`
    - `author_figure`
    - `source_text` (primary text / doctrine / rule anchor)
-   - `verb_of_injury` or `harm_mechanism` (concise causal/mechanism statement)
+   - `verb_of_injury` or `harm_category_mechanism` (concise causal/mechanism statement)
    - `domain_of_impact` (as documented: physical, relational, political, epistemic, ontological, institutional, etc.)
    - `extraction_notes`
    - `candidate_parent_hints` (optional; see step 5)

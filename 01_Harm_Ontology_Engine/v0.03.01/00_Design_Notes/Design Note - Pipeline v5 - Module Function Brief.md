@@ -41,7 +41,7 @@ Eight modules, no new stage: 02 gains a pass, 03 gains a phase, 03b loses its ma
 **Mechanics.**
 - **Pass A, per member, isolated.** Up to five grouping proposals, each with `trace_attests: grouping`, a grouping statement, a boundary statement, a containment axis, or a `proposal_shortfall` record. No member sees another's output.
 - **Consolidation.** `proposal_batches[]` records the presented inventory. Presentation only: no record is merged, deduplicated or reordered.
-- **Pass B, per member, inventory in view.** The flat `raw_inventory[]` in its v4 shape without `candidate_parent_hints`, and three to five leaf proposals, each with `trace_attests: instance`, `harm_mechanism` and `domain_of_impact`, tagged to a resolving grouping proposal id or explicitly `untagged` with a reason.
+- **Pass B, per member, inventory in view.** The flat `raw_inventory[]` in its v4 shape without `candidate_parent_hints`, and three to five leaf proposals, each with `trace_attests: instance`, `harm_category_mechanism` and `domain_of_impact`, tagged to a resolving grouping proposal id or explicitly `untagged` with a reason.
 - **Throughout.** G-P1 at write time; `rejection_summary` counts in-place rejections. No turns, no `concepts`, no edges.
 - **The caps are per pass.** Five groupings and three to five leaves, so a member may write up to ten proposals and a five-member roster about fifty. That number is what 02b's turn cap is set against, and why deliberation anchors on the grouping.
 
@@ -116,7 +116,7 @@ Only the gates whose function is new or changed. The preserved ones — 01's rej
 
 | Gate | Status | Runs | Function |
 |---|---|---|---|
-| G-P1 proposal validity | New | 02, at write time | A proposal has its minimum fields, a resolving quote record, a permitted `trace_attests`, `harm_mechanism` if a leaf, and a source inside the member's `tradition_boundary`. Fails into an in-place rejection, not a stage stop. |
+| G-P1 proposal validity | New | 02, at write time | A proposal has its minimum fields, a resolving quote record, a permitted `trace_attests`, `harm_category_mechanism` if a leaf, and a source inside the member's `tradition_boundary`. Fails into an in-place rejection, not a stage stop. |
 | G-P2 tag accounting | Replaces G-H2 | 02 and 03 | Every leaf proposal has a resolving tag or an explicit `untagged_reason`; every grouping proposal is used by an admitted concept or carries a rejection reason. |
 | G-A1 admission coverage | New; replaces P14 and G-D6 | 03 Phase 0 | Every valid proposal in a presented batch has exactly one disposition, and every grouping has a reading by a non-proposer. An unread grouping fails and forces another round rather than being dropped. |
 | G-A2 grouping statement gate | New | 03 Phase 0 | A non-editorial `skos:broader` edge needs `trace_attests: grouping`, a grouping statement, and an attested reading by a member other than the proposer, recorded before admission. The reading itself stays manual. |

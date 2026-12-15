@@ -59,7 +59,7 @@ A proposal, in full:
   "proposal_round": "grouping",
   "prefLabel": "harm to the body",
   "gloss": "One sentence, the member's own wording where possible.",
-  "harm_mechanism": "One line: the injury this leaf names. Required for a leaf.",
+  "harm_category_mechanism": "One line: the injury this leaf names. Required for a leaf.",
   "domain_of_impact": "physical | relational | political | epistemic | institutional | ontological",
   "proposed_broader_ids": [],
   "untagged_reason": null,
@@ -79,7 +79,7 @@ A proposal, in full:
 ```
 
 - `proposal_round` is `grouping` or `leaf`. It records which pass produced the proposal, not a node type: generality is still read from `proposed_broader_ids` (settled 2).
-- `harm_mechanism` and `domain_of_impact` are required for a leaf and optional for a grouping. They are the claim the critic argues against; without them the judgement would move to 04, where the record is written and cannot be tested.
+- `harm_category_mechanism` and `domain_of_impact` are required for a leaf and optional for a grouping. They are the claim the critic argues against; without them the judgement would move to 04, where the record is written and cannot be tested.
 - `trace_attests` says what the cited passage attests: a grouping, or an instance of harm. It is the field G-A2 reads and the field that conditions 04's obligations (§4).
 - `quote_record` reuses the v4 hint shape, so the verbatim comparison carries over unchanged; the script does not, because G-P2 replaces G-H2 (§6).
 - `boundary_statement` is required for a grouping and recommended for a leaf. After admission it becomes the concept's `skos:scopeNote`.
@@ -190,7 +190,7 @@ Reading: **Preserved** — the v4 rule survives, changed only where the row says
 | `02` — grouping inventory | New, Pass A | ≤5 grouping proposals per member; `trace_attests: grouping`; grouping statement; boundary; containment axis; `proposal_shortfall` when fewer. | The top-down product. Its trace is a passage that states a grouping, not one that names an injury. |
 | `02` Phase 2 — projections | Dropped | Replaced by each member's opening turn in 02b. | Projections were discovery context for a deliberation that now opens on the proposal batch. Keeping both duplicates the opening. |
 | `02` — hint capture | Replaced | `candidate_parent_hints` and `hint_rejections[]` removed. A member-named grouping becomes a grouping proposal; a leaf's tag becomes `proposed_broader_ids`. `check-hint-accounting.ps1` retired. | The hint channel's function is now the primary route. Promoted from a lead to a proposal, it cannot pass vacuously as G-H2 did on zero hints. |
-| `02` — proposal round | New, Pass B | 3–5 leaf proposals per member, each tagged to a resolving grouping proposal id or explicitly `untagged` with a reason; `trace_attests: instance`; `harm_mechanism`; cites `inventory_id`s. | The 2026-12-12 "round proposal". It runs after Pass A so members can see the inventory: the one deliberate loss of independence. |
+| `02` — proposal round | New, Pass B | 3–5 leaf proposals per member, each tagged to a resolving grouping proposal id or explicitly `untagged` with a reason; `trace_attests: instance`; `harm_category_mechanism`; cites `inventory_id`s. | The 2026-12-12 "round proposal". It runs after Pass A so members can see the inventory: the one deliberate loss of independence. |
 | `02` — Opening Share Rule (optional variant) | Replaced | Its two halves are now the stage's fixed structure: Pass A is the "one higher grouping", Pass B the three to five traced near-neighbours. There is nothing left to toggle. | The 2026-12-12 test failed the rule as an optional opening. As fixed structure the halves are separated and each is gated. This supersedes the design note's "kept as an optional, flagged variant". |
 | `02b-deliberator` | Preserved, target changed | Same seed and rounds; G-D1 to G-D5, G-D7 and G-D8 keep their form. Unit of deliberation is a grouping and the candidates under it. `candidate_deltas[]` becomes `admission_recommendations[]` (proposed rename). | Settled items 3 and 4, plus the capacity finding: roughly 50 proposals cannot each get a turn; ~10 groupings can. |
 | `03` Phase 0 — admission | New | Converts proposals into `concepts`; writes node verdicts and edge verdicts; writes `broader_ids` from attested tags. | The one `concepts` creator stays one creator (§1.3). |
