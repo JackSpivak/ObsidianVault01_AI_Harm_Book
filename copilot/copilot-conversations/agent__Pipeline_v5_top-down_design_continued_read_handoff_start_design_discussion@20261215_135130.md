@@ -759,3 +759,43 @@ So the rule is clear; the rename is also a migration. (No changes made now.)
 **One thing left for decision (not changed):** the v5 draft proposal description still says `harm_category_mechanism` is “the injury this leaf names” (stage table §1.2 / module brief). That conflicts with the core schema meaning (“causal pathway by which the harm is produced…”). We renamed the field consistently, but the semantic description should be corrected to match the schema (or deliberately split into a different field). Also `domain_of_impact` still has the draft enum conflict I flagged earlier (`physical/epistemic/institutional/ontological` in draft vs `bodily/psychic/relational/political/material/spiritual` in core schema). Want to resolve those next?
 <!-- copilot-message {"tools":["grep (search)","grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/05_Schema_and_Technical/ho-def.ttl","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/concept-property-spec.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/sample-ledger.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/04-metadata-populator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03-perspective-iterator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03a-critic.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/05-exporter.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/export-ttl.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-critiques.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/tests/fixtures/base-03a.ledger.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/tests/fixtures/base-03b.ledger.json","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Module Function Brief.md","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md"]} -->
 [Timestamp: 2026/12/15 15:53:28]
+
+**user**: yes
+harm_category_mechanism is “the injury this leaf names ... is simply wrong
+description needs to match the core schema meaning
+
+for domain of impact there really are several related properties we should address.
+can you scan the vault for candidates?  i know of integralAltitude, moralSphere or altitude and social level or altitude
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 16:42:40]
+
+**ai**: Fixed the `harm_category_mechanism` description in the two v5 design notes (now schema-aligned: causal pathway as the source states it).
+
+**Files changed in this step:**
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md`
+- `01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Module Function Brief.md`
+
+## Vault scan — candidates related to `domain of impact` / scope / altitude / locus
+
+Main sources: `ho-def.ttl`, `concept-property-spec.json`, [[Vocabulary Crosswalk - Concept Hubs and Discipline Schemes]], [[Integral Altitude Scale]], [[HO-II.d.3 Hub and Spoke Pattern]], Classical/Ethics council reviews, PerspectiveStructure handoffs, editor-mini schema.
+
+| Candidate (vault term) | Where | What it means (vault) | Same as `ho:domainOfImpact`? |
+|---|---|---|---|
+| `ho:domainOfImpact` (current core property) | `ho-def.ttl`, spec, v5 modules | “Sphere of life the harm falls on: bodily, psychic, relational, political, material, spiritual. Used to test whether two concepts share a unit of analysis.” HarmCategory-level. | **Baseline.** But its enum is currently drifting (v5 draft uses `physical/epistemic/institutional/ontological`; historical ledgers used ad hoc values like `ethical`, `somatic`, `civic`). |
+| `ho:socialScope` / social level (individual, family, community, tribe, nation/species…) | editor-mini schema, PerspectiveStructure, Classical review (“Hierocles’ circles”) | **Size** of the social group a lens considers. Perspective/lens scope axis. | No. Group size ≠ sphere of life harmed. |
+| `ho:developmentalAltitude` (user said “integralAltitude”) | editor-mini schema, crosswalk hub `hov:developmentalAltitude`, [[Integral Altitude Scale]] (`int:altitude`, colour altitudes, Gebser stages) | How widely/reflectively a lens extends concern; an assessed value with named scale + `assessedBy`. Perspective/lens scope axis. | No. Developmental/value inclusiveness ≠ harmed domain. |
+| `moralCircle` (user said “moralSphere”) | Ethics review, crosswalk, PerspectiveStructure | **Which beings count at all** (self…humanity…sentient beings…future beings…AI systems…ecosystems). Third scope axis. | No. Who counts as patient ≠ sphere of life harmed. |
+| `spatialScope` / `temporalScope` / `scaleValidity` | PerspectiveStructure / Physics review | Where/when/at what scale a lens gives reliable verdicts. | No. Lens validity/scope, not harm-category domain. |
+| `ho:controlLocus` (proposed) | Classical review | What can be acted on vs endured (dichotomy of control). | No. Agency/control framing. |
+| “Harmful effect locus” (your earlier sketch term) | not a vault schema term; appears only as discussion language | Ambiguous: could mean object class affected, body/site, sphere of life, or victim locus. | **Unresolved / ambiguous.** Needs mapping. |
+| Note dim #1 Object Class | attached design note | Kind of entity affected (individual, ecosystem, institution). | No. Entity kind ≠ sphere of life. |
+| Note dim #9 Emergent Scope | attached design note | Individual vs systemic/relational/group-level impairment. | Partial overlap with `socialScope`/`moralCircle` concerns, but still not `domainOfImpact`. |
+
+## The real tangle
+
+These sit on different subjects:
+
+- **HarmCategory-level (type signature):** `ho:domainOfImpact` (sphere of life harmed), mechanism, object class, emergent scope, violated good etc. — describes *this kind of harm*.
+- **Perspective/lens-level:** `socialScope`, `developmentalAltitude`, `moralCircle`, `spatialScope`, `scaleValidity`
+<!-- copilot-message {"tools":["grep (search)","glob (search)","grep (search): 01_Harm_Ontology_Engine","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Module Function Brief.md"]} -->
+[Timestamp: 2026/12/15 16:42:40]

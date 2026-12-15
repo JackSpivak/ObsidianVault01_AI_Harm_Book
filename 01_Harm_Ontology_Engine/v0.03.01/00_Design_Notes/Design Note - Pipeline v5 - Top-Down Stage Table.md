@@ -59,7 +59,7 @@ A proposal, in full:
   "proposal_round": "grouping",
   "prefLabel": "harm to the body",
   "gloss": "One sentence, the member's own wording where possible.",
-  "harm_category_mechanism": "One line: the injury this leaf names. Required for a leaf.",
+  "harm_category_mechanism": "One line: the causal pathway by which the harm is produced, as the source states it. Required for a leaf.",
   "domain_of_impact": "physical | relational | political | epistemic | institutional | ontological",
   "proposed_broader_ids": [],
   "untagged_reason": null,

@@ -41,7 +41,7 @@ Eight modules, no new stage: 02 gains a pass, 03 gains a phase, 03b loses its ma
 **Mechanics.**
 - **Pass A, per member, isolated.** Up to five grouping proposals, each with `trace_attests: grouping`, a grouping statement, a boundary statement, a containment axis, or a `proposal_shortfall` record. No member sees another's output.
 - **Consolidation.** `proposal_batches[]` records the presented inventory. Presentation only: no record is merged, deduplicated or reordered.
-- **Pass B, per member, inventory in view.** The flat `raw_inventory[]` in its v4 shape without `candidate_parent_hints`, and three to five leaf proposals, each with `trace_attests: instance`, `harm_category_mechanism` and `domain_of_impact`, tagged to a resolving grouping proposal id or explicitly `untagged` with a reason.
+- **Pass B, per member, inventory in view.** The flat `raw_inventory[]` in its v4 shape without `candidate_parent_hints`, and three to five leaf proposals, each with `trace_attests: instance`, `harm_category_mechanism` (causal pathway, as the source states it) and `domain_of_impact`, tagged to a resolving grouping proposal id or explicitly `untagged` with a reason.
 - **Throughout.** G-P1 at write time; `rejection_summary` counts in-place rejections. No turns, no `concepts`, no edges.
 - **The caps are per pass.** Five groupings and three to five leaves, so a member may write up to ten proposals and a five-member roster about fifty. That number is what 02b's turn cap is set against, and why deliberation anchors on the grouping.
 
