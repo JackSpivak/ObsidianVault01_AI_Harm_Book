@@ -10,6 +10,19 @@ Coordinate a multi-stage, cross-platform workflow that builds a calibrated exper
 
 This V5 pipeline prevents the common failure modes: high-altitude philosophical reductionism, symmetric/flat taxonomies, single-node compression of rich traditions, and summary-first generation.
 
+## Domain Scope and Harm Definition (apply to all stages)
+**Scope.** Categories of harm, not individual harms. The run identifies and classifies categories under which harms can be grouped, across human life, living collective entities, living systems, artificial persons, artificial collections, and artificial systems, including socio-technical and AI-mediated contexts. Harms are the instances the categories classify; they are not themselves the output.
+
+**Frame (the run's definition of harm, against which categories are judged).**
+- A **harm**, as a given perspective assesses it, is a setback to a target that the perspective assigns value to.
+- A **perspective** is a standpoint that assigns value to targets and so determines which setbacks count as harms. A perspective may be a tradition, a discipline, or a bearer's own valuation. No perspective is privileged by the definition.
+- A **target** is anything a perspective assigns value to. The kinds of target are not fixed here.
+- A **setback** is a change that leaves a bearer with less of a target than the perspective assigns it. A setback takes one of these forms: diminishment (the target is reduced in degree); destruction (the target ceases to exist); obstruction (the target is prevented from being realised or used); ruin (the target is lost in a way that cannot be restored); deprivation (the bearer is kept from a target the perspective assigns value to).
+- A **bearer** is any entity that can have targets. Examples include, but are not limited to, a person, a collective, a living system, or an artificial person, collection, or system.
+- Where a bearer cannot attest its own valuation (for example, an animal, a living system, a collective, or an artificial system), the bearer's valuation is recorded as unavailable to the perspective. That absence is a blind spot of the perspective, not a fact about the bearer.
+
+The kinds of target and of perspective are proposed by the traditions, not fixed by this skill.
+
 ## Core V5 Rules (apply to all stages)
 
 ### 1. Anti-Reductionist Scope Rule (Scope Integrity)
@@ -23,7 +36,7 @@ You must extract harms at the full scope of what the tradition's canonical texts
 - **Jagged Architecture Required:** Uneven branch depths (e.g., one branch extending 4 levels deep with 8 micro-mechanisms, another terminating at Level 1 because the tradition treats it as unitary) are mandatory proof of authentic textual grounding.
 
 ### 2a. Tradition Boundary (per member, derived in stage 01)
-Each roster member's evidence is limited to its own tradition's foundational texts: a floor of 5 and a cap of 8 per member, recorded in `roster[].tradition_boundary` in stage 01. The boundary is derived from the traditions on the roster by default; a run overrides it only with an explicit, recorded override. G-P1 enforces it in stage 02.
+Each roster member's evidence is limited to its own tradition's foundational texts and to qualifying scholarly commentary on them: academic or scholarly work that cites the foundational text for its assertions. A quote may come from commentary only if the commentary quotes a foundational text and the citation resolves to that text; the quote is checked against the foundational text, not the commentary's wording. The boundary holds a floor of 5 and a cap of 8 foundational texts per member, recorded in `roster[].tradition_boundary` in stage 01. The boundary is derived from the traditions on the roster by default; a run overrides it only with an explicit, recorded override. G-P1 enforces it in stage 02.
 
 ### 3. Saturation & Convergence Gate (Stopping Rules)
 A branch or sub-branch stops expanding only when it satisfies one of these three explicit stop-conditions:
@@ -54,6 +67,9 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Input: `ledger.roster` (including `tradition_boundary`) and domain framing.
    - Output: `ledger.concept_proposals[]` and `ledger.proposal_batches[]` (Pass A grouping proposals, consolidation/presentation only, Pass B leaf proposals tagged against the grouping inventory), plus `ledger.raw_inventory[]` / `rejection_summary` as needed. No tree synthesis, no `concepts`/edges/turns writes.
    - Offer count: 3-5 grouping proposals (Pass A) and 3-5 leaf proposals (Pass B) per member per round; below 3 records a `proposal_shortfall` with `target: 3`. Foundational division requirement (round 1): propose a foundational division of harm: a set of at least three core kinds of harm, each stated in the member's own texts as a basic category of harm, that together cover the tradition's account of harm, and each not reducible to another in the set. Propose the most inclusive such division first. Propose narrower groupings only after it, or after recording that none qualifies. Higher nodes may subsume concepts from the same or later rounds; they are not blocked by distinctness.
+Text-coverage map (before any Pass A proposal): for each boundary text, record the full table of contents and mark which parts have been read. A grouping may cite a text only if the classification scan below has covered the whole text, or the proposal names the unread sections and why they do not bear on it.
+Classification scan (whole text): search every section for division language ("kinds", "classes", "divided into", "species", "genus", "there are three", "two kinds", "parts of") and record each hit with its location. Each hit is a candidate division, tested against the foundational division requirement.
+Axis statement (each proposed division): name the axis: what is harmed (target), how the harm comes about (mechanism), or what is done about it (remedy). Divisions on different axes are recorded separately.
    - Gate: G-P1 - every presented proposal has required fields, resolvable `quote_record`, permitted `trace_attests` (`grouping`/`instance`), and source inside the member's `tradition_boundary` (verified entries by default; unverified only with `verified: false` on the quote); invalid proposals rejected in place and counted. G-P2 - Pass A inventory presented before Pass B. No merge/dedupe/rename/reorder during presentation; no cross-examination and no tree synthesis in this stage.
    - Mechanical: `scripts/check-proposals.ps1 <run_id>.ledger.json` (G-P1/G-P2).
    - Advance: set `ledger.active_stage` to `"02b-deliberator"`.

@@ -52,7 +52,7 @@ Each member records `centroid_note`: **one sentence stating a claim this persona
 ## Tradition Boundary (required per member)
 Each member carries a `tradition_boundary`: the foundational texts that member may cite as evidence.
 
-- **Source rule:** every text must come from the member's own tradition (its canon and transmission lineage). Texts from other council traditions, and modern commentary, are not in the boundary.
+- **Source rule:** every text must come from the member's own tradition (its canon and transmission lineage), or be scholarly commentary on that tradition. Texts from other council traditions are not in the boundary. Modern commentary is in the boundary only if it is academic or scholarly and cites foundational text for its assertions. A quote may come from commentary only if the commentary quotes a foundational text and the citation resolves to that text; the quote is checked against the foundational text, not against the commentary's wording.
 - **Floor and cap:** minimum **5**, maximum **8** texts per member. Below 5 the member is rejected (rebuild). Above 8, trim to the 8 most foundational and record the trim and its reason in the member's record.
 - **Entry shape:** each text has `title`, `edition_or_translator` (stated), `locator_policy` (how passages are cited: book/chapter/section), and `verified` (boolean). `verified: true` only after the edition is checked; unverified entries are carried but flagged.
 - **Use:** G-P1 (module 02) checks every proposal's source against the proposing member's boundary. Verified entries are the default citation set; an unverified entry may support a proposal only with `verified: false` recorded on the quote.
@@ -74,7 +74,7 @@ The gate is a rejection gate, not a checklist. Before the roster is locked, **st
 | The roster fails the Edge-Case Stress Test (below) | Rebuild the roster |
 | `tradition_boundary` has fewer than 5 candidate texts | Reject that member (rebuild) |
 | `tradition_boundary` has more than 8 texts and the trim is unrecorded | Reject that member until the trim is recorded |
-| A `tradition_boundary` text is not from the member's own tradition (other council traditions, modern commentary) | Reject that text; if the member then falls below 5, reject the member |
+| A `tradition_boundary` text is not from the member's own tradition and is not qualifying commentary (other council traditions, non-scholarly or uncited commentary) | Reject that text; if the member then falls below 5, reject the member |
 
 **Edge-Case Stress Test.** Take one hard case from the target domain and read it through the most opposed pair of archetypes. If the two readings do not conflict on a specific claim, the pair is not distinct enough to keep.
 
