@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm category pipeline resume"
-usage: '{"usedTokens":106601,"contextWindow":200000,"updatedAt":1797444359389}'
+usage: '{"usedTokens":108712,"contextWindow":200000,"updatedAt":1797444953218}'
 ---
 
 **user**: can you resume harm category pipeline from where we left off?
@@ -614,3 +614,82 @@ The telos/ergon/privation bit is the reason those three are the top categories, 
 
 That also means my scan was off in two ways: it looked in the wrong place (NE V injury cases, not the goods classification), and it looked for low-level instances instead of the top-level organizing categories. The skill's Pass A already says "foundational division..." and "most inclusive such division first", but I didn't treat that as "find the top organizing categories first" in practice.
 [Timestamp: 2026/12/16 11:05:48]
+
+**user**: so the word principle seems to be really significant.  would including synonyms make it more inclusive:
+tenet, axiom, doctrine, precept, canon, and cornerstone, maxim, fundamental, essential, premise
+[Timestamp: 2026/12/16 11:10:13]
+
+**ai**: Some of them help, but they point at different things. Mixing them would widen the net, but also add noise.
+
+| Word | Useful for | Risk |
+|---|---|---|
+| fundamental, essential, primary, basic, chief, highest | marking top-levelness | generic; matches lots of text |
+| doctrine, tenet, canon | stated tradition commitments | finds beliefs/rules, not category divisions; "canon" also means texts |
+| axiom, premise | foundational propositions | often philosophical, not a harm division |
+| precept, maxim | rules of conduct | usually not a taxonomy |
+| cornerstone | emphasis | metaphorical, rare in translations |
+
+For the thing you asked for, the more direct terms are the category/division ones: **category, class, kind, type, division, classification, genus, species, part, branch**. For "top-level", the useful modifiers are **fundamental, primary, basic, chief, highest, first, most general**.
+
+So "primary division", "fundamental kinds", "highest classes", "first classification" would be closer to your ask than "tenet/maxim/precept". I'd use the rule/doctrine words only as a secondary scan when a tradition states its top categories as doctrines rather than as a list.
+[Timestamp: 2026/12/16 11:10:13]
+
+**user**: interesting that your last response did not include principle
+how might principle be valuably synonomized to widen the net but not to noise
+[Timestamp: 2026/12/16 11:11:50]
+
+**ai**: I should have included it. It belongs, but only in a narrow sense.
+
+"Principle" is useful when it means the basis or rule by which a division is made ("the principle of this division...", "on the same principle..."). That can lead to top categories.
+
+Synonyms that keep that sense and stay low-noise:
+
+- **basis** / **ground** (basis of division, on what ground)
+- **criterion** / **standard** (criterion of distinction)
+- **organizing rule** / **rule of division**
+- **fundamental distinction** (bridges principle and category)
+
+I'd avoid widening "principle" into doctrine/tenet/maxim/precept/canon. Those find beliefs and commands, which adds noise.
+
+So the tight set is: **principle, basis, criterion, ground, fundamental distinction, rule of division**. Use them together with the category words: "principle/basis/criterion of classification/division into kinds/classes/categories".
+[Timestamp: 2026/12/16 11:11:50]
+
+**user**: can you summarize what we have learned here operationally.
+1. we need concrete method and criteria for tradition boundary setting (you mentioned getting targets from scholarship first)
+2. we need concrete and precise language probe for proposals that offer foundational organizing principles
+3 other
+[Timestamp: 2026/12/16 11:15:32]
+
+**ai**: 
+
+## Operational lessons
+
+1. **Tradition boundary setting (method and criteria).**
+   - Start from the question: which texts state this tradition's valued targets/goods/ends/functions, its account of harm/wrong/injury, and concrete instances?
+   - Use scholarship/commentary first as a map to loci (e.g. NE I.8, Rhetoric I.5), then verify the primary texts at those loci.
+   - Include a text only with a relevance reason (value theory, harm definition, division, or instances). Prestige/canon alone is not enough.
+   - Keep the boundary cap; record trims. Mark each entry verified/unverified and record edition/locator.
+   - Use commentary entries (`kind: commentary`) for discovery and interpretation, not as primary quote sources except through `via_commentary`.
+
+2. **Language probe for foundational organizing categories/classes (and the principles behind them).**
+   - Scan for division/category terms: `category, class, kind, type, division, classification, genus, species, part, branch`.
+   - Scan for top-level markers: `fundamental, primary, basic, chief, highest, first, most general, main`.
+   - Scan for principle-of-division terms (narrow sense): `principle, basis, criterion, ground, fundamental distinction, rule of division`.
+   - Scan for structure patterns: `some...others`, `either...or`, numbered lists, `divided into`, `there are two/three/...`.
+   - Prefer hits that combine a top-level marker + division term + subject (`primary kinds of...`, `first division of...`, `principle of classification...`). Treat doctrine/maxim/precept/canon as secondary, high-noise signals.
+
+3. **Scan both harm-side and target-side, then record the bridge.**
+   - Harm-side: setback/injury/wrong/loss words (and the definition's setback forms: diminish, destroy, obstruct, ruin, deprive).
+   - Target-side: valued goods/ends/functions/virtues/flourishing/capacities (what the perspective assigns value to).
+   - A division of valued targets is a valid grouping candidate when the bridge is explicit: valued target -> setback form -> harm category. Label the bridge as `text_support` vs `interpretation`.
+
+4. **Passage rule (discriminating context).**
+   - A passage is a contiguous verbatim span with a canonical locator.
+   - It must include the whole being divided, the parts/members, and enough context to test the harm definition.
+   - Minimum span is the smallest span containing all three; often two sentences. Do not cut the subject ("of this..." is not enough alone). Ellipsis may drop examples, not the divided subject or division marker.
+
+5. **Two-layer record: discovery vs evidence.**
+   - Discovery layer: commentary/scholarship can identify candidate top categories and loci (e.g. "external/body/soul goods" at NE I.8, Rhetoric I.5), marked as commentary/synthesis.
+   - Evidence layer: each proposal still needs a primary-text `quote_record` that states the division or attests the instance.
+   - Record axis, ranking, and disagreement when the tradition asserts them ("soul harms most serious"; "scholars disagree on details") as notes, not hidden inference.
+[Timestamp: 2026/12/16 11:15:32]
