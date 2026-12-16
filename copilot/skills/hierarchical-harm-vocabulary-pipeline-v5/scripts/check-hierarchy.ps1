@@ -1,20 +1,17 @@
 <#
 .SYNOPSIS
-    Gates G-H3 (placement) and G-H6 (acyclic and resolving) for 03b-hierarchy.
+    Gates G-H3 (placement), G-H5 (parent citation), G-H6 (acyclic/resolving) for 03b-hierarchy (v5).
 
 .DESCRIPTION
     Reads a pipeline ledger and checks the concept graph only:
       G-H3  every concept is either placed (non-empty broader_ids) or top-level
             with a non-empty top_concept_justification.
-      G-H5  every attested parent (a concept that has children and is not
-            flagged node_type = editorialBroaderHarmCategory) cites a source_member_id
-            that resolves to ledger.roster[].id and a non-empty source_text.
+      G-H5  every parent (a concept named by another concept's broader_ids)
+            has a source_member_id resolving to ledger.roster[].id and a
+            non-empty source_text. (v5: 1B editorial-node exemption removed.)
       G-H6  every broader_ids entry resolves to an existing concept id, and the
             broader relation has no cycle (a self-loop counts as a cycle).
 
-    G-H5 checks that a citation exists and resolves. It cannot check that the
-    cited text actually names the grouping; that stays a manual reading.
-    It does not judge whether a parent is correct. That is a placement question.
     Exit 0 = pass, 1 = fail, 2 = unreadable ledger.
 
 .PARAMETER LedgerPath
@@ -32,7 +29,7 @@ $ErrorActionPreference = "Stop"
 try {
     $ledger = Get-Content -LiteralPath $LedgerPath -Raw | ConvertFrom-Json
 } catch {
-    Write-Output ("G-H3/G-H6 - cannot read ledger: " + $_.Exception.Message)
+    Write-Output ("G-H3/G-H5/G-H6 - cannot read ledger: " + $_.Exception.Message)
     exit 2
 }
 
@@ -85,7 +82,6 @@ foreach ($id in ($byId.Keys | Sort-Object)) {
 
 # G-H6: cycle detection on broader relation (iterative DFS, colour marking).
 $state = @{}   # 0/absent = unvisited, 1 = on stack, 2 = done
-$cycleReported = $false
 foreach ($start in ($byId.Keys | Sort-Object)) {
     if ($state.ContainsKey($start) -and $state[$start] -eq 2) { continue }
     $stack = New-Object System.Collections.Generic.Stack[object]
@@ -102,7 +98,6 @@ foreach ($start in ($byId.Keys | Sort-Object)) {
             $ns = if ($state.ContainsKey($next)) { $state[$next] } else { 0 }
             if ($ns -eq 1) {
                 $failures.Add("G-H6: cycle in broader relation through '$node' -> '$next'")
-                $cycleReported = $true
             } elseif ($ns -eq 0) {
                 $stack.Push(@($next, 0))
             }
@@ -112,9 +107,7 @@ foreach ($start in ($byId.Keys | Sort-Object)) {
     }
 }
 
-# G-H5: every attested parent cites a council member and a text.
-# A "parent" is a concept that some other concept names in broader_ids and that
-# exists in the ledger. An editorialBroaderHarmCategory node is exempt; G-H4 governs it.
+# G-H5: every parent cites a council member and a text.
 $rosterIds = @{}
 foreach ($m in (Get-Array $ledger "roster")) {
     $mid = [string]$m.id
@@ -128,9 +121,6 @@ foreach ($id in $parents.Keys) {
 
 foreach ($id in ($hasChildren.Keys | Sort-Object)) {
     $c = $byId[$id]
-    $nodeType = if ($c.PSObject.Properties.Name -contains "node_type") { [string]$c.node_type } else { "" }
-    if ($nodeType -eq "editorialBroaderHarmCategory") { continue }
-
     $member = if ($c.PSObject.Properties.Name -contains "source_member_id") { [string]$c.source_member_id } else { "" }
     if ([string]::IsNullOrWhiteSpace($member)) {
         $failures.Add("G-H5: parent '$id' has no source_member_id, so its grouping is uncited")
@@ -144,8 +134,6 @@ foreach ($id in ($hasChildren.Keys | Sort-Object)) {
     }
 }
 
-# Per-gate status is emitted as explicit lines the runner reads, not encoded in the exit code.
-# Exit code: 0 = all pass, 1 = at least one of G-H3/G-H5/G-H6 failed, 2 = unreadable ledger.
 $h3 = @($failures | Where-Object { $_ -like "G-H3:*" }).Count
 $h5 = @($failures | Where-Object { $_ -like "G-H5:*" }).Count
 $h6 = @($failures | Where-Object { $_ -like "G-H6:*" }).Count

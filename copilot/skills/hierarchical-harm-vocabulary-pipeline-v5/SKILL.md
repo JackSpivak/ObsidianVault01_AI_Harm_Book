@@ -1,4 +1,4 @@
----
+﻿---
 name: hierarchical-harm-vocabulary-pipeline-v5
 description: "V5: Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, performs granular source-text harm decomposition, runs anti-reductionist asymmetrical enumeration/iteration, and populates a spec-defined concept property schema while preserving full provenance in a single state ledger. Use when building or extending a harm taxonomy/vocabulary with strict textual grounding, asymmetry, and saturation gates."
 ---
@@ -35,7 +35,8 @@ This rule governs prose whose subject is HarmCategory or `skos:Concept` vocabula
 1. **In that subject a HarmCategory is never called a class**, at any generality. Write **HarmCategory**, or **broader** / **narrower** / **top** HarmCategory, matching `skos:broader`; do not use level numbers. A tradition's documented grouping is a **grouping**; the passage that states it is a **grouping statement**.
 2. **Outside that subject, class is an ordinary word** and is used plainly: the model layer's `owl:Class` elements, class hierarchies, class-versus-individual decisions, domain and range.
 3. **In mixed prose**, qualify once and then be consistent: "the model's OWL classes" and "the vocabulary's HarmCategories".
-4. **Tokens follow the same line.** A vocabulary-layer token must not contain class. A model-layer token may: `ho:nodeType` values name a node's structural role. `editorialBroaderHarmCategory` replaced `editorialUpperClass` on 2026-12-12, because the old name carried the confusion into the schema (v5 CHANGELOG, Edit 2).
+4. **Tokens follow the same line.** A vocabulary-layer token must not contain class. A model-layer token may (e.g. OWL class constructs in schema/model docs). v5 removed the Decision 1B editorial-node token path (
+odeType/editorial broader HarmCategory) from the vocabulary pipeline (see CHANGELOG).
 5. **No lint.** A word check was written and deleted on 2026-12-12: it flagged model-layer prose, never the confusion that prompted the rule, which occurs in design conversation rather than in module text. The rule is held by the author and by the handoff constraint each new session reads.
 
 ## Stage Sequence & Gates
