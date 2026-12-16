@@ -1,4 +1,4 @@
-# Module 03a: Critic (V5)
+﻿# Module 03a: Critic (V5)
 
 ## Objective
 Produce a reasoned critique of every concept in the tree, so that each concept has been challenged by a member other than the one that built it. This stage owns Phase C of stage 03 (the P4 uptake sweeps). It does not build the tree and does not place concepts.
@@ -24,7 +24,7 @@ The stage is owned by [[Design Note - Dialog and Enumeration Mechanics (decided)
 - `ledger.concepts` (complete for this pass; the critic reads them)
 - `ledger.raw_inventory` (for `source_text` and `inventory_id`, the textual anchor a critique must respect)
 - `ledger.roster` (the critics; each member's `tradition` and `archetype`)
-- `ledger.candidate_deltas` and `ledger.dissents` (read-only context; already disposed by 03)
+- `ledger.admission_recommendations[]` and `ledger.dissents[]` (read-only context; disposed by 03)
 
 ## Critique record
 
@@ -43,12 +43,12 @@ Each critique is one entry in `ledger.critiques[]`:
 | `misclassified_as` | required if `critique_type` is `misclassification` | The category the concept currently uses. Enforced by G-C8. |
 | `should_be` | required if `critique_type` is `misclassification` | The category the concept belongs under. Enforced by G-C8. |
 | `collapsed_scopes` | required if `critique_type` is `scope_collapse` | Two or more scopes the concept is said to collapse into one. Enforced by G-C8. |
-| `consequence` | yes | One of `new_leaf`, `split`, `absorb`, `no_change`, `dissent`. |
+| `consequence` | yes | One of `new_concept`, `split`, `absorb`, `no_change`, `dissent`. |
 | `stop_condition` | required if `consequence` is `no_change` | One of `ontological_distinction_fail`, `textual_provenance_fail`, `inter_council_saturation`. |
 | `reason` | required if `consequence` is `no_change` | Why the critique changes nothing, recorded in the concept's `neighbor_notes` as well. |
 | `pass_number` | yes | The critique pass this record belongs to. Stage 03 reads it for G-C10. |
 | `split_form` | required if `consequence` is `split` | `two_concepts` (target held two mechanisms; narrow it and create siblings) or `restatement` (the parts are stages of one mechanism, or one part is an existing concept; rewrite the target only). |
-| `realised_by` | written by stage 03 | Concept ids that realise the consequence. Required (and only permitted) for `new_leaf`, `split` and `absorb`. G-C9 checks it. |
+| `realised_by` | written by stage 03 | Concept ids that realise the consequence. Required (and only permitted) for `new_concept`, `split` and `absorb`. G-C9 checks it. |
 
 ## Procedure
 
@@ -65,7 +65,7 @@ Read the concept text and copy the exact wording the critique faults into `fault
 Then name one specific failure of the type the critic chooses, and supply that type's evidence field (`duplicate_of`, or `misclassified_as` + `should_be`, or `collapsed_scopes`). A critique that names no specific step, or that repeats the concept's own label back as the failure, is not a critique and must be redone.
 
 ### Step 4 — Consequence
-- `new_leaf`: the critique reveals a distinct mechanism the tree lacks. Record the proposed leaf; stage 03 Phase C creates it.
+- `new_concept`: the critique reveals a distinct mechanism the tree lacks. Record the proposed concept; stage 03 Phase C creates it only when backed by an admitted proposal/trace basis.
 - `split`: the concept holds two mechanisms. Record the proposed division and the `split_form` (`two_concepts` or `restatement`); stage 03 Phase C realises it.
 - `absorb`: the concept duplicates another. Record which concept absorbs it; stage 03 Phase C merges it.
 - `no_change`: the concept survives. Requires `stop_condition` and `reason`.
@@ -89,11 +89,11 @@ This stage records consequences; it never writes them into the tree. Stage 03 Ph
 
 **G-C7 — Located fault.** Every critique has a non-empty `faulted_quote`, and that quote appears in the target concept's `harm_category_mechanism`, `source_text` or `neighbor_notes` (case-insensitive, whitespace normalised). A quote of wording the concept does not contain fails: the critique is then faulting a definition of its own making.
 
-**G-C8 — Type-specific evidence.** `duplicate` names a `duplicate_of` concept that exists and is not the target; `misclassification` names both `misclassified_as` and `should_be`; `scope_collapse` names at least two `collapsed_scopes`. In addition the consequence must be permitted for the type: `omission` → `new_leaf` or `split`; `misclassification` → `split`; `over_abstraction` → `split`; `scope_collapse` → `split` or `new_leaf`; `duplicate` → `absorb` or `split`. `no_change` and `dissent` are permitted with every type, since a critique may be answered or held without a change.
+**G-C8 — Type-specific evidence.** `duplicate` names a `duplicate_of` concept that exists and is not the target; `misclassification` names both `misclassified_as` and `should_be`; `scope_collapse` names at least two `collapsed_scopes`. In addition the consequence must be permitted for the type: `omission` -> `new_concept` or `split`; `misclassification` -> `split`; `over_abstraction` -> `split`; `scope_collapse` -> `split` or `new_concept`; `duplicate` → `absorb` or `split`. `no_change` and `dissent` are permitted with every type, since a critique may be answered or held without a change.
 
 **Review flag (not a gate).** Where a pass contains no `no_change` critique, the checker prints `REVIEW: no concept survived a critique this pass`. The exit code is unaffected. The flag records the pattern, not a rule violation.
 
-**G-C9 — Consequences realised.** Every critique with consequence `new_leaf`, `split` or `absorb` has a non-empty `realised_by`, and every id it names exists in `ledger.concepts`. `new_leaf` and `absorb` name exactly one concept and it is not the target; a `split` with `split_form: two_concepts` names the target plus at least one other; a `split` with `split_form: restatement` names the target alone. Critiques with `no_change` or `dissent` carry no `realised_by`, since nothing was realised. This is the gate that stops a critic from recording a revision and leaving the tree untouched.
+**G-C9 — Consequences realised.** Every critique with consequence `new_concept`, `split` or `absorb` has a non-empty `realised_by`, and every id it names exists in `ledger.concepts`. `new_concept` and `absorb` name exactly one concept and it is not the target; a `split` with `split_form: two_concepts` names the target plus at least one other; a `split` with `split_form: restatement` names the target alone. Critiques with `no_change` or `dissent` carry no `realised_by`, since nothing was realised. This is the gate that stops a critic from recording a revision and leaving the tree untouched.
 
 **G-C10 — No stale critique.** For every concept, `last_changed_pass` must not exceed the highest `pass_number` among the critiques that target it. A concept that was created, split, absorbed or rewritten after its critique must be critiqued again before the tree is placed. Without this, a critic pass can survive a rewrite of the very concepts it examined.
 
@@ -104,6 +104,6 @@ Run `scripts/check-critiques.ps1 <run_id>.ledger.json`. Advance `ledger.active_s
 Write `ledger.critiques[]` and any `dissents[]` entries. Record `03a-critic` in `ledger.completed_stages`. Set `ledger.active_stage` to `"03b-hierarchy"` only when G-C1 to G-C10 pass. Do not write `ledger.concepts` except to record a `neighbor_notes` rationale for a null; realisation of consequences is written by stage 03 (Phase C), which also owns `realised_by` and `last_changed_pass`.
 
 ## What this stage does not do
-- It does not realise new leaves itself. A `new_leaf` consequence is recorded for the synthesis stage to act on, and the stage reports whether it was realised.
+- It does not realise new concepts itself. A `new_concept` consequence is recorded for stage 03 to act on, and stage 03 reports whether it was realised.
 - It does not place concepts in the hierarchy. That is 03b.
 - It does not judge whether a critique is correct in the abstract. It checks the structure of the record and the null rule.

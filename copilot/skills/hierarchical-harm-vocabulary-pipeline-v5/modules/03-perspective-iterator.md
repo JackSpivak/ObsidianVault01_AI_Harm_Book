@@ -1,86 +1,98 @@
-# Module 03: Perspective Iterator / Synthesis (V5)
+# Module 03: Perspective Iterator / Admission + Realisation (V5)
 
 ## Objective
-Synthesize the asymmetrical candidate hierarchy from the raw inventory and deliberation deltas, then run uptake-driven sweeps that test existing nodes against rival viewpoints, surface overlooked harms, and detect saturation without symmetry or reductionist collapse.
-
-This stage owns tree construction. Stage 02 produces inventory; stage 02b produces turn records, candidate deltas, and dissents; this stage disposes of those deltas and writes `concepts`.
+Admit the deliberated proposal batch into `ledger.concepts`, then realise the consequences of critique. Stage 03 is the one creator of the admitted concept set. It writes admission verdicts first (Phase 0), then runs critique-realisation loops (Phase C) until no unrealised consequence remains.
 
 ## Core Rules (must hold)
-- **P14 Consumption Gate (binding):** Every `candidate_delta` from 02b must receive a disposition in the same pass: `adopted`, `rejected` with a reason, or `merged_into` another delta. A delta with no disposition is a hole and the pass fails. `deferred` is not a disposition.
-- **P4 Uptake for Node Critique:** A critic may not dismiss or revise a node by label alone. Every node-critique must name the target node, steelman the node's mechanism and provenance (strongest version the author/tradition would accept), then show the omission, misclassification, or over-abstraction.
-- **Anti-Reductionist Scope Rule:** During sweeps, actively recover concrete physical/relational/political/institutional harms that were collapsed into metaphysical root theses.
-- **Anti-Symmetry Mandate:** New branches may be deep or shallow; do not normalize shape. No pre-prescribed branch counts.
-- **Saturation & Convergence Gate:** Use the three stop-conditions as the primary saturation test.
-- **No silent dissent drop (D8):** 02b produces `dissents[]`. This stage consumes them as candidate splits/revisions and records a rejection reason for each it does not adopt. Surviving dissents remain in `ledger.dissents[]` for stage 04/05.
+- **One creator / one-way boundary.** Only 03 creates admitted concepts. Admission never edits an admitted concept's content. Realisation never creates a concept without an `admitted_from_proposal_id` (and a corresponding admission/realisation basis). 03b verifies; 04 populates metadata.
+- **G-A1 admission coverage (binding).** Every valid proposal in a presented batch has exactly one disposition in `ledger.admission[]`: `admitted`, `merged`, or `rejected`. No `deferred` (P14). A batch verdict must list the ids it dispositions; an unread grouping fails the gate and forces another round (handled in 02b/iteration, not by skipping).
+- **G-A2 edge attestation.** A non-editorial `skos:broader` edge is written only when the grouping statement is attested by a cited passage (`trace_attests: grouping`) and that attestation is recorded by a member other than the proposer (`trace_readings[]` with `verdict: attested`). An unattested edge is rejected in `admission[].edge_decisions[]`; the sourced child proposal is not deleted because one tag failed.
+- **G-A3 containment axis.** A grouping recorded as `axis_unstated` may be admitted as a label but may not admit children until an axis is recorded.
+- **P4 Uptake for Node Critique:** a critic may not dismiss/revise a node by label alone (see 03a). 03 realises critiques; it does not invent them.
+- **No silent dissent drop (D8):** 02b/03a dissents are consumed. Adopted as split/revision => record rationale and concept changes. Not adopted => record concrete rejection reason. Surviving unresolved dissents remain in `ledger.dissents[]`.
+- **Anti-Reductionist / Anti-Symmetry:** preserve distinct causal mechanisms; no forced symmetry; no single-child compression for neatness.
 
 ## Input
 - `ledger.roster`
-- `ledger.raw_inventory`
-- `ledger.turns[]` (read-only trajectory context)
-- `ledger.candidate_deltas[]`
+- `ledger.concept_proposals[]`, `ledger.proposal_batches[]`
+- `ledger.raw_inventory[]` (read-only context)
+- `ledger.admission_recommendations[]`, `ledger.trace_readings[]`, `ledger.turns[]` (read-only deliberation context)
 - `ledger.dissents[]`
 - `ledger.critiques[]` (consequences to realise; Phase C)
-- `ledger.concepts` (current tree; may be empty on first synthesis)
+- `ledger.concepts[]` (current tree; may be empty on first admission)
+- `ledger.admission[]` (existing records; append, do not rewrite history)
+
+## Output
+- `ledger.admission[]` (Phase 0 verdicts + edge decisions)
+- `ledger.concepts[]` (admitted/realised concept records)
+- updated `ledger.concept_proposals[].status` / rejection fields as applicable
+- `ledger.admission_recommendations[]` dispositions (G-A1/G-D6)
+- `ledger.dissents[]` handling/reasons
+- `ledger.critiques[]` realisation fields
+- `ledger.iteration_log[]`
+- No TTL export. No metadata completion (`04` owns it).
 
 ## Procedure
 
-### Phase A — Delta disposition (P14, first)
-1. Read all `candidate_deltas[]` with null disposition.
-2. For each delta, record one disposition:
-   - `adopted` — delta is realized in the tree (create/update/split/absorb concept as specified). Record `disposition_reason` and the resulting concept id(s) in notes/rationale context.
-   - `rejected` — do not realize. Record a concrete `disposition_reason` (why the mechanism is not distinct / not grounded / already accounted for / out of scope). Rejection requires a reason.
-   - `merged_into` — delta is the same proposal as another delta. Set `merged_into_delta_id` and `disposition_reason`.
-3. Do not leave any delta undisposed. Do not mark `deferred`.
+### Phase 0 — Admission (before any realisation)
+1. Read presented `proposal_batches[]` and all valid `concept_proposals[]` they contain. Read `admission_recommendations[]` and `trace_readings[]`.
+2. For each admission recommendation, record a disposition (`adopted` / `rejected` with reason / `merged_into`) on the recommendation (G-D6/G-A1 consumption). Do not leave `deferred`.
+3. For every valid proposal in a presented batch, write exactly one `admission[]` record (`proposal_id`, `decision`, `round_id`, `decider_member_ids`, `rationale`):
+   - **admitted**: create one concept record. Set `concept_id` to a deterministic id (`CP-[NN]` / prefix form). Carry admitted trace/anchor and essentials:
+     - `prefLabel`, `tradition`, `archetype`, `author_figure`, `source_text`
+     - `harm_category_mechanism`, `harm_category_target_of_impact`, `harm_category_dimension_of_impact` (as available; 04 enforces required-by-trace obligations)
+     - `judgment_signature`, `source_material`, `boundary_statement` (from proposal)
+     - `admitted_from_proposal_id` (required), `trace_attests` (carried from proposal)
+     - `broader_ids` / `narrower_ids` from attested tags only (see edge decisions)
+     - `status: "admitted_metadata_pending"`
+     - `neighbor_notes` / `debate_origin` / `last_changed_pass` as context
+   - **merged**: record `merged_from_proposal_ids` and point at retained `concept_id`. Do not create a duplicate concept. Update retained concept only by adding provenance/reference notes if needed; do not rewrite admitted content.
+   - **rejected**: record concrete reason; keep proposal record. No concept created.
+4. **Edge decisions (per tagged grouping).** For each admitted leaf/grouping that carries `proposed_broader_ids` / tags:
+   - write one `edge_decisions[]` entry per candidate edge (`child`, `grouping`, `decision`, `reason`, `reading_id`).
+   - accept (`attested`) only when G-A2 holds (grouping trace attested; reading by a member other than proposer; reading predates admission record) and G-A3 allows children (grouping not `axis_unstated`).
+   - reject unattested/axis_unstated edges with reason. The sourced child remains admitted when its own trace is valid.
+   - write accepted edges into `broader_ids`/`narrower_ids` consistently.
+5. **Top HarmCategory.** An admitted concept with no accepted broader edge is a top HarmCategory: it must carry a `top_concept_justification` (recorded at admission). "Top" is not a separate admission decision value.
+6. **G-A3 check.** A grouping with `containment_axis: axis_unstated` may be admitted as a label (`admitted`) but all child-edge admissions under it are rejected until an axis is recorded.
+7. Phase 0 completeness: every valid proposal in the presented batch has exactly one admission record; every recommendation has a disposition. Do not begin Phase C until G-A1–G-A3 pass for the admitted batch.
 
-### Phase B — Asymmetrical synthesis (tree construction/revision)
-1. Build or revise `ledger.concepts` from `raw_inventory` plus adopted deltas. Group raw inventory items into candidate concept leaves/nodes only after the inventory exists.
-2. Assign each concept a deterministic ID (e.g., `CP-01`, `[PREFIX]-[NN]`).
-3. For each candidate leaf/node, record:
-   - `id`
-   - `prefLabel`
-   - `tradition` / `archetype` / `author_figure`
-   - `source_text`
-   - `harm_category_mechanism`
-   - `domain_of_impact`
-   - `debate_origin` (include turn/delta refs where applicable)
-   - `broader_ids` / `narrower_ids`: leave empty. Stage 03 does not place; 03b-hierarchy is the only writer of `broader_ids` and `narrower_ids` (Decision 3B).
-   - `neighbor_notes` (distinctions, absorption rationale, stop-condition)
-   - `status`: `"enumerated_unmerged"`
-4. Apply Saturation Gates before adding a child node: do not add synonyms, scale variants, ungrounded speculation, or cross-tradition duplicates.
-5. **No single-child compression:** do not collapse two distinct extracted mechanisms into one node for neatness. If a node remains single-child, justify by Textual Provenance Gate.
+### Phase B — No synthesis sweep (v5)
+Do not re-enumerate or synthesise a second concept set. The admitted set is the concept set. New concepts arise only from admitted `new_concept`/split realisation in Phase C.
 
-### Phase C — Critique and realisation (the 03 ↔ 03a loop)
-Critiques are produced by `modules/03a-critic.md`; **this stage owns their realisation.** The pair runs to a fixed point: critique, realise, re-critique what changed, repeat. The sweep mechanics (steelman, critique types, stop-conditions) live in 03a and are not repeated here.
+### Phase C — Critique and realisation (03 + 03a loop)
+Critiques are produced by `modules/03a-critic.md`; this stage owns realisation.
 
-1. **Critic pass.** Run 03a over the concepts that are new or whose content changed since they were last critiqued (G-C10). Each critique carries `pass_number`.
-2. **Realisation.** For each critique whose `consequence` is `new_leaf`, `split` or `absorb` and whose `realised_by` is still empty:
-   - `new_leaf` — create one concept carrying the proposed mechanism: new id, `status: "enumerated_unmerged"`, `neighbor_notes` stating what distinguishes it from its closest neighbour. `realised_by` = `[new_id]`.
-   - `split` — the form is recorded on the critique as `split_form`:
-     - `two_concepts` — the target held two mechanisms. Narrow the target to `split_into[0]`, and create one concept per remaining entry. `realised_by` includes the target and every new id.
-     - `restatement` — the parts are stages of one mechanism, or one part is an existing concept. Rewrite the target's `harm_category_mechanism` (and `neighbor_notes`) to carry both parts explicitly. No new concept. `realised_by` = `[target_id]`.
-   - `absorb` — the target is merged into `duplicate_of`: `status: "absorbed"`, `absorbed_into`, `realised_by` = `[absorbing id]`. An absorbed concept is neither placed nor exported.
-3. Every concept this stage writes, creates or rewrites gets `last_changed_pass` = the current pass number.
-4. **Termination.** The loop stops when a critique pass produces no `new_leaf`, `split` or `absorb` (every consequence `no_change` or `dissent`), or when Phase E's yield rule fires. Record each iteration in `iteration_log`.
+1. **Critic pass.** Run 03a over concepts that are new or whose content changed since last critiqued (G-C10). Every admitted concept is critiqued in the pass it is admitted (a pre-admission critique cannot exist).
+2. **Realisation.** For each critique whose `consequence` is `new_concept`, `split`, or `absorb` and whose `realised_by` is still empty:
+   - `new_concept` — create one concept only when backed by an admitted proposal/trace basis (set `admitted_from_proposal_id`, carry trace/anchor fields, status `admitted_metadata_pending`). `realised_by = [new_id]`. If no admitted basis exists, record rejection reason and do not create.
+   - `split` — `split_form` recorded on critique:
+     - `two_concepts`: narrow target to `split_into[0]`; create one concept per remaining entry with admitted trace/proposal basis; `realised_by` includes target and every new id.
+     - `restatement`: rewrite target `harm_category_mechanism` / `neighbor_notes` to carry both parts explicitly; no new concept; `realised_by = [target_id]`.
+   - `absorb` — mark target `status: "absorbed"`, set `absorbed_into`, `realised_by = [absorbing id]`. Absorbed concept is neither placed nor exported.
+   - `no_change` / `dissent` — no concept created.
+3. Every concept this stage writes/creates/rewrites gets `last_changed_pass = current pass number`.
+4. **Termination.** Stop when a critique pass produces no `new_concept`, `split`, or `absorb` (only `no_change`/`dissent`), or when Phase E yield rule fires. Record each iteration in `iteration_log`.
 5. No advance to 03b while any critique has an unrealised consequence (G-C9).
 
 ### Phase D — Dissent handling (D8)
-1. For each dissent produced by 02b, determine whether it implies a candidate split/revision.
-2. If adopted as a split/revision, update concepts and record the adoption rationale.
-3. If not adopted, record a concrete rejection reason on/alongside the dissent record (do not silently drop it).
-4. Preserve surviving unresolved dissents in `ledger.dissents[]` for stage 04 metadata and stage 05 export (`ho:dissentingMember`).
+1. For each dissent (02b/03a), determine whether it implies a candidate split/revision or a contested admission edge.
+2. If adopted, realise/update concepts (with admitted basis where a new concept is created) and record rationale.
+3. If not adopted, record a concrete rejection reason; do not silently drop.
+4. Preserve surviving unresolved dissents in `ledger.dissents[]` for 04/05.
 
 ### Phase E — Saturation
-1. Track marginal yield per pass:
-   - Compute `(new_distinct_leaves_in_pass / total_leaves_before_pass) * 100`.
-   - Mark `saturation_reached: true` when marginal yield is below 10% across a full pass **or** when remaining branches are blocked by Saturation & Convergence Gate conditions.
-2. Record pass in `ledger.iteration_log` with `pass_number`, `new_concepts_added`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, and notes.
+1. Track marginal yield per pass: `(new_distinct_concepts_realised_in_pass / total_concepts_before_pass) * 100`.
+2. Mark `saturation_reached: true` when marginal yield < 10% across a full pass **or** when remaining branches are blocked by Saturation & Convergence Gate conditions.
+3. Record pass in `ledger.iteration_log` (`pass_number`, `new_concepts_added`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, notes).
 
 ## Guardrails
-- No new node without a textual anchor or an explicit, recorded inference from a cited text.
-- No single-child compression introduced during iteration.
-- No forced symmetry across branches/traditions.
-- No node critique without a steelman of mechanism and provenance.
-- No undisposed candidate delta.
+- No new concept without a textual anchor / admitted proposal trace basis (or explicit recorded inference from cited text where the stage contract allows it).
+- No admitted concept content edited by admission after creation; realisation changes are the only post-admission content changes in 03.
+- No single-child compression introduced for neatness.
+- No forced symmetry.
+- No undisposed admission recommendation, and no undisposed valid proposal in a presented batch.
+- No `deferred` disposition.
 
 ## Ledger Output
-Update `ledger.concepts` (including `last_changed_pass` and any `realised_by` consequences), `ledger.raw_inventory`, `ledger.candidate_deltas[]` (dispositions), `ledger.dissents[]` (handling/reasons), `ledger.critiques[]` (realisation), and `ledger.iteration_log`. Record `03-perspective-iterator` in `ledger.completed_stages`; advance `ledger.active_stage` to `"03a-critic"` on exit from Phase C, and to `"03b-hierarchy"` only once no critique has an unrealised consequence and saturation or pass limits are met.
+Update `ledger.admission[]`, `ledger.concepts[]` (including `admitted_from_proposal_id`, `trace_attests`, `last_changed_pass`), `ledger.concept_proposals[]` statuses as needed, `ledger.admission_recommendations[]` dispositions, `ledger.dissents[]`, `ledger.critiques[]` realisation, and `ledger.iteration_log`. Record `03-perspective-iterator` in `ledger.completed_stages`; advance `ledger.active_stage` to `"03a-critic"` when critique is required, and to `"03b-hierarchy"` only when no critique has an unrealised consequence and Phase 0/realisation gates pass.

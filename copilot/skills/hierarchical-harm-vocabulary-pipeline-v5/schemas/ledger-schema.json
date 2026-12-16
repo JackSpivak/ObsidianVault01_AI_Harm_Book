@@ -840,7 +840,14 @@
                                                                                                          "string",
                                                                                                          "null"
                                                                                                      ],
-                                                                                            "description":  "Required when critique_type is misclassification: the category the concept belongs under. Enforced by G-C8."
+                                                                                            "description":  "Required when critique_type is misclassification: the category the concept belongs under. Enforced by G-C8.",
+                                                                                            "enum":  [
+                                                                                                         "sibling",
+                                                                                                         "child",
+                                                                                                         "parent",
+                                                                                                         "top",
+                                                                                                         null
+                                                                                                     ]
                                                                                         },
                                                                           "collapsed_scopes":  {
                                                                                                    "type":  "array",
@@ -1278,7 +1285,8 @@
                                                                                                                                                    "type":  "string",
                                                                                                                                                    "enum":  [
                                                                                                                                                                 "attested",
-                                                                                                                                                                "rejected"
+                                                                                                                                                                "rejected",
+                                                                                                                                                                "redundant"
                                                                                                                                                             ]
                                                                                                                                                },
                                                                                                                                   "reason":  {
