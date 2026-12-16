@@ -171,9 +171,9 @@
                                                   {
                                                       "kind":  "foundational",
                                                       "title":  "Airs, Waters, Places",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  false
+                                                      "edition_or_translator":  "Francis Adams (1886), The Genuine Works of Hippocrates, William Wood, New York; Project Gutenberg #72583 (public domain; title and translator checked)",
+                                                      "locator_policy":  "Treatise section and saved-text line range; Adams section numbers not yet confirmed",
+                                                      "verified":  true
                                                   },
                                                   {
                                                       "kind":  "foundational",
@@ -398,9 +398,9 @@
                                                   {
                                                       "kind":  "foundational",
                                                       "title":  "Daodejing (Laozi), received text",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  false
+                                                      "edition_or_translator":  "James Legge, The Tao Teh King, or the Tao and its Characteristics; Project Gutenberg #216 (public domain; title and translator checked). Legge\u0027s Part I/II numbering with chapter numbers.",
+                                                      "locator_policy":  "Part and chapter number (Legge numbering, e.g. ch. 46.2)",
+                                                      "verified":  true
                                                   },
                                                   {
                                                       "kind":  "foundational",
@@ -582,9 +582,9 @@
                                                       "verified":  false
                                                   },
                                                   {
-                                                      "kind":  "foundational",
-                                                      "title":  "Padmasambhava, Bardo Thodol (Liberation through Hearing, terma)",
-                                                      "edition_or_translator":  "to be stated at verification",
+                                                      "kind":  "commentary",
+                                                      "title":  "Bardo Thodol (Great Liberation upon Hearing in the Intermediate State), revealed by Karma Lingpa (14th c.); attributed in the tradition to Padmasambhava only through the terma lineage, not as an authored text",
+                                                      "edition_or_translator":  "Kazi Dawa-Samdup / W. Y. Evans-Wentz (1927; public domain). Attribution to Padmasambhava is NOT stated by this edition: Karma Lingpa is the revealer.",
                                                       "locator_policy":  "section number",
                                                       "verified":  false
                                                   },
@@ -844,20 +844,746 @@
                                                            ],
                                   "untagged_reason":  "no grouping proposal from this member yet (Pass A not run)",
                                   "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M03-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M03",
+                                  "prefLabel":  "disease with a natural cause, none more divine than another",
+                                  "gloss":  "No affection is more divine or more human than another; each has its own nature and arises from a natural cause.",
+                                  "harm_category_mechanism":  "disease from a natural cause (each affection has its own nature and arises from a natural cause; none is due to the divine)",
+                                  "harm_category_target_of_impact":  "body (the bodily organism as affected by disease)",
+                                  "harm_category_dimension_of_impact":  "not_stated_in_source (disease as natural process)",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M03",
+                                                       "words":  "such affections are just as much divine as all others are, and that no one disease is either more divine or more human than another, but that all are alike divine, for that each has its own nature, and that no one arises without a natural cause.",
+                                                       "source":  "On Airs, Waters, Places, Adams 1886, saved-text lines 7660-7664 (within treatise body starting line 6957)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "On Airs, Waters, Places (Adams)",
+                                  "boundary_statement":  "Denies a supernatural cause for the disease described; does not deny that the disease causes suffering. The text addresses one affection (the Scythian disease), not harm in general.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M03-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M03",
+                                  "prefLabel":  "harm from the place and climate of a district",
+                                  "gloss":  "The diseases peculiar to a district are set out with the way of life and situation of its people.",
+                                  "harm_category_mechanism":  "environmental causation (district, climate, water and way of life produce a characteristic set of diseases)",
+                                  "harm_category_target_of_impact":  "population of a district (the inhabitants, bodily)",
+                                  "harm_category_dimension_of_impact":  "bodily (sickness, unfruitfulness, miscarriage, convulsions)",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M03",
+                                                       "words":  "the following diseases are peculiar to the district: in the first place, the women are sickly and subject to excessive menstruation; then many are unfruitful from disease, and not from nature, and they have frequent miscarriages; infants are subject to attacks of convulsions",
+                                                       "source":  "On Airs, Waters, Places, Adams 1886, saved-text lines 7020-7025 (within treatise body)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "On Airs, Waters, Places (Adams)",
+                                  "boundary_statement":  "Describes one district in the treatise; the environmental causation is stated for that district, and the text does not generalise it beyond the places it describes.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M03-L03",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M03",
+                                  "prefLabel":  "disease from riding horseback (way of life as cause)",
+                                  "gloss":  "Affections of the joints, sciatica and gout arise in men who ride much; the Scythian disease arises from its cause in the way of living.",
+                                  "harm_category_mechanism":  "disease from a way of life (riding much on horseback produces joint rheums, sciatica and gout)",
+                                  "harm_category_target_of_impact":  "body (joints, sciatic nerve, the capacity for intercourse)",
+                                  "harm_category_dimension_of_impact":  "bodily (rheums, sciatica, gout, impotence)",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M03",
+                                                       "words":  "these affections are divine just as much as others, for each springs from a natural cause, and this disease arises among the Scythians from such a cause as I have stated. But it attacks other men in like manner, for whenever men ride much and very frequently on horseback, then many are affected with rheums in the joints, sciatica, and gout, and they are inept at venery.",
+                                                       "source":  "On Airs, Waters, Places, Adams 1886, saved-text lines 7695-7700 (within treatise body)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "On Airs, Waters, Places (Adams)",
+                                  "boundary_statement":  "A specific way of life and its bodily effects; does not claim riding is harmful in every case, and the text cause is the way of life the author describes.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M04-G01",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M04",
+                                  "prefLabel":  "harm of the soul through injustice and disobedience",
+                                  "gloss":  "The real evil is injustice and disobedience to a better, whether God or man.",
+                                  "harm_category_mechanism":  "injustice and disobedience (the agent\u0027s own wrongdoing)",
+                                  "harm_category_target_of_impact":  "the soul of the agent (its justice and obedience to the better)",
+                                  "harm_category_dimension_of_impact":  "moral and spiritual (the soul\u0027s excellence)",
+                                  "containment_axis":  "locus",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M04",
+                                                       "words":  "But I do know that injustice and disobedience to a better, whether God or man, is evil and dishonourable",
+                                                       "source":  "Apology, Jowett, saved-text lines 1000-1001",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Apology, Jowett (lines 1000-1001, 1050-1052)",
+                                  "boundary_statement":  "Grouping of harm by the agent\u0027s own wrongdoing. Does not deny that external losses are real harms; the text treats them separately (G02).",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M04-G02",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M04",
+                                  "prefLabel":  "harm to the person through external loss",
+                                  "gloss":  "Anytus may kill, exile or deprive of civil rights; others may take this as a great injury.",
+                                  "harm_category_mechanism":  "external deprivation imposed by another (killing, exile, loss of civil rights)",
+                                  "harm_category_target_of_impact":  "the person (life, place, civil standing)",
+                                  "harm_category_dimension_of_impact":  "political and material (civil rights, residence, life)",
+                                  "containment_axis":  "locus",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M04",
+                                                       "words":  "Anytus may, perhaps, kill him, or drive him into exile, or deprive him of civil rights; and he may imagine, and others may imagine, that he is inflicting a great injury upon him",
+                                                       "source":  "Apology, Jowett, saved-text lines 1047-1050",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Apology, Jowett (lines 1047-1050; 1280-1285)",
+                                  "boundary_statement":  "Grouping of harm by external loss. The text does not rank it as the greatest harm, so it is not presented as the highest kind.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M04-G03",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M04",
+                                  "prefLabel":  "harm whose nature is unknown",
+                                  "gloss":  "No one knows whether death, which men fear as the greatest evil, may be the greatest good.",
+                                  "harm_category_mechanism":  "apprehension of harm without knowledge (fear of an unknown)",
+                                  "harm_category_target_of_impact":  "the agent\u0027s judgement (knowledge claimed of an unknown)",
+                                  "harm_category_dimension_of_impact":  "epistemic (known versus unknown)",
+                                  "containment_axis":  "mechanism",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M04",
+                                                       "words":  "no one knows whether death, which men in their fear apprehend to be the greatest evil, may not be the greatest good.",
+                                                       "source":  "Apology, Jowett, saved-text lines 994-995",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Apology, Jowett (lines 993-1000)",
+                                  "boundary_statement":  "Grouping by the epistemic status of the harm. Does not say death is not an evil, only that its status is not known.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "rejected_in_place",
+                                  "rejection_reason":  "no_leaf_instance: the epistemic grouping (death as unknown, lines 994-995) has no harm instance in the text that it classifies. Line 1000 (injustice is known to be evil) belongs to PROP-M04-G01, not to a separate grouping. Rejected in place at stage 02 for lack of a leaf; not deleted, so the reason stays auditable."
+                              },
+                              {
+                                  "proposal_id":  "PROP-M04-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M04",
+                                  "prefLabel":  "the good man cannot be harmed in life or death",
+                                  "gloss":  "No evil can happen to the good man in life or death; his death is good.",
+                                  "harm_category_mechanism":  "no harm to the soul of the good person (the soul\u0027s good is not reached by external evil)",
+                                  "harm_category_target_of_impact":  "the soul of the good person",
+                                  "harm_category_dimension_of_impact":  "moral and spiritual",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M04-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M04",
+                                                       "words":  "Nothing evil can happen to the good man either in life or death, and his own death has been permitted by the gods, because it was better for him to depart",
+                                                       "source":  "Apology, Jowett, saved-text lines 317-318",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Apology, Jowett (lines 317-318)",
+                                  "boundary_statement":  "States that the good person cannot be harmed in the soul; does not deny that external losses (G02) are real, and the text presents them separately.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M04-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M04",
+                                  "prefLabel":  "external deprivation the person can suffer (instance of G02)",
+                                  "gloss":  "Anytus may kill, exile or deprive of civil rights; the text names these as what another can do to the person.",
+                                  "harm_category_mechanism":  "external deprivation imposed by another (killing, exile, loss of civil rights)",
+                                  "harm_category_target_of_impact":  "the person (life, place, civil standing)",
+                                  "harm_category_dimension_of_impact":  "political and material",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M04-G02"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M04",
+                                                       "words":  "Anytus may, perhaps, kill him, or drive him into exile, or deprive him of civil rights; and he may imagine, and others may imagine, that he is inflicting a great injury upon him",
+                                                       "source":  "Apology, Jowett, saved-text lines 1047-1050",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Apology, Jowett (lines 1047-1050)",
+                                  "boundary_statement":  "An instance of external loss; the text does not say these are the greatest harm, so it does not rank them above G01.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M06-G01",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M06",
+                                  "prefLabel":  "harm to the body (disease and pain) and harm to the mind (grief and fear), as two kinds",
+                                  "gloss":  "Just as the body takes monstrous diseases and dreadful pain, the mind takes its bitter cares, grief and fear; both are artificers of death.",
+                                  "harm_category_mechanism":  "harm arising in the body (disease, pain) and harm arising in the mind (care, grief, fear), each a distinct seat of injury",
+                                  "harm_category_target_of_impact":  "the body and the mind (two seats of the bearer)",
+                                  "harm_category_dimension_of_impact":  "bodily (disease, pain) and mental (grief, fear)",
+                                  "containment_axis":  "locus",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M06",
+                                                       "words":  "Then, too, we see, that, just as body takes Monstrous diseases and the dreadful pain, So mind its bitter cares, the grief, the fear; Wherefore it tallies that the mind no less Partaker is of death; for pain and disease",
+                                                       "source":  "De Rerum Natura, Leonard translation, Book III, saved-text lines 3674-3678",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "De Rerum Natura III (Leonard), lines 3674-3678, 3690-3691",
+                                  "boundary_statement":  "Grouping by seat of harm (body or mind). Lucretius states that mind is also a partaker of death; the grouping does not claim the two are unconnected (the mind is shown to suffer through disease of the body, lines 3681-3684).",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M06-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M06",
+                                  "prefLabel":  "bodily disease and pain as harm to the frame",
+                                  "gloss":  "Monstrous diseases and dreadful pain take the body; pain and disease are artificers of death.",
+                                  "harm_category_mechanism":  "disease and pain of the body (bodily injury as harm)",
+                                  "harm_category_target_of_impact":  "the body",
+                                  "harm_category_dimension_of_impact":  "bodily (disease, pain)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M06-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M06",
+                                                       "words":  "Monstrous diseases and the dreadful pain, So mind its bitter cares, the grief, the fear",
+                                                       "source":  "De Rerum Natura, Leonard, Book III, saved-text lines 3675-3676",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "De Rerum Natura III (Leonard), lines 3675-3678",
+                                  "boundary_statement":  "Bodily harm as the seat named; does not claim that bodily harm is the only harm.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M06-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M06",
+                                  "prefLabel":  "disease of the body that disturbs the mind (harm crossing the two seats)",
+                                  "gloss":  "In diseases of the body the mind wanders, is beside itself, speaks crazed, and sinks toward sleep.",
+                                  "harm_category_mechanism":  "bodily disease that propagates into the mind (the mind suffers through the body)",
+                                  "harm_category_target_of_impact":  "the mind (through the body)",
+                                  "harm_category_dimension_of_impact":  "mental (distraction, delirium, drowsy loss of sense)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M06-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M06",
+                                                       "words":  "Nay, too, in diseases of body, often the mind Wanders afield; for \u0027tis beside itself, And crazed it speaks, or many a time it sinks",
+                                                       "source":  "De Rerum Natura, Leonard, Book III, saved-text lines 3681-3684",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "De Rerum Natura III (Leonard), lines 3681-3684",
+                                  "boundary_statement":  "Shows bodily disease harming the mind; the grouping keeps the two seats distinct, and this leaf is the crossing case.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M08-G01",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M08",
+                                  "prefLabel":  "injury through the company one keeps (injurious friendships)",
+                                  "gloss":  "Three friendships are injurious: with the man of specious airs, the insinuatingly soft, and the glib-tongued.",
+                                  "harm_category_mechanism":  "injury through the relation of friendship (harmful companions)",
+                                  "harm_category_target_of_impact":  "the person, through their friendships (character and conduct)",
+                                  "harm_category_dimension_of_impact":  "relational (friendship)",
+                                  "containment_axis":  "mechanism",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M08",
+                                                       "words":  "There are three friendships which are advantageous, and three which are injurious. Friendship with the upright; friendship with the sincere; and friendship with the man of much observation:-- these are advantageous. Friendship with the man of specious airs; friendship with the insinuatingly soft; and friendship with the glib-tongued:-- these are injurious.",
+                                                       "source":  "Analects Book XVI, Chap. IV (Legge); saved-text lines 2564-2569",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Analects XVI.4 (Legge)",
+                                  "boundary_statement":  "Grouping of injury by relational company; the text names the advantageous friendships as the contrast, so the grouping is not a general theory of harm.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M08-G02",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M08",
+                                  "prefLabel":  "injury through the pleasures one seeks (injurious enjoyments)",
+                                  "gloss":  "Three enjoyments are injurious: extravagant pleasures, idleness and sauntering, and the pleasures of feasting.",
+                                  "harm_category_mechanism":  "injury through indulgence in pleasures (excess, idleness, feasting)",
+                                  "harm_category_target_of_impact":  "the person, through their own indulgence (conduct and health)",
+                                  "harm_category_dimension_of_impact":  "moral and bodily (excess, idleness)",
+                                  "containment_axis":  "mechanism",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M08",
+                                                       "words":  "There are three things men find enjoyment in which are advantageous, and three things they find enjoyment in which are injurious. To find enjoyment in extravagant pleasures; to find enjoyment in idleness and sauntering; to find enjoyment in the pleasures of feasting:-- these are injurious.",
+                                                       "source":  "Analects Book XVI, Chap. V (Legge); saved-text lines 2570-2579",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Analects XVI.5 (Legge)",
+                                  "boundary_statement":  "Grouping of injury by the agent\u0027s own pleasures; the text names the advantageous pleasures (ceremony, music, good friends) as the contrast.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M08-G03",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M08",
+                                  "prefLabel":  "the passions to guard against, by stage of life",
+                                  "gloss":  "In youth guard against lust, in strength against quarrelsomeness, in age against covetousness.",
+                                  "harm_category_mechanism":  "harm from passion, set by stage of life (lust, quarrelsomeness, covetousness)",
+                                  "harm_category_target_of_impact":  "the person, through their passions and conduct",
+                                  "harm_category_dimension_of_impact":  "moral (passion)",
+                                  "containment_axis":  "mechanism",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M08",
+                                                       "words":  "There are three things which the superior man guards against. In youth, when the physical powers are not yet settled, he guards against lust. When he is strong and the physical powers are full of vigor, he guards against quarrelsomeness. When he is old, and the animal powers are decayed, he guards against covetousness.",
+                                                       "source":  "Analects Book XVI, Chap. VII (Legge); saved-text lines 2587-2593",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Analects XVI.7 (Legge)",
+                                  "boundary_statement":  "Grouping by stage of life; the text states the passion for each stage, and does not claim the list is exhaustive.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M08-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M08",
+                                  "prefLabel":  "harm from a friend who flatters or is glib (instance of G01)",
+                                  "gloss":  "A friend with specious airs or a glib tongue is injurious.",
+                                  "harm_category_mechanism":  "harm from flattering or glib friends",
+                                  "harm_category_target_of_impact":  "the person (conduct)",
+                                  "harm_category_dimension_of_impact":  "relational",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M08-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M08",
+                                                       "words":  "Friendship with the man of specious airs; friendship with the insinuatingly soft; and friendship with the glib-tongued:-- these are injurious.",
+                                                       "source":  "Analects Book XVI, Chap. IV (Legge); saved-text lines 2567-2569",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Analects XVI.4 (Legge)",
+                                  "boundary_statement":  "An instance of G01; states the injury, not a remedy.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M08-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M08",
+                                  "prefLabel":  "injury from idleness and feasting (instance of G02)",
+                                  "gloss":  "Finding enjoyment in idleness and in feasting is injurious.",
+                                  "harm_category_mechanism":  "harm from idleness and feasting",
+                                  "harm_category_target_of_impact":  "the person (health and conduct)",
+                                  "harm_category_dimension_of_impact":  "bodily and moral",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M08-G02"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M08",
+                                                       "words":  "To find enjoyment in idleness and sauntering; to find enjoyment in the pleasures of feasting:-- these are injurious.",
+                                                       "source":  "Analects Book XVI, Chap. V (Legge); saved-text lines 2577-2579",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Analects XVI.5 (Legge)",
+                                  "boundary_statement":  "An instance of G02; does not say these pleasures are harmful in every degree.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M08-L03",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M08",
+                                  "prefLabel":  "anger as a source of difficulty for the one who is angry (instance of G03, quarrelsomeness)",
+                                  "gloss":  "When angry, the superior man thinks of the difficulties anger may involve him in.",
+                                  "harm_category_mechanism":  "harm from anger (the angry person is involved in difficulties)",
+                                  "harm_category_target_of_impact":  "the person who is angry (his own conduct and circumstances)",
+                                  "harm_category_dimension_of_impact":  "moral and relational (difficulties from anger)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M08-G03"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M08",
+                                                       "words":  "When he is angry, he thinks of the difficulties (his anger may involve him in).",
+                                                       "source":  "Analects Book XVI, Chap. X (Legge), saved-text lines 2617-2618",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Analects XVI.10 (Legge)",
+                                  "boundary_statement":  "Names the difficulty anger involves the agent in; does not say anger has no justification, and the text does not extend the claim beyond the agent.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M07-G01",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M07",
+                                  "prefLabel":  "the three greatest harms: guilt of ambition, calamity of discontent, fault of getting",
+                                  "gloss":  "No guilt is greater than sanctioning ambition; no calamity greater than discontent with one\u0027s lot; no fault greater than the wish to be getting.",
+                                  "harm_category_mechanism":  "three named sources of the greatest harm: ambition (guilt), discontent (calamity), acquisitiveness (fault)",
+                                  "harm_category_target_of_impact":  "the person and the community (their standing, contentment and conduct)",
+                                  "harm_category_dimension_of_impact":  "moral (guilt and fault) and existential (calamity of discontent)",
+                                  "containment_axis":  "mechanism",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M07",
+                                                       "words":  "There is no guilt greater than to sanction ambition; no calamity greater than to be discontented with one\u0027s lot; no fault greater than the wish to be getting.",
+                                                       "source":  "Daodejing (Laozi), received text (Legge, Gutenberg #216), ch. 46.2",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Tao Teh King 46.2 (Legge)",
+                                  "boundary_statement":  "Grouping of the greatest harms by the text\u0027s own superlatives. The three are not presented as the only harms; the text ranks them as greatest, and the Daodejing elsewhere treats other harms (war, taxation, rulers\u0027 excess) as causes.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M07-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M07",
+                                  "prefLabel":  "great calamity arising from having a body (instance of the calamity kind)",
+                                  "gloss":  "The liability to great calamity is the having of a body; without a body no great calamity could come.",
+                                  "harm_category_mechanism":  "calamity arising from the bodily self (attachment to the body as the source of great harm)",
+                                  "harm_category_target_of_impact":  "the bodily self of the person",
+                                  "harm_category_dimension_of_impact":  "bodily and existential",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M07-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M07",
+                                                       "words":  "What makes me liable to great calamity is my having the body (which I call myself); if I had not the body, what great calamity could come to me?",
+                                                       "source":  "Daodejing (Laozi), received text (Legge, Gutenberg #216), ch. 13.2",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Tao Teh King 13.2 (Legge)",
+                                  "boundary_statement":  "States the body as the locus of great calamity; the text does not say the body is worthless, and it advises valuing the body as one values the world (13.3).",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M07-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M07",
+                                  "prefLabel":  "ambition sanctioned as the greatest guilt (instance of guilt kind)",
+                                  "gloss":  "To sanction ambition is the greatest guilt.",
+                                  "harm_category_mechanism":  "guilt through sanctioning ambition",
+                                  "harm_category_target_of_impact":  "the community (the standing given to ambition)",
+                                  "harm_category_dimension_of_impact":  "moral",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M07-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M07",
+                                                       "words":  "There is no guilt greater than to sanction ambition.",
+                                                       "source":  "Daodejing (Laozi), received text (Legge, Gutenberg #216), ch. 46.2",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Tao Teh King 46.2 (Legge)",
+                                  "boundary_statement":  "An instance of the guilt kind in G01; the text does not elaborate the mechanism of guilt beyond the sanction given to ambition.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M09-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M09",
+                                  "prefLabel":  "harm from usefulness: fruit-bearing trees broken and cut short by their productive ability",
+                                  "gloss":  "Trees that bear fruit are knocked down and broken; their productive ability makes their lives bitter and cuts them off before their time.",
+                                  "harm_category_mechanism":  "harm from being useful (productive ability invites breaking and cutting)",
+                                  "harm_category_target_of_impact":  "the tree (its natural term of life), as a figure for the person",
+                                  "harm_category_dimension_of_impact":  "bodily (breaking, premature end)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "quote_record":  {
+                                                       "member_id":  "M09",
+                                                       "words":  "When their fruits are ripe, they are knocked down from them, and thrown among the dirt. The large branches are broken, and the smaller are torn away. So it is that their productive ability makes their lives bitter to them; they do not complete their natural term of existence, but come to a premature end in the middle of their time, bringing on themselves the destructive treatment which they ordinarily receive.",
+                                                       "source":  "Zhuangzi, Legge (Sacred Books vol. 39), Inner Chapters Book IV, Zan Kien Shih (saved-text lines 2199-2202, within Book IV, p. 219)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Zhuangzi Inner IV, Legge",
+                                  "boundary_statement":  "Figure of the tree; the text presents the harm as the cost of usefulness, and it does not say that all useful things are harmed. The same passage shows the useless tree preserved (p. 219).",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M09-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M09",
+                                  "prefLabel":  "harm from good timber: trees cut for the use of others",
+                                  "gloss":  "The good timber brings the cutting; the trees do not complete their natural term, and that is the evil that falls on them.",
+                                  "harm_category_mechanism":  "harm from supplying good timber (cut down for use by others)",
+                                  "harm_category_target_of_impact":  "the tree (its natural term), cut by those who want its wood",
+                                  "harm_category_dimension_of_impact":  "bodily (cutting, premature end)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "quote_record":  {
+                                                       "member_id":  "M09",
+                                                       "words":  "this is the evil that befalls them from their supplying good timber.",
+                                                       "source":  "Zhuangzi, Legge (Sacred Books vol. 39), Inner Chapters Book IV (saved-text lines 2210-2211, p. 220)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Zhuangzi Inner IV, Legge",
+                                  "boundary_statement":  "Concerns trees cut for timber; the text\u0027s point is the evil of supplying good timber, and it does not extend to persons generally.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M09-L03",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M09",
+                                  "prefLabel":  "harm from being bound: the hanged man cannot loose himself",
+                                  "gloss":  "One who is hung up cannot loose himself; he is held fast by his bonds, and his creatures\u0027 submission is what the time requires.",
+                                  "harm_category_mechanism":  "harm from bondage (held fast by one\u0027s own bonds; one who is hung up cannot free himself)",
+                                  "harm_category_target_of_impact":  "the person held fast (life, condition)",
+                                  "harm_category_dimension_of_impact":  "existential (bondage)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "quote_record":  {
+                                                       "member_id":  "M09",
+                                                       "words":  "But one hung up cannot loose himself;--he is held fast by his bonds.",
+                                                       "source":  "Zhuangzi, Legge (Sacred Books vol. 39), Inner Chapters Book VI, Ta Tsung Shih (saved-text lines 2394-2399, p. 248)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Zhuangzi Inner VI, Legge",
+                                  "boundary_statement":  "A figure of bondage to one\u0027s condition; the text sets it against accepting the time and submitting, and it does not say that bondage is never a real harm.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M01-G01",
+                                  "proposal_round":  "grouping",
+                                  "source_member_id":  "M01",
+                                  "prefLabel":  "rectificatory injury divided into voluntary and involuntary transactions; the involuntary into clandestine and violent",
+                                  "gloss":  "Rectificatory injury in transactions between persons has two divisions: voluntary transactions, and involuntary ones, which are either clandestine (theft, adultery, poisoning) or violent (assault, murder, mutilation).",
+                                  "harm_category_mechanism":  "injury by involuntary transaction, divided into clandestine (concealed) and violent (open) forms",
+                                  "harm_category_target_of_impact":  "the person wronged (property, body, standing, life) in transactions between persons",
+                                  "harm_category_dimension_of_impact":  "material and bodily (theft, assault, murder) and relational (adultery, false witness)",
+                                  "containment_axis":  "mechanism",
+                                  "trace_attests":  "grouping",
+                                  "quote_record":  {
+                                                       "member_id":  "M01",
+                                                       "words":  "Of this there are two divisions; of transactions (1) some are voluntary and (2) others involuntary; while of the involuntary (a) some are clandestine, such as theft, adultery, poisoning, procuring, enticement of slaves, assassination, false witness, and (b) others are violent, such as assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult.",
+                                                       "source":  "Nicomachean Ethics, Book V, ch. 2, Ross translation (Wikisource; public domain); saved-text line 513 (Book V, 1131a)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "NE V.2 (Ross), 1131a",
+                                  "boundary_statement":  "Grouping of rectificatory injury between persons; Aristotle states this as one of two forms of particular justice (the other being distributive). It does not cover injury to the whole city, which Politics treats separately.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M01-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M01",
+                                  "prefLabel":  "clandestine involuntary injury (theft, adultery, poisoning, false witness) (instance of G01)",
+                                  "gloss":  "Some involuntary transactions are clandestine: theft, adultery, poisoning, false witness.",
+                                  "harm_category_mechanism":  "concealed injury (theft, adultery, poisoning, false witness, assassination)",
+                                  "harm_category_target_of_impact":  "the person wronged, through concealed act",
+                                  "harm_category_dimension_of_impact":  "material and relational",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M01-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M01",
+                                                       "words":  "some are clandestine, such as theft, adultery, poisoning, procuring, enticement of slaves, assassination, false witness",
+                                                       "source":  "Nicomachean Ethics, Book V, ch. 2, Ross (Wikisource; public domain); saved-text line 513 (Book V, 1131a)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "NE V.2 (Ross), 1131a",
+                                  "boundary_statement":  "An instance of the clandestine kind; Aristotle lists the acts, and does not define the mechanism of each beyond their being concealed.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M01-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M01",
+                                  "prefLabel":  "violent involuntary injury (assault, murder, mutilation, abuse, insult) (instance of G01)",
+                                  "gloss":  "Other involuntary transactions are violent: assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult.",
+                                  "harm_category_mechanism":  "open violence (assault, imprisonment, murder, mutilation, robbery with violence) and open abuse (insult)",
+                                  "harm_category_target_of_impact":  "the person wronged (body, life, liberty, standing)",
+                                  "harm_category_dimension_of_impact":  "bodily and political (imprisonment, abuse, insult)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M01-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M01",
+                                                       "words":  "others are violent, such as assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult.",
+                                                       "source":  "Nicomachean Ethics, Book V, ch. 2, Ross (Wikisource; public domain); saved-text line 513 (Book V, 1131a)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "NE V.2 (Ross), 1131a",
+                                  "boundary_statement":  "An instance of the violent kind; does not say violence is only physical, and the list includes abuse and insult.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M01-L03",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M01",
+                                  "prefLabel":  "injury done knowingly but not by deliberation (acts from passion) as an act of injustice without vice",
+                                  "gloss":  "When a man acts with knowledge but not after deliberation, the act is one of injustice, though the doer is not unjust or wicked.",
+                                  "harm_category_mechanism":  "injury from passion (knowing but undeliberated act, e.g. from anger)",
+                                  "harm_category_target_of_impact":  "the person wronged",
+                                  "harm_category_dimension_of_impact":  "moral (the act is unjust without the doer being vicious)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-M01-G01"
+                                                           ],
+                                  "quote_record":  {
+                                                       "member_id":  "M01",
+                                                       "words":  "when (3) he acts with knowledge but not after deliberation, it is an act of injustice",
+                                                       "source":  "Nicomachean Ethics, Book V, ch. 8, Ross (Wikisource; public domain); saved-text line 581 (Book V, 1135b)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "NE V.8 (Ross), 1135b",
+                                  "boundary_statement":  "Aristotle distinguishes this injury from deliberate injury (case 4), which makes the doer unjust and vicious. The leaf is tagged to G01 as a transaction-injury; the text\u0027s point is the doer\u0027s culpability, which is a separate axis.",
+                                  "status":  "proposed"
                               }
                           ],
     "proposal_shortfalls":  [
                                 {
-                                    "proposal_shortfall":  {
-                                                               "member_id":  "M05",
-                                                               "round":  "grouping",
-                                                               "target":  3,
-                                                               "offered":  0,
-                                                               "reason":  "no_qualifying_division",
-                                                               "stop_condition":  "textual_provenance_fail",
-                                                               "texts_checked":  "Meditations (Long 1862; Gutenberg #2680), full text scanned for division language (kinds, classes, divided, species, three/two kinds, the evils, the ills); no division of harm into kinds found; the only Stoic \u0027divided all things into virtue...\u0027 passage is an editor\u0027s note (line 6749), not Marcus\u0027s own statement",
-                                                               "note":  "Stoic division into what is within our power and what is not is a division of control, not of harm (same axis finding as Epictetus Enchiridion I)"
-                                                           }
+                                    "member_id":  "M05",
+                                    "round":  "grouping",
+                                    "target":  3,
+                                    "offered":  0,
+                                    "reason":  "no_qualifying_division",
+                                    "stop_condition":  "textual_provenance_fail",
+                                    "texts_checked":  "Meditations (Long 1862; Gutenberg #2680), full text scanned for division language (kinds, classes, divided, species, three/two kinds, the evils, the ills); no division of harm into kinds found; the only Stoic \u0027divided all things into virtue...\u0027 passage is an editor\u0027s note (line 6749), not Marcus\u0027s own statement",
+                                    "note":  "Stoic division into what is within our power and what is not is a division of control, not of harm (same axis finding as Epictetus Enchiridion I)"
+                                },
+                                {
+                                    "member_id":  "M03",
+                                    "round":  "grouping",
+                                    "target":  3,
+                                    "offered":  0,
+                                    "reason":  "no_qualifying_division",
+                                    "stop_condition":  "textual_provenance_fail",
+                                    "texts_checked":  "Adams 1886 (Gutenberg #72583). Division language scanned across the full text. Real hits are (a) species of disease (phthisis, icterus, tetanus) stated in Adams commentary on the treatises, not as Hippocrates\u0027 own division of harm; (b) three kinds of aliment (food, drink, airs) in On Ancient Medicine, a division of nourishment, not harm; (c) classifications of the Hippocratic treatises by modern scholars (Mercuriali, Haller, Gruner, Littre), which are not Hippocrates\u0027 own grouping. No foundational division of harm found in the treatise bodies checked.",
+                                    "note":  "On Airs, Waters, Places body (lines 6957-7801) read for leaves; Prognostic, Regimen, Epidemics, Injuries of the Head mapped but not yet scanned for a division"
+                                },
+                                {
+                                    "member_id":  "M09",
+                                    "round":  "grouping",
+                                    "target":  3,
+                                    "offered":  0,
+                                    "reason":  "no_qualifying_division",
+                                    "stop_condition":  "textual_provenance_fail",
+                                    "texts_checked":  "Legge, Sacred Books vol. 39 (Zhuangzi Inner Chapters, Books I-VII, saved-text lines 1872-2474) scanned for division language and harm terms. The Inner Chapters present argument, instance and parable about advantage and injury (Book II, Book IV, Book VI) but no stated division of kinds of harm with three or more basic categories. The only stated three-part structure (Book II, the three considerations on affirmation and death) concerns disputes over views, not kinds of harm.",
+                                    "note":  "Outer and Miscellaneous chapters (Legge vol. 40) read in part (Books XVIII-XX) for leaves; not scanned in full for a division"
+                                },
+                                {
+                                    "member_id":  "M10",
+                                    "round":  "grouping",
+                                    "target":  3,
+                                    "offered":  0,
+                                    "reason":  "no_verifiable_text",
+                                    "stop_condition":  "textual_provenance_fail",
+                                    "texts_checked":  "No verifiable public-domain English text of a Padmasambhava canonical work was available. Evans-Wentz (1927, public domain) is a Karma Lingpa terma, not a Padmasambhava text (boundary entry corrected to commentary, unverified). Padmakara (Garland of Views, Shambhala 2015) and Lipman (Secret Teachings, Shambhala 2010) are copyrighted and not fetched. Pass A not run.",
+                                    "note":  "Pass B cannot be written until a verifiable text is fetched. Kanjur-Tengyur, Guhyagarbha and Dzogchen root-text entries remain unverified."
                                 }
-                            ]
+                            ],
+    "proposal_batches":  [
+                             {
+                                 "batch_id":  "BATCH-R1-PASSA-M04",
+                                 "round":  "grouping",
+                                 "proposal_ids":  [
+                                                      "PROP-M04-G01",
+                                                      "PROP-M04-G02",
+                                                      "PROP-M04-G03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "M04"
+                                                             ],
+                                 "purpose":  "Pass A grouping inventory for Socrates, presented in isolation before any Pass B leaf. Presentation only; no merge, rename or reorder."
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-PASSA-M06",
+                                 "round":  "grouping",
+                                 "proposal_ids":  [
+                                                      "PROP-M06-G01"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "M06"
+                                                             ],
+                                 "purpose":  "Pass A grouping inventory for Lucretius, presented before Pass B leaves. Presentation only."
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-PASSA-M08",
+                                 "round":  "grouping",
+                                 "proposal_ids":  [
+                                                      "PROP-M08-G01",
+                                                      "PROP-M08-G02",
+                                                      "PROP-M08-G03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "M08"
+                                                             ],
+                                 "purpose":  "Pass A grouping inventory for Confucius, presented before Pass B leaves. Presentation only."
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-PASSA-M07",
+                                 "round":  "grouping",
+                                 "proposal_ids":  [
+                                                      "PROP-M07-G01"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "M07"
+                                                             ],
+                                 "purpose":  "Pass A grouping inventory for Lao-tzu, presented before Pass B leaves. Presentation only."
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-PASSA-M01",
+                                 "round":  "grouping",
+                                 "proposal_ids":  [
+                                                      "PROP-M01-G01"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "M01"
+                                                             ],
+                                 "purpose":  "Pass A grouping inventory for Aristotle, presented before Pass B leaves. Presentation only."
+                             }
+                         ]
 }
