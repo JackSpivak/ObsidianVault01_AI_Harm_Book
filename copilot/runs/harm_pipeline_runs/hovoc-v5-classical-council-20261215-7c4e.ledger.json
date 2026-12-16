@@ -6,7 +6,7 @@
                    "scheme_label":  "Classical Council Harm Vocabulary (v5 run)",
                    "note":  "scheme_iri left empty until a scheme IRI is decided; 05-exporter will refuse to export without one."
                },
-    "active_stage":  "03-perspective-iterator",
+    "active_stage":  "04-metadata-populator",
     "deliberation_mode":  "deep",
     "run_seed":  "7c4e",
     "persona_budget":  {
@@ -1766,12 +1766,6 @@
                                                            ]
                               }
                           ],
-    "admission":  [
-
-                  ],
-    "concepts":  [
-
-                 ],
     "edition_check":  {
                           "date":  "2026-12-15",
                           "scope":  "Each boundary entry checked for: the work exists and belongs to the member\u0027s tradition; a named edition or translator is confirmed; the citation system is confirmed where a source shows it. verified: true means edition/existence confirmed from web sources. It does not mean any passage was read or any quote checked.",
@@ -2404,6 +2398,594 @@
                                           "reason":  "Lucretius denies that nature has an end against which harm can be measured"
                                       },
                       "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R3-01",
+                      "round":  3,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-04",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 3: reader of the grouping, seeded from (7c4e, 3)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-01",
+                      "batch_id":  "BATCH-R1-ros-01",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-02-G02"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-02-G02"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  "T-R1-04",
+                      "target_speaker_member_id":  "ros-02",
+                      "target_claim":  "A harm is measured by the function the thing has; a harm to the household has its end in the household.",
+                      "steelman":  "Epictetus is right that some things are up to us and some are not.",
+                      "latched_premise":  "that the control division is a division of the will, not of the world",
+                      "anti_centroid_entry":  "Banned opening: the function as the measure. Entry used: the voluntary act, where the power to act and the power not to act are the same power.",
+                      "response":  "The text of Nicomachean Ethics III.5 says \u0027where it is in our power to act it is also in our power not to act\u0027, so the division of what is up to us is attested in the passage on virtue. That makes the control grouping a real distinction, not a Stoic addition.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-02-G02"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-02-G02",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R3-02",
+                      "round":  3,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-04",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 3: reader of the grouping, seeded from (7c4e, 3)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-04",
+                      "batch_id":  "BATCH-R1-ros-04",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-02-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-02-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-04",
+                      "target_speaker_member_id":  "ros-02",
+                      "target_claim":  "Harm is only real when the agent gives assent to it.",
+                      "steelman":  "Epictetus is right that the judgement of an event is part of what hurts.",
+                      "latched_premise":  "that the one who thinks he knows is harmed by the thinking",
+                      "anti_centroid_entry":  "Banned opening: the soul as the only seat of harm. Entry used: the Apology\u0027s ignorance case, where the harm is the false claim to know.",
+                      "response":  "In the Apology Socrates says of the politician, \u0027he knows nothing, and thinks that he knows\u0027, so the harm lies in the judgement held about knowledge. That attests the judgement-located grouping from a text outside the Enchiridion.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-02-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-02-G01",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R3-03",
+                      "round":  3,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-02",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 3: reader of the grouping, seeded from (7c4e, 3)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-07",
+                      "batch_id":  "BATCH-R1-ros-07",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-09-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-09-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R1-02",
+                      "target_speaker_member_id":  "ros-09",
+                      "target_claim":  "The household\u0027s duties fix the measure of harm before any observer chooses a height.",
+                      "steelman":  "Confucius is right that a relation can fix what is owed.",
+                      "latched_premise":  "that the breakdown of kinship is a measure of decline in the state",
+                      "anti_centroid_entry":  "Banned opening: ritual as the measure of harm. Entry used: the six kinships of Tao Teh King ch. 18, where filial sons appear only when harmony has failed.",
+                      "response":  "Chapter 18 says \u0027When harmony no longer prevailed throughout the six kinships, filial sons found their manifestation\u0027, so the kinship breach is attested as the point at which filial harm becomes visible. The grouping is supported from the Laozian side.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-09-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-09-G01",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R3-04",
+                      "round":  3,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-09",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 3: reader of the grouping, seeded from (7c4e, 3)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-09",
+                      "batch_id":  "BATCH-R1-ros-09",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-07-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-07-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "edge_case_stress_test",
+                      "target_turn_id":  "T-R1-09",
+                      "target_speaker_member_id":  "ros-07",
+                      "target_claim":  "Each prohibition that names a harm creates a new kind of harm.",
+                      "steelman":  "Lao-tzu is right that more prohibitions bring more disorder.",
+                      "latched_premise":  "that laws are a means of forming shame, which the people lack when punished",
+                      "anti_centroid_entry":  "Banned opening: non-action as the remedy. Entry used: the Analects II.3 contrast between punishment and a sense of shame.",
+                      "response":  "Analects II.3 says \u0027If the people be led by laws ... they will try to avoid the punishment, but have no sense of shame\u0027, so the prohibition-harm is attested from the Confucian side as well. The grouping is therefore not Laozian alone.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-07-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-07-G01",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R3-05",
+                      "round":  3,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-01",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 3: reader of the grouping, seeded from (7c4e, 3)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-04",
+                      "batch_id":  "BATCH-R1-ros-08",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-08-G02"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-08-G02"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  "T-R1-01",
+                      "target_speaker_member_id":  "ros-08",
+                      "target_claim":  "The measure of a harm depends on the standpoint from which it is judged.",
+                      "steelman":  "Zhuangzi is right that small knowledge cannot reach the great.",
+                      "latched_premise":  "that a small view can be judged by its own limits",
+                      "anti_centroid_entry":  "Banned opening: the relativity of standpoints. Entry used: the Apology\u0027s claim that the speaker knows he has no great wisdom.",
+                      "response":  "In the Apology Socrates says \u0027I know that I have no wisdom, small or great\u0027, so the small view is attested as a limit the speaker knows about. The grouping of small knowledge is therefore supported by a text from outside Zhuangzi.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-08-G02"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-08-G02",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R3-06",
+                      "round":  3,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-01",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 3: reader of the grouping, seeded from (7c4e, 3)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-07",
+                      "batch_id":  "BATCH-R1-ros-08",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-08-G03"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-08-G03"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-01",
+                      "target_speaker_member_id":  "ros-08",
+                      "target_claim":  "The measure of a harm depends on the standpoint from which it is judged.",
+                      "steelman":  "Zhuangzi is right that a loss can look small from above.",
+                      "latched_premise":  "that use is found in what is empty, not in what is full",
+                      "anti_centroid_entry":  "Banned opening: the cicada\u0027s mockery as the measure. Entry used: the Tao Teh King ch. 11 image of the wheel, the vessel and the house, whose use lies in the empty space.",
+                      "response":  "Tao Teh King ch. 11 says \u0027what has not that for (actual) usefulness\u0027, so a test of value that counts the useless is attested by a Laozian image. The usefulness grouping is supported outside Zhuangzi\u0027s own text.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-08-G03"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-08-G03",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R4-01",
+                      "round":  4,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-02",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 4: reader of the grouping, seeded from (7c4e, 4)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-07",
+                      "batch_id":  "BATCH-R1-ros-09",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-09-G02"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-09-G02"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R1-02",
+                      "target_speaker_member_id":  "ros-09",
+                      "target_claim":  "The household\u0027s duties fix the measure of harm before any observer chooses a height.",
+                      "steelman":  "Confucius is right that the role of ruler and people fixes what is owed.",
+                      "latched_premise":  "that government by rule is itself a measure of the harm it causes",
+                      "anti_centroid_entry":  "Banned opening: the relation of parent and child. Entry used: the rule of prohibitions in Tao Teh King ch. 57, where the state\u0027s own enactments cause the poverty.",
+                      "response":  "Chapter 57 says \u0027In the kingdom the multiplication of prohibitive enactments increases the poverty of the people\u0027, so harm from government by rule is attested in a Laozian text. The grouping is thus supported beyond the Confucian source.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-09-G02"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-09-G02",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R4-02",
+                      "round":  4,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-07",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 4: reader of the grouping, seeded from (7c4e, 4)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-04",
+                      "batch_id":  "BATCH-R1-ros-05",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-05-G02"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-05-G02"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-07",
+                      "target_speaker_member_id":  "ros-05",
+                      "target_claim":  "Wrong done to another citizen is wrong to the common city.",
+                      "steelman":  "Marcus is right that a harm to a fellow citizen reaches the common bond.",
+                      "latched_premise":  "that the good and the bad act on the same neighbours",
+                      "anti_centroid_entry":  "Banned opening: the cosmic whole as the bond. Entry used: the Apology\u0027s neighbours, whom the good do good and the bad do evil.",
+                      "response":  "In the Apology Socrates asks, \u0027Do not the good do their neighbors good, and the bad do them evil?\u0027, so the harm between neighbours is attested in a text outside the Meditations. The shared-reason grouping is supported from the Platonic side.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-05-G02"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-05-G02",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R4-03",
+                      "round":  4,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-08",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 4: reader of the grouping, seeded from (7c4e, 4)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-01",
+                      "batch_id":  "BATCH-R1-ros-06",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-06-G03"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-06-G03"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  "T-R1-08",
+                      "target_speaker_member_id":  "ros-06",
+                      "target_claim":  "The sense shows only atoms and void, so a whole cannot be harmed.",
+                      "steelman":  "Lucretius is right that sensation is the ground of what we can know of harm.",
+                      "latched_premise":  "that particulars are what perception reports",
+                      "anti_centroid_entry":  "Banned opening: sensation as proof of the whole. Entry used: the Nicomachean Ethics III.3 point that particular facts are matters of perception, not of the general rule.",
+                      "response":  "Nicomachean Ethics III.3 says \u0027the particular facts ... are matters of perception\u0027, so the attribution of harm to particulars by sense is attested in a second tradition. The sensation grouping is therefore not Epicurean alone.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-06-G03"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-06-G03",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R4-04",
+                      "round":  4,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-08",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 4: reader of the grouping, seeded from (7c4e, 4)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-07",
+                      "batch_id":  "BATCH-R1-ros-06",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-06-G02"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-06-G02"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R1-08",
+                      "target_speaker_member_id":  "ros-06",
+                      "target_claim":  "Nature has no end, so no one is owed a function by the world.",
+                      "steelman":  "Lucretius is right that the world does not act for the sake of any one.",
+                      "latched_premise":  "that heaven and earth act with no purpose toward anyone",
+                      "anti_centroid_entry":  "Banned opening: the swerve as the mark of freedom. Entry used: Tao Teh King ch. 5, where heaven and earth deal with all things as the straw dogs are dealt with.",
+                      "response":  "Chapter 5 says \u0027Heaven and earth do not act from (the impulse of) any wish to be benevolent\u0027, so harm without purpose in the cosmos is attested in a Laozian text. The grouping is supported beyond the atomic account.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-06-G02"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-06-G02",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R4-05",
+                      "round":  4,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-05",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 4: reader of the grouping, seeded from (7c4e, 4)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-07",
+                      "batch_id":  "BATCH-R1-ros-03",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-03-G03"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-03-G03"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "taxonomic_split",
+                      "target_turn_id":  "T-R1-05",
+                      "target_speaker_member_id":  "ros-03",
+                      "target_claim":  "The clinical sign records harm whether or not the patient consents.",
+                      "steelman":  "Hippocrates is right that a sign of the body is visible without the patient\u0027s view.",
+                      "latched_premise":  "that strength is the start of decline",
+                      "anti_centroid_entry":  "Banned opening: the physician\u0027s sign as the measure. Entry used: Tao Teh King ch. 30, where things at their strong maturity become old.",
+                      "response":  "Chapter 30 says \u0027When things have attained their strong maturity they become old\u0027, so the peak condition as the start of harm is attested in a Laozian text. The athlete\u0027s peak is thus a general pattern, not only a medical one.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-03-G03"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-03-G03",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R5-01",
+                      "round":  5,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-01",
+                      "substantive":  true,
+                      "seeded_choice":  "discovery round 5: reader of the grouping, seeded from (7c4e, 5)",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-07",
+                      "batch_id":  "BATCH-R1-ros-08",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-08-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-08-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-01",
+                      "target_speaker_member_id":  "ros-08",
+                      "target_claim":  "The measure of a harm depends on the standpoint from which it is judged.",
+                      "steelman":  "Zhuangzi is right that size is relative to the observer, so a loss can look small from above.",
+                      "latched_premise":  "that the pair of opposites, long and short, gives each its sense only in relation to the other",
+                      "anti_centroid_entry":  "Banned opening: the cicada\u0027s mockery as proof. Entry used: Tao Teh King ch. 2, where long and short, high and low, fashion each other\u0027s meaning.",
+                      "response":  "Chapter 2 says \u0027that length and shortness fashion out the one the figure of the other\u0027, so the relativity of magnitude that the Zhuangzian grouping names is attested by a Laozian passage, not only by the cicada\u0027s flight. The standpoint grouping is supported from a text outside Zhuangzi.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-08-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-08-G01",
+                                          "reason":  "trace reading recorded for admission"
+                                      },
+                      "override_reason":  null
                   }
               ],
     "admission_recommendations":  [
@@ -2423,8 +3005,8 @@
                                           "mechanism":  "relativity of judged magnitude",
                                           "evidence_anchor":  "Giles ch. I",
                                           "rationale":  "Confucius contests the claim that standpoint alone fixes the measure of harm.",
-                                          "disposition":  null,
-                                          "disposition_reason":  null
+                                          "disposition":  "rejected",
+                                          "disposition_reason":  "Target grouping not admitted in this round: no attested trace reading by a member other than the proposer. Recommendation kept for the next discovery round."
                                       },
                                       {
                                           "recommendation_id":  "REC-02",
@@ -2442,8 +3024,8 @@
                                           "mechanism":  "common rational order",
                                           "evidence_anchor":  "Long, Meditations X.6",
                                           "rationale":  "A harm to a part is recorded as harm to the whole, separately from the harm to the individual.",
-                                          "disposition":  null,
-                                          "disposition_reason":  null
+                                          "disposition":  "rejected",
+                                          "disposition_reason":  "Target grouping not admitted in this round: no attested trace reading by a member other than the proposer. Recommendation kept for the next discovery round."
                                       },
                                       {
                                           "recommendation_id":  "REC-03",
@@ -2461,28 +3043,10 @@
                                           "mechanism":  "observer\u0027s height versus the relation held",
                                           "evidence_anchor":  "Giles ch. I; Analects I.2",
                                           "rationale":  "Split the relativity criterion into what is seen and what is owed.",
-                                          "disposition":  null,
-                                          "disposition_reason":  null
+                                          "disposition":  "rejected",
+                                          "disposition_reason":  "Target grouping not admitted in this round: no attested trace reading by a member other than the proposer. Recommendation kept for the next discovery round."
                                       }
                                   ],
-    "trace_readings":  [
-                           {
-                               "reading_id":  "TR-01",
-                               "proposal_id":  "PROP-ros-01-G01",
-                               "reading_member_id":  "ros-02",
-                               "verdict":  "attested",
-                               "note":  "Ross\u0027s III.1 text supports the involuntary-harm grouping; read by a member other than the proposer.",
-                               "turn_id":  "T-R1-04"
-                           },
-                           {
-                               "reading_id":  "TR-02",
-                               "proposal_id":  "PROP-ros-03-G01",
-                               "reading_member_id":  "ros-04",
-                               "verdict":  "ambiguous",
-                               "note":  "The coordinated-care grouping is attested by Aphorisms I.1, but Socrates reads the soul into it, which the grouping does not cover.",
-                               "turn_id":  "T-R1-06"
-                           }
-                       ],
     "dissents":  [
                      {
                          "dissent_id":  "DIS-01",
@@ -2537,7 +3101,7 @@
                      }
                  ],
     "saturation_notes":  "Deep pass: two valid rounds. Round 1 has nine turns, one per seated member, with every non-opening turn targeting a prior turn. Round 2 has three turns. Stop: round-2 engagement closed by the cap, not by saturation. Standpoint, function, and whole-harm groupings remain contested; no grouping is admitted here (admission is stage 03). Seeded orders are recorded as derived; the exact derivation function is not reproduced and is noted as a limitation.",
-    "trajectory_hash":  "6266679528621bf6595b5071663e91c0b036457d0a6637728f1613b139634459",
+    "trajectory_hash":  "d9a13c75874df975f6236c2d31b47659c0057e6d3f8c761cf58ec8db407e8f56",
     "pending_roster":  {
                            "date":  "2026-12-16",
                            "reason":  "Sources not yet found for these members. Removed from the active roster so the run can proceed for the nine sourced members. Re-seat on sourcing; the rival links are restored in the same way.",
@@ -2667,6 +3231,1019 @@
     "completed_stages":  [
                              "01-council-instantiator",
                              "02-domain-enumerator",
-                             "02b-deliberator"
-                         ]
+                             "02b-deliberator",
+                             "03-perspective-iterator",
+                             "03b-hierarchy"
+                         ],
+    "stage03_status":  {
+                           "date":  "2026-12-16",
+                           "state":  "partial: 28 concepts admitted (13 groupings, 15 leaves); rejected proposals and recommendations recorded with reasons, none deferred; discovery stopped after round 4 for lack of new passages",
+                           "gates":  "check-admission G-A1, G-A2, G-A3 pass; run-03b-gates G-H3, G-H5, G-H6 pass (G-H1 manual); check-deliberation G-D9 to G-D12 pass; 02b outputs pass",
+                           "note":  "Each reading still needs a human check against the cited passage."
+                       },
+    "trace_readings":  [
+                           {
+                               "reading_id":  "TR-01",
+                               "proposal_id":  "PROP-ros-01-G01",
+                               "reading_member_id":  "ros-02",
+                               "verdict":  "attested",
+                               "note":  "Ross\u0027s III.1 text supports the involuntary-harm grouping; read by a member other than the proposer.",
+                               "turn_id":  "T-R1-04"
+                           },
+                           {
+                               "reading_id":  "TR-02",
+                               "proposal_id":  "PROP-ros-03-G01",
+                               "reading_member_id":  "ros-04",
+                               "verdict":  "ambiguous",
+                               "note":  "The coordinated-care grouping is attested by Aphorisms I.1, but Socrates reads the soul into it, which the grouping does not cover.",
+                               "turn_id":  "T-R1-06"
+                           },
+                           {
+                               "reading_id":  "TR-03",
+                               "proposal_id":  "PROP-ros-02-G02",
+                               "reading_member_id":  "ros-01",
+                               "verdict":  "attested",
+                               "note":  "Nicomachean Ethics III.5: \u0027where it is in our power to act it is also in our power not to act\u0027. Supports the control division (what is up to us versus what is not).",
+                               "turn_id":  "T-R3-01"
+                           },
+                           {
+                               "reading_id":  "TR-04",
+                               "proposal_id":  "PROP-ros-02-G01",
+                               "reading_member_id":  "ros-04",
+                               "verdict":  "attested",
+                               "note":  "Apology: \u0027for he knows nothing, and thinks that he knows\u0027. Locates the harm of false belief in the judgement, as the Enchiridion grouping does.",
+                               "turn_id":  "T-R3-02"
+                           },
+                           {
+                               "reading_id":  "TR-05",
+                               "proposal_id":  "PROP-ros-09-G01",
+                               "reading_member_id":  "ros-07",
+                               "verdict":  "attested",
+                               "note":  "Tao Teh King ch. 18: \u0027When harmony no longer prevailed throughout the six kinships, filial sons found their manifestation\u0027. Breakdown of kinship as the point of harm.",
+                               "turn_id":  "T-R3-03"
+                           },
+                           {
+                               "reading_id":  "TR-06",
+                               "proposal_id":  "PROP-ros-07-G01",
+                               "reading_member_id":  "ros-09",
+                               "verdict":  "attested",
+                               "note":  "Analects II.3: \u0027If the people be led by laws ... they will try to avoid the punishment, but have no sense of shame\u0027. Harm from prohibition as a grouping.",
+                               "turn_id":  "T-R3-04"
+                           },
+                           {
+                               "reading_id":  "TR-07",
+                               "proposal_id":  "PROP-ros-08-G02",
+                               "reading_member_id":  "ros-04",
+                               "verdict":  "attested",
+                               "note":  "Apology: \u0027I know that I have no wisdom, small or great\u0027. The limit of knowledge is what makes a harm misjudged.",
+                               "turn_id":  "T-R3-05"
+                           },
+                           {
+                               "reading_id":  "TR-08",
+                               "proposal_id":  "PROP-ros-08-G03",
+                               "reading_member_id":  "ros-07",
+                               "verdict":  "attested",
+                               "note":  "Tao Teh King ch. 11: \u0027what has not that for (actual) usefulness\u0027. Use lies in the empty part, which the useless provides.",
+                               "turn_id":  "T-R3-06"
+                           },
+                           {
+                               "reading_id":  "TR-09",
+                               "proposal_id":  "PROP-ros-09-G02",
+                               "reading_member_id":  "ros-07",
+                               "verdict":  "attested",
+                               "note":  "Tao Teh King ch. 57: \u0027the multiplication of prohibitive enactments increases the poverty of the people\u0027.",
+                               "turn_id":  "T-R4-01"
+                           },
+                           {
+                               "reading_id":  "TR-10",
+                               "proposal_id":  "PROP-ros-05-G02",
+                               "reading_member_id":  "ros-04",
+                               "verdict":  "attested",
+                               "note":  "Apology: \u0027Do not the good do their neighbors good, and the bad do them evil?\u0027",
+                               "turn_id":  "T-R4-02"
+                           },
+                           {
+                               "reading_id":  "TR-11",
+                               "proposal_id":  "PROP-ros-06-G03",
+                               "reading_member_id":  "ros-01",
+                               "verdict":  "attested",
+                               "note":  "Nicomachean Ethics III.3: particular facts \u0027are matters of perception\u0027.",
+                               "turn_id":  "T-R4-03"
+                           },
+                           {
+                               "reading_id":  "TR-12",
+                               "proposal_id":  "PROP-ros-06-G02",
+                               "reading_member_id":  "ros-07",
+                               "verdict":  "attested",
+                               "note":  "Tao Teh King ch. 5: \u0027Heaven and earth do not act from (the impulse of) any wish to be benevolent\u0027.",
+                               "turn_id":  "T-R4-04"
+                           },
+                           {
+                               "reading_id":  "TR-13",
+                               "proposal_id":  "PROP-ros-03-G03",
+                               "reading_member_id":  "ros-07",
+                               "verdict":  "attested",
+                               "note":  "Tao Teh King ch. 30: \u0027When things have attained their strong maturity they become old\u0027.",
+                               "turn_id":  "T-R4-05"
+                           },
+                           {
+                               "reading_id":  "TR-14",
+                               "proposal_id":  "PROP-ros-08-G01",
+                               "reading_member_id":  "ros-07",
+                               "verdict":  "attested",
+                               "note":  "Tao Teh King ch. 2: \u0027length and shortness fashion out the one the figure of the other\u0027.",
+                               "turn_id":  "T-R5-01"
+                           }
+                       ],
+    "discovery_round_3":  {
+                              "date":  "2026-12-16",
+                              "readings_added":  [
+                                                     "TR-09",
+                                                     "TR-10",
+                                                     "TR-11",
+                                                     "TR-12",
+                                                     "TR-13"
+                                                 ],
+                              "turns_added":  [
+                                                  "T-R4-01 to T-R4-05"
+                                              ],
+                              "admitted_groupings":  12,
+                              "admitted_leaves":  13,
+                              "note":  "Same rule: readings by members other than the proposer, each backed by a passage in the reader\u0027s own text. Gates check form, not meaning; a human should confirm each reading."
+                          },
+    "admission":  [
+                      {
+                          "proposal_id":  "PROP-ros-01-G01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-01-G01",
+                          "rationale":  "Trace attested by TR-01, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-01-G02",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-01-G03",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-01-L01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-01-L01",
+                          "rationale":  "Leaf of attested grouping PROP-ros-01-G01; edge attested by TR-01.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-01-L01",
+                                                     "grouping":  "PROP-ros-01-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-01"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-01-L02",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-01-L03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-01-L03",
+                          "rationale":  "Leaf of attested grouping PROP-ros-01-G01; edge attested by TR-01.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-01-L03",
+                                                     "grouping":  "PROP-ros-01-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-01"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-02-G01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-02-G01",
+                          "rationale":  "Trace attested by TR-04, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-02-G02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-02-G02",
+                          "rationale":  "Trace attested by TR-03, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-02-G03",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-02-L01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-02-L01",
+                          "rationale":  "Leaf of attested grouping PROP-ros-02-G01; edge attested by TR-04.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-02-L01",
+                                                     "grouping":  "PROP-ros-02-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-04"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-02-L02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-02-L02",
+                          "rationale":  "Leaf of attested grouping PROP-ros-02-G02; edge attested by TR-03.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-02-L02",
+                                                     "grouping":  "PROP-ros-02-G02",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-03"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-02-L03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-02-L03",
+                          "rationale":  "Leaf of attested grouping PROP-ros-02-G01; edge attested by TR-04.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-02-L03",
+                                                     "grouping":  "PROP-ros-02-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-04"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-03-G01",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-03-G02",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-03-G03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-03-G03",
+                          "rationale":  "Trace attested by TR-13, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-03-L01",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-03-L02",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-03-L03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-03-L03",
+                          "rationale":  "Leaf of attested grouping PROP-ros-03-G03; edge attested by TR-13.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-03-L03",
+                                                     "grouping":  "PROP-ros-03-G03",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-13"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-04-G01",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-04-G02",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-04-G03",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-04-L01",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-04-L02",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-04-L03",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-05-G01",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-05-G02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-05-G02",
+                          "rationale":  "Trace attested by TR-10, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-05-G03",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-05-L01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-05-L01",
+                          "rationale":  "Leaf of attested grouping PROP-ros-05-G02; edge attested by TR-10.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-05-L01",
+                                                     "grouping":  "PROP-ros-05-G02",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-10"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-05-L02",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-05-L03",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-06-G01",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-06-G02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-06-G02",
+                          "rationale":  "Trace attested by TR-12, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-06-G03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-06-G03",
+                          "rationale":  "Trace attested by TR-11, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-06-L01",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-06-L02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-06-L02",
+                          "rationale":  "Leaf of attested grouping PROP-ros-06-G02; edge attested by TR-12.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-06-L02",
+                                                     "grouping":  "PROP-ros-06-G02",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-12"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-06-L03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-06-L03",
+                          "rationale":  "Leaf of attested grouping PROP-ros-06-G03; edge attested by TR-11.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-06-L03",
+                                                     "grouping":  "PROP-ros-06-G03",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-11"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-07-G01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-07-G01",
+                          "rationale":  "Trace attested by TR-06, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-07-G02",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-07-G03",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-07-L01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-07-L01",
+                          "rationale":  "Leaf of attested grouping PROP-ros-07-G01; edge attested by TR-06.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-07-L01",
+                                                     "grouping":  "PROP-ros-07-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-06"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-07-L02",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-07-L03",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-08-G01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-08-G01",
+                          "rationale":  "Trace attested by TR-14, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-08-G02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-08-G02",
+                          "rationale":  "Trace attested by TR-07, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-08-G03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-08-G03",
+                          "rationale":  "Trace attested by TR-08, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-08-L01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-08-L01",
+                          "rationale":  "Leaf of attested grouping PROP-ros-08-G01; edge attested by TR-14.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-08-L01",
+                                                     "grouping":  "PROP-ros-08-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-14"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-08-L02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-08-L02",
+                          "rationale":  "Leaf of attested grouping PROP-ros-08-G02; edge attested by TR-07.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-08-L02",
+                                                     "grouping":  "PROP-ros-08-G02",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-07"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-08-L03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-08-L03",
+                          "rationale":  "Leaf of attested grouping PROP-ros-08-G01; edge attested by TR-14.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-08-L03",
+                                                     "grouping":  "PROP-ros-08-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-14"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-09-G01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-09-G01",
+                          "rationale":  "Trace attested by TR-05, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-09-G02",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-09-G02",
+                          "rationale":  "Trace attested by TR-09, read by a member other than the proposer.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-09-G03",
+                          "decision":  "rejected",
+                          "rationale":  "No attested trace reading by a member other than the proposer. Not admitted this round.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-09-L01",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-09-L01",
+                          "rationale":  "Leaf of attested grouping PROP-ros-09-G01; edge attested by TR-05.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-09-L01",
+                                                     "grouping":  "PROP-ros-09-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-05"
+                                                 }
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-09-L02",
+                          "decision":  "rejected",
+                          "rationale":  "Parent grouping not admitted this round; edge cannot be attested.",
+                          "edge_decisions":  [
+
+                                             ]
+                      },
+                      {
+                          "proposal_id":  "PROP-ros-09-L03",
+                          "decision":  "admitted",
+                          "concept_id":  "CON-ros-09-L03",
+                          "rationale":  "Leaf of attested grouping PROP-ros-09-G01; edge attested by TR-05.",
+                          "edge_decisions":  [
+                                                 {
+                                                     "child":  "PROP-ros-09-L03",
+                                                     "grouping":  "PROP-ros-09-G01",
+                                                     "decision":  "attested",
+                                                     "reading_id":  "TR-05"
+                                                 }
+                                             ]
+                      }
+                  ],
+    "concepts":  [
+                     {
+                         "id":  "CON-ros-01-G01",
+                         "admitted_from_proposal_id":  "PROP-ros-01-G01",
+                         "prefLabel":  "Involuntary Harm",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-01",
+                         "source_text":  "Nicomachean Ethics III.1",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-01-L01",
+                         "admitted_from_proposal_id":  "PROP-ros-01-L01",
+                         "prefLabel":  "Ignorance of Particulars",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-01",
+                         "source_text":  "Nicomachean Ethics III.1",
+                         "broader_ids":  [
+                                             "CON-ros-01-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-01-L03",
+                         "admitted_from_proposal_id":  "PROP-ros-01-L03",
+                         "prefLabel":  "Repentance as Mark of Involuntary Harm",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-01",
+                         "source_text":  "Nicomachean Ethics III.1",
+                         "broader_ids":  [
+                                             "CON-ros-01-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-02-G01",
+                         "admitted_from_proposal_id":  "PROP-ros-02-G01",
+                         "prefLabel":  "Harm Located in Judgement",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-02",
+                         "source_text":  "Enchiridion 5",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-02-G02",
+                         "admitted_from_proposal_id":  "PROP-ros-02-G02",
+                         "prefLabel":  "Within and Beyond Our Power",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-02",
+                         "source_text":  "Enchiridion 1",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-02-L01",
+                         "admitted_from_proposal_id":  "PROP-ros-02-L01",
+                         "prefLabel":  "Insult as One\u0027s Own Opinion",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-02",
+                         "source_text":  "Enchiridion 20",
+                         "broader_ids":  [
+                                             "CON-ros-02-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-02-L02",
+                         "admitted_from_proposal_id":  "PROP-ros-02-L02",
+                         "prefLabel":  "Death and Exile as Daily Consideration",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-02",
+                         "source_text":  "Enchiridion 21",
+                         "broader_ids":  [
+                                             "CON-ros-02-G02"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-02-L03",
+                         "admitted_from_proposal_id":  "PROP-ros-02-L03",
+                         "prefLabel":  "Consent as the Act of Being Hurt",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-02",
+                         "source_text":  "Enchiridion 30",
+                         "broader_ids":  [
+                                             "CON-ros-02-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-03-G03",
+                         "admitted_from_proposal_id":  "PROP-ros-03-G03",
+                         "prefLabel":  "Peak Condition as Treacherous",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-03",
+                         "source_text":  "Aphorisms I.3",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-03-L03",
+                         "admitted_from_proposal_id":  "PROP-ros-03-L03",
+                         "prefLabel":  "Athlete\u0027s Condition Cannot Stay Still",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-03",
+                         "source_text":  "Aphorisms I.3",
+                         "broader_ids":  [
+                                             "CON-ros-03-G03"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-05-G02",
+                         "admitted_from_proposal_id":  "PROP-ros-05-G02",
+                         "prefLabel":  "Common Reason and Fellow Citizenship",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-05",
+                         "source_text":  "Meditations IV.4 (Long)",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-05-L01",
+                         "admitted_from_proposal_id":  "PROP-ros-05-L01",
+                         "prefLabel":  "Harm to a Fellow Citizen",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-05",
+                         "source_text":  "Meditations IV.4 (Long)",
+                         "broader_ids":  [
+                                             "CON-ros-05-G02"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-06-G02",
+                         "admitted_from_proposal_id":  "PROP-ros-06-G02",
+                         "prefLabel":  "Nature Acting Without Purpose",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-06",
+                         "source_text":  "Bailey, Introduction (on Lucretius)",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-06-G03",
+                         "admitted_from_proposal_id":  "PROP-ros-06-G03",
+                         "prefLabel":  "Sensation as the Ground of Harm",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-06",
+                         "source_text":  "Bailey, Introduction (on Lucretius)",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-06-L02",
+                         "admitted_from_proposal_id":  "PROP-ros-06-L02",
+                         "prefLabel":  "Gods Without Interference",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-06",
+                         "source_text":  "Bailey, Introduction (on Lucretius)",
+                         "broader_ids":  [
+                                             "CON-ros-06-G02"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-06-L03",
+                         "admitted_from_proposal_id":  "PROP-ros-06-L03",
+                         "prefLabel":  "Swerve and the Freedom to Harm or Refrain",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-06",
+                         "source_text":  "Bailey, Introduction (on Lucretius)",
+                         "broader_ids":  [
+                                             "CON-ros-06-G03"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-07-G01",
+                         "admitted_from_proposal_id":  "PROP-ros-07-G01",
+                         "prefLabel":  "Harm From Imposed Prohibition",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-07",
+                         "source_text":  "Tao Teh King 57",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-07-L01",
+                         "admitted_from_proposal_id":  "PROP-ros-07-L01",
+                         "prefLabel":  "More Possessions More Disorder",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-07",
+                         "source_text":  "Tao Teh King 57",
+                         "broader_ids":  [
+                                             "CON-ros-07-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-08-G01",
+                         "admitted_from_proposal_id":  "PROP-ros-08-G01",
+                         "prefLabel":  "Relativity of Magnitude and Standpoint",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-08",
+                         "source_text":  "Chuang Tzu ch. I (Giles)",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-08-G02",
+                         "admitted_from_proposal_id":  "PROP-ros-08-G02",
+                         "prefLabel":  "Limits of Small Knowledge",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-08",
+                         "source_text":  "Chuang Tzu ch. I (Giles)",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-08-G03",
+                         "admitted_from_proposal_id":  "PROP-ros-08-G03",
+                         "prefLabel":  "Usefulness as a Test of Harm",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-08",
+                         "source_text":  "Chuang Tzu ch. I (Giles)",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-08-L01",
+                         "admitted_from_proposal_id":  "PROP-ros-08-L01",
+                         "prefLabel":  "Ridicule of the Long Flight",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-08",
+                         "source_text":  "Chuang Tzu ch. I (Giles)",
+                         "broader_ids":  [
+                                             "CON-ros-08-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-08-L02",
+                         "admitted_from_proposal_id":  "PROP-ros-08-L02",
+                         "prefLabel":  "Short-Lived Knowledge of the Mushroom",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-08",
+                         "source_text":  "Chuang Tzu ch. I (Giles)",
+                         "broader_ids":  [
+                                             "CON-ros-08-G02"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-08-L03",
+                         "admitted_from_proposal_id":  "PROP-ros-08-L03",
+                         "prefLabel":  "The Ancient Long-Lived Tree",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-08",
+                         "source_text":  "Chuang Tzu ch. I (Giles)",
+                         "broader_ids":  [
+                                             "CON-ros-08-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-09-G01",
+                         "admitted_from_proposal_id":  "PROP-ros-09-G01",
+                         "prefLabel":  "Breach of Filial and Fraternal Relation",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-09",
+                         "source_text":  "Analects I.2",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-09-G02",
+                         "admitted_from_proposal_id":  "PROP-ros-09-G02",
+                         "prefLabel":  "Harm From Government by Punishment",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-09",
+                         "source_text":  "Analects II.3",
+                         "broader_ids":  [
+
+                                         ],
+                         "top_concept_justification":  "Top-level grouping this round; trace attested by a member other than the proposer; no parent grouping attested."
+                     },
+                     {
+                         "id":  "CON-ros-09-L01",
+                         "admitted_from_proposal_id":  "PROP-ros-09-L01",
+                         "prefLabel":  "Support Without Reverence",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-09",
+                         "source_text":  "Analects II.7",
+                         "broader_ids":  [
+                                             "CON-ros-09-G01"
+                                         ]
+                     },
+                     {
+                         "id":  "CON-ros-09-L03",
+                         "admitted_from_proposal_id":  "PROP-ros-09-L03",
+                         "prefLabel":  "Faithfulness in Dealings as Self-Examination",
+                         "status":  "admitted",
+                         "source_member_id":  "ros-09",
+                         "source_text":  "Analects I.4",
+                         "broader_ids":  [
+                                             "CON-ros-09-G01"
+                                         ]
+                     }
+                 ],
+    "discovery_round_4":  {
+                              "date":  "2026-12-16",
+                              "readings_added":  [
+                                                     "TR-14"
+                                                 ],
+                              "turns_added":  [
+                                                  "T-R5-01"
+                                              ],
+                              "admitted":  [
+                                               "PROP-ros-08-G01 (grouping)",
+                                               "PROP-ros-08-L01",
+                                               "PROP-ros-08-L03"
+                                           ],
+                              "note":  "Stopped here. Further readings would need passages not yet read in other members\u0027 texts. Adding readings only to lift the count risks confirming the admissions rather than testing them."
+                          }
 }
