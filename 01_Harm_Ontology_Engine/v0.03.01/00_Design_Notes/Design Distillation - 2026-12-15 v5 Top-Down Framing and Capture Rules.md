@@ -21,7 +21,7 @@ related:
 
 ## 1. Context
 
-The conversation returned to v5 top-down framing after the 2026-12-13 settlements. It used the attached source note [[Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests]] (9-dimension type identity, subsumption-not-equivalence, placement tests) as candidate test machinery, and focused on (a) the new framing for iterative top-down HarmCategory hierarchy development, (b) what must be captured early vs composed later, and (c) semantic collisions around mechanism/domain/impact-scope terms.
+The conversation returned to v5 top-down framing after the 2026-12-13 settlements. It used the attached source note [[Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests]] (type-identity/subsumption dimensions; subsumption-not-equivalence; placement tests) as candidate test machinery, and focused on (a) the new framing for iterative top-down HarmCategory hierarchy development, (b) what must be captured early vs composed later, and (c) semantic collisions around mechanism/domain/impact-scope terms.
 
 ## 2. Decisions applied in this conversation
 
@@ -94,7 +94,7 @@ Not 04-populated but relevant: `ho:saturationNote` (03, placement/process-depend
 A proposed HarmCategory carries four buckets:
 
 - **A. Trace/identity anchor** — source/quote/locator, `tradition_boundary` fit, proposer identity.
-- **B. Judgment signature** — 9-dimension type-identity/subsumption signature (from note §2), as a structured human-readable JSON block with stable field names and machine-checkable values/status/source refs. Used for distinctness, subsumption, placement, lump/split.
+- **B. Judgment signature** — HarmCategory judgment-signature dimensions (canonical list in §5), as a structured human-readable JSON block with stable field names and machine-checkable values/status/source refs. Used for distinctness, subsumption, placement, lump/split.
 - **C. Early-finalized source-grounded narrative/provenance material** — placement-independent fields/material 04 will map/render (no placement claims).
 - **D. Placeholders for placement/process-derived fields** — not finalized on proposal (neighbor note, ontology history, debate origin, created/contributor finalization, final provenance IRIs, top-concept justification, edges/status).
 

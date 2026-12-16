@@ -482,3 +482,11 @@ If that’s the intended 11, I can (a) add the canonical list to the distillatio
 Confirm the 11 (or paste your list) and I’ll apply the drift fix.
 <!-- copilot-message {"tools":["rg -l \"9-dimension|9 dimensions|nine dimensions|9-dim\" 01_Harm_Ontology_Engine 2\u003e$null | Select-Object -First 20 (execute)","grep (search): 01_Harm_Ontology_Engine"]} -->
 [Timestamp: 2026/12/15 19:33:40]
+
+**user**: yes
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md"]} -->
+[Timestamp: 2026/12/15 19:39:36]
+
+**ai**: 
+<!-- copilot-message {"tools":["Get-Content -LiteralPath \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md\" | Select-Object -Skip 90 -First 45 (execute)","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md","Get-Content -LiteralPath \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md\" | Select-Object -Skip 95 -First 30 (execute)","edit (edit)"]} -->
+[Timestamp: 2026/12/15 19:39:36]
