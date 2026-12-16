@@ -642,11 +642,1075 @@
                        "trim_note":  ""
                    }
                ],
+    "pending_sources":  {
+                            "status_date":  "2026-12-16",
+                            "note":  "Stage 02 partially written for 9 members (see stage02_status). Pending: ros-10 Padmasambhava and ros-11 Marpa."
+                        },
     "proposal_batches":  [
-
+                             {
+                                 "batch_id":  "BATCH-R1-ros-01",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-01-G01",
+                                                      "PROP-ros-01-G02",
+                                                      "PROP-ros-01-G03",
+                                                      "PROP-ros-01-L01",
+                                                      "PROP-ros-01-L02",
+                                                      "PROP-ros-01-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-01"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-01"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-02",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-02-G01",
+                                                      "PROP-ros-02-G02",
+                                                      "PROP-ros-02-G03",
+                                                      "PROP-ros-02-L01",
+                                                      "PROP-ros-02-L02",
+                                                      "PROP-ros-02-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-02"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-02"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-03",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-03-G01",
+                                                      "PROP-ros-03-G02",
+                                                      "PROP-ros-03-G03",
+                                                      "PROP-ros-03-L01",
+                                                      "PROP-ros-03-L02",
+                                                      "PROP-ros-03-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-03"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-03"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-04",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-04-G01",
+                                                      "PROP-ros-04-G02",
+                                                      "PROP-ros-04-G03",
+                                                      "PROP-ros-04-L01",
+                                                      "PROP-ros-04-L02",
+                                                      "PROP-ros-04-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-04"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-04"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-05",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-05-G01",
+                                                      "PROP-ros-05-G02",
+                                                      "PROP-ros-05-G03",
+                                                      "PROP-ros-05-L01",
+                                                      "PROP-ros-05-L02",
+                                                      "PROP-ros-05-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-05"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-05"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-06",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-06-G01",
+                                                      "PROP-ros-06-G02",
+                                                      "PROP-ros-06-G03",
+                                                      "PROP-ros-06-L01",
+                                                      "PROP-ros-06-L02",
+                                                      "PROP-ros-06-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-06"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-06"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-07",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-07-G01",
+                                                      "PROP-ros-07-G02",
+                                                      "PROP-ros-07-G03",
+                                                      "PROP-ros-07-L01",
+                                                      "PROP-ros-07-L02",
+                                                      "PROP-ros-07-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-07"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-07"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-08",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-08-G01",
+                                                      "PROP-ros-08-G02",
+                                                      "PROP-ros-08-G03",
+                                                      "PROP-ros-08-L01",
+                                                      "PROP-ros-08-L02",
+                                                      "PROP-ros-08-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-08"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-08"
+                             },
+                             {
+                                 "batch_id":  "BATCH-R1-ros-09",
+                                 "round":  1,
+                                 "proposal_ids":  [
+                                                      "PROP-ros-09-G01",
+                                                      "PROP-ros-09-G02",
+                                                      "PROP-ros-09-G03",
+                                                      "PROP-ros-09-L01",
+                                                      "PROP-ros-09-L02",
+                                                      "PROP-ros-09-L03"
+                                                  ],
+                                 "presented_to_member_ids":  [
+                                                                 "ros-09"
+                                                             ],
+                                 "purpose":  "Round 1 Pass A groupings and Pass B leaves for ros-09"
+                             }
                          ],
     "concept_proposals":  [
-
+                              {
+                                  "proposal_id":  "PROP-ros-01-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Involuntary Harm",
+                                  "gloss":  "Harm that takes place under compulsion or through ignorance of particulars, so that the agent is not the moving principle.",
+                                  "source_member_id":  "ros-01",
+                                  "source_text":  "Nicomachean Ethics III.1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-01",
+                                                       "words":  "Those things, then, are thought-involuntary, which take place under compulsion or owing to ignorance",
+                                                       "source":  "Ross trans., Nicomachean Ethics III.1 (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms whose moving principle lies outside the agent; excludes voluntary and mixed acts.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-01-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Mixed Harm Under Circumstance",
+                                  "gloss":  "Harm done to avoid a greater evil, which is voluntary in the particular case and involuntary in the abstract.",
+                                  "source_member_id":  "ros-01",
+                                  "source_text":  "Nicomachean Ethics III.1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-01",
+                                                       "words":  "Such actions, then, are mixed, but are more like voluntary actions",
+                                                       "source":  "Ross trans., Nicomachean Ethics III.1 (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms chosen under pressure; excludes harms with no moving principle in the agent.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-01-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Excess and Defect of Courage",
+                                  "gloss":  "Harm to the person through the wrong disposition toward the same objects: rashness and cowardice as failures of the mean.",
+                                  "source_member_id":  "ros-01",
+                                  "source_text":  "Nicomachean Ethics III.7",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-01",
+                                                       "words":  "The coward, the rash man, and the brave man, then, are concerned with the same objects but are differently disposed towards them",
+                                                       "source":  "Ross trans., Nicomachean Ethics III.7 (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms of character arising from excess or deficiency; excludes harms to goods of fortune.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-01-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Ignorance of Particulars",
+                                  "gloss":  "Harm done through not knowing the circumstances, the object, or the instrument of the act.",
+                                  "source_member_id":  "ros-01",
+                                  "source_text":  "Nicomachean Ethics III.1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-01",
+                                                       "words":  "but ignorance of particulars, i.e. of the circumstances of the action and the objects with which it is concerned",
+                                                       "source":  "Ross trans., Nicomachean Ethics III.1 (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Involuntary Harm.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-01-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Harm From Anger or Appetite",
+                                  "gloss":  "Harm done under passion, which Aristotle counts as the agent\u0027s own act, not as involuntary.",
+                                  "source_member_id":  "ros-01",
+                                  "source_text":  "Nicomachean Ethics III.1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-01",
+                                                       "words":  "Presumably acts done by reason of anger or appetite are not rightly called involuntary",
+                                                       "source":  "Ross trans., Nicomachean Ethics III.1 (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Contrasts with Involuntary Harm.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-01-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Repentance as Mark of Involuntary Harm",
+                                  "gloss":  "Harm done through ignorance is involuntary only when it produces pain and repentance.",
+                                  "source_member_id":  "ros-01",
+                                  "source_text":  "Nicomachean Ethics III.1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-01",
+                                                       "words":  "it is only what produces pain and repentance that is involuntary",
+                                                       "source":  "Ross trans., Nicomachean Ethics III.1 (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Involuntary Harm; sets the condition for it.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-02-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Harm Located in Judgement",
+                                  "gloss":  "Harm understood as a matter of the agent\u0027s own assent to appearances, not of external things.",
+                                  "source_member_id":  "ros-02",
+                                  "source_text":  "Enchiridion 5",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-02",
+                                                       "words":  "Men are disturbed not by things, but by the views which they take of things",
+                                                       "source":  "Higginson trans., Enchiridion V (Project Gutenberg #45109)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms of disturbance and grief; excludes bodily and external harms taken as such.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-02-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Within and Beyond Our Power",
+                                  "gloss":  "Division of what is under our control (judgement, aim, desire, aversion) from what is not (body, property, reputation, office).",
+                                  "source_member_id":  "ros-02",
+                                  "source_text":  "Enchiridion 1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-02",
+                                                       "words":  "Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own",
+                                                       "source":  "Higginson trans., Enchiridion I (Project Gutenberg #45109)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Frames all other harm categories by control.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-02-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Bodily Impediment Not Harm to the Will",
+                                  "gloss":  "Harm to the body as an impediment to the body that does not reach the will unless the will allows it.",
+                                  "source_member_id":  "ros-02",
+                                  "source_text":  "Enchiridion 9",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-02",
+                                                       "words":  "Sickness is an impediment to the body, but not to the will unless itself pleases",
+                                                       "source":  "Higginson trans., Enchiridion IX (Project Gutenberg #45109)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers bodily harm as such; contrasted with harm to the will.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-02-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Insult as One\u0027s Own Opinion",
+                                  "gloss":  "Harm of reviling or striking is the agent\u0027s opinion that it is insulting.",
+                                  "source_member_id":  "ros-02",
+                                  "source_text":  "Enchiridion 20",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-02",
+                                                       "words":  "it is not he who gives abuse or blows, who affronts, but the view we take of these things as insulting",
+                                                       "source":  "Higginson trans., Enchiridion XX (Project Gutenberg #45109)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm Located in Judgement.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-02-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Death and Exile as Daily Consideration",
+                                  "gloss":  "Death and exile kept in view as the terrible events that the agent must not dread.",
+                                  "source_member_id":  "ros-02",
+                                  "source_text":  "Enchiridion 21",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-02",
+                                                       "words":  "Let death and exile, and all other things which appear terrible, be daily before your eyes, but death chiefly",
+                                                       "source":  "Higginson trans., Enchiridion XXI (Project Gutenberg #45109)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of external harm treated as terrible by opinion.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-02-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Consent as the Act of Being Hurt",
+                                  "gloss":  "Hurt by another is completed only when the agent consents to be hurt.",
+                                  "source_member_id":  "ros-02",
+                                  "source_text":  "Enchiridion 30",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-02",
+                                                       "words":  "You will then be hurt when you consent to be hurt",
+                                                       "source":  "Higginson trans., Enchiridion XXX (Project Gutenberg #45109)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm Located in Judgement.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-03-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Physician\u0027s Duty Across Patient and Circumstance",
+                                  "gloss":  "Harm to the patient is met by the coordinated action of physician, patient, attendants and externals.",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "Aphorisms I.1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "The physician must be ready, not only to do his duty himself, but also to secure the co-operation of the patient",
+                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.1"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers the clinical field of harm; excludes harm by moral judgement.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-03-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Treatment Fitted to Season and Constitution",
+                                  "gloss":  "Whether an evacuation or treatment harms depends on season, district, age and disease.",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "Aphorisms I.2",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "So one ought to have an eye to season, district, age and disease, to see if the treatment is, or is not, proper in the circumstances",
+                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.2"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm from treatment; excludes harm from disease alone.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-03-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Peak Condition as Treacherous",
+                                  "gloss":  "Harm from a state at its extreme, which cannot remain and can only change for the worse.",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "Aphorisms I.3",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "In athletes a perfect condition that is at its highest pitch is treacherous",
+                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.3"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm from extremes of bodily condition.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-03-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Life Short, Art Long",
+                                  "gloss":  "The limits of knowledge and opportunity, which make harm from error likely.",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "Aphorisms I.1",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "Life is short, the Art long, opportunity fleeting, experiment treacherous",
+                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.1"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of the clinical harm field.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-03-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Evacuation Harm Depends on What Is Evacuated",
+                                  "gloss":  "Purging or vomiting helps or harms according to whether the matter removed should be removed.",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "Aphorisms I.2",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "if the matters purged be such as should be purged, the patient profits and bears up well. If not, the contrary",
+                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.2"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Treatment Fitted to Season and Constitution.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-03-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Athlete\u0027s Condition Cannot Stay Still",
+                                  "gloss":  "Peak fitness cannot be held, so the only remaining change is for the worse.",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "Aphorisms I.3",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "Such conditions cannot remain the same or be at rest",
+                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.3"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Peak Condition as Treacherous.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-04-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Corruption of the Young as Harm",
+                                  "gloss":  "Harm alleged to come from the teaching of questioning, which the speaker denies.",
+                                  "source_member_id":  "ros-04",
+                                  "source_text":  "Apology 18b",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-04",
+                                                       "words":  "Socrates is an evil-doer, and a curious person, who searches into things under the earth and in heaven",
+                                                       "source":  "Jowett trans., Plato Apology (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms alleged in the indictment; excludes harms to the soul.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-04-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Harm to the Soul",
+                                  "gloss":  "The greatest harm is the soul\u0027s neglect of examination, not loss of goods.",
+                                  "source_member_id":  "ros-04",
+                                  "source_text":  "Apology 38a",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-04",
+                                                       "words":  "the life which is unexamined is not worth living",
+                                                       "source":  "Jowett trans., Plato Apology (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm to the soul; excludes bodily and material harms.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-04-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Unjust Killing as the Greatest Evil",
+                                  "gloss":  "Harm of unjustly taking a life, which the speaker holds greater than death itself.",
+                                  "source_member_id":  "ros-04",
+                                  "source_text":  "Apology 41d",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-04",
+                                                       "words":  "for the evil of doing as Anytus is doing - of unjustly taking away another man\u0027s life - is greater far",
+                                                       "source":  "Jowett trans., Plato Apology (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm done by an agent to another; excludes harm suffered by the agent alone.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-04-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Unintentional Offence Outside the Law",
+                                  "gloss":  "Harm done without intent is not an offence for the law and should be corrected by admonition.",
+                                  "source_member_id":  "ros-04",
+                                  "source_text":  "Apology 37b",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-04",
+                                                       "words":  "If my offence is unintentional, the law has no cognizance of unintentional offences",
+                                                       "source":  "Jowett trans., Plato Apology (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Corruption of the Young as Harm.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-04-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "A Worse Person Cannot Injure a Better",
+                                  "gloss":  "Injury to a better person by a worse one is not possible in the nature of things; only death or exile can follow.",
+                                  "source_member_id":  "ros-04",
+                                  "source_text":  "Apology 30c",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-04",
+                                                       "words":  "it is not in the nature of things that a bad man should injure a better than himself",
+                                                       "source":  "Jowett trans., Plato Apology (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm to the Soul.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-04-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Uncertain Harm of Death",
+                                  "gloss":  "Death feared as the greatest evil may be the greatest good; the fear of it is taken as a pretence of wisdom.",
+                                  "source_member_id":  "ros-04",
+                                  "source_text":  "Apology 29a",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-04",
+                                                       "words":  "no one knows whether death, which they in their fear apprehend to be the greatest evil, may not be the greatest good",
+                                                       "source":  "Jowett trans., Plato Apology (MIT Internet Classics Archive)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm to the Soul.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-05-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Harm as Part of the Whole",
+                                  "gloss":  "A harm to any person is a harm to the whole of which that person is a part.",
+                                  "source_member_id":  "ros-05",
+                                  "source_text":  "Meditations VI.6 (Long)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-05",
+                                                       "words":  "I am a part of the whole which is governed by nature",
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book VI section 6"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm as it affects the common order; excludes harm to the private preference alone.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-05-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Common Reason and Fellow Citizenship",
+                                  "gloss":  "Harm to another is harm to a fellow citizen, because reason and law are common to all.",
+                                  "source_member_id":  "ros-05",
+                                  "source_text":  "Meditations IV.4 (Long)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-05",
+                                                       "words":  "If our intellectual part is common, the reason also, in respect of which we are rational beings, is common",
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book IV section 4"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms between rational beings; excludes harms to non-rational things.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-05-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Duty of the Morning as Guard Against Harm",
+                                  "gloss":  "The daily reminder of one\u0027s work as a human being is the check against discontent that would itself harm the common order.",
+                                  "source_member_id":  "ros-05",
+                                  "source_text":  "Meditations V.1 (Long)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-05",
+                                                       "words":  "I am rising to the work of a human being",
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book V section 1"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers the agent\u0027s own discontent as a source of harm; excludes harm inflicted by others.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-05-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Harm to a Fellow Citizen",
+                                  "gloss":  "Wrong done to another citizen is wrong to the common city; the agent must not do it.",
+                                  "source_member_id":  "ros-05",
+                                  "source_text":  "Meditations IV.4 (Long)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-05",
+                                                       "words":  "if this is so, we are fellow-citizens",
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book IV section 4"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Common Reason and Fellow Citizenship.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-05-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Kinship Among Those of the Same Kind",
+                                  "gloss":  "Harm to those of one\u0027s own kind affects the agent, who is intimately related to them as parts of the whole.",
+                                  "source_member_id":  "ros-05",
+                                  "source_text":  "Meditations VI.6 (Long)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-05",
+                                                       "words":  "I am in a manner intimately related to the parts which are of the same kind with myself",
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book VI section 6"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm as Part of the Whole.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-05-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Rising Unwillingly as Harm",
+                                  "gloss":  "Reluctance to act is a harm to the self and to the work the agent exists to do.",
+                                  "source_member_id":  "ros-05",
+                                  "source_text":  "Meditations V.1 (Long)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-05",
+                                                       "words":  "Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world",
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book V section 1"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Duty of the Morning as Guard Against Harm.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-06-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Religion as Source of Sorrow and Crime",
+                                  "gloss":  "Religious fear is the cause of most sorrow and crime in human life.",
+                                  "source_member_id":  "ros-06",
+                                  "source_text":  "Bailey, Introduction (on Lucretius)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-06",
+                                                       "words":  "for he saw in it the cause of the greater part of the sorrows and even the crimes of human life",
+                                                       "source":  "Bailey trans., Lucretius on the Nature of Things, Introduction (archive.org)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms produced by religious fear; excludes harms from natural causes.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-06-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Nature Acting Without Purpose",
+                                  "gloss":  "Harm arises from natural law without design, with no providential intention behind it.",
+                                  "source_member_id":  "ros-06",
+                                  "source_text":  "Bailey, Introduction (on Lucretius)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-06",
+                                                       "words":  "Nature, acting by law and yet without purpose",
+                                                       "source":  "Bailey trans., Lucretius on the Nature of Things, Introduction (archive.org)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm from natural causes; excludes harm from divine intent.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-06-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Sensation as the Ground of Harm",
+                                  "gloss":  "Harm is what sensation reports as pain, which is taken as true without further appeal.",
+                                  "source_member_id":  "ros-06",
+                                  "source_text":  "Bailey, Introduction (on Lucretius)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-06",
+                                                       "words":  "sensation is true",
+                                                       "source":  "Bailey trans., Lucretius on the Nature of Things, Introduction (archive.org)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm as felt; excludes harm judged only by reason or doctrine.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-06-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Fear of Death and of Punishment After Death",
+                                  "gloss":  "An abiding dread of death and of the punishments of the life to come, which the poem aims to dispel.",
+                                  "source_member_id":  "ros-06",
+                                  "source_text":  "Bailey, Introduction (on Lucretius)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-06",
+                                                       "words":  "an abiding fear of death and the punishments of a life to come",
+                                                       "source":  "Bailey trans., Lucretius on the Nature of Things, Introduction (archive.org)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Religion as Source of Sorrow and Crime.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-06-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Gods Without Interference",
+                                  "gloss":  "The gods have no role in the working of the world and cannot be the source of harm.",
+                                  "source_member_id":  "ros-06",
+                                  "source_text":  "Bailey, Introduction (on Lucretius)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-06",
+                                                       "words":  "There is no need for the aid of the gods, there is not even room for their interference",
+                                                       "source":  "Bailey trans., Lucretius on the Nature of Things, Introduction (archive.org)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Nature Acting Without Purpose.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-06-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Swerve and the Freedom to Harm or Refrain",
+                                  "gloss":  "The swerve of the atoms secures the agent\u0027s freedom of action, and so responsibility for harm.",
+                                  "source_member_id":  "ros-06",
+                                  "source_text":  "Bailey, Introduction (on Lucretius)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-06",
+                                                       "words":  "which secures man\u0027s freedom of action",
+                                                       "source":  "Bailey trans., Lucretius on the Nature of Things, Introduction (archive.org)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Nature Acting Without Purpose.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-07-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Harm From Imposed Prohibition",
+                                  "gloss":  "Harm arising from more laws, prohibitions and enactments than the natural course requires.",
+                                  "source_member_id":  "ros-07",
+                                  "source_text":  "Tao Teh King 57",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-07",
+                                                       "words":  "In the kingdom the multiplication of prohibitive enactments increases the poverty of the people",
+                                                       "source":  "Legge trans., Tao Teh King ch. 57 (Project Gutenberg #216)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm from governance; excludes harm from natural events.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-07-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Harm From Display and Striving",
+                                  "gloss":  "Harm to the self from showing off, asserting one\u0027s own views, and self-conceit.",
+                                  "source_member_id":  "ros-07",
+                                  "source_text":  "Tao Teh King 24",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-07",
+                                                       "words":  "he who displays himself does not shine",
+                                                       "source":  "Legge trans., Tao Teh King ch. 24 (Project Gutenberg #216)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm of the agent\u0027s own conduct; excludes harm from others.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-07-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Arms as Instruments of Ill Omen",
+                                  "gloss":  "Weapons and the violence they carry are harm to all creatures and are used only from necessity.",
+                                  "source_member_id":  "ros-07",
+                                  "source_text":  "Tao Teh King 31",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-07",
+                                                       "words":  "Now arms, however beautiful, are instruments of evil omen, hateful, it may be said, to all creatures",
+                                                       "source":  "Legge trans., Tao Teh King ch. 31 (Project Gutenberg #216)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm from military force; excludes harm from natural disaster.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-07-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "More Possessions More Disorder",
+                                  "gloss":  "Possessions and cleverness multiply disorder and theft in the state.",
+                                  "source_member_id":  "ros-07",
+                                  "source_text":  "Tao Teh King 57",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-07",
+                                                       "words":  "the more implements to add to their profit that the people have, the greater disorder is there in the state and clan",
+                                                       "source":  "Legge trans., Tao Teh King ch. 57 (Project Gutenberg #216)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm From Imposed Prohibition.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-07-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Reversal of Misery and Happiness",
+                                  "gloss":  "Harm and benefit are paired, and the one lies beneath the other, so no outcome is fixed.",
+                                  "source_member_id":  "ros-07",
+                                  "source_text":  "Tao Teh King 58",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-07",
+                                                       "words":  "Misery!--happiness is to be found by its side! Happiness!--misery lurks beneath it!",
+                                                       "source":  "Legge trans., Tao Teh King ch. 58 (Project Gutenberg #216)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm From Display and Striving.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-07-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Victory Without Pride",
+                                  "gloss":  "A strike made from necessity is not to be followed by a wish for mastery, which would be further harm.",
+                                  "source_member_id":  "ros-07",
+                                  "source_text":  "Tao Teh King 30",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-07",
+                                                       "words":  "He strikes it as a matter of necessity; he strikes it, but not from a wish for mastery",
+                                                       "source":  "Legge trans., Tao Teh King ch. 30 (Project Gutenberg #216)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm From Imposed Prohibition\u0027s military counterpart: Arms as Instruments of Ill Omen.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-08-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Relativity of Magnitude and Standpoint",
+                                  "gloss":  "A loss or harm is judged differently from different standpoints, so no fixed size of harm holds.",
+                                  "source_member_id":  "ros-08",
+                                  "source_text":  "Chuang Tzu ch. I (Giles)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-08",
+                                                       "words":  "Just so are the motes in a sunbeam blown aloft by God",
+                                                       "source":  "Giles trans., Chuang Tzu ch. I (Project Gutenberg #59709)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms judged by size and scale; excludes absolute harms.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-08-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Limits of Small Knowledge",
+                                  "gloss":  "Harm judged by small knowledge is mistaken, because small knowledge cannot reach the great.",
+                                  "source_member_id":  "ros-08",
+                                  "source_text":  "Chuang Tzu ch. I (Giles)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-08",
+                                                       "words":  "Small knowledge has not the compass of great knowledge any more than a short year has the length of a long year",
+                                                       "source":  "Giles trans., Chuang Tzu ch. I (Project Gutenberg #59709)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harms misjudged by limited perspective.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-08-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Usefulness as a Test of Harm",
+                                  "gloss":  "Judging harm and value by usefulness misses what the useless may preserve.",
+                                  "source_member_id":  "ros-08",
+                                  "source_text":  "Chuang Tzu ch. I (Giles)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-08",
+                                                       "words":  "The usefulness of the useless",
+                                                       "source":  "Giles trans., Chuang Tzu ch. I argument (Project Gutenberg #59709)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm judged by utility; excludes harm judged by intrinsic loss.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-08-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Ridicule of the Long Flight",
+                                  "gloss":  "The cicada\u0027s mockery that the great flight is useless to one who cannot reach past the next tree.",
+                                  "source_member_id":  "ros-08",
+                                  "source_text":  "Chuang Tzu ch. I (Giles)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-08",
+                                                       "words":  "what then can be the use of going up ninety thousand li in order to start for the south",
+                                                       "source":  "Giles trans., Chuang Tzu ch. I (Project Gutenberg #59709)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Relativity of Magnitude and Standpoint.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-08-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Short-Lived Knowledge of the Mushroom",
+                                  "gloss":  "The mushroom of a morning cannot know the alternation of day and night, so its years are short.",
+                                  "source_member_id":  "ros-08",
+                                  "source_text":  "Chuang Tzu ch. I (Giles)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-08",
+                                                       "words":  "The mushroom of a morning knows not the alternation of day and night",
+                                                       "source":  "Giles trans., Chuang Tzu ch. I (Project Gutenberg #59709)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Limits of Small Knowledge.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-08-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "The Ancient Long-Lived Tree",
+                                  "gloss":  "A tree whose spring and autumn lasted eight thousand years shows how far the measure of harm can exceed ordinary reckoning.",
+                                  "source_member_id":  "ros-08",
+                                  "source_text":  "Chuang Tzu ch. I (Giles)",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-08",
+                                                       "words":  "in former days there was a large tree which had a spring and autumn each of eight thousand years duration",
+                                                       "source":  "Giles trans., Chuang Tzu ch. I (Project Gutenberg #59709)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Relativity of Magnitude and Standpoint.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-09-G01",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Breach of Filial and Fraternal Relation",
+                                  "gloss":  "Harm to the family relations that are the root of benevolent action.",
+                                  "source_member_id":  "ros-09",
+                                  "source_text":  "Analects I.2",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-09",
+                                                       "words":  "Filial piety and fraternal submission!-- are they not the root of all benevolent actions?",
+                                                       "source":  "Legge trans., Analects I.2 (Project Gutenberg #3330)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm within the family; excludes harm to strangers.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-09-G02",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Harm From Government by Punishment",
+                                  "gloss":  "Harm to the people by rule through punishment alone, which produces avoidance without shame.",
+                                  "source_member_id":  "ros-09",
+                                  "source_text":  "Analects II.3",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-09",
+                                                       "words":  "If the people be led by laws, and uniformity sought to be given them by punishments, they will try to avoid the punishment, but have no sense of shame",
+                                                       "source":  "Legge trans., Analects II.3 (Project Gutenberg #3330)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm from political order; excludes harm from personal wrong.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-09-G03",
+                                  "proposal_round":  "grouping",
+                                  "prefLabel":  "Learning Without Thought and Thought Without Learning",
+                                  "gloss":  "Harm to the mind through one-sided study: learning without reflection is labour lost, thought without learning is perilous.",
+                                  "source_member_id":  "ros-09",
+                                  "source_text":  "Analects II.15",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-09",
+                                                       "words":  "Learning without thought is labour lost; thought without learning is perilous",
+                                                       "source":  "Legge trans., Analects II.15 (Project Gutenberg #3330)"
+                                                   },
+                                  "trace_attests":  "grouping",
+                                  "boundary_statement":  "Covers harm to the mind; excludes bodily and social harms.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-09-L01",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Support Without Reverence",
+                                  "gloss":  "Supporting parents without reverence is no better than what animals do, and so is a harm to filial relation.",
+                                  "source_member_id":  "ros-09",
+                                  "source_text":  "Analects II.7",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-09",
+                                                       "words":  "without reverence, what is there to distinguish the one support given from the other",
+                                                       "source":  "Legge trans., Analects II.7 (Project Gutenberg #3330)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Breach of Filial and Fraternal Relation.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-09-L02",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Fine Words Seldom Virtue",
+                                  "gloss":  "Plausible speech and an insinuating appearance are not signs of virtue, and can deceive into harm.",
+                                  "source_member_id":  "ros-09",
+                                  "source_text":  "Analects I.3",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-09",
+                                                       "words":  "Fine words and an insinuating appearance are seldom associated with true virtue",
+                                                       "source":  "Legge trans., Analects I.3 (Project Gutenberg #3330)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Harm From Government by Punishment\u0027s counterpart: harm by appearance.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-ros-09-L03",
+                                  "proposal_round":  "leaf",
+                                  "prefLabel":  "Faithfulness in Dealings as Self-Examination",
+                                  "gloss":  "Harm to others by unfaithfulness in one\u0027s dealings, checked daily by self-examination.",
+                                  "source_member_id":  "ros-09",
+                                  "source_text":  "Analects I.4",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-09",
+                                                       "words":  "whether, in transacting business for others, I may have been not faithful",
+                                                       "source":  "Legge trans., Analects I.4 (Project Gutenberg #3330)"
+                                                   },
+                                  "trace_attests":  "instance",
+                                  "boundary_statement":  "Subcase of Breach of Filial and Fraternal Relation.",
+                                  "containment_axis":  "subject",
+                                  "status":  "proposed"
+                              }
                           ],
     "turns":  [
 
@@ -679,5 +1743,11 @@
                                                               "ros-02 SVF and ros-05 SVF: the citation is von Arnim\u0027s Teubner edition, reprinted 1964. Both entries now use the same edition."
                                                           ]
                                       }
-                      }
+                      },
+    "stage02_status":  {
+                           "date":  "2026-12-16",
+                           "state":  "partial: 9 of 11 members enumerated (ros-10 Padmasambhava and ros-11 Marpa pending sources)",
+                           "locator_note":  "Apology Stephanus numbers and Marcus Long book/section locators were assigned from the read text and are not yet verified. Check before G-P1.",
+                           "gates_run":  "none yet: scripts/check-proposals.ps1 not run in this session"
+                       }
 }
