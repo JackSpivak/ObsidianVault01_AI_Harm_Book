@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":87879,"contextWindow":200000,"updatedAt":1797451660364}'
+usage: '{"usedTokens":92816,"contextWindow":200000,"updatedAt":1797452257159}'
 ---
 
 **user**: read handoff
@@ -505,3 +505,63 @@ Notes (from the agents, unchanged): ros-01's Maskrey 2011 text is unobtainable s
 
 **UN Sendai Framework** was available as text. The ros-03 agent downloaded the Sendai Framework for Disaster Risk Reduction 2015–2030 (UNGA A/RES/69/283, Annex II) as a PDF from UNDRR/UNISDR, extracted text with a .NET script (some en-dashes/curly quotes came through as `?` in the extract, so quotes avoided those spans), and scanned it by paragraph ranges. It covered 39 units total for ros-03 (38 scanned, 1 marked not relevant: paras 49–51 procedural/follow-up; 0 deferred). So Sendai was available and was scanned.
 [Timestamp: 2026/12/16 13:07:28]
+
+**user**: these are great harvesting.  were any proposals flagged for grouping?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:08:48]
+
+**ai**: Yes. Two levels:
+
+- **Pass A grouping proposals (emitted):** 5 per member, 15 total (the `G01–G05` nodes in the tree). These are the proposals explicitly formed as grouping/branch harm categories.
+- **Inventory hits flagged as grouping-related (pre-synthesis):** 
+  - ros-01: 11 `candidate_grouping`, 18 `candidate_definition`, 10 `needs_bridge` (plus 21 `candidate_leaf`, 9 `not_harm_related`, 3 `unclear`, 2 `duplicate`)
+  - ros-02: 8 `candidate_grouping`, 5 `candidate_definition`, 3 `needs_bridge` (plus 25 `candidate_leaf`, 6 `not_harm_related`, 2 `duplicate`)
+  - ros-03: 20 `candidate_grouping`, 17 `candidate_definition`, 34 `needs_bridge` (plus 51 `candidate_leaf`, 11 `not_harm_related`, 3 `duplicate`)
+
+So there was substantial grouping/definition/bridge signal in the inventories (especially ros-03, which had many `needs_bridge` hits). The 5-per-member Pass A cap means only the strongest grouping proposals were emitted this round; the rest remain as inventory hits, not as proposals. No leaf proposal was reported as promoted into a grouping during stage 02.
+<!-- copilot-message {"tools":["$base='C:\\Users\\conta\\AppData\\Local\\Temp\\risk02'; foreach($f in 'ros-01.stage02.json','ros-02.stage02.json','ros-03.stage02.json'){ $j=Get-Content (Join-Path $base $f) -Raw | ConvertFrom-Json; $mid=$j.concept_proposals[0].source_member_id; \"==$mid\"; $j.raw_inventory | Group-Object disposition | Sort-Object Count -Descending | ForEach-Object { \" $($_.Name): $($_.Count)\" }; \" proposals: grouping=$(@($j.concept_proposals|?{$_.proposal_round -eq 'grouping'}).Count) leaf=$(@($j.concept_proposals|?{$_.proposal_round -eq 'leaf'}).Count)\" } (execute)"]} -->
+[Timestamp: 2026/12/16 13:08:48]
+
+**user**: so im not clear. if only the strongest grouping proposals were emitted this round, were all of the ones displayed actually high level groupings which have further branch and leaf "hits" still in inventory?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:11:14]
+
+**ai**: Not exactly. The 5 displayed per member are the 5 Pass A grouping proposals emitted this round. The inventory still holds more grouping signal than that, and it is mixed:
+
+- **ros-01:** 39 grouping/definition/bridge hits remain in inventory (13 marked `top_organizing`, 4 `child/grandchild`, 22 `unknown`). So some unemitted candidates are possible top siblings, some are possible narrower branches, many are unresolved.
+- **ros-02:** 16 such hits (5 `top_organizing`, 3 `child/grandchild`, 8 `unknown`).
+- **ros-03:** 71 such hits (9 `top_organizing`, 17 `child/grandchild`, 45 `unknown`).
+
+So the displayed groupings are not “the full high-level map, with only leaves left”. They are a capped first emission (3–5 per member) taken from a larger inventory that still contains both other top-organizing candidates and possible narrower branch/leaf candidates. Some inventory hits clearly fed emitted proposals (e.g. notes like “feeds PROP-ROS01-G03” / “Basis of PROP-ROS02-G03”), while others were not emitted at all.
+
+The practical consequence: further rounds (or a repair pass) could emit additional top siblings *and* promote some of those child/unknown grouping hits into branches under existing groupings. That’s also where your leaf/branch test applies: an emitted leaf or an unemitted candidate may turn out to be a branch once a narrower included harm category is found.
+<!-- copilot-message {"tools":["$base='C:\\Users\\conta\\AppData\\Local\\Temp\\risk02'; foreach($f in 'ros-01.stage02.json','ros-02.stage02.json','ros-03.stage02.json'){ $j=Get-Content (Join-Path $base $f) -Raw | ConvertFrom-Json; $mid=$j.concept_proposals[0].source_member_id; \"==$mid\"; $inv=@($j.raw_inventory); $emitted=@($j.concept_proposals | %{$_.proposal_id}); # inventory items by proposed_level $inv | Group-Object proposed_level | Sort-Object Count -Descending | ForEach-Object { \" level $($_.Name): $($_.Count)\" }; # grouping/needs_bridge/definition not emitted as proposals? proposals are separate objects; inventory has no proposal_id link $cg=@($inv | ? {$_.disposition -eq 'candidate_grouping' -or $_.disposition -eq 'needs_bridge' -or $_.disposition -eq 'candidate_definition'}); \" grouping/def/bridge hits: $($cg.Count)\"; $top=@($cg | ? {$_.proposed_level -eq 'top_organizing'}); $child=@($cg | ? {$_.proposed_level -eq 'child' -or $_.proposed_level -eq 'grandchild'}); $unk=@($cg | ? {$_.proposed_level -eq 'unknown' -or -not $_.proposed_level}); \" of which top_organizing=$($top.Count) child/grandchild=$($child.Count) unknown=$($unk.Count)\"; # show a few non-emitted grouping candidates \" sample grouping/bridge candidates (up to 5):\"; $cg | Select-Object -First 5 | ForEach-Object { \" - [$($_.disposition)] level=$($_.proposed_level) axis=$($_.axis) rel=$($_.relation_to_existing) :: $($_.note)\" } } (execute)"]} -->
+[Timestamp: 2026/12/16 13:11:14]
+
+**user**: ok. still don't fully understand the cap of 5.  you say 5 displayed per member but i see many more in the tree display and all at top level
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:13:55]
+
+**ai**: There are only 10 emitted proposals per member: 5 groupings (`G01–G05`) and 5 leaves (`L01–L05`). The cap is 3–5 per pass per round (Pass A = groupings, Pass B = leaves), so 5+5 is the maximum.
+
+It looks like more because cross-tagged leaves are printed again under every grouping they point to. For example, ros-01 `L04` is tagged to `G02, G04, G05`, so it appears three times; `L01/L02/L03/L05` also repeat. But it’s the same 5 leaf proposals, not extra ones.
+
+They all look top-level because stage 02 doesn’t build a deeper grouping hierarchy. Pass A emitted groupings with no broader grouping (`proposed_broader_ids` empty), and Pass B emitted leaves tagged to those groupings. So the only structure stage 02 produced is `grouping -> leaf` tags. Any grouping-under-grouping or leaf-promoted-to-branch relationship would be a later decision (and would need evidence), not something stage 02 emitted here.
+[Timestamp: 2026/12/16 13:13:55]
+
+**user**: ok. got it.  so we did two passes.  are the number of passes iterated with a marginal new proposal addition stop gate or is that elsewhere?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:17:24]
+
+**ai**: The two passes (A = groupings, B = leaves) are **within one round** of stage 02, not the iteration loop. They’re a fixed sequence in `02-domain-enumerator`: cover the corpus, emit Pass A groupings, then emit Pass B leaves against that inventory.
+
+The round-to-round iteration and stop gate are elsewhere, in the **Phase B discovery loop** (described in `SKILL.md` under stage `03-perspective-iterator`):
+
+- After batch/round $N$ settles, return to `02` for round $N+1$, scoped to territory not yet covered.
+- Distinctness is checked against this run’s admitted concepts only.
+- Yield per round is `new_distinct_concepts_admitted / total_concepts_before_round`.
+- Stop when yield `< 10%` for the round, or when every member records `inter_council_saturation`.
+- Cap at `ledger.discovery_max_rounds` (hitting the cap is `round_cap_reached`, not saturation).
+
+There are also the general stop conditions in `SKILL.md` (ontological distinction test, textual provenance gate, inter-council saturation threshold) used to justify holding a branch back / recording saturation. So: passes = structure inside a round; rounds = the iterated loop with the marginal-yield/saturation/cap gate.
+[Timestamp: 2026/12/16 13:17:24]
