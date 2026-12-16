@@ -1,4 +1,4 @@
-{
+﻿{
     "$schema":  "https://json-schema.org/draft/2020-12/schema",
     "title":  "HOVOC Pipeline Ledger Schema (V5)",
     "type":  "object",
@@ -262,10 +262,13 @@
                                                                                                                              ],
                                                                                                                 "properties":  {
                                                                                                                                    "kind":  {
-                                                                                                                                       "type":  "string",
-                                                                                                                                       "enum":  ["foundational", "commentary"],
-                                                                                                                                       "description":  "foundational: a primary canon text from the member's own tradition, usable as a quote source. commentary: an academic or scholarly work that cites a foundational text for its assertions; support only, never a quote source in its own right, and not counted toward the floor or cap."
-                                                                                                                                   },
+                                                                                                                                                "type":  "string",
+                                                                                                                                                "enum":  [
+                                                                                                                                                             "foundational",
+                                                                                                                                                             "commentary"
+                                                                                                                                                         ],
+                                                                                                                                                "description":  "foundational: a primary canon text from the member\u0027s own tradition, usable as a quote source. commentary: an academic or scholarly work that cites a foundational text for its assertions; support only, never a quote source in its own right, and not counted toward the floor or cap."
+                                                                                                                                            },
                                                                                                                                    "title":  {
                                                                                                                                                  "type":  "string"
                                                                                                                                              },
@@ -277,7 +280,28 @@
                                                                                                                                                       },
                                                                                                                                    "verified":  {
                                                                                                                                                     "type":  "boolean"
-                                                                                                                                                }
+                                                                                                                                                },
+                                                                                                                                   "relevance_reason":  {
+                                                                                                                                                            "description":  "Why this boundary text was selected (value_theory|harm_definition|harm_division|harm_instance|support or array).",
+                                                                                                                                                            "oneOf":  [
+                                                                                                                                                                          {
+                                                                                                                                                                              "type":  "string"
+                                                                                                                                                                          },
+                                                                                                                                                                          {
+                                                                                                                                                                              "items":  {
+                                                                                                                                                                                            "type":  "string"
+                                                                                                                                                                                        },
+                                                                                                                                                                              "type":  "array"
+                                                                                                                                                                          }
+                                                                                                                                                                      ]
+                                                                                                                                                        },
+                                                                                                                                   "cites_foundational_texts":  {
+                                                                                                                                                                    "type":  "array",
+                                                                                                                                                                    "items":  {
+                                                                                                                                                                                  "type":  "string"
+                                                                                                                                                                              },
+                                                                                                                                                                    "description":  "For commentary entries: foundational texts cited."
+                                                                                                                                                                }
                                                                                                                                }
                                                                                                             }
                                                                                               },
@@ -337,7 +361,31 @@
                                                                               "harm_category_dimension_of_impact":  {
                                                                                                                         "type":  "string",
                                                                                                                         "description":  "Optional. Dimension/capacity of manifested harm (controlled term/enum; reconciliation pending). Candidate dimension-of-impact extracted in Pass B."
-                                                                                                                    }
+                                                                                                                    },
+                                                                              "disposition":  {
+                                                                                                  "description":  "Stage 02 scan/inventory field: disposition."
+                                                                                              },
+                                                                              "proposed_level":  {
+                                                                                                     "description":  "Stage 02 scan/inventory field: proposed_level."
+                                                                                                 },
+                                                                              "proposed_parent_id":  {
+                                                                                                         "description":  "Stage 02 scan/inventory field: proposed_parent_id."
+                                                                                                     },
+                                                                              "axis":  {
+                                                                                           "description":  "Stage 02 scan/inventory field: axis."
+                                                                                       },
+                                                                              "relation_to_existing":  {
+                                                                                                           "description":  "Stage 02 scan/inventory field: relation_to_existing."
+                                                                                                       },
+                                                                              "hit_id":  {
+                                                                                             "description":  "Stage 02 scan/inventory field: hit_id."
+                                                                                         },
+                                                                              "signal_type":  {
+                                                                                                  "description":  "Stage 02 scan/inventory field: signal_type."
+                                                                                              },
+                                                                              "excerpt_or_passage_pointer":  {
+                                                                                                                 "description":  "Stage 02 scan/inventory field: excerpt_or_passage_pointer."
+                                                                                                             }
                                                                           }
                                                        }
                                          },
@@ -633,7 +681,7 @@
                                                                                           },
                                                                       "batch_id":  {
                                                                                        "type":  "string",
-                                                                                       "description":  "proposal_batches[].batch_id this turn opened against (batch-level anchoring; Â§2)."
+                                                                                       "description":  "proposal_batches[].batch_id this turn opened against (batch-level anchoring; Ã‚Â§2)."
                                                                                    },
                                                                       "target_proposal_ids":  {
                                                                                                   "type":  "array",
@@ -1024,7 +1072,7 @@
                                                                                                                         },
                                                                                   "judgment_signature":  {
                                                                                                              "type":  "object",
-                                                                                                             "description":  "Bucket B: structured judgment-signature block (canonical dimensions in design distillation Â§5) with per-dimension value/status/source. Minimal at proposal; timing per open item 6."
+                                                                                                             "description":  "Bucket B: structured judgment-signature block (canonical dimensions in design distillation Ã‚Â§5) with per-dimension value/status/source. Minimal at proposal; timing per open item 6."
                                                                                                          },
                                                                                   "proposed_broader_ids":  {
                                                                                                                "type":  "array",
@@ -1155,13 +1203,30 @@
                                                                                                                                                                 ]
                                                                                                                                                    }
                                                                                                                             }
-                                                                                                         }
+                                                                                                         },
+                                                                                  "axis":  {
+                                                                                               "type":  "string",
+                                                                                               "description":  "Organizing principle of division (target|mechanism|bearer_scope|culpability|norm_source|process|other)."
+                                                                                           },
+                                                                                  "category_form":  {
+                                                                                                        "type":  "string",
+                                                                                                        "enum":  [
+                                                                                                                     "harm_articulation",
+                                                                                                                     "target_division_with_bridge"
+                                                                                                                 ],
+                                                                                                        "description":  "Whether prefLabel is an articulated harm category or bridged target division."
+                                                                                                    },
+                                                                                  "harm_reading":  {
+                                                                                                       "type":  "object",
+                                                                                                       "additionalProperties":  true,
+                                                                                                       "description":  "Bridge from source text to harm-category articulation (valued_target, setback_form, bearer_or_scope, text_support, interpretation)."
+                                                                                                   }
                                                                               }
                                                            }
                                              },
                        "proposal_batches":  {
                                                 "type":  "array",
-                                                "description":  "Presented proposal batches for deliberation (02b batch anchoring; Â§2). One per round.",
+                                                "description":  "Presented proposal batches for deliberation (02b batch anchoring; Ã‚Â§2). One per round.",
                                                 "items":  {
                                                               "type":  "object",
                                                               "required":  [
@@ -1442,6 +1507,19 @@
                                                     "type":  "integer",
                                                     "minimum":  1,
                                                     "description":  "Safety cap on 03 Phase B discovery rounds (v5). Hitting it records saturation_gate round_cap_reached."
-                                                }
+                                                },
+                       "coverage_map":  {
+                                            "type":  "array",
+                                            "description":  "Stage 02 full-corpus scan coverage records (per foundational text/unit).",
+                                            "items":  {
+                                                          "type":  "object",
+                                                          "additionalProperties":  true
+                                                      }
+                                        },
+                       "scan_cursor":  {
+                                           "type":  "object",
+                                           "description":  "Stage 02 resume cursor for coverage loop.",
+                                           "additionalProperties":  true
+                                       }
                    }
 }
