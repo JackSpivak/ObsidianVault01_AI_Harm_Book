@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":122528,"contextWindow":200000,"updatedAt":1797379562030}'
+usage: '{"usedTokens":126959,"contextWindow":200000,"updatedAt":1797380228117}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -837,6 +837,10 @@ Which of those two do you want to tackle first: reconciling `domainOfImpact`’s
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
 [Timestamp: 2026/12/15 17:13:42]
 
-**ai**: 
+**ai**: Recorded as [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]:
+
+`01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md`
+
+It captures: the `ho:harmCategoryMechanism` rename decision/namespace rationale, the 3-layer capture model (anchor / placement-judgment evidence / narrative-grounding material), the early-finalize vs derive-later rule, the placement-independence field table, the 4-bucket proposed HarmCategory record (A–D) with the 9-dimension JSON judgment-signature block, and the open items (HISL/S47, 9-dimension-to-schema mapping, `domain_of_impact` enum drift, proposal field timing, conversation dynamics, module 04 constrained-renderer contract).
 <!-- copilot-message {"tools":["write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md"]} -->
 [Timestamp: 2026/12/15 17:13:42]
