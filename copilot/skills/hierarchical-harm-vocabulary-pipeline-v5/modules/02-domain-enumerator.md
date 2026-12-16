@@ -1,11 +1,14 @@
-# Module 02: Domain Enumerator (V5)
+﻿# Module 02: Domain Enumerator (V5)
 
 ## Objective
 Produce the proposal batch and its evidence in two passes, without writing concepts or edges. Stage 02 surfaces tradition-attested groupings first, then leaf harm proposals tagged against those groupings. It writes `concept_proposals[]`, `proposal_batches[]`, `raw_inventory[]`, and `rejection_summary`; it does not build the tree.
 
 ## Core Rules (must hold)
 - **Anti-Reductionist Scope Rule:** Do not reduce a tradition's harm view to its root metaphysical/spiritual thesis. Extract harms at the full scope explicitly documented in primary texts (physical, relational, political, epistemic, ontological, institutional, etc.).
-- **Anti-Symmetry Mandate:** No pre-prescribed branch counts, no uniform child counts, no forced balance. Jagged depth is required where provenance demands it. Five is a cap, not a quota (settled 5): a member may offer fewer and must record a `proposal_shortfall` (no re-offer to fill it).
+- **Anti-Symmetry Mandate:** No pre-prescribed branch counts, no uniform child counts, no forced balance. Jagged depth is required where provenance demands it.
+- **Offer count (both passes, one rule):** each member offers **3–5** proposals per round, in each of Pass A (groupings) and Pass B (leaves). Five is a cap, not a quota. A member offering fewer than 3 must record a `proposal_shortfall` (`target: 3`, `offered`, `reason`, `stop_condition`); no re-offer to fill it. A member offering 3–5 is compliant without shortfall.
+- **Top-level preference (Pass A):** propose the highest-level HarmCategory grouping that is distinct from every concept already admitted in this run (`ledger.concepts`, plus this run's accepted groupings). If no distinct top-level grouping is attested, propose a distinct sibling at the first level down under one existing attested top-level grouping. Never propose an unattested grouping to satisfy this preference; the Textual Provenance Gate still applies.
+- **Distinctness set:** "distinct from existing" means distinct from this run's admitted concepts only. Prior runs and named vocabularies are not compared.
 - **Tradition boundary (G-P1):** A proposal's source must fall inside the proposing member's `tradition_boundary` (roster). Persona drift and out-of-boundary citation are validity failures.
 - **Textual Provenance Gate:** A grouping proposal must cite a passage that states the grouping (`trace_attests: grouping`). A leaf proposal must cite a passage that attests the harm instance/mechanism (`trace_attests: instance`). A proposal whose own trace fails is rejected in place (`textual_provenance_fail`) and counted in `rejection_summary`; a weak tag is handled at admission as an edge decision, not by deleting the sourced proposal.
 - **Split Discovery from Deliberation/Admission:** 02 records proposals only. No cross-examination, no turns, no `concepts`, no `broader_ids`/edges.
@@ -14,7 +17,7 @@ Produce the proposal batch and its evidence in two passes, without writing conce
 
 ### Pass A — Grouping proposals (per member, isolated)
 1. Read `ledger.roster` (including `tradition_boundary`) and the domain framing in `ledger`.
-2. For each roster member, in isolation (no member sees another's output), propose up to **5** grouping HarmCategory proposals grounded in that tradition's own classification literature.
+2. For each roster member, in isolation (no member sees another's output), propose **3–5** grouping HarmCategory proposals grounded in that tradition's own classification literature, applying the top-level preference above.
 3. For each grouping proposal write a `concept_proposals[]` record (status `proposed` unless rejected in place by G-P1):
    - `proposal_id` (deterministic, e.g. `PROP-[MEMBER]-G01`)
    - `proposal_round`: `grouping`
@@ -29,7 +32,7 @@ Produce the proposal batch and its evidence in two passes, without writing conce
    - `boundary_statement` (required for grouping): what this grouping does not cover
    - `containment_axis`: `mechanism` | `locus` | `remedy` | `axis_unstated`
    - `status`, `rejection_reason`
-4. A member with fewer than 5 groupings records a `proposal_shortfall` (on the member's batch/proposal record as appropriate): `target`, `offered`, `reason`, `stop_condition` (`ontological_distinction_fail` | `textual_provenance_fail` | `inter_council_saturation`). Do not re-offer to fill the shortfall.
+4. A member with fewer than 3 groupings records a `proposal_shortfall` (on the member's batch/proposal record as appropriate): `target: 3`, `offered`, `reason`, `stop_condition` (`ontological_distinction_fail` | `textual_provenance_fail` | `inter_council_saturation`). Do not re-offer to fill the shortfall.
 5. **G-P1 at write time:** reject in place any proposal with missing minimum fields, non-resolving `quote_record`, non-permitted `trace_attests`, or source outside `tradition_boundary`. Record reason and increment `rejection_summary`.
 
 ### Consolidation (orchestrator, presentation only)
@@ -45,7 +48,7 @@ Produce the proposal batch and its evidence in two passes, without writing conce
    - `verb_of_injury` and/or `harm_category_mechanism`
    - `harm_category_target_of_impact`, `harm_category_dimension_of_impact` (as available)
    - `extraction_notes`
-4. For each member, propose **3–5** leaf HarmCategory proposals. Each leaf proposal:
+4. For each member, propose **3-5** leaf HarmCategory proposals (a member under 3 records a `proposal_shortfall` with `target: 3`, as in Pass A). Each leaf proposal:
    - `proposal_round`: `leaf`
    - `trace_attests`: `instance`
    - `harm_category_mechanism` (required; causal pathway as the source states it)

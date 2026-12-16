@@ -1,4 +1,4 @@
-# Module 03: Perspective Iterator / Admission + Realisation (V5)
+﻿# Module 03: Perspective Iterator / Admission + Realisation (V5)
 
 ## Objective
 Admit the deliberated proposal batch into `ledger.concepts`, then realise the consequences of critique. Stage 03 is the one creator of the admitted concept set. It writes admission verdicts first (Phase 0), then runs critique-realisation loops (Phase C) until no unrealised consequence remains.
@@ -57,8 +57,17 @@ Admit the deliberated proposal batch into `ledger.concepts`, then realise the co
 6. **G-A3 check.** A grouping with `containment_axis: axis_unstated` may be admitted as a label (`admitted`) but all child-edge admissions under it are rejected until an axis is recorded.
 7. Phase 0 completeness: every valid proposal in the presented batch has exactly one admission record; every recommendation has a disposition. Do not begin Phase C until G-A1–G-A3 pass for the admitted batch.
 
-### Phase B — No synthesis sweep (v5)
-Do not re-enumerate or synthesise a second concept set. The admitted set is the concept set. New concepts arise only from admitted `new_concept`/split realisation in Phase C.
+### Phase B - Discovery loop (intentional iteration)
+Discovery is iterated on purpose, not by a one-off synthesis sweep. Each discovery round is a fresh offer round, not a re-enumeration of the existing set. The admitted set is the concept set; new concepts arise from admitted rounds and from Phase C realisation.
+
+1. **Round trigger.** After Phase 0 admission of batch N and Phase C realisation settle, start round N+1 by returning to 02 (Pass A and Pass B) with the scope narrowed to territory not yet covered by admitted concepts. Proposals stay isolated per member, as in round 1.
+2. **Distinctness.** Compare every new proposal against this run's admitted concepts (`ledger.concepts`) only. A proposal duplicating an admitted concept is rejected with reason, not admitted. Prior runs and named vocabularies are not compared.
+3. **Admission.** Round N+1 proposals go through 02b (deliberation), Phase 0 admission (G-A1 to G-A3), and Phase C, exactly as round 1.
+4. **Yield.** After each round compute `marginal_yield_pct = (new_distinct_concepts_admitted_in_round / total_concepts_before_round) * 100`.
+5. **End condition.** Stop the discovery loop when marginal yield is below 10% for the round (the v4 end condition), or when every member has recorded a `proposal_shortfall` with `stop_condition: inter_council_saturation`. Record each round in `ledger.iteration_log` (`round_number`, `new_concepts_admitted`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, notes).
+6. **Safety cap.** Set a maximum round count in the run ledger (`ledger.discovery_max_rounds`) so the loop always terminates. Hitting the cap is recorded as `saturation_gate: round_cap_reached`, not as saturation.
+
+New concepts also arise from admitted `new_concept`/split realisation in Phase C; those count toward yield in the round they are created.
 
 ### Phase C — Critique and realisation (03 + 03a loop)
 Critiques are produced by `modules/03a-critic.md`; this stage owns realisation.
@@ -72,7 +81,7 @@ Critiques are produced by `modules/03a-critic.md`; this stage owns realisation.
    - `absorb` — mark target `status: "absorbed"`, set `absorbed_into`, `realised_by = [absorbing id]`. Absorbed concept is neither placed nor exported.
    - `no_change` / `dissent` — no concept created.
 3. Every concept this stage writes/creates/rewrites gets `last_changed_pass = current pass number`.
-4. **Termination.** Stop when a critique pass produces no `new_concept`, `split`, or `absorb` (only `no_change`/`dissent`), or when Phase E yield rule fires. Record each iteration in `iteration_log`.
+4. **Termination.** Stop the critique loop when a critique pass produces no `new_concept`, `split`, or `absorb` (only `no_change`/`dissent`). Record each iteration in `iteration_log`. The discovery loop (Phase B) has its own end condition.
 5. No advance to 03b while any critique has an unrealised consequence (G-C9).
 
 ### Phase D — Dissent handling (D8)
@@ -81,10 +90,10 @@ Critiques are produced by `modules/03a-critic.md`; this stage owns realisation.
 3. If not adopted, record a concrete rejection reason; do not silently drop.
 4. Preserve surviving unresolved dissents in `ledger.dissents[]` for 04/05.
 
-### Phase E — Saturation
-1. Track marginal yield per pass: `(new_distinct_concepts_realised_in_pass / total_concepts_before_pass) * 100`.
-2. Mark `saturation_reached: true` when marginal yield < 10% across a full pass **or** when remaining branches are blocked by Saturation & Convergence Gate conditions.
-3. Record pass in `ledger.iteration_log` (`pass_number`, `new_concepts_added`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, notes).
+### Phase E - Saturation
+1. Marginal yield is measured per discovery round in Phase B: `(new_distinct_concepts_admitted_in_round / total_concepts_before_round) * 100`.
+2. Mark `saturation_reached: true` when marginal yield is below 10% for the round **or** when remaining branches are blocked by Saturation & Convergence Gate conditions.
+3. Record each round in `ledger.iteration_log` (`round_number`, `new_concepts_admitted`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, notes).
 
 ## Guardrails
 - No new concept without a textual anchor / admitted proposal trace basis (or explicit recorded inference from cited text where the stage contract allows it).

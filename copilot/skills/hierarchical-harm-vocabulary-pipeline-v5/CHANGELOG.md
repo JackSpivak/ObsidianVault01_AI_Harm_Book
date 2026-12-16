@@ -115,3 +115,13 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **Updated:** `SKILL.md` stage sequence/gates rewritten to match implemented v5 modules: 02 now Pass A/B proposal+batches (G-P1/G-P2); 02b now batch-anchored turns + `admission_recommendations[]`/`trace_readings[]` (no `candidate_deltas`); 03 now Phase 0 admission (G-A1/G-A2/G-A3, `admitted_from_proposal_id`) + Phase C realisation (`new_concept`); 03a loop terminates on no `new_concept`/`split`/`absorb`; 03b now verifier-only (G-H3/G-H5/G-H6, no G-H2/G-H4/hints/node_type/editorial path); 04 mentions target/dimension split + verbOfInjury-by-trace; 05 notes attested-edge filtering and no undeclared target/dimension predicates. Added mechanical gate command references.
 - **Fixed:** `scripts/export-ttl.ps1` `knownTop` removed stale v4-only `hint_rejections`/`candidate_deltas` (v5 ledgers don't carry them; dead delta-load code left harmless). Export smoke still passes on `schemas/sample-ledger.json`.
 - **Note:** one small mojibake gate-line block in SKILL.md was repaired via a mechanical PowerShell regex replacement (shell rewrite of 3 lines) because the exact chars could not be matched by the edit tool; change is limited to that block.
+
+### Edit 17 - intentional discovery loop, offer-count rule, top-level preference
+- **Offer count (02, both passes):** one rule: 3-5 proposals per member per round for Pass A groupings and Pass B leaves; below 3 records `proposal_shortfall` (`target: 3`). Resolves prior 5-cap (groupings) vs 3-5 (leaves) inconsistency.
+- **Top-level preference (02 Pass A):** propose the highest distinct grouping not already admitted in this run; else a first-level-down sibling under an existing attested top grouping. Never invent an unattested grouping.
+- **Distinctness set:** this run's admitted concepts only (prior runs/vocabularies not compared).
+- **Discovery loop (03 Phase B, revived):** after batch N settles, return to 02 for round N+1 scoped to uncovered territory; admit via 02b/Phase 0/Phase C; yield = new distinct admitted / total before round. End: yield < 10% for the round (v4 end condition) or all members `inter_council_saturation`; safety cap `ledger.discovery_max_rounds` recorded as `round_cap_reached`.
+- **Phase E:** yield measured per discovery round; iteration_log entries are per round.
+- **Phase C termination:** critique loop only; discovery end is Phase B's own rule.
+- **SKILL.md:** 02 and 03 entries updated; fixed stray backtick in 02b advance line.
+- **Open follow-up:** `ledger.discovery_max_rounds` and `round_cap_reached` are not yet in `ledger-schema.json`; 02 and 03 gate scripts do not yet check round yield.

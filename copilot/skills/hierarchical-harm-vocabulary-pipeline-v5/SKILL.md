@@ -35,8 +35,8 @@ This rule governs prose whose subject is HarmCategory or `skos:Concept` vocabula
 1. **In that subject a HarmCategory is never called a class**, at any generality. Write **HarmCategory**, or **broader** / **narrower** / **top** HarmCategory, matching `skos:broader`; do not use level numbers. A tradition's documented grouping is a **grouping**; the passage that states it is a **grouping statement**.
 2. **Outside that subject, class is an ordinary word** and is used plainly: the model layer's `owl:Class` elements, class hierarchies, class-versus-individual decisions, domain and range.
 3. **In mixed prose**, qualify once and then be consistent: "the model's OWL classes" and "the vocabulary's HarmCategories".
-4. **Tokens follow the same line.** A vocabulary-layer token must not contain class. A model-layer token may (e.g. OWL class constructs in schema/model docs). v5 removed the Decision 1B editorial-node token path (
-odeType/editorial broader HarmCategory) from the vocabulary pipeline (see CHANGELOG).
+4. **Tokens follow the same line.** A vocabulary-layer token must not contain class. A model-layer token may (e.g. OWL class constructs in schema/model docs). v5 removed the Decision 1B editorial-node token path (nodeType/editorial broader HarmCategory) from the vocabulary pipeline (see CHANGELOG).
+
 5. **No lint.** A word check was written and deleted on 2026-12-12: it flagged model-layer prose, never the confusion that prompted the rule, which occurs in design conversation rather than in module text. The rule is held by the author and by the handoff constraint each new session reads.
 
 ## Stage Sequence & Gates
@@ -50,6 +50,7 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 2. `02-domain-enumerator` (`modules/02-domain-enumerator.md`)
    - Input: `ledger.roster` (including `tradition_boundary`) and domain framing.
    - Output: `ledger.concept_proposals[]` and `ledger.proposal_batches[]` (Pass A grouping proposals, consolidation/presentation only, Pass B leaf proposals tagged against the grouping inventory), plus `ledger.raw_inventory[]` / `rejection_summary` as needed. No tree synthesis, no `concepts`/edges/turns writes.
+   - Offer count: 3-5 grouping proposals (Pass A) and 3-5 leaf proposals (Pass B) per member per round; below 3 records a `proposal_shortfall` with `target: 3`. Top-level preference: highest distinct grouping not already admitted in this run; else a first-level-down sibling under an attested existing top grouping.
    - Gate: G-P1 - every presented proposal has required fields, resolvable `quote_record`, permitted `trace_attests` (`grouping`/`instance`), and source inside tradition boundary; invalid proposals rejected in place and counted. G-P2 - Pass A inventory presented before Pass B. No merge/dedupe/rename/reorder during presentation; no cross-examination and no tree synthesis in this stage.
    - Mechanical: `scripts/check-proposals.ps1 <run_id>.ledger.json` (G-P1/G-P2).
    - Advance: set `ledger.active_stage` to `"02b-deliberator"`.
@@ -59,7 +60,8 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Output: `ledger.turns[]` (append-only, batch-anchored utterances with `batch_id`/proposal ids), `ledger.admission_recommendations[]`, `ledger.trace_readings[]`, `ledger.dissents[]`, `ledger.saturation_notes`, `ledger.trajectory_hash`. No `concepts` writes.
    - Gate: G-D1 uptake (non-opening turns have `target_turn_id` + steelman), G-D2 no-repeat move, G-D3 peripheral latching (not thesis paraphrase), G-D4 anti-centroid entry (banned opening named + different entry used), G-D5 quorum (deep: >=2 consecutive valid rounds, >=3 valid turns each; single-round explicitly limited; 3-turn floor is invented/labelled), G-D6 recommendations recorded for adjudication (no `deferred`), G-D7 dissent (>=2 or explicit none-with-rationale; 2-dissent floor invented/labelled), G-D8 replay (`trajectory_hash` present; structural choices logged/derivable from seed). `deliberation_mode: none` records reason and skips deliberation.
    - Mechanical: `scripts/check-deliberation.ps1` (G-D9/10/11/12) and `scripts/check-deliberation-outputs.ps1` (v5 batch/proposal anchoring + recommendation/trace-reading shape).
-   - Advance: set `ledger.active_stage` to `"03-perspective-iterator"``.
+   - Advance: set `ledger.active_stage` to `"03-perspective-iterator"`.
+
 
 4. `03-perspective-iterator` (`modules/03-perspective-iterator.md`)
    - Note: stage 03 is the one creator of admitted concepts. It admits proposals (Phase 0) then realises critique consequences (Phase C). Placement/edge verification belongs to `03b-hierarchy`; metadata to `04`.
@@ -68,6 +70,7 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Gate: G-A1 every valid proposal in a presented batch has exactly one admission disposition (`admitted`/`merged`/`rejected`; no `deferred`). G-A2 non-editorial broader edge only when grouping trace attested and recorded by a member other than proposer (`trace_readings[] verdict: attested`, predating admission). G-A3 `axis_unstated` grouping may be admitted as label but may not admit children until axis recorded. D8 no silent dissent drop.
    - Mechanical: `scripts/check-admission.ps1 <run_id>.ledger.json` (G-A1/G-A2/G-A3) or `scripts/run-proposal-admission-gates.ps1`.
    - Phase C: realises critique consequences (`new_concept`, `split` as `two_concepts` or `restatement`, `absorb`) by recording realisation basis and writing `realised_by` / `last_changed_pass`; iterates with `03a-critic` to a fixed point. No concept without an admitted/realised basis.
+   - Discovery loop (Phase B, intentional): after batch N settles, return to 02 for round N+1 scoped to territory not yet covered; distinctness is checked against this run's admitted concepts only. Each round's yield is `new_distinct_concepts_admitted / total_concepts_before_round`. Stop when yield < 10% for the round, or when every member records `inter_council_saturation`; cap rounds at `ledger.discovery_max_rounds` (hitting the cap is `round_cap_reached`, not saturation).
    - Advance: set `ledger.active_stage` to `"03a-critic"` on exit from Phase C; `"03b-hierarchy"` only once no critique has an unrealised consequence.
 
 4a. `03a-critic` (`modules/03a-critic.md`)
