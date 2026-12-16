@@ -116,6 +116,20 @@ foreach($id in ($byProposal.Keys | Sort-Object)){
   }
 }
 
+# Selection/mining accounting (optional, non-breaking)
+$inventory = Get-Array $ledger 'raw_inventory'
+$invIds = @{}; foreach($inv in $inventory){ $iid=[string]$inv.inventory_id; if(NonEmpty $iid){ $invIds[$iid]=$true } }
+$selections = Get-Array $ledger 'proposal_selection'
+foreach($s in $selections){
+  $sm=[string]$s.member_id; $round=[string]$s.round; $pass=[string]$s.pass
+  if(-not (NonEmpty $sm)){ $failures.Add('G-P2: proposal_selection entry missing member_id') }
+  if((NonEmpty $sm) -and (-not $rosterIds.ContainsKey($sm))){ $failures.Add("G-P2: proposal_selection member_id '$sm' not in roster") }
+  if($pass -notin @('grouping','leaf','mining_grouping','mining_leaf')){ $failures.Add("G-P2: proposal_selection for '$sm' round $round has invalid pass '$pass'") }
+  foreach($iid in (Get-Array $s 'considered_inventory_ids')){ if((NonEmpty ([string]$iid)) -and $invIds.Count -gt 0 -and (-not $invIds.ContainsKey([string]$iid))){ $failures.Add("G-P2: proposal_selection references unknown inventory_id '$iid'") } }
+  foreach($iid in (Get-Array $s 'deferred_inventory_ids')){ if((NonEmpty ([string]$iid)) -and $invIds.Count -gt 0 -and (-not $invIds.ContainsKey([string]$iid))){ $failures.Add("G-P2: proposal_selection defers unknown inventory_id '$iid'") } }
+  foreach($pid in (Get-Array $s 'emitted_proposal_ids')){ if((NonEmpty ([string]$pid)) -and (-not $byProposal.ContainsKey([string]$pid))){ $failures.Add("G-P2: proposal_selection emits unknown proposal_id '$pid'") } }
+}
+
 $rejectedInPlace = @($proposals | Where-Object { [string]$_.status -eq 'rejected_in_place' }).Count
 if((Has $ledger 'rejection_summary') -and $null -ne $ledger.rejection_summary){
   $rs=$ledger.rejection_summary

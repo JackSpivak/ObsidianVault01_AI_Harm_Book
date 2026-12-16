@@ -121,6 +121,7 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **Top-level preference (02 Pass A):** propose the highest distinct grouping not already admitted in this run; else a first-level-down sibling under an existing attested top grouping. Never invent an unattested grouping.
 - **Distinctness set:** this run's admitted concepts only (prior runs/vocabularies not compared).
 - **Discovery loop (03 Phase B, revived):** after batch N settles, return to 02 for round N+1 scoped to uncovered territory; admit via 02b/Phase 0/Phase C; yield = new distinct admitted / total before round. End: yield < 10% for the round (v4 end condition) or all members `intra_council_saturation`; safety cap `ledger.discovery_max_rounds` recorded as `round_cap_reached`.
+- **2026-12-16 (post-run design fixes):** added leaf/branch organizing-capacity + promotion rule (SKILL 2b, 02/03/03b cross-references); added inventory mining pass (post-G-P0, no re-scan) with per-batch cap and deferred `proposal_selection[]` accounting; fixed `check-proposals.ps1` Get-Array flattening bug that broke multi-`proposed_broader_ids`; renamed `inter_council_saturation` -> `intra_council_saturation` across skill/schema/scripts/tests. Schema fields for `proposal_selection`/mining-round accounting still to be added.
 - **Phase E:** yield measured per discovery round; iteration_log entries are per round.
 - **Phase C termination:** critique loop only; discovery end is Phase B's own rule.
 - **SKILL.md:** 02 and 03 entries updated; fixed stray backtick in 02b advance line.

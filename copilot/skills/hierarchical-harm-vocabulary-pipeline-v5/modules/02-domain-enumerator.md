@@ -59,6 +59,8 @@ Write all candidate groupings/leaves/definitions into inventory before hierarchy
 
 Inventory completeness comes from coverage; hierarchy comes after inventory. Do not discard a candidate because its level is unclear; mark `unknown` and keep it.
 
+**Leaf/branch placement test (record in `proposed_level`/`axis`/`note`):** mark `candidate_leaf` when the hit is an attested mechanism/mode of suffering/instance. Mark `candidate_grouping` when the hit states or implies an organizing principle that can include narrower harm categories. If a hit first appears leaf-like but its wording covers narrower cases by a principle of division, mark it `candidate_grouping` (or `needs_bridge` with a note) rather than forcing it into a leaf slot. If level is unclear, set `proposed_level: unknown` and keep it.
+
 ## Synthesis (after G-P0 passes)
 
 ### Pass A - Grouping proposals (per member)
@@ -122,7 +124,19 @@ Inventory completeness comes from coverage; hierarchy comes after inventory. Do 
 ### Batch close (orchestrator)
 1. Write/refresh `proposal_batches[]` for the Pass B batch as needed.
 2. Write `rejection_summary` (total, by reason, by `trace_attests`).
-3. Ensure every `proposal_shortfall` is recorded. No turns, no `concepts`, no edges.
+3. Write `proposal_selection[]` for the round/pass: `member_id`, `round`, `pass`, `considered_inventory_ids`, `emitted_proposal_ids`, `deferred_inventory_ids`, `deferred_reason`, `overflow_justification` (when cap exceeded by justified signal).
+4. Ensure every `proposal_shortfall` is recorded. No turns, no `concepts`, no edges.
+
+## Mining Pass (post-G-P0, no re-scan)
+Use when G-P0 is complete and eligible inventory remains unemitted. Do not re-scan text.
+
+1. **Inputs:** `coverage_map[]`, `raw_inventory[]`, existing `concept_proposals[]`/`proposal_selection[]`, and admitted concepts (if any). Exclude inventory items already emitted, admitted/rejected-equivalent, or disposed as `duplicate`/`not_harm_related`.
+2. **Eligible pool:** `candidate_grouping`, `candidate_definition`, `candidate_leaf`, `needs_bridge` (only when articulable now). Keep `unknown` items only when they can be articulated with a recorded bridge.
+3. **Priority:** (1) top-organizing root siblings on different axes, (2) child branches completing an attested division, (3) leaves, (4) newly articulable `needs_bridge`.
+4. **A/B ordering preserved:** emit a mining grouping batch first, then a mining leaf batch tagged against the updated presented inventory.
+5. **Cap:** default 5 per batch; justified overflow up to 10 with recorded signal (`top_axis_overflow`, `attested_division_overflow`, `child_branch_overflow`, `distinct_mechanism_overflow`, `bridge_overflow`). Record deferred remainder in `proposal_selection[]`.
+6. **Promotion test:** before emitting a leaf, apply the leaf/branch test; if the candidate organizes narrower candidates, emit/revise as grouping. If an emitted leaf should now be a branch, record promotion for stage 03 realisation (do not silently create contradictory sibling placement).
+7. **Stop:** when eligible inventory exhausted, yield `<10%`, every member records `intra_council_saturation`, or `discovery_max_rounds` reached (`round_cap_reached`). Record round/yield/stop reason in `iteration_log`.
 
 ## Gate -> Next Action
 
@@ -143,6 +157,9 @@ Inventory completeness comes from coverage; hierarchy comes after inventory. Do 
 - Do not invent grouping hints from shared mechanisms. A grouping is a proposal with a grouping trace (`trace_attests: grouping`) or it is not recorded.
 - A proposal with a failed own-trace is rejected in place; a proposal with a valid own-trace but weak tag is not deleted at 02.
 - A category label is not a target label. The axis is the principle of division; the category is the articulated harm/setback kind.
+- A leaf is instance-like, not permanently a leaf: promote it to a branch when attested narrower harm categories fall under it by a stated or bridgeable organizing principle.
+- A branch must have organizing capacity (`axis` + `harm_reading`) that covers its narrower categories, including subordinate branches.
+- Cap is a batch limit, not a discovery ceiling. Eligible unemitted inventory candidates must be recorded as deferred with reason, not silently dropped.
 
 ## Ledger Output
 Write `ledger.coverage_map`, `ledger.scan_cursor`, `ledger.concept_proposals`, `ledger.proposal_batches`, `ledger.raw_inventory`, and `ledger.rejection_summary` (and `proposal_shortfall` records as applicable). Record `02-domain-enumerator` in `ledger.completed_stages`, and set `ledger.active_stage` to `"02b-deliberator"` only when G-P0/G-P1/G-P2 pass. Do not append to `ledger.concepts`.

@@ -78,8 +78,9 @@ Critiques are produced by `modules/03a-critic.md`; this stage owns realisation.
    - `split` — `split_form` recorded on critique:
      - `two_concepts`: narrow target to `split_into[0]`; create one concept per remaining entry with admitted trace/proposal basis; `realised_by` includes target and every new id.
      - `restatement`: rewrite target `harm_category_mechanism` / `neighbor_notes` to carry both parts explicitly; no new concept; `realised_by = [target_id]`.
-   - `absorb` — mark target `status: "absorbed"`, set `absorbed_into`, `realised_by = [absorbing id]`. Absorbed concept is neither placed nor exported.
-   - `no_change` / `dissent` — no concept created.
+   - `absorb` - mark target `status: "absorbed"`, set `absorbed_into`, `realised_by = [absorbing id]`. Absorbed concept is neither placed nor exported.
+   - `promotion (leaf -> branch)` - when a newly admitted/realised concept is a narrower kind under an existing leaf, promote the leaf to a branch: re-articulate it as a grouping with `axis` and `harm_reading` covering the narrower case, preserve its original `admitted_from_proposal_id`/attestation, and record the promotion in `iteration_log`. Do not leave the narrower concept as an orphan sibling when containment is attested.
+   - `no_change` / `dissent` - no concept created.
 3. Every concept this stage writes/creates/rewrites gets `last_changed_pass = current pass number`.
 4. **Termination.** Stop the critique loop when a critique pass produces no `new_concept`, `split`, or `absorb` (only `no_change`/`dissent`). Record each iteration in `iteration_log`. The discovery loop (Phase B) has its own end condition.
 5. No advance to 03b while any critique has an unrealised consequence (G-C9).

@@ -1381,6 +1381,25 @@
                                                                       }
                                                    }
                                      },
+                       "proposal_selection":  {
+                                                 "type":  "array",
+                                                 "description":  "Per member/round/pass selection accounting for inventory mining. Records which inventory candidates were considered, emitted, or deferred (cap is a batch limit, not a discovery ceiling).",
+                                                 "items":  {
+                                                             "type":  "object",
+                                                             "required":  ["member_id","round","pass","considered_inventory_ids","emitted_proposal_ids","deferred_inventory_ids"],
+                                                             "properties":  {
+                                                                              "member_id":  { "type": "string" },
+                                                                              "round":  { "type": "integer", "minimum": 1 },
+                                                                              "pass":  { "type": "string", "enum": ["grouping","leaf","mining_grouping","mining_leaf"] },
+                                                                              "considered_inventory_ids":  { "type": "array", "items": { "type": "string" } },
+                                                                              "emitted_proposal_ids":  { "type": "array", "items": { "type": "string" } },
+                                                                              "deferred_inventory_ids":  { "type": "array", "items": { "type": "string" } },
+                                                                              "deferred_reason":  { "type": "string", "enum": ["cap","needs_bridge","lower_priority","duplicate_candidate","not_articulable_yet","unknown_level","other"] },
+                                                                              "overflow_justification":  { "type": "string" },
+                                                                              "overflow_signal":  { "type": "string", "enum": ["top_axis_overflow","attested_division_overflow","child_branch_overflow","distinct_mechanism_overflow","bridge_overflow"] }
+                                                                          }
+                                                         }
+                                             },
                        "rejection_summary":  {
                                                  "type":  "object",
                                                  "description":  "Counts in-place proposal rejections by reason and by trace_attests (G-P1 reporting).",
