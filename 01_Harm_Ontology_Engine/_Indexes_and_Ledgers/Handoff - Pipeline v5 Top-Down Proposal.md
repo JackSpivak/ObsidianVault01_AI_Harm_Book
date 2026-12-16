@@ -17,10 +17,10 @@ parent_handoff: "[[Handoff - Harm Ontology]]"
 ## Status
 - v5 is a **revision of v4**, not a rebuild. The skill is copied to `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/` (28 files), v4 is unchanged, and the first edit (v4 references replaced with v5) is recorded in `CHANGELOG.md`.
 - The **top-down proposal** is recorded as a direction, not a decision: see [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]]. What has since been decided is in Settlement so far, below.
-- The **stage table** is drafted, not accepted: [[Design Note - Pipeline v5 - Top-Down Stage Table]]. It settles the untraced-proposal verdict, the proposal-grade-field verdict and the disposition locus, and proposes the stage and gate mapping. The author has not yet accepted or amended it.
-- The **module function brief** is drafted alongside it: [[Design Note - Pipeline v5 - Module Function Brief]]. Eight modules, purpose / rationale / mechanics each, 02's deliberative sequence, and the remaining proposed or residual gates. It adds no decision and restates the stage table in the order the modules run.
-- The **design note** for v5 is [[Design Note - Pipeline v5 - Design Process and Test Results]], draft-in-design. Its §3 gap list and §5 open decisions still apply, and this proposal changes how several of them are answered.
-- **2026-12-15 framing/capture discussion** (recorded, not a stage-table amendment): [[Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules]] and [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]. New top-down framing (user 0–6 sketch) was discussed against [[Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests]]; capture rules and a 4-bucket proposed-HarmCategory record were clarified; no new stage/gate decision was settled into the stage table.
+- The **stage table** is **accepted (2026-12-15)**: [[Design Note - Pipeline v5 - Top-Down Stage Table]] (§5/§6 + §9 implementation order). §1.2 was reconciled 2026-12-15 (target/dimension split + A/B/C/D carry-forward model); 1B was dropped.
+- The **module function brief** carries the same verdict (accepted with the stage table): [[Design Note - Pipeline v5 - Module Function Brief]].
+- The **design note** for v5 is [[Design Note - Pipeline v5 - Design Process and Test Results]], draft-in-design. Its §3 gap list and §5 open decisions still apply where not superseded by the accepted stage table/decisions.
+- **2026-12-15 framing/capture discussion** (recorded, not a stage-table amendment): [[Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules]] and [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]. New top-down framing (user 0–6 sketch) was discussed against [[Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests]]; capture rules and a 4-bucket proposed-HarmCategory record were clarified; §1.2 of the stage table was reconciled to this model.
 
 ## Where we are
 - v4's bottom-up order produced, on the last run, a tree with no roster-attested parent: two editorial groupings over eight placed concepts. See [[Decisions_Log]] (2026-12-12, failed comparison).
@@ -77,10 +77,10 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
 
 **Priority sequence (2026-12-15, recorded):** build several spoke (perspective/tradition) harm-category vocabularies first (spoke-building skill in progress). Hub design is the next priority after several spoke vocabularies exist, so there is sufficient infrastructure and real spoke outputs to test spoke→hub mapping. Use the common judgment-signature/facet properties (`ho:harmCategoryTargetOfImpact`, `ho:harmCategoryDimensionOfImpact`, `ho:harmCategoryMechanism`) as the comparison surface; see [[Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open)]] and [[Decisions_Log]] 2026-12-15.
 
-1. **The author accepts, amends or rejects the stage table** — [[Design Note - Pipeline v5 - Top-Down Stage Table]] §5 and §6. It covers every v4 stage and gate, states what friction becomes against a broader HarmCategory, resolves overlap, and names **G-A2, the Grouping Statement Gate**: a non-editorial `skos:broader` edge requires `trace_attests: grouping`, a grouping statement, and a recorded reading by a member other than the proposer.
-2. **The author accepts or amends the module function brief** — [[Design Note - Pipeline v5 - Module Function Brief]]. It is the same proposal in module order, and is what a module rewrite is written from. Both notes take the same verdict; a change to one is a change to the other.
-3. **On acceptance, implement in the order in §9 of the stage table note**: schema, module 02, 02b, 03, 03b, 04/05 and the spec, then scripts and fixtures. Each step is one `CHANGELOG.md` edit.
-4. **Do not implement before acceptance.** No skill file, schema or script was touched in the settling session.
+1. **[Done 2026-12-15] Stage table accepted** — [[Design Note - Pipeline v5 - Top-Down Stage Table]] §5–§6 accepted (with §1.2 reconciled; 1B dropped).
+2. **[Done 2026-12-15] Module function brief accepted** — [[Design Note - Pipeline v5 - Module Function Brief]] carries the same verdict.
+3. **Implement in §9 order when ready** (one v5 `CHANGELOG.md` edit per step): schema → 02 → 02b → 03 → 03b → 04/05+spec → scripts/fixtures. Resolve remaining open items as they are encountered (Rule 4 placement, P7 containment-axis vocabulary, judgment-signature mapping/timing, 0–6 conversation dynamics, remaining HISL/enum reconciliation, test corpus/matched rerun, source-grounded terms, naming).
+4. **No implementation done in this session.** Skill files/schemas/scripts remain unchanged except prior recorded v5 edits.
 
 ## Decisions the new conversation must respect
 - The proposal is **not decided**. The new conversation proposes; the author decides.

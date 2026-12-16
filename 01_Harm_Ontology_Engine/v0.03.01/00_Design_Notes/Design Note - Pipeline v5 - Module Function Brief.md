@@ -1,8 +1,9 @@
 ---
 type: design-note
-status: draft-in-design
+status: accepted-with-stage-table
 version: v0.03.01
 created: 2026-12-13
+updated: 2026-12-15
 tags: [harm-ontology, design-note, pipeline-v5, top-down, modules, functional-brief]
 related:
   - "[[Design Note - Pipeline v5 - Top-Down Stage Table]]"

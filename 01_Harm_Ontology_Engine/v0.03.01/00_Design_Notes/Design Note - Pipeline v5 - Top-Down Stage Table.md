@@ -312,7 +312,7 @@ The reading itself is recorded, not judged mechanically:
 
 ## 8. What this table does not settle
 
-- **Decision 1B.** Recommended dropped (§4); the author has not said so.
+- **Decision 1B.** Settled 2026-12-15 (dropped). See §4.
 - **P7's containment axis.** Now required per grouping and used to resolve overlap, but the axis vocabulary (`mechanism`, `locus`, `remedy`) is still the proposal it was in [[Design Note - Dialog and Enumeration Mechanics (decided)]], not a settled decision.
 - **Rule 4's placement.** Recommended: move it out of "Core V5 Rules (apply to all stages)" into its own section, and drop "apply to all stages" from its heading, because the heading asserts the universality the rule denies. One-line edit; it does not touch the table. Awaiting the author.
 - **The test corpus** (design note §5.2) and **the matched rerun** (§5.3). Unchanged.
