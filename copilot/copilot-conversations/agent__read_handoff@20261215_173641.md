@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down proposal"
-usage: '{"usedTokens":50301,"contextWindow":200000,"updatedAt":1797385881738}'
+usage: '{"usedTokens":56290,"contextWindow":200000,"updatedAt":1797386633105}'
 ---
 
 **user**: read handoff
@@ -315,3 +315,45 @@ would that same pattern make sense and value for the other 3 groups of HarmCateg
 So the common pattern worth keeping across all four is: *explicit structure + source/status + no premature finalization*. The JSON-block form is specifically valuable for B (and lightly for A), not for C/D.
 <!-- copilot-message {"tools":["Get-Content -LiteralPath \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v5\\schemas\\concept-property-spec.json\" | Select-Object -First 120 (execute)"]} -->
 [Timestamp: 2026/12/15 18:50:19]
+
+**user**: good. next design consideration.  if we hope to map spoke PerspectivelHarmCategories to generic Hub HarmCategories will we need similar judgement properties available? please consider the categories discussed on the note im uploading for reference. should the same judgement properties be sufficient? do we need to add any others now to enable spoke to hub mapping? for example , Locus of impairment is mentioned which is most similar to ho:harmCategoryDimensionOfImpact
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open).md"]} -->
+[Timestamp: 2026/12/15 18:58:08]
+
+**ai**: Short answer: yes, the same *judgment properties* should be the common comparison surface for spoke→hub mapping — but the two you just decided are sufficient only for a **locus/target slice**, not for every hub facet in [[Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open)]].
+
+## 1. Do we need similar judgment properties available?
+Yes. A principled spoke→hub crosswalk needs explicit, comparable facet values on both sides; otherwise mapping collapses to label similarity (the risk the hub/spoke notes are trying to avoid). For hub mapping, the spoke `PerspectivalHarmCategory` should expose the same judgment/facet dimensions that the hub scheme organizes by.
+
+## 2. How the two decided properties map
+
+| Decided property | Hub/facet fit | Note |
+|---|---|---|
+| `ho:harmCategoryDimensionOfImpact` (how/in what dimension/capacity manifested) | **Closest match to the note’s “locus of impairment” hub** (Somatic/Cognitive/Affective/Agential/Material/Relational/Systemic). | This is the right mapping axis for an impaired-locus hub. Keep its definition/enum compatible with “locus/dimension of impairment” (and do not smuggle target entity type into it). |
+| `ho:harmCategoryTargetOfImpact` (who/what is harmed; specific `dul:Entity` subclass) | **Matches an “object/target of harm” facet**, not the same as impairment locus. | The note’s prompt mixes “object or target of harm” with “locus of impairment”, but the 7 proposed roots are actually locus/dimension categories. Target is still useful (and aligns with 9-dim #1 Object Class), but it is a different axis. Keeping them separate is good. |
+
+## 3. Are the same judgment properties sufficient?
+**Sufficient for now, for the locus/target mapping slice.** Not sufficient as the complete hub-mapping surface.
+
+What we already have/decided covers:
+- **Impaired locus / dimension hub** → `ho:harmCategoryDimensionOfImpact` (decided).
+- **Target/object facet** → `ho:harmCategoryTargetOfImpact` (decided).
+- **Mechanism facet** → `ho:harmCategoryMechanism` (already in schema/v5).
+
+What the note’s faceted-hub proposal also needs (but we don’t need to add as schema properties now):
+- **Cause facet** (`HarmCauseHubScheme`) → needs a *cause-type* judgment dimension (9-dim #3). Category-level cause typing is not the same as a causal-chain instance.
+- **Agential/consent posture** → 9-dim #7.
+- **Violated good / evaluative lens / baseline / modal-temporal / emergent scope** → 9-dims #4–#6, #8–#9 (only some become hub facets; others may stay assessment/claim properties).
+
+## 4. Do we need to add others now?
+**No new schema properties now**, beyond the two just decided, to unblock spoke→hub mapping design.
+
+But do add/keep these constraints now (design-level):
+1. **Use the 9-dimension judgment signature (bucket B) as the common comparison surface** for both spoke categories and candidate hub mappings. A dimension can exist in the signature before it becomes a first-class `ho:` property.
+2. **Add a schema property only when a hub facet is actually adopted** (or when a v5 gate needs it). This avoids premature schema growth.
+3. **For the locus hub specifically**, treat `ho:harmCategoryDimensionOfImpact` as the mapping key; make its canonical enum reconciliation explicitly compatible with the locus-hub top concepts (or provide a mapping table). That’s the one follow-up that matters early.
+4. **Do not overload Target or Dimension** to carry cause/mechanism/scope/lens. Cause, mechanism, and evaluative lens are separate facets per the note’s faceted pattern.
+
+**Practical next step (smallest useful):** when drafting the locus hub prototype, define a mapping table `ho:harmCategoryDimensionOfImpact` value ↔ locus-hub concept, and test it on the Stoic stress case from the note. That will confirm sufficiency without adding new properties.
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open).md"]} -->
+[Timestamp: 2026/12/15 18:58:08]
