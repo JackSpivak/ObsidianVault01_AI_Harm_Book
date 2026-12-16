@@ -4,7 +4,7 @@ type: note
 status: developing
 bookmark: draft
 canonical_id: hcp-v5-design-notes-harm-identity-subsumption
-tags: [ontology/harm, design-notes, harm-identity, harm-classification, taxonomy, harm-category-pipeline]
+tags: [ontology/harm, design-notes, harm-identity, harm-classification, taxonomy, harm-category-pipeline, HISL]
 aliases: [Harm Identity and Category Subsumption Tests, HCP v5 Design Notes Part 1]
 created: 2026-12-15
 updated: 2026-12-15

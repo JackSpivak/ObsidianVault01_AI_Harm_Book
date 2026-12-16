@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":106594,"contextWindow":200000,"updatedAt":1797378289023}'
+usage: '{"usedTokens":122528,"contextWindow":200000,"updatedAt":1797379562030}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -809,6 +809,34 @@ Which of those two do you want to tackle first: reconciling `domainOfImpact`’s
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
 [Timestamp: 2026/12/15 16:59:02]
 
-**ai**: 
+**ai**: Logged and tagged.
+
+**Collective name:** **Harm Impact-Scope-Locus Cluster (HISL)** (tag: `HISL`)
+
+**Top-priority logged issue:** `S47` in [[v0.03.01 — Feature Roadmap and Change Ledger]] (Open Issue, Open, 2026-12-15, H/top priority).
+
+**Cluster members (as recorded):**
+- `ho:domainOfImpact` — HarmCategory property (sphere of life harmed); core enum `bodily/psychic/relational/political/material/spiritual`; v5 draft drift `physical/relational/political/epistemic/institutional/ontological`; historical ad hoc values.
+- `ho:socialScope` — perspective/lens axis (social group size/level).
+- `ho:developmentalAltitude` / Integral altitude (`int:altitude`, Wilber) — perspective/lens axis (developmental/value inclusiveness).
+- `moralCircle` — perspective/lens axis (which beings count).
+- `spatialScope` / `temporalScope` / `scaleValidity` — perspective/lens scope-validity axes.
+- `harmful effect locus` — ambiguous sketch term (unmapped).
+- Note dim #1 **Object Class** (kind of entity affected).
+- Note dim #9 **Emergent Scope** (individual vs systemic/group-level).
+
+**Resolution required (per S47):** subject level (HarmCategory type vs lens/perspective vs assessed-harm instance), canonical definition per term, enum/vocabulary reconciliation, mapping/reuse/new-field decisions, and migration path for conflicting draft/schema values. Blocks v5 proposal-signature/domain field definition; relates to S42, V5, HD26.
+
+**Files changed:**
+- `01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md` (added S47, updated date)
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md` (added `HISL` tag)
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
 [Timestamp: 2026/12/15 16:59:02]
+
+**user**: design distillation of this conversation
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 17:13:42]
+
+**ai**: 
+<!-- copilot-message {"tools":["write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md"]} -->
+[Timestamp: 2026/12/15 17:13:42]
