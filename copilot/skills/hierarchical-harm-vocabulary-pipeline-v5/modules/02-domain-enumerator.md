@@ -59,7 +59,7 @@ Write all candidate groupings/leaves/definitions into inventory before hierarchy
 
 Inventory completeness comes from coverage; hierarchy comes after inventory. Do not discard a candidate because its level is unclear; mark `unknown` and keep it.
 
-**Leaf/branch placement test (record in `proposed_level`/`axis`/`note`):** mark `candidate_leaf` when the hit is an attested mechanism/mode of suffering/instance. Mark `candidate_grouping` when the hit states or implies an organizing principle that can include narrower harm categories. If a hit first appears leaf-like but its wording covers narrower cases by a principle of division, mark it `candidate_grouping` (or `needs_bridge` with a note) rather than forcing it into a leaf slot. If level is unclear, set `proposed_level: unknown` and keep it.
+**Organizing-capacity classification (required at scan time; see SKILL 2b for the defined term `organizing_capacity` and `axis`).** For every hit, record `organizing_capacity` (`yes` | `no` | `unclear`) and the `axis` it would be sorted by, with the reason in `note`. Disposition follows directly: `yes` -> `candidate_grouping`; `no` -> `candidate_leaf`; `unclear` -> `needs_bridge` (preferred) or `unclear`. A hit that states a valued target or setback class whose scope can include narrower categories is `yes` even if its wording looks like a single setback; do not default to `candidate_leaf` on grammar or surface signal alone. Do not discard `unclear`.
 
 ## Synthesis (after G-P0 passes)
 
@@ -157,8 +157,8 @@ Use when G-P0 is complete and eligible inventory remains unemitted. Do not re-sc
 - Do not invent grouping hints from shared mechanisms. A grouping is a proposal with a grouping trace (`trace_attests: grouping`) or it is not recorded.
 - A proposal with a failed own-trace is rejected in place; a proposal with a valid own-trace but weak tag is not deleted at 02.
 - A category label is not a target label. The axis is the principle of division; the category is the articulated harm/setback kind.
-- A leaf is instance-like, not permanently a leaf: promote it to a branch when attested narrower harm categories fall under it by a stated or bridgeable organizing principle.
-- A branch must have organizing capacity (`axis` + `harm_reading`) that covers its narrower categories, including subordinate branches.
+- A leaf is instance-like, not permanently a leaf: promote it to a branch (`organizing_capacity: yes`) when attested narrower harm categories fall under it by a stated or bridgeable `axis`.
+- A branch must have `organizing_capacity: yes` with a recorded `axis` and `harm_reading` that covers its narrower categories, including subordinate branches.
 - Cap is a batch limit, not a discovery ceiling. Eligible unemitted inventory candidates must be recorded as deferred with reason, not silently dropped.
 
 ## Ledger Output

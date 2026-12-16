@@ -1206,7 +1206,7 @@
                                                                                                          },
                                                                                   "axis":  {
                                                                                                "type":  "string",
-                                                                                               "description":  "Organizing principle of division (target|mechanism|bearer_scope|culpability|norm_source|process|other)."
+                                                                                               "description":  "axis: principle of division by which narrower categories are sorted (target|mechanism|bearer_scope|culpability|norm_source|process|other). Defined in SKILL 2b; not the category label."
                                                                                            },
                                                                                   "category_form":  {
                                                                                                         "type":  "string",

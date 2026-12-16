@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":124460,"contextWindow":1000000,"updatedAt":1797456391155}'
+usage: '{"usedTokens":154358,"contextWindow":1000000,"updatedAt":1797457119770}'
 ---
 
 **user**: read handoff
@@ -974,3 +974,161 @@ Do you want me to (a) run the same mining loop on ros-01 and ros-02 with a parti
 Do you want me to re-examine those specific rows against the placement test and, if they hold up, emit them as a mining grouping batch?
 <!-- copilot-message {"tools":["$lp='copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.ledger.json'; $j=Get-Content $lp -Raw | ConvertFrom-Json; $ids='INV-ROS03-016','INV-ROS03-006','INV-ROS03-059','INV-ROS03-060','INV-ROS03-061','INV-ROS03-038','INV-ROS03-042','INV-ROS03-046','INV-ROS03-050','INV-ROS03-041','INV-ROS03-067','INV-ROS03-073','INV-ROS03-008','INV-ROS03-019','INV-ROS03-032','INV-ROS03-063','INV-ROS03-093','INV-ROS03-110','INV-ROS03-125'; $rows=$j.raw_inventory | Where-Object { $ids -contains $_.inventory_id }; foreach($r in $rows){ Write-Output (\"{0} [{1}] lvl={2} axis={3} rel={4}\" -f $r.inventory_id,$r.disposition,$r.proposed_level,$r.axis,$r.relation_to_existing); Write-Output (\" note: {0}\" -f $r.note); Write-Output (\" ex: {0}\" -f $r.excerpt_or_passage_pointer) } (execute)"]} -->
 [Timestamp: 2026/12/16 14:26:19]
+
+**user**: not yet.  these seem to be the highest level we have found so far!!! lets be even more explicit in our skill language.
+we need some language around
+1. what makes these "count" and be included
+2. what makes them required and cannot be deferred or "disincluded"
+
+what constraint or lack of alignment with the skill made these fail mining?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 14:29:45]
+
+**ai**: I'll answer the diagnostic question first, then draft the skill language. I haven't edited any files yet.
+
+**What made the top-level candidates fail mining**
+
+I traced the deferral reasons in the ledger. The failures came from three places in the skill, and none of them was a deliberate rule that said "top-level framings don't count":
+
+1. **The mining priority order was applied before the top-level check.** The skill ranks mining candidates as (1) top-organizing root siblings, (2) child branches, (3) leaves, (4) bridgeable `needs_bridge`. In round 2 I filtered on `disposition` (`candidate_grouping/definition/needs_bridge`) and took `proposed_level` at face value. INV-ROS03-059/060/061 were tagged `candidate_leaf` at inventory time, so they never entered the grouping pool at all. The priority rule could not rescue an item the inventory had already mis-dispositioned.
+
+2. **The inventory placement test was applied once, at scan time, and not revisited.** SKILL 2b's placement test is correct in principle (organizing capacity → branch), but it is an instruction to the scanner, not a check on the candidates. Nothing in the skill says "a leaf-tagged item whose wording covers multiple narrower setbacks must be re-tested for organizing capacity during mining." So `candidate_leaf` was treated as final.
+
+3. **Deferral reasons were recorded vaguely.** I used `cap`, `lower_priority`, and `not_articulable_yet` as catch-alls. The skill has no rule that forbids deferring a root-level candidate for `lower_priority`, so the defer looked valid to the gate. G-P2 checks that deferred IDs exist, not that a deferral reason is justified.
+
+So the failure is a gap plus a loophole: the skill had no requirement that top-level candidates be re-evaluated, and it allowed deferral without a level-aware reason.
+
+**Draft skill language (for your approval before I write it)**
+
+*Under 02 Mining Pass, add:*
+
+> **Top-level inclusion rule.** An inventory candidate counts as a top-level (root-sibling) candidate when its harm_reading names a valued target and a setback whose scope is not contained in another candidate already proposed or deferred, *regardless of its current disposition*. Dispositions are provisional. Before any mining round, re-test every `candidate_leaf` and `unknown` item against the placement test in 2b; any item that passes the organizing-capacity test (states a principle that can include narrower setbacks) is re-dispositioned to `candidate_grouping` and recorded in `proposal_selection[]` with `redisposition_reason`.
+>
+> **Non-deferrable top-level candidates.** A top-level candidate may not be deferred with `cap`, `lower_priority`, or `unknown_level`. It may be deferred only with `duplicate_of: <existing proposal id>` (attested overlap with an emitted root) or `not_harm_related` (with reason). If neither applies, it must be emitted in the next mining grouping batch, and the cap may be exceeded under `top_axis_overflow` with recorded justification.
+>
+> **What counts (inclusion criteria).** A candidate counts as a root-level harm category if all three hold: (a) it names a valued target or setback class, not a single mechanism; (b) its scope plausibly includes at least two narrower categories already present in the inventory; (c) its text supports the statement as a harm (not a risk factor, remedy, or metric alone).
+
+*Under G-P2 (check-proposals.ps1), add a rule:* any `proposal_selection` record deferring an inventory ID whose `proposed_level` is `top_organizing` or whose disposition has been re-tested as grouping must carry `duplicate_of` or `not_harm_related`; otherwise G-P2 fails.
+
+**Two things I want you to decide**
+
+- The inclusion test (b) "at least two narrower categories" is a concrete threshold I'm proposing. It could be too strict for root siblings that stand alone on a new axis. Should the threshold be "two narrower categories *or* a distinct axis not yet represented"?
+- Should the non-deferral rule apply to all members, or only to grouping-level candidates? Right now I've written it for grouping-level only.
+
+Once you answer those two, I'll write the language into SKILL.md (2b and 02 Mining Pass) and the G-P2 check, then re-run the gate.
+[Timestamp: 2026/12/16 14:29:45]
+
+**user**: so it missed the cap at top level and so never received a grouping recommendation in raw inventory?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 14:31:56]
+
+**ai**: Not quite. The cap wasn't the cause, and the top-level candidates did receive a grouping-type disposition, just not the right one.
+
+What happened, from the ledger:
+
+- **INV-ROS03-059/060/061 were never marked as grouping recommendations.** Each has `disposition: candidate_leaf`, `proposed_level: child`, and `relation_to_existing: child`. So at inventory time I recorded them as children of something, not as root-level groupings. That is the mis-disposition I described earlier, and it happened in the scan, before any cap was applied.
+- **The cap was applied later and only to items already in the grouping pool.** In round 2 the grouping pool was built from `candidate_grouping/definition/needs_bridge`. Since 059/060/061 were not in that pool, the cap never saw them. So the cap did not cause the miss; the disposition did.
+- **Only INV-ROS03-001 carried `top_organizing`** among the grouping-level rows, and that one was already covered by G01 (via the Sendai footnote). The raw inventory therefore has almost no root-level grouping recommendation other than what the emitted G01–G05 already reflect.
+
+So the accurate statement is: the top-level candidates were under-recorded at scan time (wrong disposition/level), which kept them out of the grouping pool, and no later step re-tested them. The cap is a secondary issue that only matters once they are in the pool.
+
+If you want, I can pull the full list of `proposed_level: top_organizing` and `relation_to_existing: root_sibling` rows across all three members to check whether the same under-recording happened elsewhere, before drafting the skill language.
+[Timestamp: 2026/12/16 14:31:56]
+
+**user**: so is the scanner written to be less "principle or organizing capacity" aware than the subsequent processes?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 14:33:42]
+
+**ai**: Yes, and I can point to where. I should check the skill text rather than answer from memory, so let me look at the scan-stage instructions.Yes. Reading the skill text, the scanner is written to be *less* organizing-capacity aware than the later processes, and the gap is visible in the wording.
+
+**Where the scanner is weaker**
+
+- **The scan passes are signal-based, not capacity-based.** Lines 30–35 define four passes keyed on surface words ("kinds", "divided into", "harm", "injury", "loss"…). A hit is recorded when a signal word appears, not when the passage states a principle that could contain narrower categories. So a sentence like "Disaster impacts also set back … affect all socioeconomic strata" gets recorded as a harm signal and then classed by its grammar (a single setback = leaf).
+- **The placement test is stated as an instruction, not a check (line 62).** It says to mark `candidate_grouping` "when the hit states or implies an organizing principle", but it gives no test for *what counts as organizing*. The scanner, which runs over the text once, has nothing to apply it against. Compare SKILL 2b, which states the organizing-capacity test much more explicitly (axis + harm_reading covering narrower categories).
+- **Pass A's top-level instruction is about proposing, not dispositioning.** Lines 67–68 tell Pass A to review grouping hits and "keep all qualifying top root siblings", but Pass A only reads hits the scanner already dispositioned. If the scanner called a top-level framing a leaf, Pass A never sees it. That is the mechanism behind 059/060/061.
+- **No re-test exists between scan and mining.** The mining pass (lines 130–138) takes `disposition` as given and only re-tests "promotion" for emitted leaves. It never re-tests un-emitted `candidate_leaf` rows for organizing capacity. So the later steps are more capacity-aware in principle, but they inherit the scanner's dispositions and never revisit them.
+
+**So the asymmetry is:** the scanner classifies by surface signal and grammar; the proposal and mining steps classify by organizing capacity, but only on whatever the scanner handed them. The fix belongs at the scanner's disposition step, plus a re-test at mining, which is exactly what the draft language we discussed was meant to add.
+
+I can now write that language into 02 (scan disposition rule and mining re-test) and into G-P2, if you confirm the two open questions from before (the "two narrower categories or new axis" threshold, and whether the non-deferral rule applies to all members or only grouping-level).
+<!-- copilot-message {"tools":["$f='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md'; $lines=Get-Content $f; for($i=0;$i -lt $lines.Count;$i++){ if($lines[$i] -match 'Scan|scan|four passes|division|Pass A|Pass B|placement|candidate_leaf|candidate_grouping|organizing|axis'){ Write-Output (\"{0}: {1}\" -f ($i+1),$lines[$i]) } } (execute)"]} -->
+[Timestamp: 2026/12/16 14:33:42]
+
+**user**: right.  so the scanner doesnt just scan and build raw inventory.  it also classifies and does so inadequately
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 14:34:45]
+
+**ai**: Yes. The scanner does more than collect raw inventory: at scan time it assigns each hit a disposition (`candidate_grouping` | `candidate_leaf` | …) and a provisional `proposed_level`/`axis`/`relation_to_existing`. That is classification, and it is where the organizing-capacity judgment should happen. The skill currently asks for it in a single sentence (line 62) with no operational test, so the scanner classifies by surface signal and grammar, and that error then propagates into Pass A, Pass B, and mining, none of which re-test it.
+
+So the design needs two things:
+
+1. **At scan time, a real classification test.** Each hit should be classified by the organizing-capacity test from SKILL 2b, applied to the hit's own wording: does it state a valued target/setback class whose scope could include narrower categories (→ grouping candidate), or a single mechanism/instance (→ leaf)? Hits that name a setback to a broad valued end (e.g. "set back hard-won economic development gains and affect all socioeconomic strata") should default to grouping/`needs_bridge` rather than leaf, because a leaf is the less-inclusive default and under-classifying loses the inclusive node.
+
+2. **A re-test that does not depend on the scanner's disposition.** Before any mining or Pass B, every `candidate_leaf` and `unknown` row should be re-run through the organizing-capacity test, and any that pass are re-dispositioned with a recorded reason. This is what would have caught 059/060/061 without relying on the scan.
+
+Before I write this into the skill, two decisions:
+
+- **Default for ambiguous hits at scan time:** should an ambiguous hit default to `needs_bridge` (keep it open for mining), or to `candidate_leaf` (current behaviour)? I'd recommend `needs_bridge` so nothing is closed at scan time.
+- **Scope of the re-test:** should the re-test run for all members, or only for the ros-03 pilot first?
+
+Once you confirm those, I'll draft the classification test into 02 (scan dispositions), add the mining re-test, and extend the G-P2 check to reject leaf dispositions on hits that fail to record a capacity decision.
+[Timestamp: 2026/12/16 14:34:45]
+
+**user**: will you verify also the we use the same "principle, organizing capacity" wording everywhere in the skill where we need to tag/classify that property of a candidate or proposal so that the language doesnt drift apart?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 14:37:09]
+
+**ai**: I'll verify this by searching the skill for every place organizing-capacity or principle-of-division language appears, then compare the wording.Verified: the wording does drift. The skill uses at least five different phrasings for the same property, and two of them are not the same concept.
+
+**Variants found for the one property (ability of a candidate to organize narrower harm categories)**
+
+| Location | Wording used |
+|---|---|
+| SKILL 2b (line 54) | "organizing capacity", "organizing principle" |
+| SKILL 2b placement test (line 56) | "Does it organize other categories by a stated principle of division?" |
+| SKILL 2b branch (line 57) | "A category without organizing capacity is not a branch" |
+| 02 scan placement test (line 62) | "states or implies an organizing principle that can include narrower harm categories" |
+| 02 mining/guardrails (line 161) | "organizing capacity (`axis` + `harm_reading`)" |
+| 02 Pass A (line 68) | "principle of division" / "top root siblings" |
+| 03b (line 29) | "organizing capacity (`axis` + `harm_reading` + boundary/containment statement)" |
+| 03 promotion (line 82) | "narrower kind under an existing leaf", "containment" |
+| Schema (line 1209) | "Organizing principle of division" (for `axis`) |
+
+**Specific problems**
+
+- "Organizing capacity" and "principle of division" are used interchangeably, but they are different properties. Principle of division is the `axis` (what you sort by). Organizing capacity is whether the candidate can contain narrower categories. The skill blurs them, which is how the scanner could pass a top-level framing as a leaf.
+- The 03b check adds a third element (`boundary/containment statement`) that no other module requires, so it defines a stricter test than the scanner's.
+- "Containment" in 03 is undefined and is not one of the schema fields.
+- The `containment_axis` field (`mechanism | locus | remedy | axis_unstated`) in the proposal schema uses yet another vocabulary that is not the `axis` enum, and the 02 module says it should be "kept aligned with axis" without saying how.
+
+**Proposed fix (for your approval, not yet applied):** define the property once in SKILL 2b as a single named term, for example **`organizing_capacity`** with values `yes | no | unclear`, and state its operational test in one place: *the candidate states a valued target or setback class whose scope can include at least N narrower harm categories under a stated `axis`.* Every other module then refers to `organizing_capacity` by name and does not restate it. The scanner's `candidate_grouping`/`candidate_leaf` disposition and the proposal's branch/leaf status both derive from it. Likewise, separate `axis` (principle of division) as its own term so the two never get conflated.
+
+Should I make that change? It means one definition in SKILL 2b plus replacing the variant phrasings in 02, 03, 03b, the schema description, and the G-P2 check, and listing every changed file.
+<!-- copilot-message {"tools":["$root='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5'; Get-ChildItem -Path $root -Recurse -File | Where-Object { $_.Extension -in '.md','.json','.ps1' } | ForEach-Object { $rel=$_.FullName.Substring((Resolve-Path $root).Path.Length+1); $n=0; foreach($line in Get-Content $_.FullName){ $n++; if($line -match '(?i)organi[sz]ing capacity|organi[sz]ing principle|principle of division|principle-of-division|organi[sz]ing axis|capacity|grouping candidate|candidate_grouping|top_organizing|placement test|leaf/branch|branch') { Write-Output (\"{0}:{1}: {2}\" -f $rel,$n,$line.Trim()) } } } | Select-Object -First 120 (execute)"]} -->
+[Timestamp: 2026/12/16 14:37:09]
+
+**user**: yes! excellent.  i like that much better.  one definition
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 14:38:09]
+
+**ai**: I'll define `organizing_capacity` once in SKILL 2b and point the other modules at it. First I need the exact current text in each place so the edits match.Before editing, one thing matters: `containment_axis` (used by the G-A3 gate and G-P1) is a separate field from `axis`, and it is referenced by a live gate. Folding it into `axis` would change gate behaviour, so I'll keep it as a field but define it as the same principle, not a second vocabulary. I'll proceed with the core edits now.
+
+**Step 1: define the term once in SKILL 2b.** Replacing the two 2b bullets that carry the wording:**Step 2: point 02 at the defined terms.****Step 3: add the field to the ledger schema and the changelog so the term is recorded in the data model.** I'll also record the open `containment_axis` mismatch rather than silently merging it.**Step 4: verify nothing drifted and the gate still runs.**The remaining hits are consistent with the definition. `axis` as "principle of division" is the same defined term, so those are fine. The "organizing principle" phrase at 02:160 is descriptive prose, not a second definition, but I'll tighten it so it doesn't drift.Done. The property is now defined once and the other modules point to it.
+
+**The single definition (SKILL 2b):**
+- `axis`: the principle of division used to sort a category's narrower categories. Values: `target | mechanism | bearer_scope | culpability | norm_source | process | other`.
+- `organizing_capacity`: `yes | no | unclear`. Operational test: the candidate states a valued target or setback class and an `axis` under which its scope can include at least two narrower harm categories, or a distinct `axis` not yet represented at top level. `yes` → branch/grouping; `no` → leaf; `unclear` → `proposed_level: unknown` with a bridge.
+
+**Where it's now referenced by name:**
+- SKILL 2b (placement test, axis discipline)
+- 02 scan classification: each hit records `organizing_capacity` and `axis`; disposition follows from it (`yes` → `candidate_grouping`, `no` → `candidate_leaf`, `unclear` → `needs_bridge`). This is the change that targets the scanner's under-classification.
+- 02 guardrails and 03b branch check
+- `ledger-schema.json` `axis` description
+
+**Gate:** `check-proposals.ps1` still passes (`G-P1=pass G-P2=pass`, 39 proposals, 10 batches).
+
+**Still open (recorded in CHANGELOG):** `containment_axis` (used by G-A3 and G-P1, values `mechanism | locus | remedy | axis_unstated`) is a separate legacy field. I did not merge it into `axis`, because G-A3 gates admission on it and merging would change gate behaviour. It should be reconciled in a separate, deliberate step.
+
+**Not yet done:** `organizing_capacity` is not yet a required field in the ledger schema or enforced by `check-proposals.ps1`, so a hit can still be recorded without it. Do you want me to add it as a required field on scan hits and enforce it in G-P2 next?
+<!-- copilot-message {"tools":["$root='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5'; Select-String -Path \"$root/SKILL.md\",\"$root/modules/02-domain-enumerator.md\",\"$root/modules/03-perspective-iterator.md\",\"$root/modules/03b-hierarchy.md\",\"$root/schemas/ledger-schema.json\",\"$root/scripts/check-proposals.ps1\" -Pattern 'organizing|principle of division|containment' | ForEach-Object { \"{0}:{1}: {2}\" -f ($_.Path.Substring($root.Length+1)),$_.LineNumber,$_.Line.Trim() } | Out-String -Width 400 (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03b-hierarchy.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md","$root='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5'; Select-String -Path \"$root/SKILL.md\",\"$root/modules/02-domain-enumerator.md\",\"$root/modules/03b-hierarchy.md\" -Pattern 'organizing capacity|organizing principle|principle of division|boundary/containment' | ForEach-Object { \"{0}:{1}: {2}\" -f ($_.Path.Substring($root.Length+1)),$_.LineNumber,$_.Line.Trim() } | Out-String -Width 300; powershell -NoProfile -ExecutionPolicy Bypass -File \"$root/scripts/check-proposals.ps1\" 'copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.ledger.json' (execute)"]} -->
+[Timestamp: 2026/12/16 14:38:09]

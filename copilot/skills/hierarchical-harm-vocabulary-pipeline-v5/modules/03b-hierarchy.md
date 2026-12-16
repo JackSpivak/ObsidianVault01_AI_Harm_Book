@@ -26,7 +26,7 @@ For every concept:
 - **Top-level with recorded reason:** `broader_ids` is empty and `top_concept_justification` is non-empty (states why no parent was adopted / why top).
 - Fail G-H3 on any concept with neither.
 
-Also apply the leaf/branch test: if a concept's `harm_reading`/axis covers another concept as a narrower kind of setback, containment should be an attested grouping edge (or flagged for stage 03 realisation), not an unrelated sibling/top-level peer. A broader/grouping node must have organizing capacity (`axis` + `harm_reading` + boundary/containment statement). When a former leaf is promoted to branch, preserve its original attestation/proposal link and record promotion in `iteration_log`.
+Also apply the leaf/branch test: if a concept's `harm_reading`/axis covers another concept as a narrower kind of setback, containment should be an attested grouping edge (or flagged for stage 03 realisation), not an unrelated sibling/top-level peer. A broader/grouping node must have `organizing_capacity: yes` (SKILL 2b) with a recorded `axis` and `harm_reading`. When a former leaf is promoted to branch, preserve its original attestation/proposal link and record promotion in `iteration_log`.
 
 ### Step 2 — Citation / attestation check
 For every concept that is used as a parent (named in any other concept's `broader_ids`):
