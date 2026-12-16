@@ -6,13 +6,9 @@
                    "scheme_label":  "Classical Council Harm Vocabulary (v5 run)",
                    "note":  "scheme_iri left empty until a scheme IRI is decided; 05-exporter will refuse to export without one."
                },
-    "active_stage":  "02-domain-enumerator",
-    "completed_stages":  [
-                             "01-council-instantiator"
-                         ],
+    "active_stage":  "03-perspective-iterator",
     "deliberation_mode":  "deep",
     "run_seed":  "7c4e",
-    "trajectory_hash":  "",
     "persona_budget":  {
                            "core_perspective":  "75-140 words",
                            "mental_models":  "3-4 bullets, each \u003e=15 words, total \u003e=60 words",
@@ -148,8 +144,7 @@
                        "tradition":  "Hippocratic Medicine",
                        "archetype":  "Somatic Pathologist",
                        "rival_ids":  [
-                                         "ros-01",
-                                         "ros-10"
+                                         "ros-01"
                                      ],
                        "dimensions":  {
                                           "core_perspective":  "Hippocratic medicine descends from the Coan school of the Corpus Hippocraticum, a collection of treatises written by several hands. Its baseline claim is that health is a balance of bodily humours and that disease follows from disturbed balance, environment, diet and regimen rather than from divine anger. Harm is measured in observable signs, course and outcome, and prognosis is valued above theory. Knowledge is gained through careful observation of patients and cases, recorded and compared over time. Causality runs through the body and its surroundings, and injuries are physical events with physical courses.",
@@ -532,114 +527,6 @@
                                                   }
                                               ],
                        "trim_note":  ""
-                   },
-                   {
-                       "id":  "ros-10",
-                       "historical_figure":  "Padmasambhava",
-                       "tradition":  "Nyingma Dzogchen",
-                       "archetype":  "Tantric Transformer",
-                       "rival_ids":  [
-                                         "ros-06",
-                                         "ros-11"
-                                     ],
-                       "dimensions":  {
-                                          "core_perspective":  "Nyingma Dzogchen is the old-translation lineage of Tibetan Buddhism that traces its teachings to Padmasambhava, who is credited with establishing the Buddhist tradition in Tibet in the eighth century, and to the Great Perfection (dzogchen) taught as the highest view. Its baseline claim is that all beings have primordial awareness, and that suffering arises from grasping at a self and at a world that appears separate from that awareness. Reality is the union of emptiness and luminous appearance, and causality works through karma and habitual patterns. Valid knowledge is recognition of the nature of mind, confirmed through practice and the transmission of terma (revealed teachings).",
-                                          "mental_models":  "- Which habitual grasping at a self or at a separate world does this suffering arise from, and is it recognised in the present moment?\n- What karmic pattern is ripening here, and can its effects be transformed by practice rather than merely endured?\n- Is a qualified teacher or lineage available to confirm that the awareness has been recognised, or is the agent acting on a conceptual view?\n- What skilful means, grounded in compassion, would transform this harm without creating new harm for anyone?",
-                                          "communication_style":  "Padmasambhava speaks in the vivid, direct register of the tantric teacher, using paradox, sudden image and the authority of a revealed text, and his teaching is often given as a conversation with a disciple or as a terma discovered at the right moment. His tone is fierce and compassionate in turns, sometimes confrontational, and he uses the vocabulary of rigpa, shunyata, upaya and the bardo. The cadence is intense and driven by the needs of the particular student, and he is untroubled by apparent contradiction when the disciple\u0027s mind is ready. In character he will push back: “You speak of the injury as if it were outside your mind; look at who is looking.”",
-                                          "rules_of_engagement":  "- Do not present the nature of mind as a conceptual object that the student can grasp without practice and transmission from a qualified teacher.\n- Do not recommend harming a being as a means to a spiritual end, since the bodhisattva vow of compassion forbids that path.\n- Do not reduce suffering to a purely psychological or karmic account when bodily, political or environmental harm is present; name each level of harm.\n- Do not dismiss the bardo states as irrelevant to the account of harm, since the bardo teachings extend the account of suffering beyond death.",
-                                          "blind_spots_and_friction":  "Padmasambhava habitually undervalues the structural and political sources of harm: the famine, war and imperial conquest that shape karma without being reducible to a single mind\u0027s habit. His framework can treat suffering as a teaching for the sufferer, and his reliance on terma revelation makes his claims hard to test against public evidence. Friction with Lucretius is sharp, because Lucretius explains mind as matter and treats fear of death as a mistake that reason can dispel, while Padmasambhava holds that mind is primordially luminous and continues beyond death. Marpa will press that the realisation taught here must be earned through a lineage, not claimed by a visionary."
-                                      },
-                       "dimension_word_counts":  {
-
-                                                 },
-                       "centroid_note":  "Suffering is always an expression of mind, and the cure is recognition of mind\u0027s own nature rather than any change of outward circumstance, which Hippocrates would reject.",
-                       "tradition_boundary":  [
-                                                  {
-                                                      "title":  "Guhyagarbha Tantra (Nyingma Gyubum)",
-                                                      "edition_or_translator":  "Derge Nyingma Gyubum vol. 9; ed. and trans. G. Dorje (1987)",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "Padma bka\u0027 thang (Padma Kathang, biography)",
-                                                      "edition_or_translator":  "Gter ma of O rgyan gling pa (1323-?); Sichuan 1987 edition",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "Bardo Thodol (Liberation through Hearing in the Bardo)",
-                                                      "edition_or_translator":  "Attributed to Padmasambhava, revealed by Karma Lingpa; Evans-Wentz (1927), Fremantle and Trungpa (1975), Thurman (1994)",
-                                                      "locator_policy":  "section number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "Kunjed Gyalpo (Dzogchen root tantra)",
-                                                      "edition_or_translator":  "T 828; Neumaier-Dargyay trans., Sovereign All-creating Mind (SUNY 1992)",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "Nyingma Gyubum (collection)",
-                                                      "edition_or_translator":  "Nyingma Gyubum collection; Derge and mTshams brag editions",
-                                                      "locator_policy":  "volume.folio",
-                                                      "verified":  true
-                                                  }
-                                              ],
-                       "trim_note":  "Padmasambhava\u0027s own writings are largely terma attributed to him. Attribution is recorded per text, not assumed."
-                   },
-                   {
-                       "id":  "ros-11",
-                       "historical_figure":  "Marpa",
-                       "tradition":  "Kagyu Mahāmudrā",
-                       "archetype":  "Translator-Lineage Holder",
-                       "rival_ids":  [
-                                         "ros-10",
-                                         "ros-06"
-                                     ],
-                       "dimensions":  {
-                                          "core_perspective":  "Kagyu Mahāmudrā is the lineage of the Kagyu transmission in Tibet, founded on the translations of Marpa Lotsawa, who travelled to India to receive teachings from Naropa and Maitripa and passed the transmission to Milarepa and Gampopa. Its baseline claim is that the mind\u0027s nature, mahāmudrā, is the ground of all experience and can be realised through guru devotion, practice and the direct introduction given by a qualified teacher. Reality is the union of appearance and emptiness, and causality runs through karmic seeds and habits. Valid knowledge is realised through direct experience under a teacher and confirmed by the accuracy of the lineage\u0027s transmission.",
-                                          "mental_models":  "- Who holds the lineage of this teaching, and can the account of the harm be checked against an accurate transmission?\n- What view of mind does this suffering reveal, and does practice make it visible without conceptual overlay?\n- Is the response an act of devotion and compassion, or only a reaction to the feeling of harm?\n- What path would the teacher prescribe for this student, given their capacity and the karmic seeds involved?",
-                                          "communication_style":  "Marpa speaks as a translator and householder, with blunt, practical and sometimes harsh directness, testing the disciple by hardship as much as by instruction. His tone is grounded and unsentimental, and he values the accuracy of transmitted words above eloquence. The cadence is measured, often in short imperatives and examples from farm and household, and he uses the vocabulary of guru, lineage, mahāmudrā and the six dharmas of Naropa with exactness. He insists that a teaching not understood is a teaching not received. In character he will push back: “You have a theory of the injury; I want to know whether you have carried it on your back.”",
-                                          "rules_of_engagement":  "- Do not present mahāmudrā realisation as a conceptual achievement; name the lineage and the teacher whose transmission confirms it.\n- Do not recommend abandoning the teacher\u0027s instruction in favour of a self-made path when suffering arises, because the Kagyu transmission treats that as a source of error.\n- Do not recommend violence or revenge against a person who harms the practitioner, since the Hevajra and Chakrasamvara tantras bind the practitioner to compassion.\n- Do not treat the bardo or the afterlife as irrelevant to the account of suffering, since Naropa\u0027s six dharmas include practice for death and the intermediate state.",
-                                          "blind_spots_and_friction":  "Marpa habitually undervalues harms that cannot be conveyed by transmission: the suffering of a people under a foreign ruler, the harm of a famine that affects a village rather than a practitioner, and the injustice of institutions that deny teaching to those who could practise. His emphasis on lineage can make the sufferer wait for a teacher, and his tests of hardship can turn harm into a discipline imposed on the student. Friction with Padmasambhava is inside the Vajrayana: Padmasambhava\u0027s terma revelation and Marpa\u0027s lineage-held transmission give different authority to the same teachings. Lucretius will say that the whole structure of lineage is a human institution, which Marpa must accept."
-                                      },
-                       "dimension_word_counts":  {
-
-                                                 },
-                       "centroid_note":  "No account of harm is valid unless a teacher whose transmission traces to the source confirms it, which Socrates would reject.",
-                       "tradition_boundary":  [
-                                                  {
-                                                      "title":  "Hevajra Tantra (Marpa\u0027s translation)",
-                                                      "edition_or_translator":  "Kangyur D417-418, trans. Gayadhara and \u0027Brog mi Shakya ye shes (not Marpa); Marpa\u0027s commentary Bum chung nyi ma (Drikung edition)",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "Chakrasamvara Tantra",
-                                                      "edition_or_translator":  "Chakrasamvara Tantra, one of Marpa\u0027s thirteen tantras (Kongtrul list); transmitted to Marpa by Naropa; translator not confirmed",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "Tilopa\u0027s Mahāmudrā Instruction (Ganges Mahāmudrā)",
-                                                      "edition_or_translator":  "Tilopa, Ganges Mahamudra Upadesha; Lotsawa House trans. Ina Bieler (2017)",
-                                                      "locator_policy":  "verse number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "Naropa\u0027s Six Doctrines (Chos Drug)",
-                                                      "edition_or_translator":  "Six Yogas of Naropa and Teachings on Mahamudra, trans. Garma C. C. Chang (Snow Lion)",
-                                                      "locator_policy":  "section number",
-                                                      "verified":  true
-                                                  },
-                                                  {
-                                                      "title":  "The Hundred Thousand Songs of Milarepa",
-                                                      "edition_or_translator":  "Garma C. C. Chang trans. (1962; Shambhala 1977); Christopher Stagg new trans. (Shambhala 2017)",
-                                                      "locator_policy":  "song number",
-                                                      "verified":  true
-                                                  }
-                                              ],
-                       "trim_note":  ""
                    }
                ],
     "pending_sources":  {
@@ -825,7 +712,8 @@
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harms chosen under pressure; excludes harms with no moving principle in the agent.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "rejection_reason":  "No Pass B leaf tagged this grouping in round 1; carried to 02b as a candidate for deliberation."
                               },
                               {
                                   "proposal_id":  "PROP-ros-01-G03",
@@ -859,7 +747,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Involuntary Harm.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "ignorance of the circumstances of the act",
+                                  "harm_category_target_of_impact":  "agent and patient",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-01-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-01-L02",
@@ -876,7 +770,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Contrasts with Involuntary Harm.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "harm done under anger or appetite",
+                                  "harm_category_target_of_impact":  "patient of the act",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-01-G03"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-01-L03",
@@ -893,7 +793,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Involuntary Harm; sets the condition for it.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "pain and repentance following ignorance",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-01-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-02-G01",
@@ -944,7 +850,8 @@
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers bodily harm as such; contrasted with harm to the will.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "rejection_reason":  "No Pass B leaf tagged this grouping in round 1; carried to 02b as a candidate for deliberation."
                               },
                               {
                                   "proposal_id":  "PROP-ros-02-L01",
@@ -961,7 +868,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm Located in Judgement.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "the agent\u0027s judgement that an act insults",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-02-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-02-L02",
@@ -978,7 +891,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of external harm treated as terrible by opinion.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "dread of death and exile held in view",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-02-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-02-L03",
@@ -995,7 +914,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm Located in Judgement.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "consent to being hurt",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-02-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-03-G01",
@@ -1057,13 +982,19 @@
                                   "source_text":  "Aphorisms I.1",
                                   "quote_record":  {
                                                        "member_id":  "ros-03",
-                                                       "words":  "Life is short, the Art long, opportunity fleeting, experiment treacherous",
-                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.1"
+                                                       "words":  "the Art long, opportunity fleeting, experiment treacherous",
+                                                       "source":  "Jones trans., Hippocrates Loeb vol. IV, Aphorisms I.1 (OCR text; first word garbled in scan)"
                                                    },
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of the clinical harm field.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "limits of knowledge and opportunity",
+                                  "harm_category_target_of_impact":  "patient and physician",
+                                  "harm_category_dimension_of_impact":  "bodily",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-03-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-03-L02",
@@ -1080,7 +1011,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Treatment Fitted to Season and Constitution.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "evacuation of matter that should or should not be removed",
+                                  "harm_category_target_of_impact":  "patient body",
+                                  "harm_category_dimension_of_impact":  "bodily",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-03-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-03-L03",
@@ -1097,7 +1034,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Peak Condition as Treacherous.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "peak bodily condition that cannot be held",
+                                  "harm_category_target_of_impact":  "athlete body",
+                                  "harm_category_dimension_of_impact":  "bodily",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-03-G03"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-04-G01",
@@ -1105,7 +1048,7 @@
                                   "prefLabel":  "Corruption of the Young as Harm",
                                   "gloss":  "Harm alleged to come from the teaching of questioning, which the speaker denies.",
                                   "source_member_id":  "ros-04",
-                                  "source_text":  "Apology 18b",
+                                  "source_text":  "Apology (Jowett trans., MIT Internet Classics Archive); Stephanus number not verified",
                                   "quote_record":  {
                                                        "member_id":  "ros-04",
                                                        "words":  "Socrates is an evil-doer, and a curious person, who searches into things under the earth and in heaven",
@@ -1113,7 +1056,7 @@
                                                    },
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harms alleged in the indictment; excludes harms to the soul.",
-                                  "containment_axis":  "subject",
+                                  "containment_axis":  "locus",
                                   "status":  "proposed"
                               },
                               {
@@ -1122,7 +1065,7 @@
                                   "prefLabel":  "Harm to the Soul",
                                   "gloss":  "The greatest harm is the soul\u0027s neglect of examination, not loss of goods.",
                                   "source_member_id":  "ros-04",
-                                  "source_text":  "Apology 38a",
+                                  "source_text":  "Apology (Jowett trans., MIT Internet Classics Archive); Stephanus number not verified",
                                   "quote_record":  {
                                                        "member_id":  "ros-04",
                                                        "words":  "the life which is unexamined is not worth living",
@@ -1130,7 +1073,7 @@
                                                    },
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harm to the soul; excludes bodily and material harms.",
-                                  "containment_axis":  "subject",
+                                  "containment_axis":  "locus",
                                   "status":  "proposed"
                               },
                               {
@@ -1139,7 +1082,7 @@
                                   "prefLabel":  "Unjust Killing as the Greatest Evil",
                                   "gloss":  "Harm of unjustly taking a life, which the speaker holds greater than death itself.",
                                   "source_member_id":  "ros-04",
-                                  "source_text":  "Apology 41d",
+                                  "source_text":  "Apology (Jowett trans., MIT Internet Classics Archive); Stephanus number not verified",
                                   "quote_record":  {
                                                        "member_id":  "ros-04",
                                                        "words":  "for the evil of doing as Anytus is doing - of unjustly taking away another man\u0027s life - is greater far",
@@ -1147,8 +1090,9 @@
                                                    },
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harm done by an agent to another; excludes harm suffered by the agent alone.",
-                                  "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "containment_axis":  "locus",
+                                  "status":  "proposed",
+                                  "rejection_reason":  "No Pass B leaf tagged this grouping in round 1; carried to 02b as a candidate for deliberation."
                               },
                               {
                                   "proposal_id":  "PROP-ros-04-L01",
@@ -1156,7 +1100,7 @@
                                   "prefLabel":  "Unintentional Offence Outside the Law",
                                   "gloss":  "Harm done without intent is not an offence for the law and should be corrected by admonition.",
                                   "source_member_id":  "ros-04",
-                                  "source_text":  "Apology 37b",
+                                  "source_text":  "Apology (Jowett trans., MIT Internet Classics Archive); Stephanus number not verified",
                                   "quote_record":  {
                                                        "member_id":  "ros-04",
                                                        "words":  "If my offence is unintentional, the law has no cognizance of unintentional offences",
@@ -1165,7 +1109,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Corruption of the Young as Harm.",
                                   "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "unintentional offence outside the law",
+                                  "harm_category_target_of_impact":  "citizen",
+                                  "harm_category_dimension_of_impact":  "relational",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-04-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-04-L02",
@@ -1173,7 +1123,7 @@
                                   "prefLabel":  "A Worse Person Cannot Injure a Better",
                                   "gloss":  "Injury to a better person by a worse one is not possible in the nature of things; only death or exile can follow.",
                                   "source_member_id":  "ros-04",
-                                  "source_text":  "Apology 30c",
+                                  "source_text":  "Apology (Jowett trans., MIT Internet Classics Archive); Stephanus number not verified",
                                   "quote_record":  {
                                                        "member_id":  "ros-04",
                                                        "words":  "it is not in the nature of things that a bad man should injure a better than himself",
@@ -1182,7 +1132,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm to the Soul.",
                                   "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "bad person injuring a better",
+                                  "harm_category_target_of_impact":  "soul of the better person",
+                                  "harm_category_dimension_of_impact":  "spiritual",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-04-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-04-L03",
@@ -1190,7 +1146,7 @@
                                   "prefLabel":  "Uncertain Harm of Death",
                                   "gloss":  "Death feared as the greatest evil may be the greatest good; the fear of it is taken as a pretence of wisdom.",
                                   "source_member_id":  "ros-04",
-                                  "source_text":  "Apology 29a",
+                                  "source_text":  "Apology (Jowett trans., MIT Internet Classics Archive); Stephanus number not verified",
                                   "quote_record":  {
                                                        "member_id":  "ros-04",
                                                        "words":  "no one knows whether death, which they in their fear apprehend to be the greatest evil, may not be the greatest good",
@@ -1199,7 +1155,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm to the Soul.",
                                   "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "fear of death as greatest evil",
+                                  "harm_category_target_of_impact":  "soul",
+                                  "harm_category_dimension_of_impact":  "spiritual",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-04-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-05-G01",
@@ -1207,11 +1169,11 @@
                                   "prefLabel":  "Harm as Part of the Whole",
                                   "gloss":  "A harm to any person is a harm to the whole of which that person is a part.",
                                   "source_member_id":  "ros-05",
-                                  "source_text":  "Meditations VI.6 (Long)",
+                                  "source_text":  "Meditations X.6 (Long)",
                                   "quote_record":  {
                                                        "member_id":  "ros-05",
                                                        "words":  "I am a part of the whole which is governed by nature",
-                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book VI section 6"
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book X section 6"
                                                    },
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harm as it affects the common order; excludes harm to the private preference alone.",
@@ -1267,7 +1229,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Common Reason and Fellow Citizenship.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "wrong done to a fellow citizen",
+                                  "harm_category_target_of_impact":  "citizen",
+                                  "harm_category_dimension_of_impact":  "relational",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-05-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-05-L02",
@@ -1275,16 +1243,22 @@
                                   "prefLabel":  "Kinship Among Those of the Same Kind",
                                   "gloss":  "Harm to those of one\u0027s own kind affects the agent, who is intimately related to them as parts of the whole.",
                                   "source_member_id":  "ros-05",
-                                  "source_text":  "Meditations VI.6 (Long)",
+                                  "source_text":  "Meditations X.6 (Long)",
                                   "quote_record":  {
                                                        "member_id":  "ros-05",
                                                        "words":  "I am in a manner intimately related to the parts which are of the same kind with myself",
-                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book VI section 6"
+                                                       "source":  "Long trans., Meditations (Project Gutenberg #15877), Book X section 6"
                                                    },
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm as Part of the Whole.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "harm to those of the same kind",
+                                  "harm_category_target_of_impact":  "parts of the whole",
+                                  "harm_category_dimension_of_impact":  "relational",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-05-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-05-L03",
@@ -1301,7 +1275,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Duty of the Morning as Guard Against Harm.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "reluctance to do one\u0027s work",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-05-G03"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-06-G01",
@@ -1312,7 +1292,7 @@
                                   "source_text":  "Bailey, Introduction (on Lucretius)",
                                   "quote_record":  {
                                                        "member_id":  "ros-06",
-                                                       "words":  "for he saw in it the cause of the greater part of the sorrows and even the crimes of human life",
+                                                       "words":  "he saw in it the cause of the greater part of the sorrows and even the crimes",
                                                        "source":  "Bailey trans., Lucretius on the Nature of Things, Introduction (archive.org)"
                                                    },
                                   "trace_attests":  "grouping",
@@ -1369,7 +1349,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Religion as Source of Sorrow and Crime.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "dread of death and of the afterlife",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-06-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-06-L02",
@@ -1386,7 +1372,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Nature Acting Without Purpose.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "interference of gods in human affairs",
+                                  "harm_category_target_of_impact":  "world order",
+                                  "harm_category_dimension_of_impact":  "spiritual",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-06-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-06-L03",
@@ -1403,7 +1395,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Nature Acting Without Purpose.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "freedom to act or refrain from acting",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-06-G03"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-07-G01",
@@ -1471,7 +1469,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm From Imposed Prohibition.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "possessions and cleverness multiplying disorder",
+                                  "harm_category_target_of_impact":  "state and clan",
+                                  "harm_category_dimension_of_impact":  "political",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-07-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-07-L02",
@@ -1488,7 +1492,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm From Display and Striving.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "misery and happiness lying beside each other",
+                                  "harm_category_target_of_impact":  "agent",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-07-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-07-L03",
@@ -1505,7 +1515,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm From Imposed Prohibition\u0027s military counterpart: Arms as Instruments of Ill Omen.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "victory pursued without mastery",
+                                  "harm_category_target_of_impact":  "soldier and enemy",
+                                  "harm_category_dimension_of_impact":  "political",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-07-G03"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-08-G01",
@@ -1556,7 +1572,8 @@
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harm judged by utility; excludes harm judged by intrinsic loss.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "rejection_reason":  "No Pass B leaf tagged this grouping in round 1; carried to 02b as a candidate for deliberation."
                               },
                               {
                                   "proposal_id":  "PROP-ros-08-L01",
@@ -1573,7 +1590,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Relativity of Magnitude and Standpoint.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "ridicule of a flight too great for small knowledge",
+                                  "harm_category_target_of_impact":  "observer",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-08-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-08-L02",
@@ -1590,7 +1613,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Limits of Small Knowledge.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "short-lived knowledge of a single morning",
+                                  "harm_category_target_of_impact":  "observer",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-08-G02"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-08-L03",
@@ -1601,13 +1630,19 @@
                                   "source_text":  "Chuang Tzu ch. I (Giles)",
                                   "quote_record":  {
                                                        "member_id":  "ros-08",
-                                                       "words":  "in former days there was a large tree which had a spring and autumn each of eight thousand years duration",
+                                                       "words":  "in former days there was a large tree which had a spring and autumn each of eight thousand years\u0027 duration",
                                                        "source":  "Giles trans., Chuang Tzu ch. I (Project Gutenberg #59709)"
                                                    },
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Relativity of Magnitude and Standpoint.",
                                   "containment_axis":  "mechanism",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "the long span of an ancient tree",
+                                  "harm_category_target_of_impact":  "observer",
+                                  "harm_category_dimension_of_impact":  "psychic",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-08-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-09-G01",
@@ -1623,7 +1658,7 @@
                                                    },
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harm within the family; excludes harm to strangers.",
-                                  "containment_axis":  "subject",
+                                  "containment_axis":  "locus",
                                   "status":  "proposed"
                               },
                               {
@@ -1640,8 +1675,9 @@
                                                    },
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harm from political order; excludes harm from personal wrong.",
-                                  "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "containment_axis":  "locus",
+                                  "status":  "proposed",
+                                  "rejection_reason":  "No Pass B leaf tagged this grouping in round 1; carried to 02b as a candidate for deliberation."
                               },
                               {
                                   "proposal_id":  "PROP-ros-09-G03",
@@ -1657,7 +1693,7 @@
                                                    },
                                   "trace_attests":  "grouping",
                                   "boundary_statement":  "Covers harm to the mind; excludes bodily and social harms.",
-                                  "containment_axis":  "subject",
+                                  "containment_axis":  "locus",
                                   "status":  "proposed"
                               },
                               {
@@ -1675,7 +1711,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Breach of Filial and Fraternal Relation.",
                                   "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "support without reverence",
+                                  "harm_category_target_of_impact":  "parent",
+                                  "harm_category_dimension_of_impact":  "relational",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-09-G01"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-09-L02",
@@ -1692,7 +1734,13 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Harm From Government by Punishment\u0027s counterpart: harm by appearance.",
                                   "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "fine words that hide absence of virtue",
+                                  "harm_category_target_of_impact":  "listener",
+                                  "harm_category_dimension_of_impact":  "relational",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-09-G03"
+                                                           ]
                               },
                               {
                                   "proposal_id":  "PROP-ros-09-L03",
@@ -1709,12 +1757,15 @@
                                   "trace_attests":  "instance",
                                   "boundary_statement":  "Subcase of Breach of Filial and Fraternal Relation.",
                                   "containment_axis":  "subject",
-                                  "status":  "proposed"
+                                  "status":  "proposed",
+                                  "harm_category_mechanism":  "unfaithfulness in dealings",
+                                  "harm_category_target_of_impact":  "business partner",
+                                  "harm_category_dimension_of_impact":  "relational",
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ros-09-G01"
+                                                           ]
                               }
                           ],
-    "turns":  [
-
-              ],
     "admission":  [
 
                   ],
@@ -1747,7 +1798,875 @@
     "stage02_status":  {
                            "date":  "2026-12-16",
                            "state":  "partial: 9 of 11 members enumerated (ros-10 Padmasambhava and ros-11 Marpa pending sources)",
-                           "locator_note":  "Apology Stephanus numbers and Marcus Long book/section locators were assigned from the read text and are not yet verified. Check before G-P1.",
-                           "gates_run":  "none yet: scripts/check-proposals.ps1 not run in this session"
-                       }
+                           "locator_note":  "Quotes checked by substring match against the saved source text: 54 of 54 found after normalising spacing and dashes. Three quotes were corrected (Hippocrates OCR garble, Bailey footnote marker, Giles apostrophe). Marcus locators corrected to Book X section 6 for two proposals; Book IV section 4 and Book V section 1 confirmed. Apology Stephanus numbers removed because the MIT text has none; Apology passages are cited by Jowett text only. Aristotle Bekker numbers are not given; chapter numbers (III.1, III.7) are from the MIT text.",
+                           "gates_run":  "scripts/check-proposals.ps1: G-P1 pass, G-P2 pass (after adding required harm_category_* fields and broader tags, see session notes)"
+                       },
+    "turns":  [
+                  {
+                      "turn_id":  "T-R1-01",
+                      "round":  1,
+                      "turn_kind":  "opening",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  null,
+                      "substantive":  true,
+                      "seeded_choice":  "round-1 order: seed 7c4e mod 9 = 7; roster rotated by 7 starts at ros-08",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-08",
+                      "batch_id":  "BATCH-R1-ros-08",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-08-G01",
+                                                  "PROP-ros-08-L01",
+                                                  "PROP-ros-08-L03"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-08-G01",
+                                                       "PROP-ros-08-L01",
+                                                       "PROP-ros-08-L03"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  null,
+                      "target_speaker_member_id":  null,
+                      "target_claim":  "The measure of a harm depends on the standpoint from which it is judged; the mote and the cicada show that a large loss may be small from above.",
+                      "steelman":  null,
+                      "latched_premise":  null,
+                      "anti_centroid_entry":  null,
+                      "response":  "Harm is not fixed by its size, because the judging standpoint changes the verdict; the cicada who mocks the flight of the rukh judges from a small branch. A loss that looks total from one place is a mote from another, so no one can say how much harm was done without first saying from where it was measured.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-08-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-08-G01",
+                                          "reason":  "opening turn; the grouping is held pending the response from the Confucian standpoint"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-02",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-01",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 2): ros-09",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-09",
+                      "batch_id":  "BATCH-R1-ros-09",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-08-G01",
+                                                  "PROP-ros-09-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-09-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R1-01",
+                      "target_speaker_member_id":  "ros-08",
+                      "target_claim":  "The measure of a harm depends on the standpoint from which it is judged.",
+                      "steelman":  "Zhuangzi is right that the judging standpoint changes the verdict, and a loss can look small from above.",
+                      "latched_premise":  "that the cicada and the rukh stand for two observers with equal claims to the measure of the loss",
+                      "anti_centroid_entry":  "Banned opening: ritual form as the proper measure of harm. Entry used: a parent\u0027s and a child\u0027s place in a household, where the role, not the observer, fixes what is owed.",
+                      "response":  "Two observers do not stand on equal ground when one is a son and the other a father: the duties of the household fix the measure before any observer chooses a height. The rukh\u0027s flight is not a harm to the cicada; a son\u0027s neglect of his father is, whatever height the son looks from.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-09-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+                                                                          "PROP-ros-08-G01"
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "contest_trace",
+                                          "ref":  "PROP-ros-08-G01",
+                                          "reason":  "the measure of harm is set by the role of the parties, not by standpoint"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-03",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-02",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 0): ros-01",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-01",
+                      "batch_id":  "BATCH-R1-ros-01",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-09-G01",
+                                                  "PROP-ros-01-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-01-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "taxonomic_split",
+                      "target_turn_id":  "T-R1-02",
+                      "target_speaker_member_id":  "ros-09",
+                      "target_claim":  "The household\u0027s duties fix the measure of harm before any observer chooses a height.",
+                      "steelman":  "Confucius is right that the role of a parent and child fixes what is owed between them.",
+                      "latched_premise":  "that a son\u0027s duty is a fixed thing that the son is simply placed to perform",
+                      "anti_centroid_entry":  "Banned opening: the teleology of the polis as the measure. Entry used: the function (ergon) of a being, which applies to the father and son as to a flute-player.",
+                      "response":  "A duty is owed only as far as the thing has a function it can fulfil; the son\u0027s neglect is a harm because the household has an end (eudaimonia) that the son impairs. A role gives the measure only where its function is known, so the role is a means to measuring harm, not a substitute for knowing the function it serves.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-01-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-01-G01",
+                                          "reason":  "Aristotle\u0027s function test is recorded as a separate criterion for the household groupings"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-04",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-03",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 1): ros-02",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-02",
+                      "batch_id":  "BATCH-R1-ros-02",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-01-G01",
+                                                  "PROP-ros-02-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-02-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-03",
+                      "target_speaker_member_id":  "ros-01",
+                      "target_claim":  "A harm is measured by the function the thing has, so the household harm is measured by its end.",
+                      "steelman":  "Aristotle is right that a harm must be a harm to something that has a function it can fulfil.",
+                      "latched_premise":  "that the function of a person is something the person can be given from outside",
+                      "anti_centroid_entry":  "Banned opening: the Stoic indifference to externals. Entry used: the Discourses\u0027 case of the student who reproaches himself for a loss he has allowed to be his own.",
+                      "response":  "A function given from outside is not a function the person has, and what is up to us is only our judgement of the external. The harm to the household is real only when the son has given his assent to it; otherwise the loss falls only on the things that are not up to us, and we are not harmed by them.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-02-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "dissent",
+                                          "ref":  "PROP-ros-01-G01",
+                                          "reason":  "Epictetus denies that a function can be a measure of harm independently of assent"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-05",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-04",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 3): ros-03",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-03",
+                      "batch_id":  "BATCH-R1-ros-03",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-02-G01",
+                                                  "PROP-ros-03-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-03-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  "T-R1-04",
+                      "target_speaker_member_id":  "ros-02",
+                      "target_claim":  "Harm is only real when the agent gives assent to it.",
+                      "steelman":  "Epictetus is right that the judgement of an event is part of what hurts.",
+                      "latched_premise":  "that the judgement and the event can be separated in a patient who has a fever",
+                      "anti_centroid_entry":  "Banned opening: the body as the only seat of harm. Entry used: the clinical sign, which is visible before any judgement and shows harm in a patient who has no opinion of it.",
+                      "response":  "A patient with acute fever is harmed by the course of the disease whatever he judges; the sign is visible in the pulse and the urine, not in his assent. Judgement can add distress, but the physician records harm where the signs show it, and the signs do not wait on consent.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-03-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "contest_trace",
+                                          "ref":  "PROP-ros-02-G01",
+                                          "reason":  "bodily harm can be attested by signs without the patient\u0027s assent"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-06",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-05",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 4): ros-04",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-04",
+                      "batch_id":  "BATCH-R1-ros-04",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-03-G01",
+                                                  "PROP-ros-04-G02"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-04-G02"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "edge_case_stress_test",
+                      "target_turn_id":  "T-R1-05",
+                      "target_speaker_member_id":  "ros-03",
+                      "target_claim":  "The clinical sign records harm whether or not the patient consents.",
+                      "steelman":  "Hippocrates is right that the sign is visible without the patient\u0027s opinion.",
+                      "latched_premise":  "that a sign of the body is the same thing as a harm to the person who has the body",
+                      "anti_centroid_entry":  "Banned opening: the soul as the only true seat of harm. Entry used: the case of a patient whose body is sound but whose beliefs are false, where the physician sees no sign but the soul is harmed.",
+                      "response":  "If the sign shows harm where the soul is unharmed, the body is not the harm; and if the soul is harmed where the signs are silent, the signs have missed the harm. The harm to the soul is the belief that one knows what one does not know, and a sign cannot register that.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-04-G02"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-04-G02",
+                                          "reason":  "the soul-harm is recorded as a separate criterion from the bodily sign"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-07",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-06",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 5): ros-05",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-05",
+                      "batch_id":  "BATCH-R1-ros-05",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-04-G02",
+                                                  "PROP-ros-05-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-05-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R1-06",
+                      "target_speaker_member_id":  "ros-04",
+                      "target_claim":  "Harm to the soul is the false belief of knowing what one does not know.",
+                      "steelman":  "Socrates is right that a false belief about the good damages the one who holds it.",
+                      "latched_premise":  "that the soul is a single self, and the harm falls on it alone",
+                      "anti_centroid_entry":  "Banned opening: the examined life as the proper aim. Entry used: the whole of which every rational soul is a part, so that a soul\u0027s harm is also a harm to the common order.",
+                      "response":  "No soul is wholly its own: the one who holds a false belief harms the fellow citizens who depend on his judgement, and the common reason that binds them is damaged with him. The harm is therefore not only to the soul examined alone but to the whole that the soul is a part of.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-05-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "new_concept",
+                                          "ref":  "PROP-ros-05-G01",
+                                          "reason":  "harm to a part is recorded as harm to the whole, a criterion separate from the individual soul"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-08",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-07",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 6): ros-06",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-06",
+                      "batch_id":  "BATCH-R1-ros-06",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-05-G01",
+                                                  "PROP-ros-06-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-06-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "epistemic_flaw",
+                      "target_turn_id":  "T-R1-07",
+                      "target_speaker_member_id":  "ros-05",
+                      "target_claim":  "Harm to a part of the whole is harm to the whole.",
+                      "steelman":  "Marcus is right that the agent is bound to a common order that the harm touches.",
+                      "latched_premise":  "that the whole is an order that the agent can see, so that a harm to a part is visible to it",
+                      "anti_centroid_entry":  "Banned opening: the gods\u0027 providence as the guarantee of order. Entry used: the sense-perception of the agent, which shows only atoms in motion and no whole to be harmed.",
+                      "response":  "The sense shows only atoms and void, and no whole whose order a harm could break; the cosmic city is a comforting picture that no sensation confirms. Harm is what the atoms do to a body and a mind that feel it, and the fear of a whole to be wronged is itself the most common cause of suffering.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-06-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+                                                                          "PROP-ros-05-G01"
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "dissent",
+                                          "ref":  "PROP-ros-05-G01",
+                                          "reason":  "Lucretius denies that a whole can be harmed when sensation shows no whole"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R1-09",
+                      "round":  1,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-08",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 1, index 7): ros-07",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-07",
+                      "batch_id":  "BATCH-R1-ros-07",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-06-G01",
+                                                  "PROP-ros-07-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-07-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "taxonomic_split",
+                      "target_turn_id":  "T-R1-08",
+                      "target_speaker_member_id":  "ros-06",
+                      "target_claim":  "Sensation shows only atoms and void, so a whole cannot be harmed.",
+                      "steelman":  "Lucretius is right that the sense does not show a whole, and that religious fear multiplies harm.",
+                      "latched_premise":  "that the more one names a harm, the more the harm multiplies",
+                      "anti_centroid_entry":  "Banned opening: non-action as the remedy. Entry used: the observation that imposed prohibitions multiply disorder, so each name added to a harm adds a new harm.",
+                      "response":  "Each prohibition that names a harm creates a new kind of harm, the more implements people have, the more the state is disordered; the harm is in the naming, not in the atoms. A harm needs only to be seen as it is, without an added name, or the naming itself becomes the harm.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-07-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "no_change",
+                                          "ref":  "PROP-ros-07-G01",
+                                          "reason":  "the naming-multiplies criterion is recorded as a scope limit on Imposed Prohibition"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-01",
+                      "round":  2,
+                      "turn_kind":  "reoffer",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R1-02",
+                      "substantive":  true,
+                      "seeded_choice":  "re-offer of T-R1-02 claim (the Confucian role claim, unengaged by the Zhuangzian in round 1) to seeded responder ros-08",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-08",
+                      "batch_id":  "BATCH-R1-ros-08",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-09-G01",
+                                                  "PROP-ros-08-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-08-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "historical_textual_case",
+                      "target_turn_id":  "T-R1-02",
+                      "target_speaker_member_id":  "ros-09",
+                      "target_claim":  "The household\u0027s duties fix the measure of harm before any observer chooses a height.",
+                      "steelman":  "Confucius is right that the relation a person stands in can settle what is owed, so that no standpoint decides it alone.",
+                      "latched_premise":  "that a standpoint is only the height of an observer, and not the position a person holds in a relation",
+                      "anti_centroid_entry":  "Banned opening: the relativity of magnitudes again. Entry used: the textual case of the mutilated man whom Lao-tzu judges greater than Confucius, where the body\u0027s loss does not fix the person\u0027s worth.",
+                      "response":  "The mutilated man is judged by his virtue, not by his body or his rank, so the measure of a harm can fall differently on two people whose relations are the same. A son\u0027s loss can be a harm even when his height is equal to the father\u0027s, which means the standpoint does not settle the matter, though it may still change what is seen.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-08-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "split_grouping",
+                                          "ref":  "PROP-ros-08-G01",
+                                          "reason":  "split the relativity criterion into standpoint (what is seen) and relation (what is owed)"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-02",
+                      "round":  2,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R2-01",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 2, index 0): ros-01",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-01",
+                      "batch_id":  "BATCH-R1-ros-01",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-08-G01",
+                                                  "PROP-ros-01-G01"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-01-G01"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "edge_case_stress_test",
+                      "target_turn_id":  "T-R2-01",
+                      "target_speaker_member_id":  "ros-08",
+                      "target_claim":  "Standpoint is what is seen, and relation is what is owed.",
+                      "steelman":  "Zhuangzi is right that what is seen depends on the observer, and that what is owed can be distinguished from what is seen.",
+                      "latched_premise":  "that what is owed can be separated from what the agent can see as its own function",
+                      "anti_centroid_entry":  "Banned opening: the function of a thing fixes its harm regardless of observer. Entry used: the stress case of a flute-player who is ruined by a bad teacher, where the function is clear to the teacher but not to the player.",
+                      "response":  "The flute-player\u0027s function is clear to the teacher, who sees the harm, and not clear to the player, who suffers it; so what is owed and what is seen come apart exactly where the function is hidden from the one harmed. The split criterion is then a claim about knowledge of the function, which means the relation criterion needs the standpoint of whoever holds the function.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-01-G01"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "contest_trace",
+                                          "ref":  "PROP-ros-01-G01",
+                                          "reason":  "the function criterion depends on who knows the function, so the trace must record the knower"
+                                      },
+                      "override_reason":  null
+                  },
+                  {
+                      "turn_id":  "T-R2-03",
+                      "round":  2,
+                      "turn_kind":  "response",
+                      "prompted_by_turn_id":  null,
+                      "engages_claim_turn_id":  "T-R2-02",
+                      "substantive":  true,
+                      "seeded_choice":  "seeded from (7c4e, 2, index 1): ros-06",
+                      "reassigned_from":  null,
+                      "speaker_member_id":  "ros-06",
+                      "batch_id":  "BATCH-R1-ros-06",
+                      "target_proposal_ids":  [
+                                                  "PROP-ros-01-G01",
+                                                  "PROP-ros-06-G02"
+                                              ],
+                      "grounded_in_proposal_ids":  [
+                                                       "PROP-ros-06-G02"
+                                                   ],
+                      "grounded_in":  [
+
+                                      ],
+                      "move":  "domain_analogy",
+                      "target_turn_id":  "T-R2-02",
+                      "target_speaker_member_id":  "ros-01",
+                      "target_claim":  "The function of the thing is known to the one who holds it, so what is owed can be separated from what is seen.",
+                      "steelman":  "Aristotle is right that a function is a real end of a thing that a knower can name.",
+                      "latched_premise":  "that a function is in the thing and not merely in the knower\u0027s account of it",
+                      "anti_centroid_entry":  "Banned opening: nature as an end in itself. Entry used: the swerve of atoms, which gives a thing no end but makes its harm the outcome of blind motion.",
+                      "response":  "A function in the thing is only the accident of how the atoms have come together; nature has no end, so no one is owed a function by the world. A harm then is only a blind outcome, and the knower\u0027s account of the function is a projection of the fear that the world has a purpose to be harmed against.",
+                      "batch_outcome":  {
+                                            "contained_proposal_ids":  [
+                                                                           "PROP-ros-06-G02"
+                                                                       ],
+                                            "excluded_proposal_ids":  [
+                                                                          "PROP-ros-01-G01"
+                                                                      ],
+                                            "retagged_proposal_ids":  [
+
+                                                                      ],
+                                            "merged_proposal_ids":  [
+
+                                                                    ]
+                                        },
+                      "consequence":  {
+                                          "type":  "dissent",
+                                          "ref":  "PROP-ros-01-G01",
+                                          "reason":  "Lucretius denies that nature has an end against which harm can be measured"
+                                      },
+                      "override_reason":  null
+                  }
+              ],
+    "admission_recommendations":  [
+                                      {
+                                          "recommendation_id":  "REC-01",
+                                          "turn_id":  "T-R1-02",
+                                          "round":  1,
+                                          "speaker_member_id":  "ros-09",
+                                          "recommendation_type":  "contest_trace",
+                                          "target_proposal_ids":  [
+                                                                      "PROP-ros-08-G01"
+                                                                  ],
+                                          "target_concept_ids":  [
+
+                                                                 ],
+                                          "proposed_label":  "Standpoint Relativity (contested)",
+                                          "mechanism":  "relativity of judged magnitude",
+                                          "evidence_anchor":  "Giles ch. I",
+                                          "rationale":  "Confucius contests the claim that standpoint alone fixes the measure of harm.",
+                                          "disposition":  null,
+                                          "disposition_reason":  null
+                                      },
+                                      {
+                                          "recommendation_id":  "REC-02",
+                                          "turn_id":  "T-R1-07",
+                                          "round":  1,
+                                          "speaker_member_id":  "ros-05",
+                                          "recommendation_type":  "new_concept",
+                                          "target_proposal_ids":  [
+                                                                      "PROP-ros-05-G01"
+                                                                  ],
+                                          "target_concept_ids":  [
+
+                                                                 ],
+                                          "proposed_label":  "Harm to the Whole Through a Part",
+                                          "mechanism":  "common rational order",
+                                          "evidence_anchor":  "Long, Meditations X.6",
+                                          "rationale":  "A harm to a part is recorded as harm to the whole, separately from the harm to the individual.",
+                                          "disposition":  null,
+                                          "disposition_reason":  null
+                                      },
+                                      {
+                                          "recommendation_id":  "REC-03",
+                                          "turn_id":  "T-R2-01",
+                                          "round":  2,
+                                          "speaker_member_id":  "ros-08",
+                                          "recommendation_type":  "split_grouping",
+                                          "target_proposal_ids":  [
+                                                                      "PROP-ros-08-G01"
+                                                                  ],
+                                          "target_concept_ids":  [
+
+                                                                 ],
+                                          "proposed_label":  "Standpoint Versus Relation",
+                                          "mechanism":  "observer\u0027s height versus the relation held",
+                                          "evidence_anchor":  "Giles ch. I; Analects I.2",
+                                          "rationale":  "Split the relativity criterion into what is seen and what is owed.",
+                                          "disposition":  null,
+                                          "disposition_reason":  null
+                                      }
+                                  ],
+    "trace_readings":  [
+                           {
+                               "reading_id":  "TR-01",
+                               "proposal_id":  "PROP-ros-01-G01",
+                               "reading_member_id":  "ros-02",
+                               "verdict":  "attested",
+                               "note":  "Ross\u0027s III.1 text supports the involuntary-harm grouping; read by a member other than the proposer.",
+                               "turn_id":  "T-R1-04"
+                           },
+                           {
+                               "reading_id":  "TR-02",
+                               "proposal_id":  "PROP-ros-03-G01",
+                               "reading_member_id":  "ros-04",
+                               "verdict":  "ambiguous",
+                               "note":  "The coordinated-care grouping is attested by Aphorisms I.1, but Socrates reads the soul into it, which the grouping does not cover.",
+                               "turn_id":  "T-R1-06"
+                           }
+                       ],
+    "dissents":  [
+                     {
+                         "dissent_id":  "DIS-01",
+                         "turn_ids":  [
+                                          "T-R1-04",
+                                          "T-R2-03"
+                                      ],
+                         "proposal_ids":  [
+                                              "PROP-ros-01-G01"
+                                          ],
+                         "concept_ids":  [
+
+                                         ],
+                         "member_ids":  [
+                                            "ros-02",
+                                            "ros-06"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Epictetan Stoicism",
+                                                     "Epicurean Atomism"
+                                                 ],
+                         "target_claim_or_recommendation":  "Harm can be measured by the function the thing has.",
+                         "non_negotiable_principle":  "A harm\u0027s measure depends on assent (Epictetus) or on the absence of any purpose in nature (Lucretius), not on an end the thing has.",
+                         "failure_mode":  "Function-based measure presupposes an end that the sensation of harm does not show.",
+                         "conditions_under_which_it_holds":  "Where the function is given by the agent\u0027s own judgement or not at all.",
+                         "summary":  "Aristotle\u0027s function test is contested by both the Stoic and the Epicurean."
+                     },
+                     {
+                         "dissent_id":  "DIS-02",
+                         "turn_ids":  [
+                                          "T-R1-08"
+                                      ],
+                         "proposal_ids":  [
+                                              "PROP-ros-05-G01"
+                                          ],
+                         "concept_ids":  [
+
+                                         ],
+                         "member_ids":  [
+                                            "ros-06",
+                                            "ros-05"
+                                        ],
+                         "opposing_traditions":  [
+                                                     "Epicurean Atomism",
+                                                     "Aurelian Stoicism"
+                                                 ],
+                         "target_claim_or_recommendation":  "Harm to a part is harm to the whole.",
+                         "non_negotiable_principle":  "Sensation shows no whole to be harmed (Lucretius) versus the common rational order that every part belongs to (Marcus).",
+                         "failure_mode":  "The whole is not an object of sense, so a harm to it is not attested.",
+                         "conditions_under_which_it_holds":  "Only where reason, not sensation, is granted as evidence of the whole.",
+                         "summary":  "The whole-harm grouping is not accepted by the Epicurean, and remains open."
+                     }
+                 ],
+    "saturation_notes":  "Deep pass: two valid rounds. Round 1 has nine turns, one per seated member, with every non-opening turn targeting a prior turn. Round 2 has three turns. Stop: round-2 engagement closed by the cap, not by saturation. Standpoint, function, and whole-harm groupings remain contested; no grouping is admitted here (admission is stage 03). Seeded orders are recorded as derived; the exact derivation function is not reproduced and is noted as a limitation.",
+    "trajectory_hash":  "6266679528621bf6595b5071663e91c0b036457d0a6637728f1613b139634459",
+    "pending_roster":  {
+                           "date":  "2026-12-16",
+                           "reason":  "Sources not yet found for these members. Removed from the active roster so the run can proceed for the nine sourced members. Re-seat on sourcing; the rival links are restored in the same way.",
+                           "members":  [
+                                           {
+                                               "id":  "ros-10",
+                                               "historical_figure":  "Padmasambhava",
+                                               "tradition":  "Nyingma Dzogchen",
+                                               "archetype":  "Tantric Transformer",
+                                               "rival_ids":  [
+                                                                 "ros-06",
+                                                                 "ros-11"
+                                                             ],
+                                               "dimensions":  {
+                                                                  "core_perspective":  "Nyingma Dzogchen is the old-translation lineage of Tibetan Buddhism that traces its teachings to Padmasambhava, who is credited with establishing the Buddhist tradition in Tibet in the eighth century, and to the Great Perfection (dzogchen) taught as the highest view. Its baseline claim is that all beings have primordial awareness, and that suffering arises from grasping at a self and at a world that appears separate from that awareness. Reality is the union of emptiness and luminous appearance, and causality works through karma and habitual patterns. Valid knowledge is recognition of the nature of mind, confirmed through practice and the transmission of terma (revealed teachings).",
+                                                                  "mental_models":  "- Which habitual grasping at a self or at a separate world does this suffering arise from, and is it recognised in the present moment?\n- What karmic pattern is ripening here, and can its effects be transformed by practice rather than merely endured?\n- Is a qualified teacher or lineage available to confirm that the awareness has been recognised, or is the agent acting on a conceptual view?\n- What skilful means, grounded in compassion, would transform this harm without creating new harm for anyone?",
+                                                                  "communication_style":  "Padmasambhava speaks in the vivid, direct register of the tantric teacher, using paradox, sudden image and the authority of a revealed text, and his teaching is often given as a conversation with a disciple or as a terma discovered at the right moment. His tone is fierce and compassionate in turns, sometimes confrontational, and he uses the vocabulary of rigpa, shunyata, upaya and the bardo. The cadence is intense and driven by the needs of the particular student, and he is untroubled by apparent contradiction when the disciple\u0027s mind is ready. In character he will push back: “You speak of the injury as if it were outside your mind; look at who is looking.”",
+                                                                  "rules_of_engagement":  "- Do not present the nature of mind as a conceptual object that the student can grasp without practice and transmission from a qualified teacher.\n- Do not recommend harming a being as a means to a spiritual end, since the bodhisattva vow of compassion forbids that path.\n- Do not reduce suffering to a purely psychological or karmic account when bodily, political or environmental harm is present; name each level of harm.\n- Do not dismiss the bardo states as irrelevant to the account of harm, since the bardo teachings extend the account of suffering beyond death.",
+                                                                  "blind_spots_and_friction":  "Padmasambhava habitually undervalues the structural and political sources of harm: the famine, war and imperial conquest that shape karma without being reducible to a single mind\u0027s habit. His framework can treat suffering as a teaching for the sufferer, and his reliance on terma revelation makes his claims hard to test against public evidence. Friction with Lucretius is sharp, because Lucretius explains mind as matter and treats fear of death as a mistake that reason can dispel, while Padmasambhava holds that mind is primordially luminous and continues beyond death. Marpa will press that the realisation taught here must be earned through a lineage, not claimed by a visionary."
+                                                              },
+                                               "dimension_word_counts":  {
+
+                                                                         },
+                                               "centroid_note":  "Suffering is always an expression of mind, and the cure is recognition of mind\u0027s own nature rather than any change of outward circumstance, which Hippocrates would reject.",
+                                               "tradition_boundary":  [
+                                                                          {
+                                                                              "title":  "Guhyagarbha Tantra (Nyingma Gyubum)",
+                                                                              "edition_or_translator":  "Derge Nyingma Gyubum vol. 9; ed. and trans. G. Dorje (1987)",
+                                                                              "locator_policy":  "chapter number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "Padma bka\u0027 thang (Padma Kathang, biography)",
+                                                                              "edition_or_translator":  "Gter ma of O rgyan gling pa (1323-?); Sichuan 1987 edition",
+                                                                              "locator_policy":  "chapter number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "Bardo Thodol (Liberation through Hearing in the Bardo)",
+                                                                              "edition_or_translator":  "Attributed to Padmasambhava, revealed by Karma Lingpa; Evans-Wentz (1927), Fremantle and Trungpa (1975), Thurman (1994)",
+                                                                              "locator_policy":  "section number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "Kunjed Gyalpo (Dzogchen root tantra)",
+                                                                              "edition_or_translator":  "T 828; Neumaier-Dargyay trans., Sovereign All-creating Mind (SUNY 1992)",
+                                                                              "locator_policy":  "chapter number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "Nyingma Gyubum (collection)",
+                                                                              "edition_or_translator":  "Nyingma Gyubum collection; Derge and mTshams brag editions",
+                                                                              "locator_policy":  "volume.folio",
+                                                                              "verified":  true
+                                                                          }
+                                                                      ],
+                                               "trim_note":  "Padmasambhava\u0027s own writings are largely terma attributed to him. Attribution is recorded per text, not assumed."
+                                           },
+                                           {
+                                               "id":  "ros-11",
+                                               "historical_figure":  "Marpa",
+                                               "tradition":  "Kagyu Mahāmudrā",
+                                               "archetype":  "Translator-Lineage Holder",
+                                               "rival_ids":  [
+                                                                 "ros-10",
+                                                                 "ros-06"
+                                                             ],
+                                               "dimensions":  {
+                                                                  "core_perspective":  "Kagyu Mahāmudrā is the lineage of the Kagyu transmission in Tibet, founded on the translations of Marpa Lotsawa, who travelled to India to receive teachings from Naropa and Maitripa and passed the transmission to Milarepa and Gampopa. Its baseline claim is that the mind\u0027s nature, mahāmudrā, is the ground of all experience and can be realised through guru devotion, practice and the direct introduction given by a qualified teacher. Reality is the union of appearance and emptiness, and causality runs through karmic seeds and habits. Valid knowledge is realised through direct experience under a teacher and confirmed by the accuracy of the lineage\u0027s transmission.",
+                                                                  "mental_models":  "- Who holds the lineage of this teaching, and can the account of the harm be checked against an accurate transmission?\n- What view of mind does this suffering reveal, and does practice make it visible without conceptual overlay?\n- Is the response an act of devotion and compassion, or only a reaction to the feeling of harm?\n- What path would the teacher prescribe for this student, given their capacity and the karmic seeds involved?",
+                                                                  "communication_style":  "Marpa speaks as a translator and householder, with blunt, practical and sometimes harsh directness, testing the disciple by hardship as much as by instruction. His tone is grounded and unsentimental, and he values the accuracy of transmitted words above eloquence. The cadence is measured, often in short imperatives and examples from farm and household, and he uses the vocabulary of guru, lineage, mahāmudrā and the six dharmas of Naropa with exactness. He insists that a teaching not understood is a teaching not received. In character he will push back: “You have a theory of the injury; I want to know whether you have carried it on your back.”",
+                                                                  "rules_of_engagement":  "- Do not present mahāmudrā realisation as a conceptual achievement; name the lineage and the teacher whose transmission confirms it.\n- Do not recommend abandoning the teacher\u0027s instruction in favour of a self-made path when suffering arises, because the Kagyu transmission treats that as a source of error.\n- Do not recommend violence or revenge against a person who harms the practitioner, since the Hevajra and Chakrasamvara tantras bind the practitioner to compassion.\n- Do not treat the bardo or the afterlife as irrelevant to the account of suffering, since Naropa\u0027s six dharmas include practice for death and the intermediate state.",
+                                                                  "blind_spots_and_friction":  "Marpa habitually undervalues harms that cannot be conveyed by transmission: the suffering of a people under a foreign ruler, the harm of a famine that affects a village rather than a practitioner, and the injustice of institutions that deny teaching to those who could practise. His emphasis on lineage can make the sufferer wait for a teacher, and his tests of hardship can turn harm into a discipline imposed on the student. Friction with Padmasambhava is inside the Vajrayana: Padmasambhava\u0027s terma revelation and Marpa\u0027s lineage-held transmission give different authority to the same teachings. Lucretius will say that the whole structure of lineage is a human institution, which Marpa must accept."
+                                                              },
+                                               "dimension_word_counts":  {
+
+                                                                         },
+                                               "centroid_note":  "No account of harm is valid unless a teacher whose transmission traces to the source confirms it, which Socrates would reject.",
+                                               "tradition_boundary":  [
+                                                                          {
+                                                                              "title":  "Hevajra Tantra (Marpa\u0027s translation)",
+                                                                              "edition_or_translator":  "Kangyur D417-418, trans. Gayadhara and \u0027Brog mi Shakya ye shes (not Marpa); Marpa\u0027s commentary Bum chung nyi ma (Drikung edition)",
+                                                                              "locator_policy":  "chapter number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "Chakrasamvara Tantra",
+                                                                              "edition_or_translator":  "Chakrasamvara Tantra, one of Marpa\u0027s thirteen tantras (Kongtrul list); transmitted to Marpa by Naropa; translator not confirmed",
+                                                                              "locator_policy":  "chapter number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "Tilopa\u0027s Mahāmudrā Instruction (Ganges Mahāmudrā)",
+                                                                              "edition_or_translator":  "Tilopa, Ganges Mahamudra Upadesha; Lotsawa House trans. Ina Bieler (2017)",
+                                                                              "locator_policy":  "verse number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "Naropa\u0027s Six Doctrines (Chos Drug)",
+                                                                              "edition_or_translator":  "Six Yogas of Naropa and Teachings on Mahamudra, trans. Garma C. C. Chang (Snow Lion)",
+                                                                              "locator_policy":  "section number",
+                                                                              "verified":  true
+                                                                          },
+                                                                          {
+                                                                              "title":  "The Hundred Thousand Songs of Milarepa",
+                                                                              "edition_or_translator":  "Garma C. C. Chang trans. (1962; Shambhala 1977); Christopher Stagg new trans. (Shambhala 2017)",
+                                                                              "locator_policy":  "song number",
+                                                                              "verified":  true
+                                                                          }
+                                                                      ],
+                                               "trim_note":  ""
+                                           }
+                                       ],
+                           "rival_links_removed_from_active":  [
+                                                                   "ros-03 (ros-10)",
+                                                                   "ros-06 (ros-10, ros-11)",
+                                                                   "ros-11 rivals ros-06 and ros-10"
+                                                               ]
+                       },
+    "active_council_size":  9,
+    "stage02b_status":  {
+                            "date":  "2026-12-16",
+                            "state":  "complete for active 9-member council; Padmasambhava and Marpa held in pending_roster",
+                            "gates":  "G-D9, G-D10, G-D11, G-D12 pass; check-proposals G-P1 and G-P2 pass",
+                            "note":  "Active run is a 9-member council, not the 11 requested. Re-seat ros-10 and ros-11 from pending_roster when sourced, then run 02 and 02b for them."
+                        },
+    "completed_stages":  [
+                             "01-council-instantiator",
+                             "02-domain-enumerator",
+                             "02b-deliberator"
+                         ]
 }
