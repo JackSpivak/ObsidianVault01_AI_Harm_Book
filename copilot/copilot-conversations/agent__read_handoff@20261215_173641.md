@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down proposal"
-usage: '{"usedTokens":40735,"contextWindow":200000,"updatedAt":1797384949157}'
+usage: '{"usedTokens":41662,"contextWindow":200000,"updatedAt":1797385357412}'
 ---
 
 **user**: read handoff
@@ -252,3 +252,30 @@ I want to keep target of impact general - not just dul:Object - any entity seems
 If you confirm this wording, I can record it as an official decision in [[Decisions_Log]] (and add a short cross-reference note to the HISL/S47 row in [[v0.03.01 — Feature Roadmap and Change Ledger]] / the handoff open item 4) so it persists outside this chat. Reply with any wording tweaks, or “record it”.
 <!-- copilot-message {"tools":["glob (search)","Get-Content -LiteralPath \"00_Admin_and_Decisions\\Decisions_Log.md\" -Tail 60 (execute)"]} -->
 [Timestamp: 2026/12/15 18:34:53]
+
+**user**: 1, the dul:Entity is too broad as a target.  I think the target should be any of the set of sub-classes of dul:Entity
+2 confirm
+3. yes - open TBD
+[Timestamp: 2026/12/15 18:42:21]
+
+**ai**: Revised decision wording (incorporating your constraints):
+
+### 1. `ho:harmCategoryTargetOfImpact`
+- **Definition:** The kind of entity that is the bearer/recipient of harm in this HarmCategory — *who or what is harmed*.
+- **Subject level:** HarmCategory type property (category-local), not an assessed-harm instance and not a lens/perspective property.
+- **Value:** A specific `dul:Entity` subclass (class/IRI or controlled term naming a subclass of `dul:Entity`), **not `dul:Entity` itself** (too broad) and **not limited to `dul:Object`**. May include, as appropriate: natural person, natural collective, natural system, artificial person/agent, artificial collective, artificial system, event, process, situation, information object, description, social object, etc.
+- **Boundary:** Identifies the target/bearer *type* of the HarmCategory. It does not identify a specific assessed bearer instance, and it does not encode the dimension/capacity of harm or the organizational level/scope.
+
+### 2. `ho:harmCategoryDimensionOfImpact` (confirmed)
+- **Definition:** The primary dimension or capacity in which harm is manifested to that target — *how / in what respect the target is harmed* (the sphere of life, function, or ordering damaged).
+- **Subject level:** HarmCategory type property (category-local), not an assessed-harm instance and not a lens/perspective property.
+- **Value:** A controlled term/enum (canonical enum to be reconciled in a follow-up; examples: physical, psychological, financial, relational, epistemic, ontological, political, material, spiritual).
+- **Boundary:** Identifies the dimension of manifested harm. It does not encode the target entity type and does not encode organizational/social/spatial scale or emergent scope.
+
+### 3. `ho:harmCategoryOrganizationlLevelOfImpact` (deferred, open/TBD)
+- **Status:** Open/future (informative, TBD). *At what level of organization the impact manifests* (e.g. subcellular…organism…family/community/ecosystem/county/state/national/international/planetary). Deferred because it mixes biological organization, social/political scale, and emergent-scope concerns; not required to unblock the judgment signature now.
+
+**Effect:** Unblocks the v5 judgment signature for the “who/what is harmed” and “in what dimension manifested” axes. Supersedes the overloaded v5 use of `ho:domainOfImpact` for this slice; `ho:domainOfImpact` remains legacy in core schema until migration is decided. Remaining S47 items stay open (level/scope/locus/lens axes, enum reconciliation/migration).
+
+If this is the official wording, reply “record it” and I’ll add it to [[Decisions_Log]] (and cross-reference S47/handoff open item 4).
+[Timestamp: 2026/12/15 18:42:21]
