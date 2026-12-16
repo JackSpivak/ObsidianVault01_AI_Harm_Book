@@ -84,4 +84,5 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **scripts/check-critiques.ps1:** aligned consequence token new_leaf -> new_concept.
 - **scripts/export-ttl.ps1:** minimal v5 patches - filters broader_ids export by admission[].edge_decisions[] (exports only attested; drops/reports redundant/rejected; warns on missing decision), removes nodeType/1B emission/exemption, makes domain_of_impact legacy-only, updates known-field lists for v5 concept/proposal/admission fields.
 - **schemas/sample-ledger.json:** migrated to minimal v5-shaped sample (proposals/batches/admission/trace_readings, target/dimension, admitted_from_proposal_id, admitted_metadata_pending).
-- **Tests/fixtures:** scripts/tests/README.md annotated; existing 02b/03a/03b fixture JSONs and harnesses remain v4-shaped and still need migration/regeneration for full v5 coverage (follow-up).
+- **Tests/fixtures:** migrated 03b fixtures/harness to v5 (G-H3/G-H5/G-H6 only; hint/G-H2 cases removed) and verified pass (8/8). scripts/tests/README.md annotated. Remaining v4-shaped: 02b/03a fixture JSONs and harnesses (new_leaf/candidate_deltas/turn field names) - follow-up.
+
