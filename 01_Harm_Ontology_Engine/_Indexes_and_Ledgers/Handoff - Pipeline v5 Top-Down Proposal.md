@@ -4,9 +4,9 @@ status: developing
 tags: [handoff, pipeline-v5, proposal, top-down, HISL]
 aliases: [Pipeline v5 Top-Down Handoff]
 created: 2026-12-12
-updated: 2026-12-15
+updated: 2026-12-16
 workstream: Harm Ontology / pipeline v5 (top-down, tradition-attested classes)
-latest_session: "[[Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules]]"
+latest_session: "[[Session - 2026-12-16 Pipeline v5 Scope, Harm Definition and Commentary Boundary]]"
 parent_handoff: "[[Handoff - Harm Ontology]]"
 ---
 
@@ -97,7 +97,29 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
 - Imported terms: "role" and "function" were used without their sources. The grouping inventory must not repeat this. *Still open* (design note §5.4).
 - Confounds from the 2026-12-12 comparison (model mismatch, inventory shape) apply to any test of v5: a matched rerun is needed before v5 is compared with v4. *Still open.*
 
+## 2026-12-16 — scope, harm frame and commentary boundary (recorded)
+
+A separate thread from the top-down stage table: the **council-run harm pipeline** (the `hierarchical-harm-vocabulary-pipeline-v5` skill, run `hovoc-v5-classical-council-20261215-7c4e`). Settled and recorded in [[Decisions_Log]] (2026-12-16) and [[Session - 2026-12-16 Pipeline v5 Scope, Harm Definition and Commentary Boundary]]:
+
+- **Scope:** categories of harm, not harm. Harms are the instances the categories classify.
+- **Frame:** a harm is a setback to a target that a **perspective** assigns value to. Valuation is perspective-relative; no perspective is privileged; the bearer's own valuation is a perspective only where attestable. Kinds of target and perspective are proposed by the traditions. Setback forms: diminishment, destruction, obstruction, ruin, deprivation. Full text in SKILL.md "Domain Scope and Harm Definition".
+- **Boundary:** foundational texts (5–8, quote sources) plus qualifying academic commentary (support only). A quote may come from commentary only if its citation resolves to a foundational text in the member's boundary (`via_commentary`).
+- **Stage 02 text-checking:** coverage map, whole-text classification scan, axis statement. Foundational division rule: at least three core kinds, each stated in the member's texts as a basic category, none reducible to another.
+- **Skill and gate:** SKILL.md, modules 01 and 02, and `check-proposals.ps1` now carry these. Changelog Edit 20.
+
+**Gate state at close:** G-P1 fails on six Lucretius proposals (ros-06) that cite Bailey's introduction, which is commentary with no `via_commentary` block. G-P2 passes. Stage 02 has not been regenerated under the foundational division rule.
+
+**Open for the next session:**
+1. Repair the six Lucretius proposals: re-source to *De Rerum Natura*, or add a `via_commentary` block.
+2. Add `kind`, `aliases` and `harm_definition` to `schemas/ledger-schema.json` (not yet declared).
+3. Regenerate stage 02 under the foundational division rule, then redo 02b and 03.
+4. Source Padmasambhava and Marpa (`pending_roster`): Padmasambhava has no clean free primary text; Marpa's Chang Milarepa copy is OCR-garbled, Hevajra root tantra English is pending (84000), Chakrasamvara English not found.
+5. Check Part 2 note sections 1–5 and 9 against a saved transcript when one exists; sections 6–8 are marked paraphrase.
+
+The Part 2 design note is at `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 2 - Scope, Harm Definition, Boundary and Text-Checking Rules.md`.
+
 ## Read first
+0. [[Session - 2026-12-16 Pipeline v5 Scope, Harm Definition and Commentary Boundary]] — the council-run harm pipeline's settlements of 2026-12-16 (above).
 1. [[Design Note - Pipeline v5 - Top-Down Stage Table]] — the settlements, the stage and gate tables, G-A2, and the implementation order.
 2. [[Design Note - Pipeline v5 - Module Function Brief]] — the same design module by module: purpose, rationale, mechanics, 02's sequence, and the changed gates.
 3. [[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]] — the short record of what was settled and what awaits the author.
@@ -108,6 +130,7 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
 8. [[Decisions_Log]] — the 2026-12-12 failed-comparison entry.
 
 ## Previous sessions
+- [[Session - 2026-12-16 Pipeline v5 Scope, Harm Definition and Commentary Boundary]] — the council-run harm definition, categories-of-harm scope, commentary boundary, and text-checking steps.
 - [[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]] — the three verdicts and the stage table, proposed.
 - [[Session - 2026-12-12 Pipeline v5 Proposal (Top-Down Tradition-Attested Classes)]] — the top-down proposal, recorded as a direction.
 - 2026-12-12 — the Opening Share test, its failed comparison, and the v5 copy (see the design note and the Decisions_Log).

@@ -41,6 +41,31 @@ foreach($p in $proposals){
     if((Has $qr 'member_id') -and (Has $p 'source_member_id') -and (NonEmpty $qr.member_id) -and (NonEmpty $p.source_member_id) -and ([string]$qr.member_id -ne [string]$p.source_member_id)){
       $failures.Add("G-P1: '$id' quote_record.member_id does not match source_member_id")
     }
+    # Commentary-sourced quotes: must resolve to a foundational text in the member's boundary
+    $mem = $roster | Where-Object { [string]$_.id -eq [string]$qr.member_id } | Select-Object -First 1
+    $bnd = if($mem -and (Has $mem 'tradition_boundary')){ @($mem.tradition_boundary) } else { @() }
+    $foundTitles = @($bnd | Where-Object { [string]$_.kind -eq 'foundational' } | ForEach-Object { [string]$_.title })
+    if((Has $qr 'via_commentary') -and $null -ne $qr.via_commentary){
+      $vc = $qr.via_commentary
+      foreach($vf in @('commentary_title','passage','foundational_title','foundational_locator')){
+        if(-not (Has $vc $vf) -or -not (NonEmpty $vc.$vf)){ $failures.Add("G-P1: '$id' via_commentary missing '$vf'") }
+      }
+      $commTitles = @($bnd | Where-Object { [string]$_.kind -eq 'commentary' } | ForEach-Object { [string]$_.title })
+      if((Has $vc 'commentary_title') -and (NonEmpty $vc.commentary_title) -and ($vc.commentary_title -notin $commTitles)){ $failures.Add("G-P1: '$id' via_commentary.commentary_title not a commentary entry in member boundary") }
+      if((Has $vc 'foundational_title') -and (NonEmpty $vc.foundational_title) -and ($vc.foundational_title -notin $foundTitles)){ $failures.Add("G-P1: '$id' via_commentary.foundational_title not a kind=foundational entry in member boundary") }
+      $vkey = ([string]$vc.foundational_title -replace '\s*\(.*$','' -replace ',.*$','').Trim()
+      if((Has $qr 'source') -and (NonEmpty $qr.source) -and (NonEmpty $vkey) -and (-not ([string]$qr.source).Contains($vkey))){ $failures.Add("G-P1: '$id' quote_record.source does not name the foundational text it resolves to") }
+    } elseif((Has $qr 'source') -and (NonEmpty $qr.source)) {
+      $srcOk = $false
+      foreach($fe in @($bnd | Where-Object { [string]$_.kind -eq 'foundational' })){
+        $names = @([string]$fe.title) + @(@($fe.aliases) | ForEach-Object { [string]$_ })
+        foreach($nm in $names){
+          $key = ([string]$nm -replace '\s*\(.*$','' -replace ',.*$','').Trim()
+          if($key -and ([string]$qr.source).Contains($key)){ $srcOk = $true }
+        }
+      }
+      if(-not $srcOk){ $failures.Add("G-P1: '$id' quote_record.source does not name a kind=foundational text in the member's boundary") }
+    }
   }
   $round=[string]$p.proposal_round
   if($round -eq 'grouping'){

@@ -135,3 +135,12 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **Schema:** `roster[].tradition_boundary` (array, 5-8, item required title/edition_or_translator/locator_policy/verified) and `roster[].trim_note`; `tradition_boundary` added to roster required.
 - **SKILL.md:** new section 2a (tradition boundary, derived in stage 01, enforced by G-P1); stage 01 output and gate updated; stage 02 G-P1 names the boundary and verified/unverified citation rule.
 - **Not yet done:** the v5 run ledger `hovoc-v5-ancient-council-20261215-a3f1` does not yet carry `tradition_boundary` on its roster; it must be added before stage 02 G-P1 can run.
+
+### Edit 20 - domain scope, harm frame, commentary boundary, text-checking (2026-12-16)
+- **SKILL.md:** new section "Domain Scope and Harm Definition": scope is categories of harm, not harm; frame gives harm, perspective, target, setback forms (diminishment, destruction, obstruction, ruin, deprivation), bearer (examples "not limited to"), and the unattested-valuation note. Kinds of target and perspective are proposed by the traditions.
+- **SKILL.md, section 2a and stage 01:** boundary holds 5-8 foundational texts (`kind: foundational`) plus qualifying academic commentary (`kind: commentary`); commentary counts toward neither floor nor cap. Quotes may come from commentary only where the citation resolves to a foundational text in the boundary.
+- **SKILL.md, stage 02 and module 02:** text-coverage map, whole-text classification scan and axis statement added as stage 02 steps; commentary-quote rule added (`via_commentary`).
+- **Module 01:** source rule and rejection row updated for commentary; entry shape adds `kind`; floor and cap apply to foundational texts.
+- **scripts/check-proposals.ps1 (G-P1):** checks `via_commentary` (commentary entry and foundational entry in the member's boundary, and quote source names the foundational text); checks that a non-commentary quote source names a foundational boundary text, matching title main name or `aliases`.
+- **Verified:** run on `hovoc-v5-classical-council-20261215-7c4e`: 48 entries tagged `kind: foundational`; aliases added to Daodejing and Zhuangzi entries; G-P1 fails on six `ros-06` (Lucretius) proposals whose quote source is Bailey's introduction (commentary, no `via_commentary`). G-P2 passes.
+- **Not yet done:** `schemas/ledger-schema.json` does not declare `kind`, `aliases` or `harm_definition`; stage 02 not regenerated under the foundational division rule.

@@ -73,7 +73,7 @@ updated: 2026-12-16
 
 ## 6. Goods as the target of setback, and virtue as a good
 
-**Session wording (author):** "\"goods\" i believe is what Aristotle used to identify what things might be setback by a harm.  so a harm might be a diminishment, destruction, obstruction, ruining or deprivation of \"goods\" llike bad things (harms) happening to externalities, to the soul, and to the body"
+**Session wording (author, paraphrase; the verbatim message is not held in the session record and must be checked against a saved transcript):** the author proposed that "goods" is Aristotle's term for what a harm can set back, so that harm is a diminishment, destruction, obstruction, ruin or deprivation of goods, including goods of externals, of the soul, and of the body.
 
 **Session wording (author, later):** "if you think of virtues as being abstract \"goods\" then harm might be a diminishment, destruction, obstruction, ruining or deprivation of \"courage\""
 
@@ -86,7 +86,7 @@ updated: 2026-12-16
 
 ## 7. The domain targets are not closed, and the earlier kinds were a list of targets
 
-**Session wording (author):** "i disagree that these are different. each of your bullets is a category that expresses harm specifically by what target or thing or condition, etc is being set back"
+**Session wording (author, paraphrase; the verbatim message is not held in the session record and must be checked against a saved transcript):** the author disagreed that the earlier bullets were different in kind, since each names a category of harm by the target or condition set back.
 
 **Session wording (author, on the omitted kinds):** "why not system integrity and social position. certainly those exist and can receive setback"
 
@@ -99,9 +99,7 @@ updated: 2026-12-16
 
 ## 8. The boundary rule: a text must be checked for classifications across the whole work
 
-**Session wording (author):** "this seems to be too narrow an instruction to put in the skill and might not apply to other authors or traditions.  is there any instruction that would have enabled you to find this?"
-
-**Session wording (author):** "if I, II, V are the most likely for harm, why did you only read III?"
+**Session wording (author, paraphrase; the verbatim messages are not held in the session record and must be checked against a saved transcript):** the author judged a narrow rule about one author too specific for the skill, since it might not apply to other authors or traditions, and asked what instruction would have let the model find the missed passages. The author also asked why only Book III of Aristotle had been read, when Books I, II and V are the most likely sources for harm.
 
 - **Extended:** the Aristotle reading gap. Only Book III had been read, so the stage 02 proposals for Aristotle came from one book, and the goods classes in Book I.8 were missed.
 - **Accomplished:** the text-checking rule now has three steps for every boundary text: a coverage map (the full table of contents, with read parts marked), a whole-text classification scan (division language searched in every section), and an axis statement for each proposed division.
@@ -121,7 +119,7 @@ updated: 2026-12-16
 - **Enabled the model to represent:** interpretation, through commentary, without letting a paraphrase stand in for the member's own words.
 - **Distinctive:** the rule keeps the quote check on the primary text, and it moves the interpretation check to the commentary's citations.
 
-**Discussion.** The gate that checks quote resolution against the foundational text is not yet written into `check-proposals.ps1`. Until it is, the rule is in the skill but not enforced by the gate. This is an open item.
+**Discussion.** The gate now checks commentary quotes in `check-proposals.ps1` (G-P1): a `via_commentary` block must name a commentary entry and a foundational entry in the member's boundary, and the quote's source must name that foundational text. Running it on the active ledger found six Lucretius proposals whose source is Bailey's introduction, which is commentary with no `via_commentary` block. Those proposals fail until they are repaired.
 
 ---
 
@@ -131,6 +129,7 @@ updated: 2026-12-16
 - **Setback forms.** Whether the five forms (diminishment, destruction, obstruction, ruin, deprivation) stay in the definition or move to the proposal stage. The author's last answer was "yes", so they are in the definition for now.
 - **Target kinds with no council coverage.** System integrity and social position exist as targets; the council's texts may not speak to them. Record as coverage gaps, not as removed kinds.
 - **Aristotle's classification passages.** V.8 says "three kinds of injury" and lists four cases. The count has to be settled before any proposal from it is admitted.
-- **Gate for commentary quotes.** The check that a commentary-sourced quote resolves to its foundational text is not written.
+- **Commentary quote gate.** Written in `check-proposals.ps1`. Six Lucretius proposals (ros-06) cite commentary without a `via_commentary` block and currently fail G-P1. Repair is pending a decision: re-source them to De Rerum Natura, or add a `via_commentary` block with the passage the commentary cites.
+- **Entry kind and aliases.** Boundary entries now carry `kind` (all current entries are foundational) and, for Laozi and Zhuangzi, `aliases` for transliteration variants. Adding `kind` to the existing entries was a data change to the run ledger.
 - **Pending members.** Padmasambhava and Marpa have no clean source, and the rule's coverage map cannot be run for them yet.
 - **Skill and ledger alignment.** The ledger's stage 02 proposals were written under the earlier round-one rule and have not been regenerated under the foundational division rule.
