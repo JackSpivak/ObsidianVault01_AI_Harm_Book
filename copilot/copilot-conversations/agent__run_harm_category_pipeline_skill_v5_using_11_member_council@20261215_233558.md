@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Harm category pipeline council"
-usage: '{"usedTokens":823777,"contextWindow":1000000,"updatedAt":1797410364421}'
+usage: '{"usedTokens":828619,"contextWindow":1000000,"updatedAt":1797410995821}'
 ---
 
 **user**: run harm category pipeline skill v5 using:
@@ -1068,3 +1068,149 @@ To capture how different philosophical, legal, spiritual, and empirical traditio
 
 Do you want me to record the definition and the lens axis in that form, and note which varieties have no council tradition?
 [Timestamp: 2026/12/16 01:39:16]
+
+**user**: i disagree that these are different. each of your bullets is a category that expresses harm specifically by what target or thing or condition, etc is being set back
+[Timestamp: 2026/12/16 01:41:02]
+
+**ai**: You're right. Each of the eight varieties names a target, and that makes them target categories, not a separate lens. My earlier point was that they sort harm by normative frame. But every frame I listed was defined by what it protects, so the frame and the target come to the same thing.
+
+Stated by target, the eight are:
+
+- **Welfare/hedonic:** felt experience (pain, pleasure, felt happiness)
+- **Interest/rights:** a protected interest or right
+- **Capability:** a capacity or functioning
+- **Relational:** a relation, trust, or reciprocity
+- **Dignitary:** moral standing and agency
+- **Spiritual/karmic:** the state of consciousness or soul, or alignment with a divine or cosmic order
+- **Systemic/epistemic:** social position, voice, or access
+- **Probabilistic:** system integrity or a population's state
+
+This changes the target axis. My four-way split (asset, condition, behaviour, quality) is too coarse, because "condition" would have to cover felt experience, relations, moral standing, and system state at once. The target axis needs to name the kind of thing set back, and the eight varieties are a candidate list of those kinds.
+
+It also undercuts the lens axis I proposed. If the eight are all target categories, they belong on the target axis, and the vault's design note's lens axes (social scope, altitude, moral circle) are a separate question about who is counted.
+
+So the target axis would hold the eight target kinds, and the setback forms (diminishment, destruction, obstruction, ruin, deprivation) would sit on their own axis. The texts still have to supply the categories under each target kind, and the council can speak to some kinds (felt experience, capacity, relation, moral standing, soul) but not others (system integrity, social position).
+
+Shall I record the target axis as these eight kinds, with the setback forms as a separate axis?
+[Timestamp: 2026/12/16 01:41:02]
+
+**user**: why not system integrity and social position. certainly those exist and can receive setback
+[Timestamp: 2026/12/16 01:42:31]
+
+**ai**: They should be on the target axis. Saying the council can't speak to them was a claim about our texts, not about whether they exist or can be set back. Social position and system integrity are real targets, and a harm to either is a harm.
+
+The issue is where the texts supply content. Social position is addressed in some of the council's texts, though not as a named category:
+- **Confucius:** the proper role of ruler, subject, parent, and child, and harm as the breach of those roles.
+- **Zhuangzi:** the harms of social and political hierarchy (the conscripted labourer, the child sold into service).
+- **Lao-tzu:** the harm of rulers who govern by prohibition, and the margins where the poor and conscripted suffer.
+
+System integrity is less covered. Lucretius and Aristotle come closest, through natural order and the functioning of the polis, but neither treats a system's integrity as a target. That gap is real, not a matter of definition.
+
+So the target axis should have all eight kinds. For each one, the ledger records which members' texts supply categories under it, and which kinds have no council coverage yet. A kind with no coverage stays on the axis as an open slot, not a removed one.
+
+Do you want the target axis recorded with all eight kinds, and the coverage recorded under each?
+[Timestamp: 2026/12/16 01:42:31]
+
+**user**: my problem here is that i do not want to be naming the kinds.  that is exactly what we want the tradition to be proposing!
+
+i only provided these to help arrive at a better definition of what harm entails.  i was thinking that we could use an improved definition to make our domain scope more specific without actually specifying the kinds that we are trying to identify and emit
+[Timestamp: 2026/12/16 01:45:10]
+
+**ai**: Agreed. The definition should say what harm is, and leave the kinds of harm for the traditions to propose. Here is a version that does that.
+
+**Definition for the domain scope:**
+
+> Harm is a setback to a target that a bearer needs or wants. A setback is a loss, reduction, obstruction, or ruin of the target's presence, quality, use, or availability to the bearer. A bearer is any entity that can have such targets: a person, a collective, a living system, or an artificial person, collection, or system.
+
+**What this leaves open:**
+- The kinds of target. The definition says "a target," not which kinds.
+- The kinds of setback. "Loss, reduction, obstruction, or ruin" describes what a setback does to a target, but a tradition may propose more specific forms.
+- Whether the value is the bearer's own or assigned from outside. The definition says "needs or wants," and this is still open. Settling it means taking a position on whose need or want counts. If you want that left open too, the scope has to say so.
+
+**Points to decide:**
+1. Whether to keep the setback words in the definition, or move them into the proposal stage, so the traditions name them too. Keeping them in gives the definition more content. Moving them out keeps it closer to a pure scope statement.
+2. Whether "needs or wants" is enough, or whether the definition should also say "or is valued by a tradition or institution."
+
+Which of these should I settle before the definition goes into the ledger?
+[Timestamp: 2026/12/16 01:45:10]
+
+**user**: needs or wants or values or needs, wants or values access to
+[Timestamp: 2026/12/16 01:45:59]
+
+**ai**: Here is the definition with that valuation wording in place:
+
+> Harm is a setback to a target that a bearer needs, wants, values, or values access to. A setback is a loss, reduction, obstruction, or ruin of the target's presence, quality, use, or availability to the bearer. A bearer is any entity that can have such targets: a person, a collective, a living system, or an artificial person, collection, or system.
+
+"Values access to" covers targets the bearer doesn't yet have but is entitled to, or that others control. That makes the scope include deprivation and exclusion, not only losses of something held.
+
+Two points remain open:
+1. Whether the valuation is the bearer's own, or can be assigned by a tradition or institution. "Values" leaves that open, and it's the main unresolved question.
+2. Whether the setback words stay in the definition or move to the proposal stage.
+
+Should I record this version in the ledger, or settle those two points first?
+[Timestamp: 2026/12/16 01:45:59]
+
+**user**: not yet.  above you proposed a definition that actually went farther to define its own language expllicitly
+
+A harm is a setback to a target that a bearer needs or wants. A target can be an asset (something possessed or available), a condition (a state of the body, mind, or a relation), a behaviour (an activity or capacity to act), or a quality (a trait of character, a standing, or an excellence). A setback is any of: diminishment (the target is reduced in degree), destruction (the target ceases to exist), obstruction (the target is prevented from being realised or used), ruin (the target is lost in a way that cannot be restored), or deprivation (the bearer is kept from a target it needs or wants).
+[Timestamp: 2026/12/16 01:47:48]
+
+**ai**: You're right that the earlier version was more useful, because it defined its own terms. The problem is that it also listed four target kinds, which you don't want. So the fix is to keep the explicit definitions and drop the list.
+
+Here is a version that does both:
+
+> A **harm** is a setback to a target that a bearer needs, wants, values, or values access to.
+> A **target** is anything a bearer needs, wants, values, or values access to. The kinds of target are not fixed here.
+> A **setback** is a change that leaves the bearer with less of a target than it needs, wants, values, or values access to. Setbacks take these forms: **diminishment** (the target is reduced in degree), **destruction** (the target ceases to exist), **obstruction** (the target is prevented from being realised or used), **ruin** (the target is lost in a way that cannot be restored), and **deprivation** (the bearer is kept from a target it needs, wants, values, or values access to).
+> A **bearer** is any entity that can have targets: a person, a collective, a living system, or an artificial person, collection, or system.
+
+What this keeps: explicit term definitions, and the setback forms, which are how a setback works rather than what is set back. What it drops: the four target kinds.
+
+Open question: are the five setback forms part of the definition, or should the traditions propose them too? Keeping them gives the definition content. Moving them out keeps the scope to what harm is, and leaves how it happens to the texts.
+[Timestamp: 2026/12/16 01:47:48]
+
+**user**: yes.  so blend the styles of your earlier and later versions and remove the kinds
+[Timestamp: 2026/12/16 01:48:22]
+
+**ai**: Here is the blended definition. It keeps the explicit term definitions, keeps the five setback forms as you asked, and drops the target kinds.
+
+> A **harm** is a setback to a target that a bearer needs, wants, values, or values access to.
+>
+> A **target** is anything a bearer needs, wants, values, or values access to. The kinds of target are not fixed here.
+>
+> A **setback** is a change that leaves a bearer with less of a target than it needs, wants, values, or values access to. A setback takes one of these forms:
+> - **diminishment:** the target is reduced in degree.
+> - **destruction:** the target ceases to exist.
+> - **obstruction:** the target is prevented from being realised or used.
+> - **ruin:** the target is lost in a way that cannot be restored.
+> - **deprivation:** the bearer is kept from a target it needs, wants, values, or values access to.
+>
+> A **bearer** is any entity that can have targets: a person, a collective, a living system, or an artificial person, collection, or system.
+
+Still open, and not decided here: whether the valuation is the bearer's own or can be assigned by a tradition or institution. "Values" doesn't settle that.
+
+Do you want this recorded in the ledger now, with the valuation question left open?
+[Timestamp: 2026/12/16 01:48:22]
+
+**user**: A bearer is any entity that can have targets: examples include but are not limited to - a person, a collective, a living system, or an artificial person, collection, or system.
+[Timestamp: 2026/12/16 01:49:52]
+
+**ai**: Here is the full definition with your change to the bearer line:
+
+> A **harm** is a setback to a target that a bearer needs, wants, values, or values access to.
+>
+> A **target** is anything a bearer needs, wants, values, or values access to. The kinds of target are not fixed here.
+>
+> A **setback** is a change that leaves a bearer with less of a target than it needs, wants, values, or values access to. A setback takes one of these forms:
+> - **diminishment:** the target is reduced in degree.
+> - **destruction:** the target ceases to exist.
+> - **obstruction:** the target is prevented from being realised or used.
+> - **ruin:** the target is lost in a way that cannot be restored.
+> - **deprivation:** the bearer is kept from a target it needs, wants, values, or values access to.
+>
+> A **bearer** is any entity that can have targets. Examples include, but are not limited to, a person, a collective, a living system, or an artificial person, collection, or system.
+
+The valuation question is still open: whether the valuation is the bearer's own or can be assigned by a tradition or institution.
+
+Do you want this recorded in the ledger with that question left open?
+[Timestamp: 2026/12/16 01:49:52]
