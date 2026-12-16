@@ -60,7 +60,7 @@ Admit the deliberated proposal batch into `ledger.concepts`, then realise the co
 ### Phase B - Discovery loop (intentional iteration)
 Discovery is iterated on purpose, not by a one-off synthesis sweep. Each discovery round is a fresh offer round, not a re-enumeration of the existing set. The admitted set is the concept set; new concepts arise from admitted rounds and from Phase C realisation.
 
-1. **Round trigger.** After Phase 0 admission of batch N and Phase C realisation settle, start round N+1 by returning to 02 (Pass A and Pass B) with the scope narrowed to territory not yet covered by admitted concepts. Proposals stay isolated per member, as in round 1.
+1. **Round trigger.** After Phase 0 admission of batch N and Phase C realisation settle, start round N+1 by returning to 02 (Pass A and Pass B) with the scope narrowed to territory not yet covered by admitted concepts. Proposals stay isolated per member, as in round 1. Scope narrowing does not exclude higher nodes: a round may propose a grouping above admitted concepts, which is then a parent for 03b placement.
 2. **Distinctness.** Compare every new proposal against this run's admitted concepts (`ledger.concepts`) only. A proposal duplicating an admitted concept is rejected with reason, not admitted. Prior runs and named vocabularies are not compared.
 3. **Admission.** Round N+1 proposals go through 02b (deliberation), Phase 0 admission (G-A1 to G-A3), and Phase C, exactly as round 1.
 4. **Yield.** After each round compute `marginal_yield_pct = (new_distinct_concepts_admitted_in_round / total_concepts_before_round) * 100`.
