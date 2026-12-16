@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm category pipeline resume"
-usage: '{"usedTokens":118623,"contextWindow":200000,"updatedAt":1797446203813}'
+usage: '{"usedTokens":127636,"contextWindow":200000,"updatedAt":1797446669465}'
 ---
 
 **user**: can you resume harm category pipeline from where we left off?
@@ -1010,3 +1010,257 @@ The formation rule forces: `harm_reading.setback_form = deprivation/loss/impairm
 
 Same for NE V: not `Voluntary/involuntary`, but `Wrongful setbacks in voluntary and involuntary transactions` (or a tighter articulation supported by the quote).
 [Timestamp: 2026/12/16 11:36:21]
+
+**user**: yes.  lets run it fresh for aristotle again
+[Timestamp: 2026/12/16 11:38:39]
+
+**ai**: 
+
+## Fresh run (draft method) — Aristotle / Peripatetic
+
+Scope: categories of harm. No skill files changed. Sources used: NE I.8 (Ross, Wikisource, checked), Rhetoric I.5 and I.13 (Roberts, MIT Classics, located), NE V.2 and V.8 (Ross, Wikisource, checked earlier). Not a full-corpus scan.
+
+### Discovery (commentary/map, not evidence)
+Scholarly loci pointed to NE I.8 and Rhetoric I.5 for the goods division; harm as privation/loss of goods; soul harms ranked most serious (interpretive synthesis, needs primary support where claimed).
+
+---
+
+## Axis A — Valued target set back (top organizing principle of division)
+*Principle:* classify harms by the valued good/target whose setback they are.
+
+### A1. Setbacks to external goods
+- **prefLabel:** Setbacks to external goods
+- **gloss:** Harm as loss, deprivation, diminishment, or impairment of goods outside the self that the perspective values as constituents of flourishing.
+- **harm_reading:** perspective=Peripatetic/Aristotelian; valued_target=external goods (good birth, friends, wealth/money, honour, reputation, political standing); setback_form=deprivation/diminishment/loss/ruin (mixed); bearer=human being (and by extension household/polis); text_support=Rhetoric I.5 lists external constituents and labels them "external" ("Good birth, friends, money, and honour are external"); NE I.8 divides goods into external/body/soul; interpretation=the texts divide goods, not harms; the harm category is formed by the setback/privation bridge under the run definition.
+- **quote_record (primary anchor):** NE I.8, 1098b12–14, Ross: "Now goods have been divided into three classes, and some are described as external, others as relating to soul or to body; we call those that relate to soul most properly and truly goods..."
+- **quote_record (support):** Rhetoric I.5, Roberts: "Goods of the soul and of the body are internal. Good birth, friends, money, and honour are external."
+- **status:** proposed (articulated harm category; bridge interpretive).
+
+### A2. Setbacks to bodily goods
+- **prefLabel:** Setbacks to bodily goods
+- **gloss:** Harm as loss, impairment, injury, or diminishment of bodily goods needed for flourishing.
+- **harm_reading:** valued_target=bodily goods (health, beauty, strength, stature, athletic powers, pleasure as listed); setback_form=diminishment/destruction/deprivation; bearer=human body/person; text_support=NE I.8 names goods relating to body; Rhetoric I.5 lists bodily excellences (health, beauty, strength, large stature, athletic powers); interpretation=setback/privation bridge.
+- **quote_record:** NE I.8, 1098b12–14 (same division passage; body class stated).
+- **quote_record (support):** Rhetoric I.5, Roberts: "such bodily excellences as health, beauty, strength, large stature, athletic powers..."
+- **status:** proposed.
+
+### A3. Setbacks to goods of the soul
+- **prefLabel:** Setbacks to goods of the soul
+- **gloss:** Harm as damage, corruption, deprivation, or impairment of soul goods, especially virtue and rational/psychical activity.
+- **harm_reading:** valued_target=goods of the soul (virtue, psychical actions and activities, rational activity); setback_form=corruption/deprivation/ruin/impairment; bearer=human soul/person; text_support=NE I.8 calls soul goods "most properly and truly goods" and classes psychical actions/activities as relating to soul; interpretation=soul-harm-as-most-serious is supported by this ranking but the full "privation of eudaimonia" formulation needs further primary anchoring (NE I.7/ergon argument).
+- **quote_record:** NE I.8, 1098b12–16, Ross: "we call those that relate to soul most properly and truly goods, and psychical actions and activities we class as relating to soul."
+- **status:** proposed.
+
+**A-axis note:** A1–A3 are the top organizing categories on the target axis. The privation/setback bridge is explicit and interpretive where the texts state goods rather than harms. Ranking (soul most serious) is recorded as a tradition claim needing fuller anchoring.
+
+---
+
+## Axis B — Bearer / scope of wrong (who is set back)
+*Principle:* classify wrongs/harm by whose good is set back.
+
+### B1. Setbacks to one or more definite persons
+- **prefLabel:** Setbacks to one or more definite persons
+- **gloss:** Wrongful harm done to a definite person, affecting that person's goods.
+- **harm_reading:** perspective=Aristotelian civic/legal; valued_target=the affected person's goods (forms of harm as explained by goods/evils); setback_form=actual harm/injury (mixed); bearer=definite person; text_support=Rhetoric I.13 states division into acts affecting the community or some one of its members and gives examples (adultery, assault); also defines being wronged as intentional injury causing actual harm against one's will.
+- **quote_record:** Rhetoric I.13, Roberts: "The actions that we ought to do or not to do have also been divided into two classes as affecting either the whole community or some one of its members... The man who is guilty of adultery or assault is doing wrong to some definite person; the man who avoids service in the army is doing wrong to the community."
+- **status:** proposed.
+
+### B2. Setbacks to the community
+- **prefLabel:** Setbacks to the community
+- **gloss:** Wrongful harm done to the community, affecting shared/public goods.
+- **harm_reading:** valued_target=community/common goods; setback_form=harm/wrong/injury to community; bearer=community/polis; text_support=same Rhetoric I.13 division; example=avoiding military service.
+- **quote_record:** Rhetoric I.13, Roberts (same passage): "the man who avoids service in the army is doing wrong to the community. Thus the whole class of unjust actions may be divided into two classes, those affecting the community, and those affecting one or more other persons."
+- **status:** proposed.
+
+**B-axis note:** Rhetoric also gives a harm definition: "being wronged must consist in having an injury done to you by some one who intends to do it... (1) suffer actual harm, (2) suffer it against his will" (Rhetoric I.13). That supports the harm-reading bridge but is a definition, not a category.
+
+---
+
+## Axis C — Mode / process of wrongful setback in transactions
+*Principle:* classify transaction harms by how they occur.
+
+### C1. Wrongful setbacks in involuntary transactions
+- **prefLabel:** Wrongful setbacks in involuntary transactions
+- **gloss:** Harms/injustices in transactions where the wronged party did not consent, divided by mode.
+- **harm_reading:** perspective=Aristotelian justice in transactions; valued_target=what is due in transactions (property, body, life, liberty, standing, marriage relation); setback_form=deprivation/destruction/injury/ruin (by act type); bearer=person wronged in transaction; text_support=NE V.2 states two divisions of transactions and lists involuntary clandestine/violent acts.
+- **quote_record:** NE V.2, 1131a, Ross: "Of this there are two divisions; of transactions (1) some are voluntary and (2) others involuntary... of the involuntary (a) some are clandestine, such as theft, adultery, poisoning, procuring, enticement of slaves, assassination, false witness, and (b) others are violent, such as assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult."
+- **child categories (under C1):**
+  - **C1a. Setbacks by clandestine wrongdoing** (theft, adultery, poisoning, false witness, etc.)
+  - **C1b. Setbacks by violent wrongdoing** (assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult)
+- **status:** proposed.
+
+### C2. Wrongful setbacks by culpability/knowledge state
+- **prefLabel:** Wrongful setbacks by culpability and knowledge state
+- **gloss:** Injuries distinguished by whether they were contrary to reasonable expectation, mistaken, done in anger/passion without deliberation, or chosen.
+- **harm_reading:** valued_target=person harmed in transaction; setback_form=injury/harmful act; bearer=person acted on; text_support=NE V.8 names "three kinds of injury in transactions between man and man" and distinguishes misadventure, mistake, act of injustice in passion, and chosen unjust act.
+- **quote_record:** NE V.8, 1135b, Ross: "Thus there are three kinds of injury in transactions between man and man... (1) the injury takes place contrary to reasonable expectation, it is a misadventure. When (2) it is not contrary to reasonable expectation, but does not imply vice, it is a mistake... When (3) he acts with knowledge but not after deliberation, it is an act of injustice..."
+- **status:** proposed (separate axis from C1; do not merge).
+
+**C-axis note:** C1 and C2 are real Aristotle groupings but not the top target-axis organizing categories. They sit on mechanism/mode and culpability axes.
+
+---
+
+## Not included as harm-category groupings
+- **Written vs unwritten wrong conduct** (Rhetoric I.13): norm-source axis; useful boundary, but not a setback category unless restated by harmed target.
+- **Distribution of goods** (NE V.3): justice mechanism, not a harm category.
+
+## What improved
+- Categories are articulated as harm categories ("Setbacks to..." / "Wrongful setbacks..."), not bare targets or distinctions.
+- Axis/principle of division is recorded separately.
+- Target-side goods division is captured as top organizing categories via explicit bridge.
+- Other-axis divisions are kept separate instead of flattened into one list.
+<!-- copilot-message {"tools":["$script = @\" `$f=Join-Path `$env:TEMP 'aristotle_rhet_b1.txt' `$t=Get-Content -LiteralPath `$f -Raw `$i = `$t.IndexOf(\"\"The actions that we ought to do or not to do have also been divided into two classes\"\") if(`$i -lt 0){ 'NOT FOUND' } else { (`$t.Substring(`$i, 900) -replace '\\s+',' ') } \"@ Set-Content -LiteralPath (Join-Path $env:TEMP 'scan7.ps1') -Value $script -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:TEMP 'scan7.ps1') | Out-String -Width 700 (execute)","$script = @' $f=Join-Path $env:TEMP 'aristotle_rhet_b1.txt' $t=Get-Content -LiteralPath $f -Raw $i = $t.IndexOf('The actions that we ought to do or not to do have also been divided into two classes') if($i -lt 0){ 'NOT FOUND' } else { ($t.Substring($i, 1000) -replace '\\s+',' ') } '@ Set-Content -LiteralPath (Join-Path $env:TEMP 'scan7.ps1') -Value $script -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:TEMP 'scan7.ps1') | Out-String -Width 700 (execute)","$script = @' $f=Join-Path $env:TEMP 'aristotle_rhet_b1.txt' $t=Get-Content -LiteralPath $f -Raw $i = $t.IndexOf('divided into two classes as affecting either the whole community') if($i -lt 0){ 'NOT FOUND' } else { ($t.Substring([Math]::Max(0,$i-200), 1100) -replace '\\s+',' ') } '@ Set-Content -LiteralPath (Join-Path $env:TEMP 'scan7.ps1') -Value $script -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:TEMP 'scan7.ps1') | Out-String -Width 700 (execute)","$script = @' $f=Join-Path $env:TEMP 'aristotle_rhet_b1.txt' $t=Get-Content -LiteralPath $f -Raw $i = $t.IndexOf('doing wrong to the community') if($i -lt 0){ 'NOT FOUND' } else { ($t.Substring([Math]::Max(0,$i-500), 1200) -replace '\\s+',' ') } '@ Set-Content -LiteralPath (Join-Path $env:TEMP 'scan8.ps1') -Value $script -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:TEMP 'scan8.ps1') | Out-String -Width 700 (execute)"]} -->
+[Timestamp: 2026/12/16 11:38:39]
+
+**user**: could you rerun this and also show our explanation, traditionhistoricalNote, skos:example, and citation
+[Timestamp: 2026/12/16 11:43:05]
+
+**ai**: 
+
+## Fresh rerun (draft method) — Aristotle / Peripatetic
+
+No skill files changed. Method applied: relevance-first boundary, commentary-as-map, target-side + harm-side scan, harm-reading bridge, passage rule, articulated harm-category form.
+
+**Boundary (relevance):** *Nicomachean Ethics* (Ross 1925, Wikisource) — `value_theory/harm_division/harm_instance`, verified for loci used. *Rhetoric* (W. Rhys Roberts, MIT Classics) — `value_theory/harm_definition/harm_division`, located/checked for loci used (formal edition verification still needed). *Politics* — candidate `harm_instance`, unverified, not scanned. Commentary entry not yet selected; discovery used user-supplied scholarly synthesis as map only.
+
+**Discovery note (commentary/map, not evidence):** Scholarly synthesis locates a Peripatetic goods division (NE I.8, Rhetoric I.5) and interprets harm as privation/loss of those goods; soul harms ranked most serious. Used only to locate primary passages.
+
+---
+
+### A1. Setbacks to external goods
+- **Axis (organizing principle):** valued target set back.
+- **prefLabel:** Setbacks to external goods
+- **explanation (skos:definition/scopeNote):** Harm as loss, deprivation, diminishment, or impairment of external goods that an Aristotelian perspective values as constituents of flourishing, including wealth, friends, honour, and political standing. The category is formed by a setback/privation bridge from Aristotle's division of goods; the text states the goods division directly, not the harm label.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** In Peripatetic ethics, external goods are classed as goods outside soul and body and as constituents of happiness, but ranked below goods of the soul. Aristotle states this tripartite division in *Nicomachean Ethics* I.8 and restates the external/internal distinction in *Rhetoric* I.5 when defining happiness for deliberative rhetoric.
+- **skos:example:**
+  - Loss of wealth or property.
+  - Loss of friends.
+  - Loss of honour, reputation, or political standing.
+  - Loss of good birth/status (as named by Rhetoric I.5).
+- **citation:**
+  - `dcterms:source`: Aristotle, *Nicomachean Ethics* I.8, 1098b12–14 (Ross trans., Wikisource).
+  - `dcterms:bibliographicCitation`: Aristotle. *Nicomachean Ethics*. Trans. W. D. Ross. Oxford: Oxford University Press, 1925. Book I.8, 1098b12–14.
+  - `dcterms:bibliographicCitation`: Aristotle. *Rhetoric*. Trans. W. Rhys Roberts. In *The Works of Aristotle*, vol. 11. Oxford: Clarendon Press, 1924. Book I.5.
+- **quote_record:** "Now goods have been divided into three classes, and some are described as external, others as relating to soul or to body..." (NE I.8, Ross). Support: "Goods of the soul and of the body are internal. Good birth, friends, money, and honour are external." (Rhetoric I.5, Roberts).
+- **harm_reading:** valued_target=external goods; setback_form=deprivation/loss/diminishment/ruin; bearer=person/household/polis; text_support=direct goods division; interpretation=harm = setback/privation of valued good (bridge).
+
+### A2. Setbacks to bodily goods
+- **Axis:** valued target set back.
+- **prefLabel:** Setbacks to bodily goods
+- **explanation (skos:definition/scopeNote):** Harm as injury, illness, loss, weakening, or impairment of bodily goods that the Aristotelian perspective values as constituents of flourishing. The category covers setbacks to the body's condition and capacities, not setbacks to external goods or to soul/virtue except where a bodily setback causes them.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** Aristotle classifies bodily goods alongside soul and external goods in *Nicomachean Ethics* I.8 and lists bodily excellences in *Rhetoric* I.5 as constituents of happiness. In the Peripatetic ranking, bodily goods are genuine goods but below soul goods.
+- **skos:example:**
+  - Illness or loss of health.
+  - Loss of strength or athletic capacity.
+  - Injury or impairment of bodily function.
+  - Loss of beauty or stature (as named by Rhetoric I.5).
+- **citation:**
+  - `dcterms:source`: Aristotle, *Nicomachean Ethics* I.8, 1098b12–14 (Ross trans., Wikisource).
+  - `dcterms:bibliographicCitation`: Aristotle. *Nicomachean Ethics*. Trans. W. D. Ross. Oxford: Oxford University Press, 1925. Book I.8.
+  - `dcterms:bibliographicCitation`: Aristotle. *Rhetoric*. Trans. W. Rhys Roberts. Oxford: Clarendon Press, 1924. Book I.5.
+- **quote_record:** "Now goods have been divided into three classes..." (NE I.8, Ross). Support: "such bodily excellences as health, beauty, strength, large stature, athletic powers..." (Rhetoric I.5, Roberts).
+- **harm_reading:** valued_target=bodily goods; setback_form=injury/illness/loss/diminishment/destruction; bearer=human person/body; text_support=direct goods division and bodily list; interpretation=privation/setback bridge.
+
+### A3. Setbacks to goods of the soul
+- **Axis:** valued target set back.
+- **prefLabel:** Setbacks to goods of the soul
+- **explanation (skos:definition/scopeNote):** Harm as corruption, impairment, deprivation, or ruin of goods of the soul, especially virtue and rational/psychical activity through which a human being flourishes. Under the Aristotelian ranking this is the most serious class of setback because soul goods are the most properly goods.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** Aristotle treats soul goods as the most properly and truly goods in *Nicomachean Ethics* I.8 and identifies psychical actions and activities as goods of the soul. The broader Peripatetic/Platonic comparison (e.g. injustice harms the soul) supports seriousness ranking, but that comparative claim requires its own primary anchor before admission as a settled tradition claim.
+- **skos:example:**
+  - Corruption of virtue or character.
+  - Impairment of rational activity/practical wisdom.
+  - Loss of the capacity for virtuous activity constitutive of flourishing.
+- **citation:**
+  - `dcterms:source`: Aristotle, *Nicomachean Ethics* I.8, 1098b12–16 (Ross trans., Wikisource).
+  - `dcterms:bibliographicCitation`: Aristotle. *Nicomachean Ethics*. Trans. W. D. Ross. Oxford: Oxford University Press, 1925. Book I.8, 1098b12–16.
+- **quote_record:** "we call those that relate to soul most properly and truly goods, and psychical actions and activities we class as relating to soul." (NE I.8, Ross).
+- **harm_reading:** valued_target=soul goods/virtue/rational activity; setback_form=corruption/deprivation/ruin/impairment; bearer=human soul/person; text_support=direct ranking and classification; interpretation=harm-category articulation by setback bridge; "most serious" follows from ranking but eudaimonia/privation formula needs NE I.7 anchor.
+
+---
+
+### B1. Setbacks to a definite person by wrongful injury
+- **Axis:** bearer/scope of wrong.
+- **prefLabel:** Setbacks to a definite person by wrongful injury
+- **explanation (skos:definition/scopeNote):** A wrongful harm affecting one or more definite persons, where the wrongdoer intentionally causes actual harm against the person's will.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** In *Rhetoric* I.13 Aristotle distinguishes wrongs affecting a definite person from wrongs affecting the community, as part of forensic treatment of injustice and wrongdoing.
+- **skos:example:**
+  - Assault against a person.
+  - Adultery as a wrong against a definite person (Aristotle's example).
+- **citation:**
+  - `dcterms:source`: Aristotle, *Rhetoric* I.13 (Roberts trans., MIT Classics).
+  - `dcterms:bibliographicCitation`: Aristotle. *Rhetoric*. Trans. W. Rhys Roberts. Oxford: Clarendon Press, 1924. Book I.13.
+- **quote_record:** "The actions that we ought to do or not to do have also been divided into two classes as affecting either the whole community or some one of its members... The man who is guilty of adultery or assault is doing wrong to some definite person..." Also: "'being wronged' must consist in having an injury done to you by some one who intends to do it... (1) suffer actual harm, (2) suffer it against his will." (Rhetoric I.13, Roberts).
+- **harm_reading:** valued_target=person's goods; setback_form=actual injury/harm; bearer=definite person; text_support=direct division and definition; interpretation=minimal.
+
+### B2. Setbacks to the community by wrongful injury
+- **Axis:** bearer/scope of wrong.
+- **prefLabel:** Setbacks to the community by wrongful injury
+- **explanation (skos:definition/scopeNote):** A wrongful harm affecting the whole community, where an act injures shared or public goods.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** Aristotle pairs community-directed wrong with person-directed wrong in *Rhetoric* I.13, treating both as unjust actions but distinguished by bearer.
+- **skos:example:**
+  - Avoiding military service (Aristotle's example).
+  - Public wrongs that injure the common body.
+- **citation:**
+  - `dcterms:source`: Aristotle, *Rhetoric* I.13 (Roberts trans., MIT Classics).
+  - `dcterms:bibliographicCitation`: Aristotle. *Rhetoric*. Trans. W. Rhys Roberts. Oxford: Clarendon Press, 1924. Book I.13.
+- **quote_record:** "the man who avoids service in the army is doing wrong to the community. Thus the whole class of unjust actions may be divided into two classes, those affecting the community, and those affecting one or more other persons." (Rhetoric I.13, Roberts).
+- **harm_reading:** valued_target=community/common goods; setback_form=wrongful injury/harm; bearer=community; text_support=direct; interpretation=minimal.
+
+---
+
+### C1. Wrongful setbacks in involuntary transactions
+- **Axis:** mechanism/mode in transactions.
+- **prefLabel:** Wrongful setbacks in involuntary transactions
+- **explanation (skos:definition/scopeNote):** Harmful injustice arising in transactions where one party does not consent, classified by whether the wrongful act is concealed or violent.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** In *Nicomachean Ethics* V.2 Aristotle divides particular justice in transactions into voluntary and involuntary, then divides involuntary transactions into clandestine and violent forms, giving canonical examples.
+- **skos:example:**
+  - Theft, adultery, poisoning, false witness (clandestine).
+  - Assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult (violent).
+- **citation:**
+  - `dcterms:source`: Aristotle, *Nicomachean Ethics* V.2, 1131a (Ross trans., Wikisource).
+  - `dcterms:bibliographicCitation`: Aristotle. *Nicomachean Ethics*. Trans. W. D. Ross. Oxford: Oxford University Press, 1925. Book V.2, 1131a.
+- **quote_record:** "Of this there are two divisions; of transactions (1) some are voluntary and (2) others involuntary... (a) some are clandestine, such as theft, adultery, poisoning, procuring, enticement of slaves, assassination, false witness, and (b) others are violent, such as assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult." (NE V.2, Ross).
+- **harm_reading:** valued_target=goods due in transaction (property, body, life, liberty, standing, marriage relation); setback_form=deprivation/destruction/injury/ruin; bearer=wronged person; text_support=direct division and examples; interpretation=transaction frame treated as harm/wrongful-setback context.
+
+### C1a. Setbacks by clandestine wrongdoing
+- **Axis:** mechanism/mode in transactions (child of C1).
+- **prefLabel:** Setbacks by clandestine wrongdoing
+- **explanation (skos:definition/scopeNote):** Wrongful setbacks in involuntary transactions carried out by concealment rather than open force.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** Aristotle names the clandestine branch of involuntary transactions in NE V.2.
+- **skos:example:** Theft; adultery; poisoning; procuring; enticement of slaves; assassination; false witness.
+- **citation:** Aristotle, *Nicomachean Ethics* V.2, 1131a (Ross). 
+- **quote_record:** "some are clandestine, such as theft, adultery, poisoning, procuring, enticement of slaves, assassination, false witness..." (NE V.2).
+
+### C1b. Setbacks by violent wrongdoing
+- **Axis:** mechanism/mode in transactions (child of C1).
+- **prefLabel:** Setbacks by violent wrongdoing
+- **explanation (skos:definition/scopeNote):** Wrongful setbacks in involuntary transactions carried out by open force or violence.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** Aristotle names the violent branch of involuntary transactions in NE V.2.
+- **skos:example:** Assault; imprisonment; murder; robbery with violence; mutilation; abuse; insult.
+- **citation:** Aristotle, *Nicomachean Ethics* V.2, 1131a (Ross).
+- **quote_record:** "others are violent, such as assault, imprisonment, murder, robbery with violence, mutilation, abuse, insult." (NE V.2).
+
+### C2. Wrongful setbacks by culpability and knowledge
+- **Axis:** culpability/knowledge (separate from C1).
+- **prefLabel:** Wrongful setbacks by culpability and knowledge
+- **explanation (skos:definition/scopeNote):** Injuries in transactions distinguished by the agent's knowledge and choice: misadventure, mistake, passionate but knowing injustice, and deliberate unjust choice.
+- **traditionhistoricalNote (ho:traditionHistoryNote):** Aristotle distinguishes kinds of injury in *Nicomachean Ethics* V.8 to separate unjust acts from unjust character, making culpability a distinct axis from the transaction mode in V.2.
+- **skos:example:**
+  - Misadventure: injury contrary to reasonable expectation.
+  - Mistake: harm from fault originating in the agent but without vice.
+  - Angry/passionate injury: knowing but not deliberated.
+  - Deliberate unjust injury: chosen, marking unjust/vicious character.
+- **citation:**
+  - `dcterms:source`: Aristotle, *Nicomachean Ethics* V.8, 1135b (Ross trans., Wikisource).
+  - `dcterms:bibliographicCitation`: Aristotle. *Nicomachean Ethics*. Trans. W. D. Ross. Oxford: Oxford University Press, 1925. Book V.8, 1135b.
+- **quote_record:** "Thus there are three kinds of injury in transactions between man and man..." followed by (1) misadventure, (2) mistake, (3) act of injustice done with knowledge but not after deliberation (NE V.8, Ross).
+- **harm_reading:** valued_target=person harmed; setback_form=injury/harmful act; bearer=person acted on; text_support=direct; interpretation=axis is culpability, not mechanism.
+
+---
+
+## Coverage / limits
+- This is not a full Aristotle corpus scan. *Politics* (constitutional harms), *Rhetoric* I.6 (goods detailed), and NE I.7 (ergon/eudaimonia anchor for A3 ranking) remain high-value unscanned loci.
+- A3's "most serious harm" claim is partly interpretive until anchored by the ergon/eudaimonia passage.
+- B/C categories are grounded in wrongful-injury texts; the bridge to the A-axis target taxonomy should be made explicit in admission.
+<!-- copilot-message {"tools":["cd copilot/skills/hierarchical-harm-vocabulary-pipeline-v5; Select-String -Path SKILL.md,modules/04-metadata-author.md,schemas/ledger-schema.json -Pattern 'explanation|traditionhistoricalNote|skos:example|citation' | Select-Object -First 30 LineNumber,Filename,Line | Format-Table -AutoSize | Out-String -Width 260 (execute)","Get-ChildItem copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules | Select Name (execute)","cd copilot/skills/hierarchical-harm-vocabulary-pipeline-v5; Select-String -Path modules/04-metadata-populator.md,schemas/ledger-schema.json -Pattern 'explanation|traditionhistoricalNote|skos:example|citation' | Select-Object -First 40 LineNumber,Filename,Line | Format-Table -AutoSize | Out-String -Width 260 (execute)"]} -->
+[Timestamp: 2026/12/16 11:43:05]
