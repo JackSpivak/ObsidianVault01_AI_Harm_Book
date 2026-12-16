@@ -61,9 +61,9 @@
                                                   {
                                                       "kind":  "foundational",
                                                       "title":  "Nicomachean Ethics",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "Book.chapter.section (Bekker numbers)",
-                                                      "verified":  false
+                                                      "edition_or_translator":  "W. D. Ross, Nicomachean Ethics (Oxford 1925); Wikisource (public domain in the US); Book V read in full; title page checked",
+                                                      "locator_policy":  "Bekker numbers (1129a etc.) as printed in Ross",
+                                                      "verified":  true
                                                   },
                                                   {
                                                       "kind":  "foundational",
@@ -226,9 +226,9 @@
                                                   {
                                                       "kind":  "foundational",
                                                       "title":  "Apology",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "Stephanus numbers",
-                                                      "verified":  false
+                                                      "edition_or_translator":  "Benjamin Jowett (1871); Project Gutenberg #1656 (public domain); title and translator checked; text read in full",
+                                                      "locator_policy":  "Stephanus numbers as printed (the saved text is line-numbered; Stephanus not yet mapped)",
+                                                      "verified":  true
                                                   },
                                                   {
                                                       "kind":  "foundational",
@@ -662,6 +662,13 @@
                                                       "title":  "Dakpo Tashi Namgyal, Moonbeams of Mahamudra (scholarly and traditional commentary on Mahamudra)",
                                                       "edition_or_translator":  "Elizabeth M. Callahan, trans. (Snow Lion 2019)",
                                                       "locator_policy":  "Chapter and section",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Tilopa, The Ganges Mahamudra Instructions (transmitted by Naropa to Marpa, per the Tibetan colophon)",
+                                                      "edition_or_translator":  "Translated by Ina Bieler, edited by Kay Candler (2017; revised 2021, 2023). English (c) 2021 Ina Bieler, all rights reserved, reproduced at Lotsawa House with permission (CC BY-NC 4.0 site licence). Tibetan: Toh 2303 (Tengyur); BDRC W1PD95844 vol. 26: 1621-1625. Not public domain: quote briefly and attribute.",
+                                                      "locator_policy":  "verse number (Bieler numbering 1-29)",
                                                       "verified":  false
                                                   }
                                               ]
@@ -1481,6 +1488,78 @@
                                   "source_text":  "NE V.8 (Ross), 1135b",
                                   "boundary_statement":  "Aristotle distinguishes this injury from deliberate injury (case 4), which makes the doer unjust and vicious. The leaf is tagged to G01 as a transaction-injury; the text\u0027s point is the doer\u0027s culpability, which is a separate axis.",
                                   "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M11-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M11",
+                                  "prefLabel":  "misery from being carried off by saá¹ƒsÄra\u0027s torrents (harm to the mind\u0027s good through not heeding the teaching)",
+                                  "gloss":  "Those who lack interest in this truth are carried off by the torrents of saá¹ƒsÄra and undergo misery that does not end, including the intolerable pains of evil states.",
+                                  "harm_category_mechanism":  "setback to the luminous mind through neglect of the teaching (carried off by saá¹ƒsÄra; misery without end)",
+                                  "harm_category_target_of_impact":  "the mind (its luminous good, which the teaching preserves)",
+                                  "harm_category_dimension_of_impact":  "existential and moral (misery; the pains of evil states)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no harm grouping is stated in this verse; Pass A shortfall",
+                                  "quote_record":  {
+                                                       "member_id":  "M11",
+                                                       "words":  "Foolish people who lack interest in this truth are forever being carried off by the torrents of saá¹ƒsÄra, and their misery will never end. How sad that they experience the intolerable pains of evil states!",
+                                                       "source":  "Tilopa, The Ganges Mahamudra Instructions, Bieler tr. (2021, (c) all rights reserved), Lotsawa House; provisional, verified false, verse 15",
+                                                       "verified":  false
+                                                   },
+                                  "source_text":  "Tilopa, Ganges Mahamudra, v.15 (Bieler, Lotsawa House)",
+                                  "boundary_statement":  "Harm is attributed to neglect of the teaching, not to external events; the verse does not describe bodily or political harm. Under the good-of-mind reading (mind as the valued target), the setback is to the mind.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M11-L03",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M11",
+                                  "prefLabel":  "veils of negativity and ignorance that obscure the mind\u0027s good (harm by obscuration)",
+                                  "gloss":  "If one settles in the teaching evenly, the veils of negativity and ignorance are burnt away; without it they remain.",
+                                  "harm_category_mechanism":  "obscuration of the mind\u0027s good by negativity and ignorance (veils that hide it)",
+                                  "harm_category_target_of_impact":  "the mind (its luminous good, obscured)",
+                                  "harm_category_dimension_of_impact":  "epistemic and moral (ignorance; negativity)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no harm grouping is stated in this verse; Pass A shortfall",
+                                  "quote_record":  {
+                                                       "member_id":  "M11",
+                                                       "words":  "If you settle in it evenly, the veils of negativity and ignorance will be burnt away.",
+                                                       "source":  "Tilopa, The Ganges Mahamudra Instructions, Bieler tr. (2021, (c) all rights reserved), Lotsawa House; provisional, verified false, verse 14",
+                                                       "verified":  false
+                                                   },
+                                  "source_text":  "Tilopa, Ganges Mahamudra, v.14 (Bieler, Lotsawa House)",
+                                  "boundary_statement":  "States obscuration as a veil over the mind\u0027s good and its removal by settling. Does not say that the veils are external; the cause named is the mind\u0027s own negativity and ignorance.",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M11-L04",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M11",
+                                  "prefLabel":  "harm to the root of the mind, with its branches withering (cutting the root)",
+                                  "gloss":  "Cut the root of a living tree and its many branches and leaves wither; likewise, severing the root of the mind makes the foliage of saá¹ƒsÄra perish.",
+                                  "harm_category_mechanism":  "cutting the root of the mind (the root, if cut, causes the branches of saá¹ƒsÄra to wither); here the cut is the practice\u0027s aim, not a harm",
+                                  "harm_category_target_of_impact":  "the mind (its root) and, through it, the branches of saá¹ƒsÄra",
+                                  "harm_category_dimension_of_impact":  "existential (the root)",
+                                  "trace_attests":  "instance",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no harm grouping is stated in this verse; Pass A shortfall",
+                                  "quote_record":  {
+                                                       "member_id":  "M11",
+                                                       "words":  "Cut the root of a living tree, and its hundreds of thousands of branches and leaves will wither. Likewise, by severing the root of the mind, the foliage of saá¹ƒsÄra will perish.",
+                                                       "source":  "Tilopa, The Ganges Mahamudra Instructions, Bieler tr. (2021, (c) all rights reserved), Lotsawa House; provisional, verified false, verse 20",
+                                                       "verified":  false
+                                                   },
+                                  "source_text":  "Tilopa, Ganges Mahamudra, v.20 (Bieler, Lotsawa House)",
+                                  "boundary_statement":  "The verse is a simile for the practice of severing the root of mind; the cut is an aim of practice and is not a harm to the mind. It is recorded as a leaf only because it names the root-branch relation; admission should reject it as a harm instance unless read as a harm to saá¹ƒsÄra.",
+                                  "status":  "proposed"
                               }
                           ],
     "proposal_shortfalls":  [
@@ -1523,6 +1602,16 @@
                                     "stop_condition":  "textual_provenance_fail",
                                     "texts_checked":  "No verifiable public-domain English text of a Padmasambhava canonical work was available. Evans-Wentz (1927, public domain) is a Karma Lingpa terma, not a Padmasambhava text (boundary entry corrected to commentary, unverified). Padmakara (Garland of Views, Shambhala 2015) and Lipman (Secret Teachings, Shambhala 2010) are copyrighted and not fetched. Pass A not run.",
                                     "note":  "Pass B cannot be written until a verifiable text is fetched. Kanjur-Tengyur, Guhyagarbha and Dzogchen root-text entries remain unverified."
+                                },
+                                {
+                                    "member_id":  "M11",
+                                    "round":  "grouping",
+                                    "target":  3,
+                                    "offered":  0,
+                                    "reason":  "no_verifiable_text",
+                                    "stop_condition":  "textual_provenance_fail",
+                                    "texts_checked":  "No public-domain English text of a foundational Kagyu work was verified. Nalanda Translation Committee, Life of Marpa (Prajna 1982; Shambhala 1995): copyrighted and biography (excluded from the foundational count). Lotsawa House, Ganges Mahamudra (Tilopa): free online, translator not named on the page read, rights not stated. Khenpo David Karma Choephel (dharmaebooks, 2018) and Ken McLeod (unfetteredmind, 2015): named translators, rights not stated. Pass A not run.",
+                                    "note":  "Pass B cannot be written until a verifiable text is fetched. Boundary entries (Tilopa, Saraha, Gampopa, Mahamudra collection, Naropa Six Yogas) remain unverified; Gampopa and the Mahamudra collection are not fetched."
                                 }
                             ],
     "proposal_batches":  [
