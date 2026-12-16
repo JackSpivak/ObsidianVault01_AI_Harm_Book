@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm category pipeline resume"
-usage: '{"usedTokens":116030,"contextWindow":200000,"updatedAt":1797445512105}'
+usage: '{"usedTokens":118623,"contextWindow":200000,"updatedAt":1797446203813}'
 ---
 
 **user**: can you resume harm category pipeline from where we left off?
@@ -910,3 +910,103 @@ If you want, next I can do the same for one non-Aristotelian member (e.g. Epicte
 
 So the right picture is: the external/body/soul set is the top target-axis grouping. Other top groupings may exist on other axes (bearer/community, mechanism, norm source). The method needs to keep those as separate groupings with an explicit axis, not force them into one tree.
 [Timestamp: 2026/12/16 11:24:56]
+
+**user**: is it fair to say that what you describe as axis ( i am also thinking of facet in the sense of our hub design) is actually another high level organizing "principle' but possibly principle in a slightly different sense?
+
+setbacks to External goods
+setbacks to Body Goods
+setbacks to Soul goods
+setbacks in transactions (process?)
+setbacks to relations
+setbacks to norms
+
+all with evidentiary grounding in tradition
+
+I extracted the last three from what you named.
+[Timestamp: 2026/12/16 11:31:10]
+
+**ai**: Yes, that's fair. It's "principle" in a slightly different sense.
+
+- **Sense A (principle as basis/criterion of division):** the axis/facet you use to organize. "Organize harms by the valued target they set back" is a principle of division. So are "organize by mechanism/process", "by bearer/relation", or "by norm broken". This is the same narrow sense as "basis/criterion/rule of division".
+- **Sense B (the categories produced by that principle):** external/body/soul are top categories under the target axis. Clandestine/violent are categories under the mechanism axis.
+
+So the two-level structure is: **organizing axis (principle of division) -> top categories on that axis**.
+
+Your proposed axes are plausible as Aristotle-grounded candidates, but they need to be kept distinct:
+
+| Candidate axis (principle of division) | Top categories (examples) | Aristotle locus | Caution |
+|---|---|---|---|
+| Valued target / good set back | external / body / soul goods | NE I.8, Rhetoric I.5 | Strongly grounded |
+| Transaction/process context + mode | voluntary/involuntary; clandestine/violent | NE V.2 | Mixes context and mechanism; split if needed |
+| Bearer / relation | wrong to one person vs wrong to community | Rhetoric I.13 | "Relation" is close but bearer/scope is the stated axis |
+| Norm source | written vs unwritten wrong | Rhetoric I.13 | This classifies wrongs by norm, not harms by setback; keep axis label explicit |
+
+The hub/facet point fits: these look like facets (target, mechanism, bearer, norm/context), each with its own top categories. The rule would be: record the axis as the organizing principle, and do not merge categories that belong to different axes just because they are all "top level".
+[Timestamp: 2026/12/16 11:31:10]
+
+**user**: i want to push back a little.  i see your second column as a distinction held by a category/classification - not an actual articulation of the top level classifiction itself
+[Timestamp: 2026/12/16 11:34:15]
+
+**ai**: That's a fair correction.
+
+The axis/principle is: *organize by valued target set back*.
+The top-level classifications are not "external/body/soul" by themselves. They are:
+
+- **Setbacks to external goods** (wealth, friends, honour, political standing)
+- **Setbacks to bodily goods** (health, strength, beauty, bodily capacity)
+- **Setbacks to goods of the soul** (virtue, rational activity)
+
+Same for the others you named:
+
+- **Setbacks in transactions** (harm in exchange/dealing between persons)
+- **Setbacks to relations / relational standing** (to person, to community)
+- **Setbacks against norms** (violation of written/unwritten right) — though this one may be a wrong/norm category unless the harmed target is stated.
+
+So the classification needs to be articulated as a harm category (a kind of setback), not left as a bare distinction or a target label. The target label is only part of it.
+[Timestamp: 2026/12/16 11:34:15]
+
+**user**: exactly.  what do we have to do to get the skill/ruleset to form this articulation without my guidance.  we have succeded in surfacing them from underlying tradition evidence which is great
+[Timestamp: 2026/12/16 11:36:21]
+
+**ai**: Add a formation rule. The bridge fields already contain the parts; the skill needs to require the composition.
+
+## Draft rule: Harm-category articulation (add to module 02, before writing a proposal)
+
+```md
+### Form the category articulation (required)
+
+A HarmCategory proposal is not a target label, domain label, or distinction. It is an articulated kind of harm.
+
+- **Required form:** state the setback (or setback form) + the valued target + the bearer/scope when the source states it.
+  - Pattern: `Setback to <valued target>` / `<setback form> of <valued target>` / `Harm to <bearer> through <setback to valued target>`.
+  - Use the tradition's own wording where possible, but the articulation must make the harm explicit.
+
+- **Do not use as `prefLabel`:** a bare target or distinction (`External goods`, `Body`, `Soul`, `Voluntary/involuntary`, `Written/unwritten`).
+- **Use instead:** `Setbacks to external goods`, `Setbacks to bodily goods`, `Setbacks to goods of the soul`, `Wrongful setbacks in transactions between persons`, `Wrongs against the community`, etc., only when the quote/bridge supports that articulation.
+
+- **Composition check (before write):**
+  1. Take `harm_reading.valued_target`, `harm_reading.setback_form`, `harm_reading.bearer/perspective`.
+  2. Draft `prefLabel` and `gloss` as a harm-category articulation.
+  3. Confirm the source supports the setback reading (directly, or by recorded interpretation). If the source states only a target division, keep the privation/setback bridge in `interpretation` and make the label say "setbacks to..." only when that bridge is justified.
+  4. Record `axis` separately from the category label. The axis is the principle of division; the label is the category.
+
+- **Gate addition (G-P1a or G-P1):** reject/flag a grouping proposal whose `prefLabel` names only a target/domain/distinction without a setback/harm articulation, unless `trace_attests` is `target_division` and the bridge is marked interpretive with explicit justification. (Prefer requiring articulation in all cases.)
+```
+
+## Minimal schema/record additions
+
+```md
+- `category_form`: `harm_articulation` | `target_division_with_bridge`   (default `harm_articulation`)
+- `prefLabel`: must be a harm-category articulation when `category_form=harm_articulation`
+- `axis`: organizing principle of division (target | mechanism | bearer_scope | norm_source | process | other)
+- `harm_reading`: already drafted; composition uses it
+```
+
+## Why this fixes the Aristotle case
+
+The evidence gave us: `valued_target = external goods` (from NE I.8/Rhetoric I.5).  
+The old behavior named the distinction: `External goods`.  
+The formation rule forces: `harm_reading.setback_form = deprivation/loss/impairment` + `valued_target = external goods` -> `prefLabel = Setbacks to external goods`, with the privation bridge recorded as interpretation where the text states goods rather than harms. 
+
+Same for NE V: not `Voluntary/involuntary`, but `Wrongful setbacks in voluntary and involuntary transactions` (or a tighter articulation supported by the quote).
+[Timestamp: 2026/12/16 11:36:21]
