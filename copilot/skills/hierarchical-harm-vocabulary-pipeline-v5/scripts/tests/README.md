@@ -90,7 +90,7 @@ The generator gives every concept a citation, so a case that turns a concept int
 | 101-g-c9-split-unknown-id | 1 | G-C9 | no |
 | 102-g-c9-null-with-realised | 1 | G-C9 | no |
 | 103-g-c10-stale | 1 | G-C10 | no |
-| 104-g-c9-newleaf-own-target | 1 | G-C9 | no |
+| 104-g-c9-newconcept-own-target | 1 | G-C9 | no |
 | 105-g-c7-stale-quote-ok | 0 | none | no |
 
 The last column is the non-gate `REVIEW` flag: it prints when a pass contains no `no_change`. Two cases expect it while exiting 1 (10 and 81) because removing the only null is a side effect of the mutation that trips the gate; case 90 expects it while exiting 0, which is the flag's real purpose. Case 105 is the opposite check on the same mechanism: a critique whose target was rewritten later keeps a quote the rewrite removed, and G-C7 must not fail it, because G-C10 already demands a fresh critique.
@@ -103,5 +103,5 @@ The last column is the non-gate `REVIEW` flag: it prints when a pass contains no
 - 03a: G-C9 checks that `realised_by` resolves and matches the split form. It cannot check that the realisation is the one the critique asked for: a restatement that rewrites the wrong paragraph still passes.
 - 03a: the critic load cap is procedural. No case tests it, because no gate enforces it.
 - All fixtures are synthetic. They prove the gates' logic, not that a real run satisfies them.
-## v5 note (§9 step 7 partial)
-03a fixtures/harness migrated to v5 `new_concept` semantics (26/26 pass). 03b fixtures/harness migrated to v5 G-H3/G-H5/G-H6 only (8/8 pass). 02b fixtures/harness migrated to v5-shaped context (proposal_batches/concept_proposals/admission_recommendations/trace_readings + turn batch/proposal anchors); G-D9/10/11/12 still pass (11/11). New v5 scripts: check-proposals.ps1 (G-P1/G-P2) and check-admission.ps1 (G-A1-G-A3) - fixture tests TBD. export-ttl.ps1 received minimal v5 patches (admission attested-edge filtering, nodeType/1B removal, domain_of_impact legacy-only) but needs full test coverage. Residual gap: no mechanical gate yet for v5 02b batch/trace/admission_recommendation outputs.
+## v5 note (§9 step 7)
+03a fixtures/harness migrated to v5 `new_concept` semantics (26/26 pass). 03b fixtures/harness migrated to v5 G-H3/G-H5/G-H6 only (8/8 pass). 02b fixtures/harness migrated to v5-shaped context (proposal_batches/concept_proposals/admission_recommendations/trace_readings + turn batch/proposal anchors); G-D9/10/11/12 still pass (11/11). check-proposals.ps1 (G-P1/G-P2) and check-admission.ps1 (G-A1-G-A3) have smoke fixture tests (13/13 and 10/10 pass). export-ttl.ps1 has v5 edge-filtering smoke coverage (test-export-edge-filtering.ps1 pass) and bug fixes (mangled edge-filter block, strict-mode domain_of_impact access, v5 known-top keys). Residual gap: no mechanical gate for v5 02b batch/trace/admission-recommendation outputs; no combined proposal/admission runner.

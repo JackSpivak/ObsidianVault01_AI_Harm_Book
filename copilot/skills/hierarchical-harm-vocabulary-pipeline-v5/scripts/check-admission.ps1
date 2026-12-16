@@ -58,6 +58,19 @@ foreach($r in $recs){
 # G-A3: axis_unstated grouping may not admit child edges
 $axisUnstated = @{}
 foreach($p in $proposals){ if([string]$p.proposal_round -eq 'grouping' -and [string]$p.containment_axis -eq 'axis_unstated'){ $axisUnstated[[string]$p.proposal_id]=$true } }
+# also map admitted concept ids whose source proposal is axis_unstated
+foreach($c in (Get-Array $ledger 'concepts')){
+  $apid=[string]$c.admitted_from_proposal_id
+  if((NonEmpty $apid) -and $axisUnstated.ContainsKey($apid)){ $axisUnstated[[string]$c.id]=$true }
+}
+# also map admission records: concept_id/proposal_id for axis_unstated grouping proposals
+foreach($a in $admission){
+  $ap=[string]$a.proposal_id
+  if($axisUnstated.ContainsKey($ap)){
+    $cid=[string]$a.concept_id
+    if(NonEmpty $cid){ $axisUnstated[$cid]=$true }
+  }
+}
 
 # G-A2/G-A3 edge decisions
 foreach($a in $admission){

@@ -295,7 +295,8 @@ $projections = Get-LedgerArray $ledger "projections"
 
 $knownTop = @('run_id', 'domain', 'run_seed', 'deliberation_mode', 'active_stage', 'completed_stages',
     'trajectory_hash', 'scheme', 'persona_budget', 'roster', 'raw_inventory', 'projections', 'turns', 'hint_rejections',
-    'candidate_deltas', 'saturation_notes', 'iteration_log', 'concepts', 'dissents', 'critiques')
+    'candidate_deltas', 'saturation_notes', 'iteration_log', 'concepts', 'dissents', 'critiques',
+    'concept_proposals', 'proposal_batches', 'trace_readings', 'admission', 'rejection_summary', 'admission_recommendations')
 $knownScheme = @('scheme_iri', 'scheme_label')
 $knownMember = @('id', 'historical_figure', 'tradition', 'archetype', 'dimensions',
     'dimension_word_counts', 'rival_ids', 'centroid_note')
@@ -434,48 +435,46 @@ foreach ($parentId in @($narrowerClaimed.Keys)) {
 }
 
 # v5: filter broader edges by admission edge decisions (attested only; redundant/rejected not exported).
- = Get-Array  'admission'
- = @{}
-foreach ( in ) {
-    foreach ( in (Get-Array  'edge_decisions')) {
-         = [string](Get-Prop  'child')
-         = [string](Get-Prop  'grouping')
-         = [string](Get-Prop  'decision')
-        if ([string]::IsNullOrWhiteSpace() -or [string]::IsNullOrWhiteSpace()) { continue }
-         = "|"
-        # keep the most explicit decision seen (attested/redundant/rejected); last wins is acceptable for deterministic ledger
-        [] = 
+# v5: filter broader edges by admission edge decisions (attested only; redundant/rejected not exported).
+$admissionRecords = Get-Array $ledger 'admission'
+$edgeDecisionIndex = @{}
+foreach ($a in $admissionRecords) {
+    foreach ($ed in (Get-Array $a 'edge_decisions')) {
+        $child = [string](Get-Prop $ed 'child')
+        $grouping = [string](Get-Prop $ed 'grouping')
+        $decision = [string](Get-Prop $ed 'decision')
+        if ([string]::IsNullOrWhiteSpace($child) -or [string]::IsNullOrWhiteSpace($grouping)) { continue }
+        $k = "$child|$grouping"
+        $edgeDecisionIndex[$k] = $ed
     }
 }
-if (.Count -gt 0) {
-    foreach ( in @(.Keys)) {
-         = New-Object System.Collections.Generic.List[string]
-        foreach ( in @([])) {
-             = "|"
-            if (.ContainsKey()) {
-                 = []
-                 = [string](Get-Prop  'decision')
-                if ( -eq 'attested') {
-                    if (-not .Contains()) { .Add() }
-                } elseif ( -eq 'redundant') {
-                    Add-Repair "dropped"  "skos:broader"  "v5: edge marked redundant in admission.edge_decisions (kept in record, not exported)"
-                } elseif ( -eq 'rejected') {
-                    Add-Repair "dropped"  "skos:broader"  "v5: edge rejected in admission.edge_decisions"
+if ($admissionRecords.Count -gt 0) {
+    foreach ($id in @($broader.Keys)) {
+        $kept = New-Object System.Collections.Generic.List[string]
+        foreach ($p in @($broader[$id])) {
+            $k = "$id|$p"
+            if ($edgeDecisionIndex.ContainsKey($k)) {
+                $ed = $edgeDecisionIndex[$k]
+                $decision = [string](Get-Prop $ed 'decision')
+                if ($decision -eq 'attested') {
+                    if (-not $kept.Contains($p)) { $kept.Add($p) }
+                } elseif ($decision -eq 'redundant') {
+                    Add-Repair "dropped" $id "skos:broader" $p "v5: edge marked redundant in admission.edge_decisions (kept in record, not exported)"
+                } elseif ($decision -eq 'rejected') {
+                    Add-Repair "dropped" $id "skos:broader" $p "v5: edge rejected in admission.edge_decisions"
                 } else {
-                    Add-Warning "invalid_edge_decision" "concepts[] broader '' has unknown admission edge decision ''" 
+                    Add-Warning "invalid_edge_decision" "concepts[$id] broader '$p' has unknown admission edge decision '$decision'" $id
                 }
             } else {
-                # No explicit edge decision found; keep but warn (legacy/partial data)
-                if (-not .Contains()) { .Add() }
-                Add-Warning "unattested_edge_export" "concepts[] broader '' has no matching admission.edge_decisions record; exported as legacy fallback" 
+                if (-not $kept.Contains($p)) { $kept.Add($p) }
+                Add-Warning "unattested_edge_export" "concepts[$id] broader '$p' has no matching admission.edge_decisions record; exported as legacy fallback" $id
             }
         }
-        [] = 
+        $broader[$id] = $kept
     }
-    # report redundant/rejected counts in warnings for audit visibility
-     = 0;  = 0;  = 0
-    foreach ( in .Keys) { =[string](Get-Prop [] 'decision'); if( -eq 'redundant'){++} elseif( -eq 'rejected'){++} elseif( -eq 'attested'){++} }
-    Add-Warning "admission_edge_summary" "admission edge decisions: attested= redundant= rejected= (redundant/rejected not exported)" ""
+    $redundantCount = 0; $rejectedCount = 0; $attestedCount = 0
+    foreach ($k in $edgeDecisionIndex.Keys) { $d=[string](Get-Prop $edgeDecisionIndex[$k] 'decision'); if($d -eq 'redundant'){$redundantCount++} elseif($d -eq 'rejected'){$rejectedCount++} elseif($d -eq 'attested'){$attestedCount++} }
+    Add-Warning "admission_edge_summary" "admission edge decisions: attested=$attestedCount redundant=$redundantCount rejected=$rejectedCount (redundant/rejected not exported)" ""
 }
 
 # Ancestor closure with cycle guard.
@@ -722,7 +721,7 @@ foreach ($item in (Sort-Obj-Natural $inventory 'inventory_id')) {
     Add-Text $m "dcterms:source" $item.source_text
     Add-Text $m "ho:verbOfInjury" $item.verb_of_injury
     Add-Text $m "ho:harmCategoryMechanism" $item.harm_category_mechanism
-    Add-Text $m "ho:domainOfImpact" $item.domain_of_impact
+    $dom = Get-Prop $item 'domain_of_impact'; if (-not (Is-Blank $dom)) { Add-Text $m "ho:domainOfImpact" $dom } # legacy only
     Add-Text $m "skos:note" $item.extraction_notes
     Add-Subject (Get-Iri $id) $m
 }
