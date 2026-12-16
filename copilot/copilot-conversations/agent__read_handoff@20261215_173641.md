@@ -156,3 +156,12 @@ If you record those four points, you can revise/unblock `domain_of_impact` for v
 
 With 1–4, you can unblock the domain field and defer the rest of HISL. With only 1, you unblock naming but not the semantic collision.
 [Timestamp: 2026/12/15 17:57:51]
+
+**user**: i am wondering if the judgement signiture really might need 10 or even 11  attributes and domainOfImpact really might involve two different fundimental axes
+1. harmCategoryTargetOfImpact - Who or what is being harmed. this could name the specific dul:Entity subclass that is the recipient or bearer of the categorized harm (ex: natural person, natural collective, natural system, artificial person, artificial collective, artificial system, event, situation, information object, description, etc)
+2: ho:harmCategoryDimensionOfImpact -  How or in what dimension or capacity is the harmful impact manifested (ex. physical, psychological, financial, relational, epistemic, ontological
+3: ho:harmCategoryOrganizationlLevelOfImpact - At what level of organization is the harmful impact manifested (ex. subcellular, cellular, tissue, organ, functional system, organism, family, community, ecosystem, county, state, national, international, planetary, etc.)
+[Timestamp: 2026/12/15 18:25:56]
+
+**ai**: 
+[Timestamp: 2026/12/15 18:25:56]
