@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down proposal"
-usage: '{"usedTokens":13416,"contextWindow":200000,"updatedAt":1797381438428}'
+usage: '{"usedTokens":18758,"contextWindow":200000,"updatedAt":1797382494830}'
 ---
 
 **user**: read handoff
@@ -72,3 +72,36 @@ usage: '{"usedTokens":13416,"contextWindow":200000,"updatedAt":1797381438428}'
 - Confounds from 2026-12-12 comparison (model mismatch, inventory shape) — **still open**; matched rerun needed before v5/v4 comparison.
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md"]} -->
 [Timestamp: 2026/12/15 17:36:41]
+
+**user**: what is the current decision required for open decision 4
+[Timestamp: 2026/12/15 17:53:54]
+
+**ai**: **Open decision 4 (HISL/S47, top priority)** — per [[Handoff - Pipeline v5 Top-Down Proposal]] and [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]:
+
+### Decision required now
+Resolve the **Harm Impact-Scope-Locus (HISL) cluster** before mapping the 9 judgment-signature dimensions or revising `domain_of_impact`. The decision is not just a field rename; it is a cluster resolution with an explicit choice for each colliding term/axis:
+
+1. **Subject level** — does the term belong to a **HarmCategory type**, a **lens/perspective**, or an **assessed-harm instance**?
+2. **Canonical definition** — what the term means (one definition per term).
+3. **Enum/vocabulary reconciliation** — which controlled values apply (and which existing values are drift/conflict).
+4. **Mapping decision** — reuse an existing `ho:` field, derive it, keep it proposal-only/judgment-signature-only, or add a new schema field.
+5. **Migration path** — how to handle conflicting draft/schema values already in use.
+
+### Colliding members to resolve (S47)
+From [[v0.03.01 — Feature Roadmap and Change Ledger]] (S47, HISL):
+- `ho:domainOfImpact` — HarmCategory property (sphere of life harmed). Core enum: `bodily/psychic/relational/political/material/spiritual`; v5 draft drifted to `physical/relational/political/epistemic/institutional/ontological`; historical ledgers used ad hoc values.
+- `ho:socialScope` — perspective/lens axis (social group size/level).
+- `ho:developmentalAltitude` / Integral altitude (`int:altitude`, Wilber) — perspective/lens axis (developmental/value inclusiveness).
+- `moralCircle` — perspective/lens axis (which beings count).
+- `spatialScope` / `temporalScope` / `scaleValidity` — perspective/lens scope-validity axes.
+- “harmful effect locus” — ambiguous sketch term, unmapped.
+- Note dim **#1 Object Class** (kind of entity affected) and note dim **#9 Emergent Scope** (individual vs systemic/group-level).
+
+### Why it blocks
+- Blocks a clean HarmCategory judgment signature and `domain_of_impact` field definition (v5 proposal/signature design).
+- Blocks v5 open items 5 and 6 in the handoff (9-dimension-to-schema mapping; proposal signature timing depends on what is finalized where).
+- Active semantic drift spans core schema (`ho-def.ttl`/spec), v5 proposal record, v5 judgment-signature design, and perspective schema (per S47).
+
+*Note:* the roadmap ledger currently contains a numbering collision (another row is also labeled S47, “Remedy-harm recursion”); the handoff/distillation reference the HISL cluster S47 above.
+<!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md","grep (search): 01_Harm_Ontology_Engine/_Working_Notes","glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md"]} -->
+[Timestamp: 2026/12/15 17:53:54]
