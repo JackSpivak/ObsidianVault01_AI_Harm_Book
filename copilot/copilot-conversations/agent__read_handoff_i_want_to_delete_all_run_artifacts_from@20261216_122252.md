@@ -78,3 +78,14 @@ What drives it is the reading and quote-checking work per member. Maskrey and Ai
 
 If one gets stuck on a paywall or a huge PDF, it will take longer or come back with deferred units rather than a clean G-P0 pass. I’ll report the actual state as soon as the completion notifications arrive.
 [Timestamp: 2026/12/16 12:33:30]
+
+**user**: ok. i think ive learned something significant  from our previous design/development work on Harm Catagories Pipeline v5 skill
+
+about hierarchical classification.  fundamental distinction between leaf and branch.
+1. leaf concepts are like instances of a branch until they are not
+2. branch concepts are concepts that dont just exist, but also have the organizing capacity to represent, transcend and include all levels below including subordinate branches and leaves.
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 12:43:13]
+
+**ai**: 
+[Timestamp: 2026/12/16 12:43:13]
