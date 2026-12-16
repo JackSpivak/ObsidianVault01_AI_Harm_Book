@@ -280,20 +280,32 @@
                            "budget_source":  "ho-def.ttl declaration; budget set 2026-12-11",
                            "rule":  "The causal pathway by which the harm is produced, as the source states it. This is what separates siblings that share an effect but not a mechanism."
                        },
-                       {
-                           "property":  "ho:domainOfImpact",
-                           "namespace":  "ho",
-                           "kind":  "descriptive",
-                           "type":  "string",
-                           "cardinality":  "1",
-                           "populated_by":  "04-metadata-populator",
-                           "ledger_field":  "domain_of_impact",
-                           "render":  "text",
-                           "min_words":  1,
-                           "max_words":  8,
-                           "budget_source":  "ho-def.ttl declaration; budget set 2026-12-11",
-                           "rule":  "Sphere of life the harm falls on (bodily, psychic, relational, political, material, spiritual). Short controlled phrase; used for grouping and for the locus test."
-                       },
+                                               {
+                            "property":  "ho:harmCategoryTargetOfImpact",
+                            "namespace":  "ho",
+                            "kind":  "descriptive",
+                            "type":  "string",
+                            "cardinality":  "0..1",
+                            "populated_by":  "03-perspective-iterator",
+                            "in_metadata_block":  false,
+                            "ledger_field":  "harm_category_target_of_impact",
+                            "render":  "text",
+                            "budget_source":  "HISL design slice 2026-12-15; ho-def.ttl predicate not yet declared",
+                            "rule":  "HarmCategory target-of-impact: specific dul:Entity subclass harmed (IRI or controlled term), not dul:Entity itself. Required for admitted leaf concepts (04 gate); optional for grouping concepts. Ledger-carried flat field until ho-def declares predicate."
+                        },
+                        {
+                            "property":  "ho:harmCategoryDimensionOfImpact",
+                            "namespace":  "ho",
+                            "kind":  "descriptive",
+                            "type":  "string",
+                            "cardinality":  "0..1",
+                            "populated_by":  "03-perspective-iterator",
+                            "in_metadata_block":  false,
+                            "ledger_field":  "harm_category_dimension_of_impact",
+                            "render":  "text",
+                            "budget_source":  "HISL design slice 2026-12-15; ho-def.ttl predicate not yet declared; enum reconciliation pending",
+                            "rule":  "HarmCategory dimension-of-impact: primary dimension/capacity of manifested harm (controlled term/enum, reconciliation pending). Required for admitted leaf concepts (04 gate); optional for grouping concepts. Ledger-carried flat field until ho-def declares predicate."
+                        },
                        {
                            "property":  "ho:debateOrigin",
                            "namespace":  "ho",
