@@ -119,6 +119,20 @@ foreach($id in ($byProposal.Keys | Sort-Object)){
 # Selection/mining accounting (optional, non-breaking)
 $inventory = Get-Array $ledger 'raw_inventory'
 $invIds = @{}; foreach($inv in $inventory){ $iid=[string]$inv.inventory_id; if(NonEmpty $iid){ $invIds[$iid]=$true } }
+# organizing_capacity (SKILL 2b): required on hits scanned under scan_schema_version 'v5.1'. Legacy rows (no version) are exempt and reported, not failed.
+$legacyInv = 0
+foreach($inv in $inventory){
+  $iid=[string]$inv.inventory_id
+  if([string]$inv.scan_schema_version -eq 'v5.1'){
+    $oc=[string]$inv.organizing_capacity
+    if($oc -notin @('yes','no','unclear')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid organizing_capacity '$oc'") }
+    $ax=[string]$inv.axis
+    if($oc -eq 'yes' -and $ax -notin @('target','mechanism','bearer_scope','culpability','norm_source','process','other')){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes requires a valid axis, got '$ax'") }
+    $disp=[string]$inv.disposition
+    if($oc -eq 'yes' -and $disp -eq 'candidate_leaf'){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes cannot be candidate_leaf") }
+    if($oc -eq 'no' -and $disp -eq 'candidate_grouping'){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=no cannot be candidate_grouping") }
+  } else { $legacyInv++ }
+}
 $selections = Get-Array $ledger 'proposal_selection'
 foreach($s in $selections){
   $sm=[string]$s.member_id; $round=[string]$s.round; $pass=[string]$s.pass
@@ -141,7 +155,7 @@ if((Has $ledger 'rejection_summary') -and $null -ne $ledger.rejection_summary){
 $p1 = @($failures | Where-Object { $_ -like 'G-P1:*' }).Count
 $p2 = @($failures | Where-Object { $_ -like 'G-P2:*' }).Count
 if($failures.Count -eq 0){
-  Write-Output ("G-P1/G-P2 - pass: " + $proposals.Count + " proposal(s), " + $batches.Count + " batch(es), " + $rejectedInPlace + " in-place rejection(s)")
+  Write-Output ("G-P1/G-P2 - pass: " + $proposals.Count + " proposal(s), " + $batches.Count + " batch(es), " + $rejectedInPlace + " in-place rejection(s); legacy inventory rows without organizing_capacity (exempt): " + $legacyInv)
   Write-Output "GATE-STATUS G-P1=pass G-P2=pass"
   exit 0
 } else {

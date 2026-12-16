@@ -1207,6 +1207,15 @@
                                                                                   "axis":  {
                                                                                                "type":  "string",
                                                                                                "description":  "axis: principle of division by which narrower categories are sorted (target|mechanism|bearer_scope|culpability|norm_source|process|other). Defined in SKILL 2b; not the category label."
+                                              },
+                                              "organizing_capacity": {
+                                                  "type": "string",
+                                                  "enum": ["yes","no","unclear"],
+                                                  "description": "Defined in SKILL 2b. Required when scan_schema_version is v5.1. Legacy rows (no scan_schema_version) are exempt."
+                                              },
+                                              "scan_schema_version": {
+                                                  "type": "string",
+                                                  "description": "Set to v5.1 on hits scanned under the organizing_capacity rule. Absent on legacy rows."
                                                                                            },
                                                                                   "category_form":  {
                                                                                                         "type":  "string",
