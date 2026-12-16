@@ -1,4 +1,4 @@
----
+﻿---
 type: design-note
 status: draft-in-design
 version: v0.03.01
@@ -47,9 +47,9 @@ Rejecting a concept for a weak tag would delete a sourced injury. Rejecting a we
 
 **Recording.** `ledger.rejection_summary` counts in-place rejections by reason and by `trace_attests`, and the stage report prints it. That is what makes traceability a gate that reports rather than prose that hopes (design note gap 3.3).
 
-### 1.2 Proposal-grade fields at stage 02, full obligations only on admission — confirmed
+### 1.2 Proposal-grade fields at stage 02, full obligations only at 04 â€” confirmed (reconciled 2026-12-15)
 
-**Verdict.** A stage-02 proposal carries what is needed to judge it and nothing that belongs to 04. Stage 04 remains the only stage judged against `concept-property-spec.json`.
+**Verdict.** A stage-02 proposal carries (A) what is needed to judge it, (B) the judgment-signature material needed for distinctness/subsumption/placement, and (C) early-finalized *source-visible, placement-independent* narrative/provenance material that 04 will render/validate from. It does **not** carry final spec-shaped 04 prose or placement/process-derived fields (D). Stage 04 remains the only stage judged against `concept-property-spec.json`.
 
 A proposal, in full:
 
@@ -60,7 +60,12 @@ A proposal, in full:
   "prefLabel": "harm to the body",
   "gloss": "One sentence, the member's own wording where possible.",
   "harm_category_mechanism": "One line: the causal pathway by which the harm is produced, as the source states it. Required for a leaf.",
-  "domain_of_impact": "physical | relational | political | epistemic | institutional | ontological",
+  "harm_category_target_of_impact": "Specific dul:Entity subclass (IRI or controlled term); not dul:Entity itself. Required for a leaf.",
+  "harm_category_dimension_of_impact": "Controlled term/enum (canonical enum reconciliation pending). Required for a leaf.",
+  "judgment_signature": {
+    "target_of_impact": {"value": "...", "status": "constrained", "source": "PROP-R03-02"},
+    "dimension_of_impact": {"value": "...", "status": "constrained", "source": "PROP-R03-02"}
+  },
   "proposed_broader_ids": [],
   "untagged_reason": null,
   "trace_attests": "grouping",
@@ -71,6 +76,12 @@ A proposal, in full:
     "words": "the verbatim grouping statement",
     "source": "roster R-03 mental_models"
   },
+  "source_material": {
+    "explanation_material": "Source-grounded material for later skos:note rendering; placement-independent; not final spec prose.",
+    "tradition_history_material": "Source-grounded material for later ho:traditionHistoryNote; placement-independent.",
+    "usage_or_example_material": ["Source-visible instance/example material."],
+    "citations": ["Source locators/citations available at proposal time."]
+  },
   "boundary_statement": "What this grouping does not cover.",
   "containment_axis": "locus",
   "status": "proposed",
@@ -79,14 +90,18 @@ A proposal, in full:
 ```
 
 - `proposal_round` is `grouping` or `leaf`. It records which pass produced the proposal, not a node type: generality is still read from `proposed_broader_ids` (settled 2).
-- `harm_category_mechanism` and `domain_of_impact` are required for a leaf and optional for a grouping. They are the claim the critic argues against; without them the judgement would move to 04, where the record is written and cannot be tested.
-- `trace_attests` says what the cited passage attests: a grouping, or an instance of harm. It is the field G-A2 reads and the field that conditions 04's obligations (§4).
-- `quote_record` reuses the v4 hint shape, so the verbatim comparison carries over unchanged; the script does not, because G-P2 replaces G-H2 (§6).
+- `harm_category_mechanism`, `harm_category_target_of_impact`, and `harm_category_dimension_of_impact` are required for a leaf and optional for a grouping. They are the claim the critic argues against; without them the judgement would move to 04, where the record is written and cannot be tested. `harm_category_dimension_of_impact` uses a provisional enum pending reconciliation (HISL/S47 slice settled the property split; enum reconciliation remains open).
+- `judgment_signature` carries the canonical HarmCategory judgment-signature dimensions (see [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]] Â§5) as a structured block with per-dimension `value` / `status` / `source` (and similar fields as needed). It is the comparison surface for distinctness/subsumption/placement. Minimal at proposal time; required dimensions/timing are set by open item 6.
+- `trace_attests` says what the cited passage attests: a grouping, or an instance of harm. It is the field G-A2 reads and the field that conditions 04's obligations (Â§4).
+- `quote_record` reuses the v4 hint shape, so the verbatim comparison carries over unchanged; the script does not, because G-P2 replaces G-H2 (Â§6).
+- `source_material` (bucket C) is **early-finalized source-visible, placement-independent material** carried forward for 04. 04 renders/validates final spec-shaped fields from frozen A/B/C material plus admitted placement/edge decisions; it must not reconstruct missing source-visible material from outside the record. Source material may be minimal on a rejected malformed proposal, but must be sufficient for 04 rendering before/at admission as settled by open item 6.
 - `boundary_statement` is required for a grouping and recommended for a leaf. After admission it becomes the concept's `skos:scopeNote`.
-- `containment_axis` is `mechanism`, `locus` or `remedy`, or `axis_unstated`. A grouping recorded `axis_unstated` may be admitted as a label but may not admit children until an axis is recorded (P7; §8).
+- `containment_axis` is `mechanism`, `locus` or `remedy`, or `axis_unstated`. A grouping recorded `axis_unstated` may be admitted as a label but may not admit children until an axis is recorded (P7; Â§8).
 - `gloss` seeds `skos:definition` at 04; it is rewritten to the word budget there, never copied as final prose.
 
-Excluded from stage 02: `skos:definition` in final form, `skos:altLabel`, examples, `dcterms:bibliographicCitation`, usage notes, tradition history, and any `prov:wasDerivedFrom` IRI. Those are 04's, and 04's gate is the only place their cardinality and word budget are enforced. If 02 wrote full records, 02 would be judged against a spec it cannot meet and 04 would have nothing to gate. A rejected proposal stays cheap to keep because it stores a claim, not a half-populated concept.
+**Carried forward:** the admitted concept points back via `admitted_from_proposal_id` (Â§1.3). The proposal record retains A/B/C material; 04 reads that material plus placement/edge decisions. This is not pointer-only (material is not left outside the record) and not final-spec-prose-at-02 (04 remains the composer/validator).
+
+**Excluded from stage 02 (final/spec-shaped or placement/process-derived):** final `skos:definition`/`skos:scopeNote`/`skos:note` prose, finalized `skos:altLabel` lists, finalized examples/usage notes as spec records, `dcterms:bibliographicCitation` in final form, `prov:wasDerivedFrom` IRIs, neighbor note, ontology history, debate origin, final created/contributor/provenance IRIs, top-concept justification, and edge/status fields derived from placement. Those are 04's or placement/process outputs. 04's gate is the only place their cardinality and word budget are enforced. A rejected malformed proposal stays cheap to keep because it stores a claim and source anchors, not a half-populated final concept.
 
 ### 1.3 Disposition locus — admission is 03 Phase 0, not a separate stage
 
