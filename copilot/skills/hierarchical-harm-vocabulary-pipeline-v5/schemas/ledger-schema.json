@@ -170,7 +170,8 @@
                                                                      "historical_figure",
                                                                      "tradition",
                                                                      "archetype",
-                                                                     "dimensions"
+                                                                     "dimensions",
+                                                                     "tradition_boundary"
                                                                  ],
                                                     "properties":  {
                                                                        "id":  {
@@ -244,7 +245,40 @@
                                                                        "centroid_note":  {
                                                                                              "type":  "string",
                                                                                              "description":  "One sentence stating a claim this persona would make that at least one other roster member would reject. The anti-centroid test."
-                                                                                         }
+                                                                                         },
+                                                                       "tradition_boundary":  {
+                                                                                                  "type":  "array",
+                                                                                                  "minItems":  5,
+                                                                                                  "maxItems":  8,
+                                                                                                  "description":  "Foundational texts this member may cite (v5 module 01). Floor 5, cap 8; trim above 8 must be recorded in trim_note.",
+                                                                                                  "items":  {
+                                                                                                                "type":  "object",
+                                                                                                                "required":  [
+                                                                                                                                 "title",
+                                                                                                                                 "edition_or_translator",
+                                                                                                                                 "locator_policy",
+                                                                                                                                 "verified"
+                                                                                                                             ],
+                                                                                                                "properties":  {
+                                                                                                                                   "title":  {
+                                                                                                                                                 "type":  "string"
+                                                                                                                                             },
+                                                                                                                                   "edition_or_translator":  {
+                                                                                                                                                                 "type":  "string"
+                                                                                                                                                             },
+                                                                                                                                   "locator_policy":  {
+                                                                                                                                                          "type":  "string"
+                                                                                                                                                      },
+                                                                                                                                   "verified":  {
+                                                                                                                                                    "type":  "boolean"
+                                                                                                                                                }
+                                                                                                                               }
+                                                                                                            }
+                                                                                              },
+                                                                       "trim_note":  {
+                                                                                         "type":  "string",
+                                                                                         "description":  "Reason the boundary was trimmed to 8 (only when more than 8 candidate texts existed)."
+                                                                                     }
                                                                    }
                                                 }
                                   },

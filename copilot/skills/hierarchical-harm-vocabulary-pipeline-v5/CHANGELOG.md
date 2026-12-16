@@ -129,3 +129,9 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **SKILL.md:** removed duplicated 02b advance line and stray backtick; repaired split token in Terminology Rule item 4 (`nodeType`); restored 02b mechanical-check line.
 - **schemas/ledger-schema.json:** `iteration_log` now uses round fields (`round_number`, `new_concepts_admitted`, `total_concepts_before_round`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, `notes`); saturation_gate enum adds `round_cap_reached`; added top-level `discovery_max_rounds` (integer, min 1).
 - **Verified:** all v5 harnesses still pass (02b 11/11, 02b-outputs 14/14, 03a 26/26, 03b 8/8, proposals 13/13, admission 10/10, export edge-filtering pass); export-ttl smoke on sample ledger writes.
+
+### Edit 19 - tradition boundary (module 01, schema, skill)
+- **Module 01:** new `Tradition Boundary` section: each member carries 5-8 foundational texts from its own tradition (title, edition/translator, locator policy, `verified`); trim above 8 recorded. Rejection gate rows added (fewer than 5; unrecorded trim above 8; non-own-tradition text). Ledger output item 1 lists `tradition_boundary`.
+- **Schema:** `roster[].tradition_boundary` (array, 5-8, item required title/edition_or_translator/locator_policy/verified) and `roster[].trim_note`; `tradition_boundary` added to roster required.
+- **SKILL.md:** new section 2a (tradition boundary, derived in stage 01, enforced by G-P1); stage 01 output and gate updated; stage 02 G-P1 names the boundary and verified/unverified citation rule.
+- **Not yet done:** the v5 run ledger `hovoc-v5-ancient-council-20261215-a3f1` does not yet carry `tradition_boundary` on its roster; it must be added before stage 02 G-P1 can run.

@@ -22,6 +22,9 @@ You must extract harms at the full scope of what the tradition's canonical texts
 - **Organic Provenance-Driven Growth:** Upper-level branches and sub-branches must emerge asymmetrically based solely on the density, granularity, and historical weight of the traditions' primary texts.
 - **Jagged Architecture Required:** Uneven branch depths (e.g., one branch extending 4 levels deep with 8 micro-mechanisms, another terminating at Level 1 because the tradition treats it as unitary) are mandatory proof of authentic textual grounding.
 
+### 2a. Tradition Boundary (per member, derived in stage 01)
+Each roster member's evidence is limited to its own tradition's foundational texts: a floor of 5 and a cap of 8 per member, recorded in `roster[].tradition_boundary` in stage 01. The boundary is derived from the traditions on the roster by default; a run overrides it only with an explicit, recorded override. G-P1 enforces it in stage 02.
+
 ### 3. Saturation & Convergence Gate (Stopping Rules)
 A branch or sub-branch stops expanding only when it satisfies one of these three explicit stop-conditions:
 1. **The Ontological Distinction Test:** Splitting the category further would merely generate synonyms, stylistic variations, or scale changes rather than a distinct causal mechanism or normative failure mode.
@@ -44,14 +47,14 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 
 1. `01-council-instantiator` (`modules/01-council-instantiator.md`)
    - Input: Domain scope, target council size, and `schemas/ledger-schema.json`.
-   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions at full budget) written to `ledger.roster`, with `dimension_word_counts`, `rival_ids`, `centroid_note`, and the run's `persona_budget`; `run_seed` (4 lowercase hex chars) and `deliberation_mode` recorded in the ledger.
-   - Gate: Rejection gate. Reject any member under budget, any umbrella tradition, any Rules block with no tradition-grounded prohibition, any Blind Spots block naming no roster rival, any centroid note every member would accept, and any duplicate `(Tradition, Archetype)` or figure. A rejected member does not enter the roster "to be fixed later".
+   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions at full budget) written to `ledger.roster`, with `dimension_word_counts`, `rival_ids`, `centroid_note`, and the run's `persona_budget`; `run_seed` (4 lowercase hex chars) and `deliberation_mode` recorded in the ledger. Each member also carries `tradition_boundary` (5-8 foundational texts from its own tradition, each with title, edition/translator, locator policy, and `verified`); trim above 8 is recorded in `trim_note`.
+   - Gate: Rejection gate. Reject any member under budget, any umbrella tradition, any Rules block with no tradition-grounded prohibition, any Blind Spots block naming no roster rival, any centroid note every member would accept, and any duplicate `(Tradition, Archetype)` or figure. A rejected member does not enter the roster "to be fixed later". Also reject any member whose `tradition_boundary` has fewer than 5 texts, or contains texts from another council tradition or modern commentary.
 
 2. `02-domain-enumerator` (`modules/02-domain-enumerator.md`)
    - Input: `ledger.roster` (including `tradition_boundary`) and domain framing.
    - Output: `ledger.concept_proposals[]` and `ledger.proposal_batches[]` (Pass A grouping proposals, consolidation/presentation only, Pass B leaf proposals tagged against the grouping inventory), plus `ledger.raw_inventory[]` / `rejection_summary` as needed. No tree synthesis, no `concepts`/edges/turns writes.
    - Offer count: 3-5 grouping proposals (Pass A) and 3-5 leaf proposals (Pass B) per member per round; below 3 records a `proposal_shortfall` with `target: 3`. Top-level preference: highest distinct grouping not already admitted in this run; else a first-level-down sibling under an attested existing top grouping.
-   - Gate: G-P1 - every presented proposal has required fields, resolvable `quote_record`, permitted `trace_attests` (`grouping`/`instance`), and source inside tradition boundary; invalid proposals rejected in place and counted. G-P2 - Pass A inventory presented before Pass B. No merge/dedupe/rename/reorder during presentation; no cross-examination and no tree synthesis in this stage.
+   - Gate: G-P1 - every presented proposal has required fields, resolvable `quote_record`, permitted `trace_attests` (`grouping`/`instance`), and source inside the member's `tradition_boundary` (verified entries by default; unverified only with `verified: false` on the quote); invalid proposals rejected in place and counted. G-P2 - Pass A inventory presented before Pass B. No merge/dedupe/rename/reorder during presentation; no cross-examination and no tree synthesis in this stage.
    - Mechanical: `scripts/check-proposals.ps1 <run_id>.ledger.json` (G-P1/G-P2).
    - Advance: set `ledger.active_stage` to `"02b-deliberator"`.
 

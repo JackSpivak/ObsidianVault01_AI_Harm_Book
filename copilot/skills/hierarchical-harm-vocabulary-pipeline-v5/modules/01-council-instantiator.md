@@ -1,4 +1,4 @@
-# Module 01: Council Instantiator (V5)
+﻿# Module 01: Council Instantiator (V5)
 
 ## Objective
 Build and calibrate a domain-specific council of experts whose perspectives generate genuine analytical tension without role duplication, persona drift, or high-altitude reductionism.
@@ -49,6 +49,15 @@ Counting rule: whitespace-split tokens after removing list markers (`-`, `*`, `1
 ### Distinctness: the centroid note
 Each member records `centroid_note`: **one sentence stating a claim this persona would make that at least one other member of this roster would reject.** A persona whose note could be signed by every member is a centroid and fails. This is the anti-centroid test in its cheapest form.
 
+## Tradition Boundary (required per member)
+Each member carries a `tradition_boundary`: the foundational texts that member may cite as evidence.
+
+- **Source rule:** every text must come from the member's own tradition (its canon and transmission lineage). Texts from other council traditions, and modern commentary, are not in the boundary.
+- **Floor and cap:** minimum **5**, maximum **8** texts per member. Below 5 the member is rejected (rebuild). Above 8, trim to the 8 most foundational and record the trim and its reason in the member's record.
+- **Entry shape:** each text has `title`, `edition_or_translator` (stated), `locator_policy` (how passages are cited: book/chapter/section), and `verified` (boolean). `verified: true` only after the edition is checked; unverified entries are carried but flagged.
+- **Use:** G-P1 (module 02) checks every proposal's source against the proposing member's boundary. Verified entries are the default citation set; an unverified entry may support a proposal only with `verified: false` recorded on the quote.
+- **Derived, not per-run:** the boundary is derived from the traditions on the roster and the standing text list. A run overrides it only by recording an explicit override.
+
 ## Rejection Gate
 
 The gate is a rejection gate, not a checklist. Before the roster is locked, **stop and rebuild** if any of these hold:
@@ -63,6 +72,9 @@ The gate is a rejection gate, not a checklist. Before the roster is locked, **st
 | Two members share a `(Tradition, Archetype)` pair | Reject the weaker one |
 | Two members share the same `historical_figure` | Reject one |
 | The roster fails the Edge-Case Stress Test (below) | Rebuild the roster |
+| `tradition_boundary` has fewer than 5 candidate texts | Reject that member (rebuild) |
+| `tradition_boundary` has more than 8 texts and the trim is unrecorded | Reject that member until the trim is recorded |
+| A `tradition_boundary` text is not from the member's own tradition (other council traditions, modern commentary) | Reject that text; if the member then falls below 5, reject the member |
 
 **Edge-Case Stress Test.** Take one hard case from the target domain and read it through the most opposed pair of archetypes. If the two readings do not conflict on a specific claim, the pair is not distinct enough to keep.
 
@@ -70,7 +82,7 @@ The gate is a rejection gate, not a checklist. Before the roster is locked, **st
 
 ## Ledger Output
 
-1. Write each calibrated persona to `ledger.roster[]` with `id`, `historical_figure`, `tradition`, `archetype`, `dimensions` (all five, full budget), `dimension_word_counts`, `rival_ids`, and `centroid_note`.
+1. Write each calibrated persona to `ledger.roster[]` with `id`, `historical_figure`, `tradition`, `archetype`, `dimensions` (all five, full budget), `dimension_word_counts`, `rival_ids`, `centroid_note`, and `tradition_boundary` (see Tradition Boundary below).
 2. Write `ledger.persona_budget` — the budget object this run was judged against, copied from this module's table (or the tuned numbers, if they differ). A run that does not state its budget cannot be re-tested.
 3. Write `ledger.run_seed` (4 lowercase hex chars, assigned once; reused as P11's `<seed4>` in `run_id` — filename and ledger must agree) and `ledger.deliberation_mode` (`none` | `single-round` | `deep`; `none` requires a recorded reason carried forward).
 4. Record `01-council-instantiator` in `ledger.completed_stages`; set `ledger.active_stage` to `"02-domain-enumerator"`.
