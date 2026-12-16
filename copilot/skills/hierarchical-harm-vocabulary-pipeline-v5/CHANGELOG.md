@@ -125,3 +125,7 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **Phase C termination:** critique loop only; discovery end is Phase B's own rule.
 - **SKILL.md:** 02 and 03 entries updated; fixed stray backtick in 02b advance line.
 - **Open follow-up:** `ledger.discovery_max_rounds` and `round_cap_reached` are not yet in `ledger-schema.json`; 02 and 03 gate scripts do not yet check round yield.
+### Edit 18 - fix-up after Edit 17
+- **SKILL.md:** removed duplicated 02b advance line and stray backtick; repaired split token in Terminology Rule item 4 (`nodeType`); restored 02b mechanical-check line.
+- **schemas/ledger-schema.json:** `iteration_log` now uses round fields (`round_number`, `new_concepts_admitted`, `total_concepts_before_round`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, `notes`); saturation_gate enum adds `round_cap_reached`; added top-level `discovery_max_rounds` (integer, min 1).
+- **Verified:** all v5 harnesses still pass (02b 11/11, 02b-outputs 14/14, 03a 26/26, 03b 8/8, proposals 13/13, admission 10/10, export edge-filtering pass); export-ttl smoke on sample ledger writes.
