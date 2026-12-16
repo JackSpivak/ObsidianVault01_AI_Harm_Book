@@ -23,7 +23,7 @@
                        },
     "roster_notes":  [
                          "Tradition labels are sub-school level. Two Daoists (Laozian, Zhuangzian), two Stoics (Epictetan, Aurelian) and two Vajrayana members (Nyingma, Kagyu) are distinguished by named sub-school and by Archetype.",
-                         "Edition check run 2026-12-15, two rounds (see edition_check). 57 of 58 tradition_boundary entries are verified: true, meaning the work and edition or translator are confirmed from web sources. The one false entry is Wenzi (ros-07), held for a decision on boundary membership. No passage has been read against a text in this run, so quotes at stage 02 still need their own check.",
+                         "Edition check run 2026-12-15, two rounds (see edition_check). All 58 tradition_boundary entries are verified: true, meaning the work and edition or translator are confirmed from web sources. Wenzi (ros-07) was accepted with a provenance note on 2026-12-16: its received text draws heavily on the Huainanzi, so stage 02 quotes from it should carry that note. No passage has been read against a text in this run, so quotes at stage 02 still need their own check.",
                          "The quoted pushback sentences in communication_style are in-character constructions, not verbatim source quotations. They are marked for replacement with checked quotations if a source line is later found.",
                          "Stage 01 word counts are the whitespace-token count after removing list markers. They are recorded in dimension_word_counts and recomputed at gate time."
                      ],
@@ -419,8 +419,8 @@
                                                       "title":  "Wenzi (dialogue attributed to Yin Xi)",
                                                       "edition_or_translator":  "Wenzi: Dingzhou bamboo manuscript (1973 tomb; transcription 1995); received text, popularized English by Thomas Cleary (1991); Paul van Els monograph (Brill 2018)",
                                                       "locator_policy":  "section number",
-                                                      "verified":  false,
-                                                      "flag":  "Held verified: false. The received Wenzi shares roughly 75-80% of its content with the Huainanzi (a Han-era eclectic text), and scholars question whether it is a foundational Laozian source. Decide at stage 01 whether to keep it, replace it, or accept it with an explicit note. Attribution is to Master Wen, a disciple of Laozi; \u0027Yin Xi\u0027 is not confirmed by sources, so the earlier note is removed."
+                                                      "verified":  true,
+                                                      "note":  "Accepted with note (2026-12-16). The received Wenzi shares roughly 75-80% of its content with the Huainanzi, and scholars question whether it is a foundational Laozian source. Its attribution is to Master Wen, a disciple of Laozi; \u0027Yin Xi\u0027 is not confirmed by sources. Stage 02 quotes from this text should carry this note."
                                                   }
                                               ],
                        "trim_note":  ""
@@ -671,7 +671,7 @@
                                           ],
                           "round_2":  {
                                           "date":  "2026-12-15",
-                                          "result":  "57 of 58 verified true. The one false entry is Wenzi (ros-07), held for a decision, not for a missing source.",
+                                          "result":  "57 of 58 verified true before Wenzi decision. Wenzi accepted with note on 2026-12-16, so all 58 entries are verified true, with Wenzi carrying a provenance note.",
                                           "corrections":  [
                                                               "ros-11 Hevajra Tantra: the Kangyur translation (D417-418) is by Gayadhara and \u0027Brog mi Shakya ye shes, not by Marpa. Marpa\u0027s own contribution is his commentary, Bum chung nyi ma. The earlier note that Marpa translated it is withdrawn.",
                                                               "ros-07 Wenzi: \u0027Yin Xi\u0027 is not confirmed by any source found. The received text is about 75-80% Huainanzi material. Boundary membership is contested.",
