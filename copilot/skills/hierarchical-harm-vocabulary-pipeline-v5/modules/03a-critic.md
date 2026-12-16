@@ -44,7 +44,7 @@ Each critique is one entry in `ledger.critiques[]`:
 | `should_be` | required if `critique_type` is `misclassification` | The category the concept belongs under. Enforced by G-C8. |
 | `collapsed_scopes` | required if `critique_type` is `scope_collapse` | Two or more scopes the concept is said to collapse into one. Enforced by G-C8. |
 | `consequence` | yes | One of `new_concept`, `split`, `absorb`, `no_change`, `dissent`. |
-| `stop_condition` | required if `consequence` is `no_change` | One of `ontological_distinction_fail`, `textual_provenance_fail`, `inter_council_saturation`. |
+| `stop_condition` | required if `consequence` is `no_change` | One of `ontological_distinction_fail`, `textual_provenance_fail`, `intra_council_saturation`. |
 | `reason` | required if `consequence` is `no_change` | Why the critique changes nothing, recorded in the concept's `neighbor_notes` as well. |
 | `pass_number` | yes | The critique pass this record belongs to. Stage 03 reads it for G-C10. |
 | `split_form` | required if `consequence` is `split` | `two_concepts` (target held two mechanisms; narrow it and create siblings) or `restatement` (the parts are stages of one mechanism, or one part is an existing concept; rewrite the target only). |

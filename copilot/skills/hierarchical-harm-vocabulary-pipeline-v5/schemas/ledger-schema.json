@@ -944,7 +944,7 @@
                                                                                                  "enum":  [
                                                                                                               "ontological_distinction_fail",
                                                                                                               "textual_provenance_fail",
-                                                                                                              "inter_council_saturation",
+                                                                                                              "intra_council_saturation",
                                                                                                               null
                                                                                                           ]
                                                                                              },
@@ -1199,7 +1199,7 @@
                                                                                                                                                        "enum":  [
                                                                                                                                                                     "ontological_distinction_fail",
                                                                                                                                                                     "textual_provenance_fail",
-                                                                                                                                                                    "inter_council_saturation"
+                                                                                                                                                                    "intra_council_saturation"
                                                                                                                                                                 ]
                                                                                                                                                    }
                                                                                                                             }
@@ -1490,7 +1490,7 @@
                                                                                                       "type":  "string",
                                                                                                       "enum":  [
                                                                                                                    "marginal_yield_below_10pct",
-                                                                                                                   "inter_council_saturation",
+                                                                                                                   "intra_council_saturation",
                                                                                                                    "ontological_distinction_fail",
                                                                                                                    "textual_provenance_fail",
                                                                                                                    "round_cap_reached",

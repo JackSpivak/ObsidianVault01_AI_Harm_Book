@@ -87,7 +87,7 @@ $Cases = @(
        # used only to make every critique a null.
        build = { param($l)
            $c = Get-Crit $l "CR-001"
-           $c.consequence = "no_change"; $c.stop_condition = "inter_council_saturation"
+           $c.consequence = "no_change"; $c.stop_condition = "intra_council_saturation"
            $c.reason = "The scope is already accounted for by an existing concept; the critique adds nothing."
            $c.split_form = $null; $c.realised_by = @()
            $l.iteration_log[0].saturation_reached = $true } },

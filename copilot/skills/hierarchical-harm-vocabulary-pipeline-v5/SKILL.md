@@ -53,7 +53,7 @@ Each roster member's evidence is limited to its own tradition's foundational tex
 A branch or sub-branch stops expanding only when it satisfies one of these three explicit stop-conditions:
 1. **The Ontological Distinction Test:** Splitting the category further would merely generate synonyms, stylistic variations, or scale changes rather than a distinct causal mechanism or normative failure mode.
 2. **The Textual Provenance Gate:** The distinction cannot be anchored to a named primary text, canonical axiom, or institutional rule within the tradition's historical corpus (no speculative inflation).
-3. **The Inter-Council Saturation Threshold:** Competing traditions on the council independently recognize the phenomenon as fully accounted for under an existing node without generating fresh analytical tension.
+3. **The Intra-Council Saturation Threshold:** Competing traditions on the council independently recognize the phenomenon as fully accounted for under an existing node without generating fresh analytical tension.
 
 Record the applicable stop-condition in `neighbor_notes` / `saturation_notes` when a branch is held back.
 
@@ -101,7 +101,7 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Gate: G-A1 every valid proposal in a presented batch has exactly one admission disposition (`admitted`/`merged`/`rejected`; no `deferred`). G-A2 non-editorial broader edge only when grouping trace attested and recorded by a member other than proposer (`trace_readings[] verdict: attested`, predating admission). G-A3 `axis_unstated` grouping may be admitted as label but may not admit children until axis recorded. D8 no silent dissent drop.
    - Mechanical: `scripts/check-admission.ps1 <run_id>.ledger.json` (G-A1/G-A2/G-A3) or `scripts/run-proposal-admission-gates.ps1`.
    - Phase C: realises critique consequences (`new_concept`, `split` as `two_concepts` or `restatement`, `absorb`) by recording realisation basis and writing `realised_by` / `last_changed_pass`; iterates with `03a-critic` to a fixed point. No concept without an admitted/realised basis.
-   - Discovery loop (Phase B, intentional): after batch N settles, return to 02 for round N+1 scoped to territory not yet covered; distinctness is checked against this run's admitted concepts only. Each round's yield is `new_distinct_concepts_admitted / total_concepts_before_round`. Stop when yield < 10% for the round, or when every member records `inter_council_saturation`; cap rounds at `ledger.discovery_max_rounds` (hitting the cap is `round_cap_reached`, not saturation).
+   - Discovery loop (Phase B, intentional): after batch N settles, return to 02 for round N+1 scoped to territory not yet covered; distinctness is checked against this run's admitted concepts only. Each round's yield is `new_distinct_concepts_admitted / total_concepts_before_round`. Stop when yield < 10% for the round, or when every member records `intra_council_saturation`; cap rounds at `ledger.discovery_max_rounds` (hitting the cap is `round_cap_reached`, not saturation).
    - Advance: set `ledger.active_stage` to `"03a-critic"` on exit from Phase C; `"03b-hierarchy"` only once no critique has an unrealised consequence.
 
 4a. `03a-critic` (`modules/03a-critic.md`)

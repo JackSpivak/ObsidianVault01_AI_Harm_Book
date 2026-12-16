@@ -120,7 +120,7 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **Offer count (02, both passes):** one rule: 3-5 proposals per member per round for Pass A groupings and Pass B leaves; below 3 records `proposal_shortfall` (`target: 3`). Resolves prior 5-cap (groupings) vs 3-5 (leaves) inconsistency.
 - **Top-level preference (02 Pass A):** propose the highest distinct grouping not already admitted in this run; else a first-level-down sibling under an existing attested top grouping. Never invent an unattested grouping.
 - **Distinctness set:** this run's admitted concepts only (prior runs/vocabularies not compared).
-- **Discovery loop (03 Phase B, revived):** after batch N settles, return to 02 for round N+1 scoped to uncovered territory; admit via 02b/Phase 0/Phase C; yield = new distinct admitted / total before round. End: yield < 10% for the round (v4 end condition) or all members `inter_council_saturation`; safety cap `ledger.discovery_max_rounds` recorded as `round_cap_reached`.
+- **Discovery loop (03 Phase B, revived):** after batch N settles, return to 02 for round N+1 scoped to uncovered territory; admit via 02b/Phase 0/Phase C; yield = new distinct admitted / total before round. End: yield < 10% for the round (v4 end condition) or all members `intra_council_saturation`; safety cap `ledger.discovery_max_rounds` recorded as `round_cap_reached`.
 - **Phase E:** yield measured per discovery round; iteration_log entries are per round.
 - **Phase C termination:** critique loop only; discovery end is Phase B's own rule.
 - **SKILL.md:** 02 and 03 entries updated; fixed stray backtick in 02b advance line.

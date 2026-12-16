@@ -64,7 +64,7 @@ Discovery is iterated on purpose, not by a one-off synthesis sweep. Each discove
 2. **Distinctness.** Compare every new proposal against this run's admitted concepts (`ledger.concepts`) only. A proposal duplicating an admitted concept is rejected with reason, not admitted. Prior runs and named vocabularies are not compared.
 3. **Admission.** Round N+1 proposals go through 02b (deliberation), Phase 0 admission (G-A1 to G-A3), and Phase C, exactly as round 1.
 4. **Yield.** After each round compute `marginal_yield_pct = (new_distinct_concepts_admitted_in_round / total_concepts_before_round) * 100`.
-5. **End condition.** Stop the discovery loop when marginal yield is below 10% for the round (the v4 end condition), or when every member has recorded a `proposal_shortfall` with `stop_condition: inter_council_saturation`. Record each round in `ledger.iteration_log` (`round_number`, `new_concepts_admitted`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, notes).
+5. **End condition.** Stop the discovery loop when marginal yield is below 10% for the round (the v4 end condition), or when every member has recorded a `proposal_shortfall` with `stop_condition: intra_council_saturation`. Record each round in `ledger.iteration_log` (`round_number`, `new_concepts_admitted`, `marginal_yield_pct`, `saturation_reached`, `saturation_gate`, notes).
 6. **Safety cap.** Set a maximum round count in the run ledger (`ledger.discovery_max_rounds`) so the loop always terminates. Hitting the cap is recorded as `saturation_gate: round_cap_reached`, not as saturation.
 
 New concepts also arise from admitted `new_concept`/split realisation in Phase C; those count toward yield in the round they are created.

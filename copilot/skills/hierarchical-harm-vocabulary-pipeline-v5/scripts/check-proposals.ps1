@@ -11,7 +11,7 @@
 param([Parameter(Mandatory=$true, Position=0)][string]$LedgerPath)
 $ErrorActionPreference = "Stop"
 try { $ledger = Get-Content -LiteralPath $LedgerPath -Raw | ConvertFrom-Json } catch { Write-Output ("G-P1/G-P2 - cannot read ledger: " + $_.Exception.Message); exit 2 }
-function Get-Array($obj,[string]$name){ if($obj.PSObject.Properties.Name -contains $name -and $null -ne $obj.$name){ return ,@($obj.$name) } return ,@() }
+function Get-Array($obj,[string]$name){ if($obj.PSObject.Properties.Name -contains $name -and $null -ne $obj.$name){ return @($obj.$name) } return @() }
 function Has($obj,[string]$name){ return ($obj.PSObject.Properties.Name -contains $name) }
 function NonEmpty($v){ return -not [string]::IsNullOrWhiteSpace([string]$v) }
 $failures = New-Object System.Collections.Generic.List[string]

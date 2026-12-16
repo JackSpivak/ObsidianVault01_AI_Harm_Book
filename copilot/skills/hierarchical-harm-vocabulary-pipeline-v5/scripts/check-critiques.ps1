@@ -59,7 +59,7 @@ function Normalize-Text([string]$s) {
 
 $permittedType = @("omission", "misclassification", "over_abstraction", "scope_collapse", "duplicate")
 $permittedConsequence = @("new_concept", "split", "absorb", "no_change", "dissent")
-$permittedStop = @("ontological_distinction_fail", "textual_provenance_fail", "inter_council_saturation")
+$permittedStop = @("ontological_distinction_fail", "textual_provenance_fail", "intra_council_saturation")
 
 # Consequences permitted for each type. no_change and dissent are reasoned outcomes of a critique
 # that produced no structural change; they are allowed for every type EXCEPT duplicate, where a

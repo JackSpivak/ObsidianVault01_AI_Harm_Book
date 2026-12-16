@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":99581,"contextWindow":200000,"updatedAt":1797453412733}'
+usage: '{"usedTokens":107856,"contextWindow":200000,"updatedAt":1797453997646}'
 ---
 
 **user**: read handoff
@@ -724,3 +724,108 @@ A slightly better approach than ad hoc mining would be:
 
 That gives you “no wasted inventory” without turning mining into an unbounded second pipeline.
 [Timestamp: 2026/12/16 13:36:32]
+
+**user**: right great.  except some residue from earlier work just showed up at schema level.  we are no longer doing inter_council_saturation. wouldnt this now be either intra_member_saturation or intra_council_saturation or intra_tradition_saturation?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:40:33]
+
+**ai**: You’re right, it’s residue. The meaning in the skill is “competing traditions on the council independently recognize the phenomenon as fully accounted for…” — that’s convergence *within* one council, across its members/traditions. So `inter_council_saturation` reads as “between councils,” which is the wrong scope.
+
+The best fit is **`intra_council_saturation`** (saturation reached within this council, across its members/traditions). 
+
+- `intra_member_saturation` would mean a single member has nothing more to add (useful concept, but different).
+- `intra_tradition_saturation` is close, but the unit in the pipeline is the roster member/council seat, not just tradition in the abstract.
+- `cross_tradition_saturation` also fits the mechanism, but renames away from the council unit.
+
+So I’d rename `inter_council_saturation` -> `intra_council_saturation` and update the rule label from “Inter-Council Saturation Threshold” to “Intra-Council Saturation Threshold”.
+
+It currently appears in (no changes made): `SKILL.md`, `modules/03-perspective-iterator.md`, `modules/03a-critic.md`, `schemas/ledger-schema.json`, `scripts/check-critiques.ps1`, `scripts/tests/new-03a-fixtures.ps1`, and `CHANGELOG.md`. The schema/checker/test would need to change together or validation will drift.
+<!-- copilot-message {"tools":["grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5"]} -->
+[Timestamp: 2026/12/16 13:40:33]
+
+**user**: lets make that a decision and actually fix it now.
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:41:48]
+
+**ai**: Fixed and logged.
+
+- Renamed `inter_council_saturation` -> `intra_council_saturation` and “Inter-Council Saturation Threshold” -> “Intra-Council Saturation Threshold” in `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md`, `modules/03-perspective-iterator.md`, `modules/03a-critic.md`, `schemas/ledger-schema.json` (3 enum occurrences), `scripts/check-critiques.ps1`, `scripts/tests/new-03a-fixtures.ps1`, and `CHANGELOG.md`.
+- Verified no remaining `inter_council_saturation` / `Inter-Council Saturation` matches in the v5 skill folder.
+- Added the decision to [[Decisions_Log]] (2026-12-16, settled for v5 skill/schema/scripts).
+
+No run-ledger files were changed.
+<!-- copilot-message {"tools":["grep (search): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03-perspective-iterator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/03a-critic.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-critiques.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/tests/new-03a-fixtures.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json","Select-String -Path \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/**/*.*\" -Pattern \"inter_council_saturation|Inter-Council Saturation\" -SimpleMatch | Select-Object -ExpandProperty Path -Unique (execute)","Get-Content 00_Admin_and_Decisions/Decisions_Log.md -TotalCount 12 (execute)","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md"]} -->
+[Timestamp: 2026/12/16 13:41:48]
+
+**user**: now.  what is plan to implement the iterative mining and saturation gate idea above?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:43:48]
+
+**ai**: Plan (no changes made):
+
+## 1. Lock the rule in the skill text first
+- **`SKILL.md`**: add the leaf/branch distinction + placement/promotion rule (the 2b block I drafted). Add a short “inventory mining” note under stage 02 / Phase B: cap is per batch, not a discovery ceiling; unemitted covered candidates are mined in later batches/rounds.
+- **`modules/02-domain-enumerator.md`**: add a “Mining pass (post-G-P0, no re-scan)” section. Inputs: `coverage_map`, `raw_inventory`, `concept_proposals` already emitted, `concepts`/admission state. Precondition: G-P0 complete. No new scan units; only synthesis from inventory.
+- **`modules/03-perspective-iterator.md` / `03b-hierarchy.md`**: add the promotion/containment handling cross-reference (leaf becomes branch when a narrower attested category falls under it; preserve original attestation; record in iteration_log).
+
+## 2. Add deterministic ledger fields (schema)
+- **`schemas/ledger-schema.json`** (and sample if needed):
+  - `proposal_selection[]` (or per member/round object): `member_id`, `round`, `pass` (`grouping`|`leaf`|`mining_grouping`|`mining_leaf`), `considered_inventory_ids[]`, `emitted_proposal_ids[]`, `deferred_inventory_ids[]`, `deferred_reason` (`cap`, `needs_bridge`, `lower_priority`, `duplicate_candidate`, `not_articulable_yet`), `overflow_justification`.
+  - Optional `inventory_mining[]` / round summary: `round`, `source` (`inventory`), `batch_ids`, `yield_pct`, `stop_reason` (`yield_below_10pct`|`intra_council_saturation`|`round_cap_reached`|`inventory_exhausted`).
+- Keep backward compatibility: new fields optional so existing ledgers still validate.
+
+## 3. Define mining selection/order
+- Mine only eligible inventory dispositions: `candidate_grouping`, `candidate_definition`, `candidate_leaf`, `needs_bridge` (bridgeable now). Exclude `duplicate`, `not_harm_related`, already-emitted, already-admitted/rejected-equivalent.
+- Priority order per batch: (1) top-organizing root siblings on different axes, (2) child branches completing an attested division, (3) leaves, (4) newly articulable `needs_bridge`.
+- Keep A/B ordering: mining grouping batch first, then mining leaf batch against the updated presented inventory.
+- Default cap 5 per pass; allow justified overflow up to 10 only with recorded signal (top-axis overflow / attested-division overflow / distinct-mechanism overflow / bridge overflow). >10 deferred.
+
+## 4. Wire the stop gate
+- Reuse Phase B yield formula: `new_distinct_concepts_admitted / total_concepts_before_round`.
+- Stop mining/rounds when: yield `< 10%`, every member records `intra_council_saturation` (already renamed), `discovery_max_rounds` hit (`round_cap_reached`), or eligible deferred inventory exhausted.
+- Record each mining round in `iteration_log` with yield, admitted count, deferred remaining, and stop reason.
+
+## 5. Mechanical checks
+- **`scripts/check-proposals.ps1`**: accept mining batch ids/rounds; validate `proposal_selection` references (ids exist in inventory/proposals); warn/fail if emitted proposals lack selection record in mining mode (decide strictness). Also fix the known multi-`proposed_broader_ids` flattening bug before relying on it.
+- **New/extended check** (small): verify deferred inventory ids are not silently dropped (every eligible hit is emitted, deferred with reason, or disposed).
+- **`check-admission.ps1` / `check-hierarchy.ps1`**: later, add branch-adequacy/promotion checks (broader node has axis + harm_reading; leaf promoted when it owns child grouping edges).
+
+## 6. Pilot on this run
+- Merge the existing ros-01/02/03 stage-02 outputs into the ledger (normalize multi-tag issue first).
+- Mark unemitted-but-eligible inventory hits as deferred-by-cap with `proposal_selection`.
+- Run one mining grouping batch (highest-priority deferred top/child groupings), then one mining leaf batch; run 02b/admission; measure yield.
+- Use ros-03 first (cleanest G-P0) as pilot; ros-01/ros-02 remain blocked by G-P0 until the missing texts are obtained or explicitly demoted.
+
+## 7. Record/design-note
+- Add a Part 4 design note (or a Part 3 addendum) capturing: leaf/branch organizing-capacity test, cap-as-batch-size, deterministic mining selection, and the intra-council saturation rename (already decided). Log the mining/cap rule in [[Decisions_Log]] when you decide it.
+
+Suggested order: 1 -> 2 -> 5(script fix) -> 3/4 module text -> 6 pilot -> 7. The script bug and selection record should come before the first real mining pass, otherwise the gate will be noisy.
+[Timestamp: 2026/12/16 13:43:48]
+
+**user**: i was thinking to record design note now but i think you are right.  better wait till the end in case issues surface during implementatio
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:45:49]
+
+**ai**: Agreed. Recording it after the pilot will let the note capture what actually worked (field names, cap/overflow rule, mining order, promotion behavior, and any script/gate adjustments) instead of freezing a design that might change during implementation. We can keep the current decisions already logged ([[Decisions_Log]] has the saturation rename) and add the mining/proposal-selection decision once the pilot confirms the shape.
+[Timestamp: 2026/12/16 13:45:49]
+
+**user**: ok.  i agree with all. are we ready to go?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:46:24]
+
+**ai**: Yes, ready to go, with one caveat for the pilot scope.
+
+- **Ready now:** implement steps 1–5 in the v5 skill (SKILL/module rule text, schema fields, `check-proposals.ps1` multi-tag fix + mining/selection checks) and then pilot the mining pass.
+- **Pilot scope:** start with **ros-03**. It has a clean G-P0 (0 deferred). ros-01 and ros-02 still have G-P0 blockers (Maskrey 2011 unobtainable; Murray’s UNDRR/ISC 2020/2021 docs not script-verifiably obtained), so they can’t honestly pass G-P0 until those texts are supplied/demoted.
+- **First action:** fix `check-proposals.ps1`’s multi-`proposed_broader_ids` flattening bug, then add the leaf/branch + mining rules to the skill/schema.
+
+Say “go” and I’ll start with step 5 (the checker bug) then step 1/2.
+[Timestamp: 2026/12/16 13:46:24]
+
+**user**: go
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:47:03]
+
+**ai**: 
+<!-- copilot-message {"tools":["read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-proposals.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-proposals.ps1","$base='C:\\Users\\conta\\AppData\\Local\\Temp\\risk02'; $ros1=Get-Content (Join-Path $base 'ros-01.stage02.json') -Raw | ConvertFrom-Json; $ledger=Get-Content 'copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.ledger.json' -Raw | ConvertFrom-Json; $ledger.concept_proposals=$ros1.concept_proposals; $ledger.proposal_batches=$ros1.proposal_batches; $ledger.raw_inventory=$ros1.raw_inventory; $ledger.coverage_map=$ros1.coverage_map; $ledger.rejection_summary=$ros1.rejection_summary; $tmp=Join-Path $env:TEMP 'ros01-merge-test.ledger.json'; $ledger | ConvertTo-Json -Depth 40 | Set-Content -LiteralPath $tmp -Encoding UTF8; powershell -NoProfile -ExecutionPolicy Bypass -File 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-proposals.ps1' $tmp (execute)","$base='C:\\Users\\conta\\AppData\\Local\\Temp\\risk02'; $ros2=Get-Content (Join-Path $base 'ros-02.stage02.json') -Raw | ConvertFrom-Json; $ledger=Get-Content 'copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.ledger.json' -Raw | ConvertFrom-Json; $ledger.concept_proposals=$ros2.concept_proposals; $ledger.proposal_batches=$ros2.proposal_batches; $ledger | Add-Member -NotePropertyName rejection_summary -NotePropertyValue $ros2.rejection_summary -Force; $tmp=Join-Path $env:TEMP 'ros02-merge-test.ledger.json'; $ledger | ConvertTo-Json -Depth 40 | Set-Content -LiteralPath $tmp -Encoding UTF8; powershell -NoProfile -ExecutionPolicy Bypass -File 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-proposals.ps1' $tmp; Remove-Item (Join-Path $env:TEMP 'ros01-merge-test.ledger.json') -ErrorAction SilentlyContinue; Remove-Item $tmp -ErrorAction SilentlyContinue (execute)"]} -->
+[Timestamp: 2026/12/16 13:47:03]
