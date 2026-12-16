@@ -127,7 +127,7 @@ foreach($s in $selections){
   if($pass -notin @('grouping','leaf','mining_grouping','mining_leaf')){ $failures.Add("G-P2: proposal_selection for '$sm' round $round has invalid pass '$pass'") }
   foreach($iid in (Get-Array $s 'considered_inventory_ids')){ if((NonEmpty ([string]$iid)) -and $invIds.Count -gt 0 -and (-not $invIds.ContainsKey([string]$iid))){ $failures.Add("G-P2: proposal_selection references unknown inventory_id '$iid'") } }
   foreach($iid in (Get-Array $s 'deferred_inventory_ids')){ if((NonEmpty ([string]$iid)) -and $invIds.Count -gt 0 -and (-not $invIds.ContainsKey([string]$iid))){ $failures.Add("G-P2: proposal_selection defers unknown inventory_id '$iid'") } }
-  foreach($pid in (Get-Array $s 'emitted_proposal_ids')){ if((NonEmpty ([string]$pid)) -and (-not $byProposal.ContainsKey([string]$pid))){ $failures.Add("G-P2: proposal_selection emits unknown proposal_id '$pid'") } }
+  foreach($propId in (Get-Array $s 'emitted_proposal_ids')){ if((NonEmpty ([string]$propId)) -and (-not $byProposal.ContainsKey([string]$propId))){ $failures.Add("G-P2: proposal_selection emits unknown proposal_id '$propId'") } }
 }
 
 $rejectedInPlace = @($proposals | Where-Object { [string]$_.status -eq 'rejected_in_place' }).Count
