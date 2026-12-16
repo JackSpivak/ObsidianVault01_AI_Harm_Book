@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":95725,"contextWindow":200000,"updatedAt":1797452845657}'
+usage: '{"usedTokens":99581,"contextWindow":200000,"updatedAt":1797453412733}'
 ---
 
 **user**: read handoff
@@ -631,3 +631,96 @@ So the loop answers “what did the texts contain?”; Pass A/B answer “which 
 
 A practical compromise would be to keep 5 as default but allow a justified overflow (e.g. up to 10) when the inventory shows multiple top-organizing siblings or unresolved bridge candidates, with a recorded reason — otherwise the cap does useful triage.
 [Timestamp: 2026/12/16 13:27:06]
+
+**user**: ok. what is our "justified" signal for allowing overflow?  looking at the output i can see we are artificially limited.  if we are trying to make sure we emit top organizing/principled groupings first that makes sense.  when/how do we go back and mine the inventory for available categories that didn;t make it past the cap
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:30:46]
+
+**ai**: Grounded in what the skill already says, the justification would have to be about **losing an attested organizing category**, not about filling space.
+
+## Justified overflow signals
+
+- **Top-axis overflow (strongest).** Inventory contains more than 5 qualifying `top_organizing` grouping candidates on different axes, each text-attested. The skill already says “keep all qualifying top root siblings on different axes” and “Found one top grouping is not a stop condition.” Dropping a top axis because of the cap would contradict that rule.
+- **Attested division overflow.** A source states a division with more than 5 basic kinds (or 3–5 plus necessary sub-branches) and emitting only 5 would split an attested division across rounds arbitrarily, losing the division’s structure.
+- **Child-branch overflow.** Inventory shows child/grandchild grouping candidates that are needed to make an emitted top grouping intelligible (its organizing capacity depends on them), and leaving them out would make the top grouping a bare label in practice.
+- **Distinct-mechanism overflow (leaves).** A major text yields more than 5 distinct causal mechanisms/modes of suffering that pass the textual provenance gate and are not synonyms/scale variants. The skill already requires >=2 per major primary text where justified.
+- **Bridge overflow.** Several `needs_bridge` hits can be articulated into distinct harm categories with explicit `harm_reading` bridges and different axes/targets; capping would discard real categories just because they need articulation.
+
+Not justification: duplicates, synonym/scale variants, bare target labels, symmetry, or “we found a lot.”
+
+A workable rule would be: default cap 5; allow up to 10 only when the selection note lists the qualifying candidates and cites one of the signals above. Anything beyond 10 goes to next round.
+
+## When/how to mine the unemitted inventory
+
+Right now the skill has two places, but they’re a bit implicit:
+
+1. **Stage 02 repair pass (before 02b), same round.** If G-P0 is complete and the inventory clearly contains qualifying top/grouping candidates that didn’t make the cap, do a repair pass over `raw_inventory[]`/`coverage_map[]` (no new reading except resolving quotes) and emit additional proposals with a recorded `selection_note`/overflow reason. This is the right move when the cap is the only reason a top axis was dropped.
+2. **Phase B discovery loop (after admission settles), next round.** `SKILL.md` says: after batch $N$ settles, return to `02` for round $N+1$ scoped to territory not yet covered; distinctness checked against this run’s admitted concepts only; yield = `new_distinct_concepts_admitted / total_concepts_before_round`; stop on `<10%` yield, `inter_council_saturation`, or `discovery_max_rounds`. Unemitted-but-scanned inventory candidates fit here as “already covered by scan, not yet proposed/admitted”.
+
+What’s missing mechanically is an explicit ledger field for “deferred by cap”. The clean way to make mining easy would be to add, per member/round:
+
+```json
+"proposal_selection": {
+  "member_id": "ros-01",
+  "round": 1,
+  "considered_inventory_ids": ["..."],
+  "emitted_proposal_ids": ["..."],
+  "deferred_inventory_ids": ["..."],
+  "deferred_reason": "cap_5_top_axis_overflow | cap_5_bridge_overflow | lower_priority_child | needs_bridge",
+  "overflow_justification": "..."
+}
+```
+
+Then round 2 starts by reviewing `deferred_inventory_ids` (and any `candidate_grouping`/`needs_bridge`/`candidate_leaf` hits not yet considered), emits only those still distinct from admitted concepts, and records the yield. That makes “go back and mine the inventory” a deterministic step instead of relying on memory.
+[Timestamp: 2026/12/16 13:30:46]
+
+**user**: so an inventory "mining' round might surface either additional root sibling categories or sub branches?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:34:17]
+
+**ai**: Yes. A mining round can surface either:
+
+- **additional root-sibling groupings** (other top organizing categories on different axes that were in inventory but not emitted), or
+- **sub-branches** (narrower organizing categories that fall under an emitted/admitted grouping by a stated axis/`harm_reading`), 
+- and also **additional leaves** under existing or new groupings.
+
+Which one a candidate becomes depends on the placement test: does it organize other categories (and at what scope), or is it an instance/mechanism of an existing category? A candidate marked `unknown` in inventory may resolve either way once it’s articulated. It can also trigger promotion, where a previously emitted leaf turns out to be a branch for a narrower candidate.
+[Timestamp: 2026/12/16 13:34:17]
+
+**user**: and would you need to have a similar cap on the mining pass?  or iterative mining passes?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:35:02]
+
+**ai**: You’d want a cap, but as a **per-batch cap inside an iterative loop**, not a one-time cap on mining.
+
+- **Per mining batch: yes.** Same reasons as Pass A/B: each proposal still needs full articulation, verbatim quote verification, and then deliberation/admission work. An uncapped mining dump would recreate the overload.
+- **Iterative mining passes: yes.** Run mining in rounds over the remaining deferred/uncategorized inventory: select a batch, emit proposals, run 02b/03 admission, record yield, then mine again from what’s still un-emitted and still distinct from admitted concepts. That fits the existing Phase B loop.
+- **Priority order matters more than the raw cap.** Mine in order: (1) qualifying top-organizing root siblings on different axes, (2) child branches needed to complete an attested division under an emitted grouping, (3) leaves/mechanisms, (4) `needs_bridge` items that can now be articulated. That preserves “top organizing/principled groupings first.”
+- **Stop conditions stay the same.** Stop when yield `< 10%` (`new_distinct_concepts_admitted / total_concepts_before_round`), when every member records `inter_council_saturation`, or at `discovery_max_rounds`. Also stop when deferred inventory is exhausted.
+
+So: cap per mining batch (e.g. 5, or 10 with a justified overflow note), but allow repeated mining rounds until a stop condition is met. Since G-P0 is already complete, mining is synthesis from inventory, not re-reading the corpus.
+[Timestamp: 2026/12/16 13:35:02]
+
+**user**: this is great from my perspective.  seems like a way to not waste inventory.
+do you think this is a good idea?  have a better approach?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:36:32]
+
+**ai**: It’s a good idea. It fits the pipeline’s own logic: G-P0 makes reading expensive and auditable, so dropping covered candidates just because of a cap wastes the scan. Mining turns the cap into a batch size instead of a loss.
+
+The main risks are manageable:
+
+- **Mining junk.** Inventory contains `unknown` / `needs_bridge` / `not_harm_related` / duplicates. Mining should only consider `candidate_grouping`, `candidate_definition`, `candidate_leaf`, and `needs_bridge` items that can now be articulated; everything else stays disposed with a reason.
+- **Losing the “top organizing first” discipline.** If mining is just “next 5 leftovers,” it can flatten the tree. Priority should stay: top root siblings on different axes first, then child branches that complete an attested division, then leaves, then newly bridgeable items.
+- **No audit trail.** Without a record, “deferred by cap” looks the same as “never found.” A small `proposal_selection` record (considered / emitted / deferred / reason) fixes that.
+
+A slightly better approach than ad hoc mining would be:
+
+1. **Add a deterministic selection record** in stage 02 (`considered_inventory_ids`, `emitted_proposal_ids`, `deferred_inventory_ids`, `deferred_reason`, `overflow_justification`).
+2. **Make mining an explicit stage-02 mode**: no re-scan when G-P0 is complete; read `coverage_map + raw_inventory + admitted concepts`; emit the next batch by priority.
+3. **Keep A/B ordering in mining**: mining Pass A (groupings/branches) before mining Pass B (leaves), so new leaves can attach to newly emitted branches.
+4. **Run it as iterative batches** with the existing Phase B stop gates (yield `<10%`, `inter_council_saturation`, `discovery_max_rounds`, or inventory exhausted).
+5. **Apply the leaf->branch promotion test during mining/admission** so a mined narrower category can promote an earlier leaf instead of creating a bad sibling.
+
+That gives you “no wasted inventory” without turning mining into an unbounded second pipeline.
+[Timestamp: 2026/12/16 13:36:32]
