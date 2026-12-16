@@ -294,8 +294,8 @@ $projections = Get-LedgerArray $ledger "projections"
 # ---------------------------------------------------------------------------
 
 $knownTop = @('run_id', 'domain', 'run_seed', 'deliberation_mode', 'active_stage', 'completed_stages',
-    'trajectory_hash', 'scheme', 'persona_budget', 'roster', 'raw_inventory', 'projections', 'turns', 'hint_rejections',
-    'candidate_deltas', 'saturation_notes', 'iteration_log', 'concepts', 'dissents', 'critiques',
+    'trajectory_hash', 'scheme', 'persona_budget', 'roster', 'raw_inventory', 'projections', 'turns',
+    'saturation_notes', 'iteration_log', 'concepts', 'dissents', 'critiques',
     'concept_proposals', 'proposal_batches', 'trace_readings', 'admission', 'rejection_summary', 'admission_recommendations')
 $knownScheme = @('scheme_iri', 'scheme_label')
 $knownMember = @('id', 'historical_figure', 'tradition', 'archetype', 'dimensions',

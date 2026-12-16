@@ -48,50 +48,55 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
    - Gate: Rejection gate. Reject any member under budget, any umbrella tradition, any Rules block with no tradition-grounded prohibition, any Blind Spots block naming no roster rival, any centroid note every member would accept, and any duplicate `(Tradition, Archetype)` or figure. A rejected member does not enter the roster "to be fixed later".
 
 2. `02-domain-enumerator` (`modules/02-domain-enumerator.md`)
-   - Input: `ledger.roster` and domain framing.
-   - Output: Phase 1 raw flat inventory (`ledger.raw_inventory`) of extracted harm mechanisms/verbs of injury with primary-text anchors, plus per-member projections grounded in that inventory. No tree synthesis, no `concepts` writes.
-   - Gate: Every roster member yields at least two distinct causal mechanisms unless Textual Provenance Gate explicitly justifies fewer; raw inventory exists for the active scope; no pre-prescribed branch counts; no cross-examination and no tree synthesis in this stage.
+   - Input: `ledger.roster` (including `tradition_boundary`) and domain framing.
+   - Output: `ledger.concept_proposals[]` and `ledger.proposal_batches[]` (Pass A grouping proposals, consolidation/presentation only, Pass B leaf proposals tagged against the grouping inventory), plus `ledger.raw_inventory[]` / `rejection_summary` as needed. No tree synthesis, no `concepts`/edges/turns writes.
+   - Gate: G-P1 - every presented proposal has required fields, resolvable `quote_record`, permitted `trace_attests` (`grouping`/`instance`), and source inside tradition boundary; invalid proposals rejected in place and counted. G-P2 - Pass A inventory presented before Pass B. No merge/dedupe/rename/reorder during presentation; no cross-examination and no tree synthesis in this stage.
+   - Mechanical: `scripts/check-proposals.ps1 <run_id>.ledger.json` (G-P1/G-P2).
    - Advance: set `ledger.active_stage` to `"02b-deliberator"`.
 
 3. `02b-deliberator` (`modules/02b-deliberator.md`)
-   - Input: `ledger.roster`, `ledger.raw_inventory`, `ledger.concepts` (read-only), `ledger.run_seed`, `ledger.deliberation_mode`.
-   - Output: `ledger.turns[]` (append-only turn records = utterances), `ledger.candidate_deltas[]`, `ledger.dissents[]`, `ledger.saturation_notes`, `ledger.trajectory_hash`. No `concepts` writes.
-   - Gate: G-D1 uptake (non-opening turns have `target_turn_id` + steelman), G-D2 no-repeat move, G-D3 peripheral latching (not thesis paraphrase), G-D4 anti-centroid entry (banned opening named + different entry used), G-D5 quorum (deep: ≥2 consecutive valid rounds, ≥3 valid turns each; single-round explicitly limited; 3-turn floor is invented/labelled), G-D7 dissent (≥2 or explicit none-with-rationale; 2-dissent floor invented/labelled), G-D8 replay (`trajectory_hash` present; structural choices logged/derivable from seed). `deliberation_mode: none` records reason and skips deliberation.
-   - Advance: set `ledger.active_stage` to `"03-perspective-iterator"`. G-D6 (P14 delta consumption) is enforced in stage 03.
+   - Input: `ledger.roster`, `ledger.proposal_batches[]`, `ledger.concept_proposals[]`, `ledger.concepts` (read-only), `ledger.run_seed`, `ledger.deliberation_mode`.
+   - Output: `ledger.turns[]` (append-only, batch-anchored utterances with `batch_id`/proposal ids), `ledger.admission_recommendations[]`, `ledger.trace_readings[]`, `ledger.dissents[]`, `ledger.saturation_notes`, `ledger.trajectory_hash`. No `concepts` writes.
+   - Gate: G-D1 uptake (non-opening turns have `target_turn_id` + steelman), G-D2 no-repeat move, G-D3 peripheral latching (not thesis paraphrase), G-D4 anti-centroid entry (banned opening named + different entry used), G-D5 quorum (deep: >=2 consecutive valid rounds, >=3 valid turns each; single-round explicitly limited; 3-turn floor is invented/labelled), G-D6 recommendations recorded for adjudication (no `deferred`), G-D7 dissent (>=2 or explicit none-with-rationale; 2-dissent floor invented/labelled), G-D8 replay (`trajectory_hash` present; structural choices logged/derivable from seed). `deliberation_mode: none` records reason and skips deliberation.
+   - Mechanical: `scripts/check-deliberation.ps1` (G-D9/10/11/12) and `scripts/check-deliberation-outputs.ps1` (v5 batch/proposal anchoring + recommendation/trace-reading shape).
+   - Advance: set `ledger.active_stage` to `"03-perspective-iterator"``.
 
 4. `03-perspective-iterator` (`modules/03-perspective-iterator.md`)
-   - Note: stage 03 no longer places hierarchy. Placement belongs to `03b-hierarchy`.
-   - Input: `ledger.roster`, `ledger.raw_inventory`, `ledger.turns[]`, `ledger.candidate_deltas[]`, `ledger.dissents[]`, and current `ledger.concepts`.
-   - Output: Asymmetrical candidate concept tree/leaves in `ledger.concepts` (synthesis), plus additional non-overlapping leaves from uptake-driven sweeps; neighbor comparison/absorption/saturation notes; delta dispositions; dissent handling.
-   - Gate: P14 consumption — every `candidate_delta` has a disposition in the same pass (`adopted` / `rejected` with reason / `merged_into`); no "deferred". P4 uptake — every node-critique names target node, steelmans mechanism/provenance, then states omission/misclassification/over-abstraction. Stop when marginal new leaf discovery drops below 10% across a full sweep **or** when Saturation & Convergence Gate conditions are met for remaining open branches (record which). Asymmetry and scope integrity must hold.
-   - Phase C: this stage owns the realisation of critique consequences (`new_leaf`, `split` as `two_concepts` or `restatement`, `absorb`), writing `realised_by` and `last_changed_pass`. It iterates with `03a-critic` to a fixed point.
+   - Note: stage 03 is the one creator of admitted concepts. It admits proposals (Phase 0) then realises critique consequences (Phase C). Placement/edge verification belongs to `03b-hierarchy`; metadata to `04`.
+   - Input: `ledger.roster`, `ledger.concept_proposals[]`, `ledger.proposal_batches[]`, `ledger.admission_recommendations[]`, `ledger.trace_readings[]`, `ledger.turns[]`, `ledger.dissents[]`, `ledger.critiques[]` (Phase C), and current `ledger.concepts`/`ledger.admission[]`.
+   - Output: `ledger.admission[]` (Phase 0 verdicts + edge decisions), `ledger.concepts[]` (admitted/realised records with `admitted_from_proposal_id`), updated proposal/admission-recommendation dispositions, dissent handling, critique realisation fields, `ledger.iteration_log[]`. No TTL export, no metadata completion.
+   - Gate: G-A1 every valid proposal in a presented batch has exactly one admission disposition (`admitted`/`merged`/`rejected`; no `deferred`). G-A2 non-editorial broader edge only when grouping trace attested and recorded by a member other than proposer (`trace_readings[] verdict: attested`, predating admission). G-A3 `axis_unstated` grouping may be admitted as label but may not admit children until axis recorded. D8 no silent dissent drop.
+   - Mechanical: `scripts/check-admission.ps1 <run_id>.ledger.json` (G-A1/G-A2/G-A3) or `scripts/run-proposal-admission-gates.ps1`.
+   - Phase C: realises critique consequences (`new_concept`, `split` as `two_concepts` or `restatement`, `absorb`) by recording realisation basis and writing `realised_by` / `last_changed_pass`; iterates with `03a-critic` to a fixed point. No concept without an admitted/realised basis.
    - Advance: set `ledger.active_stage` to `"03a-critic"` on exit from Phase C; `"03b-hierarchy"` only once no critique has an unrealised consequence.
 
 4a. `03a-critic` (`modules/03a-critic.md`)
-   - Note: runs after 03 and before 03b. A critique can add, split or absorb a leaf, so placement sees the final leaf set once.
+   - Note: runs after 03 and before 03b. A critique can add, split or absorb a concept, so verification sees the final admitted set once.
    - Input: complete `ledger.concepts`, `ledger.raw_inventory` (textual anchors), `ledger.roster`, `ledger.turns`, `ledger.dissents`.
    - Output: `ledger.critiques[]` (one per concept: `steelman`, `critique_type`, `response`, `faulted_quote`, type evidence, `consequence`), `dissents[]` entries where a critique ends in dissent, and a `neighbor_notes` rationale for each reasoned null.
    - Gate: G-C1 coverage (silence is not a pass); G-C2 independence (the critic's tradition differs from the concept's); G-C3 P4 uptake (steelman and response present); G-C4 reasoned null (permitted `stop_condition` and a reason); G-C5 consequence closed; G-C6 a null pass is not saturation; G-C7 located fault (the `faulted_quote` appears in the target concept); G-C8 type-specific evidence and a permitted type/consequence pairing; G-C9 consequences realised (`realised_by` resolves, and matches the split form); G-C10 no stale critique (a concept changed after its critique is re-critiqued). Critic load is capped at three concepts per member, overflow reassigned by seeded order.
+   - Mechanical: `scripts/check-critiques.ps1 <run_id>.ledger.json` (G-C1..G-C10).
    - Advance: set `ledger.active_stage` to `"03b-hierarchy"` only when G-C1 to G-C10 pass. A pass containing no `no_change` prints a REVIEW flag; it is not a gate and does not change the exit code.
-   - Loop: stage 03 Phase C realises the consequences and returns here for a fresh pass on every concept it changed or created. G-C9 and G-C10 police the loop from this side. It terminates when a pass produces no `new_leaf`, `split` or `absorb`.
+   - Loop: stage 03 Phase C realises the consequences and returns here for a fresh pass on every concept it changed or created. G-C9 and G-C10 police the loop from this side. It terminates when a pass produces no `new_concept`, `split` or `absorb`.
 
 5. `03b-hierarchy` (`modules/03b-hierarchy.md`)
-   - Input: complete `ledger.concepts` (all leaves exist), `ledger.raw_inventory[].candidate_parent_hints`, `ledger.roster`, `ledger.turns`, `ledger.dissents`.
-   - Output: `broader_ids`, `narrower_ids`, `origin_hint_ids`, `source_member_id`, `node_type`, `top_concept_justification` on `ledger.concepts`; suggested parent concepts; `ledger.hint_rejections[]`.
-   - Gate: G-H1 order (manual); G-H2 hint accounting (every `hint_id` adopted via `origin_hint_ids` or rejected with reason); G-H3 placement (placed or justified top-level); G-H4 suggested-node guards (Decision 1B, manual, vacuous while no editorial node exists); G-H5 attested-parent citation (`source_member_id` resolving to `ledger.roster[].id` plus non-empty `source_text`); G-H6 acyclic and resolving.
-   - Mechanical entry point: `scripts/run-03b-gates.ps1 <run_id>.ledger.json` runs G-H2, G-H3, G-H5 and G-H6. Its output names G-H1 and G-H4 as manual, so exit 0 is not full clearance.
-   - Advance: set `ledger.active_stage` to `"04-metadata-populator"` only when G-H1 to G-H6 all pass.
+   - Input: complete `ledger.concepts`, `ledger.admission[]`, `ledger.concept_proposals[]`, `ledger.roster`.
+   - Output: verification only: edge decisions marked `redundant` in `admission[].edge_decisions[]` where an equivalent ancestor path is already attested; `ledger.iteration_log[]` note. No concept creation, no hierarchy invention, no G-H2/G-H4.
+   - Gate: G-H3 placement (every concept placed or justified top-level with non-empty `top_concept_justification`); G-H5 attested-parent citation (`source_member_id` resolves to roster and `source_text` present; substantive pass-attestation remains manual per G-A2); G-H6 acyclic and resolving.
+   - Mechanical entry point: `scripts/run-03b-gates.ps1 <run_id>.ledger.json` runs G-H3, G-H5, G-H6. `scripts/check-hierarchy.ps1` performs the same checks.
+   - Advance: set `ledger.active_stage` to `"04-metadata-populator"` only when G-H3/G-H5/G-H6 pass.
 
 6. `04-metadata-populator` (`modules/04-metadata-populator.md`)
-   - Input: Merged `ledger.concepts` and `schemas/concept-property-spec.json`.
-   - Output: Full records written to each concept's `properties` object in controlled batches (default: 4 concepts per turn), with `status: "metadata_complete"` once populated.
-   - Gate: Every property the spec assigns to this stage is populated within its cardinality and word budget, every required property is present, and every `prov:wasDerivedFrom` object is an absolute IRI before marking `metadata_complete`.
+   - Input: Admitted `ledger.concepts` and `schemas/concept-property-spec.json`.
+   - Output: Full records written to each concept's `properties` object in controlled batches (default: 4 concepts per turn), including flat `harm_category_target_of_impact`/`harm_category_dimension_of_impact` (pending ho-def predicate reconciliation; ledger-carried, not exported as undeclared predicates) and `ho:verbOfInjury` where `trace_attests: instance`; `status: "metadata_complete"` once populated.
+   - Gate: Every property the spec assigns to this stage is populated within its cardinality and word budget, every required-by-trace property is present (`ho:authorFigure` always; `ho:verbOfInjury` for instance traces), and every `prov:wasDerivedFrom` object is an absolute IRI before marking `metadata_complete`.
 
-6. `05-exporter` (`modules/05-exporter.md`, executed by `scripts/export-ttl.ps1`)
+7. `05-exporter` (`modules/05-exporter.md`, executed by `scripts/export-ttl.ps1`)
    - Input: Validated `ledger`, `schemas/concept-property-spec.json`, and `ho-def.ttl` (the declared `ho:` classes and properties).
    - Output: `<run_id>.ttl`, `<run_id>.export-report.json`, and `<run_id>.roster.md` (verbatim roster render), all written by the script.
    - Run: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-ttl.ps1 <ledger> -OutDir <dir>`. The stage's model half is auditing the report, not writing Turtle.
-   - Gate: Precondition (`scheme.scheme_iri` present, ending in `/`); every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists; every roster dimension is byte-identical to the ledger and its recomputed word count matches the stored count. Failure writes no file, only the report. Hand-written TTL is not a pipeline artifact.
+   - Gate: Precondition (`scheme.scheme_iri` present, ending in `/`); every emitted predicate is declared in `ho-def.ttl` or W3C-owned; every populated ledger field is mapped or explicitly excluded; every IRI-valued object exists; every roster dimension is byte-identical to the ledger and its recomputed word count matches the stored count. v5: export only admitted concepts and attested broader edges (redundant/rejected edge decisions not exported; unattested edge without decision is legacy fallback with warning); do not mint undeclared target/dimension predicates.
+   - Mechanical: `scripts/test-export-edge-filtering.ps1` (smoke). Failure writes no file, only the report. Hand-written TTL is not a pipeline artifact.
 
 ## No-Compression Rule (applies to stages 01–05, including 02b)
 Persona prose written at stage 01 is reproduced, never summarised. A roster member is stored and printed at full budget: all five dimensions, complete, with bullet and paragraph breaks intact. No stage, and no output renderer, may shorten, paraphrase, reflow, tabulate, or "highlight" a dimension, and no run may enter a roster member who failed stage 01's budget gate on the promise of later enrichment. Where a legacy roster is already short, the exporter prints it and reports the shortfall; it never pads it.

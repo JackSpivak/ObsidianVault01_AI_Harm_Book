@@ -110,3 +110,8 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 ### Edit 15 - 02b output checker fixture harness
 - **Added:** `scripts/tests/new-02b-output-fixtures.ps1`, `scripts/tests/test-02b-output-gates.ps1` (14/14 pass) covering `check-deliberation-outputs.ps1`.
 - **Verified:** `test-02b-output-gates.ps1` 14/14 OK.
+
+### Edit 16 - v5 SKILL.md contract polish + exporter knownTop cleanup
+- **Updated:** `SKILL.md` stage sequence/gates rewritten to match implemented v5 modules: 02 now Pass A/B proposal+batches (G-P1/G-P2); 02b now batch-anchored turns + `admission_recommendations[]`/`trace_readings[]` (no `candidate_deltas`); 03 now Phase 0 admission (G-A1/G-A2/G-A3, `admitted_from_proposal_id`) + Phase C realisation (`new_concept`); 03a loop terminates on no `new_concept`/`split`/`absorb`; 03b now verifier-only (G-H3/G-H5/G-H6, no G-H2/G-H4/hints/node_type/editorial path); 04 mentions target/dimension split + verbOfInjury-by-trace; 05 notes attested-edge filtering and no undeclared target/dimension predicates. Added mechanical gate command references.
+- **Fixed:** `scripts/export-ttl.ps1` `knownTop` removed stale v4-only `hint_rejections`/`candidate_deltas` (v5 ledgers don't carry them; dead delta-load code left harmless). Export smoke still passes on `schemas/sample-ledger.json`.
+- **Note:** one small mojibake gate-line block in SKILL.md was repaired via a mechanical PowerShell regex replacement (shell rewrite of 3 lines) because the exact chars could not be matched by the edit tool; change is limited to that block.
