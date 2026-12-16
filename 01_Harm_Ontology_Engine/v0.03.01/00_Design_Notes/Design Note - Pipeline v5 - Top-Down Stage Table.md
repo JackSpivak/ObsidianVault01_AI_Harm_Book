@@ -172,11 +172,11 @@ Two gates need re-reading rather than rewriting. **G-D3** latches a premise of t
 
 A dissent now names the proposal it disputes (`proposal_ids`, settled 4). Its main use is the trace dispute: one member says the passage states the grouping, another says it only lists the members.
 
-## 4. Dependency left open: Decision 1B, and the contradiction it carries
+## 4. Decision 1B (settled 2026-12-15: dropped) and the contradiction it carries
 
-1B is not settled by the author, so the table is written on the primary branch and the fallback is stated. The branch changes three rows and no others.
+**Settled 2026-12-15 (author decision): 1B is dropped.** The table is written on the primary branch (no editorial-parent fallback). Rationale below is retained for record.
 
-**Recommendation: drop 1B from the pipeline; leave the vocabulary able to carry a non-attested node for a future run that needs one.**
+**Recommendation (adopted): drop 1B from the pipeline; leave the vocabulary able to carry a non-attested node for a future run that needs one.**
 
 1. **Top-down removes the need.** 1B existed because leaves were enumerated before any parent, so a parent had to be invented to hold them. In v5 a broader HarmCategory is proposed before the leaves it holds.
 2. **Overlap is the new parent problem, and it is solved by merging two attested groupings, not by inventing a third.**
@@ -306,7 +306,7 @@ The reading itself is recorded, not judged mechanically:
 
 **What the gate does and does not do.** It checks that a reading exists, is by someone other than the proposer, and is recorded before the edge. It does not decide whether the reading is right; that stays manual, exactly as G-H5's reading stayed manual. What it fixes is the v4 hole: a citation could resolve while attesting nothing, and the gate passed.
 
-**Failure.** On the primary branch the grouping is not admitted, and its children find another grouping or go top. On the 1B branch the edge may be written only with `node_type: editorialBroaderHarmCategory`, a falsifier and a justification. That is the whole fork, in one gate.
+**Failure.** The grouping is not admitted, and its children find another attested grouping or go top (1B dropped; no editorial branch).
 
 **No new export predicates.** `proposal_*`, `trace_attests`, `trace_readings` and `admission` are ledger-only, like turns and deltas. The export surface changes in one condition on `skos:broader`, not in its vocabulary.
 
@@ -327,7 +327,7 @@ Each step is one `CHANGELOG.md` edit in the v5 copy, in this order, because late
 2. **Module 02.** Pass A and Pass B, the shortfall record, the `tradition_boundary` check.
 3. **Module 02b.** Grouping-level anchoring, the re-read gates, `admission_recommendations[]`.
 4. **Module 03.** Phase 0 admission, the one-way boundary to realisation, the distinctness check on a split.
-5. **Module 03b.** Verification only; remove the parent-proposal step; add redundant-edge normalisation; remove G-H4 and the `node_type` field if 1B goes.
+5. **Module 03b.** Verification only; remove the parent-proposal step; add redundant-edge normalisation; remove G-H4 and the `node_type` field (1B dropped).
 6. **Modules 04 and 05, and the spec.** `verbOfInjury` conditioned on `trace_attests`; boundary statement to scope note; the exporter's one condition.
 7. **Scripts and fixtures.** `check-proposals.ps1` (G-P1, G-P2) and `check-admission.ps1` (G-A1, G-A3); extend `check-hierarchy.ps1`; retire `check-hint-accounting.ps1`; new fixtures for a cycle, an untraced grouping, an untagged leaf, a merge and an unread grouping.
 
