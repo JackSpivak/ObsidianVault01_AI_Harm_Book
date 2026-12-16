@@ -1,4 +1,4 @@
-﻿# Module 01: Council Instantiator (V5)
+# Module 01: Council Instantiator (V5)
 
 ## Objective
 Build and calibrate a domain-specific council of experts whose perspectives generate genuine analytical tension without role duplication, persona drift, or high-altitude reductionism.
@@ -58,7 +58,7 @@ Each member carries a `tradition_boundary`: the foundational texts that member m
   - `foundational` is a primary canon text of the member's own tradition or its transmission lineage: the text the tradition itself treats as authoritative, such as a root tantra, a received recension of a classic, or a dialogue or letter of the figure. A recension, manuscript witness or edition of a foundational text is foundational. A traditional attribution (for example, a terma credited to the figure) is foundational only if the tradition's own canon names it; the attribution is recorded in the locator or trim note.
   - `commentary` is a scholarly or traditional-scholastic work that explains a foundational text and cites it for its assertions. A commentary is never a quote source in its own right, and a quote may come from it only through `via_commentary`. Biographies, hagiographies, and syncretic or parallel texts from outside the tradition are not commentary: they are excluded from the boundary.
   - When in doubt, classify as `commentary` and do not count it toward the floor; a foundational text is never promoted to meet the floor.
-- **Floor and cap:** minimum **5**, maximum **8** foundational texts per member. Commentary entries do not count toward either. Below 5 the member is rejected (rebuild). Above 8, trim to the 8 most foundational and record the trim and its reason in the member's record.
+- **Floor and cap:** minimum **5**, maximum **8** entries per member, counting `kind: foundational` and `kind: commentary` entries together. Below 5 the member is rejected (rebuild). Above 8, trim to the 8 most valuable entries and record the trim and its reason in the member's record. A commentary is never promoted to foundational to meet the floor, and a commentary is never a quote source in its own right.
 - **Entry shape:** each text has `title`, `edition_or_translator` (stated), `locator_policy` (how passages are cited: book/chapter/section), and `verified` (boolean). `verified: true` only after the edition is checked; unverified entries are carried but flagged.
 - **Use:** G-P1 (module 02) checks every proposal's source against the proposing member's boundary. Verified entries are the default citation set; an unverified entry may support a proposal only with `verified: false` recorded on the quote.
 - **Derived, not per-run:** the boundary is derived from the traditions on the roster and the standing text list. A run overrides it only by recording an explicit override.
@@ -78,9 +78,9 @@ The gate is a rejection gate, not a checklist. Before the roster is locked, **st
 | Two members share the same `historical_figure` | Reject one |
 | The roster fails the Edge-Case Stress Test (below) | Rebuild the roster |
 | `tradition_boundary` has fewer than 5 candidate texts | Reject that member (rebuild) |
-| `tradition_boundary` has fewer than 5 entries with `kind: foundational` (commentary entries do not count) | Reject that member (rebuild); a commentary is never promoted to foundational to meet the floor |
+| `tradition_boundary` has fewer than 5 entries in total, counting foundational and commentary together | Reject that member (rebuild); a commentary is never promoted to foundational to meet the floor |
 | Any `tradition_boundary` entry has no `kind`, or a `kind` other than `foundational` or `commentary` | Reject that entry; the member is re-tested after the entry is classified |
-| `tradition_boundary` has more than 8 `kind: foundational` entries and the trim is unrecorded | Reject that member until the trim is recorded (commentary entries do not count toward the cap) |
+
 | `tradition_boundary` has more than 8 texts and the trim is unrecorded | Reject that member until the trim is recorded |
 | A `tradition_boundary` text is not from the member's own tradition and is not qualifying commentary (other council traditions, non-scholarly or uncited commentary) | Reject that text; if the member then falls below 5, reject the member |
 

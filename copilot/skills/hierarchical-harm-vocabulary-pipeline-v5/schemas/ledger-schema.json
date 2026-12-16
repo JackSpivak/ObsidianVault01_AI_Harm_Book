@@ -250,7 +250,7 @@
                                                                                                   "type":  "array",
                                                                                                   "minItems":  5,
                                                                                                   "maxItems":  8,
-                                                                                                  "description":  "Boundary entries this member may cite (v5 module 01). Each entry is kind foundational (quote source) or kind commentary (support only). The floor of 5 and cap of 8 apply to kind foundational entries only; commentary entries do not count toward either. The floor is enforced by the stage 01 gate, since JSON Schema cannot count by enum value. A trim above 8 foundational entries must be recorded in trim_note.",
+                                                                                                  "description":  "Boundary entries this member may cite (v5 module 01). Each entry is kind foundational (quote source) or kind commentary (support only). The floor of 5 and cap of 8 apply to all entries together, counting kind foundational and kind commentary entries. A commentary entry is never promoted to foundational to meet the floor. A trim above 8 entries must be recorded in trim_note.",
                                                                                                   "items":  {
                                                                                                                 "type":  "object",
                                                                                                                 "required":  [

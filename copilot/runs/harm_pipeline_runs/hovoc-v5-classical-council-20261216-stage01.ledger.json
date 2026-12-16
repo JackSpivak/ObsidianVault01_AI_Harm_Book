@@ -123,9 +123,9 @@
                                                   {
                                                       "kind":  "foundational",
                                                       "title":  "Enchiridion",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number",
-                                                      "verified":  false
+                                                      "edition_or_translator":  "Thomas W. Higginson, The Enchiridion (Liberal Arts Press, New York, 1948; 2nd ed. 1955); Project Gutenberg #45109 (copyrighted 1948; usable for quotation within this vault, not public domain). Introduction by Albert Salomon.",
+                                                      "locator_policy":  "Roman numeral section (I-XXXVIII as in this edition; numbering follows the Higginson edition, not Oldfather)",
+                                                      "verified":  true
                                                   },
                                                   {
                                                       "kind":  "foundational",
@@ -280,22 +280,43 @@
                        "tradition_boundary":  [
                                                   {
                                                       "kind":  "foundational",
-                                                      "title":  "Meditations (Greek text, Long/Gataker tradition)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "Book.section number",
+                                                      "title":  "Meditations",
+                                                      "edition_or_translator":  "George Long (1862); Project Gutenberg #2680 (public domain; fetched and checked, title and translator confirmed)",
+                                                      "locator_policy":  "Book.section",
+                                                      "verified":  true
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Stoicorum Veterum Fragmenta (Zeno, Chrysippus; Stoic school, as Marcus\u0027s Stoic source)",
+                                                      "edition_or_translator":  "Arnim, SVF (Teubner)",
+                                                      "locator_policy":  "SVF volume.fragment",
                                                       "verified":  false
                                                   },
                                                   {
                                                       "kind":  "foundational",
-                                                      "title":  "Stoicorum Veterum Fragmenta (Chrysippus and Zeno)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "SVF volume.fragment number",
+                                                      "title":  "Seneca, Moral Letters to Lucilius (Roman Stoic canon Marcus read)",
+                                                      "edition_or_translator":  "Richard M. Gummere (Loeb 1917-1925; public domain)",
+                                                      "locator_policy":  "Letter number",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Musonius Rufus, Lectures and Fragments (teacher of Epictetus; Roman Stoic canon)",
+                                                      "edition_or_translator":  "Cora E. Lutz (1947)",
+                                                      "locator_policy":  "Lecture and section",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Letters of Marcus and Fronto (primary text by Marcus)",
+                                                      "edition_or_translator":  "C. R. Haines (Loeb 1919-1920)",
+                                                      "locator_policy":  "Letter number",
                                                       "verified":  false
                                                   },
                                                   {
                                                       "kind":  "commentary",
-                                                      "title":  "Cicero, De Finibus III (Stoic ethics)",
-                                                      "edition_or_translator":  "to be stated at verification",
+                                                      "title":  "Cicero, De Finibus III (Stoic doctrine; scholarly commentary on Stoic ethics)",
+                                                      "edition_or_translator":  "Cicero, De Finibus III (translator to be stated at verification)",
                                                       "locator_policy":  "Book.section",
                                                       "verified":  false
                                                   }
@@ -486,23 +507,44 @@
                        "tradition_boundary":  [
                                                   {
                                                       "kind":  "foundational",
-                                                      "title":  "Zhuangzi (inner chapters, Guo Xiang tradition)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number and section",
+                                                      "title":  "Zhuangzi, Inner Chapters (chapters 1-7)",
+                                                      "edition_or_translator":  "A. C. Graham, Chuang-tzu: The Inner Chapters (Hackett 2001; Allen and Unwin 1981)",
+                                                      "locator_policy":  "Chapter and section",
                                                       "verified":  false
                                                   },
                                                   {
                                                       "kind":  "foundational",
-                                                      "title":  "Zhuangzi (outer and miscellaneous chapters)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number and section",
+                                                      "title":  "Zhuangzi, Inner Chapters (chapters 1-7), second translation",
+                                                      "edition_or_translator":  "Brook Ziporyn, Zhuangzi: The Essential Writings (Hackett 2009)",
+                                                      "locator_policy":  "Chapter and section",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Zhuangzi, Outer and Miscellaneous Chapters (chapters 8-33)",
+                                                      "edition_or_translator":  "Burton Watson, The Complete Works of Chuang Tzu (Columbia 1968)",
+                                                      "locator_policy":  "Chapter and section",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Zhuangzi, Outer and Miscellaneous Chapters (chapters 8-33), second translation",
+                                                      "edition_or_translator":  "Brook Ziporyn, Zhuangzi: The Essential Writings (Hackett 2009)",
+                                                      "locator_policy":  "Chapter and section",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Zhuangzi, full text, second full translation",
+                                                      "edition_or_translator":  "Martin Palmer et al., The Book of Chuang Tzu (Penguin 1996)",
+                                                      "locator_policy":  "Chapter and section",
                                                       "verified":  false
                                                   },
                                                   {
                                                       "kind":  "commentary",
-                                                      "title":  "Guo Xiang, Commentary on the Zhuangzi",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number",
+                                                      "title":  "Guo Xiang, Commentary on the Zhuangzi (Jin dynasty; the received 33-chapter arrangement)",
+                                                      "edition_or_translator":  "as translated in Ziporyn 2009 selections",
+                                                      "locator_policy":  "Chapter",
                                                       "verified":  false
                                                   }
                                               ]
@@ -581,31 +623,45 @@
                        "centroid_note":  "The suffering of a harm is not reduced by understanding it, but its grip is loosened when the one who suffers sees the mind that holds the grief, so the teacher\u0027s task is the transmission of recognition rather than comfort.",
                        "tradition_boundary":  [
                                                   {
-                                                      "kind":  "commentary",
-                                                      "title":  "Life of Milarepa (Tibetan biography, Gtsang-smyon)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number",
+                                                      "kind":  "foundational",
+                                                      "title":  "Tilopa, Ganges Mahamudra (Kagyu root text)",
+                                                      "edition_or_translator":  "Adele Tomlin (2018 translation, Tibetan root text with English)",
+                                                      "locator_policy":  "Verse number",
                                                       "verified":  false
                                                   },
                                                   {
                                                       "kind":  "foundational",
-                                                      "title":  "Mahamudra root texts of the Kagyu tradition (Saraha Dohas as received)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "text title and verse",
+                                                      "title":  "Saraha, Dohakosha (Treasury of Dohas; Kagyu Mahamudra root text)",
+                                                      "edition_or_translator":  "Tibetan translation (Derge Bstan \u0027gyur 2257; Peking 3111); English per Dakini Translations",
+                                                      "locator_policy":  "Verse number",
                                                       "verified":  false
                                                   },
                                                   {
                                                       "kind":  "foundational",
-                                                      "title":  "Naropa\u0027s Six Yogas (as transmitted in the Kagyu tradition)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "yoga and section",
+                                                      "title":  "Gampopa, Jewel Ornament of Liberation (Kagyu lamrim root text)",
+                                                      "edition_or_translator":  "Rigpe Dorje Study Series 41 (2022); Khenchen Konchog Gyaltsen translation",
+                                                      "locator_policy":  "Chapter and section",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Mahamudra and Related Instructions (Kagyu Mahamudra texts, collected)",
+                                                      "edition_or_translator":  "Peter Alan Roberts, trans. (Wisdom 2011)",
+                                                      "locator_policy":  "Text and section",
+                                                      "verified":  false
+                                                  },
+                                                  {
+                                                      "kind":  "foundational",
+                                                      "title":  "Naropa, Six Yogas (as transmitted in the Kagyu lineage)",
+                                                      "edition_or_translator":  "Translation to be stated at verification (Shamar Rinpoche text; Sixth Shamarpa commentary noted)",
+                                                      "locator_policy":  "Yoga and section",
                                                       "verified":  false
                                                   },
                                                   {
                                                       "kind":  "commentary",
-                                                      "title":  "Gampopa, Jewel Ornament of Liberation (Kagyu scholarly commentary)",
-                                                      "edition_or_translator":  "to be stated at verification",
-                                                      "locator_policy":  "chapter number",
+                                                      "title":  "Dakpo Tashi Namgyal, Moonbeams of Mahamudra (scholarly and traditional commentary on Mahamudra)",
+                                                      "edition_or_translator":  "Elizabeth M. Callahan, trans. (Snow Lion 2019)",
+                                                      "locator_policy":  "Chapter and section",
                                                       "verified":  false
                                                   }
                                               ]
@@ -619,5 +675,189 @@
                  ],
     "dissents":  [
 
-                 ]
+                 ],
+    "concept_proposals":  [
+                              {
+                                  "proposal_id":  "PROP-M02-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M02",
+                                  "prefLabel":  "judgement-located harm (disturbance by the view taken of a thing)",
+                                  "gloss":  "A person is disturbed not by things but by the views they take of things; the harm lies in the judgement given to an event.",
+                                  "harm_category_mechanism":  "disturbance by a false view of an event (assent to the event as an evil)",
+                                  "harm_category_target_of_impact":  "not_stated_in_source (candidate: the agent\u0027s own judgement / ruling faculty)",
+                                  "harm_category_dimension_of_impact":  "not_stated_in_source",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M02",
+                                                       "words":  "Men are disturbed not by things, but by the views which they take of things. Thus death is nothing terrible, else it would have appeared so to Socrates. But the terror consists in our notion of death, that it is terrible.",
+                                                       "source":  "Enchiridion V (Higginson 1948)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Enchiridion V",
+                                  "boundary_statement":  "Does not cover harms that are not mediated by a view, nor harms the sufferer cannot judge away; the text does not address structural or bodily injury as such.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M02-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M02",
+                                  "prefLabel":  "harm attributed to others by the uninstructed",
+                                  "gloss":  "The uninstructed reproach others for their misfortunes; the instructed reproach neither others nor themselves.",
+                                  "harm_category_mechanism":  "misattribution of a misfortune to another person (blame shifted outward)",
+                                  "harm_category_target_of_impact":  "not_stated_in_source",
+                                  "harm_category_dimension_of_impact":  "not_stated_in_source",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M02",
+                                                       "words":  "It is the action of an uninstructed person to reproach others for his own misfortunes; of one entering upon instruction, to reproach himself; and one perfectly instructed, to reproach neither others nor himself.",
+                                                       "source":  "Enchiridion V (Higginson 1948)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Enchiridion V",
+                                  "boundary_statement":  "Concerns the agent\u0027s stance toward a misfortune, not the injury itself; does not assess whether a misfortune was in fact caused by another.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M02-L03",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M02",
+                                  "prefLabel":  "harm through assent to another\u0027s insult",
+                                  "gloss":  "It is not the one who abuses or strikes that insults, but the view we take of it; the provocation is our own opinion.",
+                                  "harm_category_mechanism":  "provocation via the agent\u0027s own opinion of an insult (assent to affront)",
+                                  "harm_category_target_of_impact":  "not_stated_in_source",
+                                  "harm_category_dimension_of_impact":  "not_stated_in_source",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M02",
+                                                       "words":  "Remember that it is not he who gives abuse or blows, who affronts, but the view we take of these things as insulting. When, therefore, anyone provokes you, be assured that it is your own opinion which provokes you.",
+                                                       "source":  "Enchiridion XX (Higginson 1948)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Enchiridion XX",
+                                  "boundary_statement":  "States the mechanism of provocation as the agent\u0027s opinion; does not deny that abuse or blows are real acts or that they injure the body.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M02-L04",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M02",
+                                  "prefLabel":  "bodily impediment that does not reach the will",
+                                  "gloss":  "Sickness impedes the body but not the will unless the will itself yields; lameness impedes the leg, not the will.",
+                                  "harm_category_mechanism":  "bodily impediment (sickness, lameness) as obstruction of the body, with the will left unaffected unless it assents",
+                                  "harm_category_target_of_impact":  "body (the bodily member or organism; as stated, \u0027the body\u0027 and \u0027the leg\u0027)",
+                                  "harm_category_dimension_of_impact":  "obstruction (impediment)",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M02",
+                                                       "words":  "Sickness is an impediment to the body, but not to the will unless itself pleases. Lameness is an impediment to the leg, but not to the will; and say this to yourself with regard to everything that happens.",
+                                                       "source":  "Enchiridion IX (Higginson 1948)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Enchiridion IX",
+                                  "boundary_statement":  "The text states the obstruction of the body; it does not say that bodily harm is less real, and says the impediment is to something else, not to the self.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A shortfall)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M05-L01",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M05",
+                                  "prefLabel":  "harm only where opinion takes it as wrong",
+                                  "gloss":  "If no one takes himself to be wronged, there is no wrong; what does not make the man worse cannot hurt him inwardly or outwardly.",
+                                  "harm_category_mechanism":  "harm taken as wrong from opinion (wrong exists only as a judgement of the one who thinks himself wronged)",
+                                  "harm_category_target_of_impact":  "not_stated_in_source (candidate: the agent\u0027s own inner state, the man himself)",
+                                  "harm_category_dimension_of_impact":  "not_stated_in_source",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M05",
+                                                       "words":  "Let opinion be taken away, and no man will think himself wronged. If no man shall think himself wronged, then is there no more any such thing as wrong. That which makes not man himself the worse, cannot make his life the worse, neither can it hurt him either inwardly or outwardly.",
+                                                       "source":  "Meditations Book IV, VII (Long 1862)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Meditations Book IV, VII",
+                                  "boundary_statement":  "Does not say that bodily or external losses are not real; asserts that only what makes the man himself worse can hurt him. Compare Epictetus leaves on judgement.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A not run)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M05-L02",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M05",
+                                  "prefLabel":  "harm to self by being grieved at the world",
+                                  "gloss":  "A soul wrongs itself when it is grieved and displeased with what happens, which is a departure from the nature of the universe.",
+                                  "harm_category_mechanism":  "self-injury through grief and displeasure at what happens (apostasy from nature)",
+                                  "harm_category_target_of_impact":  "not_stated_in_source (candidate: the soul, the ruling faculty)",
+                                  "harm_category_dimension_of_impact":  "not_stated_in_source",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M05",
+                                                       "words":  "A man\u0027s soul doth wrong and disrespect itself first and especially, when as much as in itself lies it becomes an aposteme, and as it were an excrescency of the world, for to be grieved and displeased with anything that happens in the world, is direct apostacy from the nature of the universe.",
+                                                       "source":  "Meditations Book II, XIV (Long 1862)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Meditations Book II, XIV",
+                                  "boundary_statement":  "Concerns the soul\u0027s own grief; does not deny that the events grieved over are harmful to others. The grief is named as the self-harm, not the event.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A not run)",
+                                  "status":  "proposed"
+                              },
+                              {
+                                  "proposal_id":  "PROP-M05-L03",
+                                  "proposal_round":  "leaf",
+                                  "source_member_id":  "M05",
+                                  "prefLabel":  "harm to self taken as wrong to self from a harm to the city",
+                                  "gloss":  "What does not hurt the city cannot hurt a citizen; the apprehension of wrong should be checked against whether the whole city is hurt.",
+                                  "harm_category_mechanism":  "private grievance drawn from an injury that does not reach the whole (apprehension of wrong as a private grievance)",
+                                  "harm_category_target_of_impact":  "collective (the city, the whole community) in relation to the citizen",
+                                  "harm_category_dimension_of_impact":  "political / communal (harm to the whole, as the test of private grievance)",
+                                  "trace_attests":  "instance",
+                                  "quote_record":  {
+                                                       "member_id":  "M05",
+                                                       "words":  "That which doth not hurt the city itself; cannot hurt any citizen. This rule thou must remember to apply and make use of upon every conceit and apprehension of wrong. If the whole city be not hurt by this, neither am I certainly.",
+                                                       "source":  "Meditations Book V, XIX (Long 1862)",
+                                                       "verified":  true
+                                                   },
+                                  "source_text":  "Meditations Book V, XIX",
+                                  "boundary_statement":  "Gives a test for private grievance; does not state that harms to a citizen are unreal, and does not address harms that do fall on the whole city, which the text treats as relevant.",
+                                  "proposed_broader_ids":  [
+
+                                                           ],
+                                  "untagged_reason":  "no grouping proposal from this member yet (Pass A not run)",
+                                  "status":  "proposed"
+                              }
+                          ],
+    "proposal_shortfalls":  [
+                                {
+                                    "proposal_shortfall":  {
+                                                               "member_id":  "M05",
+                                                               "round":  "grouping",
+                                                               "target":  3,
+                                                               "offered":  0,
+                                                               "reason":  "no_qualifying_division",
+                                                               "stop_condition":  "textual_provenance_fail",
+                                                               "texts_checked":  "Meditations (Long 1862; Gutenberg #2680), full text scanned for division language (kinds, classes, divided, species, three/two kinds, the evils, the ills); no division of harm into kinds found; the only Stoic \u0027divided all things into virtue...\u0027 passage is an editor\u0027s note (line 6749), not Marcus\u0027s own statement",
+                                                               "note":  "Stoic division into what is within our power and what is not is a division of control, not of harm (same axis finding as Epictetus Enchiridion I)"
+                                                           }
+                                }
+                            ]
 }
