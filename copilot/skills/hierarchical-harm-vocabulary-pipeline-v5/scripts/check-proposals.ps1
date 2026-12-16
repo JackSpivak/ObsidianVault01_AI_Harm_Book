@@ -8,7 +8,10 @@
     Path to <run_id>.ledger.json.
 #>
 [CmdletBinding()]
-param([Parameter(Mandatory=$true, Position=0)][string]$LedgerPath)
+param(
+  [Parameter(Mandatory=$true, Position=0)][string]$LedgerPath,
+  [string]$SourceDir = ''
+)
 $ErrorActionPreference = "Stop"
 try { $ledger = Get-Content -LiteralPath $LedgerPath -Raw | ConvertFrom-Json } catch { Write-Output ("G-P1/G-P2 - cannot read ledger: " + $_.Exception.Message); exit 2 }
 function Get-Array($obj,[string]$name){ if($obj.PSObject.Properties.Name -contains $name -and $null -ne $obj.$name){ return @($obj.$name) } return @() }
@@ -150,6 +153,45 @@ if((Has $ledger 'rejection_summary') -and $null -ne $ledger.rejection_summary){
   if((Has $rs 'total_rejected_in_place') -and ([int]$rs.total_rejected_in_place -ne $rejectedInPlace)){
     $failures.Add("G-P1: rejection_summary.total_rejected_in_place=$($rs.total_rejected_in_place) but actual rejected_in_place count is $rejectedInPlace")
   }
+}
+
+# Verbatim source check (v5.1). Every v5.1 inventory excerpt and every quote_record.words must be a
+# whitespace-normalised substring of its cited source file under -SourceDir. Empty excerpt is allowed only
+# when disposition is needs_bridge. Missing source file is a failure, not a skip.
+function Norm([string]$s){ return (($s -replace '\s+',' ').Trim()) }
+$anyV51 = (@($inventory | Where-Object { [string]$_.scan_schema_version -eq 'v5.1' }).Count -gt 0)
+if($anyV51 -and -not (NonEmpty $SourceDir)){ $failures.Add("G-P1: v5.1 rows present but -SourceDir not given; verbatim check cannot run") }
+$srcCache = @{}
+function Get-SourceNorm([string]$name){
+  if($srcCache.ContainsKey($name)){ return $srcCache[$name] }
+  $path = Join-Path $SourceDir $name
+  if(-not (Test-Path -LiteralPath $path)){ return $null }
+  $srcCache[$name] = Norm ([System.IO.File]::ReadAllText($path))
+  return $srcCache[$name]
+}
+foreach($inv in $inventory){
+  if([string]$inv.scan_schema_version -ne 'v5.1'){ continue }
+  $iid=[string]$inv.inventory_id; $ex=[string]$inv.excerpt_or_passage_pointer; $disp=[string]$inv.disposition
+  if(-not (NonEmpty $ex)){
+    if($disp -ne 'needs_bridge'){ $failures.Add("G-P1: inventory '$iid' has no verbatim excerpt but disposition is '$disp' (empty excerpt requires needs_bridge)") }
+    continue
+  }
+  $srcName=[string]$inv.source_file
+  if(-not (NonEmpty $srcName)){ $failures.Add("G-P1: inventory '$iid' (v5.1) has an excerpt but no source_file"); continue }
+  $src = Get-SourceNorm $srcName
+  if($null -eq $src){ $failures.Add("G-P1: inventory '$iid' source_file '$srcName' not found under SourceDir"); continue }
+  if(-not $src.Contains((Norm $ex))){ $failures.Add("G-P1: inventory '$iid' excerpt is not a verbatim substring of '$srcName'") }
+}
+foreach($p in $proposals){
+  $qr=$p.quote_record
+  if($null -eq $qr -or -not (NonEmpty ([string]$qr.words))){ continue }
+  if([string]$qr.scan_schema_version -ne 'v5.1' -and [string]$p.scan_schema_version -ne 'v5.1'){ continue }
+  $pid2=[string]$p.proposal_id
+  $srcName=[string]$qr.source_file
+  if(-not (NonEmpty $srcName)){ $failures.Add("G-P1: proposal '$pid2' quote_record has no source_file"); continue }
+  $src = Get-SourceNorm $srcName
+  if($null -eq $src){ $failures.Add("G-P1: proposal '$pid2' source_file '$srcName' not found under SourceDir"); continue }
+  if(-not $src.Contains((Norm ([string]$qr.words)))){ $failures.Add("G-P1: proposal '$pid2' quote_record.words is not a verbatim substring of '$srcName'") }
 }
 
 $p1 = @($failures | Where-Object { $_ -like 'G-P1:*' }).Count
