@@ -804,3 +804,11 @@ So `domainOfImpact` should not be replaced by altitude/moralCircle/socialScope; 
 Which of those two do you want to tackle first: reconciling `domainOfImpact`’s enum/meaning, or mapping the note’s #1/#9 (“object class / emergent scope”) against it?
 <!-- copilot-message {"tools":["grep (search)","glob (search)","grep (search): 01_Harm_Ontology_Engine","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","edit (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Module Function Brief.md"]} -->
 [Timestamp: 2026/12/15 16:42:40]
+
+**user**: first thing. can we tag all of these by some collective name and make resolution of the collisions and meanings a top priority logged issue
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 16:59:02]
+
+**ai**: 
+<!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests.md"]} -->
+[Timestamp: 2026/12/15 16:59:02]
