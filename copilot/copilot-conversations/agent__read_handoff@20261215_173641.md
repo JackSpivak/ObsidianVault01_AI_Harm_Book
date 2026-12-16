@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down proposal"
-usage: '{"usedTokens":18758,"contextWindow":200000,"updatedAt":1797382494830}'
+usage: '{"usedTokens":21716,"contextWindow":200000,"updatedAt":1797382699301}'
 ---
 
 **user**: read handoff
@@ -105,3 +105,54 @@ From [[v0.03.01 — Feature Roadmap and Change Ledger]] (S47, HISL):
 *Note:* the roadmap ledger currently contains a numbering collision (another row is also labeled S47, “Remedy-harm recursion”); the handoff/distillation reference the HISL cluster S47 above.
 <!-- copilot-message {"tools":["grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md","grep (search): 01_Harm_Ontology_Engine/_Working_Notes","glob (search)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","grep (search): 01_Harm_Ontology_Engine/v0.03.01/v0.03.01 — Feature Roadmap and Change Ledger.md","grep (search): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/v0.03.01 — Feature Roadmap and Change Ledger.md"]} -->
 [Timestamp: 2026/12/15 17:53:54]
+
+**user**: can we unblock this aspect of the current design by just deciding ho:domainOfImpact and leave the rest?
+[Timestamp: 2026/12/15 17:56:12]
+
+**ai**: **Short answer:** not safely by “just picking `domain_of_impact`” in isolation — but you can unblock it with a **narrow, bounded decision** that explicitly separates `domainOfImpact` from the rest of HISL and defers the other axes.
+
+### Why isolation is risky
+The current block is not only “which enum?”; it’s that `ho:domainOfImpact` is drifting because it is being used to carry neighboring concepts (per [[v0.03.01 — Feature Roadmap and Change Ledger]] S47 / [[Handoff - Pipeline v5 Top-Down Proposal]] open #4 / [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]). Concretely:
+- Core schema meaning/enum (HarmCategory, “sphere of life harmed”): `bodily | psychic | relational | political | material | spiritual`.
+- v5 draft enum (stage table/proposal record): `physical | relational | political | epistemic | institutional | ontological`.
+- Those two cuts overlap/conflict and partly absorb other axes (e.g. epistemic/institutional/ontological can blur into object class, harmful-effect locus, or emergent scope).
+
+So choosing an enum without boundary decisions risks baking the collision into the v5 field.
+
+### Minimum narrow decision that would unblock `domain_of_impact`
+Make a scoped HISL slice decision for `ho:domainOfImpact` only:
+
+1. **Subject level (fixed):** `ho:domainOfImpact` is a **HarmCategory-type property** = the primary sphere/domain of life/ordering harmed. It is **not** the harmed object class (#1), not emergent/social scope (#9 / `socialScope`), not developmental altitude / moral circle, not scope-validity (`spatial/temporal/scaleValidity`), and not “harmful effect locus”.
+2. **Canonical definition + enum:** pick one canonical definition and one reconciled enum (decide whether the v5 draft replaces the core enum, or is mapped to it, and how ad hoc ledger values migrate).
+3. **Deferral rule (explicit):** the other colliding axes remain **open/unmapped** and must not be encoded into `domain_of_impact` values; where a proposal needs them, capture as proposal-only/judgment-signature placeholders until S47 resolves them.
+4. **Migration note:** mark the v5 draft enum as provisional/migrated per this decision (so schema/spec/stage-table stay consistent).
+
+If you record those four points, you can revise/unblock `domain_of_impact` for v5 proposal records now, while leaving the rest of S47 open. Without point 1 (boundary/subject-level) and point 3 (explicit deferral), “decide domainOfImpact only” would not actually clear the collision.
+[Timestamp: 2026/12/15 17:56:12]
+
+**user**: would isolation be sufficient if we rename to ho:harmCategoryDomainOfImpact and only use locally for HarmCategories?
+[Timestamp: 2026/12/15 17:57:51]
+
+**ai**: Partially — it solves the **subject-level/naming** slice, but not the **meaning/enum** slice.
+
+**What the rename buys you (good, consistent with prior pattern):**
+- `ho:harmMechanism` → `ho:harmCategoryMechanism` was already applied for the same reason (category-level property; namespace stays `ho:`). Renaming to `ho:harmCategoryDomainOfImpact` makes the subject level explicit: this is a HarmCategory property, not a lens/perspective or assessed-harm-instance field.
+- “Only use locally for HarmCategories” aligns with the existing schema domain (`HarmCategory`) and prevents scope/lens axes (`socialScope`, `developmentalAltitude`, `moralCircle`, `spatial/temporal/scaleValidity`) from being folded in by name.
+
+**What it does *not* resolve (so rename alone is not sufficient):**
+- **Canonical definition.** Still needs to be fixed as “primary sphere/domain of life/ordering harmed” (or equivalent) — not object class, not effect locus, not emergent scope.
+- **Enum reconciliation.** The real drift remains:
+  - Core schema (`ho-def.ttl`/spec): `bodily | psychic | relational | political | material | spiritual`
+  - v5 draft (stage table/proposal record): `physical | relational | political | epistemic | institutional | ontological`
+  - Historical ledgers: ad hoc values
+  You still have to pick/migrate one canonical enum.
+- **Boundary rule.** Even as a category-local field, values like `epistemic` / `institutional` / `ontological` can smuggle in dim #1 Object Class, dim #9 Emergent Scope, or “harmful effect locus” unless the decision explicitly says those are *not* encoded here.
+
+**So isolation is sufficient to unblock `domain_of_impact` for v5 only if the narrow decision is:**
+1. Rename to `ho:harmCategoryDomainOfImpact` (category-local, `ho:` namespace).
+2. Fix definition + subject level (HarmCategory type only).
+3. Choose the canonical enum (and migration from core/v5-draft/ad hoc).
+4. Record an explicit deferral: object class, emergent scope, harmful effect locus, social/developmental/moral/scope-validity axes remain open S47 items and must not be encoded in this field.
+
+With 1–4, you can unblock the domain field and defer the rest of HISL. With only 1, you unblock naming but not the semantic collision.
+[Timestamp: 2026/12/15 17:57:51]
