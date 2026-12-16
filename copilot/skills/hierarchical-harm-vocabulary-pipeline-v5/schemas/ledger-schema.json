@@ -1,4 +1,4 @@
-﻿{
+{
     "$schema":  "https://json-schema.org/draft/2020-12/schema",
     "title":  "HOVOC Pipeline Ledger Schema (V5)",
     "type":  "object",
@@ -250,16 +250,22 @@
                                                                                                   "type":  "array",
                                                                                                   "minItems":  5,
                                                                                                   "maxItems":  8,
-                                                                                                  "description":  "Foundational texts this member may cite (v5 module 01). Floor 5, cap 8; trim above 8 must be recorded in trim_note.",
+                                                                                                  "description":  "Boundary entries this member may cite (v5 module 01). Each entry is kind foundational (quote source) or kind commentary (support only). The floor of 5 and cap of 8 apply to kind foundational entries only; commentary entries do not count toward either. The floor is enforced by the stage 01 gate, since JSON Schema cannot count by enum value. A trim above 8 foundational entries must be recorded in trim_note.",
                                                                                                   "items":  {
                                                                                                                 "type":  "object",
                                                                                                                 "required":  [
+                                                                                                                                 "kind",
                                                                                                                                  "title",
                                                                                                                                  "edition_or_translator",
                                                                                                                                  "locator_policy",
                                                                                                                                  "verified"
                                                                                                                              ],
                                                                                                                 "properties":  {
+                                                                                                                                   "kind":  {
+                                                                                                                                       "type":  "string",
+                                                                                                                                       "enum":  ["foundational", "commentary"],
+                                                                                                                                       "description":  "foundational: a primary canon text from the member's own tradition, usable as a quote source. commentary: an academic or scholarly work that cites a foundational text for its assertions; support only, never a quote source in its own right, and not counted toward the floor or cap."
+                                                                                                                                   },
                                                                                                                                    "title":  {
                                                                                                                                                  "type":  "string"
                                                                                                                                              },
