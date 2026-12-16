@@ -1,6 +1,6 @@
 {
-  "_fixture": "Minimal base ledger for 03b gate tests. Not a real run. Six concepts, one hint-bearing inventory item pair, two roster members so G-H5 has a roster to resolve against. Built by new-03b-fixtures.ps1; edit the generator, not this file, to change cases.",
-  "run_id": "fixture-03b-base",
+  "_fixture": "Minimal base ledger for v5 03b gate tests. Not a real run. Six concepts, two roster members. No hint channel (G-H2 removed in v5). Built by new-03b-fixtures.ps1; edit the generator, not this file, to change cases.",
+  "run_id": "fixture-03b-base-v5",
   "roster": [
     { "id": "M01", "historical_figure": "Fixture A", "tradition": "Fixture A", "archetype": "Fixture" },
     { "id": "M02", "historical_figure": "Fixture B", "tradition": "Fixture B", "archetype": "Fixture" }
@@ -10,12 +10,11 @@
     { "inventory_id": "INV-F-02", "prefLabel": "Harm to psyche", "tradition": "Fixture B", "archetype": "Fixture", "author_figure": "Fixture", "source_text": "fixture", "harm_category_mechanism": "fixture" }
   ],
   "concepts": [
-    { "id": "AC-01", "prefLabel": "Concept one", "broader_ids": [], "top_concept_justification": "" },
-    { "id": "AC-02", "prefLabel": "Concept two", "broader_ids": [], "top_concept_justification": "", "source_member_id": "M02", "source_text": "Fixture B, Discussion 1.2, which names the psyche grouping" },
-    { "id": "AC-03", "prefLabel": "Concept three", "broader_ids": [], "top_concept_justification": "" },
-    { "id": "AC-04", "prefLabel": "Concept four", "broader_ids": [], "top_concept_justification": "" },
-    { "id": "AC-05", "prefLabel": "Concept five", "broader_ids": [], "top_concept_justification": "" },
-    { "id": "AC-06", "prefLabel": "Concept six", "broader_ids": [], "top_concept_justification": "" }
-  ],
-  "hint_rejections": []
+    { "id": "AC-01", "prefLabel": "Concept one", "broader_ids": [], "narrower_ids": [], "top_concept_justification": "", "source_member_id": "M01", "source_text": "Fixture A, Discussion 1.1" },
+    { "id": "AC-02", "prefLabel": "Concept two", "broader_ids": [], "narrower_ids": [], "top_concept_justification": "", "source_member_id": "M02", "source_text": "Fixture B, Discussion 1.2, which names the psyche grouping" },
+    { "id": "AC-03", "prefLabel": "Concept three", "broader_ids": [], "narrower_ids": [], "top_concept_justification": "", "source_member_id": "M01", "source_text": "Fixture A, Discussion 1.3" },
+    { "id": "AC-04", "prefLabel": "Concept four", "broader_ids": [], "narrower_ids": [], "top_concept_justification": "", "source_member_id": "M01", "source_text": "Fixture A, Discussion 1.4" },
+    { "id": "AC-05", "prefLabel": "Concept five", "broader_ids": [], "narrower_ids": [], "top_concept_justification": "", "source_member_id": "M02", "source_text": "Fixture B, Discussion 1.5" },
+    { "id": "AC-06", "prefLabel": "Concept six", "broader_ids": [], "narrower_ids": [], "top_concept_justification": "", "source_member_id": "M02", "source_text": "Fixture B, Discussion 1.6" }
+  ]
 }

@@ -1,16 +1,8 @@
 ﻿<#
 .SYNOPSIS
     Gates G-A1, G-A2, G-A3 for v5 admission (03 Phase 0).
-
 .DESCRIPTION
-    G-A1  Every valid proposal in a presented batch has exactly one admission
-          record; every admission_recommendation has a disposition; no deferred.
-    G-A2  An attested edge decision cites a trace_reading with verdict=attested
-          by a member other than the proposal's source member (and reading exists).
-    G-A3  A grouping with containment_axis axis_unstated may not admit child edges.
-
-    Exit 0 = pass, 1 = fail, 2 = unreadable ledger.
-
+    Mechanical admission checks. Exit 0 = pass, 1 = fail, 2 = unreadable ledger.
 .PARAMETER LedgerPath
     Path to <run_id>.ledger.json.
 #>
@@ -29,14 +21,14 @@ $readings = Get-Array $ledger 'trace_readings'
 $recs = Get-Array $ledger 'admission_recommendations'
 
 $byProposal = @{}; foreach($p in $proposals){ $id=[string]$p.proposal_id; if(NonEmpty $id){ $byProposal[$id]=$p } }
-$readById = @{}; foreach($r in $readings){ $id=[string]$r.reading_id; if(NonEmpty $id){ $readById[$id]=$r } }
+$readById = @{}; foreach($r in $readings){ $rid=[string]$r.reading_id; if(NonEmpty $rid){ $readById[$rid]=$r } }
 $admByProposal = @{}
 foreach($a in $admission){
   $proposalId=[string]$a.proposal_id
   if(-not (NonEmpty $proposalId)){ $failures.Add('G-A1: admission record missing proposal_id'); continue }
   if($admByProposal.ContainsKey($proposalId)){ $failures.Add("G-A1: proposal '$proposalId' has more than one admission record") } else { $admByProposal[$proposalId]=@($a) }
   $decision=[string]$a.decision
-  if(@('admitted','merged','rejected') -notcontains $decision){ $failures.Add("G-A1: proposal '$proposalId' has invalid admission decision '$decision'") }
+  if($decision -notin @('admitted','merged','rejected')){ $failures.Add("G-A1: proposal '$proposalId' has invalid admission decision '$decision'") }
   if($decision -eq 'rejected' -and -not (NonEmpty $a.rationale) -and -not (NonEmpty $a.reason)){ $failures.Add("G-A1: rejected proposal '$proposalId' missing rationale/reason") }
   if($decision -eq 'merged'){
     $merged = @(Get-Array $a 'merged_from_proposal_ids')
@@ -46,12 +38,12 @@ foreach($a in $admission){
 
 # G-A1: every valid proposal in a presented batch has exactly one admission record
 $presented = New-Object System.Collections.Generic.HashSet[string]
-foreach($b in $batches){ foreach($proposalId in (Get-Array $b 'proposal_ids')){ $s=[string]$proposalId; if(NonEmpty $s){ [void]$presented.Add($s) } } }
+foreach($b in $batches){ foreach($bpid in (Get-Array $b 'proposal_ids')){ $s=[string]$bpid; if(NonEmpty $s){ [void]$presented.Add($s) } } }
 foreach($proposalId in ($presented | Sort-Object)){
   if(-not $byProposal.ContainsKey($proposalId)){ $failures.Add("G-A1: presented batch references unknown proposal '$proposalId'"); continue }
   $p=$byProposal[$proposalId]
   $status=[string]$p.status
-  if($status -eq 'rejected_in_place'){ continue } # validity rejection, not admission decision
+  if($status -eq 'rejected_in_place'){ continue }
   if(-not $admByProposal.ContainsKey($proposalId)){ $failures.Add("G-A1: valid presented proposal '$proposalId' has no admission record") }
 }
 
@@ -72,7 +64,7 @@ foreach($a in $admission){
   $proposalId=[string]$a.proposal_id
   foreach($ed in (Get-Array $a 'edge_decisions')){
     $child=[string]$ed.child; $grouping=[string]$ed.grouping; $decision=[string]$ed.decision; $readingId=[string]$ed.reading_id
-    if(@('attested','rejected','redundant') -notcontains $decision){ $failures.Add("G-A2: edge decision for proposal '$proposalId' has invalid decision '$decision'") }
+    if($decision -notin @('attested','rejected','redundant')){ $failures.Add("G-A2: edge decision for proposal '$proposalId' has invalid decision '$decision'") }
     if($decision -eq 'attested' -or $decision -eq 'redundant'){
       if($axisUnstated.ContainsKey($grouping)){ $failures.Add("G-A3: grouping '$grouping' is axis_unstated but has $decision child edge (proposal '$proposalId')") }
       if(-not (NonEmpty $readingId) -or -not $readById.ContainsKey($readingId)){ $failures.Add("G-A2: $decision edge for '$proposalId' (grouping '$grouping') missing/unknown reading_id") }
@@ -82,9 +74,15 @@ foreach($a in $admission){
         if($verdict -ne 'attested'){ $failures.Add("G-A2: edge for '$proposalId' cites reading '$readingId' with verdict '$verdict' (expected attested)") }
         $reader=[string]$reading.reading_member_id
         $proposer=''; if($byProposal.ContainsKey($proposalId)){ $proposer=[string]$byProposal[$proposalId].source_member_id }
-        if(NonEmpty $proposer -and NonEmpty $reader -and $reader -eq $proposer){ $failures.Add("G-A2: edge for '$proposalId' cites reading '$readingId' by proposer '$reader' (must be another member)") }
+        if((NonEmpty $proposer) -and (NonEmpty $reader) -and ($reader -eq $proposer)){ $failures.Add("G-A2: edge for '$proposalId' cites reading '$readingId' by proposer '$reader' (must be another member)") }
         $rpid=[string]$reading.proposal_id
-        if(NonEmpty $rpid -and $rpid -ne $grouping -and $rpid -ne $proposalId){ $failures.Add("G-A2: reading '$readingId' references proposal '$rpid' but edge is for child '$proposalId' / grouping '$grouping'") }
+        if((NonEmpty $rpid) -and $rpid -ne $grouping -and $rpid -ne $proposalId){
+          $groupingMatches=$false
+          foreach($c in (Get-Array $ledger 'concepts')){ if([string]$c.id -eq $grouping -and [string]$c.admitted_from_proposal_id -eq $rpid){ $groupingMatches=$true } }
+          if(-not $groupingMatches){
+            $failures.Add("G-A2: reading '$readingId' references proposal '$rpid' but edge is for child '$proposalId' / grouping '$grouping'")
+          }
+        }
       }
     }
     if($decision -eq 'attested' -and -not (NonEmpty $readingId)){ $failures.Add("G-A2: attested edge for '$proposalId' missing reading_id") }

@@ -1,21 +1,9 @@
 ﻿<#
 .SYNOPSIS
     Gates G-P1 (proposal validity) and G-P2 (tag/coverage accounting) for v5.
-
 .DESCRIPTION
-    Checks concept_proposals / proposal_batches:
-      G-P1  each proposal has minimum fields, resolvable quote_record, permitted
-            trace_attests, source_member_id in roster, source_text present;
-            grouping proposals require boundary_statement and containment_axis;
-            leaf proposals require mechanism/target/dimension and trace_attests=instance;
-            rejection_summary counts match in-place rejections.
-      G-P2  every leaf proposal has a resolving proposed_broader_id or explicit
-            untagged_reason; every grouping proposal is used by an admitted concept
-            or has a rejection/admission reason/status.
-
-    Mechanical only. Does not judge semantic quality.
+    Mechanical checks for concept_proposals / proposal_batches.
     Exit 0 = pass, 1 = fail, 2 = unreadable ledger.
-
 .PARAMETER LedgerPath
     Path to <run_id>.ledger.json.
 #>
@@ -33,7 +21,7 @@ $roster = Get-Array $ledger 'roster'
 $concepts = Get-Array $ledger 'concepts'
 $admission = Get-Array $ledger 'admission'
 
-$rosterIds = @{}; foreach($m in $roster){ $id=[string]$m.id; if(NonEmpty $id){ $rosterIds[$id]=$true } }
+$rosterIds = @{}; foreach($m in $roster){ $mid=[string]$m.id; if(NonEmpty $mid){ $rosterIds[$mid]=$true } }
 $byProposal = @{}
 foreach($p in $proposals){
   $id=[string]$p.proposal_id
@@ -43,10 +31,9 @@ foreach($p in $proposals){
     if(-not (Has $p $req) -or -not (NonEmpty $p.$req)){ $failures.Add("G-P1: '$id' missing required field '$req'") }
   }
   $ta=[string]$p.trace_attests
-  if(NonEmpty $ta -and @('grouping','instance') -notcontains $ta){ $failures.Add("G-P1: '$id' has invalid trace_attests '$ta'") }
+  if((NonEmpty $ta) -and ($ta -notin @('grouping','instance'))){ $failures.Add("G-P1: '$id' has invalid trace_attests '$ta'") }
   $sm=[string]$p.source_member_id
-  if(NonEmpty $sm -and -not $rosterIds.ContainsKey($sm)){ $failures.Add("G-P1: '$id' source_member_id '$sm' not in roster") }
-  # quote_record
+  if((NonEmpty $sm) -and (-not $rosterIds.ContainsKey($sm))){ $failures.Add("G-P1: '$id' source_member_id '$sm' not in roster") }
   if(-not (Has $p 'quote_record') -or $null -eq $p.quote_record){ $failures.Add("G-P1: '$id' missing quote_record") }
   else {
     $qr=$p.quote_record
@@ -60,7 +47,7 @@ foreach($p in $proposals){
     if(-not (NonEmpty $p.boundary_statement)){ $failures.Add("G-P1: grouping '$id' missing boundary_statement") }
     $axis=[string]$p.containment_axis
     if(-not (NonEmpty $axis)){ $failures.Add("G-P1: grouping '$id' missing containment_axis") }
-    elseif(@('mechanism','locus','remedy','axis_unstated') -notcontains $axis){ $failures.Add("G-P1: grouping '$id' invalid containment_axis '$axis'") }
+    elseif($axis -notin @('mechanism','locus','remedy','axis_unstated')){ $failures.Add("G-P1: grouping '$id' invalid containment_axis '$axis'") }
     if($ta -and $ta -ne 'grouping'){ $failures.Add("G-P1: grouping '$id' must have trace_attests=grouping") }
   }
   if($round -eq 'leaf'){
@@ -70,25 +57,23 @@ foreach($p in $proposals){
     }
   }
   $status=[string]$p.status
-  if(NonEmpty $status -and @('proposed','rejected_in_place','admitted','merged','rejected') -notcontains $status){ $failures.Add("G-P1: '$id' invalid status '$status'") }
+  if((NonEmpty $status) -and ($status -notin @('proposed','rejected_in_place','admitted','merged','rejected'))){ $failures.Add("G-P1: '$id' invalid status '$status'") }
   if($status -eq 'rejected_in_place' -and -not (NonEmpty $p.rejection_reason)){ $failures.Add("G-P1: '$id' rejected_in_place without rejection_reason") }
 }
 
-# batch references
 $batchIds = @{}
 foreach($b in $batches){
   $bid=[string]$b.batch_id
   if(-not (NonEmpty $bid)){ $failures.Add('G-P1: proposal batch missing batch_id'); continue }
   if($batchIds.ContainsKey($bid)){ $failures.Add("G-P1: duplicate batch_id '$bid'") } else { $batchIds[$bid]=$true }
-  foreach($proposalId in (Get-Array $b 'proposal_ids')){ if(-not $byProposal.ContainsKey([string]$proposalId)){ $failures.Add("G-P1: batch '$bid' references unknown proposal_id '$proposalId'") } }
+  foreach($bpid in (Get-Array $b 'proposal_ids')){ if(-not $byProposal.ContainsKey([string]$bpid)){ $failures.Add("G-P1: batch '$bid' references unknown proposal_id '$bpid'") } }
 }
 
 # G-P2
 $admittedConceptProposalIds = @{}
 foreach($c in $concepts){ $apid=[string]$c.admitted_from_proposal_id; if(NonEmpty $apid){ $admittedConceptProposalIds[$apid]=$true } }
 $admissionByProposal = @{}
-foreach($a in $admission){ $proposalId=[string]$a.proposal_id; if(NonEmpty $proposalId){ $admissionByProposal[$proposalId]=$a } }
-
+foreach($a in $admission){ $ap=[string]$a.proposal_id; if(NonEmpty $ap){ $admissionByProposal[$ap]=$a } }
 foreach($id in ($byProposal.Keys | Sort-Object)){
   $p=$byProposal[$id]; $round=[string]$p.proposal_round; $status=[string]$p.status
   if($round -eq 'leaf'){
@@ -101,14 +86,13 @@ foreach($id in ($byProposal.Keys | Sort-Object)){
   if($round -eq 'grouping'){
     $used = $false
     foreach($other in $proposals){ foreach($t in (Get-Array $other 'proposed_broader_ids')){ if([string]$t -eq $id){ $used=$true } } }
-    $accounted = $used -or $admittedConceptProposalIds.ContainsKey($id) -or $admissionByProposal.ContainsKey($id) -or $status -in @('rejected_in_place','rejected','merged','admitted')
+    $accounted = $used -or $admittedConceptProposalIds.ContainsKey($id) -or $admissionByProposal.ContainsKey($id) -or ($status -in @('rejected_in_place','rejected','merged','admitted'))
     if(-not $accounted -and -not (NonEmpty $p.rejection_reason)){ $failures.Add("G-P2: grouping '$id' is unused and has no admission/rejection accounting") }
   }
 }
 
-# rejection summary check (lightweight)
 $rejectedInPlace = @($proposals | Where-Object { [string]$_.status -eq 'rejected_in_place' }).Count
-if(Has $ledger 'rejection_summary' -and $null -ne $ledger.rejection_summary){
+if((Has $ledger 'rejection_summary') -and $null -ne $ledger.rejection_summary){
   $rs=$ledger.rejection_summary
   if((Has $rs 'total_rejected_in_place') -and ([int]$rs.total_rejected_in_place -ne $rejectedInPlace)){
     $failures.Add("G-P1: rejection_summary.total_rejected_in_place=$($rs.total_rejected_in_place) but actual rejected_in_place count is $rejectedInPlace")
