@@ -75,6 +75,8 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
 
 ## Next step
 
+**Priority sequence (2026-12-15, recorded):** build several spoke (perspective/tradition) harm-category vocabularies first (spoke-building skill in progress). Hub design is the next priority after several spoke vocabularies exist, so there is sufficient infrastructure and real spoke outputs to test spoke→hub mapping. Use the common judgment-signature/facet properties (`ho:harmCategoryTargetOfImpact`, `ho:harmCategoryDimensionOfImpact`, `ho:harmCategoryMechanism`) as the comparison surface; see [[Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open)]] and [[Decisions_Log]] 2026-12-15.
+
 1. **The author accepts, amends or rejects the stage table** — [[Design Note - Pipeline v5 - Top-Down Stage Table]] §5 and §6. It covers every v4 stage and gate, states what friction becomes against a broader HarmCategory, resolves overlap, and names **G-A2, the Grouping Statement Gate**: a non-editorial `skos:broader` edge requires `trace_attests: grouping`, a grouping statement, and a recorded reading by a member other than the proposer.
 2. **The author accepts or amends the module function brief** — [[Design Note - Pipeline v5 - Module Function Brief]]. It is the same proposal in module order, and is what a module rewrite is written from. Both notes take the same verdict; a change to one is a change to the other.
 3. **On acceptance, implement in the order in §9 of the stage table note**: schema, module 02, 02b, 03, 03b, 04/05 and the spec, then scripts and fixtures. Each step is one `CHANGELOG.md` edit.

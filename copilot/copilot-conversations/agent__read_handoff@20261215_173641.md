@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down proposal"
-usage: '{"usedTokens":56290,"contextWindow":200000,"updatedAt":1797386633105}'
+usage: '{"usedTokens":60127,"contextWindow":200000,"updatedAt":1797387263993}'
 ---
 
 **user**: read handoff
@@ -357,3 +357,31 @@ But do add/keep these constraints now (design-level):
 **Practical next step (smallest useful):** when drafting the locus hub prototype, define a mapping table `ho:harmCategoryDimensionOfImpact` value ↔ locus-hub concept, and test it on the Stoic stress case from the note. That will confirm sufficiency without adding new properties.
 <!-- copilot-message {"tools":["read (read): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open).md"]} -->
 [Timestamp: 2026/12/15 18:58:08]
+
+**user**: I am building a skill to build spokes now.  Hub will be immediately important after that. Can you record hub design as the next priority after several spoke vocabularies so that we are sure to have sufficient infrastructure in place to test mapping
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Catalog Attachment and Category Identity - Origin Home Use (open).md"]} -->
+[Timestamp: 2026/12/15 19:09:03]
+
+**ai**: Recorded.
+
+**Changed files:**
+- [[Decisions_Log]] — added 2026-12-15 prioritization decision: build several spoke (perspective/tradition) vocabularies first (spoke-building skill in progress); hub design is next priority after several spoke vocabularies exist, so infrastructure/real outputs are in place to test spoke→hub mapping (comparison surface: `ho:harmCategoryTargetOfImpact`, `ho:harmCategoryDimensionOfImpact`, `ho:harmCategoryMechanism`; see [[Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open)]]).
+- [[Handoff - Pipeline v5 Top-Down Proposal]] — added the same priority sequence under “Next step” with cross-references.
+<!-- copilot-message {"tools":["edit (edit): 00_Admin_and_Decisions/Decisions_Log.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md"]} -->
+[Timestamp: 2026/12/15 19:09:03]
+
+**user**: ok. lets return to next steps (at the beginning) in the pipeline design
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Catalog Attachment and Category Identity - Origin Home Use (open).md"]} -->
+[Timestamp: 2026/12/15 19:14:04]
+
+**ai**: Back to the pipeline-design next steps (from [[Handoff - Pipeline v5 Top-Down Proposal]]):
+
+1. **Accept/amend/reject the stage table** — [[Design Note - Pipeline v5 - Top-Down Stage Table]] §5–§6. This is the gate for v5 design. It covers every v4 stage/gate, states how friction works against a broader HarmCategory, resolves overlap, and names **G-A2 (Grouping Statement Gate)** (non-editorial `skos:broader` edge requires `trace_attests: grouping`, a grouping statement, and a recorded reading by a member other than the proposer).
+2. **Accept/amend the module function brief** — [[Design Note - Pipeline v5 - Module Function Brief]]. Same proposal in module order (what module rewrites are written from). Same verdict as the stage table.
+3. **On acceptance only, implement in stage-table §9 order:** schema → 02 → 02b → 03 → 03b → 04/05 + spec → scripts/fixtures. One `CHANGELOG.md` edit per step.
+4. **Do not implement before acceptance.** No skill file/schema/script changes before that.
+
+Open decisions that feed into acceptance: **1B** (editorial-parent fallback, recommended dropped), **Rule 4 placement**, **P7 containment axis vocabulary** (`mechanism`/`locus`/`remedy` still proposed), **HISL/S47 remaining items** (target/dimension slice settled; #3 level-of-organization, effect locus, emergent-scope/scope-lens mapping, DimensionOfImpact enum reconciliation still open), **9-dimension-to-schema mapping**, **proposal signature timing (A/B/C/D)**, **conversation dynamics for 0–6 sketch**.
+
+Which do you want to tackle first — §5/§6 of the stage table (accept/amend), or one of the open decisions blocking it?
+[Timestamp: 2026/12/15 19:14:04]
