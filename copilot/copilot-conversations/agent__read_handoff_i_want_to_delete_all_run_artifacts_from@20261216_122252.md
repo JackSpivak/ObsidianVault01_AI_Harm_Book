@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":65764,"contextWindow":200000,"updatedAt":1797450749868}'
+usage: '{"usedTokens":87879,"contextWindow":200000,"updatedAt":1797451660364}'
 ---
 
 **user**: read handoff
@@ -113,5 +113,395 @@ please write out what you would say explicitly to fold it into the skill and whe
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
 [Timestamp: 2026/12/16 12:57:46]
 
-**ai**: 
+**ai**: No changes made. Here is what I would fold in, and where.
+
+## 1. `SKILL.md` (Core V5 Rules) — add a new rule after `2a. Tradition Boundary`
+
+This is the authoritative place, because every stage reads it.
+
+```md
+### 2b. Leaf / Branch Distinction and Placement (operational)
+- **Leaf (instance-like) HarmCategory.** A leaf is an articulated harm category attested as a concrete mechanism, mode of suffering, or setback instance (`trace_attests: instance`). Treat it as instance-like under its current grouping until evidence shows it organizes narrower harm categories.
+- **Branch (organizing) HarmCategory.** A branch/grouping is an articulated harm category with organizing capacity: it states a harm kind and an `axis` / principle of division that can represent, transcend, and include narrower categories below it, including subordinate branches and leaves. A branch is not a label above leaves; its `axis` and `harm_reading` must make the inclusion intelligible.
+- **Promotion rule (leaf -> branch).** A leaf becomes a branch when a yet-unplaced or newly discovered harm category is a narrower kind of setback under it and the leaf can be stated as the organizing category for that narrower kind (not merely a co-occurring instance or a synonym). When this happens: re-articulate the former leaf as a grouping, record/confirm its `axis`, confirm its `harm_reading` covers the narrower cases, keep its original textual attestation, and place the narrower category under it. Do not leave two categories as siblings when one is actually the organizing kind of the other.
+- **Placement test (before placing any candidate).** Ask, in order: (1) Is this an instance/mechanism of an existing category? then place it as a leaf. (2) Does it organize other categories by a stated principle of division? then place it as a branch/grouping and record the axis. (3) Could an existing leaf organize this candidate? then apply the promotion rule. (4) Unclear: keep `proposed_level: unknown`, record the candidate, and do not discard it.
+- **Axis discipline.** A promoted or proposed branch must name the axis by which its narrower categories are included (`target` | `mechanism` | `bearer_scope` | `culpability` | `norm_source` | `process` | `other`). A category without organizing capacity is not a branch; it remains a leaf or stays `unknown`.
+```
+
+Reason for placing it here: it defines the object the whole pipeline is building, so 02/03/03b can all point back to one rule.
+
+## 2. `modules/02-domain-enumerator.md` — make the rule operational during scan/synthesis
+
+**A. In "Inventory Before Placement" (after the field list), add:**
+
+```md
+- **Leaf/branch placement test (record in `proposed_level`/`axis`/`note`):** mark `candidate_leaf` when the hit is an attested mechanism/mode of suffering/instance. Mark `candidate_grouping` when the hit states or implies an organizing principle that can include narrower harm categories. If a hit first appears leaf-like but its wording covers narrower cases by a principle of division, mark it `candidate_grouping` (or `needs_bridge` with a note) rather than forcing it into a leaf slot. If level is unclear, set `proposed_level: unknown` and keep it.
+```
+
+**B. In "Synthesis / Pass A" (after step 2 or 5), add:**
+
+```md
+- A grouping proposal is valid as a branch only when it has organizing capacity: its `axis` and `harm_reading` must show how narrower categories fall under it. Do not promote a bare target label into a branch; articulate the harm category first.
+- When an already-identified leaf candidate is found to organize other candidates, promote it: record it as a grouping proposal (or revise its provisional placement) and re-tag the narrower candidates under it. Record the promotion in `note` / `source_material`.
+```
+
+**C. In "Synthesis / Pass B" (after step 3/4), add:**
+
+```md
+- Before finalising a leaf proposal, apply the promotion test: if the candidate names a kind that can represent, transcend, and include narrower harm categories found in the scan, do not emit it as a leaf. Emit/revise it as a grouping proposal with `trace_attests: grouping` only when the text supports the grouping, or record it as `needs_bridge`/`unknown` with the narrower candidates noted.
+```
+
+**D. In "Guardrails", add:**
+
+```md
+- A leaf is instance-like, not permanently a leaf: promote it to a branch when attested narrower harm categories fall under it by a stated or bridgeable organizing principle.
+- A branch must have organizing capacity (`axis` + harm-reading bridge) that covers its narrower categories, including subordinate branches.
+```
+
+## 3. `modules/03b-hierarchy.md` — placement/promotion verification
+
+I would add a placement check (and a gate note) so hierarchy verification can catch sibling-vs-containment mistakes:
+
+```md
+- **Containment/promotion check.** For each concept placed as a leaf or narrower category, confirm no sibling is actually its organizing kind. If a concept's `harm_reading`/axis covers another concept as a narrower kind of setback, record the containment as an attested grouping edge (or flag for stage 03 realisation) rather than leaving them as unrelated siblings/top-level peers.
+- **Branch adequacy.** A concept used as a broader/grouping node must have organizing capacity: `axis` present, `harm_reading` present, and a boundary/containment statement that makes the narrower members intelligible. A node that only names a target without an articulated harm category is not an adequate branch.
+- **Promotion record.** When a former leaf becomes a branch during realisation, preserve the original attestation/proposal link and record the promotion in `iteration_log` (what changed, why, which narrower concepts it now covers).
+```
+
+This belongs in 03b because 03b is where placement is verified; the actual mutation would still happen in stage 03 Phase C / admission realisation, which 03b already points back to.
+
+## 4. `modules/03-perspective-iterator.md` (Phase C / admission realisation) — small cross-reference
+
+Add one line where realisation actions are described:
+
+```md
+- Realisation may promote a leaf to a branch when a newly admitted/realised concept is a narrower kind under it; update the branch's `axis`/`harm_reading`, preserve its original attestation, and record the promotion. Do not create the narrower concept as an orphan sibling when containment is attested.
+```
+
+## 5. Schema / gate implications (no schema change required now)
+
+- No new field is required. Existing fields already carry the needed signals: `trace_attests`, `axis`, `harm_reading`, `proposed_level`, `proposed_broader_ids`, `boundary_statement`, `note`, `iteration_log`.
+- The check scripts (`check-proposals.ps1`, `check-admission.ps1`, `check-hierarchy.ps1`) do **not** currently enforce organizing capacity or promotion. That would be a later mechanical gate (for example: a broader node with children must have `axis` + `harm_reading`; a leaf carrying child edges must be re-typed/promoted). I would not claim it is enforced until a script checks it.
+- Terminology caution: the skill currently uses "grouping" and "leaf" in most places. I would keep those tokens and use "branch/grouping" in prose, to avoid introducing a third term that drifts from the schema.
+
+## 6. Design note
+
+I would record this as a short new entry in [[Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes]] (or a Part 4 if you want it separate), with the session wording and the same "extended / accomplished / enabled / distinctive / discussion" structure. The key operational contribution is: placement is decided by organizing capacity, not by first-seen granularity, and "leaf" is a provisional role until a narrower included category is found.
 [Timestamp: 2026/12/16 12:57:46]
+
+**user**: also did you abort the pipeline run or just my previous awareness about articulating hierarchical placement
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 12:59:08]
+
+**ai**: I didn't abort the pipeline run. I only had that one PowerShell summary command interrupted (the one I ran after ros-02 finished, to count/summarize the three temp JSON outputs). You aborted that command.
+
+The pipeline state is still intact:
+
+- The run ledger is still `copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.ledger.json` at stage 01 complete / `active_stage: 02-domain-enumerator`.
+- All three stage-02 subagents finished. Their outputs are still in `%TEMP%\risk02\ros-01.stage02.json`, `ros-02.stage02.json`, and `ros-03.stage02.json`.
+- I haven't merged those outputs into the ledger, applied boundary updates, fixed the leaf-tag/checker issue, or run the final gates.
+
+So the run is paused at "stage 02 outputs ready to merge", not aborted. Your hierarchy-placement messages were just discussion; I didn't change anything because you asked me not to.
+[Timestamp: 2026/12/16 12:59:08]
+
+**user**: great.  then please display the stage 02 outputs as a text based visual tree diagram
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:02:21]
+
+**ai**: 
+<!-- copilot-message {"tools":["$base='C:\\Users\\conta\\AppData\\Local\\Temp\\risk02'; $files=@('ros-01.stage02.json','ros-02.stage02.json','ros-03.stage02.json'); foreach($f in $files){ $j=Get-Content (Join-Path $base $f) -Raw | ConvertFrom-Json; $mid=$j.concept_proposals[0].source_member_id; \"=== $mid ===\"; $cov=@($j.coverage_map); $scanned=($cov|?{$_.scan_status -eq 'scanned'}).Count; $notrel=($cov|?{$_.scan_status -eq 'not_relevant'}).Count; $def=($cov|?{$_.scan_status -eq 'deferred'}).Count; $unread=($cov|?{$_.scan_status -eq 'unread'}).Count; \"coverage: $($cov.Count) units (scanned=$scanned, not_relevant=$notrel, deferred=$def, unread=$unread)\"; $bu=@($j.boundary_updates); foreach($b in $bu){ \" boundary_update: $($b.title) | verified=$($b.verified) | $($b.reason)\" }; $groups=@($j.concept_proposals | ? {$_.proposal_round -eq 'grouping'}); $leaves=@($j.concept_proposals | ? {$_.proposal_round -eq 'leaf'}); foreach($g in $groups){ $gid=$g.proposal_id; $axis=''; if($g.axis){$axis=$g.axis}; \" [G] $gid | $($g.prefLabel) | axis=$axis\"; \" source: $($g.source_text)\"; foreach($l in $leaves){ $parents=@($l.proposed_broader_ids); $isChild=$false; foreach($p in $parents){ if($p -eq $gid){ $isChild=$true } }; if($isChild){ $tags=($parents -join ', '); $mark=''; if($parents.Count -gt 1){ $mark=\" (also tagged: $tags)\" } else { $mark=\"\" }; \" +- [L] $($l.proposal_id) | $($l.prefLabel)$mark\" } } }; $untagged=@($leaves | ? { @($_.proposed_broader_ids).Count -eq 0 }); foreach($u in $untagged){ \" [L?] $($u.proposal_id) | $($u.prefLabel) | UNTAGGED: $($u.untagged_reason)\" }; # leaves tagged only to unknown/non-listed? $allGids=@($groups | %{$_.proposal_id}); foreach($l in $leaves){ $parents=@($l.proposed_broader_ids); $orphan=$true; if($parents.Count -eq 0){ $orphan=$false }; foreach($p in $parents){ if($allGids -contains $p){ $orphan=$false } }; if($orphan){ \" [L?] $($l.proposal_id) | $($l.prefLabel) | tagged to missing: $($parents -join ',')\" } }; \"\" } (execute)"]} -->
+[Timestamp: 2026/12/16 13:02:21]
+
+**user**: resume but specifically display with respective definitions
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:03:15]
+
+**ai**: Stage 02 proposal output (not admitted concepts/edges). Leaves are shown under every grouping they were tagged to, so cross-tagged leaves appear more than once.
+
+```text
+============================================================
+=== ros-01  Andrew Maskrey (Social Risk Construction) ===
+Coverage: 36 units (scanned=34, not_relevant=1, deferred=1, unread=0) | hits=74 | proposals=10
+  CAVEAT: Revisiting community-based disaster risk management -> verified=False.
+          Bibliographically real (Environmental Hazards 10(1):42-52, doi:10.3763/ehaz.2011.0005) but full text not obtainable:
+          Tandfonline/UNDRR/ResearchGate 403; Unpaywall closed. Not scanned; unit deferred.
+
+[PROP-ROS01-G01] Setbacks to a population's capacity to prevent, withstand and recover from hazard impact,
+                 differentiated by ten structural dimensions of vulnerability (locational/physical, economic,
+                 political, social, technical, ideological, cultural, educational, ecological, institutional)
+  axis: target | trace: grouping | source: Los desastres no son naturales
+  def: A community suffers diminished capacity to absorb and recover from hazard-triggered change because of
+       ten interlocking kinds of structural vulnerability, not hazard alone.
+  harm_reading: target=population's capacity to prevent, absorb and recover from hazard impact; setback=diminishment;
+                bearer/scope=poor and marginal communities and their settlements; support=interpretive_bridge
+  |
+  +-- [PROP-ROS01-L01] Threat to life and destruction of housing of overcrowded inner-city tenement residents in
+  |                    earthquakes through dilapidated, unmaintained buildings  [cross-tagged: G01, G03]
+  |     axis: mechanism | trace: instance | source: Disaster Mitigation: A Community Based Approach
+  |     def: Earthquake deaths and building collapse in Lima are produced by the vulnerability of people living in
+  |          overcrowded, dilapidated buildings, a product of economic and urban change rather than of the earthquake alone.
+  |     harm_reading: target=life and housing safety of inner-city slum residents; setback=destruction;
+  |                   bearer/scope=low-income inner-city tenement households, Lima; support=direct
+
+[PROP-ROS01-G02] Accumulated small-scale losses to housing, crops, livestock and local infrastructure of low-income
+                 households and communities (extensive risk), as distinct from infrequent high-destruction intensive disasters
+  axis: bearer_scope | trace: grouping | source: GAR 2011
+  def: Risk accumulates as many localised disasters that damage housing, crops, livestock and local infrastructure and
+       fall particularly on low-income households, while intensive disasters cause most mortality and direct economic loss.
+  harm_reading: target=housing, crops, livestock, local infrastructure and welfare of low-income households/communities;
+                setback=diminishment; bearer/scope=low-income households and communities; support=direct
+  |
+  +-- [PROP-ROS01-L04] Recurring annual loss of homes and accumulated belongings by pueblo joven households, with unequal
+  |                    state protection and little support for recovery  [cross-tagged: G02, G04, G05]
+  |     axis: bearer_scope | trace: instance | source: Disaster Mitigation: A Community Based Approach
+  |     def: Every year some households lose their homes or belongings, almost all their accumulated resources, while the
+  |          state invests in protecting strategic infrastructure and little in low-income settlements.
+  |     harm_reading: target=homes, accumulated belongings and recovery capacity of low-income households; setback=ruin;
+  |                   bearer/scope=pueblos jovenes households on floodplains and alluvial cones, Rimac Valley; support=direct
+
+[PROP-ROS01-G03] Disablement of peripheral populations' access to land, food and shelter by unequal economic relationships,
+                 so that disaster is a result of social, economic and political process rather than of hazard
+  axis: culpability | trace: grouping | source: Disaster Mitigation: A Community Based Approach
+  def: Vulnerability follows from unequal economic relationships that deny people on the social and territorial periphery
+       the basic resources needed to stay alive; hazards are normal physical features, disaster results from these processes.
+  harm_reading: target=access to basic resources (land, food, shelter) necessary to stay alive; setback=deprivation;
+                bearer/scope=people on the social and territorial periphery of the global economic and political system; support=direct
+  |
+  +-- [PROP-ROS01-L01] Threat to life and destruction of housing of overcrowded inner-city tenement residents in
+  |                    earthquakes through dilapidated, unmaintained buildings  [cross-tagged: G01, G03]
+  |     def: Earthquake deaths and building collapse in Lima are produced by vulnerability of people living in overcrowded,
+  |          dilapidated buildings, a product of economic and urban change rather than of the earthquake alone.
+  |     harm_reading: target=life and housing safety of inner-city slum residents; setback=destruction;
+  |                   bearer/scope=low-income inner-city tenement households, Lima; support=direct
+  |
+  +-- [PROP-ROS01-L02] Destruction of smallholders' productive system and social cohesion through displacement from fertile
+  |                    land by plantation agriculture  [cross-tagged: G03, G05]
+  |     axis: mechanism | trace: instance | source: Disaster Mitigation: A Community Based Approach
+  |     def: Where plantation economies appropriated land, smallholders were pushed to the desert margin, bringing poverty,
+  |          social disintegration and destruction of a locally adapted productive system.
+  |     harm_reading: target=smallholder livelihood, land-based productive system and social cohesion; setback=destruction;
+  |                   bearer/scope=smallholder households and settlements, Piura Valley; support=direct
+  |
+  +-- [PROP-ROS01-L03] Deprivation of poor households' freedom to choose safe settlement, leaving only a choice between
+  |                    different kinds of disaster  [cross-tagged: G03, G04]
+  |     axis: mechanism | trace: instance | source: Disaster Mitigation: A Community Based Approach
+  |     def: Low-income families have little freedom to choose where and how to live; they minimise one hazard at the cost
+  |          of increasing another.
+  |     harm_reading: target=freedom of low-income households to choose safe housing, employment and settlement;
+  |                   setback=deprivation; bearer/scope=low-income families, Lima; support=direct
+  |
+  +-- [PROP-ROS01-L05] Premature death through permanent extreme vulnerability of poor urban workers' conditions of life
+  |                    ('desastre paulatino')  [cross-tagged: G04, G03]
+  |     axis: process | trace: instance | source: Los desastres no son naturales
+  |     def: Violent changes in social relations of production made extreme vulnerability a permanent feature of the daily
+  |          struggle for survival, so that thousands of lives ended in premature death.
+  |     harm_reading: target=lives and conditions of life of the urban working poor; setback=destruction;
+  |                   bearer/scope=urban working majority (Manchester per Engels; Latin American cities today); support=direct
+
+[PROP-ROS01-G04] Permanent disaster of everyday life: marginalisation of the majority from resources through concentration
+                 of economic power and centralising technologies, so that people are vulnerable even without a natural hazard
+  axis: process | trace: grouping | source: Disaster Mitigation: A Community Based Approach
+  def: Where economic power is concentrated and resources are appropriated from the majority, people live in a state of
+       permanent disaster that hazard events only compound.
+  harm_reading: target=everyday security of livelihood and resources of the majority; setback=ruin;
+                bearer/scope=marginalised majority at the social and territorial periphery, rural and urban; support=direct
+  |
+  +-- [PROP-ROS01-L03] Deprivation of poor households' freedom to choose safe settlement...  [cross-tagged: G03, G04]
+  +-- [PROP-ROS01-L04] Recurring annual loss of homes and accumulated belongings by pueblo joven households...  [cross-tagged: G02, G04, G05]
+  +-- [PROP-ROS01-L05] Premature death through permanent extreme vulnerability... ('desastre paulatino')  [cross-tagged: G04, G03]
+
+[PROP-ROS01-G05] Under-recorded and rising losses to low-income households and communities driven by poverty, badly planned
+                 and managed urban and regional development, and ecosystem decline
+  axis: mechanism | trace: grouping | source: GAR 2011
+  def: Losses to low-income households from frequent extensive disasters are under-recorded and increasing because underlying
+       risk drivers (poverty, poorly managed development, ecosystem decline) continue to raise risk faster than vulnerability falls.
+  harm_reading: target=lives, assets and livelihoods of low-income households and communities; setback=diminishment;
+                bearer/scope=low-income households and communities in low- and middle-income countries; support=direct
+  |
+  +-- [PROP-ROS01-L02] Destruction of smallholders' productive system and social cohesion...  [cross-tagged: G03, G05]
+  +-- [PROP-ROS01-L04] Recurring annual loss of homes and accumulated belongings by pueblo joven households...  [cross-tagged: G02, G04, G05]
+
+
+============================================================
+=== ros-02  Virginia Murray (Health Hazard Science) ===
+Coverage: 44 units (scanned=38, not_relevant=3, deferred=3, unread=0) | hits=49 | proposals=10
+  CAVEAT: UNDRR/ISC Hazard Definition and Classification Review (2020) -> verified=False.
+          Direct downloads 403; archive PDF read via Miyo but text not saved for script-verifiable quotes. Deferred.
+  CAVEAT: UNDRR/ISC Hazard Information Profiles (2021) -> verified=False.
+          403/no archive snapshot. No part obtained. Deferred.
+  NOTE: Stanke Appendix 1 study tables also deferred (not in saved XML). Proposals reflect the four PLOS articles only;
+        no 2020 Review eight-cluster hazard division.
+
+[PROP-ROS02-G01] Setbacks to human health in populations exposed to drought, classed by pathway: undernutrition and
+                 food-borne toxicity, water-related disease, airborne and dust-related disease, vector-borne disease,
+                 mental ill-health and other effects (injury, migration, wildfire, infrastructure), leading to increased
+                 morbidity and mortality
+  axis: mechanism | trace: grouping | source: Stanke et al. 2013 (drought systematic review)
+  def: Drought harms health through six categories of effect that run from changed circumstances of living to increased
+       morbidity and mortality.
+  harm_reading: target=human health and survival; setback=mixed; bearer/scope=populations exposed to drought, most severe
+                where baseline vulnerability is high; support=direct
+  |
+  +-- [PROP-ROS02-L01] Irreversible neurological or hepatic disease in drought-affected populations whose failed staple crop
+  |                    forces unfamiliar or inadequately processed foods into the diet  [cross-tagged: G01, G02]
+  |     axis: mechanism | trace: instance | source: Stanke et al. 2013
+  |     def: When a staple crop fails in drought, people eat contaminated or poorly processed foods and develop irreversible disease.
+  |     harm_reading: target=nervous system and liver health; setback=ruin; bearer/scope=drought-affected populations in
+  |                   resource-poor settings; support=direct
+  |
+  +-- [PROP-ROS02-L02] Emotional distress and mental ill-health in rural people whose livelihoods depend on rainfall, caused
+  |                    by drought-related financial pressure  [cross-tagged: G04, G01, G02]
+  |     axis: mechanism | trace: instance | source: Stanke et al. 2013
+  |     def: Severe drought brings financial loss and emotional stress to farmers and rural communities.
+  |     harm_reading: target=mental well-being; setback=diminishment; bearer/scope=farmers and rural communities dependent
+  |                   on rainfall; support=direct
+
+[PROP-ROS02-G02] Long-term setbacks to community health after natural hazards: effects of malnutrition and trace element
+                 toxicity, infectious disease risk, chronic systemic illness from interrupted care, chronic disability or
+                 pain after physical injury, and mental ill-health
+  axis: process | trace: grouping | source: Stanke et al. 2013
+  def: Five categories of long-term health effect of natural hazards, used to place drought among other hazards.
+  harm_reading: target=long-term community health and well-being; setback=mixed; bearer/scope=communities affected by
+                natural hazards, with populations in food-insecure and resource-poor settings most exposed; support=direct
+  |
+  +-- [PROP-ROS02-L01] Irreversible neurological or hepatic disease...  [cross-tagged: G01, G02]
+  +-- [PROP-ROS02-L02] Emotional distress and mental ill-health in rural people...  [cross-tagged: G04, G01, G02]
+  +-- [PROP-ROS02-L03] Exacerbation of chronic disease and life-threatening deterioration among people who lose or cannot
+  |                    obtain routine medication during disaster evacuation  [cross-tagged: G02, G03]
+  |     axis: mechanism | trace: instance | source: Ochi et al. 2014 (evacuation/medication review)
+  |     def: Interrupted routine medication worsens chronic conditions and can cause death.
+  |     harm_reading: target=continuity of treatment and survival of people with chronic conditions; setback=deprivation;
+  |                   bearer/scope=evacuees and patients with chronic conditions; support=direct
+
+[PROP-ROS02-G03] Setbacks from disasters to life (mortality), to people affected (injury, illness, housing, livelihoods),
+                 to economic assets (direct economic loss) and to critical infrastructure and basic services (damage and
+                 disruption), as classed by Sendai Global Targets A-D
+  axis: target | trace: grouping | source: Clarke et al. 2018 (loss data / Sendai)
+  def: Four disaster loss categories that countries report against: mortality, people affected, direct economic loss, and
+       critical infrastructure damage and service disruption.
+  harm_reading: target=lives, health, livelihoods, economic assets, critical infrastructure and basic services; setback=mixed;
+                bearer/scope=populations, economies and service systems affected by disasters; support=interpretive_bridge
+  |
+  +-- [PROP-ROS02-L03] Exacerbation of chronic disease... medication loss during evacuation  [cross-tagged: G02, G03]
+  +-- [PROP-ROS02-L04] Disruption of essential health services by a cyber-technological hazard without any physical damage
+  |                    to infrastructure  [cross-tagged: G03, G05]
+  |     axis: mechanism | trace: instance | source: Clarke et al. 2018
+  |     def: Ransomware and malware can stop services such as clinical care without damaging buildings.
+  |     harm_reading: target=continuity of basic services and trust in health information systems; setback=obstruction;
+  |                   bearer/scope=health service users and state institutions; support=direct
+
+[PROP-ROS02-G04] Setbacks to people affected by a disaster: injury or illness, damage or destruction of housing, and
+                 disruption of livelihoods
+  axis: target | trace: grouping | source: Clarke et al. 2018
+  def: People are counted as affected when they are injured or ill, lose their homes, or lose their livelihoods.
+  harm_reading: target=bodily health, shelter, livelihood; setback=mixed; bearer/scope=individuals affected by a disaster event; support=direct
+  |
+  +-- [PROP-ROS02-L02] Emotional distress and mental ill-health in rural people...  [cross-tagged: G04, G01, G02]
+
+[PROP-ROS02-G05] Disaster-induced failure of the six health-system functions a population depends on: service delivery,
+                 health workers, health information, medical products, technology and vaccines, health finance, and
+                 governance and leadership
+  axis: target | trace: grouping | source: Bayntun et al. 2012 (health system / WHO toolkit)
+  def: A health system has six building blocks, each of which needs built-in resilience to disaster.
+  harm_reading: target=functioning health system (resources, organisations and institutions that improve, maintain or restore
+                health); setback=mixed; bearer/scope=populations served by a health system under disaster; support=interpretive_bridge
+  |
+  +-- [PROP-ROS02-L04] Disruption of essential health services by a cyber-technological hazard...  [cross-tagged: G03, G05]
+  +-- [PROP-ROS02-L05] Loss of disaster-response and clinical capacity in hospitals when power failure disables medical technologies
+        axis: mechanism | trace: instance | source: Bayntun et al. 2012
+        def: Power failure can render hospital services crucial to disaster response inadequate.
+        harm_reading: target=functioning of hospital medical technology and response services; setback=obstruction;
+                      bearer/scope=patients and hospital departments; support=direct
+
+
+============================================================
+=== ros-03  Amina Aitsi-Selmi (Sendai Science-Policy) ===
+Coverage: 39 units (scanned=38, not_relevant=1, deferred=0, unread=0) | hits=136 | proposals=10
+
+[PROP-ROS03-G01] Disaster losses to the lives, livelihoods and health of persons and to the economic, physical, social,
+                 cultural and environmental assets of persons, businesses, communities and countries
+  axis: target | trace: grouping | source: Sendai Framework for Disaster Risk Reduction 2015-2030
+  def: The Framework names what disaster risk reduction protects as losses in lives, livelihoods and health and in five
+       kinds of assets held by four kinds of bearers.
+  harm_reading: target=lives, livelihoods and health of persons; economic, physical, social, cultural and environmental assets;
+                setback=mixed; bearer/scope=persons, businesses, communities and countries; support=direct
+  |
+  +-- [PROP-ROS03-L01] Loss of life and injury of persons from disaster hazards
+        axis: target | trace: instance | source: Sendai Framework
+        def: Disasters kill and injure large numbers of persons; mortality is Sendai global target (a).
+        harm_reading: target=lives and physical integrity of persons; setback=destruction;
+                      bearer/scope=persons affected by disasters, with women, children and people in vulnerable situations
+                      disproportionately; support=direct
+
+[PROP-ROS03-G02] Creation of new disaster risk through underlying drivers (poverty and inequality, climate change,
+                 unplanned urbanization, poor land management) that raise the exposure and vulnerability of persons and assets
+  axis: mechanism | trace: grouping | source: Sendai Framework
+  def: Disaster loss is produced by accumulating exposure and vulnerability, and creating it is a setback for which
+       accountability is called.
+  harm_reading: target=safety of persons, communities, countries and their assets from newly created risk; setback=mixed;
+                bearer/scope=persons, communities and countries exposed at local to global scales; support=direct
+  |
+  +-- [PROP-ROS03-L04] Cascading losses to distant production and supply systems of firms and countries when a disaster hits one place
+        axis: mechanism | trace: instance | source: Aitsi-Selmi, Blanchard & Murray 2016 (Palgrave Comms)
+        def: Disasters in one place hit distant locations through linked production and consumption, as the 2011 Thailand
+             floods did to car and computer supply chains.
+        harm_reading: target=continuity of economic production and supply; setback=obstruction;
+                      bearer/scope=firms and countries in linked production and consumption systems; support=direct
+
+[PROP-ROS03-G03] Disproportionate disaster loss borne by women, children and people in vulnerable situations, and by
+                 developing countries
+  axis: bearer_scope | trace: grouping | source: Sendai Framework
+  def: The Framework marks who bears more of the loss: women, children and people in vulnerable situations, and developing countries.
+  harm_reading: target=equitable share of safety and well-being among those affected; setback=mixed;
+                bearer/scope=women, children, people in vulnerable situations; developing countries; support=direct
+  |
+  +-- [PROP-ROS03-L03] Loss of continuity of health care and risk of death for people with chronic disease, when disasters
+                       disrupt health services and medication
+        axis: mechanism | trace: instance | source: Aitsi-Selmi et al. 2015 (IJDRS, Sendai renewal)
+        def: When medication and care are unavailable, people with chronic disease face worse outcomes and risk dying;
+             service disruption also causes indirect deaths.
+        harm_reading: target=continuity of health care and survival of patients; setback=obstruction;
+                      bearer/scope=people with chronic or life-threatening disease; patients served by disrupted health facilities; support=direct
+
+[PROP-ROS03-G04] Setbacks to the usefulness, usability and use of disaster risk science, where knowledge is not translated
+                 into decisions by the decision-makers and communities at risk
+  axis: process | trace: grouping | source: Aitsi-Selmi, Blanchard & Murray 2016
+  def: Knowledge that exists but is not useful, usable and used leaves losses unreduced, so uptake failure is a harm to
+       the science-policy interface.
+  harm_reading: target=science that is useful, usable and used by decision-makers and communities; setback=obstruction;
+                bearer/scope=decision-makers, scientists and communities at risk; support=interpretive_bridge
+  |
+  +-- [PROP-ROS03-L05] Failure of issued risk warnings and information to translate into protective action by communities at risk
+        axis: process | trace: instance | source: Aitsi-Selmi, Blanchard & Murray 2016
+        def: Warning systems can issue information that does not become community action, so lives remain exposed despite the science.
+        harm_reading: target=risk information that is useful, usable and used by communities for protective action;
+                      setback=obstruction; bearer/scope=communities at risk (e.g. Indian Ocean tsunami warning systems); support=direct
+
+[PROP-ROS03-G05] Disaster setbacks to human health and well-being, direct (lives, livelihood sustainability) and indirect
+                 (macroeconomic growth, social support mechanisms)
+  axis: mechanism | trace: grouping | source: Aitsi-Selmi et al. 2015 (IJDRS)
+  def: Disaster consequences on health and well-being are divided into direct impacts on lives and livelihoods and indirect
+       impacts on growth and social support.
+  harm_reading: target=human health and well-being; setback=mixed; bearer/scope=individuals, families and communities, and
+                health systems; support=direct
+  |
+  +-- [PROP-ROS03-L02] Short- and long-term mental health harm to persons, families and communities exposed to disasters
+        axis: target | trace: instance | source: Aitsi-Selmi et al. 2015 (IJDRS)
+        def: Beyond physical injury and infection, disasters leave those affected with mental health consequences, including
+             post-traumatic stress.
+        harm_reading: target=mental health and psychosocial well-being; setback=diminishment;
+                      bearer/scope=persons, families and communities exposed to extreme events; support=direct
+```
+
+Notes (from the agents, unchanged): ros-01's Maskrey 2011 text is unobtainable so G-P0 is blocked for that boundary entry; ros-02's two UNDRR/ISC documents were not script-verifiably saved (and HIP 2021 not obtained) so G-P0 is blocked there too. ros-03 passed coverage. Also ros-01/ros-02 kept multi-tags per leaf (module allows) while the current `check-proposals.ps1` flattens them and fails G-P2; ros-03 used one tag per leaf to work around that. No ledger merge or file changes have been made.
+<!-- copilot-message {"tools":["$base='C:\\Users\\conta\\AppData\\Local\\Temp\\risk02'; $files=@('ros-01.stage02.json','ros-02.stage02.json','ros-03.stage02.json'); foreach($f in $files){ $j=Get-Content (Join-Path $base $f) -Raw | ConvertFrom-Json; $mid=$j.concept_proposals[0].source_member_id; $name = switch($mid){ 'ros-01' {'Andrew Maskrey (Social Risk Construction)'} 'ros-02' {'Virginia Murray (Health Hazard Science)'} 'ros-03' {'Amina Aitsi-Selmi (Sendai Science-Policy)'} }; \"============================================================\"; \"=== $mid $name ===\"; $cov=@($j.coverage_map); $scanned=($cov|?{$_.scan_status -eq 'scanned'}).Count; $notrel=($cov|?{$_.scan_status -eq 'not_relevant'}).Count; $def=($cov|?{$_.scan_status -eq 'deferred'}).Count; $unread=($cov|?{$_.scan_status -eq 'unread'}).Count; \"Coverage: $($cov.Count) units (scanned=$scanned, not_relevant=$notrel, deferred=$def, unread=$unread) | hits=$(@($j.raw_inventory).Count) | proposals=$(@($j.concept_proposals).Count)\"; $bu=@($j.boundary_updates); foreach($b in $bu){ \" CAVEAT: $($b.title) -\u003e verified=$($b.verified). $($b.reason)\" }; \"\"; $groups=@($j.concept_proposals | ? {$_.proposal_round -eq 'grouping'}); $leaves=@($j.concept_proposals | ? {$_.proposal_round -eq 'leaf'}); foreach($g in $groups){ $gid=$g.proposal_id; $axis=''; if($g.axis){$axis=$g.axis}; \"[$gid] $($g.prefLabel)\"; \" axis: $axis | trace: $($g.trace_attests) | source: $($g.source_text)\"; \" def: $($g.gloss)\"; $hr=$g.harm_reading; if($hr){ \" harm_reading: target=$($hr.valued_target); setback=$($hr.setback_form); bearer/scope=$($hr.bearer_or_scope); support=$($hr.text_support)\" }; $children=@($leaves | ? { @($_.proposed_broader_ids) -contains $gid }); if($children.Count -eq 0){ \" `- (no leaf tagged here)\" }; foreach($l in $children){ $parents=@($l.proposed_broader_ids); $mark=''; if($parents.Count -gt 1){ $mark=\" [cross-tagged: $($parents -join ', ')]\" }; \" |\"; \" +-- [$($l.proposal_id)] $($l.prefLabel)$mark\"; \" | axis: $($l.axis) | trace: $($l.trace_attests) | source: $($l.source_text)\"; \" | def: $($l.gloss)\"; $hr2=$l.harm_reading; if($hr2){ \" | harm_reading: target=$($hr2.valued_target); setback=$($hr2.setback_form); bearer/scope=$($hr2.bearer_or_scope); support=$($hr2.text_support)\" }; }; \"\"; } $untagged=@($leaves | ? { @($_.proposed_broader_ids).Count -eq 0 }); foreach($u in $untagged){ \" [UNTAGGED] $($u.proposal_id) $($u.prefLabel)\"; \" def: $($u.gloss)\" }; \"\" } (execute)"]} -->
+[Timestamp: 2026/12/16 13:03:15]
+
+**user**: what is maskrey 2011 text? was the UN sendai framework available as text?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:07:28]
+
+**ai**: **Maskrey 2011** is Andrew Maskrey, “Revisiting community-based disaster risk management”, *Environmental Hazards* 10(1): 42–52 (2011), doi `10.3763/ehaz.2011.0005`. It was a ros-01 boundary text. The ros-01 agent could not obtain the full text (Tandfonline, the UNDRR mirror, and ResearchGate returned 403; Unpaywall reported it closed), so that unit was marked deferred and the boundary entry set `verified:false`. It was not scanned.
+
+**UN Sendai Framework** was available as text. The ros-03 agent downloaded the Sendai Framework for Disaster Risk Reduction 2015–2030 (UNGA A/RES/69/283, Annex II) as a PDF from UNDRR/UNISDR, extracted text with a .NET script (some en-dashes/curly quotes came through as `?` in the extract, so quotes avoided those spans), and scanned it by paragraph ranges. It covered 39 units total for ros-03 (38 scanned, 1 marked not relevant: paras 49–51 procedural/follow-up; 0 deferred). So Sendai was available and was scanned.
+[Timestamp: 2026/12/16 13:07:28]
