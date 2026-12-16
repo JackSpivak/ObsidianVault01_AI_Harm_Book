@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-sonnet-5-5","effort":"low"}'
 tags:
   - copilot-conversation
 topic: "Harm category pipeline resume"
-usage: '{"usedTokens":77295,"contextWindow":1000000,"updatedAt":1797441296098}'
+usage: '{"usedTokens":78685,"contextWindow":1000000,"updatedAt":1797441646672}'
 ---
 
 **user**: can you resume harm category pipeline from where we left off?
@@ -222,3 +222,44 @@ Aristotle's records show the result. G01's `words` is a whole sentence from NE V
 
 If you want this settled, the skill needs a definition of "passage". It would say it is a contiguous verbatim span of a boundary text, state the ellipsis rule, give the minimum context (for example, a complete sentence), and set a canonical locator format. G-P3 could then test against it. Do you want me to draft that definition for you to review?
 [Timestamp: 2026/12/16 10:14:42]
+
+**user**: i am confused how or why this extracted passage is likely to have anything to do with a type or category or kind of harm
+[Timestamp: 2026/12/16 10:20:34]
+
+**ai**: Your confusion is justified. The link between the passage and a kind of harm is my judgement, and nothing in the pipeline checks it.
+
+## The intended logic
+The skill uses two kinds of passage, and they link to categories differently.
+
+- **Grouping passage (`trace_attests: grouping`):** The text itself divides something into kinds. The scan looks for division language such as "kinds", "divided into" and "two kinds". If the divided thing is harm, the tradition has named categories of harm, and the proposal borrows them.
+- **Leaf passage (`trace_attests: instance`):** The text names or describes a harm, for example "theft, adultery, poisoning". The proposal turns that into a category such as "clandestine involuntary injury".
+
+## Where the link is weak
+Take Aristotle's G01.
+
+1. **The passage divides transactions, not harms.** The text says "of transactions some are voluntary and others involuntary; of the involuntary some are clandestine, others violent." Aristotle is dividing transactions, in the context of justice.
+2. **I turned that into a harm grouping.** Reading "involuntary transactions" as "injury" and "rectificatory injury" as a "harm category" was my step. He uses the word "injury" in the surrounding text, which helps, but the passage never says "these are kinds of harm".
+3. **The category fields are mine.** `prefLabel`, `gloss`, `harm_category_mechanism`, `target_of_impact` and `dimension_of_impact` are my paraphrases. The passage supports the examples (theft, murder), not the labels.
+4. **The scan finds any division.** Searching for "kinds" and "divided into" returns divisions of everything: virtues, constitutions, kinds of friendship. Deciding which ones concern harm is a judgement call.
+5. **The gate checks only that a passage is attached.** G-P1 checks that a quote exists and names an allowed text. It doesn't check that the passage supports the label I gave it.
+
+The same problem affects leaves, because going from an instance to a type is an inference. "Theft, adultery, poisoning" are instances. "Clandestine involuntary injury" is my label for the type.
+
+## What the passage actually proves
+It shows that the tradition's text contains this division or this example. It does not show that the category I named is the tradition's category of harm. The support is real but indirect, and the strength differs by case. Aristotle's G01 is fairly direct. L03 (the doer's culpability) is looser. The Marpa leaves rest on much looser readings.
+
+The pipeline does have a rule that bears on this. The 2026-12-16 harm definition says a harm is a setback to a target that a perspective values. It gives the test for whether a passage is about harm at all, but I don't think I applied it explicitly proposal by proposal.
+
+## What I'd suggest
+- Add a field to each proposal that states what the passage shows (for example "Aristotle divides involuntary transactions into clandestine and violent") separately from the label I derived from it.
+- Add a field that records the interpretive step, and mark it as interpretation where the text doesn't use harm language.
+- Add a check at admission that the label is a fair reading of the passage. This is a judgement check, so it would be made by a critic or by you, not by a script.
+
+Do you want me to draft these changes, or look first at how many proposals depend on the weaker kind of reading?
+[Timestamp: 2026/12/16 10:20:34]
+
+**user**: would you get more passages if you added the words or "type" or "classes" or "division" or "classification" or "tier" or "family" or "sort"
+[Timestamp: 2026/12/16 10:26:41]
+
+**ai**: 
+[Timestamp: 2026/12/16 10:26:41]
