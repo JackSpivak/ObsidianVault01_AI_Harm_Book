@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down proposal"
-usage: '{"usedTokens":41662,"contextWindow":200000,"updatedAt":1797385357412}'
+usage: '{"usedTokens":50301,"contextWindow":200000,"updatedAt":1797385881738}'
 ---
 
 **user**: read handoff
@@ -279,3 +279,39 @@ If you confirm this wording, I can record it as an official decision in [[Decisi
 
 If this is the official wording, reply “record it” and I’ll add it to [[Decisions_Log]] (and cross-reference S47/handoff open item 4).
 [Timestamp: 2026/12/15 18:42:21]
+
+**user**: record it
+[Timestamp: 2026/12/15 18:47:33]
+
+**ai**: Recorded.
+
+**Changed files:**
+- [[Decisions_Log]] — added 2026-12-15 HISL/S47 partial decision (settled slice: `ho:harmCategoryTargetOfImpact` + `ho:harmCategoryDimensionOfImpact`; `ho:harmCategoryOrganizationlLevelOfImpact` deferred open/TBD).
+- [[Handoff - Pipeline v5 Top-Down Proposal]] — updated open item 4 and added applied-clarification item 7 to reflect the partial resolution/cross-reference.
+
+**Recorded decision (summary):** for v5 HarmCategory impact modeling, decompose overloaded `ho:domainOfImpact` into two category-local HarmCategory type properties: (1) `ho:harmCategoryTargetOfImpact` = who/what is harmed (value: specific `dul:Entity` subclass, not `dul:Entity` itself, not limited to `dul:Object`); (2) `ho:harmCategoryDimensionOfImpact` = how/in what dimension/capacity harm is manifested (controlled term/enum; reconciliation pending). #3 `ho:harmCategoryOrganizationlLevelOfImpact` remains open/TBD. This unblocks the v5 judgment-signature target/dimension slice; other S47 collisions remain open.
+<!-- copilot-message {"tools":["Get-Content -LiteralPath \"00_Admin_and_Decisions\\Decisions_Log.md\" -Tail 5 (execute)","edit (edit): 00_Admin_and_Decisions/Decisions_Log.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md"]} -->
+[Timestamp: 2026/12/15 18:47:33]
+
+**user**: you proposed a signiture block of json for the judgements.
+would that same pattern make sense and value for the other 3 groups of HarmCategory properties?
+[Timestamp: 2026/12/15 18:50:19]
+
+**ai**: Yes for the same *design pattern* (structured, explicit, source-visible fields), but not the same *JSON-signature form* for all four. The distillation’s four buckets ([[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]) have different jobs, so the value differs:
+
+| Bucket | Good fit for a JSON block? | What fits better |
+|---|---|---|
+| **A. Trace/identity anchor** (source/quote/locator, `tradition_boundary` fit, proposer identity) | **Partly.** Useful as a small structured object, because it’s checkable and must be machine-validated (G-P1/trace). | Prefer **typed first-class fields** (or a small typed sub-object) rather than an opaque blob: `source_locator`, `quote`, `tradition_boundary`, `proposer_id`, `trace_attests`, etc. These need to be queried/gated directly. |
+| **B. Judgment signature** (9 dimensions) | **Yes.** Best fit. | Structured JSON block with stable field names and per-dimension `value` / `status` / `source` — because it’s compared for distinctness/subsumption/placement and must be machine-checkable. |
+| **C. Early-finalized source-grounded narrative/provenance material** | **Mostly no.** Poor fit as a “signature” block. | **Typed text fields** with source refs (e.g. `explanation_draft_material`, `tradition_history_material`, citations). This is prose that 04 renders/validates; packing it into JSON fragments encourages reconstruction/composition drift. Keep it source-visible and placement-independent. |
+| **D. Placeholders for placement/process-derived fields** | **No.** | **Absent/null/placeholder fields** (or a simple status map). A JSON block would falsely imply the values are finalized. These are set only after placement/process (edges, final IRIs, neighbor note, ontology history, created/contributor finalization, top-concept justification). |
+
+**Rule of thumb (same pattern, different encoding):**
+- Use a **JSON signature block** when the content is a fixed set of dimensions used for comparison/gating (B).
+- Use **typed fields/sub-objects** when the content is anchor/provenance data that gates must read (A).
+- Use **typed narrative fields** when the content is source-grounded prose to be rendered by 04 (C).
+- Use **placeholders/status**, not authored content, when the value is placement/process-derived (D).
+
+So the common pattern worth keeping across all four is: *explicit structure + source/status + no premature finalization*. The JSON-block form is specifically valuable for B (and lightly for A), not for C/D.
+<!-- copilot-message {"tools":["Get-Content -LiteralPath \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v5\\schemas\\concept-property-spec.json\" | Select-Object -First 120 (execute)"]} -->
+[Timestamp: 2026/12/15 18:50:19]
