@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     05-exporter (V5) - deterministic ledger -> SKOS/TTL.
 
@@ -301,10 +301,10 @@ $knownMember = @('id', 'historical_figure', 'tradition', 'archetype', 'dimension
     'dimension_word_counts', 'rival_ids', 'centroid_note')
 $knownDims = @('core_perspective', 'mental_models', 'communication_style', 'rules_of_engagement', 'blind_spots_and_friction')
 $knownInv = @('inventory_id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_text',
-    'verb_of_injury', 'harm_category_mechanism', 'domain_of_impact', 'extraction_notes', 'candidate_parent_hints')
+    'verb_of_injury', 'harm_category_mechanism', 'domain_of_impact', 'harm_category_target_of_impact', 'harm_category_dimension_of_impact', 'extraction_notes')
 $knownConcept = @('id', 'prefLabel', 'tradition', 'archetype', 'author_figure', 'source_member_id', 'source_text', 'harm_category_mechanism',
-    'domain_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
-    'related_ids', 'close_match_ids', 'origin_hint_ids', 'node_type', 'top_concept_justification', 'status', 'properties', 'metadata_15',
+    'harm_category_target_of_impact', 'harm_category_dimension_of_impact', 'debate_origin', 'neighbor_notes', 'saturation_notes', 'broader_ids', 'narrower_ids',
+    'related_ids', 'close_match_ids', 'top_concept_justification', 'admitted_from_proposal_id', 'trace_attests', 'source_material', 'judgment_signature', 'status', 'properties', 'metadata_15',
     'last_changed_pass', 'absorbed_into')
 $knownDissent = @('dissent_id', 'turn_ids', 'concept_ids', 'member_ids', 'opposing_traditions',
     'target_claim_or_recommendation', 'non_negotiable_principle', 'failure_mode',
@@ -431,6 +431,51 @@ foreach ($parentId in @($narrowerClaimed.Keys)) {
             Add-Repair "dropped" $parentId "skos:narrower" $childId "broader_ids authoritative: $childId is placed under " + ($childBroader -join ", ")
         }
     }
+}
+
+# v5: filter broader edges by admission edge decisions (attested only; redundant/rejected not exported).
+ = Get-Array  'admission'
+ = @{}
+foreach ( in ) {
+    foreach ( in (Get-Array  'edge_decisions')) {
+         = [string](Get-Prop  'child')
+         = [string](Get-Prop  'grouping')
+         = [string](Get-Prop  'decision')
+        if ([string]::IsNullOrWhiteSpace() -or [string]::IsNullOrWhiteSpace()) { continue }
+         = "|"
+        # keep the most explicit decision seen (attested/redundant/rejected); last wins is acceptable for deterministic ledger
+        [] = 
+    }
+}
+if (.Count -gt 0) {
+    foreach ( in @(.Keys)) {
+         = New-Object System.Collections.Generic.List[string]
+        foreach ( in @([])) {
+             = "|"
+            if (.ContainsKey()) {
+                 = []
+                 = [string](Get-Prop  'decision')
+                if ( -eq 'attested') {
+                    if (-not .Contains()) { .Add() }
+                } elseif ( -eq 'redundant') {
+                    Add-Repair "dropped"  "skos:broader"  "v5: edge marked redundant in admission.edge_decisions (kept in record, not exported)"
+                } elseif ( -eq 'rejected') {
+                    Add-Repair "dropped"  "skos:broader"  "v5: edge rejected in admission.edge_decisions"
+                } else {
+                    Add-Warning "invalid_edge_decision" "concepts[] broader '' has unknown admission edge decision ''" 
+                }
+            } else {
+                # No explicit edge decision found; keep but warn (legacy/partial data)
+                if (-not .Contains()) { .Add() }
+                Add-Warning "unattested_edge_export" "concepts[] broader '' has no matching admission.edge_decisions record; exported as legacy fallback" 
+            }
+        }
+        [] = 
+    }
+    # report redundant/rejected counts in warnings for audit visibility
+     = 0;  = 0;  = 0
+    foreach ( in .Keys) { =[string](Get-Prop [] 'decision'); if( -eq 'redundant'){++} elseif( -eq 'rejected'){++} elseif( -eq 'attested'){++} }
+    Add-Warning "admission_edge_summary" "admission edge decisions: attested= redundant= rejected= (redundant/rejected not exported)" ""
 }
 
 # Ancestor closure with cycle guard.
@@ -806,13 +851,13 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
 
     # Completeness report against the spec. Stage 04 is the hard gate; the
     # exporter names gaps and never pads or rewrites a value.
-    $isEditorialBroader = ([string](Get-Prop $c 'node_type') -eq 'editorialBroaderHarmCategory')
+    # v5: Decision 1B editorial-node exemption removed
     foreach ($p in $specByArray) {
         if ([string](Get-Prop $p 'populated_by') -ne '04-metadata-populator') { continue }
         if ((Get-Prop $p 'in_metadata_block') -eq $false) { continue }
         $card = [string](Get-Prop $p 'cardinality')
         if (-not $card.StartsWith('1')) { continue }
-        if ($isEditorialBroader -and ($broaderCategoryExempt -contains [string]$p.property)) { continue }
+        # v5: no editorialBroaderHarmCategory exemptions
         if ($meta.ContainsKey([string]$p.property) -and -not (Is-Blank $meta[[string]$p.property])) { continue }
         Add-Warning "missing_required_property" "concepts[$id] has no $($p.property) (cardinality $card); stage 04 must supply it" $id
     }
@@ -822,17 +867,7 @@ foreach ($c in (Sort-Obj-Natural $concepts 'id')) {
     foreach ($n in (Sort-Natural $children)) { Add-Triple $m "skos:narrower" (Get-Iri $n) }
     foreach ($r in (Sort-Natural @($survivingRelated[$id]))) { Add-Triple $m "skos:related" (Get-Iri $r) }
     foreach ($r in (Sort-Natural @($closeMatch[$id]))) { Add-Triple $m "skos:closeMatch" (Get-Iri $r) }
-
-    # Structural state carried as flat ledger fields (populated_by 03b-hierarchy).
-    $nodeType = [string](Get-Prop $c 'node_type')
-    if (-not (Is-Blank $nodeType)) {
-        $permitted = @()
-        if ($specProps.ContainsKey('ho:nodeType')) { $permitted = @(Get-Prop $specProps['ho:nodeType'] 'permitted_values') }
-        if ($permitted.Count -gt 0 -and ($permitted -notcontains $nodeType)) {
-            Add-Warning "invalid_node_type" "concepts[$id].node_type is '$nodeType'; permitted: $($permitted -join ', ')" $id
-        }
-        Add-Plain $m "ho:nodeType" $nodeType
-    }
+    # v5: nodeType / Decision 1B editorial branch removed; do not emit ho:nodeType.
 
     $justification = [string](Get-Prop $c 'top_concept_justification')
     if (-not (Is-Blank $justification)) {

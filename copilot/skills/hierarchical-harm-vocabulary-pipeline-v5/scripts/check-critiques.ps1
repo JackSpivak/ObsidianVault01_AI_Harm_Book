@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Gates G-C1 to G-C8 for 03a-critic (Decision 3b: critic stage and reasoned nulls).
 
@@ -58,17 +58,17 @@ function Normalize-Text([string]$s) {
 }
 
 $permittedType = @("omission", "misclassification", "over_abstraction", "scope_collapse", "duplicate")
-$permittedConsequence = @("new_leaf", "split", "absorb", "no_change", "dissent")
+$permittedConsequence = @("new_concept", "split", "absorb", "no_change", "dissent")
 $permittedStop = @("ontological_distinction_fail", "textual_provenance_fail", "inter_council_saturation")
 
 # Consequences permitted for each type. no_change and dissent are reasoned outcomes of a critique
 # that produced no structural change; they are allowed for every type EXCEPT duplicate, where a
 # claimed duplication that stands unchanged is a contradiction.
 $consequenceForType = @{
-    "omission"          = @("new_leaf", "split", "no_change", "dissent")
+    "omission"          = @("new_concept", "split", "no_change", "dissent")
     "misclassification" = @("split", "no_change", "dissent")
     "over_abstraction"  = @("split", "no_change", "dissent")
-    "scope_collapse"    = @("split", "new_leaf", "no_change", "dissent")
+    "scope_collapse"    = @("split", "new_concept", "no_change", "dissent")
     "duplicate"         = @("absorb", "split", "dissent")
 }
 
@@ -210,7 +210,7 @@ foreach ($cr in $critiques) {
     $realisedRaw = Get-Field $cr "realised_by"
     $realised = @()
     if ($null -ne $realisedRaw) { $realised = @($realisedRaw | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) } | ForEach-Object { [string]$_ }) }
-    if ($cons -in @("new_leaf", "split", "absorb")) {
+    if ($cons -in @("new_concept", "split", "absorb")) {
         if ($realised.Count -eq 0) {
             $g9.Add("G-C9: critique '$cid' has consequence '$cons' and no realised_by (recorded, never realised)")
         } else {
@@ -220,9 +220,9 @@ foreach ($cr in $critiques) {
                 }
             }
             switch ($cons) {
-                "new_leaf" {
-                    if ($realised.Count -ne 1) { $g9.Add("G-C9: new_leaf '$cid' names $($realised.Count) concepts; exactly one is required") }
-                    if ($realised -contains $target) { $g9.Add("G-C9: new_leaf '$cid' names its own target as the realised leaf") }
+                "new_concept" {
+                    if ($realised.Count -ne 1) { $g9.Add("G-C9: new_concept '$cid' names $($realised.Count) concepts; exactly one is required") }
+                    if ($realised -contains $target) { $g9.Add("G-C9: new_concept '$cid' names its own target as the realised leaf") }
                 }
                 "absorb" {
                     if ($realised.Count -ne 1) { $g9.Add("G-C9: absorb '$cid' names $($realised.Count) concepts; exactly one is required") }

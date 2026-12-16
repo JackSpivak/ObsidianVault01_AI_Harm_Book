@@ -103,3 +103,5 @@ The last column is the non-gate `REVIEW` flag: it prints when a pass contains no
 - 03a: G-C9 checks that `realised_by` resolves and matches the split form. It cannot check that the realisation is the one the critique asked for: a restatement that rewrites the wrong paragraph still passes.
 - 03a: the critic load cap is procedural. No case tests it, because no gate enforces it.
 - All fixtures are synthetic. They prove the gates' logic, not that a real run satisfies them.
+## v5 note (§9 step 7 partial)
+02b/03a fixtures remain v4-shaped and need migration to v5 proposal/admission field names (new_concept, admission_recommendations, batch/trace fields). 03b fixtures/tests are legacy for the removed G-H2/G-H4 hint model; v5 03b checks G-H3/G-H5/G-H6 only via run-03b-gates.ps1. New v5 scripts: check-proposals.ps1 (G-P1/G-P2) and check-admission.ps1 (G-A1-G-A3) - fixture tests TBD. export-ttl.ps1 received minimal v5 patches (admission attested-edge filtering, nodeType/1B removal, domain_of_impact legacy-only) but needs full test coverage.
