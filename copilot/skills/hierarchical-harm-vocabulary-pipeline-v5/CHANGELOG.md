@@ -97,3 +97,16 @@ Recorded from the 2026-12-12 Opening Share test. These are the target of the v5 
 - **Fixed (export-ttl.ps1 regressions from Edit 10 patch):** repaired mangled variable names in the admission-edge filtering block (shell here-string replacement had stripped `$` vars); made `domain_of_impact` legacy access strict-mode safe via `Get-Prop`; added v5 top-level keys (`concept_proposals`, `proposal_batches`, `trace_readings`, `admission`, `rejection_summary`, `admission_recommendations`) to coverage known-top list so v5 ledgers pass coverage gate.
 - **Verified:** `test-export-edge-filtering.ps1` passes; `export-ttl.ps1` runs on `schemas/sample-ledger.json` (status written, no gate failure on coverage).
 - **Residual gap:** no mechanical gate for v5 02b batch/trace/admission-recommendation outputs; optional combined runner for proposal/admission gates not added.
+
+### Edit 13 - §9 step 7 combined proposal/admission runner + full harness sanity pass
+- **Added:** `scripts/run-proposal-admission-gates.ps1` (runs G-P1/G-P2 + G-A1/G-A2/G-A3; same pattern as run-03b-gates).
+- **Verified (all v5 harnesses green):** test-02b-gates 11/11, test-03a-gates 26/26, test-03b-gates 8/8, test-proposal-gates 13/13, test-admission-gates 10/10, test-export-edge-filtering pass.
+- **Residual gap:** no mechanical gate for v5 02b batch/trace/admission-recommendation outputs (module requires them; script currently checks only turn-engagement G-D9/10/11/12).
+
+### Edit 14 - v5 02b output mechanical checks (residual gap)
+- **Added:** `scripts/check-deliberation-outputs.ps1` - mechanical checks for v5 02b outputs: turn batch_id/target_proposal_ids/grounded_in_proposal_ids presence and resolution, admission_recommendation required fields/type/refs, trace_reading required fields/verdict/refs. Smoke-checked against sample + base-02b fixture and a missing-batch_id failure case.
+- **Note:** complements `check-deliberation.ps1` (G-D9/10/11/12 turn engagement). No full fixture harness added yet.
+
+### Edit 15 - 02b output checker fixture harness
+- **Added:** `scripts/tests/new-02b-output-fixtures.ps1`, `scripts/tests/test-02b-output-gates.ps1` (14/14 pass) covering `check-deliberation-outputs.ps1`.
+- **Verified:** `test-02b-output-gates.ps1` 14/14 OK.
