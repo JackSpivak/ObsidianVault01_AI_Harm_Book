@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":92816,"contextWindow":200000,"updatedAt":1797452257159}'
+usage: '{"usedTokens":95725,"contextWindow":200000,"updatedAt":1797452845657}'
 ---
 
 **user**: read handoff
@@ -565,3 +565,69 @@ The round-to-round iteration and stop gate are elsewhere, in the **Phase B disco
 
 There are also the general stop conditions in `SKILL.md` (ontological distinction test, textual provenance gate, inter-council saturation threshold) used to justify holding a branch back / recording saturation. So: passes = structure inside a round; rounds = the iterated loop with the marginal-yield/saturation/cap gate.
 [Timestamp: 2026/12/16 13:17:24]
+
+**user**: so is there a reason we only do two passes explicitly in stage 2
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:18:30]
+
+**ai**: Yes. The two are deliberate and different:
+
+- **Pass A (groupings first):** emit candidate organizing/branch harm categories, grounded in grouping/division or bridged target valuations (`trace_attests: grouping`). This forces the organizing axes out before instances pile up.
+- **Pass B (leaves second):** emit concrete harm mechanisms/instances (`trace_attests: instance`) and tag them against the Pass A inventory. That keeps leaves from becoming a flat list with no organizing structure.
+
+The reason is the failure mode Part 3 addressed: if you harvest leaves first, you get many instances but miss top organizing categories, or you invent labels with no branch capacity. G-P2 makes the order mechanical (Pass A batch presented before Pass B).
+
+Separately, inside the coverage loop each scan unit gets **four scan passes** (division/principle-of-division, target-side, harm-side, structure-pattern). Those are evidence-harvesting passes; Pass A/B are proposal-synthesis passes. So stage 02 is: full-corpus scan (4-pass reading) -> Pass A grouping proposals -> Pass B leaf proposals.
+[Timestamp: 2026/12/16 13:18:30]
+
+**user**: is the "coverage loop" where the text is read and passages extracted? what is coverage loop
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:21:42]
+
+**ai**: Yes. The coverage loop is the stage-02 reading pass that makes “full corpus scan” auditable.
+
+In `02-domain-enumerator` it does this:
+
+1. **Build the worklist.** Take every verified `kind: foundational` text in the member’s `tradition_boundary`, break it into scan units from its `locator_policy` (chapter/section/page range etc.), and create `coverage_map[]` rows marked `unread`. Initialize `scan_cursor`.
+2. **Iterate unit by unit until no unread units remain.** For the next unread unit:
+   - read that unit/chunk of the text;
+   - run 4 scan passes over it: division/principle-of-division, target-side (valued goods/ends/functions), harm-side (harm/injury/loss/ruin/deprivation/obstruction/destruction/diminish…), and structure patterns (lists/contrasts);
+   - record every hit in `raw_inventory[]` with a disposition (`candidate_grouping`, `candidate_leaf`, `candidate_definition`, `duplicate`, `not_harm_related`, `needs_bridge`, `unclear`) — no silent drops;
+   - update the coverage map row (`scanned` / `not_relevant`, passes done, hit ids/count, note);
+   - checkpoint; if interrupted, resume from `scan_cursor.next_unit`.
+3. **Gate (G-P0).** Only passes when every verified foundational text has a map, no verified unit is unread, deferred/not_relevant units have reasons, and every hit has a disposition. “Enough found” is not a stop condition.
+
+So it is where text is read and passages/hits are extracted, but extraction is coupled to coverage bookkeeping. The Pass A/B proposal writing comes after G-P0, using that inventory.
+[Timestamp: 2026/12/16 13:21:42]
+
+**user**: so after that is the 2 pass A/B?  what does that do if divisions, organizing principles and harm signals have already been read/parsed and recorded as candidate proposals
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:25:02]
+
+**ai**: Yes. Coverage loop comes first, then Pass A/B.
+
+The coverage loop does **not** create `concept_proposals[]`. It creates `raw_inventory[]` hits (and `coverage_map[]`/`scan_cursor`) with dispositions like `candidate_grouping`, `candidate_leaf`, `candidate_definition`, `needs_bridge`, `unclear`, etc. Those are evidence/index rows: “this passage is relevant, here is where it is, this is what kind of signal it looks like.”
+
+Pass A/B do the synthesis:
+
+- **Pass A (groupings):** reviews the `candidate_grouping` / `candidate_definition` / `needs_bridge` hits across the whole scanned corpus, chooses the strongest organizing categories (top/root siblings on different axes first), and writes them up as proper grouping `concept_proposals[]` records. Each proposal must be an articulated harm category with `axis`, `harm_reading`, contiguous `quote_record`, `boundary_statement`, `trace_attests: grouping`, etc.
+- **Pass B (leaves):** reviews `candidate_leaf` / harm-instance hits with the Pass A inventory in view, and writes leaf `concept_proposals[]` records (`trace_attests: instance`, mechanism/target/dimension, `harm_reading`, tags to presented grouping proposals).
+
+So the loop answers “what did the texts contain?”; Pass A/B answer “which of those hits become well-formed, auditable harm-category proposals, and how are leaves related to groupings?” The inventory stays larger than the emitted proposals (which is what you saw: many grouping/bridge hits, only 5 emitted grouping proposals per member).
+[Timestamp: 2026/12/16 13:25:02]
+
+**user**: what would happen if we allowed the cap to go to 10 in pass a/b
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 13:27:06]
+
+**ai**: Raising the cap from 5 to 10 per pass (so up to 10 groupings + 10 leaves per member per round) would mainly change selection pressure, not coverage:
+
+- **More inventory would become proposals.** You’d emit more of the already-found `candidate_grouping/definition/needs_bridge` and `candidate_leaf` hits instead of leaving them in inventory. That would help where the inventory is rich (e.g. ros-03 had many bridge/grouping hits).
+- **Stage 02 cost goes up.** Every emitted proposal still needs a contiguous verbatim quote, `harm_reading`, `axis`, boundary statement, source checks, and quote verification. It’s roughly double the proposal-writing/verification work.
+- **Downstream load grows.** 02b deliberation, trace readings, admission recommendations, dissent, and stage 03 admission/critique all scale with proposal count. More proposals means more comparison surface and more overlap to adjudicate.
+- **More signal, but also more noise.** A higher cap lets in weaker, near-duplicate, or poorly bridged candidates that the 5-cap currently forces you to leave behind. That can surface real sibling branches, but it can also create proposal clutter that 02b/03 must clean up.
+- **It doesn’t fix the current blockers.** G-P0 coverage/obtainability problems (Maskrey 2011, Murray UNDRR/ISC docs) remain. It also doesn’t create deeper hierarchy by itself; Pass A would still emit groupings and Pass B leaves unless the rules also allowed/promoted grouping-under-grouping.
+- **It changes the gate behavior only indirectly.** G-P1/G-P2 would still apply; the checker would just evaluate more proposals.
+
+A practical compromise would be to keep 5 as default but allow a justified overflow (e.g. up to 10) when the inventory shows multiple top-organizing siblings or unresolved bridge candidates, with a recorded reason — otherwise the cap does useful triage.
+[Timestamp: 2026/12/16 13:27:06]
