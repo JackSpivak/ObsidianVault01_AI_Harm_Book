@@ -415,16 +415,6 @@
       "configuredAt": 1795320906032
     },
     {
-      "providerId": "482a21c3-2ded-4ffc-b107-6a7da22d6430",
-      "info": {
-        "id": "claude-fable-5-1[1m]",
-        "displayName": "Fable",
-        "description": "Fable 5.1 · Most capable for your hardest and longest-running tasks · $10/$50 per Mtok"
-      },
-      "configuredModelId": "9b73fb64-82ac-400a-9a1a-f229196bc713",
-      "configuredAt": 1796057793385
-    },
-    {
       "providerId": "f43ab59c-66b7-4d4d-8dfe-1cec701c3abd",
       "info": {
         "id": "opencode/subq-savant-1.4-free",
@@ -450,6 +440,16 @@
       },
       "configuredModelId": "69bc263a-8ccd-4fe5-b5f8-60dd03c48908",
       "configuredAt": 1796859498006
+    },
+    {
+      "providerId": "482a21c3-2ded-4ffc-b107-6a7da22d6430",
+      "info": {
+        "id": "fable",
+        "displayName": "Fable",
+        "description": "Fable 5.1 · Most capable for your hardest and longest-running tasks · $10/$50 per Mtok"
+      },
+      "configuredModelId": "995f9432-6e01-4ab0-9bae-8b0b6056837a",
+      "configuredAt": 1797402896040
     }
   ],
   "backends": {
