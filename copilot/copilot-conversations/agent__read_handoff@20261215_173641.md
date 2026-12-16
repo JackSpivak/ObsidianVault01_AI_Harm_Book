@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down proposal"
-usage: '{"usedTokens":60127,"contextWindow":200000,"updatedAt":1797387263993}'
+usage: '{"usedTokens":68547,"contextWindow":200000,"updatedAt":1797388493512}'
 ---
 
 **user**: read handoff
@@ -385,3 +385,100 @@ Open decisions that feed into acceptance: **1B** (editorial-parent fallback, rec
 
 Which do you want to tackle first — §5/§6 of the stage table (accept/amend), or one of the open decisions blocking it?
 [Timestamp: 2026/12/15 19:14:04]
+
+**user**: for #1 proposal still carries domaiin-of-impact.  perhaps it should carry the two split properties we've decided
+also, is the proposal strictly for judging?  How do the newly decided early populated rich narrative properties get carried forward?  I'm pretty sure the whole point of deciding them early was to carry forward?  Or do we have pointers back to the original properties in the candidate inventory?
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md"]} -->
+[Timestamp: 2026/12/15 19:29:10]
+
+**ai**: You’re right on both points. The stage table §1.2 is behind the 2026-12-15 decisions and needs reconciliation.
+
+## 1. `domain_of_impact` should be replaced by the two split properties
+In [[Design Note - Pipeline v5 - Top-Down Stage Table]] §1.2, the proposal record currently carries:
+
+```json
+"domain_of_impact": "physical | relational | political | epistemic | institutional | ontological"
+```
+
+and the text says `harm_category_mechanism` and `domain_of_impact` are required for a leaf / optional for a grouping.
+
+Per the 2026-12-15 decision ([[Decisions_Log]]), this should become:
+
+```json
+"harm_category_target_of_impact": "<specific dul:Entity subclass (IRI or controlled term); not dul:Entity itself>",
+"harm_category_dimension_of_impact": "<controlled term/enum; canonical enum reconciliation pending>"
+```
+
+(Use the same field-naming convention the record already uses; the semantic properties are `ho:harmCategoryTargetOfImpact` and `ho:harmCategoryDimensionOfImpact`.)
+
+The obligation should also split:
+- `harm_category_mechanism`, `harm_category_target_of_impact`, and `harm_category_dimension_of_impact` required for a **leaf** proposal, optional for a **grouping** (same rationale: they are the claims the critic/02b argues against; without them judgment moves to 04).
+- `harm_category_dimension_of_impact` enum is **provisional/pending reconciliation** (do not silently lock the old drifted enum).
+
+## 2. The proposal is not strictly for judging — and §1.2 conflicts with the 2026-12-15 capture model
+Current §1.2 says “carries what is needed to judge it…” and excludes rich narrative/provenance fields as 04-only. The 2026-12-15 distillation ([[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]) changed this: capture source-visible material early; compose spec-shaped metadata at 04.
+
+So the proposal should carry **four buckets** (distillation model), not just a judgment stub:
+
+- **A. Trace/identity anchor** (already in §1.2): source/quote/locator, `tradition_boundary` fit, proposer identity, `trace_attests`.
+- **B. Judgment signature** (partly in §1.2): mechanism/target/dimension (+ the 9-dimension signature fields as they are adopted). This is for judging/distinctness/subsumption.
+- **C. Early-finalized source-grounded narrative/provenance material** (missing from §1.2): placement-independent material that 04 will render/validate from — e.g. source-grounded explanation material, tradition-history source material, usage/example source material, citations/locators. **Not final spec-shaped prose** and **no placement claims**.
+- **D. Placement/process-derived placeholders** (missing from §1.2): neighbor note, ontology history, debate origin, final created/contributor/provenance IRIs, top-concept justification, edges/status — left null/placeholder until placement/process.
+
+## How C gets carried forward (the key point)
+It should be carried forward by **both**:
+
+1. **Material lives on the proposal/admission record** (bucket C) — so it is frozen at source time and survives as evidence. This is the “capture early” part.
+2. **Admitted concept points back to the proposal** via `admitted_from_proposal_id` (already settled in §1.3: “realisation never creates a concept without an `admitted_from_proposal_id`”). This is the pointer.
+3. **04 renders/validates from that frozen material** — it composes `skos:definition`, `skos:scopeNote`, `skos:note`, `ho:traditionHistoryNote`, examples, citations etc. from A+C plus admitted placement/edge decisions. It must not reconstruct missing source-visible material from outside the record.
+
+So: **not pointers-only** (that loses the early-captured material), and **not final 04 prose at stage 02** (that violates the “04 is the only stage judged against concept-property-spec.json” rule). The carry-forward object is *source-grounded material*, not *final spec-shaped metadata*.
+
+## Concrete change needed in §1.2
+- Replace `domain_of_impact` with `harm_category_target_of_impact` + `harm_category_dimension_of_impact`.
+- Add a `source_material` / bucket-C block (or named fields) for early-finalized, placement-independent narrative/provenance material; mark it “source-visible, not final spec prose”.
+- Add explicit D placeholders/status (or state they remain null until placement).
+- Reword the exclusion line: exclude **final spec-shaped 04 prose/placement-derived fields**, not all narrative/provenance material. Keep the “04 is the only stage judged against `concept-property-spec.json`” gate.
+- Keep the cheap-rejection property by allowing C to be minimal/absent on a rejected malformed proposal, but required before/at admission for concepts that will be rendered (exact timing = open item 6: signature/material timing).
+
+This is a §1.2 reconciliation with the 2026-12-15 distillation (and the new target/dimension decision), not a change to rule 3 or the 04-gate principle. If you want, I can draft the exact §1.2 replacement text for the stage table.
+<!-- copilot-message {"tools":["$path='01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Pipeline v5 - Top-Down Stage Table.md'; $lines=Get-Content -LiteralPath $path; for($i=0;$i -lt $lines.Count;$i++){ if($lines[$i] -match 'domain_of_impact|proposal-grade|proposal record|candidate inventory|early-finalized|rich narrative|carried forward|pointer'){ \"{0}: {1}\" -f ($i+1), $lines[$i] } } | Select-Object -First 60 (execute)","grep (search): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md","Get-Content -LiteralPath \"01_Harm_Ontology_Engine\\v0.03.01\\00_Design_Notes\\Design Note - Pipeline v5 - Top-Down Stage Table.md\" | Select-Object -Skip 35 -First 70 (execute)"]} -->
+[Timestamp: 2026/12/15 19:29:10]
+
+**user**: you keep mentioning 9 judgement fields.  i am pretty sure we need 11 now.  we have a drift/momentum problem here because 9 is recorded so many times in different places.  what to do?
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Note - Pipeline v5 - Top-Down Stage Table.md"]} -->
+[Timestamp: 2026/12/15 19:33:40]
+
+**ai**: You’re right — hardcoding “9” is creating drift. It’s already in at least 9 places in active design notes (handoff, distillation, faceted hub note, LLM spoke-expansion note), plus the Part 1 source note.
+
+## What to do (low-drift fix)
+
+1. **Stop using a number in the name.** Use a stable label: **“HarmCategory judgment signature”** (or “judgment signature dimensions”), not “9-dimension signature”.
+2. **Make one canonical list (single source of truth).** Put the current dimension list in one place only (recommended: a short “Canonical HarmCategory Judgment Signature” section in [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]] or a small dedicated design note), with a date/version. Every other doc should say “judgment signature (see canonical list)” and link to it.
+3. **Update active/forward docs; don’t rewrite history.** 
+   - Update now: [[Handoff - Pipeline v5 Top-Down Proposal]], [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]], [[Design Note - Faceted Harm Hub Vocabularies and OWL Attachment (open)]], [[Design Note - LLM Spoke Expansion, Narrative Enrichment, and Match Testing (open)]], and the stage table/module brief when you next touch them.
+   - Leave historical session notes / dated log rows as records (they can stay “9-dimension” as historical context).
+4. **Treat the signature as extensible.** Record: “judgment signature is an extensible typed set; dimensions are added only when they change distinctness/subsumption/mapping judgments.” That prevents future count drift.
+5. **Record the decision** in [[Decisions_Log]] when you confirm the list.
+
+## The 11 — please confirm
+The original 9 (from Part 1) were: (1) Object Class, (2) Mechanism Type, (3) Cause Type, (4) Violated Good, (5) Evaluative Lens, (6) Modal/Temporal Profile, (7) Agential/Consent Posture, (8) Baseline Type, (9) Emergent Scope.
+
+A plausible 11 based on today’s decision would be:
+1. **Target of impact** (Object Class / bearer type) — settled (`ho:harmCategoryTargetOfImpact`)
+2. **Dimension of impact** (locus/dimension/capacity of impairment) — settled (`ho:harmCategoryDimensionOfImpact`)  *(this was previously tangled inside `domainOfImpact`)*
+3. **Mechanism type** — existing (`ho:harmCategoryMechanism`)
+4. **Cause type**
+5. **Violated good**
+6. **Evaluative lens**
+7. **Modal/temporal profile**
+8. **Agential/consent posture**
+9. **Baseline type**
+10. **Emergent scope** (individual vs systemic/group-level)
+11. **Organizational level of impact** — deferred/open-TBD (`ho:harmCategoryOrganizationlLevelOfImpact`)
+
+If that’s the intended 11, I can (a) add the canonical list to the distillation note as the source of truth, (b) replace “9-dimension/9 dimensions” with “judgment signature (canonical list)” in the active forward docs, and (c) record the naming/count decision in [[Decisions_Log]]. 
+
+Confirm the 11 (or paste your list) and I’ll apply the drift fix.
+<!-- copilot-message {"tools":["rg -l \"9-dimension|9 dimensions|nine dimensions|9-dim\" 01_Harm_Ontology_Engine 2\u003e$null | Select-Object -First 20 (execute)","grep (search): 01_Harm_Ontology_Engine"]} -->
+[Timestamp: 2026/12/15 19:33:40]
