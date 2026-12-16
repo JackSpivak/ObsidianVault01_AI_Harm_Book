@@ -5337,6 +5337,245 @@
                                   "containment_axis":  "mechanism",
                                   "status":  "proposed",
                                   "rejection_reason":  null
+                              },
+                              {
+                                  "proposal_id":  "PROP-ROS03-ML04",
+                                  "proposal_round":  "mining_leaf",
+                                  "prefLabel":  "Indirect excess deaths when disasters disrupt health services and public trust, including deaths from childbirth, malaria, AIDS and other diseases",
+                                  "gloss":  "Disaster-disrupted health systems and fear of care can cause indirect excess deaths beyond direct trauma, including from childbirth, malaria and AIDS.",
+                                  "category_form":  "harm_articulation",
+                                  "axis":  "mechanism",
+                                  "harm_reading":  {
+                                                       "perspective":  "Aitsi-Selmi (Sendai Science-Policy, Interface Broker)",
+                                                       "valued_target":  "Continuity of essential health services and safe access to care",
+                                                       "setback_form":  "indirect mortality/loss of life",
+                                                       "bearer_or_scope":  "Affected populations needing routine and emergency health care",
+                                                       "text_support":  "direct"
+                                                   },
+                                  "judgment_signature":  {
+                                                             "valued_target":  "Continuity of essential health services and safe access to care",
+                                                             "setback":  "indirect mortality",
+                                                             "bearer":  "Affected populations needing routine and emergency health care",
+                                                             "axis":  "mechanism"
+                                                         },
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ROS03-G05",
+                                                               "PROP-ROS03-MG01"
+                                                           ],
+                                  "harm_category_mechanism":  "disaster and outbreak effects devastate health facilities and trust, reducing use of services and causing indirect deaths from otherwise treatable conditions",
+                                  "harm_category_target_of_impact":  "dul:Person",
+                                  "harm_category_dimension_of_impact":  "physical_health_and_life",
+                                  "trace_attests":  "instance",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "As a result, more people are estimated to have died from childbirth, malaria, and AIDS, as well as other diseases",
+                                                       "source":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being (Aitsi-Selmi et al., Int J Disaster Risk Sci. 2015;6:164-176, section 3 Public Health Needs in Disasters)"
+                                                   },
+                                  "source_material":  {
+                                                          "explanation":  "Aitsi-Selmi et al. 2015 (Ebola/West Africa example) show health-system devastation and fear reduced service use, causing indirect deaths; complements L03 by covering non-chronic-disease indirect mortality.",
+                                                          "citations":  [
+                                                                            "INV-ROS03-072",
+                                                                            "INV-ROS03-069"
+                                                                        ],
+                                                          "tradition_history":  "Aitsi-Selmi et al. 2015"
+                                                      },
+                                  "boundary_statement":  "Does not cover direct trauma deaths (L01) or chronic-disease medication loss (L03); focuses on indirect excess mortality from service collapse/fear.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed",
+                                  "rejection_reason":  null
+                              },
+                              {
+                                  "proposal_id":  "PROP-ROS03-ML05",
+                                  "proposal_round":  "mining_leaf",
+                                  "prefLabel":  "Worsening of non-communicable diseases when disasters cut access to food, water, housing and medicine",
+                                  "gloss":  "Disasters worsen non-communicable diseases when affected people lose access to basic survival needs and medicine.",
+                                  "category_form":  "harm_articulation",
+                                  "axis":  "mechanism",
+                                  "harm_reading":  {
+                                                       "perspective":  "Aitsi-Selmi (Sendai Science-Policy, Interface Broker)",
+                                                       "valued_target":  "Continuity of treatment and basic living conditions for people with non-communicable diseases",
+                                                       "setback_form":  "worsening illness/health deterioration",
+                                                       "bearer_or_scope":  "People with non-communicable diseases affected by disasters",
+                                                       "text_support":  "direct"
+                                                   },
+                                  "judgment_signature":  {
+                                                             "valued_target":  "Continuity of treatment and basic living conditions for people with non-communicable diseases",
+                                                             "setback":  "worsening illness",
+                                                             "bearer":  "People with non-communicable diseases affected by disasters",
+                                                             "axis":  "mechanism"
+                                                         },
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ROS03-G05",
+                                                               "PROP-ROS03-L03"
+                                                           ],
+                                  "harm_category_mechanism":  "disaster disrupts access to food, water, housing and medicine, worsening existing non-communicable diseases",
+                                  "harm_category_target_of_impact":  "dul:Person",
+                                  "harm_category_dimension_of_impact":  "physical_health_and_life",
+                                  "trace_attests":  "instance",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "the worsening of non-communicable diseases due to the lack of access to food, water, housing, and medicine",
+                                                       "source":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being (Aitsi-Selmi et al., Int J Disaster Risk Sci. 2015;6:164-176, section 3 Public Health Needs in Disasters)"
+                                                   },
+                                  "source_material":  {
+                                                          "explanation":  "Aitsi-Selmi et al. 2015 (Typhoon Haiyan) report NCD worsening from lack of access to food/water/housing/medicine; extends L03 beyond medication continuity to basic survival needs.",
+                                                          "citations":  [
+                                                                            "INV-ROS03-077",
+                                                                            "INV-ROS03-076"
+                                                                        ],
+                                                          "tradition_history":  "Aitsi-Selmi et al. 2015"
+                                                      },
+                                  "boundary_statement":  "Overlaps L03 on medication/access but extends to food/water/housing; does not cover infectious disease outbreak pathways (ML06).",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed",
+                                  "rejection_reason":  null
+                              },
+                              {
+                                  "proposal_id":  "PROP-ROS03-ML06",
+                                  "proposal_round":  "mining_leaf",
+                                  "prefLabel":  "Infectious disease and sanitation harm from disaster displacement and overcrowding",
+                                  "gloss":  "Disaster displacement and overcrowding can compromise sanitation and hygiene and interrupt public health services, increasing infectious disease risk.",
+                                  "category_form":  "harm_articulation",
+                                  "axis":  "mechanism",
+                                  "harm_reading":  {
+                                                       "perspective":  "Aitsi-Selmi (Sendai Science-Policy, Interface Broker)",
+                                                       "valued_target":  "Sanitation, hygiene and functioning public health services",
+                                                       "setback_form":  "compromise/disruption leading to disease risk",
+                                                       "bearer_or_scope":  "Displaced and overcrowded populations",
+                                                       "text_support":  "direct"
+                                                   },
+                                  "judgment_signature":  {
+                                                             "valued_target":  "Sanitation, hygiene and functioning public health services",
+                                                             "setback":  "compromise/disruption",
+                                                             "bearer":  "Displaced and overcrowded populations",
+                                                             "axis":  "mechanism"
+                                                         },
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ROS03-G05",
+                                                               "PROP-ROS03-ML01"
+                                                           ],
+                                  "harm_category_mechanism":  "population displacement and overcrowding compromise water/sanitation/hygiene and interrupt normal public health services",
+                                  "harm_category_target_of_impact":  "dul:Collective",
+                                  "harm_category_dimension_of_impact":  "physical_health_and_life",
+                                  "trace_attests":  "instance",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "sanitation and hygiene may be compromised by population displacement and overcrowding that led to interrupted normal public health services",
+                                                       "source":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being (Aitsi-Selmi et al., Int J Disaster Risk Sci. 2015;6:164-176, section 3 Public Health Needs in Disasters)"
+                                                   },
+                                  "source_material":  {
+                                                          "explanation":  "Aitsi-Selmi et al. 2015 describe displacement/overcrowding compromising sanitation and interrupting public health services, creating infectious disease risk.",
+                                                          "citations":  [
+                                                                            "INV-ROS03-069",
+                                                                            "INV-ROS03-005"
+                                                                        ],
+                                                          "tradition_history":  "Aitsi-Selmi et al. 2015"
+                                                      },
+                                  "boundary_statement":  "Does not cover direct injury (L01) or chronic-disease continuity (L03); focuses on sanitation/infectious-disease pathway linked to displacement.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed",
+                                  "rejection_reason":  null
+                              },
+                              {
+                                  "proposal_id":  "PROP-ROS03-ML07",
+                                  "proposal_round":  "mining_leaf",
+                                  "prefLabel":  "Hidden drought harms to health, livelihoods and economic sectors",
+                                  "gloss":  "Drought remains a hidden, poorly understood risk that harms health, livelihoods and multiple economic sectors and creates stress and insecurity.",
+                                  "category_form":  "harm_articulation",
+                                  "axis":  "target",
+                                  "harm_reading":  {
+                                                       "perspective":  "Aitsi-Selmi (Sendai Science-Policy, Interface Broker)",
+                                                       "valued_target":  "Health, livelihoods and economic sector stability in drought-prone contexts",
+                                                       "setback_form":  "hidden/poorly understood harm and stress/insecurity",
+                                                       "bearer_or_scope":  "Rural and pastoralist populations and affected economic sectors",
+                                                       "text_support":  "direct"
+                                                   },
+                                  "judgment_signature":  {
+                                                             "valued_target":  "Health, livelihoods and economic sector stability",
+                                                             "setback":  "hidden harm and insecurity",
+                                                             "bearer":  "Rural and pastoralist populations and affected economic sectors",
+                                                             "axis":  "target"
+                                                         },
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ROS03-G01",
+                                                               "PROP-ROS03-G05"
+                                                           ],
+                                  "harm_category_mechanism":  "slow-onset drought produces poorly understood but cumulative impacts on health, livelihoods and economic sectors",
+                                  "harm_category_target_of_impact":  "dul:Collective",
+                                  "harm_category_dimension_of_impact":  "livelihood_and_health",
+                                  "trace_attests":  "instance",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "drought remains a hidden risk, poorly understood despite its impacts on human health, livelihoods, and multiple economic sectors",
+                                                       "source":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being (Aitsi-Selmi et al., Int J Disaster Risk Sci. 2015;6:164-176, section 4 Health After the Hyogo Framework)"
+                                                   },
+                                  "source_material":  {
+                                                          "explanation":  "Aitsi-Selmi et al. 2015 cite UNISDR ARSG 2011 on drought as hidden risk with impacts on health, livelihoods and economic sectors; links to slow-onset burden (ML03).",
+                                                          "citations":  [
+                                                                            "INV-ROS03-079",
+                                                                            "INV-ROS03-008"
+                                                                        ],
+                                                          "tradition_history":  "Aitsi-Selmi et al. 2015"
+                                                      },
+                                  "boundary_statement":  "Does not cover rapid-onset disaster mortality (L01) or direct infrastructure damage (ML02); focuses on slow-onset drought harm and its poor visibility.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed",
+                                  "rejection_reason":  null
+                              },
+                              {
+                                  "proposal_id":  "PROP-ROS03-ML08",
+                                  "proposal_round":  "mining_leaf",
+                                  "prefLabel":  "Direct disaster deaths from blunt trauma, drowning and air pollution",
+                                  "gloss":  "Direct disaster mortality often occurs through blunt trauma, drowning and air pollution (for example from building collapse or forest fires), not primarily infectious disease.",
+                                  "category_form":  "harm_articulation",
+                                  "axis":  "mechanism",
+                                  "harm_reading":  {
+                                                       "perspective":  "Aitsi-Selmi (Sendai Science-Policy, Interface Broker)",
+                                                       "valued_target":  "Human life and physical safety",
+                                                       "setback_form":  "death/loss of life",
+                                                       "bearer_or_scope":  "Persons exposed to disasters",
+                                                       "text_support":  "direct"
+                                                   },
+                                  "judgment_signature":  {
+                                                             "valued_target":  "Human life and physical safety",
+                                                             "setback":  "death",
+                                                             "bearer":  "Persons exposed to disasters",
+                                                             "axis":  "mechanism"
+                                                         },
+                                  "proposed_broader_ids":  [
+                                                               "PROP-ROS03-L01",
+                                                               "PROP-ROS03-G05"
+                                                           ],
+                                  "harm_category_mechanism":  "hazard impacts cause death through blunt trauma, drowning, air pollution and related physical causes",
+                                  "harm_category_target_of_impact":  "dul:Person",
+                                  "harm_category_dimension_of_impact":  "physical_health_and_life",
+                                  "trace_attests":  "instance",
+                                  "source_member_id":  "ros-03",
+                                  "source_text":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being",
+                                  "quote_record":  {
+                                                       "member_id":  "ros-03",
+                                                       "words":  "disaster deaths are rarely due to infectious diseases, instead occurring due to a variety of causes that include blunt trauma, drowning, and air pollution, for instance, from forest fires or building collapses",
+                                                       "source":  "The Sendai Framework for Disaster Risk Reduction: Renewing the Global Commitment to People\u0027s Resilience, Health, and Well-being (Aitsi-Selmi et al., Int J Disaster Risk Sci. 2015;6:164-176, section 3 Public Health Needs in Disasters)"
+                                                   },
+                                  "source_material":  {
+                                                          "explanation":  "Aitsi-Selmi et al. 2015 specify direct physical causes of disaster death (blunt trauma, drowning, air pollution), refining L01 mechanism.",
+                                                          "citations":  [
+                                                                            "INV-ROS03-073"
+                                                                        ],
+                                                          "tradition_history":  "Aitsi-Selmi et al. 2015"
+                                                      },
+                                  "boundary_statement":  "Does not cover indirect post-disaster deaths (L03/ML04/ML05) or non-fatal injury; refines L01 by mechanism.",
+                                  "containment_axis":  "mechanism",
+                                  "status":  "proposed",
+                                  "rejection_reason":  null
                               }
                           ],
     "proposal_batches":  [
@@ -5581,6 +5820,43 @@
                                                          ],
                                  "created_at":  "2026-12-16T00:00:00Z",
                                  "notes":  "Post-G-P0 mining (no re-scan). Selected 3 distinct leaves (displacement, facility/service destruction, chronic small-scale/slow-onset burden). L03-adjacent and duplicate candidates deferred."
+                             },
+                             {
+                                 "batch_id":  "BATCH-ROS03-mining-leaf-02",
+                                 "member_id":  "ros-03",
+                                 "round":  3,
+                                 "pass":  "mining_leaf",
+                                 "proposal_ids":  [
+                                                      "PROP-ROS03-ML04",
+                                                      "PROP-ROS03-ML05",
+                                                      "PROP-ROS03-ML06",
+                                                      "PROP-ROS03-ML07"
+                                                  ],
+                                 "inventory_presented":  [
+                                                             "INV-ROS03-072",
+                                                             "INV-ROS03-069",
+                                                             "INV-ROS03-077",
+                                                             "INV-ROS03-076",
+                                                             "INV-ROS03-079",
+                                                             "INV-ROS03-008",
+                                                             "INV-ROS03-005"
+                                                         ],
+                                 "created_at":  "2026-12-16T00:00:00Z",
+                                 "notes":  "Post-G-P0 mining round 3 (no re-scan). No defensible new top/child grouping on a different axis found among remaining eligible items (remaining grouping candidates are definitions/risk-dimension framings or duplicates); leaf mining continued. 4 leaves emitted."
+                             },
+                             {
+                                 "batch_id":  "BATCH-ROS03-mining-leaf-03",
+                                 "member_id":  "ros-03",
+                                 "round":  4,
+                                 "pass":  "mining_leaf",
+                                 "proposal_ids":  [
+                                                      "PROP-ROS03-ML08"
+                                                  ],
+                                 "inventory_presented":  [
+                                                             "INV-ROS03-073"
+                                                         ],
+                                 "created_at":  "2026-12-16T00:00:00Z",
+                                 "notes":  "Post-G-P0 mining round 4 (no re-scan). 1 leaf emitted (direct physical-cause mortality refinement). Remaining eligible inventory is mostly remedy/target statements, definitions/risk framings, duplicates, or too-general setbacks; stop condition reached."
                              }
                          ],
     "coverage_map":  [
@@ -7964,6 +8240,84 @@
                                                                   "INV-ROS03-061"
                                                               ],
                                    "deferred_reason":  "cap"
+                               },
+                               {
+                                   "member_id":  "ros-03",
+                                   "round":  3,
+                                   "pass":  "mining_leaf",
+                                   "considered_inventory_ids":  [
+                                                                    "INV-ROS03-072",
+                                                                    "INV-ROS03-069",
+                                                                    "INV-ROS03-077",
+                                                                    "INV-ROS03-079",
+                                                                    "INV-ROS03-067",
+                                                                    "INV-ROS03-038",
+                                                                    "INV-ROS03-042",
+                                                                    "INV-ROS03-046",
+                                                                    "INV-ROS03-050",
+                                                                    "INV-ROS03-059",
+                                                                    "INV-ROS03-060",
+                                                                    "INV-ROS03-061",
+                                                                    "INV-ROS03-016",
+                                                                    "INV-ROS03-006",
+                                                                    "INV-ROS03-041",
+                                                                    "INV-ROS03-073"
+                                                                ],
+                                   "emitted_proposal_ids":  [
+                                                                "PROP-ROS03-ML04",
+                                                                "PROP-ROS03-ML05",
+                                                                "PROP-ROS03-ML06",
+                                                                "PROP-ROS03-ML07"
+                                                            ],
+                                   "deferred_inventory_ids":  [
+                                                                  "INV-ROS03-067",
+                                                                  "INV-ROS03-038",
+                                                                  "INV-ROS03-042",
+                                                                  "INV-ROS03-046",
+                                                                  "INV-ROS03-050",
+                                                                  "INV-ROS03-059",
+                                                                  "INV-ROS03-060",
+                                                                  "INV-ROS03-061",
+                                                                  "INV-ROS03-016",
+                                                                  "INV-ROS03-006",
+                                                                  "INV-ROS03-041",
+                                                                  "INV-ROS03-073"
+                                                              ],
+                                   "deferred_reason":  "lower_priority"
+                               },
+                               {
+                                   "member_id":  "ros-03",
+                                   "round":  4,
+                                   "pass":  "mining_leaf",
+                                   "considered_inventory_ids":  [
+                                                                    "INV-ROS03-073",
+                                                                    "INV-ROS03-061",
+                                                                    "INV-ROS03-060",
+                                                                    "INV-ROS03-006",
+                                                                    "INV-ROS03-016",
+                                                                    "INV-ROS03-067",
+                                                                    "INV-ROS03-038",
+                                                                    "INV-ROS03-042",
+                                                                    "INV-ROS03-046",
+                                                                    "INV-ROS03-050",
+                                                                    "INV-ROS03-041"
+                                                                ],
+                                   "emitted_proposal_ids":  [
+                                                                "PROP-ROS03-ML08"
+                                                            ],
+                                   "deferred_inventory_ids":  [
+                                                                  "INV-ROS03-061",
+                                                                  "INV-ROS03-060",
+                                                                  "INV-ROS03-006",
+                                                                  "INV-ROS03-016",
+                                                                  "INV-ROS03-067",
+                                                                  "INV-ROS03-038",
+                                                                  "INV-ROS03-042",
+                                                                  "INV-ROS03-046",
+                                                                  "INV-ROS03-050",
+                                                                  "INV-ROS03-041"
+                                                              ],
+                                   "deferred_reason":  "not_articulable_yet"
                                }
                            ],
     "scan_cursor":  {
@@ -7980,8 +8334,43 @@
                           },
     "stage02_status":  {
                            "date":  "2026-12-16",
-                           "state":  "partial: proposals merged + ros-03 mining pilot (4 proposals, 2 mining batches). G-P1/G-P2 pass on merged ledger; G-P0 blocked for ros-01 (1 deferred) and ros-02 (3 deferred). ros-03 coverage complete + mining round 2 recorded.",
-                           "gates_run":  "check-proposals.ps1 G-P1=pass G-P2=pass on merged ledger",
-                           "unresolved":  "Obtain/demote Maskrey 2011 (ros-01). Obtain/demote UNDRR/ISC Hazard Definition and Classification Review 2020 and Hazard Information Profiles 2021 (ros-02), or accept partial coverage with explicit waiver. ros-03 mining may continue (more eligible inventory remains deferred)."
-                       }
+                           "state":  "partial: proposals merged + ros-03 mining rounds 2-4 complete (stop: eligible defensible inventory exhausted for ros-03). G-P1/G-P2 pass; G-P0 blocked for ros-01/ros-02.",
+                           "gates_run":  "check-proposals.ps1 G-P1=pass G-P2=pass on merged ledger (after ros-03 mining rounds 2-4)",
+                           "unresolved":  "Obtain/demote Maskrey 2011 (ros-01). Obtain/demote UNDRR/ISC 2020 + HIP 2021 + Stanke Appendix 1 (ros-02), or accept partial coverage with explicit waiver. Then mine ros-01/ros-02."
+                       },
+    "iteration_log":  [
+                          {
+                              "round":  2,
+                              "member_id":  "ros-03",
+                              "stage":  "02-domain-enumerator-mining",
+                              "proposals_added":  4,
+                              "proposals_added_grouping":  1,
+                              "proposals_added_leaf":  3,
+                              "cumulative_ros03_proposals":  14,
+                              "note":  "Mining pilot. No re-scan (G-P0 complete). Yield proxy at proposal stage (concept-yield applies at 03).",
+                              "stop_reason":  null
+                          },
+                          {
+                              "round":  3,
+                              "member_id":  "ros-03",
+                              "stage":  "02-domain-enumerator-mining",
+                              "proposals_added":  4,
+                              "proposals_added_grouping":  0,
+                              "proposals_added_leaf":  4,
+                              "cumulative_ros03_proposals":  18,
+                              "note":  "No defensible new grouping on a different axis; leaf mining continued.",
+                              "stop_reason":  null
+                          },
+                          {
+                              "round":  4,
+                              "member_id":  "ros-03",
+                              "stage":  "02-domain-enumerator-mining",
+                              "proposals_added":  1,
+                              "proposals_added_grouping":  0,
+                              "proposals_added_leaf":  1,
+                              "cumulative_ros03_proposals":  19,
+                              "note":  "Yield dropped to 1 leaf. Remaining eligible inventory mostly remedy/metric/definition/too-general/duplicate; no defensible new grouping.",
+                              "stop_reason":  "eligible_inventory_exhausted_for_defensible_harm_articulation (ros-03); proposal-yield fell to 1 in round 4 after 4 in round 3"
+                          }
+                      ]
 }
