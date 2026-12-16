@@ -1,6 +1,6 @@
-<#
+﻿<#
 .SYNOPSIS
-    Regression test for the 02b engagement gates (G-D9, G-D10, G-D11).
+    Regression test for the 02b engagement gates (G-D9, G-D10, G-D11, G-D12).
 
 .PURPOSE
     Shows that check-deliberation.ps1 passes a clean ledger, fails each gate only for the

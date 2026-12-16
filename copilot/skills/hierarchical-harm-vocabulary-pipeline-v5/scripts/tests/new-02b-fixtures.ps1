@@ -1,9 +1,9 @@
-<#
+﻿<#
 .SYNOPSIS
-    Generates the 02b engagement-gate test ledgers (G-D9, G-D10, G-D11) from a committed base.
+    Generates the 02b engagement-gate test ledgers (G-D9, G-D10, G-D11, G-D12) from a committed base (v5-shaped).
 
 .PURPOSE
-    The engagement rules (Decision 4) are only as good as the checker that scores them.
+    The engagement rules (Decision 4) are only as good as the checker that scores them. v5 keeps the same turn-engagement gates; base fixture carries minimal proposal/batch context.
     Each case here breaks exactly one rule, so a failure points at the one gate it targets.
 
 .RATIONALE
@@ -59,8 +59,8 @@ $Cases = @(
        build = { param($l)
            $resp = "A substantive reply that names a specific step of the claim: the move from a single act to a settled disposition is asserted rather than shown, and the argument should state the condition under which repetition forms a hexis, because without that condition the claim cannot be tested against an ordinary case of habit that never settles into character."
            $extra = @(
-             [pscustomobject]@{ turn_id = "T-R3-01"; round = 3; turn_kind = "reoffer"; speaker_member_id = "R-03"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = $null; response = $resp },
-             [pscustomobject]@{ turn_id = "T-R4-01"; round = 4; turn_kind = "reoffer"; speaker_member_id = "R-04"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = $null; response = $resp })
+             [pscustomobject]@{ turn_id = "T-R3-01"; round = 3; turn_kind = "reoffer"; speaker_member_id = "R-03"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = $null; batch_id = "BATCH-01"; target_proposal_ids = @("PROP-G-01"); grounded_in_proposal_ids = @("PROP-G-01"); response = $resp },
+             [pscustomobject]@{ turn_id = "T-R4-01"; round = 4; turn_kind = "reoffer"; speaker_member_id = "R-04"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = $null; batch_id = "BATCH-01"; target_proposal_ids = @("PROP-G-01"); grounded_in_proposal_ids = @("PROP-G-01"); response = $resp })
            $l.turns = @($l.turns) + $extra } },
 
     @{ name = "21-d10-follow-up-unnamed"; want = 1; trips = @("G-D10");
@@ -68,7 +68,7 @@ $Cases = @(
        # so only the missing prompt trips G-D10.
        build = { param($l)
            $resp = "A responsive follow-up that carries the exchange forward rather than restating the original claim. The earlier reply identified the step where repetition becomes character as the open point, and this turn takes that step up directly: it proposes that a habit becomes a hexis only when the agent would act against the habit under pressure, and that this counterfactual is what separates a stable disposition from a repeated behaviour. That is a testable condition, and it is stated so that a later turn can engage it or reject it on its own terms rather than on the strength of the earlier assertion."
-           $l.turns = @($l.turns) + [pscustomobject]@{ turn_id = "T-R2-02"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-03"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = $null; response = $resp } } },
+           $l.turns = @($l.turns) + [pscustomobject]@{ turn_id = "T-R2-02"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-03"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = $null; batch_id = "BATCH-01"; target_proposal_ids = @("PROP-G-01"); grounded_in_proposal_ids = @("PROP-G-01"); response = $resp } } },
 
     @{ name = "30-d11-empty-response"; want = 1; trips = @("G-D11");
        # An engagement turn with no response text at all. That is a missing response, which fails.
@@ -83,9 +83,9 @@ $Cases = @(
            # Every added turn engages the one claim that exists in the base (T-R1-01), as a
            # follow-up prompted by the base's own engagement, so G-D10 does not trip.
            $extra = @(
-             [pscustomobject]@{ turn_id = "T-R2-03"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; response = $resp },
-             [pscustomobject]@{ turn_id = "T-R2-04"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; response = $resp },
-             [pscustomobject]@{ turn_id = "T-R2-05"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; response = $resp })
+             [pscustomobject]@{ turn_id = "T-R2-03"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; batch_id = "BATCH-01"; target_proposal_ids = @("PROP-G-01"); grounded_in_proposal_ids = @("PROP-G-01"); response = $resp },
+             [pscustomobject]@{ turn_id = "T-R2-04"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; batch_id = "BATCH-01"; target_proposal_ids = @("PROP-G-01"); grounded_in_proposal_ids = @("PROP-G-01"); response = $resp },
+             [pscustomobject]@{ turn_id = "T-R2-05"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-02"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R2-01"; batch_id = "BATCH-01"; target_proposal_ids = @("PROP-G-01"); grounded_in_proposal_ids = @("PROP-G-01"); response = $resp })
            $l.turns = @($l.turns) + $extra } },
 
     @{ name = "24-d10-dangling-prompt"; want = 1; trips = @("G-D10");
@@ -94,7 +94,7 @@ $Cases = @(
        # so only the dangling prompt trips.
        build = { param($l)
            $resp = "A responsive follow-up that carries the exchange forward rather than restating the original claim. It takes up the step the earlier reply named and proposes the test that would establish or refute the condition, stated so that a later turn can engage it on its own terms. The test is to find a case within the category that the condition fails to explain. If the condition explains every such case, the scope it claims is the scope it has. If one case resists it, the claim must narrow its scope or name the further condition it depends on, and that is a concrete point of disagreement. The reply is written so that its premise is visible, which is what makes a follow-up responsive rather than merely additional, and the dependence on an unnamed prior turn is what this case is built to expose."
-           $l.turns = @($l.turns) + [pscustomobject]@{ turn_id = "T-R2-02"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-03"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R9-99"; response = $resp } } },
+           $l.turns = @($l.turns) + [pscustomobject]@{ turn_id = "T-R2-02"; round = 2; turn_kind = "follow_up"; speaker_member_id = "R-03"; substantive = $true; engages_claim_turn_id = "T-R1-01"; prompted_by_turn_id = "T-R9-99"; batch_id = "BATCH-01"; target_proposal_ids = @("PROP-G-01"); grounded_in_proposal_ids = @("PROP-G-01"); response = $resp } } },
 
     @{ name = "23-reassignment-repeats-to-cap"; want = 0; trips = @();
        # Models the live cap rule (Decision 4, amendment 1a) applied repeatedly: R-02 is selected
@@ -112,12 +112,12 @@ $Cases = @(
                if (-not $load.ContainsKey("R-02")) { $load["R-02"] = 0 }
                if ($load["R-02"] -lt 3) {
                    $load["R-02"]++
-                   $added += [pscustomobject]@{ turn_id=$id; round=2; turn_kind="follow_up"; speaker_member_id="R-02"; substantive=$true; engages_claim_turn_id="T-R1-01"; prompted_by_turn_id="T-R2-01"; response=$resp; reassigned_from=$null }
+                   $added += [pscustomobject]@{ turn_id=$id; round=2; turn_kind="follow_up"; speaker_member_id="R-02"; substantive=$true; engages_claim_turn_id="T-R1-01"; prompted_by_turn_id="T-R2-01"; batch_id="BATCH-01"; target_proposal_ids=@("PROP-G-01"); grounded_in_proposal_ids=@("PROP-G-01"); response=$resp; reassigned_from=$null }
                } else {
                    $to = @($members | Where-Object { -not $load.ContainsKey($_) -or $load[$_] -lt 3 })[0]
                    if (-not $load.ContainsKey($to)) { $load[$to] = 0 }
                    $load[$to]++
-                   $added += [pscustomobject]@{ turn_id=$id; round=2; turn_kind="follow_up"; speaker_member_id=$to; substantive=$true; engages_claim_turn_id="T-R1-01"; prompted_by_turn_id="T-R2-01"; response=$resp; reassigned_from="R-02" }
+                   $added += [pscustomobject]@{ turn_id=$id; round=2; turn_kind="follow_up"; speaker_member_id=$to; substantive=$true; engages_claim_turn_id="T-R1-01"; prompted_by_turn_id="T-R2-01"; batch_id="BATCH-01"; target_proposal_ids=@("PROP-G-01"); grounded_in_proposal_ids=@("PROP-G-01"); response=$resp; reassigned_from="R-02" }
                }
            }
            $l.turns = @($l.turns) + $added } },

@@ -1,4 +1,4 @@
----
+﻿---
 type: test-readme
 scope: hierarchical-harm-vocabulary-pipeline-v5 / gate tests (03b hierarchy, 02b deliberation, 03a critic)
 status: active
@@ -104,4 +104,4 @@ The last column is the non-gate `REVIEW` flag: it prints when a pass contains no
 - 03a: the critic load cap is procedural. No case tests it, because no gate enforces it.
 - All fixtures are synthetic. They prove the gates' logic, not that a real run satisfies them.
 ## v5 note (§9 step 7 partial)
-02b/03a fixtures remain v4-shaped and need migration to v5 proposal/admission field names (new_concept, admission_recommendations, batch/trace fields). 03b fixtures/tests are legacy for the removed G-H2/G-H4 hint model; v5 03b checks G-H3/G-H5/G-H6 only via run-03b-gates.ps1. New v5 scripts: check-proposals.ps1 (G-P1/G-P2) and check-admission.ps1 (G-A1-G-A3) - fixture tests TBD. export-ttl.ps1 received minimal v5 patches (admission attested-edge filtering, nodeType/1B removal, domain_of_impact legacy-only) but needs full test coverage.
+03a fixtures/harness migrated to v5 `new_concept` semantics (26/26 pass). 03b fixtures/harness migrated to v5 G-H3/G-H5/G-H6 only (8/8 pass). 02b fixtures/harness migrated to v5-shaped context (proposal_batches/concept_proposals/admission_recommendations/trace_readings + turn batch/proposal anchors); G-D9/10/11/12 still pass (11/11). New v5 scripts: check-proposals.ps1 (G-P1/G-P2) and check-admission.ps1 (G-A1-G-A3) - fixture tests TBD. export-ttl.ps1 received minimal v5 patches (admission attested-edge filtering, nodeType/1B removal, domain_of_impact legacy-only) but needs full test coverage. Residual gap: no mechanical gate yet for v5 02b batch/trace/admission_recommendation outputs.

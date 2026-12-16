@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Generates the 03a critic gate test ledgers (G-C1 to G-C10) from a committed base.
 
@@ -127,8 +127,8 @@ $Cases = @(
        build = { param($l) (Get-Crit $l "CR-001").collapsed_scopes = @("the whole category") } },
 
     @{ name = "83-g-c8-type-consequence-mismatch"; want = 1; trips = @("G-C8"); review = $false;
-       # duplicate leading to new_leaf: a duplication cannot be resolved by adding a leaf.
-       build = { param($l) $c = Get-Crit $l "CR-001"; $c.critique_type = "duplicate"; $c.duplicate_of = "AC-02"; $c.consequence = "new_leaf"; $c.split_form = $null; $c.realised_by = @("AC-02") } },
+       # duplicate leading to new_concept: a duplication cannot be resolved by adding a concept.
+       build = { param($l) $c = Get-Crit $l "CR-001"; $c.critique_type = "duplicate"; $c.duplicate_of = "AC-02"; $c.consequence = "new_concept"; $c.split_form = $null; $c.realised_by = @("AC-02") } },
 
     @{ name = "84-g-c8-duplicate-same-concept"; want = 1; trips = @("G-C8"); review = $false;
        # A concept cannot duplicate itself.
@@ -155,9 +155,9 @@ $Cases = @(
        # AC-01 was rewritten in pass 2 but only critiqued in pass 1. The critique is stale.
        build = { param($l) (Get-Con $l "AC-01").last_changed_pass = 2 } },
 
-    @{ name = "104-g-c9-newleaf-own-target"; want = 1; trips = @("G-C9"); review = $false;
-       # new_leaf that names the target itself as the new leaf: nothing was added.
-       build = { param($l) $c = Get-Crit $l "CR-001"; $c.consequence = "new_leaf"; $c.split_form = $null; $c.realised_by = @("AC-01") } },
+    @{ name = "104-g-c9-newconcept-own-target"; want = 1; trips = @("G-C9"); review = $false;
+       # new_concept that names the target itself as the realised concept: nothing was added.
+       build = { param($l) $c = Get-Crit $l "CR-001"; $c.consequence = "new_concept"; $c.split_form = $null; $c.realised_by = @("AC-01") } },
 
     @{ name = "105-g-c7-stale-quote-ok"; want = 0; trips = @(); review = $false;
        # AC-01 was rewritten in pass 2 and a fresh critique was written for it. The pass 1

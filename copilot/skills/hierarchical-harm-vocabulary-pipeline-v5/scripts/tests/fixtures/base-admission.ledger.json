@@ -1,0 +1,156 @@
+﻿{
+  "run_id": "classical-philosophy-v5-sample",
+  "domain": "Classical Philosophy Harm Taxonomy",
+  "scheme": {
+    "scheme_iri": "https://w3id.org/hovoc/classical-philosophy-sample/",
+    "scheme_label": "Classical Philosophy Harm Vocabulary"
+  },
+  "active_stage": "04-metadata-populator",
+  "completed_stages": [
+    "01-council-instantiator",
+    "02-domain-enumerator",
+    "02b-deliberator",
+    "03-perspective-iterator",
+    "03b-hierarchy"
+  ],
+  "deliberation_mode": "single-round",
+  "run_seed": "a1b2",
+  "trajectory_hash": "",
+  "roster": [
+    {
+      "id": "ros-01",
+      "historical_figure": "Hippocrates of Kos",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "rival_ids": ["ros-02"],
+      "dimensions": {
+        "core_perspective": "Health is humoral balance (krasis); harm is physiological disruption or tissue damage.",
+        "mental_models": "Humoral dyscrasia, environmental miasma, acute trauma, constitutional collapse.",
+        "communication_style": "Clinical, empirical, observation-driven, sober.",
+        "rules_of_engagement": "Anchor claims in observable bodily signs and canonical medical texts; do not reduce physical harms to moral metaphors.",
+        "blind_spots_and_friction": "Can underplay political/institutional harm mechanisms; friction with Stoic indifferents framing."
+      }
+    },
+    {
+      "id": "ros-02",
+      "historical_figure": "Aristotle",
+      "tradition": "Classical Greek Philosophy",
+      "archetype": "Teleological Ethicist",
+      "rival_ids": ["ros-01"],
+      "dimensions": {
+        "core_perspective": "Harm impedes eudaimonia and the function of the polis/community.",
+        "mental_models": "Vice, injustice, defective constitution, corrupted upbringing.",
+        "communication_style": "Analytic, classificatory, civic.",
+        "rules_of_engagement": "Distinguish mechanism from effect; cite textual anchors.",
+        "blind_spots_and_friction": "May over-formalize lived suffering; friction with purely somatic accounts."
+      }
+    }
+  ],
+  "proposal_batches": [
+    {
+      "batch_id": "BATCH-R1-G",
+      "round": 1,
+      "proposal_ids": ["PROP-ROS-01-G01", "PROP-ROS-01-L01"],
+      "presented_to_member_ids": ["ros-01", "ros-02"],
+      "purpose": "Round 1 grouping + leaf deliberation"
+    }
+  ],
+  "concept_proposals": [
+    {
+      "proposal_id": "PROP-ROS-01-G01",
+      "proposal_round": "grouping",
+      "prefLabel": "Somatic Disruption",
+      "gloss": "Harms that damage bodily balance or bodily integrity through a physical pathway.",
+      "source_member_id": "ros-01",
+      "source_text": "Hippocrates, On the Nature of Man",
+      "quote_record": {"member_id": "ros-01", "words": "When these [humours] are diminished or increased or isolated in the body...", "source": "Hippocrates, On the Nature of Man"},
+      "trace_attests": "grouping",
+      "boundary_statement": "Covers bodily-pathway harms; excludes purely civic or reputational harms except where bodily damage is attested.",
+      "containment_axis": "mechanism",
+      "status": "admitted"
+    },
+    {
+      "proposal_id": "PROP-ROS-01-L01",
+      "proposal_round": "leaf",
+      "prefLabel": "Humoral Dyscrasia",
+      "gloss": "Bodily harm caused by corruption of humoral balance.",
+      "harm_category_mechanism": "imbalance of humours disrupts bodily krasis and produces disease",
+      "harm_category_target_of_impact": "dul:BiologicalObject",
+      "harm_category_dimension_of_impact": "bodily",
+      "source_member_id": "ros-01",
+      "source_text": "Hippocrates, On the Nature of Man",
+      "quote_record": {"member_id": "ros-01", "words": "Pain occurs when one of these constituents is deficient or in excess...", "source": "Hippocrates, On the Nature of Man"},
+      "trace_attests": "instance",
+      "proposed_broader_ids": ["PROP-ROS-01-G01"],
+      "status": "admitted"
+    }
+  ],
+  "raw_inventory": [
+    {
+      "inventory_id": "INV-HIP-01",
+      "prefLabel": "Humoral Dyscrasia",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "author_figure": "Hippocrates of Kos",
+      "source_text": "Hippocrates, On the Nature of Man",
+      "verb_of_injury": "corrupts",
+      "harm_category_mechanism": "imbalance of humours disrupts bodily krasis",
+      "harm_category_target_of_impact": "dul:BiologicalObject",
+      "harm_category_dimension_of_impact": "bodily",
+      "extraction_notes": "Canonical somatic mechanism."
+    }
+  ],
+  "admission_recommendations": [],
+  "trace_readings": [
+    {
+      "reading_id": "TR-001",
+      "proposal_id": "PROP-ROS-01-G01",
+      "reading_member_id": "ros-02",
+      "verdict": "attested",
+      "note": "Grouping statement is supported by cited source."
+    }
+  ],
+  "admission": [
+    {"proposal_id": "PROP-ROS-01-G01", "decision": "admitted", "concept_id": "CP-01", "round_id": "R1", "decider_member_ids": ["ros-01","ros-02"], "rationale": "Attested grouping."},
+    {"proposal_id": "PROP-ROS-01-L01", "decision": "admitted", "concept_id": "CP-02", "edge_decisions": [{"child": "CP-02", "grouping": "CP-01", "decision": "attested", "reason": "Grouping attested and axis stated.", "reading_id": "TR-001"}], "round_id": "R1", "decider_member_ids": ["ros-01","ros-02"], "rationale": "Attested instance under attested grouping."}
+  ],
+  "concepts": [
+    {
+      "id": "CP-01",
+      "prefLabel": "Somatic Disruption",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "author_figure": "Hippocrates of Kos",
+      "source_member_id": "ros-01",
+      "source_text": "Hippocrates, On the Nature of Man",
+      "admitted_from_proposal_id": "PROP-ROS-01-G01",
+      "trace_attests": "grouping",
+      "harm_category_mechanism": "bodily balance/integrity disrupted by physical pathway",
+      "broader_ids": [],
+      "narrower_ids": ["CP-02"],
+      "status": "admitted_metadata_pending",
+      "top_concept_justification": "Top grouping for attested somatic-pathway harms in this sample."
+    },
+    {
+      "id": "CP-02",
+      "prefLabel": "Humoral Dyscrasia",
+      "tradition": "Classical Greek Medicine",
+      "archetype": "Somatic & Humoral Pathologist",
+      "author_figure": "Hippocrates of Kos",
+      "source_text": "Hippocrates, On the Nature of Man",
+      "admitted_from_proposal_id": "PROP-ROS-01-L01",
+      "trace_attests": "instance",
+      "harm_category_mechanism": "imbalance of humours disrupts bodily krasis and produces disease",
+      "harm_category_target_of_impact": "dul:BiologicalObject",
+      "harm_category_dimension_of_impact": "bodily",
+      "broader_ids": ["CP-01"],
+      "narrower_ids": [],
+      "status": "admitted_metadata_pending"
+    }
+  ],
+  "critiques": [],
+  "dissents": [],
+  "turns": [],
+  "iteration_log": [],
+  "rejection_summary": {"total_rejected_in_place": 0, "by_reason": {}, "by_trace_attests": {}}
+}

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Regression test for the 03a critic gates (G-C1 to G-C8).
+    Regression test for the 03a critic gates (G-C1 to G-C10).
 
 .PURPOSE
     Shows that check-critiques.ps1 passes a clean critique record and fails each gate for its own

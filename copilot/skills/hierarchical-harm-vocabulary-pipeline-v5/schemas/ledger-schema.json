@@ -607,32 +607,7 @@
                                                                                        "type":  "string",
                                                                                        "description":  "Short argument (2-4 sentences) ending in the consequence."
                                                                                    },
-                                                                      "consequence":  {
-                                                                                          "type":  "object",
-                                                                                          "required":  [
-                                                                                                           "type"
-                                                                                                       ],
-                                                                                          "properties":  {
-                                                                                                             "type":  {
-                                                                                                                          "type":  "string",
-                                                                                                                          "enum":  [
-                                                                                                                                       "new_leaf",
-                                                                                                                                       "split",
-                                                                                                                                       "absorb",
-                                                                                                                                       "no_change",
-                                                                                                                                       "dissent"
-                                                                                                                                   ]
-                                                                                                                      },
-                                                                                                             "ref":  {
-                                                                                                                         "type":  "string",
-                                                                                                                         "description":  "Reference to delta/dissent/stop-condition as applicable."
-                                                                                                                     },
-                                                                                                             "stop_condition":  {
-                                                                                                                                    "type":  "string",
-                                                                                                                                    "description":  "Required when type is no_change: the stop-condition reason."
-                                                                                                                                }
-                                                                                                         }
-                                                                                      },
+                                                                      "consequence":  { "type": "string", "enum": ["new_concept","split","absorb","no_change","dissent"], "description": "v5 flat consequence token used by check-critiques.ps1 (G-C5/G-C8/G-C9)." },
                                                                       "override_reason":  {
                                                                                               "type":  [
                                                                                                            "string",
@@ -720,7 +695,7 @@
                                                                                  "delta_type":  {
                                                                                                     "type":  "string",
                                                                                                     "enum":  [
-                                                                                                                 "new_leaf",
+                                                                                                                 "new_concept",
                                                                                                                  "split",
                                                                                                                  "absorb",
                                                                                                                  "reject",
