@@ -23,6 +23,8 @@ This V5 pipeline prevents the common failure modes: high-altitude philosophical 
 
 The kinds of target and of perspective are proposed by the traditions, not fixed by this skill.
 
+**Category bridge rule.** A tradition may state harm categories directly, or may state divisions of valued targets/goods/ends/functions whose privation, loss, impairment, obstruction, destruction, or deprivation counts as harm under that tradition's perspective. Either form may ground a grouping proposal if the `harm_reading` bridge records the valued target, setback form, bearer, text support, and any interpretation. A proposal label must articulate a harm category (a kind of setback), not a bare target or distinction.
+
 ## Core V5 Rules (apply to all stages)
 
 ### 1. Anti-Reductionist Scope Rule (Scope Integrity)
@@ -36,7 +38,16 @@ You must extract harms at the full scope of what the tradition's canonical texts
 - **Jagged Architecture Required:** Uneven branch depths (e.g., one branch extending 4 levels deep with 8 micro-mechanisms, another terminating at Level 1 because the tradition treats it as unitary) are mandatory proof of authentic textual grounding.
 
 ### 2a. Tradition Boundary (per member, derived in stage 01)
-Each roster member's evidence is limited to its own tradition's foundational texts and to qualifying scholarly commentary on them: academic or scholarly work that cites the foundational text for its assertions. A quote may come from commentary only if the commentary quotes a foundational text and the citation resolves to that text; the quote is checked against the foundational text, not the commentary's wording. The boundary holds a floor of 5 and a cap of 8 foundational texts per member, recorded in `roster[].tradition_boundary` in stage 01. The boundary is derived from the traditions on the roster by default; a run overrides it only with an explicit, recorded override. G-P1 enforces it in stage 02.
+Each roster member's evidence is limited to its own tradition's foundational texts and to qualifying scholarly commentary on them. The boundary is selected by relevance to the run question, not by canon prestige.
+
+- **Selection method (relevance-first).**
+  1. Map loci: use scholarly commentary/reference works to identify where the tradition states (a) valued targets/goods/ends/functions, (b) harm/wrong/injury/loss, (c) divisions/classifications of those, and (d) concrete instances.
+  2. Select primary texts that contain those loci. For each text record a relevance reason: `value_theory`, `harm_definition`, `harm_division`, or `harm_instance`.
+  3. Verify edition/translator and locator policy before citing. Unverified entries may remain only with `verified: false` and a recorded reason.
+- **Two kinds of entry.** `kind: foundational` is a primary canon/transmission text and may anchor a `quote_record`. `kind: commentary` is academic/scholarly work that cites foundational text for its assertions; it is discovery/support only and never a quote source in its own right.
+- **Quote rule.** A quote may come from commentary only if the commentary quotes a foundational text and the citation resolves to that text; the quote is checked against the foundational text, not the commentary's wording.
+- **Floor/cap.** 5-8 entries per member total (`foundational` + `commentary`). Below 5: rebuild. Above 8: trim to the most relevant entries and record `trim_note` (what was cut and why). A commentary never counts as foundational to meet the floor.
+- **Use.** Commentary may discover candidate categories and loci. A proposal's evidence must be anchored in a foundational text. G-P1 enforces boundary and quote rules in stage 02.
 
 ### 3. Saturation & Convergence Gate (Stopping Rules)
 A branch or sub-branch stops expanding only when it satisfies one of these three explicit stop-conditions:
@@ -60,8 +71,8 @@ Run stages strictly in order unless explicitly resuming from a saved ledger stat
 
 1. `01-council-instantiator` (`modules/01-council-instantiator.md`)
    - Input: Domain scope, target council size, and `schemas/ledger-schema.json`.
-   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions at full budget) written to `ledger.roster`, with `dimension_word_counts`, `rival_ids`, `centroid_note`, and the run's `persona_budget`; `run_seed` (4 lowercase hex chars) and `deliberation_mode` recorded in the ledger. Each member also carries `tradition_boundary`: 5-8 foundational texts from its own tradition (the quote sources), each with `kind: foundational`, title, edition/translator, locator policy, and `verified`; trim above 8 is recorded in `trim_note`. Qualifying scholarly commentary (`kind: commentary`, with the foundational texts it cites) may be added to the boundary as support and does not count toward the floor or cap.
-   - Gate: Rejection gate. Reject any member under budget, any umbrella tradition, any Rules block with no tradition-grounded prohibition, any Blind Spots block naming no roster rival, any centroid note every member would accept, and any duplicate `(Tradition, Archetype)` or figure. A rejected member does not enter the roster "to be fixed later". Also reject any member whose `tradition_boundary` has fewer than 5 foundational texts, or contains texts from another council tradition, or contains commentary that is not academic/scholarly or does not cite its foundational text for its assertions.
+   - Output: Calibrated roster (`Historical Figure`, `Tradition`, `Archetype`, and 5 dimensions at full budget) written to `ledger.roster`, with `dimension_word_counts`, `rival_ids`, `centroid_note`, and the run's `persona_budget`; `run_seed` (4 lowercase hex chars) and `deliberation_mode` recorded in the ledger. Each member also carries `tradition_boundary`: 5-8 entries total (`kind: foundational` or `kind: commentary`), each with title, edition/translator, locator policy, `verified`, and `relevance_reason` (`value_theory` | `harm_definition` | `harm_division` | `harm_instance` | `support`). Commentary entries also list the foundational texts they cite. Trim above 8 is recorded in `trim_note`.
+   - Gate: Rejection gate. Reject any member under budget, any umbrella tradition, any Rules block with no tradition-grounded prohibition, any Blind Spots block naming no roster rival, any centroid note every member would accept, and any duplicate `(Tradition, Archetype)` or figure. A rejected member does not enter the roster "to be fixed later". Also reject any member whose `tradition_boundary` has fewer than 5 entries, lacks relevance reasons, contains texts from another council tradition, or contains commentary that is not academic/scholarly or does not cite its foundational text for its assertions.
 
 2. `02-domain-enumerator` (`modules/02-domain-enumerator.md`)
    - Input: `ledger.roster` (including `tradition_boundary`) and domain framing.

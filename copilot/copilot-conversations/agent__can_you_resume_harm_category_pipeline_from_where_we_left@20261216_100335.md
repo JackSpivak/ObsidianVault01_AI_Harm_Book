@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm category pipeline resume"
-usage: '{"usedTokens":127636,"contextWindow":200000,"updatedAt":1797446669465}'
+usage: '{"usedTokens":130024,"contextWindow":200000,"updatedAt":1797447017074}'
 ---
 
 **user**: can you resume harm category pipeline from where we left off?
@@ -1264,3 +1264,150 @@ No skill files changed. Method applied: relevance-first boundary, commentary-as-
 - B/C categories are grounded in wrongful-injury texts; the bridge to the A-axis target taxonomy should be made explicit in admission.
 <!-- copilot-message {"tools":["cd copilot/skills/hierarchical-harm-vocabulary-pipeline-v5; Select-String -Path SKILL.md,modules/04-metadata-author.md,schemas/ledger-schema.json -Pattern 'explanation|traditionhistoricalNote|skos:example|citation' | Select-Object -First 30 LineNumber,Filename,Line | Format-Table -AutoSize | Out-String -Width 260 (execute)","Get-ChildItem copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules | Select Name (execute)","cd copilot/skills/hierarchical-harm-vocabulary-pipeline-v5; Select-String -Path modules/04-metadata-populator.md,schemas/ledger-schema.json -Pattern 'explanation|traditionhistoricalNote|skos:example|citation' | Select-Object -First 40 LineNumber,Filename,Line | Format-Table -AutoSize | Out-String -Width 260 (execute)"]} -->
 [Timestamp: 2026/12/16 11:43:05]
+
+**user**: this is really great.  we have made so much progress.  how do we require a full corpus scan?  i am thinking that we would have surfaced many more proposals but perhaps classifiable as root siblings or children/grandchildren?  getting all of these into inventory seems important
+[Timestamp: 2026/12/16 11:48:31]
+
+**ai**: Operationally, make "full corpus scan" a gate, not an intention. The rule is: no proposal set is complete until every in-boundary foundational text has a completed coverage record.
+
+## Draft ruleset addition
+
+### 1. Define the scan corpus
+```md
+**Corpus = all `kind: foundational` texts in the member's tradition_boundary with `verified: true`.**
+- Unverified texts are listed but excluded from "scan complete"; they block completion unless marked `deferred` with reason.
+- Each text has a declared scan unit (`book`, `chapter`, `section`, `Bekker range`, or page range) in `locator_policy`.
+- "Full corpus scan" means full coverage of every verified in-boundary foundational text. It does not mean texts outside the boundary.
+```
+
+### 2. Coverage map (required before Pass A/Pass B proposals)
+```md
+For each foundational text create `coverage_map[]` rows:
+- `text_id` / title
+- `unit` (book/chapter/section)
+- `scan_status`: `scanned` | `not_relevant` | `deferred` | `unread`
+- `scan_passes`: division/category, target-side, harm-side, structure-pattern
+- `hits`: count or list of hit ids
+- `note` (required when not scanned or not relevant)
+
+Gate G-P0 (coverage): FAIL if any verified foundational text has units with `scan_status=unread`, or if a text has no coverage map. `not_relevant` requires a reason. `deferred` requires reason and does not satisfy full-scan completion.
+```
+
+### 3. Scan procedure (do not stop at first hit)
+```md
+For every scanned unit, run all passes:
+1. Division/category/top-level/principle-of-division signals.
+2. Target-side signals (goods, ends, functions, flourishing, valued things, capacities).
+3. Harm-side/setback signals (harm, injury, wrong, loss, ruin, deprivation, obstruction, destruction, diminish).
+4. Structure patterns (some...others, either...or, numbered lists, divided into).
+
+Record every hit as an inventory candidate, even if weak:
+- `hit_id`, text, locator, signal type, excerpt/passage pointer, disposition.
+Disposition: `candidate_grouping` | `candidate_leaf` | `candidate_definition` | `duplicate` | `not_harm_related` | `needs_bridge` | `unclear`.
+No silent drops.
+```
+
+### 4. Inventory before placement
+```md
+Write all candidate groupings/leaves into `raw_inventory[]` / proposal inventory before hierarchy placement.
+
+For each candidate record:
+- `proposed_level`: `top_organizing` | `child` | `grandchild` | `unknown`
+- `proposed_parent_id` (optional)
+- `axis` (target / bearer_scope / mechanism / culpability / norm_source / process / other)
+- `relation_to_existing`: `root_sibling` | `child` | `grandchild` | `cross_axis` | `duplicate_candidate` | `unknown`
+
+Placement is provisional. Inventory completeness is required.
+Do not discard a candidate because its level is unclear. Mark `unknown` and keep it.
+```
+
+### 5. Saturation rule
+```md
+A scan is not complete when "enough" categories are found.
+A scan is complete when:
+- G-P0 passes for the corpus; and
+- every unit is scanned or explicitly excluded with reason; and
+- every hit has a disposition; and
+- top-organizing pass has been run across all verified foundational texts (not only the first text that yielded a division).
+
+"Found one top grouping" is not a stop condition. Other top root siblings on other axes are expected.
+```
+
+### 6. Aristotle example (what this would force)
+
+```md
+Required corpus (if verified): NE I/V + Rhetoric I + Politics (+ any added relevant text).
+Expected additional inventory beyond A1-A3/B1-B2/C1-C2:
+- Rhetoric I.6 detailed goods/constitutions of happiness (possible children under A1-A3).
+- Rhetoric I.10 wrongdoing definition (definition/bridge, not category).
+- Rhetoric I.11 pleasures/goods as targets (possible target children).
+- Rhetoric I.12-14 wrongdoers/wronged/causes (possible mechanism/culpability/bearer children).
+- Politics V causes of constitutional change/destruction (likely top sibling on political/constitutional axis, with children).
+- NE V.3-5 distributive/rectificatory/exchange details (children under C axis).
+
+All would enter inventory first, then be placed as root siblings / children / grandchildren with axis labels.
+```
+
+The key change is: **inventory completeness comes from coverage; hierarchy comes after inventory.** That prevents the "found a good top set, stop" failure we just saw.
+[Timestamp: 2026/12/16 11:48:31]
+
+**user**: wont that gate simply stop the process without an explicit iteration?  how does the LLM know what process to follow to get to a gate passing result
+[Timestamp: 2026/12/16 11:49:57]
+
+**ai**: Yes. As written, a gate alone is just a stop condition. The module needs an explicit loop that produces the passing state.
+
+## Draft procedure (replaces "scan the text" with an executable loop)
+
+```md
+### Coverage loop (required)
+
+1. **Build worklist.** From each verified foundational text's locator policy, enumerate scan units in order (book/chapter/section range). Write `coverage_map[]` with every unit = `unread`.
+
+2. **Iterate until no `unread` units remain.**
+   For the next `unread` unit:
+   a. Read that unit (or the next chunk of it).
+   b. Run the 4 passes: division/top-category signals, target-side signals, harm-side/setback signals, structure patterns.
+   c. For every hit, append a `raw_inventory`/hit row (or mark none). No silent drops.
+   d. Update the unit's `coverage_map` row: `scanned` or `not_relevant`, hit ids/count, note.
+   e. Checkpoint the ledger after each unit (or small batch of units).
+
+3. **If context/budget is exhausted before completion:** save checkpoint, set `active_stage=02-domain-enumerator`, record `next_unread_unit`, stop. Resume by loading the ledger and continuing at `next_unread_unit`. Do not claim scan complete.
+
+4. **After coverage is complete (G-P0 passes): synthesize proposals.**
+   - Pass A: review all `candidate_grouping`/`candidate_definition`/`needs_bridge` hits across the full corpus; form top organizing categories first, but keep all qualifying top siblings.
+   - Pass B: review leaf/instance hits; form leaf proposals and tag to grouping proposals.
+   - Any hit not promoted becomes `disposition=not_promoted` with reason (still in inventory).
+
+5. **Then run gates.** G-P0 coverage, G-P1 proposal validity, G-P2 batch. If a gate fails, the failure points to the next action:
+   - G-P0 fail -> return to step 2 at first unread/undisposed unit.
+   - G-P1 fail -> repair/reject the named proposal in place.
+   - G-P2 fail -> fix batch ordering.
+```
+
+## Minimal state the LLM needs
+
+```md
+coverage_map[] row:
+- text_id
+- unit
+- status: unread | scanned | not_relevant | deferred
+- hit_ids[]
+- note
+
+scan_cursor:
+- current_text_id
+- next_unit
+- completed_unit_count / total_unit_count
+```
+
+## Rule of thumb
+
+The gate is the test. The loop is the method. The checkpoint is what makes the loop resumable. All three have to be in the skill, or the agent either stops early or fails late.
+[Timestamp: 2026/12/16 11:49:57]
+
+**user**: great.  can you make all these changes to the actual skill now
+[Timestamp: 2026/12/16 11:50:54]
+
+**ai**: 
+<!-- copilot-message {"tools":["cd copilot/skills/hierarchical-harm-vocabulary-pipeline-v5; Get-Content SKILL.md | Select-Object -Index (0..90) | ForEach-Object -Begin {$i=1} -Process { \"{0}:$_\" -f $i; $i++ } | Out-String -Width 240 (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md","Get-Content copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md | Select-Object -Index (90..220) | ForEach-Object -Begin {$i=91} -Process { \"{0}:$_\" -f $i; $i++ } | Out-String -Width 260 (execute)","Get-Content copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md | ForEach-Object -Begin {$i=1} -Process { \"{0}:$_\" -f $i; $i++ } | Out-String -Width 260 (execute)","Get-Content copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/01-council-instantiator.md | ForEach-Object -Begin {$i=1} -Process { \"{0}:$_\" -f $i; $i++ } | Out-String -Width 260 (execute)","$lines = Get-Content copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md; $lines[90..110] | ForEach-Object -Begin {$i=91} -Process { \"{0}:$_\" -f $i; $i++ } | Out-String -Width 260 (execute)","$lines = Get-Content copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md; for($i=0;$i -lt $lines.Count;$i++){ if($lines[$i] -match '^2\\. `02-domain-enumerator`'){ for($j=$i;$j -lt [Math]::Min($i+20,$lines.Count);$j++){ \"{0}:{1}\" -f ($j+1),$lines[$j] } break } } | Out-String -Width 260 (execute)","Select-String -Path copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md -Pattern '02-domain-enumerator|02b-deliberator|G-P0|G-P1|G-P2' | Select-Object -First 20 LineNumber,Line | Format-Table -AutoSize | Out-String -Width 260 (execute)","$lines = Get-Content copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md; $lines[69..95] | ForEach-Object -Begin {$i=70} -Process { \"{0}:$_\" -f $i; $i++ } | Out-String -Width 260 (execute)","edit (edit)"]} -->
+[Timestamp: 2026/12/16 11:50:54]
