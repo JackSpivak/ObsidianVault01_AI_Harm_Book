@@ -113,7 +113,7 @@ Related prior prompt (different source, already captured verbatim in [[Design No
 - **Minimum narrative bundle.** Which fields are mandatory before a concept is eligible for LLM match proposals (`definition` + `scopeNote` + source?).
 - **Candidate schema.** Where do proposed branches/leaves live before promotion (ledger, staging graph, draft note)?
 - **Review gate.** What confidence/rationale threshold moves a candidate from "proposed" to "asserted"?
-- **Dimension weighting.** Are all 9 dimensions equal, or are some decisive for certain match predicates?
+- **Dimension weighting.** Are all judgment-signature dimensions equal, or are some decisive for certain match predicates? (See canonical list: [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]] §5.)
 - **Model-fit translation.** How to restate "harm type" dimensions in this vault's assessment/claim/category model.
 - **Automation boundary.** Which tests can be scripted (pair constraints, scheme membership) vs. require judgment (shared structural impairment, lens nuance).
 

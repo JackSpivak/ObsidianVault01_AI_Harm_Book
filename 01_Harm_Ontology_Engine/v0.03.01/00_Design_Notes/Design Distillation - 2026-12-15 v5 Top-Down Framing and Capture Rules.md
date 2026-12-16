@@ -100,26 +100,28 @@ A proposed HarmCategory carries four buckets:
 
 This refines (not replaces) the earlier "capture everything early" impulse: capture *source-visible material* early; do not finalize *placement-dependent/spec-shaped* text early.
 
-## 5. Judgment signature (candidate structure)
+## 5. HarmCategory judgment signature (canonical list, v5)
 
-The 9 dimensions from the note are the type-identity/subsumption test surface:
+This is the **canonical list** (single source of truth). Other notes should reference this section rather than hardcoding a count. The signature is an extensible typed set: add a dimension only when it changes distinctness, subsumption, or mapping judgments.
 
-1. Object Class
-2. Mechanism Type
-3. Cause Type
-4. Violated Good
-5. Evaluative Lens
-6. Modal/Temporal Profile
-7. Agential/Consent Posture
-8. Baseline Type
-9. Emergent Scope
+1. **Target of impact** (Object Class / bearer type) — who/what is harmed. Settled as `ho:harmCategoryTargetOfImpact` (specific `dul:Entity` subclass; not `dul:Entity` itself).
+2. **Dimension of impact** (locus/dimension/capacity of impairment) — how/in what respect the target is harmed. Settled as `ho:harmCategoryDimensionOfImpact` (category-local; enum reconciliation pending).
+3. **Mechanism type** — pathway/process by which harm is produced. Mapped to `ho:harmCategoryMechanism` (category-level; pathway description).
+4. **Cause type** — what kind of cause/source initiates the harm (candidate signature dimension; schema mapping open).
+5. **Violated good** — the good/value/capacity violated (candidate signature dimension; schema mapping open).
+6. **Evaluative lens** — lens/perspective-relative evaluative framing relevant to the category judgment (candidate signature dimension; subject-level mapping open per S47).
+7. **Modal/temporal profile** — modality/temporality (actual, risk, ongoing, delayed, etc.) (candidate signature dimension; schema mapping open).
+8. **Agential/consent posture** — agency/consent relation (candidate signature dimension; schema mapping open).
+9. **Baseline type** — baseline against which impairment is judged (candidate signature dimension; schema mapping open).
+10. **Emergent scope** — individual vs systemic/group-level manifestation (candidate signature dimension; S47 collision with scope/locus axes open).
+11. **Organizational level of impact** — level of organization at which impact manifests (subcellular…organism…social/ecological/political/planetary). **Deferred/open-TBD** (`ho:harmCategoryOrganizationlLevelOfImpact`); not required to unblock the current judgment-signature slice.
 
-Working shape (illustrative): a `judgment_signature` JSON object with per-dimension `value`, `status` (`constrained`/`open`/etc.), and `source` (quote/proposal ref). Exact schema is open.
+Working shape (illustrative): a `judgment_signature` JSON object with per-dimension `value`, `status` (`constrained`/`open`/`deferred`/etc.), and `source` (quote/proposal ref). Exact schema is open.
 
 ## 6. Open items / next decisions
 
 1. **HISL (S47, top priority):** resolve `domainOfImpact` enum/meaning drift and the object-class / emergent-scope / harmful-effect-locus / socialScope / developmentalAltitude / moralCircle collisions by subject level and canonical mapping.
-2. **Map the 9 dimensions to schema fields:** for each dimension decide map-to-existing `ho:` field / derive-from-existing / proposal-only judgment field / new core-schema candidate. Especially: #2 Mechanism Type vs `ho:harmCategoryMechanism` (pathway description, category-level); #1 Object Class and #9 Emergent Scope vs `ho:domainOfImpact`.
+2. **Map the judgment-signature dimensions to schema fields (canonical list in §5):** for each dimension decide map-to-existing `ho:` field / derive-from-existing / proposal-only judgment field / new core-schema candidate. Especially: #3 Mechanism Type vs `ho:harmCategoryMechanism` (pathway description, category-level); #1 Target of impact / #2 Dimension of impact vs legacy `ho:domainOfImpact`; #10 Emergent scope and #11 Organizational level of impact remain S47-sensitive.
 3. **Fix v5 draft `domain_of_impact` enum** to align with core schema or make an explicit schema revision decision (do not silently diverge).
 4. **Proposal signature field list (A/B/C/D):** decide required-at-candidate-admission / required-before-promotion / 04-composed-only for each field.
 5. **Conversation dynamics:** user's 0–6 sketch (top-level proposal round, candidate admission, deliberation+offer moves, subsumption test, iterative growth) still needs a concrete record/gate design; key fork is whether deliberation and generation co-occur in one turn or remain stage-separated.

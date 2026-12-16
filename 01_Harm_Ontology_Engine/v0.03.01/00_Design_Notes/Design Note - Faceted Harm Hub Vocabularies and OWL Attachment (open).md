@@ -75,7 +75,7 @@ The transcript proposes a central OWL class (`HarmType` / `HarmOccurrence`) with
 
 ### D. Supporting analysis in the source (harvested, not fully reproduced)
 - **Stoic stress test:** Stoic tradition treats only moral vice (*kakia*) as true harm; external harms are dispreferred indifferents. This is a good stress test for any "neutral" hub (it maps across locus facets while preserving Stoic axiology in the spoke).
-- **9-dimension harm type identity/subsumption tests:** object class, mechanism type, cause type, violated good, evaluative lens, modal/temporal profile, agential/consent posture, baseline type, emergent scope. Useful for mapping and category placement; overlaps with but is richer than current mapping rubric.
+- **Harm-category judgment-signature identity/subsumption tests (canonical list: [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]] §5):** target of impact (object class), dimension of impact, mechanism type, cause type, violated good, evaluative lens, modal/temporal profile, agential/consent posture, baseline type, emergent scope, organizational level of impact (deferred/TBD). Useful for mapping and category placement; overlaps with but is richer than current mapping rubric.
 - **Ontological-shift detection (OWL reasoner + SHACL CWA gate):** leaf-subsumption failure, out-of-vocabulary primitive, disjointness collision, explanatory-completeness failure. Relevant to missingness/boundary detection and future validation pipeline.
 - **Impossibility-of-complete-harm-specification framing:** cites Young (2025, as named in transcript) to motivate bounded/inspectable structure over completeness.
 
@@ -93,7 +93,7 @@ Selected verbatim prompts (from source):
 ## Real-world examples
 - Stoic *kakia* (moral vice/corruption of ruling center) vs bodily/material dispreferred indifferents: same tradition splits "true harm" and "disvalue" by evaluative lens; a locus hub can crosswalk loci while spoke preserves axiology.
 - Algorithmic redlining: can map to both material/resource and relational/social loci (polyhierarchical mapping case).
-- Deceptive financial advertising: same event may be legal fraud and epistemic corruption under different evaluative lenses (9-dimension lens/violated-good divergence).
+- Deceptive financial advertising: same event may be legal fraud and epistemic corruption under different evaluative lenses (judgment-signature lens/violated-good divergence).
 
 ## Why it matters to the book
 - A neutral upper hub could make cross-tradition comparison navigable (a reader can see where Stoic, legal, clinical, AI-safety vocabularies converge/diverge). But a poorly grounded "universal" hub would silently impose one taxonomy and conflict with the project's perspectival/non-intrinsic harm stance.
