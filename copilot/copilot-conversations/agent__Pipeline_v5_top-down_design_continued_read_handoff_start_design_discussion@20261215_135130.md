@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Pipeline v5 top-down design"
-usage: '{"usedTokens":126959,"contextWindow":200000,"updatedAt":1797380228117}'
+usage: '{"usedTokens":24241,"contextWindow":200000,"updatedAt":1797381300643}'
 ---
 
 **user**: Pipeline v5 top-down design continued
@@ -844,3 +844,21 @@ Which of those two do you want to tackle first: reconciling `domainOfImpact`’s
 It captures: the `ho:harmCategoryMechanism` rename decision/namespace rationale, the 3-layer capture model (anchor / placement-judgment evidence / narrative-grounding material), the early-finalize vs derive-later rule, the placement-independence field table, the 4-bucket proposed HarmCategory record (A–D) with the 9-dimension JSON judgment-signature block, and the open items (HISL/S47, 9-dimension-to-schema mapping, `domain_of_impact` enum drift, proposal field timing, conversation dynamics, module 04 constrained-renderer contract).
 <!-- copilot-message {"tools":["write (edit): 01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md"]} -->
 [Timestamp: 2026/12/15 17:13:42]
+
+**user**: create sesssion note.  update handoff document end conversation
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules.md"]} -->
+[Timestamp: 2026/12/15 17:29:48]
+
+**ai**: Done. Conversation ended.
+
+**Created session note**
+- [[Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules]] (`00_Admin_and_Decisions/Admin/Sessions/Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules.md`)
+
+**Updated handoff**
+- [[Handoff - Pipeline v5 Top-Down Proposal]] (`01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md`) — set latest session to 2026-12-15, updated status/date/tags, added 2026-12-15 clarifications (rename applied, capture model, HISL/S47), and added open next steps.
+
+**Context already recorded this session (for continuity)**
+- [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]
+- S47 **Harm Impact-Scope-Locus Cluster (HISL)** logged in [[v0.03.01 — Feature Roadmap and Change Ledger]] (top priority)
+<!-- copilot-message {"tools":["glob (search)","read (read): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md","read (read): 00_Admin_and_Decisions/Admin/Sessions/Session - 2026-12-13 Pipeline v5 Top-Down Settlement.md","write (edit): 00_Admin_and_Decisions/Admin/Sessions/Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules.md","edit (edit): 01_Harm_Ontology_Engine/_Indexes_and_Ledgers/Handoff - Pipeline v5 Top-Down Proposal.md"]} -->
+[Timestamp: 2026/12/15 17:29:48]

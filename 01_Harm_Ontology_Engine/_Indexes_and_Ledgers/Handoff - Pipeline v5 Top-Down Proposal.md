@@ -1,12 +1,12 @@
 ---
 type: session
 status: developing
-tags: [handoff, pipeline-v5, proposal, top-down]
+tags: [handoff, pipeline-v5, proposal, top-down, HISL]
 aliases: [Pipeline v5 Top-Down Handoff]
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-15
 workstream: Harm Ontology / pipeline v5 (top-down, tradition-attested classes)
-latest_session: "[[Session - 2026-12-13 Pipeline v5 Top-Down Settlement]]"
+latest_session: "[[Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules]]"
 parent_handoff: "[[Handoff - Harm Ontology]]"
 ---
 
@@ -20,6 +20,7 @@ parent_handoff: "[[Handoff - Harm Ontology]]"
 - The **stage table** is drafted, not accepted: [[Design Note - Pipeline v5 - Top-Down Stage Table]]. It settles the untraced-proposal verdict, the proposal-grade-field verdict and the disposition locus, and proposes the stage and gate mapping. The author has not yet accepted or amended it.
 - The **module function brief** is drafted alongside it: [[Design Note - Pipeline v5 - Module Function Brief]]. Eight modules, purpose / rationale / mechanics each, 02's deliberative sequence, and the remaining proposed or residual gates. It adds no decision and restates the stage table in the order the modules run.
 - The **design note** for v5 is [[Design Note - Pipeline v5 - Design Process and Test Results]], draft-in-design. Its §3 gap list and §5 open decisions still apply, and this proposal changes how several of them are answered.
+- **2026-12-15 framing/capture discussion** (recorded, not a stage-table amendment): [[Session - 2026-12-15 Pipeline v5 Top-Down Framing and Capture Rules]] and [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]]. New top-down framing (user 0–6 sketch) was discussed against [[Harm Category Pipeline Skill v5 Design Notes - Part 1 - Harm Identity and Category Subsumption Tests]]; capture rules and a 4-bucket proposed-HarmCategory record were clarified; no new stage/gate decision was settled into the stage table.
 
 ## Where we are
 - v4's bottom-up order produced, on the last run, a tree with no roster-attested parent: two editorial groupings over eight placed concepts. See [[Decisions_Log]] (2026-12-12, failed comparison).
@@ -55,11 +56,21 @@ Everything below was settled in the 2026-12-12/13 design conversation and is not
 
 02b's round 1 is one turn per member. With up to ~55 proposals from five members, one opening turn cannot cover the batch. The anchor is therefore **the member's proposal batch as a whole**, not one proposal, and the cap of three engagement turns per member per round is a structural under-coverage, not a tuning choice. Any stage table must say how batch-level anchoring is recorded. *Done, in the stage table §2:* one `proposal_batches[]` record per round, `turns[].batch_id` and `target_proposal_ids[]`, and a `batch_outcome` that lists the ids it dispositions.
 
+### Applied decisions / clarifications (2026-12-15, not stage-table amendments)
+
+4. **`ho:harmMechanism` renamed to `ho:harmCategoryMechanism` (applied).** Namespace stays `ho:` (schema/definition namespace; `hovoc:` is concept-instance namespace). "Assessed..." rename rejected because the property is category-level. Core schema (`ho-def.ttl`), v5 spec/modules/scripts/fixtures, and v5 stage table/module brief updated; v4/history not rewritten. v5 `CHANGELOG.md` Edit 3.
+5. **Capture model clarified (direction, pending stage-table integration).** Three layers: (1) citation/trace anchor, (2) placement-judgment evidence, (3) narrative-grounding material. Rule: capture evidence at proposal/admission time; compose metadata at 04. 04 is target-state a constrained renderer/validator (render only from frozen source-visible material + admitted placement/edge decisions; no outside reconstruction). Placement-independence test: finalize early only if true under retag/promote-to-top/move/merge. Field classification and 4-bucket proposed-HarmCategory record (A anchor, B 9-dimension judgment signature JSON, C early-finalized source-grounded narrative/provenance, D placement/process placeholders) recorded in [[Design Distillation - 2026-12-15 v5 Top-Down Framing and Capture Rules]].
+6. **HISL (S47) logged as TOP PRIORITY open issue.** Harm Impact-Scope-Locus Cluster: `ho:domainOfImpact` enum/meaning drift, `socialScope`, `developmentalAltitude`/Integral altitude, `moralCircle`, scope-validity axes, "harmful effect locus" (unmapped), note dims #1 Object Class / #9 Emergent Scope. Must be resolved before fixing `domain_of_impact` and mapping 9 signature dimensions. See [[v0.03.01 — Feature Roadmap and Change Ledger]] S47.
+
 ### Open — after the table
 
 1. **Decision 1B.** Recommended dropped, with the fallback and the three rows it changes stated in the stage table, §4. The `verbOfInjury` contradiction is resolvable either way by conditioning the obligation on `trace_attests`, not on `node_type`: a grouping names no injury, attested or editorial.
 2. **Rule 4's placement.** Recommended: move it out of "Core V5 Rules (apply to all stages)" into its own section, and drop "apply to all stages" from its heading, because the heading asserts the universality the rule denies. One-line edit, no effect on the table.
 3. **P7's containment axis.** Now required per grouping and used to resolve overlap; the axis vocabulary (`mechanism`, `locus`, `remedy`) is still a proposal, not a decision.
+4. **HISL/S47 (top priority).** Resolve domain/impact/scope/locus collisions and subject level (HarmCategory type vs lens/perspective vs assessed-harm instance) before mapping the 9 judgment-signature dimensions or revising `domain_of_impact`.
+5. **9-dimension-to-schema mapping.** Map note dims #1–#9 to existing `ho:` fields / derived values / proposal-only judgment fields / new schema candidates (esp. #2 Mechanism Type vs `ho:harmCategoryMechanism`; #1/#9 vs `ho:domainOfImpact`).
+6. **Proposal signature timing.** Decide required-at-candidate-admission / required-before-promotion / 04-composed-only for A/B/C/D buckets.
+7. **Conversation dynamics for 0–6 sketch.** Decide whether deliberation and generation co-occur in one turn or remain stage-separated; define record/gate shape.
 
 ## Next step
 
