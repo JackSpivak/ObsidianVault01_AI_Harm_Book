@@ -1,4 +1,4 @@
-# Module 02a: Polarity Classifier (v5.1, stage 02, between scan and organizing_capacity)
+# Module 02a: Clause Classifier (v5.1, stage 02, between scan and organizing_capacity)
 
 Runs after the scan (02) has recorded `raw_inventory[]` rows with `scan_schema_version: v5.1`, and before any `organizing_capacity` is accepted. Terms are defined in SKILL 2b and are referenced here by name only.
 
@@ -9,13 +9,13 @@ Runs after the scan (02) has recorded `raw_inventory[]` rows with `scan_schema_v
 ## Step 1 - Lexical flags (mechanical, script)
 Run `scripts/classify-lexical-flags.ps1` on the inventory. For each row it writes `setback_present`, `value_present`, `remedy_marker` (yes/no) from the SKILL 2b lexicon, matched against `excerpt_or_passage_pointer` (or `note` when the excerpt is empty). Flags are never typed by hand. Rows are not re-judged in this step.
 
-## Step 2 - Polarity (mechanical, unless the trigger applies)
+## Step 2 - Clause function (mechanical, unless the trigger applies)
 - If NOT (`setback_present=yes` AND `remedy_marker=yes`): set `clause_function` mechanically.
   - `setback_present=yes` and `remedy_marker=no` -> `clause_function: harm_occurring`.
   - `setback_present=no` -> `clause_function: no_harm_claim`.
 - If the trigger applies (`setback_present=yes` AND `remedy_marker=yes`): clause_function is judged in Step 3.
 
-## Step 3 - Polarity judgement (trigger rows only; fixed-prompt subagent)
+## Step 3 - Clause function and framing judgement (fixed-prompt subagents)
 Only rows meeting the trigger are sent. The subagent receives the row's `excerpt_or_passage_pointer` (or `note` if empty), the three flags, and the fixed question: "What is the net effect of this clause on the valued target, after resolving the operators? Answer `harm_occurring` (the clause describes harm to a valued target), `harm_prevention_aim` (the clause states an aim to reduce, prevent or avoid a harm), or `no_harm_claim`. Give the operator chain, e.g. `reduce o (disaster risk, losses in lives) -> prevention_goal`." It must return `clause_function` and `clause_chain` only. It must not change the excerpt, the flags, or any other field.
 
 Agreement check: the same trigger rows are judged by two independent subagent runs. Rows where the two runs disagree are recorded as `clause_disagreement: true` with both answers and are NOT silently resolved; they are listed for review in the stage summary.

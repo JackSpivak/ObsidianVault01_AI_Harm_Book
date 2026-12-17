@@ -22,7 +22,7 @@ Do not classify by grammar or clause length.
 
 RULE 2 - axis (required when organizing_capacity = yes): target | mechanism | bearer_scope | culpability | norm_source | process | other.
 
-RULE 2a - clause_function fields: for every hit, record `setback_present`, `value_present`, `remedy_marker` (each yes/no) as defined in SKILL 2b. Record `clause_function` (setback | prevention_goal | neutral) and `clause_chain` where the clause_function trigger in SKILL 2b applies. `organizing_capacity: yes` is allowed only when `value_present=yes` and `clause_function=setback` (SKILL 2b capacity precondition). Terms are defined in SKILL 2b; do not reinterpret them.
+RULE 2a - clause fields: for every hit, record `setback_present`, `value_present`, `remedy_marker` (each yes/no) as defined in SKILL 2b. Record `clause_function` (harm_occurring | harm_prevention_aim | no_harm_claim) and `clause_chain` where the clause_function trigger in SKILL 2b applies. `organizing_capacity: yes` is allowed only when `value_present=yes` and `clause_function=harm_occurring` and `framing=harm_statement` (SKILL 2b capacity precondition). Also record `framing` (harm_statement | remedy_goal | method | definition) for every hit. Terms are defined in SKILL 2b; do not reinterpret them.
 
 RULE 3 - disposition: yes -> candidate_grouping; no -> candidate_leaf; unclear -> needs_bridge. Also allowed: candidate_definition, duplicate (name it), not_harm_related (give reason).
 

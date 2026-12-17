@@ -1241,6 +1241,11 @@
                                                   "type": "string",
                                                   "description": "Defined in SKILL 2b. Operator chain recorded whenever clause_function was judged by the LLM (trigger: setback_present=yes AND remedy_marker=yes)."
                                                                                            },
+                                              "framing": {
+                                                  "type": "string",
+                                                  "enum": ["harm_statement","remedy_goal","method","definition"],
+                                                  "description": "Defined in SKILL 2b. Kind of statement. Required on v5.1 rows. organizing_capacity=yes requires harm_statement."
+                                              },
                                                                                   "category_form":  {
                                                                                                         "type":  "string",
                                                                                                         "enum":  [

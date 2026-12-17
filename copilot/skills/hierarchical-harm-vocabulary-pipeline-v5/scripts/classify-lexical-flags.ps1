@@ -26,6 +26,10 @@ $ErrorActionPreference = 'Stop'
 $SetbackTerms = @('destroy','damage','loss','losses','mortality','injur','displac','impair','diminish','deprive','disrupt','set back','harm','undermine','exposure','vulnerab','die','death','kill','ruin')
 $ValueTerms   = @('lives','life','health','livelihood','asset','service','development','well-being','wellbeing','property','economic','social','heritage','capacity','infrastructure','education','school','hospital')
 $RemedyTerms  = @('reduc','prevent','avoid','protect','build','increas','aim','target','strengthen','ensur','enhanc','invest','promot')
+# framing cues (SKILL 2b). Mechanical only where unambiguous; anything else is left null for the framing subagent.
+$DefinitionCues = @('is defined as','refers to','means ','is a potentially','a methodology','the term','defined as','is the ')
+$MethodCues     = @('methodology','systematically','assess','evaluat','record','share','publicly account','database','registry','monitor','early warning system','strategy','framework for')
+$RemedyAimCues  = @('aim','aimed at','in order to','so that','to protect','to prevent','to reduce','to build','to enhance','to strengthen')
 
 function Test-Terms([string]$text,[string[]]$terms){
   foreach($t in $terms){ if($text -match ('(?i)\b' + [regex]::Escape($t))){ return $true } }
@@ -47,6 +51,20 @@ foreach($r in $rows){
   $r | Add-Member -NotePropertyName setback_present -NotePropertyValue ($(if($s){'yes'}else{'no'})) -Force
   $r | Add-Member -NotePropertyName value_present   -NotePropertyValue ($(if($v){'yes'}else{'no'})) -Force
   $r | Add-Member -NotePropertyName remedy_marker   -NotePropertyValue ($(if($m){'yes'}else{'no'})) -Force
+  # framing: mechanical only when exactly one cue family fires; otherwise null (framing subagent judges).
+  $fdef = Test-Terms $text $DefinitionCues
+  $fmeth = Test-Terms $text $MethodCues
+  $faim = Test-Terms $text $RemedyAimCues
+  $fam = @(@($fdef,$fmeth,$faim) | Where-Object { $_ }).Count
+  $framing = $null; $basis = $null
+  if($fam -eq 1){
+    if($fdef){ $framing = 'definition'; $basis='single_cue_definition' } elseif($fmeth){ $framing = 'method'; $basis='single_cue_method' } else { $framing = 'remedy_goal'; $basis='single_cue_remedy_aim' }
+  }
+  # NOTE: no cue-free default. A cue-free row is NOT presumed harm_statement: the sample showed the cue
+  # lexicon has poor recall (definitions and bare-infinitive aims are missed). Such rows stay null and
+  # go to the framing subagent (prompts/v51-framing-subagent.md). Only a single unambiguous cue is mechanical.
+  $r | Add-Member -NotePropertyName framing -NotePropertyValue $framing -Force
+  $r | Add-Member -NotePropertyName framing_basis -NotePropertyValue $basis -Force
   if($s -and $m){
     # clause_function trigger: judged by module 02a Step 3 (subagent). Left null here.
     $r | Add-Member -NotePropertyName clause_function -NotePropertyValue $null -Force
