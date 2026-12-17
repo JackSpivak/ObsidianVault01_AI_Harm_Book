@@ -1,4 +1,4 @@
-﻿---
+---
 fileClass: Idea
 type: note
 status: developing
