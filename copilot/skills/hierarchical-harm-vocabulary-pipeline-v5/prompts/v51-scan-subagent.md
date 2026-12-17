@@ -22,6 +22,8 @@ Do not classify by grammar or clause length.
 
 RULE 2 - axis (required when organizing_capacity = yes): target | mechanism | bearer_scope | culpability | norm_source | process | other.
 
+RULE 2a - polarity fields: for every hit, record `setback_present`, `value_present`, `remedy_marker` (each yes/no) as defined in SKILL 2b. Record `polarity` (setback | prevention_goal | neutral) and `polarity_chain` where the polarity trigger in SKILL 2b applies. `organizing_capacity: yes` is allowed only when `value_present=yes` and `polarity=setback` (SKILL 2b capacity precondition). Terms are defined in SKILL 2b; do not reinterpret them.
+
 RULE 3 - disposition: yes -> candidate_grouping; no -> candidate_leaf; unclear -> needs_bridge. Also allowed: candidate_definition, duplicate (name it), not_harm_related (give reason).
 
 RULE 4 - EXCERPT (this is the rule that failed before; follow it exactly):

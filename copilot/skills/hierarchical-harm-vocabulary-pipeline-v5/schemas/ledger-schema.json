@@ -1216,6 +1216,30 @@
                                               "scan_schema_version": {
                                                   "type": "string",
                                                   "description": "Set to v5.1 on hits scanned under the organizing_capacity rule. Absent on legacy rows."
+                                              },
+                                              "setback_present": {
+                                                  "type": "string",
+                                                  "enum": ["yes","no"],
+                                                  "description": "Defined in SKILL 2b. Required on v5.1 rows. A setback term acts on a valued target in the clause."
+                                              },
+                                              "value_present": {
+                                                  "type": "string",
+                                                  "enum": ["yes","no"],
+                                                  "description": "Defined in SKILL 2b. Required on v5.1 rows. A valued target is the object of the setback or of its remedy."
+                                              },
+                                              "remedy_marker": {
+                                                  "type": "string",
+                                                  "enum": ["yes","no"],
+                                                  "description": "Defined in SKILL 2b. Required on v5.1 rows. A remedy or aim term is present."
+                                              },
+                                              "polarity": {
+                                                  "type": "string",
+                                                  "enum": ["setback","prevention_goal","neutral"],
+                                                  "description": "Defined in SKILL 2b. Net effect after resolving operators. Required on v5.1 rows; derived mechanically unless the polarity trigger applies."
+                                              },
+                                              "polarity_chain": {
+                                                  "type": "string",
+                                                  "description": "Defined in SKILL 2b. Operator chain recorded whenever polarity was judged by the LLM (trigger: setback_present=yes AND remedy_marker=yes)."
                                                                                            },
                                                                                   "category_form":  {
                                                                                                         "type":  "string",

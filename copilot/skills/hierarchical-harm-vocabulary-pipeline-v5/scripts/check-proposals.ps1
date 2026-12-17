@@ -134,6 +134,12 @@ foreach($inv in $inventory){
     $disp=[string]$inv.disposition
     if($oc -eq 'yes' -and $disp -eq 'candidate_leaf'){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes cannot be candidate_leaf") }
     if($oc -eq 'no' -and $disp -eq 'candidate_grouping'){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=no cannot be candidate_grouping") }
+    # Polarity fields (SKILL 2b): required on v5.1 rows; capacity precondition enforced.
+    foreach($pf in @('setback_present','value_present','remedy_marker')){ $pv=[string]$inv.$pf; if($pv -notin @('yes','no')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid $pf '$pv'") } }
+    $pol=[string]$inv.polarity
+    if($pol -notin @('setback','prevention_goal','neutral')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid polarity '$pol'") }
+    if([string]$inv.setback_present -eq 'yes' -and [string]$inv.remedy_marker -eq 'yes' -and -not (NonEmpty ([string]$inv.polarity_chain))){ $failures.Add("G-P2: inventory '$iid' has setback+remedy so polarity is judged, but polarity_chain is empty") }
+    if($oc -eq 'yes' -and ([string]$inv.value_present -ne 'yes' -or $pol -ne 'setback')){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes requires value_present=yes and polarity=setback (got value_present='$($inv.value_present)', polarity='$pol')") }
   } else { $legacyInv++ }
 }
 $selections = Get-Array $ledger 'proposal_selection'
