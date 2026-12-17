@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":79058,"contextWindow":200000,"updatedAt":1797495825410}'
+usage: '{"usedTokens":94377,"contextWindow":200000,"updatedAt":1797496236653}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -1739,3 +1739,75 @@ I can fold this into the v5.1 skill/gate notes as a single rule (vault edit) if 
 
 When you’re ready to execute, the natural place to codify this is a small v5.1 skill note/gate-lane update (and then apply in ros-02 mining).
 [Timestamp: 2026/12/17 01:23:25]
+
+**user**: also be sure to package this as part of whatever aggregated single source ruleset it belongs in.  it might need to be executed on initial read of a document (or not) but certainly before our previous small context windows
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:25:33]
+
+**ai**: Understood (not executing). Placement/packaging:
+
+- **Single source of truth:** put this in the v5.1 skill’s aggregated ruleset ([[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL]]) as one rule block (e.g. “Ambiguous outcome-term polarity inference”), not as per-source notes or scattered prompt tweaks. The gate script only enforces checkable fields; the inference rule belongs in the skill ruleset that governs extraction/judgement.
+- **Pipeline order:** Stage A runs **before** the existing small context-window clause/framing/axis judgements.  
+  - On initial document/passage read (or first pass over candidate passages): detect ambiguous terms (`impact/effect/consequence/outcome/change/affected` etc.) → open wide window (target paragraph ±1 paragraph / fallback char-sentence window) → resolve polarity (`inferred_adverse|inferred_beneficial|mixed|unclear`) with cues/scope.  
+  - Persist the resolved polarity annotation on the passage/row.  
+  - Then run Stage B small-window extraction/judgement using that annotation (so “impact” is already disambiguated).  
+- **Dependency rule:** no small-window harm extraction for an ambiguous-term passage unless Stage A polarity is resolved (or explicitly `unclear` → review, not promoted).
+- **Scope:** local to passage/section instance; never global to the document.
+
+When you say go, I’ll add it as one consolidated rule block in the v5.1 SKILL (and only touch the gate if we add a checkable field).
+[Timestamp: 2026/12/17 01:25:33]
+
+**user**: go
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:25:57]
+
+**ai**: Packaged as a single rule block in the aggregated ruleset ([[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL]]) — no per-source variants.
+
+**Changed (vault diff):** `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md`
+- Added **2c. Ambiguous Outcome-Term Polarity Inference (before small-window judgement)** under Core V5 Rules (the single source of truth).
+- Added a pointer in the existing **Context window (mandatory)** rule: when an ambiguous outcome term is present, apply 2c before small-window judgement.
+
+**What 2c codifies (as you specified):**
+- Stage A (wide window, runs first / on initial passage read before small-window extraction): target paragraph ±1 paragraph (fallback ±N sentences/chars, recorded) → resolve local polarity for ambiguous terms (`impact/effect/consequence/outcome/change/affected` etc.) as `inferred_adverse|inferred_beneficial|mixed|unclear`, with cues/scope/window recorded.
+- Stage B (small window, after Stage A): normal small context-window judgement/extraction carries the resolved Stage A polarity; no polarity re-inference from the small window alone.
+- Dependency: no small-window harm extraction/oc/axis judgement for an ambiguous-term passage until Stage A is resolved; `mixed/unclear` => review/`needs_bridge`, not promoted.
+- Provenance: keep the source term; record polarity as inference.
+
+Not executed against rows/docs (rule only).
+<!-- copilot-message {"tools":["Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md\" -Raw | Select-Object -First 1 | Out-Null; (Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md\").Count (execute)","$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md\"; $lines[0..120] -join \"`n\" (execute)","$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md\"; for($i=0;$i -lt $lines.Count;$i++){ if($lines[$i] -match 'Context window|small context|Stage 2|02-domain|clause_function judgement|framing'){ Write-Host (\"LINE {0}: {1}\" -f ($i+1), $lines[$i]) } } (execute)","$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md\"; $lines[63..75] -join \"`n\" (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:25:57]
+
+**user**: is that all that is necessary for comprehensive update of skill?  do we need to capture the context paragraphs anywhere for processing?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:29:02]
+
+**ai**: No — SKILL.md is the right single source for the rule, but it’s not the full implementation/update. Two gaps:
+
+1. **Context paragraphs/windows are not captured as a defined processing artifact.** Rule 2c/2b now require wide and small windows, but the pipeline doesn’t store them in a stable place:
+   - `modules/02-domain-enumerator.md` requires `excerpt_or_passage_pointer`/`source_file` but **does not** require storing `context_before/context_after` (small window) or Stage A wide-window text/scope.
+   - `schemas/ledger-schema.json` has `excerpt_or_passage_pointer` but **no** `context_before`, `context_after`, or polarity fields.
+   - In practice this fell back to a temp `all_context.json` (scratch) — so the judgement input isn’t auditable in the ledger/inventory.
+
+2. **Other rule carriers aren’t aligned.**
+   - `modules/02-domain-enumerator.md` (inventory/extraction workflow): no 2c reference; no “run Stage A before small-window extraction”; no capture fields.
+   - `prompts/v51-axis-subagent.md`: has small context window, but no Stage A polarity input/carry-forward.
+   - `prompts/v51-framing-subagent.md`: has small context window, but no Stage A polarity input.
+   - `prompts/v51-polarity-subagent.md` (clause_function prompt, name is a bit misleading): **missing the mandatory before/after context window entirely** and no Stage A polarity.
+   - `prompts/v51-scan-subagent.md`: no Stage A note (initial read is where Stage A can run).
+
+**What needs to be captured (minimum):**
+- Small window (Stage B input): `context_before`, `context_after`, `context_source_file`, boundary markers (`NONE` when absent).
+- Stage A (wide window) resolution: `ambiguous_terms[]`, `stageA_window_before`, `stageA_window_after` (or paragraph refs/offsets), `impact_polarity` (`inferred_adverse|inferred_beneficial|mixed|unclear`), `inference_cues[]`, `polarity_scope`, `window_used`.
+- Carry-forward: `stageA_resolved=true/false` (or equivalent) so small-window judgement can be blocked when unresolved.
+
+I can apply this comprehensively now (module 02 + the 4 prompts + minimal schema/inventory fields), keeping SKILL.md as the single rule source and making the others reference it. Shall I go?
+<!-- copilot-message {"tools":["$files = @('copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md','copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md','copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json'); foreach($f in $files){ if(Test-Path $f){ Write-Host \"=== $f ===\"; $lines=Get-Content $f; Write-Host \"lines=$($lines.Count)\" } else { Write-Host \"MISSING $f\" } } (execute)","Select-String -Path \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md\" -Pattern \"context window|ambiguous|impact|polarity|before|after|excerpt\" | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber,$_.Line } | Select-Object -First 40 (execute)","Select-String -Path \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md\" -Pattern \"context|impact|polarity|ambiguous|before|after\" | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber,$_.Line } | Select-Object -First 40 (execute)","Select-String -Path \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json\" -Pattern \"context_before|context_after|impact_polarity|excerpt_or_passage_pointer\" | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber,$_.Line } | Select-Object -First 40 (execute)","Get-ChildItem \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts\" -Name (execute)","Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md\" -Raw (execute)","Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md\" -Raw (execute)","Select-String -Path \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-scan-subagent.md\" -Pattern \"context|polarity|impact|before|after|window\" | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber,$_.Line } | Select-Object -First 30 (execute)"]} -->
+[Timestamp: 2026/12/17 01:29:02]
+
+**user**: yes
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:30:51]
+
+**ai**: 
+<!-- copilot-message {"tools":["$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md\"; $lines[40..110] -join \"`n\" (execute)","$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md\"; $lines[0..42] -join \"`n\" (execute)","Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-scan-subagent.md\" -Raw (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md"]} -->
+[Timestamp: 2026/12/17 01:30:51]

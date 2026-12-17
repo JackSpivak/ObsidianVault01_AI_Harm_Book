@@ -5,8 +5,16 @@ Use this for trigger rows only: rows where `setback_present=yes` AND `remedy_mar
 ---
 You are judging the net clause_function of ONE clause for a harm-inventory pipeline. You are not scanning a text and you are not changing any other field.
 
-CLAUSE (verbatim, from the row's `excerpt_or_passage_pointer`; if empty, from `note`):
+CLAUSE (verbatim target; judge this only, from the row's `excerpt_or_passage_pointer`; if empty, from `note`):
 {{CLAUSE}}
+
+CONTEXT (surrounding text from the same `source_file`; required input, not optional; see SKILL 2b):
+- CONTEXT_BEFORE: {{CONTEXT_BEFORE}} (or `NONE` if the target is the first sentence/item in the source)
+- CONTEXT_AFTER: {{CONTEXT_AFTER}} (or `NONE` if the target is the last sentence/item in the source)
+
+Context rule (mandatory): always provide at least one sentence (or equivalent paragraph/list item) before and one after the target, when present. A target sentence is never judged alone. If the target is at a source boundary, include the available side and mark the missing side `NONE` (not an error). If neither side exists and the target cannot be classified on its own, return `clause_function: "no_harm_claim"` and `clause_chain: "insufficient_context"`.
+
+STAGE A POLARITY (SKILL 2c; required when ambiguous outcome terms are present): ambiguous_terms={{AMBIGUOUS_TERMS}}; impact_polarity={{IMPACT_POLARITY}}; inference_cues={{INFERENCE_CUES}}; stageA_resolved={{STAGEA_RESOLVED}}. If ambiguous terms are present and stageA_resolved is not true, do not judge; return `clause_function: "no_harm_claim"` and `clause_chain: "blocked_unresolved_ambiguity"`. Use resolved polarity as context; do not re-infer polarity from the small window alone.
 
 FLAGS (already computed by script, do not change): setback_present=yes, remedy_marker=yes, value_present={{VALUE_PRESENT}}
 
