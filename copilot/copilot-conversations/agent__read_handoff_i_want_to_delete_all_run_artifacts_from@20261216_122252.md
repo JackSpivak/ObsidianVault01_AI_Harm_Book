@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":95139,"contextWindow":200000,"updatedAt":1797475701245}'
+usage: '{"usedTokens":100856,"contextWindow":200000,"updatedAt":1797475948148}'
 ---
 
 **user**: read handoff
@@ -2794,6 +2794,11 @@ No files were moved/bookmarked and nothing was logged in [[00_Admin_and_Decision
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
 [Timestamp: 2026/12/16 19:49:37]
 
-**ai**: 
-<!-- copilot-message {"tools":["Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*hovoc-v5-risk-council-20261216-3a9d*' | Select-Object -ExpandProperty Name; Write-Output '---'; Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*handoff*' | Select-Object -Last 10 -ExpandProperty Name (execute)","Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*v5*handoff*' | Select-Object -ExpandProperty Name; Write-Output '==='; Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*v5*session*' | Select-Object -ExpandProperty Name (execute)","Get-Content -Path 'copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.handoff-03b.md' -TotalCount 80 (execute)","write (edit)"]} -->
+**ai**: Created:
+
+- [copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.session.md](copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.session.md) — session record (run state, v5.1 scratch work, packaged rule/skill changes, scratch artifacts, blockers, next steps).
+- [copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.handoff-02-v51-scratch.md](copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.handoff-02-v51-scratch.md) — pipeline handoff (stage 02 / v5.1 scratch comparison; carry-forward blockers, must-not-do rules, next operator actions).
+
+Both reflect the same state: main ledger untouched, v5.1 scratch temp-only (`gate12`, 17 failures), G-P0 still blocked, no decisions logged.
+<!-- copilot-message {"tools":["Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*hovoc-v5-risk-council-20261216-3a9d*' | Select-Object -ExpandProperty Name; Write-Output '---'; Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*handoff*' | Select-Object -Last 10 -ExpandProperty Name (execute)","Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*v5*handoff*' | Select-Object -ExpandProperty Name; Write-Output '==='; Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*v5*session*' | Select-Object -ExpandProperty Name (execute)","Get-Content -Path 'copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.handoff-03b.md' -TotalCount 80 (execute)","write (edit): copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.session.md","write (edit): copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.handoff-02-v51-scratch.md"]} -->
 [Timestamp: 2026/12/16 19:49:37]
