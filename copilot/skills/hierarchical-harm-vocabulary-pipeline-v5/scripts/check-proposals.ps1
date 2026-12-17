@@ -140,7 +140,8 @@ foreach($inv in $inventory){
     if($pol -notin @('harm_occurring','harm_prevention_aim','no_harm_claim')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid clause_function '$pol'") }
     if([string]$inv.setback_present -eq 'yes' -and [string]$inv.remedy_marker -eq 'yes' -and -not (NonEmpty ([string]$inv.clause_chain))){ $failures.Add("G-P2: inventory '$iid' has setback+remedy so clause_function is judged, but clause_chain is empty") }
     $fr=[string]$inv.framing
-    if($fr -notin @('harm_statement','remedy_goal','method','definition')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid framing '$fr'") }
+    if($fr -notin @('harm_statement','remedy_goal','method','definition','unclear')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid framing '$fr'") }
+    elseif($fr -eq 'unclear'){ $failures.Add("G-P2: inventory '$iid' (v5.1) framing is unclear (needs context or ruling); not eligible as organizing_capacity") }
     if($oc -eq 'yes' -and ([string]$inv.value_present -ne 'yes' -or $pol -ne 'harm_occurring' -or $fr -ne 'harm_statement')){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes requires value_present=yes, clause_function=harm_occurring, framing=harm_statement (got '$($inv.value_present)', '$pol', '$fr')") }
   } else { $legacyInv++ }
 }

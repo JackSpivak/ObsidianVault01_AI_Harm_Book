@@ -1243,8 +1243,8 @@
                                                                                            },
                                               "framing": {
                                                   "type": "string",
-                                                  "enum": ["harm_statement","remedy_goal","method","definition"],
-                                                  "description": "Defined in SKILL 2b. Kind of statement. Required on v5.1 rows. organizing_capacity=yes requires harm_statement."
+                                                  "enum": ["harm_statement","remedy_goal","method","definition","unclear"],
+                                                  "description": "Defined in SKILL 2b. Kind of statement. Required on v5.1 rows; 'unclear' is a valid recorded value when context is insufficient but blocks eligibility and should be reviewed. organizing_capacity=yes requires harm_statement."
                                               },
                                                                                   "category_form":  {
                                                                                                         "type":  "string",
