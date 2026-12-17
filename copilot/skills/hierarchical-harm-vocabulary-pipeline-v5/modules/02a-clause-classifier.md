@@ -18,6 +18,8 @@ Run `scripts/classify-lexical-flags.ps1` on the inventory. For each row it write
 ## Step 3 - Clause function and framing judgement (fixed-prompt subagents)
 Only rows meeting the trigger are sent. The subagent receives the row's `excerpt_or_passage_pointer` (or `note` if empty), the three flags, and the fixed question: "What is the net effect of this clause on the valued target, after resolving the operators? Answer `harm_occurring` (the clause describes harm to a valued target), `harm_prevention_aim` (the clause states an aim to reduce, prevent or avoid a harm), or `no_harm_claim`. Give the operator chain, e.g. `reduce o (disaster risk, losses in lives) -> prevention_goal`." It must return `clause_function` and `clause_chain` only. It must not change the excerpt, the flags, or any other field.
 
+For framing (and for clause judgement when the excerpt is ambiguous), include surrounding context from the same `source_file` when present: preceding and following sentence(s). Absence of one side (first/last sentence, section boundary, missing neighbour) is not an error; use the available side. If neither side is available and the target cannot be framed alone, return `unclear` with `framing_reason: insufficient_context`. Judge the target statement only; do not classify the context.
+
 Agreement check: the same trigger rows are judged by two independent subagent runs. Rows where the two runs disagree are recorded as `clause_disagreement: true` with both answers and are NOT silently resolved; they are listed for review in the stage summary.
 
 ## Step 4 - Write back

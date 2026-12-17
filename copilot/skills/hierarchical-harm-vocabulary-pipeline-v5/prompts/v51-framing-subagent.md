@@ -5,8 +5,14 @@ Use this for rows whose `framing` the script left null (`scripts/classify-lexica
 ---
 You are classifying the FRAMING of ONE statement from a harm-inventory pipeline. You are not scanning a text.
 
-STATEMENT (verbatim from the row's `excerpt_or_passage_pointer`; if empty, from `note`; if both are empty, answer `unclear` with reason "no text"):
+STATEMENT (verbatim from the row's `excerpt_or_passage_pointer`; the target to classify; if empty, from `note`; if both are empty, answer `unclear` with reason "no text"):
 {{STATEMENT}}
+
+CONTEXT (surrounding text from the same `source_file`, when present; use it to understand what the target does in its paragraph, but judge the TARGET only):
+- CONTEXT_BEFORE: {{CONTEXT_BEFORE}} (or empty if none)
+- CONTEXT_AFTER: {{CONTEXT_AFTER}} (or empty if none)
+
+Context rule (conditional): use preceding/following sentence(s) when present. If the target is the first or last sentence, or a neighbour is unavailable, use the available side; absence of one side is not an error. If neither side is available and the target cannot be framed on its own, answer `unclear` with `framing_reason: insufficient_context`.
 
 ROW FLAGS (already computed, do not change): setback_present={{SETBACK}}, value_present={{VALUE}}, remedy_marker={{REMEDY}}, clause_function={{CLAUSE_FUNCTION}}
 
@@ -29,8 +35,5 @@ Agreement: this prompt is run twice per row. Rows where the two answers differ a
 
 Batching: judged in batches under SKILL `batch_contract` (25 rows per batch). Do not restate the thresholds; follow the contract.
 
-## Context variant (test: sentence before and after)
-Use this variant ONLY for the context test. Everything above still applies; the one change is the input:
-- STATEMENT is the target sentence (the row's excerpt), copied verbatim.
-- CONTEXT_BEFORE and CONTEXT_AFTER are the surrounding text from the same source. They are for understanding what the target does in its paragraph. Judge the framing of the TARGET only; do not classify the context.
-- If context changes the reading, use it. If it does not, answer from the target alone.
+## Context input (default)
+The input above includes CONTEXT_BEFORE/CONTEXT_AFTER when present. This is the default, not a test variant. Judge the TARGET statement; use context only to resolve what the target is doing.

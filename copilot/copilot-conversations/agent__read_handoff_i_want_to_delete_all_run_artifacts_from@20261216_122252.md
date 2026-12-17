@@ -3,11 +3,11 @@ epoch: 1797448972540
 mode: agent
 backendId: opencode
 sessionId: "ses_d7fb724afffeJ64b4UmARkTRiL"
-model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
+model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":334947,"contextWindow":1000000,"updatedAt":1797470611806}'
+usage: '{"usedTokens":26568,"contextWindow":200000,"updatedAt":1797471161979}'
 ---
 
 **user**: read handoff
@@ -2416,3 +2416,39 @@ Judgements (target-only framing, context used where it clarifies):
 **ai**: **Error:** Internal error: Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
 more message: Internal error: Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
 [Timestamp: 2026/12/16 18:29:58]
+
+**user**: resume
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 18:30:22]
+
+**ai**: **First/last-sentence question:** No special exception is needed. The rule should be written as *conditional*, not as a required pair:
+
+- Use the preceding and following sentence(s) from the same `source_file` **when present**.
+- If the target is the first or last sentence (or the file has no neighbour on one side), use the available side; absence of one side is not an error.
+- If neither side is available and the target cannot be framed on its own, return `unclear` with `framing_reason: insufficient_context`.
+
+So the “exception” is just “when present.” I’d avoid a named first/last-sentence branch in the prompt, because it invites special handling; the same condition covers headings, one-line files, and section boundaries.
+
+**Context test (resumed, both runs finished):** 10 of the 16 framing disagreements had text and were located in source; the other 6 were empty-excerpt rows (`needs_bridge`, not a framing question). I ran the same two-run framing prompt on those 10, changing only the input to include `CONTEXT_BEFORE`/`CONTEXT_AFTER` and judging the target sentence.
+
+- `contextA.json`: 10 rows (`harm_statement 2, remedy_goal 3, method 1, definition 1, unclear 3`)
+- `contextB.json`: 10 rows (`harm_statement 2, remedy_goal 4, method 1, definition 1, unclear 2`)
+- Agreement with context: **9/10 (90%)** (these same 10 were 0/10 by definition before, since they were the disagreement set).
+
+Row results:
+- Agree: `INV-V51-SND-040` method/method; `INV-V51-A15-009` unclear/unclear; `INV-V51-A15-016` harm_statement/harm_statement; `INV-V51-A15-029` remedy_goal/remedy_goal; `INV-V51-A15-039` remedy_goal/remedy_goal; `INV-V51-HLT-001` unclear/unclear; `INV-V51-SCI-001` remedy_goal/remedy_goal; `INV-V51-SCI-002` harm_statement/harm_statement; `INV-V51-SCI-036` definition/definition.
+- Disagree: `INV-V51-REP-005` unclear (A) vs remedy_goal (B).
+
+**What this means (carefully):** context helped convergence a lot on this small set, but it’s only 10 rows and they were pre-selected disagreements, so it’s evidence for “context helps”, not a full accuracy proof. The 6 empty-excerpt rows remain unresolved by rule (they should be `needs_bridge`). The 1 remaining disagreement (`REP-005`) and the 2 clause disagreements (`INV-V51-SND-001`, `INV-V51-REP-001`) still need your ruling; I haven’t resolved them.
+
+If you want, I can package this into the v5.1 framing rule/prompt/module now (conditional surrounding context, “when present”; empty/insufficient context -> `unclear`/`needs_bridge` as appropriate) and rerun only the affected rows under the `batch_contract`.
+<!-- copilot-message {"tools":["$tmp=Join-Path $env:TEMP 'v51-context'; $a=[System.IO.File]::ReadAllText((Join-Path $tmp 'contextA.json')) | ConvertFrom-Json; $b=[System.IO.File]::ReadAllText((Join-Path $tmp 'contextB.json')) | ConvertFrom-Json; $bm=@{}; foreach($r in $b){ $bm[[string]$r.inventory_id]=$r }; $agree=0; $rows=New-Object System.Collections.Generic.List[string]; foreach($r in $a){ $id=[string]$r.inventory_id; $o=$bm[$id]; $fa=[string]$r.framing; $fb=[string]$o.framing; $mark=if($fa -eq $fb){$agree++; 'AGREE'}else{'DISAGREE'}; $rows.Add(('{0}: A={1} B={2} [{3}]' -f $id,$fa,$fb,$mark)) }; Write-Output (\"agree={0} of {1} ({2:P0})\" -f $agree,@($a).Count,($agree/@($a).Count)); $rows | ForEach-Object { Write-Output $_ } (execute)"]} -->
+[Timestamp: 2026/12/16 18:30:22]
+
+**user**: resume
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 18:32:42]
+
+**ai**: 
+<!-- copilot-message {"tools":["$path='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md'; $t=[System.IO.File]::ReadAllText((Join-Path (Get-Location) $path)); # show from Context variant to end $i=$t.IndexOf('## Context variant'); if($i -lt 0){'not found'} else { $t.Substring($i) } (execute)","$path='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md'; $t=[System.IO.File]::ReadAllText((Join-Path (Get-Location) $path)); $t.Substring(0,[Math]::Min(900,$t.Length)) (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md","$path='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02a-clause-classifier.md'; $t=[System.IO.File]::ReadAllText((Join-Path (Get-Location) $path)); # show around framing $i=$t.IndexOf('## Framing'); if($i -lt 0){ $i=$t.IndexOf('framing') }; $t.Substring([Math]::Max(0,$i-20),[Math]::Min(900,$t.Length-[Math]::Max(0,$i-20))) (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02a-clause-classifier.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md"]} -->
+[Timestamp: 2026/12/16 18:32:42]
