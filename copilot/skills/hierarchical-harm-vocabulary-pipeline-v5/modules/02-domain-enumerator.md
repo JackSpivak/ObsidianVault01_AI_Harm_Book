@@ -9,7 +9,7 @@ Produce the proposal batch and its evidence in two passes, without writing conce
 - **Offer count (both passes, one rule):** each member offers **3-5** proposals per round, in each of Pass A (groupings) and Pass B (leaves). Five is a cap, not a quota. A member offering fewer than 3 must record a `proposal_shortfall` (`target: 3`, `offered`, `reason`, `stop_condition`); no re-offer to fill it.
 - **Distinctness set:** "distinct from existing" means distinct from this run's admitted concepts only. Prior runs and named vocabularies are not compared.
 - **Tradition boundary (G-P1):** A proposal's source must fall inside the proposing member's `tradition_boundary` (roster). Persona drift and out-of-boundary citation are validity failures.
-- **Commentary quotes (G-P1):** Commentary may discover loci. A `quote_record` may come from commentary only if it carries `via_commentary` (commentary title, passage, and the foundational text and locator it cites). The foundational text must be in the member's boundary as `kind: foundational`, and the quote is checked against that foundational text, not the commentary's wording. A commentary claim not stated by the foundational text must be marked as interpretation in `boundary_statement` or `harm_reading.interpretation`.
+- **Commentary quotes (G-P1):** Commentary may discover loci. A `quote_record` may come from commentary only if it carries `via_commentary` (commentary title, passage, and the foundational text and locator it cites). The foundational text must be in the member's boundary as `kind: foundational`, and the quote is checked against that foundational text, not the commentary's wording. In v5.1 the gate runs the verbatim substring check against the foundational `source_file` (never the commentary file); a commentary-wording quote fails. A commentary claim not stated by the foundational text must be marked as interpretation in `boundary_statement` or `harm_reading.interpretation`.
 - **Textual Provenance Gate:** A grouping proposal must cite a passage that states the grouping/division or the target valuation used by the harm-reading bridge (`trace_attests: grouping`). A leaf proposal must cite a passage that attests the harm instance/mechanism (`trace_attests: instance`). A proposal whose own trace fails is rejected in place (`textual_provenance_fail`) and counted in `rejection_summary`; a weak tag is handled at admission as an edge decision, not by deleting the sourced proposal.
 - **Split Discovery from Deliberation/Admission:** 02 records proposals only. No cross-examination, no turns, no `concepts`, no `broader_ids`/edges.
 
@@ -52,7 +52,8 @@ Write all candidate groupings/leaves/definitions into inventory before hierarchy
 - `inventory_id` (deterministic, e.g. `INV-[MEMBER]-001`)
 - `member_id`, `source_text`, `locator`
 - `signal_type` (`division` | `target` | `harm` | `structure` | `definition`)
-- `excerpt_or_passage_pointer` (verbatim excerpt or precise locator)
+- `excerpt_or_passage_pointer` (v5.1: a contiguous verbatim span copied from the cited source file, whitespace may be normalised). A locator alone is NOT a valid excerpt. If no verbatim span can be found, leave this field empty and set `disposition: needs_bridge` with the `locator` filled. Paraphrase is never stored in this field; it goes in `note` only.
+- `source_file` (v5.1, required with any non-empty excerpt): the file name the excerpt was copied from, so the gate can check it.
 - `disposition`
 - provisional placement: `proposed_level` (`top_organizing` | `child` | `grandchild` | `unknown`), `proposed_parent_id` (optional), `axis` (`target` | `mechanism` | `bearer_scope` | `culpability` | `norm_source` | `process` | `other`), `relation_to_existing` (`root_sibling` | `child` | `grandchild` | `cross_axis` | `duplicate_candidate` | `unknown`)
 - `note`
@@ -78,7 +79,7 @@ Inventory completeness comes from coverage; hierarchy comes after inventory. Do 
      - `valued_target`
      - `setback_form` (diminishment | destruction | obstruction | ruin | deprivation | mixed | unspecified, as supported)
      - `bearer_or_scope`
-     - `text_support` (`direct` | `interpretive_bridge`)
+     - `text_support` (`direct` | `interpretive_bridge`). `direct` may be used only when the supporting span is a verbatim substring of its source file (gate-checked). Any reading not supported by such a span is `interpretive_bridge` and requires `interpretation`.
      - `interpretation` (required when `text_support=interpretive_bridge`; otherwise optional)
    - `harm_category_mechanism`, `harm_category_target_of_impact`, `harm_category_dimension_of_impact` (optional for grouping; include when source states them)
    - `judgment_signature` (minimal structured block)
@@ -91,7 +92,7 @@ Inventory completeness comes from coverage; hierarchy comes after inventory. Do 
    - `containment_axis`: `mechanism` | `locus` | `remedy` | `axis_unstated` (legacy compatibility; keep aligned with `axis`)
    - `status`, `rejection_reason`
 5. **Category articulation rule (G-P1):** `prefLabel` must articulate a harm category (setback + valued target + bearer/scope when stated). Do not use a bare target or distinction as `prefLabel` (`External goods`, `Body`, `Written/unwritten`). If the source states a target division directly, record the bridge in `harm_reading` and articulate the category as `Setbacks to ...` only when that bridge is justified.
-6. **Passage rule (G-P1):** `quote_record.words` must be a contiguous verbatim span from the cited foundational text containing the whole divided and the parts/categories named (for divisions), plus local context showing harm/wrong/setback relevance. A locator-only paraphrase fails.
+6. **Passage rule (G-P1, v5.1):** `quote_record.words` must be a contiguous verbatim span from the cited foundational text (`quote_record.source_file`), containing the whole divided and the parts/categories named (for divisions), plus local context showing harm/wrong/setback relevance. The proposal's quote must trace to an inventory row whose `excerpt_or_passage_pointer` is a verified verbatim span; a quote with no verified inventory source fails. A locator-only paraphrase fails. The gate checks the substring against `source_file` mechanically (`check-proposals.ps1 -SourceDir`).
 7. A member with fewer than 3 groupings records a `proposal_shortfall` (`target: 3`, `offered`, `reason`, `stop_condition`).
 8. **G-P1 at write time:** reject in place any proposal with missing minimum fields, non-resolving/non-contiguous quote record, non-permitted `trace_attests`, source outside `tradition_boundary`, missing harm-category articulation, or missing `harm_reading`/`axis` for a grouping. Record reason and increment `rejection_summary`.
 
