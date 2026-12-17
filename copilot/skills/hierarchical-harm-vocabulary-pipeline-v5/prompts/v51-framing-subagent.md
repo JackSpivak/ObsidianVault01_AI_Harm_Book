@@ -28,3 +28,9 @@ OUTPUT (JSON only, no other fields):
 Agreement: this prompt is run twice per row. Rows where the two answers differ are recorded with `framing_disagreement: true` and both answers, and are NOT silently resolved. Rows answered `unclear` by either run are listed for review.
 
 Batching: judged in batches under SKILL `batch_contract` (25 rows per batch). Do not restate the thresholds; follow the contract.
+
+## Context variant (test: sentence before and after)
+Use this variant ONLY for the context test. Everything above still applies; the one change is the input:
+- STATEMENT is the target sentence (the row's excerpt), copied verbatim.
+- CONTEXT_BEFORE and CONTEXT_AFTER are the surrounding text from the same source. They are for understanding what the target does in its paragraph. Judge the framing of the TARGET only; do not classify the context.
+- If context changes the reading, use it. If it does not, answer from the target alone.
