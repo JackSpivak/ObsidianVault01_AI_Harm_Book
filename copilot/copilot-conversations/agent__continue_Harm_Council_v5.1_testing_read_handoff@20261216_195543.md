@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":134951,"contextWindow":200000,"updatedAt":1797488115189}'
+usage: '{"usedTokens":136144,"contextWindow":200000,"updatedAt":1797489016162}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -733,3 +733,19 @@ Once the real JSON-LD is there, I’ll validate it.
 You’ll need the actual JSON-LD/JSON payload (file should start with `{` or `[` and contain HIP records/identifiers). If you paste the source URL, I can try fetching it directly into `C:\Users\conta\AppData\Local\Temp\risk02\ros-02\`.
 <!-- copilot-message {"tools":["$raw = Get-Content \"$env:TEMP\\risk02\\ros-02\\hips-collection.jsonld\" -Raw; ($raw | Select-String -Pattern 'application/ld\\+json' -AllMatches).Matches.Count; \"---\"; ($raw | Select-String -Pattern '\"@context\"' -AllMatches).Matches.Count; \"---\"; $raw.Length (execute)"]} -->
 [Timestamp: 2026/12/16 23:15:02]
+
+**user**: ok loaded jsonld again
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/16 23:29:46]
+
+**ai**: Valid JSON-LD confirmed: `hips-collection.jsonld` (6,253,509 bytes) parses cleanly.
+
+- `@graph`: 281 items, all `skos:Concept`
+- 281/281 have `skos:prefLabel` (sample: `https://www.undrr.org/terms/hips/bi0109` “Viral Haemorrhagic Fevers”)
+- Structure: SKOS (`skos`/`dct`/`xkos`) — good as a structured HIP index/companion.
+
+This fills the **Hazard Information Profiles (2021 supplement)** source gap for ros-02 (file is present; roster/coverage can be updated to `verified: true` with a locator policy like “HIP concept by `@id`/prefLabel”). 
+
+Still unverified/missing for G-P0: ros-02 **UNDRR/ISC Hazard Definition & Classification Review 2020** (`hdcr.pdf` is in the folder but not verified/processed) and ros-01 **Revisiting community-based disaster risk management** (Maskrey 2011). If you want, I can next update the ros-02 boundary/coverage record for HIPs (temp/scratch only, no main-ledger merge) and/or inspect `hdcr.pdf` readiness.
+<!-- copilot-message {"tools":["Get-ChildItem \"$env:TEMP\\risk02\\ros-02\\hips-collection.jsonld\" | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize; Write-Host \"===\"; $raw = Get-Content \"$env:TEMP\\risk02\\ros-02\\hips-collection.jsonld\" -Raw; $raw.Substring(0,300) (execute)","@' $raw = Get-Content \"$env:TEMP\\risk02\\ros-02\\hips-collection.jsonld\" -Raw $j = $raw | ConvertFrom-Json $graph = @($j.'@graph') Write-Host \"graph_items=$($graph.Count)\" $types = $graph | Group-Object '@type' | ForEach-Object { \"$($_.Name)=$($_.Count)\" } Write-Host \"types: $($types -join ', ')\" # sample a concept $c = $graph | Where-Object { $_.'@type' -eq 'skos:Concept' } | Select-Object -First 1 Write-Host \"sample_id=$($c.'@id')\" Write-Host \"sample_prefLabel=$($c.'skos:prefLabel'.'@value')\" # count concepts with prefLabel $withLabel = @($graph | Where-Object { $_.'@type' -eq 'skos:Concept' -and $null -ne $_.'skos:prefLabel' }).Count Write-Host \"concepts_with_prefLabel=$withLabel\" '@ | Set-Content \"$env:TEMP\\v51-inventory\\_hips.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_hips.ps1\" 2\u003e&1 | Select-Object -Last 30 (execute)"]} -->
+[Timestamp: 2026/12/16 23:29:46]
