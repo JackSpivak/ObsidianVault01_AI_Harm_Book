@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":33850,"contextWindow":200000,"updatedAt":1797493297667}'
+usage: '{"usedTokens":61519,"contextWindow":200000,"updatedAt":1797493585973}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -1011,6 +1011,446 @@ Collapse (8 survivors → 5 distinct harm instances / 2 groupings / 7 scratch pr
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
 [Timestamp: 2026/12/17 00:42:16]
 
-**ai**: 
-<!-- copilot-message {"tools":["@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $ctx = @{} foreach($r in $inv){ $ctx[[string]$r.inventory_id] = $r } $step1 = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029') $step2 = @('INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Show($name,$ids){ Write-Host \"=== $name ===\" $n=0 foreach($id in $ids){ $n++ $r = $ctx[$id] if(-not $r){ Write-Host (\"{0}. {1} | NOT FOUND\" -f $n,$id); continue } $cb = [string]$r.context_before $ex = [string]$r.excerpt_or_passage_pointer $ca = [string]$r.context_after Write-Host (\"--- {0}. {1} | clause={2} | framing={3} | oc={4} ---\" -f $n,$id,$r.clause_function,$r.framing,$r.organizing_capacity) Write-Host \"BEFORE:\" if($cb){ Write-Host $cb } else { Write-Host \"(empty)\" } Write-Host \"EXCERPT:\" if($ex){ Write-Host $ex } else { Write-Host \"(empty)\" } Write-Host \"AFTER:\" if($ca){ Write-Host $ca } else { Write-Host \"(empty)\" } Write-Host \"\" } } Show \"STEP1\" $step1 Show \"STEP2\" $step2 Show \"STEP3\" $step3 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctx_examples.ps1\" 2\u003e&1 | Select-Object -First 260 (execute)","@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $ctx = @{} foreach($r in $inv){ $ctx[[string]$r.inventory_id] = $r } $step2 = @('INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Show($name,$ids,$start){ Write-Host \"=== $name ===\" $n=$start foreach($id in $ids){ $n++ $r = $ctx[$id] if(-not $r){ Write-Host (\"{0}. {1} | NOT FOUND\" -f $n,$id); continue } $cb = [string]$r.context_before $ex = [string]$r.excerpt_or_passage_pointer $ca = [string]$r.context_after Write-Host (\"--- {0}. {1} | clause={2} | framing={3} | oc={4} ---\" -f $n,$id,$r.clause_function,$r.framing,$r.organizing_capacity) Write-Host \"BEFORE:\" if($cb){ Write-Host $cb } else { Write-Host \"(empty)\" } Write-Host \"EXCERPT:\" if($ex){ Write-Host $ex } else { Write-Host \"(empty)\" } Write-Host \"AFTER:\" if($ca){ Write-Host $ca } else { Write-Host \"(empty)\" } Write-Host \"\" } } Show \"STEP2 cont\" $step2 12 Show \"STEP3\" $step3 0 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctx2.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctx2.ps1\" 2\u003e&1 | Select-Object -First 260 (execute)","@' $ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json $ac=@($ac) Write-Host \"count=$($ac.Count)\" $ac[0] | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name | Sort-Object Write-Host \"---sample---\" $ac[0] | ConvertTo-Json -Depth 6 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ac.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ac.ps1\" 2\u003e&1 | Select-Object -First 80 (execute)","@' $ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json $ac=@($ac) $ctx = @{} foreach($r in $ac){ $ctx[[string]$r.inventory_id] = $r } $step1 = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029') $step2 = @('INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Block($n,$id,$r){ $cb=[string]$r.context_before; $ex=[string]$r.excerpt; $ca=[string]$r.context_after $cf=[string]$r.context_found; $cn=[string]$r.context_note \"### $n. $id\" \"- clause=`$([string]$r.clause_function)` framing=`$([string]$r.framing)` oc=`$([string]$r.organizing_capacity)` context_found=$cf\" \"- **Before:** \" + ($(if($cb){$cb}else{\"(empty)\"})) \"- **Excerpt:** \" + ($(if($ex){$ex}else{\"(empty)\"})) \"- **After:** \" + ($(if($ca){$ca}else{\"(empty)\"})) \"\" } $out = @() $out += \"## Step 1 (dropped by clause function) — 20 examples\" $out += \"\" $n=0; foreach($id in $step1){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out += \"## Step 2 (harm_occurring but not oc=yes) — 20 examples\" $out += \"\" $n=0; foreach($id in $step2){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out += \"## Step 3 (oc=yes survivors, full set) — 8 examples\" $out += \"\" $n=0; foreach($id in $step3){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out -join \"`n\" | Set-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.md\" -Encoding UTF8 \"ok lines=$($out.Count)\" '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctxmk.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctxmk.ps1\" 2\u003e&1 | Select-Object -Last 10 (execute)","shell (execute)"]} -->
+**ai**: Source for the before/after windows: `C:\Users\conta\AppData\Local\Temp\v51-inventory\all_context.json` (200-row context windows used for v5.1 judgements; `context_found` indicates whether the excerpt was located in source). Note: `inventory.cleaned21.json` rows don’t carry these context fields, but `all_context.json` does.
+
+## Step 1 (dropped by clause function) — 20 examples
+
+### 1. INV-V51-SND-001
+- clause=harm_prevention_aim | framing=remedy_goal | oc=unclear | context_found=True
+- **Before:**
+ork for Action in 2005, as documented in national and regional progress reports on its implementation as well as in other global reports, progress has been achieved in reducing disaster risk at local, national, regional and global levels by countries and other relevant stakeholders, leading to a decrease in mortality in the case of some hazards. 3
+- **Excerpt:**
+Reducing disaster risk is a cost-effective investment in preventing future losses.
+- **After:**
+Effective disaster risk management contributes to sustainable development. Countries have enhanced their capacities in disaster risk management. International mechanisms for strategic advice, coordination and partnership development for disaster risk reduction, such as the Global Platform for Disaster Risk Reduction and the regional platforms for
+
+### 2. INV-V51-SND-004
+- clause=no_harm_claim | framing=harm_statement | oc=no | context_found=True
+- **Before:**
+nditions that may represent future threats and can have different origins: natural (geological, hydrometeorological and biological) or induced by human processes (environmental degradation and technological hazards). =====PAGESTREAM 39 10 4. Over the same 10 year time frame, however, disasters have continued to exact a heavy toll and, as a result,
+- **Excerpt:**
+the well-being and safety of persons, communities and countries as a whole have been affected.
+- **After:**
+Over 700 thousand people have lost their lives, over 1.4 million have been injured and approximately 23 million have been made homeless as a result of disasters. Overall, more than 1.5 billion people have been affected by disasters in various ways, with women, children and people in vulnerable situations disproportionately affected. The total econ
+
+### 3. INV-V51-SND-005
+- clause=no_harm_claim | framing=definition | oc=unclear | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 4. INV-V51-SND-009
+- clause=no_harm_claim | framing=harm_statement | oc=no | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 5. INV-V51-SND-010
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+countries  especially developing countries, where the mortality and economic losses from disasters are disproportionately higher  are faced with increasing levels of possible hidden costs and challenges in order to meet nancial and other obligations. 5. It is urgent and critical to anticipate, plan for and reduce disaster risk in order
+- **Excerpt:**
+to more effectively protect persons, communities and countries, their livelihoods, health, cultural heritage, socioeconomic assets and ecosystems
+- **After:**
+, and thus strengthen their resilience. 6. Enhanced work to reduce exposure and vulnerability, thus preventing the creation of new disaster risks, and accountability for disaster risk creation are needed at all levels. More dedicated action needs to be focused on tackling underlying disaster risk drivers, such as the consequences of poverty and ine
+
+### 6. INV-V51-SND-011
+- clause=no_harm_claim | framing=definition | oc=no | context_found=True
+- **Before:**
+ritage, socioeconomic assets and ecosystems, and thus strengthen their resilience. 6. Enhanced work to reduce exposure and vulnerability, thus preventing the creation of new disaster risks, and accountability for disaster risk creation are needed at all levels. More dedicated action needs to be focused on tackling underlying disaster risk drivers,
+- **Excerpt:**
+such as the consequences of poverty and inequality, climate change and variability, unplanned and rapid urbanization, poor land management and compounding factors such as demographic change, weak institutional arrangements, non-risk-informed policies, lack of regulation and incentives for private disaster risk reduction investment, complex supply chains, limited availability of technology, unsustainable uses of natural resources, declining ecosystems, pandemics and epidemics.
+- **After:**
+Moreover, it is necessary to continue strengthening good governance in disaster risk reduction strategies at the national, regional and global levels and improving preparedness and national coordination for disaster response, rehabilitation and reconstruction, and to use post-disaster recovery and reconstruction to Build Back Better, suppo
+
+### 7. INV-V51-SND-012
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+nticipate, plan for and reduce disaster risk in order to more effectively protect persons, communities and countries, their livelihoods, health, cultural heritage, socioeconomic assets and ecosystems, and thus strengthen their resilience. 6. Enhanced work to reduce exposure and vulnerability, thus preventing the creation of new disaster risks, and
+- **Excerpt:**
+accountability for disaster risk creation are needed at all levels.
+- **After:**
+More dedicated action needs to be focused on tackling underlying disaster risk drivers, such as the consequences of poverty and inequality, climate change and variability, unplanned and rapid urbanization, poor land management and compounding factors such as demographic change, weak institutional arrangements, non-risk-informed policies, lack of r
+
+### 8. INV-V51-SND-014
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+ng credible links, as appropriate, between these processes will contribute to building resilience and achieving the global goal of eradicating poverty. 12. It is recalled that the outcome document of the United Nations Conference on Sustainable Development, held in 2012, entitled The future we want, 6 called for disaster risk reduction and
+- **Excerpt:**
+the building of resilience to disasters to be addressed with a renewed sense of urgency
+- **After:**
+in the context of sustainable development and poverty eradication and, as appropriate, to be integrated at all levels. The Conference also reafrmed all the principles of the Rio Declaration on Environment and Development. 7 13. Addressing climate change as one of the drivers of disaster risk, while respecting the mandate of the United Nations
+
+### 9. INV-V51-SND-015
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+riodic review of the implementation of a post 2015 framework for disaster risk reduction. 2. During the World Conference, States also reiterated their commitment to address disaster risk reduction and the building of resilience 2 to disasters with a renewed sense of urgency within the context of sustainable development and poverty eradication, and
+- **Excerpt:**
+to integrate, as appropriate, both disaster risk reduction and the building of resilience into policies, plans, programmes and budgets at all levels
+- **After:**
+and to consider both within relevant frameworks. Hyogo Framework for Action: lessons learned, gaps identied and future challenges 3. Since the adoption of the Hyogo Framework for Action in 2005, as documented in national and regional progress reports on its implementation as well as in other global reports, progress has been achieved in reduci
+
+### 10. INV-V51-SND-016
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+ially developing countries, where the mortality and economic losses from disasters are disproportionately higher  are faced with increasing levels of possible hidden costs and challenges in order to meet nancial and other obligations. 5. It is urgent and critical to anticipate, plan for and reduce disaster risk in order to more effectively
+- **Excerpt:**
+protect persons, communities and countries, their livelihoods, health, cultural heritage, socioeconomic assets and ecosystems
+- **After:**
+, and thus strengthen their resilience. 6. Enhanced work to reduce exposure and vulnerability, thus preventing the creation of new disaster risks, and accountability for disaster risk creation are needed at all levels. More dedicated action needs to be focused on tackling underlying disaster risk drivers, such as the consequences of poverty and ine
+
+### 11. INV-V51-SND-017
+- clause=harm_prevention_aim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+n costs and challenges in order to meet nancial and other obligations. 5. It is urgent and critical to anticipate, plan for and reduce disaster risk in order to more effectively protect persons, communities and countries, their livelihoods, health, cultural heritage, socioeconomic assets and ecosystems, and thus strengthen their resilience. 6.
+- **Excerpt:**
+Enhanced work to reduce exposure and vulnerability, thus preventing the creation of new disaster risks, and accountability for disaster risk creation are needed at all levels.
+- **After:**
+More dedicated action needs to be focused on tackling underlying disaster risk drivers, such as the consequences of poverty and inequality, climate change and variability, unplanned and rapid urbanization, poor land management and compounding factors such as demographic change, weak institutional arrangements, non-risk-informed policies, lack of r
+
+### 12. INV-V51-SND-020
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+r disaster risk reduction and the building of resilience to disasters to be addressed with a renewed sense of urgency in the context of sustainable development and poverty eradication and, as appropriate, to be integrated at all levels. The Conference also reafrmed all the principles of the Rio Declaration on Environment and Development. 7 13.
+- **Excerpt:**
+Addressing climate change as one of the drivers of disaster risk
+- **After:**
+, while respecting the mandate of the United Nations Framework Convention on Climate Change, 8 represents an opportunity to reduce disaster risk in a meaningful and coherent manner throughout the interrelated intergovernmental processes. 14. Against this background, and in order to reduce disaster risk, there is a need to address existing challenge
+
+### 13. INV-V51-SND-021
+- clause=no_harm_claim | framing=method | oc=no | context_found=True
+- **Before:**
+the United Nations Framework Convention on Climate Change, 8 represents an opportunity to reduce disaster risk in a meaningful and coherent manner throughout the interrelated intergovernmental processes. 14. Against this background, and in order to reduce disaster risk, there is a need to address existing challenges and prepare for future ones by
+- **Excerpt:**
+focusing on monitoring, assessing and understanding disaster risk and sharing such information and on how it is created
+- **After:**
+; strengthening disaster risk governance and coordination across relevant institutions and sectors and the full and meaningful participation of relevant stakeholders at appropriate levels; investing in the economic, social, health, cultural and educational resilience of persons, communities and countries and the environment, as well as through tech
+
+### 14. INV-V51-SND-022
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+challenges and prepare for future ones by focusing on monitoring, assessing and understanding disaster risk and sharing such information and on how it is created; strengthening disaster risk governance and coordination across relevant institutions and sectors and the full and meaningful participation of relevant stakeholders at appropriate levels;
+- **Excerpt:**
+investing in the economic, social, health, cultural and educational resilience of persons, communities and countries and the environment
+- **After:**
+, as well as through technology and research; and enhancing multi-hazard early warning systems, preparedness, response, recovery, rehabilitation and reconstruction. To complement national action and capacity, there is a need to enhance international cooperation between developed and developing countries and between States and international organiza
+
+### 15. INV-V51-SND-023
+- clause=no_harm_claim | framing=definition | oc=no | context_found=True
+- **Before:**
+s through technology and research; and enhancing multi-hazard early warning systems, preparedness, response, recovery, rehabilitation and reconstruction. To complement national action and capacity, there is a need to enhance international cooperation between developed and developing countries and between States and international organizations. 15.
+- **Excerpt:**
+The present Framework will apply to the risk of small-scale and large-scale, frequent and infrequent, sudden and slow-onset disasters caused by natural or man-made hazards, as well as related environmental, technological and biological hazards and risks.
+- **After:**
+It aims to guide the multi- hazard management of disaster risk in development at all levels as well as within and across all sectors. 5. The Hyogo Framework priorities for action 2005-2015 are: (1) ensure that disaster risk reduction is a national and a local priority with a strong institutional basis for implementation; (2) identify, assess and m
+
+### 16. INV-V51-SND-024
+- clause=harm_prevention_aim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+reducing losses and damages has been achieved, a substantial reduction of disaster risk requires perseverance and persistence, with a more explicit focus on people and their health and livelihoods, and regular follow-up. Building on the Hyogo Framework for Action, the present Framework aims to achieve the following outcome over the next 15 years:
+- **Excerpt:**
+The substantial reduction of disaster risk and losses in lives, livelihoods and health and in the economic, physical, social, cultural and environmental assets of persons, businesses, communities and countries.
+- **After:**
+The realization of this outcome requires the strong commitment and involvement of political leadership in every country at all levels in the implementation and follow-up of the present Framework and in the creation of the necessary conducive and enabling environment. 17. To attain the expected outcome, the following goal must be pursued: Prevent n
+
+### 17. INV-V51-SND-025
+- clause=harm_prevention_aim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+ence (United Nations publication, Sales No. E.93.I.8 and corrigendum), resolution 1, annex I. 8. The climate change issues mentioned in this Framework remain within the mandate of the United Nations Framework Convention on Climate Change under the competences of the Parties to the Convention. =====PAGESTREAM 33 12 II. Expected outcome and goal 16.
+- **Excerpt:**
+While some progress in building resilience and reducing losses and damages has been achieved, a substantial reduction of disaster risk requires perseverance and persistence, with a more explicit focus on people and their health and livelihoods
+- **After:**
+, and regular follow-up. Building on the Hyogo Framework for Action, the present Framework aims to achieve the following outcome over the next 15 years: The substantial reduction of disaster risk and losses in lives, livelihoods and health and in the economic, physical, social, cultural and environmental assets of persons, businesses, communities a
+
+### 18. INV-V51-SND-027
+- clause=harm_prevention_aim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+tcome and goal of the present Framework, seven global targets have been agreed. These targets will be measured at the global level and will be complemented by work to develop appropriate indicators. National targets and indicators will contribute to the achievement of the outcome and goal of the present Framework. The seven global targets are: (a)
+- **Excerpt:**
+Substantially reduce global disaster mortality by 2030
+- **After:**
+, aiming to lower the average per 100,000 global mortality rate in the decade 20202030 compared to the period 2005 2015; (b) Substantially reduce the number of affected people globally by 2030, aiming to lower the average global gure per 100,000 in the decade 20202030 compared to the period 20052015; 9 (c) Reduce direct disaster
+
+### 19. INV-V51-SND-028
+- clause=no_harm_claim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+indicators. National targets and indicators will contribute to the achievement of the outcome and goal of the present Framework. The seven global targets are: (a) Substantially reduce global disaster mortality by 2030, aiming to lower the average per 100,000 global mortality rate in the decade 20202030 compared to the period 2005 2015; (b)
+- **Excerpt:**
+Substantially reduce the number of affected people globally by 2030
+- **After:**
+, aiming to lower the average global gure per 100,000 in the decade 20202030 compared to the period 20052015; 9 (c) Reduce direct disaster economic loss in relation to global gross domestic product (GDP) by 2030; (d) Substantially reduce disaster damage to critical infrastructure and disruption of basic services, among them health and e
+
+### 20. INV-V51-SND-029
+- clause=harm_prevention_aim | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+ster mortality by 2030, aiming to lower the average per 100,000 global mortality rate in the decade 20202030 compared to the period 2005 2015; (b) Substantially reduce the number of affected people globally by 2030, aiming to lower the average global gure per 100,000 in the decade 20202030 compared to the period 20052015; 9 (c)
+- **Excerpt:**
+Reduce direct disaster economic loss in relation to global gross domestic product (GDP) by 2030
+- **After:**
+; (d) Substantially reduce disaster damage to critical infrastructure and disruption of basic services, among them health and educational facilities, including through developing their resilience by 2030; (e) Substantially increase the number of countries with national and local disaster risk reduction strategies by 2020; (f) Substantially enhance
+
+## Step 2 (harm_occurring but not oc=yes) — 20 examples
+
+### 1. INV-V51-SND-007
+- clause=harm_occurring | framing=harm_statement | oc=no | context_found=True
+- **Before:**
+r 1.4 million have been injured and approximately 23 million have been made homeless as a result of disasters. Overall, more than 1.5 billion people have been affected by disasters in various ways, with women, children and people in vulnerable situations disproportionately affected. The total economic loss was more than $1.3 trillion. In addition,
+- **Excerpt:**
+between 2008 and 2012, 144 million people were displaced by disasters.
+- **After:**
+Disasters, many of which are exacerbated by climate change and which are increasing in frequency and intensity, signicantly impede progress towards sustainable development. Evidence indicates that exposure of persons and assets in all countries has increased faster than vulnerability 4 has decreased, thus generating new risks and a steady rise
+
+### 2. INV-V51-SND-008
+- clause=harm_occurring | framing=harm_statement | oc=no | context_found=True
+- **Before:**
+tes that exposure of persons and assets in all countries has increased faster than vulnerability 4 has decreased, thus generating new risks and a steady rise in disaster- related losses, with a signicant economic, social, health, cultural and environmental impact in the short, medium and long term, especially at the local and community levels.
+- **Excerpt:**
+Recurring small-scale disasters and slow-onset disasters particularly affect communities, households and small and medium-sized enterprises, constituting a high percentage of all losses.
+- **After:**
+All countries  especially developing countries, where the mortality and economic losses from disasters are disproportionately higher  are faced with increasing levels of possible hidden costs and challenges in order to meet nancial and other obligations. 5. It is urgent and critical to anticipate, plan for and reduce disaster risk in o
+
+### 3. INV-V51-SND-058
+- clause=harm_occurring | framing=harm_statement | oc=no | context_found=True
+- **Before:**
+atform for Disaster Risk Reduction: 3; 28(c); 48(c); 49 Good practices, sharing: 24(g) (See also lessons learned) Goodwill: 35 Governance for disaster risk reduction: 6; 14; 26 =====PAGESTREAM 22 21 Priority 4: Enhancing disaster preparedness for effective response and to Build Back Better in recovery, rehabilitation and reconstruction 32.
+- **Excerpt:**
+The steady growth of disaster risk, including the increase of people and assets exposure
+- **After:**
+, combined with the lessons learned from past disasters, indicates the need to further strengthen disaster preparedness for response, take action in anticipation of events, integrate disaster risk reduction in response preparedness and ensure that capacities are in place for effective response and recovery at all levels. Empowering women and person
+
+### 4. INV-V51-SND-071
+- clause=harm_occurring | framing=harm_statement | oc=no | context_found=True
+- **Before:**
+order to support developing countries to implement the present Framework, in accordance with their national priorities and needs. Similar attention and appropriate assistance should also be extended to other disaster-prone countries with specic characteristics, such as archipelagic countries, as well as countries with extensive coastlines. 42.
+- **Excerpt:**
+Disasters can disproportionately affect small island developing States, owing to their unique and particular vulnerabilities.
+- **After:**
+The effects of disasters, some of which have increased in intensity and have been exacerbated by climate change, impede their progress towards sustainable development. Given the special case of small island developing States, there is a critical need to build resilience and to provide particular support through the implementation of the SIDS Accel
+
+### 5. INV-V51-SND-002
+- clause=harm_occurring | framing=definition | oc=no | context_found=True
+- **Before:**
+ding through the preservation and restoration of its essential basic structures and functions, United Nations Ofce for Disaster Risk Reduction (UNISDR), 2009 UNISDR Terminology on Disaster Risk Reduction, Geneva, May 2009 (http://www.unisdr. org/we/inform/terminology). 3.Hazard is dened in the Hyogo Framework for Action as: 
+- **Excerpt:**
+A potentially damaging physical event, phenomenon or human activity that may cause the loss of life or injury, property damage, social and economic disruption or environmental degradation.
+- **After:**
+Hazards can include latent conditions that may represent future threats and can have different origins: natural (geological, hydrometeorological and biological) or induced by human processes (environmental degradation and technological hazards). =====PAGESTREAM 39 10 4. Over the same 10 year time frame, however, disasters have continued to exact a
+
+### 6. INV-V51-SND-026
+- clause=harm_occurring | framing=definition | oc=no | context_found=True
+- **Before:**
+vironment. 17. To attain the expected outcome, the following goal must be pursued: Prevent new and reduce existing disaster risk through the implementation of integrated and inclusive economic, structural, legal, social, health, cultural, educational, environmental, technological, political and institutional measures that prevent and reduce hazard
+- **Excerpt:**
+exposure and vulnerability to disaster
+- **After:**
+, increase preparedness for response and recovery, and thus strengthen resilience. The pursuance of this goal requires the enhancement of the implementation capacity and capability of developing countries, in particular the least developed countries, small island developing States, landlocked developing countries and African countries, as well as m
+
+### 7. INV-V51-SND-038
+- clause=harm_occurring | framing=definition | oc=no | context_found=True
+- **Before:**
+ing international environment and means of implementation are needed to stimulate and contribute to developing the knowledge, capacities and motivation for disaster risk reduction at all levels, in particular for developing countries. Priority 1: Understanding disaster risk 23. Policies and practices for disaster risk management should be based on
+- **Excerpt:**
+an understanding of disaster risk in all its dimensions of vulnerability, capacity, exposure of persons and assets, hazard characteristics and the environment.
+- **After:**
+Such knowledge can be leveraged for the purpose of pre-disaster risk assessment, for prevention and mitigation and for the development and implementation of appropriate preparedness and effective response to disasters. National and local levels 24. To achieve this, it is important: (a) To promote the collection, analysis, management and use of rel
+
+### 8. INV-V51-SND-042
+- clause=harm_occurring | framing=harm_statement | oc=no | context_found=True
+- **Before:**
+sponsibilities of: 19(e) investment to address underlying risk factors: 19(j) partnering with: 25(d); 25(f); 27(j); 48(f) (See also public- private collaborations) Productive assets/tools, protection of: 19(c); 30(o); 30(p); 31(f) Professional associations: 27(j) Property: See protection of property Psychosocial support: 33(o) Public accounting of
+- **Excerpt:**
+disaster losses
+- **After:**
+: 24(d) Public policies on disaster-induced human mobility: 30(l) on the coordination of relief assistance: 33(e) (See also relief supplies) on disaster-risk reduction communication: 36(d) on enhancing transparency: 27(a)(iii) on funding of relief assistance: 33(e) on land-use: 30(f) on the role of public service workers: 33(e) on post-disaster rec
+
+### 9. INV-V51-SND-039
+- clause=harm_occurring | framing=method | oc=no | context_found=True
+- **Before:**
+l circumstances; =====PAGESTREAM 36 15 (c) To develop, periodically update and disseminate, as appropriate, location-based disaster risk information, including risk maps, to decision makers, the general public and communities at risk of exposure to disaster in an appropriate format by using, as applicable, geospatial information technology; (d) To
+- **Excerpt:**
+systematically evaluate, record, share and publicly account for disaster losses and understand the economic, social, health, education, environmental and cultural heritage impacts
+- **After:**
+, as appropriate, in the context of event-specic hazard-exposure and vulnerability information; (e) To make non-sensitive hazard-exposure, vulnerability, risk, disaster and loss-disaggregated information freely available and accessible, as appropriate; (f) To promote real time access to reliable data, make use of space and in situ information,
+
+### 10. INV-V51-SND-041
+- clause=harm_occurring | framing=method | oc=no | context_found=True
+- **Before:**
+rogress, in particular for the Global Platform for Disaster Risk Reduction, and, as appropriate, in a timely manner, along with the follow-up process at the United Nations, =====PAGESTREAM 27 16 Global and regional levels 25. To achieve this, it is important: (a) To enhance the development and dissemination of science-based methodologies and tools
+- **Excerpt:**
+to record and share disaster losses and relevant disaggregated data and statistics
+- **After:**
+, as well as to strengthen disaster risk modelling, assessment, mapping, monitoring and multi- hazard early warning systems; (b) To promote the conduct of comprehensive surveys on multi-hazard disaster risks and the development of regional disaster risk assessments and maps, including climate change scenarios; (c) To promote and enhance, through in
+
+### 11. INV-V51-SCI-008
+- clause=harm_occurring | framing=definition | oc=no | context_found=True
+- **Before:**
+ge concerns and the sustainable development agenda could be articulated and leveraged more effectively for decision making and funding allocation. For example, the integration of climate change adaptation into planning and policy design can support both resilient economic development and emergency planning to save lives. It has been suggested that
+- **Excerpt:**
+framing these three processes as a collective means to addressing loss and damage
+- **After:**
+, is one way of capitalizing on synergies between the processes (Roberts et al., 2015). Implementation plans underpinned by scientific evidence have the potential to target investment more accurately, contribute to greater resilience over the coming decades and save lives (Calkins, 2015). Over the implementation period of these three agreements (20
+
+### 12. INV-V51-SCI-032
+- clause=harm_occurring | framing=method | oc=no | context_found=True
+- **Before:**
+tural norm on the part of all participants in the climate discourse (Rapley et al., 2014). On the basis of this stock taking, we provide examples of what could be done under four areas of scientific activity (adapted from the six outlined above) that could support the synergistic implementation of the Sendai Framework. Improving data standards The
+- **Excerpt:**
+Sendai Framework recommends improving methods for loss reporting including the integration of data and information on the multiple dimensions of risk and its underlying drivers
+- **After:**
+as well as standardization of data collection and management methodologies. It calls on the DRR community: "[T]o systematically evaluate, record, share and publicly account for disaster losses and understand the economic, social, health, education, environmental and cultural heritage impacts". A clear challenge exists in achieving measurability an
+
+### 13. INV-V51-SND-018
+- clause=harm_occurring | framing=method | oc=no | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 14. INV-V51-SND-037
+- clause=harm_occurring | framing=remedy_goal | oc=no | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 15. INV-V51-SND-050
+- clause=harm_occurring | framing=definition | oc=unclear | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 16. INV-V51-SND-051
+- clause=harm_occurring | framing=remedy_goal | oc=no | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 17. INV-V51-SND-060
+- clause=harm_occurring | framing=remedy_goal | oc=no | context_found=True
+- **Before:**
+o ensure the continuity of operations and planning, including social and economic recovery, and the provision of basic services in the post-disaster phase; (h) To promote regular disaster preparedness, response and recovery exercises, including evacuation drills, training and the establishment of area-based support systems, with a view to ensuring
+- **Excerpt:**
+rapid and effective response to disasters and related displacement, including access to safe shelter, essential food and non-food relief supplies
+- **After:**
+, as appropriate to local needs; (i) To promote the cooperation of diverse institutions, multiple authorities and related stakeholders at all levels, including affected communities and business, in view of the complex and costly nature of post-disaster reconstruction, under the coordination of national authorities; (j) To promote the incorporation
+
+### 18. INV-V51-SND-070
+- clause=harm_occurring | framing=definition | oc=unclear | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 19. INV-V51-SND-076
+- clause=harm_occurring | framing=method | oc=no | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+### 20. INV-V51-A15-004
+- clause=harm_occurring | framing=harm_statement | oc=unclear | context_found=False
+- **Before:**
+NONE
+- **Excerpt:**
+(empty)
+- **After:**
+NONE
+
+## Step 3 (oc=yes survivors, full set) — 8 examples
+
+### 1. INV-V51-SND-003
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+hydrometeorological and biological) or induced by human processes (environmental degradation and technological hazards). =====PAGESTREAM 39 10 4. Over the same 10 year time frame, however, disasters have continued to exact a heavy toll and, as a result, the well-being and safety of persons, communities and countries as a whole have been affected.
+- **Excerpt:**
+Over 700 thousand people have lost their lives, over 1.4 million have been injured and approximately 23 million have been made homeless as a result of disasters.
+- **After:**
+Overall, more than 1.5 billion people have been affected by disasters in various ways, with women, children and people in vulnerable situations disproportionately affected. The total economic loss was more than $1.3 trillion. In addition, between 2008 and 2012, 144 million people were displaced by disasters. Disasters, many of which are exacerbate
+
+### 2. INV-V51-SND-006
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+been affected. Over 700 thousand people have lost their lives, over 1.4 million have been injured and approximately 23 million have been made homeless as a result of disasters. Overall, more than 1.5 billion people have been affected by disasters in various ways, with women, children and people in vulnerable situations disproportionately affected.
+- **Excerpt:**
+The total economic loss was more than $1.3 trillion.
+- **After:**
+In addition, between 2008 and 2012, 144 million people were displaced by disasters. Disasters, many of which are exacerbated by climate change and which are increasing in frequency and intensity, signicantly impede progress towards sustainable development. Evidence indicates that exposure of persons and assets in all countries has increased fa
+
+### 3. INV-V51-SND-013
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+implementation. The gaps indicate a need to develop an action-oriented framework that Governments and relevant stakeholders can implement in a supportive and complementary manner, and which helps to identify disaster risks to be managed and guides investment to improve resilience. 10. Ten years after the adoption of the Hyogo Framework for Action,
+- **Excerpt:**
+disasters continue to undermine efforts to achieve sustainable development.
+- **After:**
+11. The intergovernmental negotiations on the post 2015 development agenda, nancing for development, climate change and disaster risk reduction provide the international community with a unique opportunity to enhance coherence across policies, institutions, goals, indicators and measurement systems for implementation, while respecting the resp
+
+### 4. INV-V51-SND-019
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+implementation. The gaps indicate a need to develop an action-oriented framework that Governments and relevant stakeholders can implement in a supportive and complementary manner, and which helps to identify disaster risks to be managed and guides investment to improve resilience. 10. Ten years after the adoption of the Hyogo Framework for Action,
+- **Excerpt:**
+disasters continue to undermine efforts to achieve sustainable development.
+- **After:**
+11. The intergovernmental negotiations on the post 2015 development agenda, nancing for development, climate change and disaster risk reduction provide the international community with a unique opportunity to enhance coherence across policies, institutions, goals, indicators and measurement systems for implementation, while respecting the resp
+
+### 5. INV-V51-A15-001
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+ers and Key Research Topics Chapter c 2021 Explore related subjects Discover the latest articles, books and news in related subjects, suggested using machine learning. Development Policy Global Social Policy Risk Theory Development Aid Policy Formulation International Organization Climate-Related Flood Risk Assessment and Management 1 Introduction
+- **Excerpt:**
+Disasters destroy lives and livelihoods around the world.
+- **After:**
+Between the years 2000 and 2012, it is estimated that over 700,000 people lost their lives; more than 1.5 billion people were affected by disasters in various ways, with women, children, and several other groups impacted disproportionately. Disaster impacts also set back hard-won economic development gains and affect all socioeconomic strata, soci
+
+### 6. INV-V51-A15-003
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+lood Risk Assessment and Management 1 Introduction Disasters destroy lives and livelihoods around the world. Between the years 2000 and 2012, it is estimated that over 700,000 people lost their lives; more than 1.5 billion people were affected by disasters in various ways, with women, children, and several other groups impacted disproportionately.
+- **Excerpt:**
+Disaster impacts also set back hard-won economic development gains and affect all socioeconomic strata, societal institutions, and sectors in one way or another.
+- **After:**
+The total economic loss was estimated to have exceeded USD 1.3 trillion over the 2000-2012 period (UNISDR 2013a). Disasters are not natural events. They are endogenous to society and disaster risk arises when hazards interact with the physical, social, economic, and environmental vulnerabilities and exposure of populations (UNISDR 2013b). Many of
+
+### 7. INV-V51-A15-017
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+have died from childbirth, malaria, and AIDS, as well as other diseases (Walker et al. 2015). Other than epidemics, disaster deaths are rarely due to infectious diseases, instead occurring due to a variety of causes that include blunt trauma, drowning, and air pollution, for instance, from forest fires or building collapses (Malilay et al. 2013).
+- **Excerpt:**
+Aside from physical injury and infectious diseases, disasters can leave those affected with short- and long-term mental health consequences.
+- **After:**
+Significant changes can occur rapidly in people's lives when they are exposed to extreme events and disasters. These can cause great stress to people, families, and communities because of their inherent effects, such as suffering short-term fear of death and other mental health disorders (Williams and Drury 2011). Post-traumatic stress disorder (P
+
+### 8. INV-V51-A15-026
+- clause=harm_occurring | framing=harm_statement | oc=yes | context_found=True
+- **Before:**
+at the initiative had received over 200,000 pledges for safety (UN/GA 2012). Finally, in 2014, the ARSG stressed the urgent need to anticipate medium- and long-term risk scenarios and to identify concrete measures to minimize the creation of future risk, reduce existing levels of risk, and strengthen social, environmental, and economic resilience.
+- **Excerpt:**
+The UN/GA observed that for the fourth consecutive year, economic losses from disasters had exceeded USD 100 billion
+- **After:**
+(UN/GA 2014). These policy statements demonstrate how, over the years, UNISDR annual reports have had an increasing focus on health-related issues because of the growing concerns expressed by many stakeholders about the devastating effects of disasters on human health and well-being. As part of the assessment of the impact and progress of the HFA,
+
+**What this shows (why the funnel is tight):** Step 1 rows are mostly goal/definition/method text (even when harm words appear nearby). Step 2 shows the same pattern inside `harm_occurring`: some are definitions (“hazard is…”), methods (“record/share disaster losses”), remedy goals (“access to safe shelter…”), or empty/missing excerpts (`context_found=False`) that can’t be evidenced. The 8 Step 3 rows are the only ones that are harm-occurrence + harm-statement + oc=yes with a located, quotable excerpt and context.
+<!-- copilot-message {"tools":["@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $ctx = @{} foreach($r in $inv){ $ctx[[string]$r.inventory_id] = $r } $step1 = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029') $step2 = @('INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Show($name,$ids){ Write-Host \"=== $name ===\" $n=0 foreach($id in $ids){ $n++ $r = $ctx[$id] if(-not $r){ Write-Host (\"{0}. {1} | NOT FOUND\" -f $n,$id); continue } $cb = [string]$r.context_before $ex = [string]$r.excerpt_or_passage_pointer $ca = [string]$r.context_after Write-Host (\"--- {0}. {1} | clause={2} | framing={3} | oc={4} ---\" -f $n,$id,$r.clause_function,$r.framing,$r.organizing_capacity) Write-Host \"BEFORE:\" if($cb){ Write-Host $cb } else { Write-Host \"(empty)\" } Write-Host \"EXCERPT:\" if($ex){ Write-Host $ex } else { Write-Host \"(empty)\" } Write-Host \"AFTER:\" if($ca){ Write-Host $ca } else { Write-Host \"(empty)\" } Write-Host \"\" } } Show \"STEP1\" $step1 Show \"STEP2\" $step2 Show \"STEP3\" $step3 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctx_examples.ps1\" 2\u003e&1 | Select-Object -First 260 (execute)","@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $ctx = @{} foreach($r in $inv){ $ctx[[string]$r.inventory_id] = $r } $step2 = @('INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Show($name,$ids,$start){ Write-Host \"=== $name ===\" $n=$start foreach($id in $ids){ $n++ $r = $ctx[$id] if(-not $r){ Write-Host (\"{0}. {1} | NOT FOUND\" -f $n,$id); continue } $cb = [string]$r.context_before $ex = [string]$r.excerpt_or_passage_pointer $ca = [string]$r.context_after Write-Host (\"--- {0}. {1} | clause={2} | framing={3} | oc={4} ---\" -f $n,$id,$r.clause_function,$r.framing,$r.organizing_capacity) Write-Host \"BEFORE:\" if($cb){ Write-Host $cb } else { Write-Host \"(empty)\" } Write-Host \"EXCERPT:\" if($ex){ Write-Host $ex } else { Write-Host \"(empty)\" } Write-Host \"AFTER:\" if($ca){ Write-Host $ca } else { Write-Host \"(empty)\" } Write-Host \"\" } } Show \"STEP2 cont\" $step2 12 Show \"STEP3\" $step3 0 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctx2.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctx2.ps1\" 2\u003e&1 | Select-Object -First 260 (execute)","@' $ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json $ac=@($ac) Write-Host \"count=$($ac.Count)\" $ac[0] | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name | Sort-Object Write-Host \"---sample---\" $ac[0] | ConvertTo-Json -Depth 6 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ac.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ac.ps1\" 2\u003e&1 | Select-Object -First 80 (execute)","@' $ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json $ac=@($ac) $ctx = @{} foreach($r in $ac){ $ctx[[string]$r.inventory_id] = $r } $step1 = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029') $step2 = @('INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Block($n,$id,$r){ $cb=[string]$r.context_before; $ex=[string]$r.excerpt; $ca=[string]$r.context_after $cf=[string]$r.context_found; $cn=[string]$r.context_note \"### $n. $id\" \"- clause=`$([string]$r.clause_function)` framing=`$([string]$r.framing)` oc=`$([string]$r.organizing_capacity)` context_found=$cf\" \"- **Before:** \" + ($(if($cb){$cb}else{\"(empty)\"})) \"- **Excerpt:** \" + ($(if($ex){$ex}else{\"(empty)\"})) \"- **After:** \" + ($(if($ca){$ca}else{\"(empty)\"})) \"\" } $out = @() $out += \"## Step 1 (dropped by clause function) — 20 examples\" $out += \"\" $n=0; foreach($id in $step1){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out += \"## Step 2 (harm_occurring but not oc=yes) — 20 examples\" $out += \"\" $n=0; foreach($id in $step2){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out += \"## Step 3 (oc=yes survivors, full set) — 8 examples\" $out += \"\" $n=0; foreach($id in $step3){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out -join \"`n\" | Set-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.md\" -Encoding UTF8 \"ok lines=$($out.Count)\" '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctxmk.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctxmk.ps1\" 2\u003e&1 | Select-Object -Last 10 (execute)","@' $ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json $ac=@($ac) $ctx = @{} foreach($r in $ac){ $ctx[[string]$r.inventory_id] = $r } $step1 = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029') $step2 = @('INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') $out = New-Object System.Collections.Generic.List[string] function Add-Line($s){ $script:out.Add([string]$s) } function Block($n,$id,$r){ $cb=[string]$r.context_before; $ex=[string]$r.excerpt; $ca=[string]$r.context_after $cf=[string]$r.context_found Add-Line \"### $n. $id\" Add-Line (\"- clause={0} | framing={1} | oc={2} | context_found={3}\" -f $r.clause_function,$r.framing,$r.organizing_capacity,$cf) Add-Line \"- **Before:**\" if($cb){ Add-Line $cb } else { Add-Line \"(empty)\" } Add-Line \"- **Excerpt:**\" if($ex){ Add-Line $ex } else { Add-Line \"(empty)\" } Add-Line \"- **After:**\" if($ca){ Add-Line $ca } else { Add-Line \"(empty)\" } Add-Line \"\" } Add-Line \"## Step 1 (dropped by clause function) — 20 examples\" Add-Line \"\" $n=0; foreach($id in $step1){ $n++; $r=$ctx[$id]; if($r){ Block $n $id $r } else { Add-Line \"### $n. $id\"; Add-Line \"- NOT FOUND\"; Add-Line \"\" } } Add-Line \"## Step 2 (harm_occurring but not oc=yes) — 20 examples\" Add-Line \"\" $n=0; foreach($id in $step2){ $n++; $r=$ctx[$id]; if($r){ Block $n $id $r } else { Add-Line \"### $n. $id\"; Add-Line \"- NOT FOUND\"; Add-Line \"\" } } Add-Line \"## Step 3 (oc=yes survivors, full set) — 8 examples\" Add-Line \"\" $n=0; foreach($id in $step3){ $n++; $r=$ctx[$id]; if($r){ Block $n $id $r } else { Add-Line \"### $n. $id\"; Add-Line \"- NOT FOUND\"; Add-Line \"\" } } $out | Set-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.md\" -Encoding UTF8 \"ok lines=$($out.Count)\" '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctxmk2.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctxmk2.ps1\" 2\u003e&1 | Select-Object -Last 10 (execute)","python --version 2\u003e&1 | Select-Object -Last 2 (execute)","$ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json; $ac=@($ac); $ids = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029','INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004','INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026'); $map=@{}; foreach($r in $ac){ $map[[string]$r.inventory_id]=$r }; foreach($id in $ids){ $r=$map[$id]; if($r){ Write-Host \"<<<ID:$id\u003e\u003e\u003e\"; Write-Host \"CLAUSE:$($r.clause_function)\"; Write-Host \"FRAMING:$($r.framing)\"; Write-Host \"OC:$($r.organizing_capacity)\"; Write-Host \"FOUND:$($r.context_found)\"; Write-Host \"BEFORE:$([string]$r.context_before)\"; Write-Host \"EXCERPT:$([string]$r.excerpt)\"; Write-Host \"AFTER:$([string]$r.context_after)\"; Write-Host \"<<<END\u003e\u003e\u003e\"} } | Out-File \"$env:TEMP\\v51-inventory\\_ctx_examples.txt\" -Encoding UTF8; \"ok\" (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctxmk3.ps1\" 2\u003e&1 | Select-Object -Last 5 (execute)","Get-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.md\" -Raw (execute)"]} -->
 [Timestamp: 2026/12/17 00:42:16]
