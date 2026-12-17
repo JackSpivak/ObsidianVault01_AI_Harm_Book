@@ -8,11 +8,11 @@ You are classifying the FRAMING of ONE statement from a harm-inventory pipeline.
 STATEMENT (verbatim from the row's `excerpt_or_passage_pointer`; the target to classify; if empty, from `note`; if both are empty, answer `unclear` with reason "no text"):
 {{STATEMENT}}
 
-CONTEXT (surrounding text from the same `source_file`, when present; use it to understand what the target does in its paragraph, but judge the TARGET only):
-- CONTEXT_BEFORE: {{CONTEXT_BEFORE}} (or empty if none)
-- CONTEXT_AFTER: {{CONTEXT_AFTER}} (or empty if none)
+CONTEXT (surrounding text from the same `source_file`; required input, not optional):
+- CONTEXT_BEFORE: {{CONTEXT_BEFORE}} (or `NONE` if the target is the first sentence/item in the source)
+- CONTEXT_AFTER: {{CONTEXT_AFTER}} (or `NONE` if the target is the last sentence/item in the source)
 
-Context rule (conditional): use preceding/following sentence(s) when present. If the target is the first or last sentence, or a neighbour is unavailable, use the available side; absence of one side is not an error. If neither side is available and the target cannot be framed on its own, answer `unclear` with `framing_reason: insufficient_context`.
+Context rule (mandatory): always provide at least one sentence (or equivalent paragraph/list item) before and one after the target, when present. A target sentence is never judged alone. If the target is at a source boundary, include the available side and mark the missing side `NONE`; absence of one side at a boundary is not an error. If neither side exists and the target cannot be framed on its own, answer `unclear` with `framing_reason: insufficient_context`. Use context to understand what the target does in its paragraph, but judge the TARGET only.
 
 ROW FLAGS (already computed, do not change): setback_present={{SETBACK}}, value_present={{VALUE}}, remedy_marker={{REMEDY}}, clause_function={{CLAUSE_FUNCTION}}
 
