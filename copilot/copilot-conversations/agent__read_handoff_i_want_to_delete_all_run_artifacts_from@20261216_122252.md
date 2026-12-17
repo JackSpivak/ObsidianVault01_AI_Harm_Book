@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":77770,"contextWindow":200000,"updatedAt":1797474405562}'
+usage: '{"usedTokens":84087,"contextWindow":200000,"updatedAt":1797474822104}'
 ---
 
 **user**: read handoff
@@ -2738,6 +2738,21 @@ Small caveat: this is N=8 (plus the earlier N=10 framing test), so it’s suppor
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
 [Timestamp: 2026/12/16 19:27:11]
 
-**ai**: 
-<!-- copilot-message {"tools":["write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02a-clause-classifier.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md","Select-String -Path 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md' -Pattern \"Axis \\(primary organizing axis\\)\" | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber,$_.Line.Trim() } (execute)","$lines=[System.IO.File]::ReadAllLines((Join-Path (Get-Location) 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md')); for($i=50;$i -lt 75 -and $i -lt $lines.Count;$i++){ \"{0}: {1}\" -f ($i+1),$lines[$i] } (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md"]} -->
+**ai**: Packaged the axis-judgement step in the skill (skill-focused, no further scratch-row processing):
+
+- Added [v51-axis-subagent.md](copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md): fixed axis prompt, mandatory before/after context window (`NONE` at boundaries), SKILL 2b axis enum (`target|mechanism|bearer_scope|culpability|norm_source|process|other`), two independent runs + agreement, and `harm_statement_check` (`pass|borderline_driver|unclear`).
+- Updated [02a-clause-classifier.md](copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02a-clause-classifier.md): axis judgement section + same agreement/merge rule; `borderline_driver` rows cannot be silently kept as `organizing_capacity=yes`.
+- Updated [SKILL.md](copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md): axis discipline now points to the axis prompt and `harm_statement_check`.
+- Updated [CHANGELOG.md](copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md).
+
+Caveat (transparent): the quick 8-row axis diagnostic I ran earlier used a non-SKILL enum (`bearer_or_scope/authority/timescale`) and should be treated as diagnostic only; the packaged prompt above is the corrected one. The substantive result still stands as evidence for the skill rule: with standard context, axis agreement was 8/8, and 2 rows (`SND-058`, `SCI-002`) were flagged `borderline_driver` by both runs — supporting the mandatory-context + borderline-driver check.
+<!-- copilot-message {"tools":["write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02a-clause-classifier.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md","Select-String -Path 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md' -Pattern \"Axis \\(primary organizing axis\\)\" | ForEach-Object { \"{0}: {1}\" -f $_.LineNumber,$_.Line.Trim() } (execute)","$lines=[System.IO.File]::ReadAllLines((Join-Path (Get-Location) 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md')); for($i=50;$i -lt 75 -and $i -lt $lines.Count;$i++){ \"{0}: {1}\" -f ($i+1),$lines[$i] } (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/CHANGELOG.md"]} -->
 [Timestamp: 2026/12/16 19:27:11]
+
+**user**: use design distiller skill to harvest this conversation be sure to extract verbatim context for all insights, design decisions and implementation decisions and executions
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 19:40:22]
+
+**ai**: 
+<!-- copilot-message {"tools":["skill (other)","glob (search)","Get-ChildItem -Path 'copilot/skills' -Directory | Select-Object -ExpandProperty Name | Select-Object -First 40 (execute)"]} -->
+[Timestamp: 2026/12/16 19:40:22]

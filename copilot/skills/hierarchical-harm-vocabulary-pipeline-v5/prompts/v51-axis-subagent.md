@@ -18,13 +18,16 @@ ROW FLAGS (already computed, do not invent): setback_present={{SETBACK}}, value_
 
 QUESTION: What is the primary organizing axis of this harm statement?
 
-ANSWER ONE axis:
+ANSWER ONE axis (use SKILL 2b values exactly):
 - `target`: the valued thing harmed/lost (lives, health, livelihoods, property, environment, economic loss, sustainable development as a valued condition).
-- `bearer_or_scope`: who/what bears the harm or the scope affected (people, communities, countries, urban areas, vulnerable groups).
-- `mechanism`: the process/driver causing or compounding the harm (exposure growth, urbanization, governance failure, climate-change driver). Use only when the statement is primarily about a mechanism/driver rather than a harm occurrence.
-- `authority`: legal/institutional authority or responsibility.
-- `timescale`: temporal pattern/duration.
+- `mechanism`: the causal process or mode by which harm occurs.
+- `bearer_scope`: who/what bears the harm or the scope affected (people, communities, countries, urban areas, vulnerable groups).
+- `culpability`: responsibility/blame/fault dimension.
+- `norm_source`: the norm, rule, or value source by which the setback counts as harm.
+- `process`: procedural/operational stage or process dimension.
 - `other`: none of the above fits cleanly.
+
+Note: if the statement reads primarily as a risk driver/mechanism rather than a harm occurrence, record `axis=mechanism` only when mechanism is genuinely the organizing harm axis; otherwise set `harm_statement_check=borderline_driver` and explain in `axis_reason`.
 
 Also return:
 - `axis_reason`: one short sentence.
@@ -32,7 +35,7 @@ Also return:
 
 OUTPUT (JSON only, no prose):
 ```json
-{"inventory_id":"{{ID}}","axis":"target|bearer_or_scope|mechanism|authority|timescale|other","axis_reason":"...","harm_statement_check":"pass|borderline_driver|unclear"}
+{"inventory_id":"{{ID}}","axis":"target|mechanism|bearer_scope|culpability|norm_source|process|other","axis_reason":"...","harm_statement_check":"pass|borderline_driver|unclear"}
 ```
 
 Do not return any other field.

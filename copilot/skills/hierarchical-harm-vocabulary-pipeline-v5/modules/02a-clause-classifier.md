@@ -39,7 +39,7 @@ Updated `raw_inventory[]` rows; a stage summary with counts (by flag, by clause_
 
 For rows that need axis assignment/review (including `organizing_capacity=yes` rows missing axis), run `prompts/v51-axis-subagent.md` twice independently with the same mandatory context window. The subagent returns `axis`, `axis_reason`, and `harm_statement_check` only.
 
-- `axis` is one of `target|bearer_or_scope|mechanism|authority|timescale|other`.
+- `axis` uses SKILL 2b values exactly: `target|mechanism|bearer_scope|culpability|norm_source|process|other`.
 - `harm_statement_check=borderline_driver` means the row reads mainly as a risk driver/mechanism/rationale rather than a harm occurrence, even if lexical/mechanical flags passed. Such rows must not be silently kept as `organizing_capacity=yes`; record the check and route for review/demotion by the packaged precondition.
 - Agreement: same two-run rule as framing/clause. Disagreements recorded with both answers; no silent resolution.
 
