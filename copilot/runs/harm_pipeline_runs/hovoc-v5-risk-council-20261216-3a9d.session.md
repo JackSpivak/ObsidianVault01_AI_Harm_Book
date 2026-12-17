@@ -1,4 +1,4 @@
----
+﻿---
 fileClass: Note
 type: session
 status: active
@@ -7,7 +7,7 @@ created: 2026-12-16
 updated: 2026-12-16
 ---
 
-# Session — hovoc-v5-risk-council-20261216-3a9d (v5.1 ros-03 scratch hardening)
+# Session â€” hovoc-v5-risk-council-20261216-3a9d (v5.1 ros-03 scratch hardening)
 
 ## Run
 - **Run:** `hovoc-v5-risk-council-20261216-3a9d` | **Seed:** `3a9d` | **Mode:** deep | **Model:** `opencode/big-pickle`
@@ -40,7 +40,7 @@ updated: 2026-12-16
 - `%TEMP%\risk02\ros-03-v51\` (v5.1 scans)
 - `%TEMP%\v51-inventory\` (inventory/merge/gate files; latest working: `inventory.cleaned7.json`, `gate12.ledger.json`)
 - `%TEMP%\v51-context\` (10-row context test)
-- `%TEMP%\v51-axis\` (8-row axis diagnostic; ad-hoc enum drift noted — diagnostic only)
+- `%TEMP%\v51-axis\` (8-row axis diagnostic; ad-hoc enum drift noted â€” diagnostic only)
 
 ## Blockers / open
 - G-P0 blocked (main): ros-01 Maskrey 2011 unobtainable; ros-02 UNDRR/ISC 2020, Hazard Information Profiles 2021, Stanke Appendix 1 deferred. No explicit partial-coverage waiver.
@@ -54,3 +54,11 @@ updated: 2026-12-16
 2. Re-run v5.1 framing/clause/axis judgements for all affected rows with mandatory context window under `batch_contract` (25-row batches, two runs, count-checked merge).
 3. Re-run gate; compare cleaned v5.1 ros-03 result against baseline ros-03 candidates; decide port/rerun.
 4. Resolve G-P0 (waiver or sources) before stage 03.
+## Checkpoint (2026-12-16, v5.1 scratch continued)
+- Applied user-confirmed rulings for 17 gate failures + 10 framing disagreements; A15-024 demoted (both axis runs borderline_driver) -> oc demoted.
+- Clause rerun (trigger rows, 31, 2 runs, context window): 31/31 agree, merged -> inventory.cleaned11.json.
+- Framing rerun (200 rows, 8x25 batches, 2 runs, context window): merged -> inventory.cleaned19.json; 10 disagreements recorded/resolved by ruling; 23 empty-excerpt needs_bridge rows remain raming=unclear (REVIEW).
+- Axis confirmation (9 oc=yes rows, 2 runs): merged -> inventory.cleaned20.json; oc_yes now 8.
+- Final scratch: inventory.cleaned21.json, gate16.ledger.json -> G-P1=pass G-P2=pass (23 review-items) under temp gate; vault check-proposals.ps1 updated to classify empty-excerpt needs_bridge unclear as G-P2-REVIEW.
+- Comparison: baseline ros-03 has 19 proposals; v5.1 oc=yes survivors = 8 target-axis rows only. Recommendation: do not port; re-derive ros-03 proposals from cleaned21 if continuing.
+- Still blocked: G-P0 waiver/sources (ros-01 Maskrey 2011; ros-02 UNDRR/ISC 2020, HIPs 2021, Stanke App.1). No merge into main ledger.

@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":124610,"contextWindow":200000,"updatedAt":1797483586607}'
+usage: '{"usedTokens":127698,"contextWindow":200000,"updatedAt":1797484523191}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -647,3 +647,37 @@ If you can get only one, pick **HTML**. If you can get two, keep **HTML + JSON**
 
 If you place them in the vault, keep them alongside the other ros-02 source files and I’ll treat the HTML as the foundational text and the JSON as supporting structured data.
 [Timestamp: 2026/12/16 21:59:32]
+
+**user**: continue
+<!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
+[Timestamp: 2026/12/16 22:12:56]
+
+**ai**: Updated [[copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.session]] with the v5.1 scratch checkpoint.
+
+**State now:** ros-03 v5.1 scratch is gate-clean (`G-P1/G-P2=pass`, 23 review-items) in temp artifacts; main ledger untouched; gate script tweak promoted in vault.
+
+**Blocked on your choice:**
+1. **G-P0** — give an explicit partial-coverage waiver, or add the missing sources (you asked about UNDRR/ISC 2020 format: HTML+JSON is fine). 
+2. **Next pipeline action** — “re-derive ros-03 from cleaned21” (recommended) to produce new Pass A/B proposals, or handle the G-P0 waiver/sources first.
+
+Reply with the decision (e.g. “waive G-P0 for now and re-derive ros-03”, or “I’ll upload sources first”).
+<!-- copilot-message {"tools":["@' $path = \"copilot\\runs\\harm_pipeline_runs\\hovoc-v5-risk-council-20261216-3a9d.session.md\" $c = Get-Content $path -Raw $append = @\" ## Checkpoint (2026-12-16, v5.1 scratch continued) - Applied user-confirmed rulings for 17 gate failures + 10 framing disagreements; A15-024 demoted (both axis runs borderline_driver) -\u003e oc demoted. - Clause rerun (trigger rows, 31, 2 runs, context window): 31/31 agree, merged -\u003e `inventory.cleaned11.json`. - Framing rerun (200 rows, 8x25 batches, 2 runs, context window): merged -\u003e `inventory.cleaned19.json`; 10 disagreements recorded/resolved by ruling; 23 empty-excerpt needs_bridge rows remain `framing=unclear` (REVIEW). - Axis confirmation (9 oc=yes rows, 2 runs): merged -\u003e `inventory.cleaned20.json`; oc_yes now 8. - Final scratch: `inventory.cleaned21.json`, `gate16.ledger.json` -\u003e G-P1=pass G-P2=pass (23 review-items) under temp gate; vault `check-proposals.ps1` updated to classify empty-excerpt needs_bridge unclear as G-P2-REVIEW. - Comparison: baseline ros-03 has 19 proposals; v5.1 oc=yes survivors = 8 target-axis rows only. Recommendation: do not port; re-derive ros-03 proposals from cleaned21 if continuing. - Still blocked: G-P0 waiver/sources (ros-01 Maskrey 2011; ros-02 UNDRR/ISC 2020, HIPs 2021, Stanke App.1). No merge into main ledger. \"@ if($c -notmatch '## Checkpoint \\(2026-12-16, v5.1 scratch continued\\)'){ Set-Content -Path $path -Value ($c + $append) -Encoding UTF8 \"appended\" } else { \"already present\" } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_sess.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_sess.ps1\" 2\u003e&1 | Select-Object -Last 5 (execute)"]} -->
+[Timestamp: 2026/12/16 22:12:56]
+
+**user**: how many candidates will fail if we cannot identify these sources
+<!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
+[Timestamp: 2026/12/16 22:14:47]
+
+**ai**: Depends on what “fail” means:
+
+- **G-P0 gate (as written):** the whole run is **blocked** until waived or the sources are obtained/verified. That blocks advancement for **all 39 concept proposals** (ros-01: 10, ros-02: 10, ros-03: 19), not because they’re invalid, but because coverage is incomplete.
+- **Candidates/proposals directly grounded in the missing sources:** **0 current proposals** — those sources were deferred/unverified, so nothing was admitted/scanned from them. The loss is *unscanned coverage*, not invalidation of existing proposals.
+
+Missing (from roster `tradition_boundary`):
+- **ros-01 (Andrew Maskrey):** 1 unverified foundational — *Revisiting community-based disaster risk management* (2011). 4 other foundationals verified.
+- **ros-02 (Virginia Murray):** 2 unverified foundational — *UNDRR/ISC Hazard Definition and Classification Review* (2020) and *UNDRR/ISC Hazard Information Profiles* (2021 supplement). 4 other foundationals verified. (*Stanke Appendix 1* is noted deferred in the handoff but is not in the roster boundary list.)
+- **ros-03 (Amina Aitsi-Selmi):** no missing sources (5/5 verified).
+
+So a **partial-coverage waiver** would unblock the existing 39 proposals/ros-03 v5.1 work; the only “lost” candidates are potential ones that would have been discovered if those 3 sources were scanned. If you can supply UNDRR/ISC 2020 + 2021 HIPs (the two ros-02 gaps), ros-02 becomes fully verified; ros-01 would still have the 2011 Maskrey paper gap.
+<!-- copilot-message {"tools":["@' $main = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v5-risk-council-20261216-3a9d.ledger.json\" -Raw | ConvertFrom-Json # roster boundaries foreach($m in $main.roster){ Write-Host \"=== $($m.id) $($m.name) ===\" foreach($b in @($m.tradition_boundary)){ $v = [string]$b.verified $k = [string]$b.kind $t = [string]$b.title Write-Host \" [$k] verified=$v | $t\" } } Write-Host \"\" Write-Host \"=== COVERAGE MAP summary ===\" @($main.coverage_map) | Group-Object member_id,coverage_status | ForEach-Object { Write-Host \" $($_.Name) : $($_.Count)\" } Write-Host \"\" Write-Host \"=== proposals by member ===\" @($main.concept_proposals) | Group-Object source_member_id | ForEach-Object { Write-Host \" $($_.Name) : $($_.Count)\" } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_gp0.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_gp0.ps1\" 2\u003e&1 | Select-Object -Last 80 (execute)"]} -->
+[Timestamp: 2026/12/16 22:14:47]
