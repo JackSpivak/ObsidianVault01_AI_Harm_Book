@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":88705,"contextWindow":200000,"updatedAt":1797478111963}'
+usage: '{"usedTokens":102402,"contextWindow":200000,"updatedAt":1797479181103}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -321,6 +321,174 @@ Reply `continue` to proceed with framing batches 2-8 (I’ll run them in 25-row 
 - `INV-V51-SND-031` / `INV-V51-SND-032` (remedy_goal): framed as Sendai targets (goal structure); content is enabling/supportive (cooperation, warning systems) which borders on method.
 - `INV-V51-SND-040` (harm_statement): fragmentary target; context shows it names possible adverse sequential effects on ecosystems (setback to valued target).
 - `INV-V51-SND-045` (unclear): domain list only, no explicit harm/remedy/method claim in the target.
-- `INV-V51-SND-036,037,050` (unclear): empty excerpt and no context (`no text`).
-<!-- copilot-message {"tools":["subagent (think)","Framing batch4 run1: read (read)","Framing batch2 run2: read (read)","Framing batch4 run2: read (read)","Framing batch3 run1: read (read)","Framing batch2 run1: read (read)","Framing batch3 run2: read (read)","Framing batch3 run2: write (edit)","Framing batch2 run2: write (edit)","Framing batch3 run1: write (edit)","Framing batch4 run1: write (edit)","Framing batch2 run1: python - <<'PY' import json, os path = r\"C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch2.json\" with open(path, 'r', encoding='utf-8-sig') as f: data = json.load(f) print(len(data)) for row in data: print(row['inventory_id'], '| excerpt=', repr(row['excerpt'][:60])) PY (execute)","Framing batch2 run1: python -c \"import json; d=json.load(open(r'C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch2.json',encoding='utf-8-sig')); print(len(d))\" (execute)","Framing batch4 run2: write (edit)","Framing batch4 run2: execute (other)","Framing batch2 run1: write (edit)","Framing batch4 run2: $j = Get-Content -Raw 'C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch4.run2.json' | ConvertFrom-Json; \"rows=$($j.Count)\"; $j | Group-Object framing | ForEach-Object { \"$($_.Name)=$($_.Count)\" }; \"runs_unique=$((($j | Select-Object -ExpandProperty run | Sort-Object -Unique) -join ','))\"; \"ids_unique=$((($j | Select-Object -ExpandProperty inventory_id | Sort-Object -Unique).Count))\" (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_framing_batch.ps1\" -BatchNum 2 -InPath \"$env:TEMP\\v51-inventory\\inventory.cleaned12.json\" -OutPath \"$env:TEMP\\v51-inventory\\inventory.cleaned13.json\" 2\u003e&1 | Select-Object -Last 20 (execute)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_framing_batch.ps1\" -BatchNum 3 -InPath \"$env:TEMP\\v51-inventory\\inventory.cleaned13.json\" -OutPath \"$env:TEMP\\v51-inventory\\inventory.cleaned14.json\" 2\u003e&1 | Select-Object -Last 20 (execute)","[1 more tool calls]"]} -->
+- `INV-V51-SND-036,037,050` (unclear): empty excerpt and no context (`no text`).**Output:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch6.run2.json` (25 rows, run=2). No vault files written.
+
+**Counts (framing):**
+- `remedy_goal`: 10 (A15-050, A15-051, HLT-005, HLT-006, HLT-007, HLT-009, SCI-001, SCI-007, SCI-009, SCI-010)
+- `definition`: 5 (A15-054, HLT-001, HLT-003, HLT-004, SCI-006)
+- `harm_statement`: 4 (HLT-002, SCI-002, SCI-003, SCI-004)
+- `method`: 3 (A15-053, HLT-008, SCI-008)
+- `unclear`: 3 (A15-052, A15-055, SCI-005)
+
+**Uncertain/borderline rows:**
+- `INV-V51-A15-052` — unclear (`no text`; empty excerpt, no context).
+- `INV-V51-A15-055` — unclear (implementation question; not harm/remedy/method/definition).
+- `INV-V51-SCI-005` — unclear (`no text`; empty excerpt, no context).
+- Borderline (classified, but close): `INV-V51-HLT-008` (mechanism with prevention purpose → `method`), `INV-V51-SCI-008` (proposed framing/approach → `method`), `INV-V51-HLT-001`/`SCI-006` (descriptive/identifying → `definition`).**Output written:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch7.run2.json` (25 objects, run=2)
+
+**Counts (n=25):**
+- `harm_statement`: 9 (011? no — see breakdown)
+- `definition`: 9
+- `method`: 4
+- `remedy_goal`: 1
+- `unclear`: 2
+
+**Breakdown by ID:**
+- remedy_goal (1): INV-V51-SCI-011
+- harm_statement (9): INV-V51-SCI-014, 015, 016, 018, 019, 021, 022, 030, 033
+- method (4): INV-V51-SCI-023, 024, 031, 032
+- definition (9): INV-V51-SCI-013, 017, 025, 026, 027, 028, 029, 034, 035
+- unclear (2): INV-V51-SCI-012, 020
+
+**Uncertain / borderline rows:**
+- **INV-V51-SCI-012, 020** — `unclear` (reason: `no text`; empty excerpt, no context before/after).
+- **INV-V51-SCI-014, 016, 022, 030, 033** — classified as `harm_statement` as functional setbacks/limitations affecting valued targets/processes; borderline with descriptive problem statements.
+- **INV-V51-SCI-021** — harm (devastating health effects) is embedded as the motivating concern within a descriptive sentence; judged by target’s stated harm content.
+- **INV-V51-SCI-028** — descriptive scope-expansion statement with devastating-event examples; classified as `definition` (primary purpose descriptive/categorical), borderline.Wrote `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch8.run2.json` (25 rows, run=2).
+
+**Counts**
+- `remedy_goal`: 10
+- `method`: 6
+- `unclear`: 5
+- `definition`: 2
+- `harm_statement`: 2
+
+**Uncertain rows**
+- `INV-V51-SCI-043` (unclear, no text / insufficient context)
+- `INV-V51-SCI-045`**Output:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch7.run1.json` (25 objects, `run: 1`)
+
+**Counts (framing):**
+- `harm_statement`:  (unclear, no text / insufficient context)
+- `INV-V51-REP-004` (unclear, no text / insufficient context)
+- `INV-V51-REP-006` (unclear, no text / insufficient9 (011? no — wait) — correcting: `harm_statement`: 9 (SCI-014, 015, 016, 018, 019, 021, 022, 030, 033)
+- `definition`: 10 (SCI-013, 017, 025, 026, 027, context)
+- `INV-V51-SCI-050` (unclear, factual status report; not clearly method/harm/definition/remedy)
+- Borderline (classified but close): `INV-V51-SCI-038` (harm_statement; descriptive risk-complexity claim with cascading-effects implication), `INV-V51-SCI-037` (method; approach-design prescription) 028, 029, 034, 035 + none other) = 9? Let's confirm.
+- `method`: 4 (SCI-023, 024, 031, 032)
+- `remedy_goal`: 1 (SCI-011)
+- `unclear`: 2 (SCI-012, 020)
+
+**Corrected counts:**
+- `harm_statement`: 9
+- `definition`: 9
+- `method`: 4
+- `remedy_goal`: 1
+- `unclear`: 2
+
+**Uncertain/flagged rows:**
+- `INV-V51-SCI-012`, `INV-V51-SCI-020`: `unclear` (empty excerpt, no context/note; "no text").
+- Borderline (decided, but close): `SCI-028` (descriptive expansion referencing devastating events; classified as definition), `SCI-030` (evaluative inadequacy; classified as harm_statement/setback), `SCI-033` (challenge statement; classified as harm_statement).Wrote `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch5.run2.json` (25 rows, run=2).
+
+**Counts**
+- `remedy_goal`: 11 (028, 029, 039, 040, 041, 042, 043, 044, 046, 047, 048)
+- `method`: 5 (030, 031, 038, 045, 049)
+- `harm_statement`: 4 (025, 026, 027, 034)
+- `unclear`: 4 (033, 035, 036, 037)
+- `definition`: 1 (032)
+
+**Uncertain/borderline**
+- `033, 035, 036, 037`: empty excerpt and no context on either side (`no text` / insufficient context) → `unclear`.
+- `031`: “challenges remained…” could be read as setback, but target describes governance/assessment/capacity gaps → classified as `method`.
+- `049`: contains prevention purpose, but primary target action is establishing a registry/database mechanism → classified as `method`.**Output:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch5.run1.json` (25 objects, run=1)
+
+**Counts (n=25):**
+- `harm_statement`: 4 (025, 026, 027, 034)
+- `remedy_goal`: 11 (028, 029, 039, 040, 041, 042, 043, 044, 046, 047, 048)
+- `method`: 5 (030, 031, 038, 045, 049)
+- `definition`: 1 (032)
+- `unclear`: 4 (033, 035, 036, 037)
+
+**Uncertain/unclear rows:**
+- `INV-V51-A15-033`, `INV-V51-A15-035`, `INV-V51-A15-036`, `INV-V51-A15-037`: empty excerpt and no context on either side → `unclear` ("no text").
+
+**Borderline (decided):** `INV-V51-A15-029` (standalone resilience phrase, framed as remedy goal given strengthening context); `INV-V51-A15-049` (registry/database mechanism, classified as method though purpose is prevention).**Output written:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch8.run1.json` (25 objects, `run:1`)
+
+**Counts (batch8, run1):**
+- `remedy_goal`: 9
+- `method`: 8
+- `unclear`: 5
+- `definition`: 2
+- `harm_statement`: 1
+
+**Uncertain / borderline rows:**
+- `INV-V51-SCI-038` (unclear): describes risk complexity/cascading effects; harm-like but no explicit valued target stated.
+- `INV-V51-SCI-041` (definition, borderline): “needed to be expanded” has goal tone, but target is conceptual scope of “hazard.”
+- `INV-V51-SCI-044` (harm_statement, borderline): operational failure (warning not translating to community action) treated as setback to community protection.
+- `INV-V51-SCI-050` (method, borderline): factual status report framed as monitoring/database infrastructure.
+- `INV-V51-REP-003` (remedy_goal, borderline): research refocus call; could be read as method agenda.
+
+**No-text/insufficient rows (classified `unclear`, reason “No text available to classify”):** `INV-V51-SCI-043`, `INV-V51-SCI-045`, `INV-V51-REP-004`, `INV-V51-REP-006` (empty excerpt, no context).**v5.1 framing (run 1, independent) — batch6 complete**
+
+Output: `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch6.run1.json` (25 objects)
+
+**Counts (by framing):**
+- `remedy_goal`: 10 (A15-050, A15-051, HLT-005, HLT-006, HLT-007, HLT-009, SCI-001, SCI-007, SCI-009, SCI-010)
+- `definition`: 5 (A15-054, HLT-001, HLT-003, HLT-004, SCI-006)
+- `harm_statement`: 4 (HLT-002, SCI-002, SCI-003, SCI-004)
+- `method`: 3 (A15-053, HLT-008, SCI-008)
+- `unclear`: 3 (A15-052, A15-055, SCI-005)
+
+**Uncertain/flagged rows:**
+- `INV-V51-A15-052` / `INV-V51-SCI-005`: `unclear` (no text; both context sides NONE).
+- `INV-V51-A15-055`: `unclear` (meta-implementation question; no harm/remedy/method/definition claim).
+- Borderline (judged, not unclear): `HLT-002` (prescriptive “more progress needed” but subject is persisting vulnerability → `harm_statement`); `HLT-004` (fragmentary list → `definition`); `SCI-001` (rationale with embedded improvement aim → `remedy_goal`).
+
+No vault files written.**Framing rerun (context-window, 2 runs, 25-row batches) — complete (8/8 batches merged):**
+
+- Merged sequentially into `inventory.cleaned19.json` (200 rows, all batches count-checked).
+- Per-batch: b1 25/25 agree; b2 22/25 agree (3 disagree); b3 24/25 agree (1); b4 21/25 agree (4); b5 25/25 agree; b6 25/25 agree; b7 25/25 agree; b8 23/25 agree (2). **Total disagreements: 10** (recorded as `framing_disagreement=true` with both runs; framing set to `unclear` only where no manual ruling applied).
+- Disagreeing IDs: `INV-V51-SND-032, SND-040, SND-042, SND-068, A15-008, A15-009, A15-012, A15-016, SCI-038, SCI-050`.
+- Manual rulings preserved (not overwritten): `A15-009` kept as `method` (rerun disagreement recorded), `HLT-001` kept as `definition`, `A15-055` kept as `definition`, SND-058/SCI-002 demotions kept.
+- `unclear` framing total now **33** (includes the 23 empty-excerpt/no-text rows + a few fragment/context-insufficient rows flagged by rerun). This will **fail G-P2** as currently written (gate rejects any v5.1 `framing=unclear`).
+
+**Already done earlier this pass:** clause_function rerun for all 31 trigger rows (2 runs, 31/31 agree) merged into `cleaned11`; lexical flags merged into `cleaned10`; step-1 rulings merged into `cleaned9`; gate14 passed before the honest framing rerun.
+
+**Next (still needed per handoff):**
+1. **Gate decision (blocking):** keep `unclear` + accept gate-review failures for needs_bridge/no-text rows, **or** exempt `disposition=needs_bridge`+empty-excerpt (or `framing_reason=no text`) in `check-proposals.ps1`, **or** recover excerpts. (Option 2 is a small, defensible gate tweak; I can make it in a temp copy of the script, not the vault skill, unless you want the skill updated.)
+2. **Axis rerun** (context-window, 2 runs) for affected rows — at minimum the 9 `organizing_capacity=yes` rows (all now have axes but need context-window 2-run confirmation) + SND-058/SCI-002 borderline decisions (already ruled). Full 200-row axis rerun is larger.
+3. Rebuild gate ledger from `cleaned19` (+ axis merge) and run `check-proposals.ps1`.
+4. Compare cleaned v5.1 ros-03 against baseline ros-03 candidates; decide port/rerun.
+5. G-P0 waiver/sources before stage 03.
+
+Artifacts: `%TEMP%\v51-inventory\inventory.cleaned19.json` (latest), `trigger_context_batch.json`, `all_context.json`, `framing_batch{1-8}.{run1,run2}.json`, `clause_batch{1,2}.{run1,run2}.json`.
+
+Reply `continue` (I’ll take option 2 as a temp gate-copy + run axis confirmation for the 9 yes-rows next, unless you specify otherwise).
+<!-- copilot-message {"tools":["subagent (think)","Framing batch4 run1: read (read)","Framing batch2 run2: read (read)","Framing batch4 run2: read (read)","Framing batch3 run1: read (read)","Framing batch2 run1: read (read)","Framing batch3 run2: read (read)","Framing batch3 run2: write (edit)","Framing batch2 run2: write (edit)","Framing batch3 run1: write (edit)","Framing batch4 run1: write (edit)","Framing batch2 run1: python - <<'PY' import json, os path = r\"C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch2.json\" with open(path, 'r', encoding='utf-8-sig') as f: data = json.load(f) print(len(data)) for row in data: print(row['inventory_id'], '| excerpt=', repr(row['excerpt'][:60])) PY (execute)","Framing batch2 run1: python -c \"import json; d=json.load(open(r'C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch2.json',encoding='utf-8-sig')); print(len(d))\" (execute)","Framing batch4 run2: write (edit)","Framing batch4 run2: execute (other)","Framing batch2 run1: write (edit)","Framing batch4 run2: $j = Get-Content -Raw 'C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch4.run2.json' | ConvertFrom-Json; \"rows=$($j.Count)\"; $j | Group-Object framing | ForEach-Object { \"$($_.Name)=$($_.Count)\" }; \"runs_unique=$((($j | Select-Object -ExpandProperty run | Sort-Object -Unique) -join ','))\"; \"ids_unique=$((($j | Select-Object -ExpandProperty inventory_id | Sort-Object -Unique).Count))\" (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_framing_batch.ps1\" -BatchNum 2 -InPath \"$env:TEMP\\v51-inventory\\inventory.cleaned12.json\" -OutPath \"$env:TEMP\\v51-inventory\\inventory.cleaned13.json\" 2\u003e&1 | Select-Object -Last 20 (execute)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_framing_batch.ps1\" -BatchNum 3 -InPath \"$env:TEMP\\v51-inventory\\inventory.cleaned13.json\" -OutPath \"$env:TEMP\\v51-inventory\\inventory.cleaned14.json\" 2\u003e&1 | Select-Object -Last 20 (execute)","[32 more tool calls]"]} -->
 [Timestamp: 2026/12/16 20:32:17]
+
+**user**: Continue.
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/00_Design_Notes/Harm Ontology v0.03.01 Design Notes - Part 3 - Disciplinary Causal Chain Framings and Crosswalk.md"]} -->
+[Timestamp: 2026/12/16 20:47:10]
+
+**ai**: Wrote 9 judgments to `C:\Users\conta\AppData\Local\Temp\v51-inventory\axis_yes.run2.json` (run 2).
+
+Summary:
+- 8× `axis=target`, `harm_statement_check=pass` (SND-003, SND-006, SND-013, SND-019, A15-001, A15-003, A15-017, A15-026) — all name concrete valued setbacks (lives/health/shelter, economic loss, sustainable development gains, livelihoods, mental health).
+- 1× `axis=bearer_scope`, `harm_statement_check=borderline_driver` (A15-024) — mixed excerpt combining urban/community scope and facility/service damage, but led by “increasing disaster risk” framing, so flagged as borderline driver.
+
+No vault files written.Wrote `C:\Users\conta\AppData\Local\Temp\v51-inventory\axis_yes.run1.json` (9 objects, run=1).
+
+Summary (axis / harm_statement_check):
+- INV-V51-SND-003: target / pass — lives, injuries, homelessness as harmed valued targets.
+- INV-V51-SND-006: target / pass — economic loss.
+- INV-V51-SND-013: target / pass — sustainable development undermined.
+- INV-V51-SND-019: target / pass — duplicate sustainable-development setback.
+- INV-V51-A15-001: target / pass — lives and livelihoods destroyed.
+- INV-V51-A15-003: target / pass — primary setback to economic development gains (scope clause secondary).
+- INV-V51-A15-017: target / pass — mental/health consequences.
+- INV-V51-A15-024: target / borderline_driver — concrete facility destruction/service loss, but excerpt opens with risk-framing language.
+- INV-V51-A15-026: target / pass — economic losses exceeding USD 100B.
+
+No vault files written.
+<!-- copilot-message {"tools":["$src = \"copilot\\skills\\hierarchical-harm-vocabulary-pipeline-v5\\scripts\\check-proposals.ps1\" $dst = \"$env:TEMP\\v51-inventory\\check-proposals.temp.ps1\" $c = Get-Content $src -Raw $old = \" elseif(`$fr -eq 'unclear'){ `$failures.Add(\"\"G-P2: inventory '`$iid' (v5.1) framing is unclear (needs context or ruling); not eligible as organizing_capacity\"\") }\" $new = @\" elseif(`$fr -eq 'unclear'){ `$exEmpty = -not (NonEmpty ([string]`$inv.excerpt_or_passage_pointer)) `$isBridge = ([string]`$inv.disposition -eq 'needs_bridge') if(`$exEmpty -and `$isBridge){ `$failures.Add(\"G-P2-REVIEW: inventory '`$iid' (v5.1) framing unclear but empty-excerpt needs_bridge (no verifiable text); not organizing-eligible; review/excerpt-recovery needed\") } else { `$failures.Add(\"G-P2: inventory '`$iid' (v5.1) framing is unclear (needs context or ruling); not eligible as organizing_capacity\") } } \"@ if(-not $c.Contains($old)){ Write-Host \"NOT FOUND\"; exit 1 } $c2 = $c.Replace($old,$new) # also make REVIEW not count as hard fail in the summary? easier to keep as failure but labeled REVIEW; or change counting # Let's also change the pass/fail logic to allow REVIEW-only $old2 = \"`$p1 = @(`$failures | Where-Object { `$_ -like 'G-P1:*' }).Count `$p2 = @(`$failures | Where-Object { `$_ -like 'G-P2:*' }).Count if(`$failures.Count -eq 0){\" $new2 = \"`$p1 = @(`$failures | Where-Object { `$_ -like 'G-P1:*' }).Count `$p2 = @(`$failures | Where-Object { `$_ -like 'G-P2:*' -and `$_ -notlike 'G-P2-REVIEW:*' }).Count `$p2r = @(`$failures | Where-Object { `$_ -like 'G-P2-REVIEW:*' }).Count if((`$p1 + `$p2) -eq 0){\" if(-not $c2.Contains($old2)){ Write-Host \"NOT FOUND2\"; exit 1 } $c2 = $c2.Replace($old2,$new2) $old3 = \" Write-Output (\"\"G-P1/G-P2 - pass: \"\" + `$proposals.Count + \"\" proposal(s), \"\" + `$batches.Count + \"\" batch(es), \"\" + `$rejectedInPlace + \"\" in-place rejection(s); legacy inventory rows without organizing_capacity (exempt): \"\" + `$legacyInv)\" $new3 = \" Write-Output (\"\"G-P1/G-P2 - pass: \"\" + `$proposals.Count + \"\" proposal(s), \"\" + `$batches.Count + \"\" batch(es), \"\" + `$rejectedInPlace + \"\" in-place rejection(s); legacy inventory rows without organizing_capacity (exempt): \"\" + `$legacyInv + \"\"; review-items: \"\" + `$p2r)\" if(-not $c2.Contains($old3)){ Write-Host \"NOT FOUND3\"; exit 1 } $c2 = $c2.Replace($old3,$new3) $old4 = \" Write-Output (\"\"G-P1/G-P2 - FAIL: \"\" + `$failures.Count + \"\" problem(s)\"\")\" $new4 = \" Write-Output (\"\"G-P1/G-P2 - FAIL: \"\" + (`$p1+`$p2) + \"\" hard problem(s), \"\" + `$p2r + \"\" review item(s)\"\")\" if(-not $c2.Contains($old4)){ Write-Host \"NOT FOUND4\"; exit 1 } $c2 = $c2.Replace($old4,$new4) Set-Content -Path $dst -Value $c2 -Encoding UTF8 Write-Host \"ok\" (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_axis_yes.ps1\" 2\u003e&1 | Select-Object -Last 20 (execute)","subagent (think)","Axis yes-rows run2: read (read)","Axis yes-rows run1: read (read)","Axis yes-rows run1: @' $items = @( @{ inventory_id = \"INV-V51-SND-003\" axis = \"target\" axis_reason = \"The statement reports losses to lives, physical integrity, and shelter as valued things harmed.\" harm_statement_check = \"pass\" run = 1 }, @{ inventory_id = \"INV-V51-SND-006\" axis = \"target\" axis_reason = \"The statement quantifies economic loss as the valued thing set back by disasters.\" harm_statement_check = \"pass\" run = 1 }, @{ inventory_id = \"INV-V51-SND-013\" axis = \"target\" axis_reason = \"The statement frames sustainable development as the valued condition being undermined.\" harm_statement_check = \"pass\" run = 1 }, @{ inventory_id = \"INV-V51-SND-019\" axis = \"target\" axis_reason = \"The duplicate statement likewise frames sustainable development as the valued condition undermined.\" harm_statement_check = \"pass\" run = 1 }, @{ inventory_id = \"INV-V51-A15-001\" axis = \"target\" axis_reason = \"The statement identifies lives and livelihoods as the valued things destroyed by disasters.\" harm_statement_check = \"pass\" run = 1 }, @{ inventory_id = \"INV-V51-A15-003\" axis = \"target\" axis_reason = \"The primary setback named is to hard-won economic development gains, with scope of affected groups as secondary context.\" harm_statement_check = \"pass\" run = 1 }, @{ inventory_id = \"INV-V51-A15-017\" axis = \"target\" axis_reason = \"The statement identifies short- and long-term mental health consequences as the health harms suffered.\" harm_statement_check = \"pass\" run = 1 }, @{ inventory_id = \"INV-V51-A15-024\" axis = \"target\" axis_reason = \"The concrete harm is destruction of critical facilities and loss of service delivery, though the excerpt opens with risk-framing language.\" harm_statement_check = \"borderline_driver\" run = 1 }, @{ inventory_id = \"INV-V51-A15-026\" axis = \"target\" axis_reason = \"The statement reports economic losses as the valued thing set back by disasters.\" harm_statement_check = \"pass\" run = 1 } ) $json = $items | ConvertTo-Json -Depth 5 $out = 'C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\axis_yes.run1.json' [System.IO.File]::WriteAllText($out, $json, [System.Text.UTF8Encoding]::new($false)) Write-Output \"WROTE:$out\" Write-Output $json '@ | powershell -NoProfile -Command - (execute)","Axis yes-rows run2: write (edit)","Axis yes-rows run1: powershell -NoProfile -Command '$items = @( @{ inventory_id=\"INV-V51-SND-003\"; axis=\"target\"; axis_reason=\"The statement reports losses to lives, physical integrity, and shelter as valued things harmed.\"; harm_statement_check=\"pass\"; run=1 }, @{ inventory_id=\"INV-V51-SND-006\"; axis=\"target\"; axis_reason=\"The statement quantifies economic loss as the valued thing set back by disasters.\"; harm_statement_check=\"pass\"; run=1 }, @{ inventory_id=\"INV-V51-SND-013\"; axis=\"target\"; axis_reason=\"The statement frames sustainable development as the valued condition being undermined.\"; harm_statement_check=\"pass\"; run=1 }, @{ inventory_id=\"INV-V51-SND-019\"; axis=\"target\"; axis_reason=\"The duplicate statement likewise frames sustainable development as the valued condition undermined.\"; harm_statement_check=\"pass\"; run=1 }, @{ inventory_id=\"INV-V51-A15-001\"; axis=\"target\"; axis_reason=\"The statement identifies lives and livelihoods as the valued things destroyed by disasters.\"; harm_statement_check=\"pass\"; run=1 }, @{ inventory_id=\"INV-V51-A15-003\"; axis=\"target\"; axis_reason=\"The primary setback named is to hard-won economic development gains, with scope of affected groups as secondary context.\"; harm_statement_check=\"pass\"; run=1 }, @{ inventory_id=\"INV-V51-A15-017\"; axis=\"target\"; axis_reason=\"The statement identifies short- and long-term mental health consequences as the health harms suffered.\"; harm_statement_check=\"pass\"; run=1 }, @{ inventory_id=\"INV-V51-A15-024\"; axis=\"target\"; axis_reason=\"The concrete harm is destruction of critical facilities and loss of service delivery, though the excerpt opens with risk-framing language.\"; harm_statement_check=\"borderline_driver\"; run=1 }, @{ inventory_id=\"INV-V51-A15-026\"; axis=\"target\"; axis_reason=\"The statement reports economic losses as the valued thing set back by disasters.\"; harm_statement_check=\"pass\"; run=1 } ); $json=$items|ConvertTo-Json -Depth 5; $out=\"C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\axis_yes.run1.json\"; [System.IO.File]::WriteAllText($out,$json,[System.Text.UTF8Encoding]::new($false)); Write-Output \"WROTE $out\"' (execute)","Axis yes-rows run1: write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_axis.ps1\" 2\u003e&1 | Select-Object -Last 20 (execute)"]} -->
+[Timestamp: 2026/12/16 20:47:10]
