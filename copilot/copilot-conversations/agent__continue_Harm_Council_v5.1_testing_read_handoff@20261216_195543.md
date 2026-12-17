@@ -223,3 +223,104 @@ Uncertain/unjudgeable (noted):
 Reply `continue` to proceed with framing batches 2-8 (I’ll run them in 25-row batches, 2 runs each, count-checked merges), or tell me the gate decision first. All artifacts remain in `%TEMP%\v51-inventory\`.
 <!-- copilot-message {"tools":["read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md","powershell -NoProfile -ExecutionPolicy Bypass -Command '$j = Get-Content \"$env:TEMP\\v51-inventory\\trigger_context_batch.json\" -Raw | ConvertFrom-Json; $j = @($j); \"count=$($j.Count)\"; $j | Select-Object -First 1 -Property inventory_id,source_file,context_found,context_note | Format-List' 2\u003e&1 | Select-Object -Last 20 (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_split.ps1\" 2\u003e&1 | Select-Object -Last 10 (execute)","subagent (think)","Clause batch1 run2: read (read)","Clause batch1 run1: read (read)","Clause batch1 run1: read (read): _ai-context/skills/harm-extraction/references/polarization-judgement-prompt.md","Clause batch1 run1: write (edit)","Clause batch1 run2: write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_cmp_clause_b1.ps1\" 2\u003e&1 | Select-Object -Last 40 (execute)","Clause batch2 run1: read (read)","Clause batch2 run2: read (read)","Clause batch2 run1: write (edit)","Clause batch2 run2: write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -Command '$r1=@(Get-Content \"$env:TEMP\\v51-inventory\\clause_batch2.run1.json\" -Raw | ConvertFrom-Json); $r2=@(Get-Content \"$env:TEMP\\v51-inventory\\clause_batch2.run2.json\" -Raw | ConvertFrom-Json); $m2=@{}; foreach($r in $r2){$m2[[string]$r.inventory_id]=$r}; $agree=0;$dis=0; foreach($r in $r1){ $b=$m2[[string]$r.inventory_id]; if([string]$r.clause_function -eq [string]$b.clause_function){$agree++} else { $dis++; Write-Host \"DISAGREE $($r.inventory_id) $($r.clause_function) vs $($b.clause_function)\" } }; \"agree=$agree disagree=$dis total=$($r1.Count)\"' 2\u003e&1 | Select-Object -Last 10 (execute)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_clause.ps1\" 2\u003e&1 | Select-Object -Last 20 (execute)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_clause2.ps1\" 2\u003e&1 | Select-Object -Last 20 (execute)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctx_all.ps1\" 2\u003e&1 | Select-Object -Last 10 (execute)","read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md","[8 more tool calls]"]} -->
 [Timestamp: 2026/12/16 20:16:47]
+
+**user**: continue
+<!-- copilot-message {"notes":["01_Harm_Ontology_Engine/v0.03.01/03_Perspectives_and_Catalogs/Council_Reviews/v-0.01 ClassicalCouncil Review of - PerspectiveStructure 0.01.md"]} -->
+[Timestamp: 2026/12/16 20:32:17]
+
+**ai**: I'll read the batch file and classify each row.**Output written:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch3.run2.json` (25 objects)
+
+**Counts by framing (run 2):**
+- `remedy_goal`: 12
+- `harm_statement`: 4
+- `definition`: 4
+- `method`: 3
+- `unclear`: 2
+
+**Unclear rows:**
+- `INV-V51-SND-051` — no text (empty excerpt, no context)
+- `INV-V51-SND-070` — no text (empty excerpt, no context)
+
+**Borderline/uncertain (judged from target + context):**
+- `INV-V51-SND-064` — responsibility-allocation principle; classified as `definition` (could be read as governance framing).
+- `INV-V51-SND-067` — role/value characterization of older persons; classified as `definition`.
+- `INV-V51-SND-068` — normative call for commitments; classified as `remedy_goal`.
+- `INV-V51-SND-073` — “challenges/risks” phrasing; classified as `harm_statement` as it reports ongoing adverse conditions affecting valued targets.Wrote `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch2.run2.json` (25 rows, run=2).
+
+**Counts by framing**
+- `remedy_goal`: 12 (INV-V51-SND-027, 028, 029, 030, 031, 033, 034, 043, 046, 047, 048, 049)
+- `method`: 5 (INV-V51-SND-032, 035, 039, 041, 044)
+- `definition`: 3 (INV-V51-SND-026, 038**Output written:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch3.run1.json` (25 objects, `run: 1`)
+
+**Counts by framing (25):**
+- `, 040)
+- `unclear`: 5 (INV-V51-SND-036, 037, 042, 045, 050)
+- `harm_statement`: 0
+
+**Uncertain/borderline rows**
+- `INV-V51-SND-032`: phrased as a globalremedy_goal`: 11 (052, 053, 054, 055, 059, 060, 062, 063, 066, 069, 074)
+- `definition`: 5 (056, 064, 065, 067, 068)
+- `harm_statement`: 4 (058, 071, 072,  target but substance is warning-system/info access (classified `method`).
+- `INV-V51-SND-034`: directive to pay special attention to disproportionately073)
+- `method`: 3 (057, 061, 075)
+- `unclear`: 2 (051, 070)
+
+**Uncertain/borderline rows:**
+- `INV-V51-SND-051`, `INV-V51-SND-070`: `unclear` — empty excerpt affected people (classified `remedy_goal`).
+- `INV-V51-SND-040`: fragment describing possible sequential effects in assessment scope (classified `definition`).
+ and no context on either side (`no text / insufficient context`).
+- `INV-V51-SND-056`: classified as `definition` (illustrative list clarifying “productive assets”);- `INV-V51-SND-042`: index fragment “disaster losses” with no complete claim (classified `unclear`, insufficient_context/fragmentary).
+- `INV-V51-SND-045`: fragmentary policy-domain list (classified `unclear`).
+- `INV-V51-SND fragmentary, but context makes scope-clear.
+- `INV-V51-SND-061`: classified as `method` (mortality database/registry mechanism) though it includes a prevention purposeI've read all 25 rows. Now I'll classify each target statement using the mandatory context and write the results.-036/037/050`: empty excerpt and no context (`unclear`, reason “no text”)..
+- `INV-V51-SND-064/065/067/068`: classified as `definition` (governance/role/principle statements) rather than remedy/method; borderline framing.
+- `INV-V51-SND-069`: classified as `remedy_goal` (states needed provision/support) — could also be read as a needs statement.Wrote `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch4.run1.json` (25 rows).
+
+**Counts by framing (run 1):**
+- `harm_statement`: 14
+- `definition`: 4
+- `unclear`: 4
+- `remedy_goal`: 2
+- `method`: 1
+
+**Unclear rows (4):**
+- `INV-V51-SND-076` — no text (empty excerpt, no context)
+- `INV-V51-A15-004` — no text (empty excerpt, no context)
+- `INV-V51-A15-009` — critical scope observation; does not fit harm/remedy/method/definition cleanly
+- `INV-V51-A15-022` — no text (empty excerpt, no context)
+
+**Borderline/uncertain judgments (for review):**
+- `INV-V51-A15-007` — classified as `definition` (descriptive hazard characterization; not a harm-to-target claim).
+- `INV-V51-A15-010` — classified as `remedy_goal` (conditional “manage risks to achieve outcomes” framing).
+- `INV-V51-A15-021` — classified as `harm_statement` (describes worsening disease/lack of access; contains preventive-measure wording but not framed as a goal).Let me verify the output file.Written `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch4.run2.json` (validated: 25 rows, 25 unique IDs, all `run:2`).
+
+**Counts by framing**
+- harm_statement: 12
+- definition: 6
+- remedy_goal: 3
+- method: 1
+- unclear: 3
+
+**Uncertain rows**
+- `INV-V51-SND-076`, `INV-V51-A15-004`, `INV-V51-A15-022` — unclear via "no text" (empty excerpt, no note, both context sides NONE).
+- `INV-V51-A15-008` — "outlined five priorities for action": chose remedy_goal (introduces remedial action priorities); method is a plausible alternative.
+- `INV-V51-A15-009` — critique of a text's narrow focus: chose method (commentary on approach/scope); could be read as unclear.
+- `INV-V51-A15-010` — "cannot be achieved without managing those risks": chose remedy_goal (risk management as required action).
+- `INV-V51-A15-012` and `INV-V51-A15-016` — explanatory statements about hazard–disease links and causes of disaster deaths: chose definition over harm_statement since they explain mechanisms rather than assert a specific harm event.
+- `INV-V51-A15-021` — "worsening of non-communicable diseases due to lack of access": chose harm_statement (harm to affected people) over definition/remedy_goal.**Output written:** `C:\Users\conta\AppData\Local\Temp\v51-inventory\framing_batch2.run1.json` (25 objects, run=1)
+
+**Counts by framing (25):**
+- `remedy_goal`: 13 (026? no — see below) — IDs 027,028,029,030,031,032,033,034,043,046,047,048,049
+- `method`: 4 — 035,039,041,044
+- `harm_statement`: 2 — 040,042
+- `definition`: 2 — 026,038
+- `unclear`: 4 — 036,037,045,050
+
+**Uncertain/borderline rows:**
+- `INV-V51-SND-026` (definition): noun phrase naming a risk condition; could be read as harm-related concept, but target does not state harm occurring.
+- `INV-V51-SND-031` / `INV-V51-SND-032` (remedy_goal): framed as Sendai targets (goal structure); content is enabling/supportive (cooperation, warning systems) which borders on method.
+- `INV-V51-SND-040` (harm_statement): fragmentary target; context shows it names possible adverse sequential effects on ecosystems (setback to valued target).
+- `INV-V51-SND-045` (unclear): domain list only, no explicit harm/remedy/method claim in the target.
+- `INV-V51-SND-036,037,050` (unclear): empty excerpt and no context (`no text`).
+<!-- copilot-message {"tools":["subagent (think)","Framing batch4 run1: read (read)","Framing batch2 run2: read (read)","Framing batch4 run2: read (read)","Framing batch3 run1: read (read)","Framing batch2 run1: read (read)","Framing batch3 run2: read (read)","Framing batch3 run2: write (edit)","Framing batch2 run2: write (edit)","Framing batch3 run1: write (edit)","Framing batch4 run1: write (edit)","Framing batch2 run1: python - <<'PY' import json, os path = r\"C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch2.json\" with open(path, 'r', encoding='utf-8-sig') as f: data = json.load(f) print(len(data)) for row in data: print(row['inventory_id'], '| excerpt=', repr(row['excerpt'][:60])) PY (execute)","Framing batch2 run1: python -c \"import json; d=json.load(open(r'C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch2.json',encoding='utf-8-sig')); print(len(d))\" (execute)","Framing batch4 run2: write (edit)","Framing batch4 run2: execute (other)","Framing batch2 run1: write (edit)","Framing batch4 run2: $j = Get-Content -Raw 'C:\\Users\\conta\\AppData\\Local\\Temp\\v51-inventory\\framing_batch4.run2.json' | ConvertFrom-Json; \"rows=$($j.Count)\"; $j | Group-Object framing | ForEach-Object { \"$($_.Name)=$($_.Count)\" }; \"runs_unique=$((($j | Select-Object -ExpandProperty run | Sort-Object -Unique) -join ','))\"; \"ids_unique=$((($j | Select-Object -ExpandProperty inventory_id | Sort-Object -Unique).Count))\" (execute)","write (edit)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_framing_batch.ps1\" -BatchNum 2 -InPath \"$env:TEMP\\v51-inventory\\inventory.cleaned12.json\" -OutPath \"$env:TEMP\\v51-inventory\\inventory.cleaned13.json\" 2\u003e&1 | Select-Object -Last 20 (execute)","powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_merge_framing_batch.ps1\" -BatchNum 3 -InPath \"$env:TEMP\\v51-inventory\\inventory.cleaned13.json\" -OutPath \"$env:TEMP\\v51-inventory\\inventory.cleaned14.json\" 2\u003e&1 | Select-Object -Last 20 (execute)","[1 more tool calls]"]} -->
+[Timestamp: 2026/12/16 20:32:17]
