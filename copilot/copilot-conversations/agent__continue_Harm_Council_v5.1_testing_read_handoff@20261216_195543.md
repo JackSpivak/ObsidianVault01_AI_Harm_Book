@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":133383,"contextWindow":200000,"updatedAt":1797492677855}'
+usage: '{"usedTokens":33850,"contextWindow":200000,"updatedAt":1797493297667}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -864,3 +864,153 @@ The 23 `unclear` rows are all empty-excerpt `needs_bridge` (no verifiable text) 
 So the baseline 19 ros-03 proposals were broader because the earlier pass admitted driver/remedy/definition/bearer-scope/mechanism/borderline material as candidate organizing/grouping evidence. v5.1’s rules (context-window, framing, clause function, axis, borderline-driver demotion) intentionally exclude those. To get more v5.1 candidates, we’d need to (1) recover the 23 empty-excerpt rows with verbatim source text and re-judge them, and/or (2) scan additional ros-03 source passages (the corpus was not fully exhausted by eligible *harm-statement* evidence, but most remaining hits were non-harm framings).
 <!-- copilot-message {"tools":["@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) Write-Host \"total=$($inv.Count)\" Write-Host \"oc_yes=$(@($inv|?{[string]$_.organizing_capacity -eq 'yes'}).Count)\" Write-Host \"oc_no=$(@($inv|?{[string]$_.organizing_capacity -eq 'no'}).Count)\" Write-Host \"framing=$(( $inv | Group-Object framing | Sort-Object Count -Desc | ForEach-Object { \"$($_.Name)=$($_.Count)\" } ) -join ', ')\" Write-Host \"clause=$(( $inv | Group-Object clause_function | Sort-Object Count -Desc | ForEach-Object { \"$($_.Name)=$($_.Count)\" } ) -join ', ')\" Write-Host \"disposition=$(( $inv | Group-Object disposition | Sort-Object Count -Desc | ForEach-Object { \"$($_.Name)=$($_.Count)\" } ) -join ', ')\" Write-Host \"harm_statement_check=$(( $inv | Group-Object harm_statement_check | Sort-Object Count -Desc | ForEach-Object { \"$($_.Name)=$($_.Count)\" } ) -join ', ')\" Write-Host \"review_23=$(@($inv|?{[string]$_.framing -eq 'unclear' -and [string]$_.disposition -eq 'needs_bridge' -and -not [string]$_.excerpt_or_passage_pointer}).Count)\" '@ | Set-Content \"$env:TEMP\\v51-inventory\\_counts.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_counts.ps1\" 2\u003e&1 | Select-Object -Last 20 (execute)","@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $hs = @($inv | Where-Object { [string]$_.framing -eq 'harm_statement' }) Write-Host \"harm_statement_total=$($hs.Count)\" $hs | Group-Object organizing_capacity,clause_function,harm_statement_check | Sort-Object Count -Desc | ForEach-Object { Write-Host \" $($_.Name) : $($_.Count)\" } Write-Host \"--- borderline drivers ---\" @($inv | Where-Object { [string]$_.harm_statement_check -eq 'borderline_driver' }) | ForEach-Object { Write-Host \" $($_.inventory_id) oc=$($_.organizing_capacity) fr=$($_.framing) cf=$($_.clause_function) axis=$($_.axis)\" } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_hs.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_hs.ps1\" 2\u003e&1 | Select-Object -Last 40 (execute)"]} -->
 [Timestamp: 2026/12/17 00:30:16]
+
+**user**: iterative mining?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 00:33:23]
+
+**ai**: Yes, but pick the target carefully:
+
+- **ros-03 (same sources):** possible, but likely low yield. Baseline already did mining rounds 2–4 and stopped at “eligible defensible inventory exhausted for ros-03.” v5.1 didn’t add new ros-03 text; it tightened eligibility, so re-mining ros-03 would only help if we find *new verbatim harm-occurrence/harm-statement passages* missed before. It would need full v5.1 discipline (verbatim excerpt, ±context window, clause/framing/axis, 2 runs, batch checks). Expect diminishing returns.
+
+- **ros-02 (now unblocked, better next mine):** HDCR 2020 + HIPs 2021 are now verified/available but their inventory scan is still `deferred` in the ledger. That’s the real untapped source. Caveat: HDCR/HIPs are hazard-definition/classification material, so many hits will be `definition`/`mechanism`/no-harm-claim under v5.1 and won’t qualify as `organizing_capacity=yes`; the scan must filter for actual harm/setback statements (loss of life, injury, health impact, property damage, social/economic disruption, environmental degradation) with context.
+
+- **Fastest gain:** recover the 23 empty-excerpt `needs_bridge` rows (or drop them) — they’re blocked on missing verbatim text, not on mining.
+
+Recommended order: (1) recover/close the 23 needs_bridge rows, (2) mine ros-02 HDCR/HIPs under v5.1 (new source, verified), (3) only do another ros-03 pass if you want a completeness sweep. Which one do you want to start?
+[Timestamp: 2026/12/17 00:33:23]
+
+**user**: say more about verbatim.  i thought we are not usng it to match for quotes. only that it exists.  what iss the problem
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 00:36:01]
+
+**ai**: “Verbatim” here means the inventory row carries the **actual quoted passage** (the excerpt/passage pointer text), not a paraphrase. The point is evidentiary, not cosmetic:
+
+- **What it’s for:** the clause/framing/axis judgements are made against that text (and its context window). The row’s `organizing_capacity`/harm claim has to be defensible from the quoted words.
+- **What it’s *not*:** it’s not a requirement that we run a brittle byte-for-byte “quote match” script as the only proof. The text just has to exist and be traceable to the source (so a human can verify it).
+- **The 23-row problem:** those rows have **empty `excerpt_or_passage_pointer`** (`disposition=needs_bridge`, “no text”). So there is nothing to judge, no context window to confirm, and no citable evidence. That’s why v5.1 marks them `framing=unclear` / non-organizing and the gate reports them as `G-P2-REVIEW` (not eligible), rather than hard-failing them.
+- **Fix:** recover the actual passage from the source (fill the excerpt + locator), then re-run clause/framing/axis on it; or leave/drop as needs_bridge. Until then they can’t support a candidate/proposal.
+[Timestamp: 2026/12/17 00:36:01]
+
+**user**: i am still confused of the 200 other rows we should see many more harmcategories.  where are we loosing them?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 00:38:10]
+
+**ai**: Here’s the funnel (from `inventory.cleaned21.json`, 200 rows). This is where they go:
+
+**Step 1 — clause function (biggest drop)**
+- `no_harm_claim`: **128** (64%) — not an occurring-harm claim (definitions, methods, goals, descriptions, lists). These can never be `oc=yes` under v5.1.
+- `harm_prevention_aim`: **21** — prevention/aim statements.
+- `harm_occurring`: **51** — actual harm-occurrence clauses (the only pool that can become oc=yes).
+
+**Step 2 — inside the 51 `harm_occurring` rows**
+- `harm_statement` + oc=yes: **8** (the survivors)
+- `harm_statement` but oc=no: **9** (failed other oc requirements)
+- `harm_statement` but `borderline_driver`: **3** (`SND-058` mechanism, `SCI-002` mechanism, `A15-024` borderline) — demoted
+- framed as `definition`: **10** (harm-occurring language used in a definitional/explanatory passage)
+- framed as `method`: **8**
+- framed as `unclear`: **12** (includes the 23 empty-excerpt needs_bridge rows; can’t be judged/cited)
+- framed as `remedy_goal`: **1**
+
+**Step 3 — the 8 survivors collapse into 5 distinct harms (2 duplicates)**
+- lives/injury/homelessness (`SND-003`), lives/livelihoods destroyed (`A15-001`), mental health harm (`A15-017`), economic loss (`SND-006` + `A15-026`), setback to economic/sustainable development (`SND-013`/`SND-019` dup + `A15-003`) → 2 groupings + 5 instances.
+
+**So we’re not “losing” 192 hidden harm categories; most rows were never harm-occurrence statements.** They are mostly remedy goals/definitions/methods (useful context, but not organizing harm categories under v5.1). The real recoverable pool is: the 3 borderline_driver rows (only by an explicit rule change/ruling), the 9 harm_occurring+harm_statement-but-oc=no rows (recheck why they failed value/axis), and the 12 unclear harm_occurring rows (recover text/context). If you want, I can list those 24 rows (9+3+12) so you can see exactly what they are.
+<!-- copilot-message {"tools":["@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $ho = @($inv | Where-Object { [string]$_.clause_function -eq 'harm_occurring' }) Write-Host \"harm_occurring=$($ho.Count)\" $ho | Group-Object framing,organizing_capacity,harm_statement_check | Sort-Object Count -Desc | ForEach-Object { Write-Host \" $($_.Name) : $($_.Count)\" } Write-Host \"--- harm_occurring but not oc=yes, by framing ---\" @($inv | Where-Object { [string]$_.clause_function -eq 'harm_occurring' -and [string]$_.organizing_capacity -ne 'yes' }) | Group-Object framing | Sort-Object Count -Desc | ForEach-Object { Write-Host \" $($_.Name)=$($_.Count)\" } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ho.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ho.ps1\" 2\u003e&1 | Select-Object -Last 40 (execute)"]} -->
+[Timestamp: 2026/12/17 00:38:10]
+
+**user**: show  me 20 examples from each of those 3 steps
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 00:39:33]
+
+**ai**: Examples below are from the v5.1 scratch inventory (`C:\Users\conta\AppData\Local\Temp\v51-inventory\inventory.cleaned21.json`, 200 rows) and the derived scratch proposals (`ros03_v51_proposals.scratch.json`). “Excerpt” is the row’s verbatim `excerpt_or_passage_pointer` (truncated for display).
+
+## Step 1 — dropped by clause function (149 of 200; not `harm_occurring`)
+20 examples (mix of `no_harm_claim` / `harm_prevention_aim`; these are not occurring-harm clauses, so they can’t be oc=yes organizing evidence):
+
+| # | Inventory ID | Clause | Framing | oc | Excerpt (short) |
+|---|---|---|---|---|---|
+| 1 | INV-V51-SND-001 | harm_prevention_aim | remedy_goal | unclear | Reducing disaster risk is a cost-effective investment in preventing future losses. |
+| 2 | INV-V51-SND-004 | no_harm_claim | harm_statement | no | the well-being and safety of persons, communities and countries as a whole have been affected. |
+| 3 | INV-V51-SND-005 | no_harm_claim | unclear | unclear | (empty excerpt) |
+| 4 | INV-V51-SND-009 | no_harm_claim | unclear | no | (empty excerpt) |
+| 5 | INV-V51-SND-010 | no_harm_claim | remedy_goal | no | to more effectively protect persons, communities and countries, their livelihoods, health, cultural heritage, socioeconomic assets and ecosystems |
+| 6 | INV-V51-SND-011 | no_harm_claim | definition | no | such as the consequences of poverty and inequality, climate change and variability, unplanned and rapid urbanization, poor land management and compounding factors… |
+| 7 | INV-V51-SND-012 | no_harm_claim | remedy_goal | no | accountability for disaster risk creation are needed at all levels. |
+| 8 | INV-V51-SND-014 | no_harm_claim | remedy_goal | no | the building of resilience to disasters to be addressed with a renewed sense of urgency |
+| 9 | INV-V51-SND-015 | no_harm_claim | remedy_goal | no | to integrate, as appropriate, both disaster risk reduction and the building of resilience into policies, plans, programmes and budgets at all levels |
+| 10 | INV-V51-SND-016 | no_harm_claim | remedy_goal | no | protect persons, communities and countries, their livelihoods, health, cultural heritage, socioeconomic assets and ecosystems |
+| 11 | INV-V51-SND-017 | harm_prevention_aim | remedy_goal | no | Enhanced work to reduce exposure and vulnerability, thus preventing the creation of new disaster risks, and accountability for disaster risk creation are needed… |
+| 12 | INV-V51-SND-020 | no_harm_claim | remedy_goal | no | Addressing climate change as one of the drivers of disaster risk |
+| 13 | INV-V51-SND-021 | no_harm_claim | method | no | focusing on monitoring, assessing and understanding disaster risk and sharing such information and on how it is created |
+| 14 | INV-V51-SND-022 | no_harm_claim | remedy_goal | no | investing in the economic, social, health, cultural and educational resilience of persons, communities and countries and the environment |
+| 15 | INV-V51-SND-023 | no_harm_claim | definition | no | The present Framework will apply to the risk of small-scale and large-scale, frequent and infrequent, sudden and slow-onset disasters caused by natural or man-made hazards… |
+| 16 | INV-V51-SND-024 | harm_prevention_aim | remedy_goal | no | The substantial reduction of disaster risk and losses in lives, livelihoods and health and in the economic, physical, social, cultural and environmental assets… |
+| 17 | INV-V51-SND-025 | harm_prevention_aim | remedy_goal | no | While some progress in building resilience and reducing losses and damages has been achieved, a substantial reduction of disaster risk requires perseverance and… |
+| 18 | INV-V51-SND-027 | harm_prevention_aim | remedy_goal | no | Substantially reduce global disaster mortality by 2030 |
+| 19 | INV-V51-SND-028 | no_harm_claim | remedy_goal | no | Substantially reduce the number of affected people globally by 2030 |
+| 20 | INV-V51-SND-029 | harm_prevention_aim | remedy_goal | no | Reduce direct disaster economic loss in relation to global gross domestic product (GDP) by 2030 |
+
+## Step 2 — `harm_occurring` but not `organizing_capacity=yes` (43 of 51; 20 shown)
+These do contain harm-occurrence language in context, but fail v5.1 organizing-evidence eligibility (framed as definition/method/unclear/remedy_goal, or harm_statement but oc=no / borderline_driver). 20 examples across those categories:
+
+| # | Inventory ID | Framing | oc | hsc / axis | Excerpt (short) |
+|---|---|---|---|---|---|
+| 1 | INV-V51-SND-007 | harm_statement | no |  | between 2008 and 2012, 144 million people were displaced by disasters. |
+| 2 | INV-V51-SND-008 | harm_statement | no |  | Recurring small-scale disasters and slow-onset disasters particularly affect communities, households and small and medium-sized enterprises, constituting a high… |
+| 3 | INV-V51-SND-058 | harm_statement | no | borderline_driver / mechanism | The steady growth of disaster risk, including the increase of people and assets exposure |
+| 4 | INV-V51-SND-071 | harm_statement | no |  | Disasters can disproportionately affect small island developing States, owing to their unique and particular vulnerabilities. |
+| 5 | INV-V51-SND-002 | definition | no |  | A potentially damaging physical event, phenomenon or human activity that may cause the loss of life or injury, property damage, social and economic disruption or environmental degradation. |
+| 6 | INV-V51-SND-026 | definition | no |  | exposure and vulnerability to disaster |
+| 7 | INV-V51-SND-038 | definition | no |  | an understanding of disaster risk in all its dimensions of vulnerability, capacity, exposure of persons and assets, hazard characteristics and the environment. |
+| 8 | INV-V51-SND-042 | definition | no |  | disaster losses |
+| 9 | INV-V51-SND-039 | method | no |  | systematically evaluate, record, share and publicly account for disaster losses and understand the economic, social, health, education, environmental and cultural impacts… |
+| 10 | INV-V51-SND-041 | method | no |  | to record and share disaster losses and relevant disaggregated data and statistics |
+| 11 | INV-V51-SCI-008 | method | no |  | framing these three processes as a collective means to addressing loss and damage |
+| 12 | INV-V51-SCI-032 | method | no |  | Sendai Framework recommends improving methods for loss reporting including the integration of data and information on the multiple dimensions of risk and its underlying drivers… |
+| 13 | INV-V51-SND-018 | unclear | no |  | (empty excerpt) |
+| 14 | INV-V51-SND-037 | unclear | no |  | (empty excerpt) |
+| 15 | INV-V51-SND-050 | unclear | unclear |  | (empty excerpt) |
+| 16 | INV-V51-SND-051 | unclear | no |  | (empty excerpt) |
+| 17 | INV-V51-SND-060 | remedy_goal | no |  | rapid and effective response to disasters and related displacement, including access to safe shelter, essential food and non-food relief supplies |
+| 18 | INV-V51-SND-070 | unclear | unclear |  | (empty excerpt) |
+| 19 | INV-V51-SND-076 | unclear | no |  | (empty excerpt) |
+| 20 | INV-V51-A15-004 | unclear | unclear |  | (empty excerpt) |
+
+(Also in this 43-row pool, not shown above: 5 more harm_statement+oc=no rows, 6 more definition, 4 more method, 6 more unclear, and the 2 other borderline_driver rows `INV-V51-A15-024` target/borderline_driver and `INV-V51-SCI-002` mechanism/borderline_driver.)
+
+## Step 3 — `harm_occurring` + oc=yes survivors (8 of 51) and how they collapse
+Only 8 survivors exist (all `harm_statement`, `axis=target`, `harm_occurring`), so this shows the full set (not 20):
+
+| # | Inventory ID | Excerpt |
+|---|---|---|
+| 1 | INV-V51-SND-003 | Over 700 thousand people have lost their lives, over 1.4 million have been injured and approximately 23 million have been made homeless as a result of disasters. |
+| 2 | INV-V51-SND-006 | The total economic loss was more than $1.3 trillion. |
+| 3 | INV-V51-SND-013 | disasters continue to undermine efforts to achieve sustainable development. |
+| 4 | INV-V51-SND-019 | disasters continue to undermine efforts to achieve sustainable development. *(duplicate of SND-013)* |
+| 5 | INV-V51-A15-001 | Disasters destroy lives and livelihoods around the world. |
+| 6 | INV-V51-A15-003 | Disaster impacts also set back hard-won economic development gains and affect all socioeconomic strata, societal institutions, and sectors in one way or another. |
+| 7 | INV-V51-A15-017 | Aside from physical injury and infectious diseases, disasters can leave those affected with short- and long-term mental health consequences. |
+| 8 | INV-V51-A15-026 | The UN/GA observed that for the fourth consecutive year, economic losses from disasters had exceeded USD 100 billion |
+
+Collapse (8 survivors → 5 distinct harm instances / 2 groupings / 7 scratch proposals):
+
+- **PROP-V51-ROS03-G01** (grouping) Disaster harm to human life, physical integrity, shelter, and mental health ← SND-003, A15-001, A15-017
+  - **L01** Loss of life, injury, and homelessness from disasters ← SND-003
+  - **L02** Destruction of lives and livelihoods by disasters ← A15-001
+  - **L03** Short- and long-term mental health harm from disasters ← A15-017
+- **PROP-V51-ROS03-G02** (grouping) Disaster economic loss and setback to development gains ← SND-006, SND-013, SND-019, A15-003, A15-026
+  - **L04** Economic loss from disasters ← SND-006, A15-026
+  - **L05** Setback to economic and sustainable development gains from disasters ← SND-013, SND-019 (dup), A15-003
+
+**Where categories are “lost”:** 149/200 never qualify as occurring-harm claims (Step 1). Of the 51 that do, 43 fail v5.1 organizing-evidence rules (Step 2: definition/method/unclear/remedy framing, or harm_statement but oc=no/borderline driver). The 8 that pass collapse into 5 distinct harms because several rows are duplicates or support the same harm. The recoverable pool is the 23 empty-excerpt `needs_bridge` unclear rows (need verbatim text recovery) plus the 12 non-empty harm_occurring-but-not-oc=yes harm_statement/borderline rows you’d want to explicitly re-adjudicate.
+<!-- copilot-message {"tools":["@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv = @($inv) function Short($s, $n=140){ if(-not $s){return ''}; $t=[string]$s; $t=$t -replace '\\s+',' '; if($t.Length -le $n){return $t}; return $t.Substring(0,$n)+'...' } # Step 1: dropped by clause function (not harm_occurring) - 20 examples $step1 = @($inv | Where-Object { [string]$_.clause_function -ne 'harm_occurring' } | Select-Object -First 20) Write-Host \"===STEP1 count=$(@($inv | Where-Object { [string]$_.clause_function -ne 'harm_occurring' }).Count) showing=20===\" $i=0; foreach($r in $step1){ $i++; Write-Host (\"S1-{0}. {1} | clause={2} | framing={3} | oc={4} | excerpt={5}\" -f $i,$r.inventory_id,$r.clause_function,$r.framing,$r.organizing_capacity,(Short $r.excerpt_or_passage_pointer 160)) } # Step 2: harm_occurring but not oc=yes - 20 examples (there are 43) $step2all = @($inv | Where-Object { [string]$_.clause_function -eq 'harm_occurring' -and [string]$_.organizing_capacity -ne 'yes' }) Write-Host \"===STEP2 count=$($step2all.Count) showing=20===\" # sample across categories $cats = @('harm_statement','definition','method','unclear','remedy_goal') $picked = @() foreach($c in $cats){ $picked += @($step2all | Where-Object { [string]$_.framing -eq $c } | Select-Object -First 4) } # fill to 20 if($picked.Count -lt 20){ $ids = @($picked | ForEach-Object { $_.inventory_id }) $picked += @($step2all | Where-Object { $ids -notcontains $_.inventory_id } | Select-Object -First (20-$picked.Count)) } $picked = @($picked | Select-Object -First 20) $i=0; foreach($r in $picked){ $i++; $hsc = if($r.harm_statement_check){[string]$r.harm_statement_check}else{''}; Write-Host (\"S2-{0}. {1} | clause={2} | framing={3} | oc={4} | hsc={5} | axis={6} | excerpt={7}\" -f $i,$r.inventory_id,$r.clause_function,$r.framing,$r.organizing_capacity,$hsc,$r.axis,(Short $r.excerpt_or_passage_pointer 160)) } # Step 3: oc=yes survivors (all 8) $step3 = @($inv | Where-Object { [string]$_.organizing_capacity -eq 'yes' }) Write-Host \"===STEP3 count=$($step3.Count) (all survivors)===\" $i=0; foreach($r in $step3){ $i++; Write-Host (\"S3-{0}. {1} | clause={2} | framing={3} | oc={4} | axis={5} | excerpt={6}\" -f $i,$r.inventory_id,$r.clause_function,$r.framing,$r.organizing_capacity,$r.axis,(Short $r.excerpt_or_passage_pointer 180)) } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_examples.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_examples.ps1\" 2\u003e&1 | Select-Object -Last 120 (execute)","@' # also show the collapse mapping from the scratch proposals $p = Get-Content \"$env:TEMP\\v51-inventory\\ros03_v51_proposals.scratch.json\" -Raw | ConvertFrom-Json Write-Host \"===COLLAPSE (7 proposals from 8 survivors)===\" foreach($pr in $p.proposals){ $e = ($pr.evidence_inventory_ids -join ', ') Write-Host (\"- {0} [{1}] {2} <= {3}\" -f $pr.proposal_id,$pr.trace_attests,$pr.prefLabel,$e) } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_collapse.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_collapse.ps1\" 2\u003e&1 | Select-Object -Last 40 (execute)"]} -->
+[Timestamp: 2026/12/17 00:39:33]
+
+**user**: i need the full before and after context as well
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 00:42:16]
+
+**ai**: 
+<!-- copilot-message {"tools":["@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $ctx = @{} foreach($r in $inv){ $ctx[[string]$r.inventory_id] = $r } $step1 = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029') $step2 = @('INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Show($name,$ids){ Write-Host \"=== $name ===\" $n=0 foreach($id in $ids){ $n++ $r = $ctx[$id] if(-not $r){ Write-Host (\"{0}. {1} | NOT FOUND\" -f $n,$id); continue } $cb = [string]$r.context_before $ex = [string]$r.excerpt_or_passage_pointer $ca = [string]$r.context_after Write-Host (\"--- {0}. {1} | clause={2} | framing={3} | oc={4} ---\" -f $n,$id,$r.clause_function,$r.framing,$r.organizing_capacity) Write-Host \"BEFORE:\" if($cb){ Write-Host $cb } else { Write-Host \"(empty)\" } Write-Host \"EXCERPT:\" if($ex){ Write-Host $ex } else { Write-Host \"(empty)\" } Write-Host \"AFTER:\" if($ca){ Write-Host $ca } else { Write-Host \"(empty)\" } Write-Host \"\" } } Show \"STEP1\" $step1 Show \"STEP2\" $step2 Show \"STEP3\" $step3 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctx_examples.ps1\" 2\u003e&1 | Select-Object -First 260 (execute)","@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $ctx = @{} foreach($r in $inv){ $ctx[[string]$r.inventory_id] = $r } $step2 = @('INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Show($name,$ids,$start){ Write-Host \"=== $name ===\" $n=$start foreach($id in $ids){ $n++ $r = $ctx[$id] if(-not $r){ Write-Host (\"{0}. {1} | NOT FOUND\" -f $n,$id); continue } $cb = [string]$r.context_before $ex = [string]$r.excerpt_or_passage_pointer $ca = [string]$r.context_after Write-Host (\"--- {0}. {1} | clause={2} | framing={3} | oc={4} ---\" -f $n,$id,$r.clause_function,$r.framing,$r.organizing_capacity) Write-Host \"BEFORE:\" if($cb){ Write-Host $cb } else { Write-Host \"(empty)\" } Write-Host \"EXCERPT:\" if($ex){ Write-Host $ex } else { Write-Host \"(empty)\" } Write-Host \"AFTER:\" if($ca){ Write-Host $ca } else { Write-Host \"(empty)\" } Write-Host \"\" } } Show \"STEP2 cont\" $step2 12 Show \"STEP3\" $step3 0 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctx2.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctx2.ps1\" 2\u003e&1 | Select-Object -First 260 (execute)","@' $ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json $ac=@($ac) Write-Host \"count=$($ac.Count)\" $ac[0] | Get-Member -MemberType NoteProperty | Select-Object -ExpandProperty Name | Sort-Object Write-Host \"---sample---\" $ac[0] | ConvertTo-Json -Depth 6 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ac.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ac.ps1\" 2\u003e&1 | Select-Object -First 80 (execute)","@' $ac = Get-Content \"$env:TEMP\\v51-inventory\\all_context.json\" -Raw | ConvertFrom-Json $ac=@($ac) $ctx = @{} foreach($r in $ac){ $ctx[[string]$r.inventory_id] = $r } $step1 = @('INV-V51-SND-001','INV-V51-SND-004','INV-V51-SND-005','INV-V51-SND-009','INV-V51-SND-010','INV-V51-SND-011','INV-V51-SND-012','INV-V51-SND-014','INV-V51-SND-015','INV-V51-SND-016','INV-V51-SND-017','INV-V51-SND-020','INV-V51-SND-021','INV-V51-SND-022','INV-V51-SND-023','INV-V51-SND-024','INV-V51-SND-025','INV-V51-SND-027','INV-V51-SND-028','INV-V51-SND-029') $step2 = @('INV-V51-SND-007','INV-V51-SND-008','INV-V51-SND-058','INV-V51-SND-071','INV-V51-SND-002','INV-V51-SND-026','INV-V51-SND-038','INV-V51-SND-042','INV-V51-SND-039','INV-V51-SND-041','INV-V51-SCI-008','INV-V51-SCI-032','INV-V51-SND-018','INV-V51-SND-037','INV-V51-SND-050','INV-V51-SND-051','INV-V51-SND-060','INV-V51-SND-070','INV-V51-SND-076','INV-V51-A15-004') $step3 = @('INV-V51-SND-003','INV-V51-SND-006','INV-V51-SND-013','INV-V51-SND-019','INV-V51-A15-001','INV-V51-A15-003','INV-V51-A15-017','INV-V51-A15-026') function Block($n,$id,$r){ $cb=[string]$r.context_before; $ex=[string]$r.excerpt; $ca=[string]$r.context_after $cf=[string]$r.context_found; $cn=[string]$r.context_note \"### $n. $id\" \"- clause=`$([string]$r.clause_function)` framing=`$([string]$r.framing)` oc=`$([string]$r.organizing_capacity)` context_found=$cf\" \"- **Before:** \" + ($(if($cb){$cb}else{\"(empty)\"})) \"- **Excerpt:** \" + ($(if($ex){$ex}else{\"(empty)\"})) \"- **After:** \" + ($(if($ca){$ca}else{\"(empty)\"})) \"\" } $out = @() $out += \"## Step 1 (dropped by clause function) — 20 examples\" $out += \"\" $n=0; foreach($id in $step1){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out += \"## Step 2 (harm_occurring but not oc=yes) — 20 examples\" $out += \"\" $n=0; foreach($id in $step2){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out += \"## Step 3 (oc=yes survivors, full set) — 8 examples\" $out += \"\" $n=0; foreach($id in $step3){ $n++; $r=$ctx[$id]; if($r){ $out += (Block $n $id $r) } else { $out += \"### $n. $id`n- NOT FOUND`n\" } } $out -join \"`n\" | Set-Content \"$env:TEMP\\v51-inventory\\_ctx_examples.md\" -Encoding UTF8 \"ok lines=$($out.Count)\" '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ctxmk.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ctxmk.ps1\" 2\u003e&1 | Select-Object -Last 10 (execute)","shell (execute)"]} -->
+[Timestamp: 2026/12/17 00:42:16]
