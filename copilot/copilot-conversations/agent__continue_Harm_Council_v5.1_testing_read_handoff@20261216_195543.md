@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":127698,"contextWindow":200000,"updatedAt":1797484523191}'
+usage: '{"usedTokens":128599,"contextWindow":200000,"updatedAt":1797485356769}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -681,3 +681,20 @@ Missing (from roster `tradition_boundary`):
 So a **partial-coverage waiver** would unblock the existing 39 proposals/ros-03 v5.1 work; the only “lost” candidates are potential ones that would have been discovered if those 3 sources were scanned. If you can supply UNDRR/ISC 2020 + 2021 HIPs (the two ros-02 gaps), ros-02 becomes fully verified; ros-01 would still have the 2011 Maskrey paper gap.
 <!-- copilot-message {"tools":["@' $main = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v5-risk-council-20261216-3a9d.ledger.json\" -Raw | ConvertFrom-Json # roster boundaries foreach($m in $main.roster){ Write-Host \"=== $($m.id) $($m.name) ===\" foreach($b in @($m.tradition_boundary)){ $v = [string]$b.verified $k = [string]$b.kind $t = [string]$b.title Write-Host \" [$k] verified=$v | $t\" } } Write-Host \"\" Write-Host \"=== COVERAGE MAP summary ===\" @($main.coverage_map) | Group-Object member_id,coverage_status | ForEach-Object { Write-Host \" $($_.Name) : $($_.Count)\" } Write-Host \"\" Write-Host \"=== proposals by member ===\" @($main.concept_proposals) | Group-Object source_member_id | ForEach-Object { Write-Host \" $($_.Name) : $($_.Count)\" } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_gp0.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_gp0.ps1\" 2\u003e&1 | Select-Object -Last 80 (execute)"]} -->
 [Timestamp: 2026/12/16 22:14:47]
+
+**user**: where is ros-02 locatedd
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/16 22:28:57]
+
+**ai**: ros-02 source folder (temp working copy): `C:\Users\conta\AppData\Local\Temp\risk02\ros-02\`
+
+Contents currently there:
+- `bayntun.txt` / `bayntun.xml`
+- `clarke.html` / `clarke.txt` / `clarke.xml`
+- `ochi.txt` / `ochi.xml`
+- `stanke.txt` / `stanke.xml`
+- `hdcr.pdf` (present, ~6.0 MB) — this is the UNDRR/ISC Hazard Definition & Classification Review file, but it’s still marked `verified=False` in the roster/coverage (so not G-P0-cleared).
+
+Missing from that folder (per handoff/roster): the **UNDRR/ISC Hazard Information Profiles (2021 supplement)**. Also note: Stanke Appendix 1 was flagged as deferred in the handoff (Stanke main text/xml is present).
+<!-- copilot-message {"tools":["Get-ChildItem \"$env:TEMP\\risk02\" -Directory | Select-Object Name,FullName; Write-Host \"---\"; Get-ChildItem \"$env:TEMP\\risk02\\ros-02\" -ErrorAction SilentlyContinue | Select-Object Name,Length | Format-Table -AutoSize (execute)"]} -->
+[Timestamp: 2026/12/16 22:28:57]
