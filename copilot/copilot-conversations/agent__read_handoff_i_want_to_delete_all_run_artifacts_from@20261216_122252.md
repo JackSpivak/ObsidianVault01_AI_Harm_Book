@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":84087,"contextWindow":200000,"updatedAt":1797474822104}'
+usage: '{"usedTokens":95139,"contextWindow":200000,"updatedAt":1797475701245}'
 ---
 
 **user**: read handoff
@@ -2753,6 +2753,47 @@ Caveat (transparent): the quick 8-row axis diagnostic I ran earlier used a non-S
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
 [Timestamp: 2026/12/16 19:40:22]
 
-**ai**: 
-<!-- copilot-message {"tools":["skill (other)","glob (search)","Get-ChildItem -Path 'copilot/skills' -Directory | Select-Object -ExpandProperty Name | Select-Object -First 40 (execute)"]} -->
+**ai**: **Step 0 — Applicability preview (no note written yet)**
+
+**Source (proposed):** This conversation session (checkpoint + live turns), focused on v5.1 ros-03 scratch rerun / classification hardening. No saved transcript file is available; quotes would be extracted verbatim from the conversation context visible in this session (and marked `…` where cut). Where wording is only recoverable from the checkpoint summary rather than an exact visible turn, I will label it as reconstructed.
+
+**Target (proposed):** `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 4 - <subtitle>.md` (next in the existing Part 1–3 sequence, same `v5` design level / folder). Proposed subtitle: `Context Window, Batching, and v5.1 Classification Gates` (adjustable).
+
+**Realization-density signals (strong):**
+1. **Distinction/resolution units (strong):** clear realizations — mandatory context window (not a fallback for unclear); `batch_contract` as a generic default; verbatim-excerpt gate; clause_function/framing/capacity-precondition separation; `borderline_driver` harm-statement check; mechanical organizing-capacity derivation.
+2. **Extends prior commitments (strong):** extends Part 3/v5 rules (`organizing_capacity`, `axis`, full-corpus coverage) into v5.1 scan/judgement/gate behavior.
+3. **Representational consequence (strong):** prevents confident-but-ungrounded guesses (context missing), merge-loss inflation (72 spurious failures), over-inclusion of driver/rationale statements as harms (SND-058/SCI-002), and schema/gate drift (`unclear` enum).
+4. **Examples do work (strong):** SND-001 double-prevention chain; REP-005 list-item label; A15-016 causal fact; context test 0/10 -> 9/10 on the 10-row disagreement set; word-count proxy rejected (1/16); 53 precondition failures revealing 12/200 mechanically passing rows.
+5. **Connected thread (strong):** scan verbatim rule -> clause/framing judgement -> context-window test -> mandatory context rule -> axis judgement -> borderline_driver check -> gate normalization.
+6. **Live reframing/correction (strong):** “too little context”; “not a choice / one sentence never enough for context”; proxy-overthinking corrected by count; merge/gate-report mistakes caught and corrected.
+7. **Pre-decision / open commitments (strong):** rulings applied for 3 rows but 9 unclear-framing rows, 8 axis assignments, G-P0 waiver, and full 200-row context rerun remain open.
+
+**Estimated entries:** 9–12 (strong; not borderline).
+
+**Recommendation:** **Distill** (not idea-harvester — this is one connected design-hardening thread with representational consequences).
+
+Continue with distillation? (yes / adjust title or subtitle / cancel)
+<!-- copilot-message {"tools":["skill (other)","glob (search)","Get-ChildItem -Path 'copilot/skills' -Directory | Select-Object -ExpandProperty Name | Select-Object -First 40 (execute)","Get-ChildItem -Path 'copilot/skills/design-session-distiller' -Recurse -File | Select-Object -ExpandProperty FullName | ForEach-Object { $_.Replace((Get-Location).Path + '\\','') } (execute)","read (read): copilot/skills/design-session-distiller/SKILL.md","Get-ChildItem -Path 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5' -Filter '*Design Notes*Part*.md' | Select-Object -ExpandProperty Name | Sort-Object (execute)"]} -->
 [Timestamp: 2026/12/16 19:40:22]
+
+**user**: title should be next in pipeline design note sequence
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 19:46:02]
+
+**ai**: Distilled using [copilot/skills/design-session-distiller/SKILL.md](copilot/skills/design-session-distiller/SKILL.md) (`design-distiller` skill name did not resolve; the vault skill is `design-session-distiller`).
+
+Created: [copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 4 - Context Window, Batching, and v5.1 Classification Gates.md](copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 4 - Context Window, Batching, and v5.1 Classification Gates.md)
+
+What it captures (verbatim where visible, labeled otherwise): 7 realization entries + an execution record. Includes verbatim session quotes for the key design turns (context-window mandate, “one sentence never enough / not a choice”, “too little context”, batching default, axis/context rerun concern, and the #1/#2/#3 rulings), checkpoint-labeled packaged rules, and concrete execution records (files changed, `%TEMP%` scratch artifacts/gate counts, 200→200 count checks, 0/10→9/10 context test, 8/8 axis agreement, 12/200 mechanical pass, gate 67→22→17). Provenance states there is no saved transcript file and that non-visible wording is marked as checkpoint/execution record.
+
+No files were moved/bookmarked and nothing was logged in [[00_Admin_and_Decisions/Decisions_Log]].
+<!-- copilot-message {"tools":["write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 4 - Context Window, Batching, and v5.1 Classification Gates.md"]} -->
+[Timestamp: 2026/12/16 19:46:02]
+
+**user**: write session file update pipeline handoff
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 19:49:37]
+
+**ai**: 
+<!-- copilot-message {"tools":["Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*hovoc-v5-risk-council-20261216-3a9d*' | Select-Object -ExpandProperty Name; Write-Output '---'; Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*handoff*' | Select-Object -Last 10 -ExpandProperty Name (execute)","Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*v5*handoff*' | Select-Object -ExpandProperty Name; Write-Output '==='; Get-ChildItem -Path 'copilot/runs/harm_pipeline_runs' -Filter '*v5*session*' | Select-Object -ExpandProperty Name (execute)","Get-Content -Path 'copilot/runs/harm_pipeline_runs/ancient-council__2026-12-12-opening-share-fresh.handoff-03b.md' -TotalCount 80 (execute)","write (edit)"]} -->
+[Timestamp: 2026/12/16 19:49:37]
