@@ -1972,3 +1972,35 @@ I'll do those when the notices arrive.I have the prompt and all 36 rows. Now I'l
 Judgements (appl
 <!-- copilot-message {"tools":["write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02a-polarity-classifier.md","$f='copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md'; $lines=[System.IO.File]::ReadAllLines((Join-Path (Get-Location) $f)); foreach($i in 56..59){ Write-Output (\"{0}: {1}\" -f ($i+1),$lines[$i]) } (execute)","write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/classify-lexical-flags.ps1","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md","powershell -NoProfile -ExecutionPolicy Bypass -File 'copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/classify-lexical-flags.ps1' (Join-Path $env:TEMP 'v51-inventory\\inventory.v51.json') (Join-Path $env:TEMP 'v51-inventory\\inventory.flags.json') 2\u003e&1 | Select-Object -First 5 (execute)","$rows=[System.IO.File]::ReadAllText((Join-Path $env:TEMP 'v51-inventory\\inventory.flags.json')) | ConvertFrom-Json; $rows | Group-Object { \"setback=$($_.setback_present) remedy=$($_.remedy_marker)\" } | ForEach-Object { '{0}: {1}' -f $_.Name,$_.Count }; Write-Output (\"polarity null (trigger, to be judged): {0}\" -f @($rows | Where-Object { $null -eq $_.polarity }).Count) (execute)","write (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md","$rows=[System.IO.File]::ReadAllText((Join-Path $env:TEMP 'v51-inventory\\inventory.flags.json')) | ConvertFrom-Json; $trig=@($rows | Where-Object { $null -eq $_.polarity } | ForEach-Object { [pscustomobject]@{ inventory_id=$_.inventory_id; clause=$(if([string]::IsNullOrWhiteSpace([string]$_.excerpt_or_passage_pointer)){[string]$_.note}else{[string]$_.excerpt_or_passage_pointer}); value_present=$_.value_present; source_file=$_.source_file } }); $dir=Join-Path $env:TEMP 'v51-polarity'; New-Item -ItemType Directory -Force -Path $dir | Out-Null; $trig | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $dir 'trigger-rows.json') -Encoding UTF8; Write-Output (\"trigger rows written: {0} -\u003e {1}\" -f $trig.Count,(Join-Path $dir 'trigger-rows.json')) (execute)","subagent (think)","v5.1 polarity judgement run A: read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md","v5.1 polarity judgement run A: read (read)","v5.1 polarity judgement run B: read (read): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md","v5.1 polarity judgement run B: read (read)","v5.1 polarity judgement run A: write (edit)"]} -->
 [Timestamp: 2026/12/16 17:38:18]
+
+**user**: ok continue
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 17:39:35]
+
+**ai**: 
+[Timestamp: 2026/12/16 17:39:35]
+
+**user**: also you made v51-polarity-classifier.md
+first of all it is v5.1  (if not good form for filenam maybe use v5-1?)
+second  is this legitimately a double_negative_classifier?  why is polarity a better choice?  what might be more semantically precise and expressive
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 17:45:58]
+
+**ai**: I'll take the naming question first, since it affects what I do next, then finish the agreement check.
+
+**Filename.** The v5.1 module I created is `modules/02a-polarity-classifier.md`, not `v51-polarity-classifier.md`. The `v51-` name is only the *prompt* file (`prompts/v51-polarity-subagent.md`) and the scan prompt. The dot in `v5.1` is awkward in a filename, so `v5-1` is the safer choice for files, while the schema value stays `"v5.1"`. I'd rename the prompt files to `v5-1-*` and keep the `scan_schema_version` value as `v5.1`. That's a cosmetic change, and I'll do it as part of the packaging edits rather than now.
+
+**Is it a double-negative classifier?** Not quite, and the name matters. What the step actually decides is narrower: whether a clause that contains *both* a setback term and a remedy term is describing harm happening (the setback is the subject) or an aim to prevent harm (the remedy is the subject). A true double-negative classifier would have to resolve negation scope in general. This step only handles one configuration: setback plus remedy.
+
+**Why "polarity" was a weak choice.** Polarity means positive versus negative valence, and the step outputs `setback | prevention_goal | neutral`. That's really about *function* in the clause (is harm the subject, or is prevention the aim), not valence. "Polarity" invites the wrong mental model.
+
+**More precise names:**
+- `clause_function`: what the clause is doing (`harm_occurring`, `harm_prevention_aim`, `no_harm_claim`). Describes the role, not valence.
+- `harm_orientation`: whether the clause's net object is harm (`harm`) or its prevention (`prevention`), with `none` for neither.
+- `subject_of_harm`: whether the harm/setback is the grammatical and semantic subject of the clause (`harm_is_subject` vs `remedy_is_subject`).
+
+I'd lean to `clause_function` with values `harm_occurring | harm_prevention_aim | no_harm_claim`, because it names what the classifier decides and maps directly onto the three cases. It also avoids the "double negative" label, which describes the surface pattern rather than the decision. That rename touches the schema, the gate, the module, the prompt, and the script, so it should happen before anything else is merged. I'd like your call before I do it.
+
+**Agreement check now.** Run B has finished too, so I'll compute agreement between runA and runB on the 36 rows, after the shell call that aborted.
+<!-- copilot-message {"tools":["$a=[System.IO.File]::ReadAllText((Join-Path $env:TEMP 'v51-polarity\\runA.json')) | ConvertFrom-Json; $b=[System.IO.File]::ReadAllText((Join-Path $env:TEMP 'v51-polarity\\runB.json')) | ConvertFrom-Json; $bm=@{}; foreach($r in $b){ $bm[[string]$r.inventory_id]=$r }; $agree=0; $dis=@(); foreach($r in $a){ $id=[string]$r.inventory_id; $o=$bm[$id]; if($null -eq $o){ $dis+= \"$id missing-in-B\"; continue }; if([string]$r.polarity -eq [string]$o.polarity){ $agree++ } else { $dis+= (\"{0}: A={1} B={2}\" -f $id,$r.polarity,$o.polarity) } }; Write-Output (\"A rows={0}; B rows={1}; agree={2}; disagree={3}\" -f $a.Count,$b.Count,$agree,$dis.Count); $dis (execute)"]} -->
+[Timestamp: 2026/12/16 17:45:58]
