@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":75141,"contextWindow":200000,"updatedAt":1797494882415}'
+usage: '{"usedTokens":79058,"contextWindow":200000,"updatedAt":1797495825410}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -1623,3 +1623,119 @@ Hazards may be single, sequential or combined in their origin and effects. Each 
 
 So: the gate is right to exclude this from *occurring-harm organizing evidence*, but wrong to leave it unused. It should feed a definition/taxonomy lane (and HIPs then add per-hazard causative factors → these same harm types with the same explicit relation/provenance).
 [Timestamp: 2026/12/17 01:07:44]
+
+**user**: here is an example from the same HIP document
+
+A flash flood.  
+all the harm is explicit and explained in great detail but is listed as impact
+this is unfortunate semantically.  
+Impacts can be HarmfulImpacts because they are the cause of "setback" on the entity that they impact
+Impacts can be BeneficialImpacts because they are the cause of "benefit" or improvement to the entity that they impact
+
+this document and many others especially in the risk management tradition uses Impact as synonomous with HarmfulImpact or AdverseImpact
+
+
+
+
+
+A flash flood is a flood of short duration with a relatively high peak discharge  (WMO, 2021). 
+
+Primary reference(s)
+WMO, 2021. Technical Regulations. Volume III: Hydrology, WMO-No. 49. World Meteorological Organization (WMO). Accessed 15 May 2025.
+
+Annotations
+Additional scientific description
+A flash flood is generally characterised by raging torrents after heavy rains, a dam or levee failure or a sudden release of water in a previously stopped passage (i.e., by debris or ice) that rips through riverbeds, urban streets, or mountain canyons, sweeping away everything in its path. Steep terrain tends to concentrate runoff into streams very quickly and is often a contributory factor. Changes in soil properties (e.g., burn areas from wildfires), hydrophobic or impervious soils, removal of surface vegetation, and excess runoff from warm rainfall on significant snowpack can also be important contributors (NOAA, no date a; AMS, 2017). 
+
+
+Impacts
+lash floods account for approximately 85% of flooding cases and have the highest mortality rate (defined as the number of deaths per number of people affected) among different classes of flooding (e.g., riverine, coastal). Flash floods are among the world’s deadliest natural hazards and have significant social, economic and environmental impacts (WMO, 2019). 
+
+Health impacts from floods, including flash floods: As mentioned in the chapeau, the effects of flooding on health are extensive and significant, ranging from mortality and injuries resulting from trauma and drowning to infectious diseases and mental health issues (acute and long- term). Flash flooding is usually associated with trauma and drowning in terms of mortality and injuries. While some of these outcomes are relatively easy to track, ascertaining the human impact of floods is still weak. For example, it has been reported that two-thirds of deaths associated with flooding are from drowning, with the other third from physical trauma, heart attacks, electrocution, carbon monoxide poisoning and fire. Often, only immediate traumatic deaths from flooding are recorded (WHO, 2013). 
+
+Morbidity associated with floods is usually due to injuries, infections, chemical hazards (see chemical HIPs) and mental health effects (acute as well as delayed) (WHO, 2013). Hypothermia may also be a problem, particularly in children, if trapped in floodwaters for lengthy periods (WHO, no date). There may also be an increased risk of respiratory tract infections due to exposure (loss of shelter, exposure to flood waters and rain). Power cuts related to floods may disrupt water treatment and supply plants, thereby increasing the risk of water-borne diseases as well as the proper functioning of health facilities, including cold chain (WHO, no date). 
+
+Floods can potentially increase the transmission of the following communicable diseases: water-borne diseases (such as typhoid fever, cholera, leptospirosis and hepatitis A) and vector-borne diseases (such as malaria, dengue and dengue haemorrhagic fever, yellow fever, and West Nile Fever) (WHO, no date).
+
+The longer-term health effects associated with a flood are less easily identified. They include effects due to displacement, destruction of homes, delayed recovery and water shortages (WHO, 2013). This also heavily affects the economy and livelihood, disrupting activities or transportation: for example, school flooding could result in them being closed for weeks and students being relocated. Thus, education is affected, and labour is disrupted when parents might have to stay home if their children are unable to attend school.
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:13:59]
+
+**ai**: This is a good example of why ros-02 needs source-aware mining.
+
+**Semantic point (agreed):** in DRR/HIP language “impact” is usually shorthand for *adverse/harmful impact* (a setback to an entity). Ontologically: `Impact` can be `HarmfulImpact` (setback/harm) or `BeneficialImpact` (benefit/improvement). For extraction, we should normalize to harm only when the impact is adverse/setback-bearing (here: all of them are).
+
+**How this HIP passage would be mined (taxonomy lane, not oc=yes occurring incident):**
+
+- **Hazard/mechanism node:** Flash flood (MH0600) — sudden high-peak discharge flood; causative contributors listed (heavy rains, dam/levee failure, sudden water release, steep terrain, burn areas, impervious soils, vegetation removal, runoff on snowpack).
+- **Relation:** `causes` / `associated_with` / `can_potentially_increase` / `may_also_be` (mixed; keep relation type per clause).
+
+**Harm categories evidenced (all harmful impacts / setbacks):**
+- Mortality (drowning; physical trauma; heart attacks; electrocution; carbon monoxide poisoning; fire) — “highest mortality rate…” (generic harm claim/epidemiological).
+- Injuries/trauma (morbidity).
+- Infectious diseases / water-borne diseases (typhoid fever, cholera, leptospirosis, hepatitis A) — potential increase.
+- Vector-borne diseases (malaria, dengue/dengue haemorrhagic fever, yellow fever, West Nile fever) — potential increase.
+- Respiratory tract infections — increased risk.
+- Hypothermia (esp. children trapped in floodwaters).
+- Mental health effects, acute and long-term.
+- Displacement; destruction of homes.
+- Delayed recovery; water shortages.
+- Disruption of water treatment/supply plants and health facilities/cold chain (service disruption; also mechanism for downstream health harms).
+- Economic/livelihood disruption; transport disruption; education disruption (school closure/relocation).
+
+**Evidence-kind split (per clause):**
+- `harm_claim_generic` / epidemiological: “Flash floods… have the highest mortality rate…”; “account for approximately 85%…”.
+- `harm_potential_definition` / risk: “can potentially increase the transmission…”; “may also be a problem…”.
+- `harm_presupposition` not primary here (this is mostly claim/potential), but “longer-term health effects…” asserts occurrence/association.
+
+**Extraction rule for HIPs:** treat `Impacts` sections as a high-yield harm-evidence locus; normalize `Impact -> HarmfulImpact/harm candidate` when setback/adverse; keep the hazard as `causative_factor/mechanism` linked by explicit relation; do not require a dated incident, but do record the clause form (generic claim vs potential vs observed). This yields a rich hazard→harm taxonomy without mislabeling potential/definition as an occurring-harm instance.
+[Timestamp: 2026/12/17 01:13:59]
+
+**user**: yes but we cannot make different rules for all sorts of artifacts. too brittle and unmaintainable
+
+we need inference from the context.
+if impact is context for all the harm categories you extracted above... or those harm categories are context around the word impact we have to infer that the source "means" the adverse meaning of impact.  this is legitimate inference in ambiguous or conflicting common use of a word
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:18:01]
+
+**ai**: Agreed. One general rule, not per-artifact rules:
+
+**Contextual polarity/meaning inference (general)**
+- When a term is ambiguous (`impact`, `effect`, `consequence`, `outcome`, `change`, `affected`), infer its meaning from the local context window, not from document type.
+- **Adverse/harmful** if the term’s context contains setback/harm indicators: death, mortality, injury, illness, disease, morbidity, disability, trauma, displacement, homelessness, damage, destruction, loss, disruption, deprivation, mental health harm, contamination, etc. → treat as harmful impact / harm candidate (`impact_polarity=inferred_adverse`).
+- **Beneficial** if context contains improvement/benefit indicators: recovery, improvement, gain, restored, strengthened, healthier, increased wellbeing, benefit, etc. → not a harm candidate (`inferred_beneficial`).
+- **Unclear/mixed** if signals conflict or are absent → `unclear`, keep as review.
+
+Record the inference, don’t hide it: `polarity=inferred_adverse|inferred_beneficial|unclear`, `inference_cues=[...]` (or a short basis). That makes it auditable and keeps the source’s original word (“impact”) intact.
+
+This fits the existing v5.1 context-window discipline (we already require before/after context) and avoids brittle source-specific handling: HIPs, Sendai, HDCR, Aitsi-Selmi all go through the same context inference. Same pattern applies to your earlier point: prevention/aim context implies a harm category (`presupposed_harm_category`, inferred from target+avert/reduce/prevent cues). 
+
+I can fold this into the v5.1 skill/gate notes as a single rule (vault edit) if you want it codified now.
+[Timestamp: 2026/12/17 01:18:01]
+
+**user**: I agree in principle - don't execute yet - but there is a refinement.  if you look at the passage i extracted you would not know it was adverse until several sentences away from the word impact.  I think when impacts and effect, consequence, outcome, change, affected etc are used amnbiguously we need to extract a large context window to determine the meaning intended.  I am thinking possibly a paragraph on either side of a target paragraph.  once we know which meaning of "impact" is intended we can evluate smaller context bundles that might typically include the "impact" word but now we know it is adverse.  so we can actually evaluate the target
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:23:25]
+
+**ai**: Agreed (not executing) — that’s a good refinement.
+
+**Two-stage context rule (for ambiguous outcome terms: impact/effect/consequence/outcome/change/affected/etc.)**
+
+1. **Stage A — polarity/sense resolution (wide window).**  
+   - Window: target paragraph ± 1 paragraph (or a fallback like ±N sentences / ±N chars when paragraph boundaries are unclear).  
+   - Goal: determine intended meaning of the ambiguous term in that passage (`inferred_adverse` / `inferred_beneficial` / `mixed` / `unclear`).  
+   - Evidence: setback/harm cues vs benefit/improvement cues in the wide window.  
+   - Scope: local to the passage/section instance (not global to the whole document). Record `polarity`, `scope`, `inference_cues`, `window_used`.
+
+2. **Stage B — harm extraction (smaller bundles).**  
+   - Only after Stage A resolves polarity.  
+   - Use normal/smaller context bundles around the candidate harm clause (may include the word “impact”).  
+   - Carry the resolved polarity into the bundle: e.g. `impact_polarity=inferred_adverse (from Stage A, same section)`.  
+   - Then evaluate the actual target/category/claim (harm type, bearer, relation, evidence kind).
+
+**Why this fits your example:** the heading “Impacts” is ambiguous at the word level, but the following paragraph(s) contain mortality, drowning, trauma, disease, displacement, destruction — so Stage A resolves `adverse`; Stage B can then extract each harm category from smaller bundles knowing “impact” means harmful impact there.
+
+**Guardrails to keep it maintainable:** same rule for all sources; no per-artifact branching; record inference explicitly; if Stage A is `mixed/unclear`, don’t promote to harm candidate (review/needs_bridge). 
+
+When you’re ready to execute, the natural place to codify this is a small v5.1 skill note/gate-lane update (and then apply in ros-02 mining).
+[Timestamp: 2026/12/17 01:23:25]
