@@ -62,3 +62,8 @@ updated: 2026-12-16
 - Final scratch: inventory.cleaned21.json, gate16.ledger.json -> G-P1=pass G-P2=pass (23 review-items) under temp gate; vault check-proposals.ps1 updated to classify empty-excerpt needs_bridge unclear as G-P2-REVIEW.
 - Comparison: baseline ros-03 has 19 proposals; v5.1 oc=yes survivors = 8 target-axis rows only. Recommendation: do not port; re-derive ros-03 proposals from cleaned21 if continuing.
 - Still blocked: G-P0 waiver/sources (ros-01 Maskrey 2011; ros-02 UNDRR/ISC 2020, HIPs 2021, Stanke App.1). No merge into main ledger.
+
+## Checkpoint (2026-12-16, ros-02 source verification)
+- HDCR 2020 (C:\Users\conta\AppData\Local\Temp\risk02\ros-02\hdcr.pdf, 6,251,116 bytes) extracted end-to-end via miyo_parse (247,193 chars). Confirmed: UNDRR/ISC Hazard Definition & Classification Review: Technical Report (©2020 UN). Anchor extract saved: C:\Users\conta\AppData\Local\Temp\risk02\ros-02\hdcr.extracted.anchors.md. PDF not promoted to verified in main ledger (no ledger edit).
+- HIPs 2021 (hips-collection.jsonld, 6,253,509 bytes) validated as JSON-LD SKOS: 281 skos:Concept entries, all with skos:prefLabel (sample bi0109 "Viral Haemorrhagic Fevers"). Structured companion/index only.
+- G-P0 status (scratch): ros-02 two formerly-unverified foundational sources now present+content-verified (HDCR 2020 PDF, HIPs 2021 JSON-LD). ros-01 Maskrey 2011 "Revisiting community-based disaster risk management" remains unverified/unobtainable. Main ledger untouched; waiver/ledger update pending user decision.
