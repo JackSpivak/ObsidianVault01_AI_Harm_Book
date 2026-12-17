@@ -104,7 +104,7 @@
                                                                                "harm_division"
                                                                            ],
                                                       "verified":  false,
-                                                      "verification_note":  "Bibliographically real (Environmental Hazards 10(1):42-52, doi:10.3763/ehaz.2011.0005) but full text not obtainable: Tandfonline pdf/epdf/full 403, UNDRR mirror 403, ResearchGate 403; Unpaywall oa_status closed with no open-access location. Not scanned; unit deferred. G-P0 cannot pass while this entry stays verified true; either supply the text or drop/demote the entry."
+                                                      "verification_note":  "Bibliographically real (Environmental Hazards 10(1):42-52, doi:10.3763/ehaz.2011.0005) but full text not obtainable: Tandfonline pdf/epdf/full 403, UNDRR mirror 403, ResearchGate 403; Unpaywall oa_status closed with no open-access location. Not scanned; unit deferred. 2026-12-17: user explicitly waived this missing source for partial coverage (see coverage_waivers, member_id=ros-01). Remains unverified; no claims may be grounded in it."
                                                   },
                                                   {
                                                       "kind":  "foundational",
@@ -164,20 +164,20 @@
                                                                                "harm_definition",
                                                                                "harm_division"
                                                                            ],
-                                                      "verified":  false,
-                                                      "verification_note":  "Direct downloads from undrr.org, council.science and unescwa.org return HTTP 403. A PDF was recovered from a web.archive.org snapshot and read through the Miyo parser, but its text could not be saved to a file by this subagent, so quotes cannot be script-verified and the text is not counted as scanned."
+                                                      "verified":  true,
+                                                      "verification_note":  "Promoted 2026-12-17 (user-confirmed). Local PDF at C:\\Users\\conta\\AppData\\Local\\Temp\\risk02\\ros-02\\hdcr.pdf (6,251,116 bytes) extracted end-to-end via miyo_parse (247,193 chars); anchor extract hdcr.extracted.anchors.md. Confirmed UNDRR/ISC HDCR Technical Report, ©2020 UN, foreword 2020-06-22. Primary quotable source by section/heading/page marker."
                                                   },
                                                   {
                                                       "kind":  "foundational",
                                                       "title":  "UNDRR/ISC Hazard Information Profiles: Supplement to the Hazard Definition and Classification Review",
                                                       "edition_or_translator":  "UNDRR and International Science Council, 2021",
-                                                      "locator_policy":  "profile (hazard) identifier and section",
+                                                      "locator_policy":  "profile (hazard) identifier and section (@id / skos:prefLabel)",
                                                       "relevance_reason":  [
                                                                                "harm_division",
                                                                                "harm_instance"
                                                                            ],
-                                                      "verified":  false,
-                                                      "verification_note":  "undrr.org/media/87986/download and council.science return HTTP 403; no web.archive.org snapshot exists. No part of the document was obtained."
+                                                      "verified":  true,
+                                                      "verification_note":  "Promoted 2026-12-17 (user-confirmed). Local JSON-LD at C:\\Users\\conta\\AppData\\Local\\Temp\\risk02\\ros-02\\hips-collection.jsonld (6,253,509 bytes) validated: @graph 281 skos:Concept entries, all with skos:prefLabel (sample bi0109 'Viral Haemorrhagic Fevers'). Structured companion/index; use HDCR 2020 for narrative/quotable definitions."
                                                   },
                                                   {
                                                       "kind":  "foundational",
@@ -6338,7 +6338,7 @@
                              "hit_ids":  [
 
                                          ],
-                             "note":  "DEFERRED: full text not obtainable. Tandfonline PDF/epdf/full return 403, UNDRR mirror 403, ResearchGate 403; Unpaywall reports closed access (oa_status closed, no OA location). No substitute text scanned."
+                             "note":  "DEFERRED: full text not obtainable (Tandfonline/UNDRR/ResearchGate 403; Unpaywall closed). 2026-12-17: user explicitly waived for partial coverage (see coverage_waivers, ros-01). No substitute text scanned; no claims grounded in this source."
                          },
                          {
                              "text_id":  "T5",
@@ -7166,7 +7166,7 @@
                              "hit_ids":  [
 
                                          ],
-                             "note":  "deferred: the 2020 report PDF was recovered only from a web.archive.org snapshot (undrr.org/council.science/unescwa direct downloads return 403). Its text could be read through the Miyo parser but could not be written to a saved text file by this subagent, so no quote could be script-verified. Not claimed scanned. Needs a saved text extraction (e.g. pdftotext) and a rerun."
+                             "note":  "Source verified 2026-12-17 (user-confirmed): local PDF extracted end-to-end via miyo_parse (247,193 chars); anchor extract at C:\\Users\\conta\\AppData\\Local\\Temp\\risk02\\ros-02\\hdcr.extracted.anchors.md. Inventory scan still deferred (not re-scanned in this run); source is now available for a rerun."
                          },
                          {
                              "text_id":  "TXT-ROS02-HIP",
@@ -7179,7 +7179,7 @@
                              "hit_ids":  [
 
                                          ],
-                             "note":  "deferred: undrr.org/media/87986/download, council.science and archive mirrors all returned 403 or no snapshot; no part of the document was obtained."
+                             "note":  "Source verified 2026-12-17 (user-confirmed): local hips-collection.jsonld (6,253,509 bytes) validated as SKOS JSON-LD, 281 skos:Concept entries with prefLabel. Structured companion/index; inventory scan still deferred (not re-scanned in this run)."
                          },
                          {
                              "text_id":  "S",
@@ -8333,11 +8333,22 @@
                                                    }
                           },
     "stage02_status":  {
-                           "date":  "2026-12-16",
-                           "state":  "partial: proposals merged + ros-03 mining rounds 2-4 complete (stop: eligible defensible inventory exhausted for ros-03). G-P1/G-P2 pass; G-P0 blocked for ros-01/ros-02.",
+                           "date":  "2026-12-17",
+                           "state":  "partial: proposals merged + ros-03 mining rounds 2-4 complete (stop: eligible defensible inventory exhausted for ros-03). G-P1/G-P2 pass; ros-02 HDCR/HIPs promoted verified (user-confirmed). ros-01 Maskrey 2011 waived by user for this run (partial coverage). v5.1 scratch re-derivation of ros-03 in progress (temp artifacts).",
                            "gates_run":  "check-proposals.ps1 G-P1=pass G-P2=pass on merged ledger (after ros-03 mining rounds 2-4)",
-                           "unresolved":  "Obtain/demote Maskrey 2011 (ros-01). Obtain/demote UNDRR/ISC 2020 + HIP 2021 + Stanke Appendix 1 (ros-02), or accept partial coverage with explicit waiver. Then mine ros-01/ros-02."
+                           "unresolved":  "ros-01 Maskrey 2011 (Revisiting community-based disaster risk management) waived for partial coverage (see coverage_waivers). Stanke Appendix 1 deferred note remains. Re-derive ros-03 proposals from v5.1 cleaned inventory (temp) if approved for port."
                        },
+    "coverage_waivers":  [
+                             {
+                                 "member_id":  "ros-01",
+                                 "source_title":  "Revisiting community-based disaster risk management",
+                                 "waiver_type":  "partial_coverage",
+                                 "status":  "waived",
+                                 "date":  "2026-12-17",
+                                 "approved_by":  "user",
+                                 "note":  "User explicitly waived missing/unverified Maskrey 2011 source for this run. Existing ros-01 proposals remain grounded in other verified foundational sources; no new claims from the waived source. Stage 03 may proceed only after remaining gate/derivation decisions."
+                             }
+                         ],
     "iteration_log":  [
                           {
                               "round":  2,
