@@ -749,3 +749,11 @@ This fills the **Hazard Information Profiles (2021 supplement)** source gap for 
 Still unverified/missing for G-P0: ros-02 **UNDRR/ISC Hazard Definition & Classification Review 2020** (`hdcr.pdf` is in the folder but not verified/processed) and ros-01 **Revisiting community-based disaster risk management** (Maskrey 2011). If you want, I can next update the ros-02 boundary/coverage record for HIPs (temp/scratch only, no main-ledger merge) and/or inspect `hdcr.pdf` readiness.
 <!-- copilot-message {"tools":["Get-ChildItem \"$env:TEMP\\risk02\\ros-02\\hips-collection.jsonld\" | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize; Write-Host \"===\"; $raw = Get-Content \"$env:TEMP\\risk02\\ros-02\\hips-collection.jsonld\" -Raw; $raw.Substring(0,300) (execute)","@' $raw = Get-Content \"$env:TEMP\\risk02\\ros-02\\hips-collection.jsonld\" -Raw $j = $raw | ConvertFrom-Json $graph = @($j.'@graph') Write-Host \"graph_items=$($graph.Count)\" $types = $graph | Group-Object '@type' | ForEach-Object { \"$($_.Name)=$($_.Count)\" } Write-Host \"types: $($types -join ', ')\" # sample a concept $c = $graph | Where-Object { $_.'@type' -eq 'skos:Concept' } | Select-Object -First 1 Write-Host \"sample_id=$($c.'@id')\" Write-Host \"sample_prefLabel=$($c.'skos:prefLabel'.'@value')\" # count concepts with prefLabel $withLabel = @($graph | Where-Object { $_.'@type' -eq 'skos:Concept' -and $null -ne $_.'skos:prefLabel' }).Count Write-Host \"concepts_with_prefLabel=$withLabel\" '@ | Set-Content \"$env:TEMP\\v51-inventory\\_hips.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_hips.ps1\" 2\u003e&1 | Select-Object -Last 30 (execute)"]} -->
 [Timestamp: 2026/12/16 23:29:46]
+
+**user**: i can find pdf of UNDRR/ISC Hazard Definition & Classification Review 2020 
+can you extract?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/16 23:42:18]
+
+**ai**: 
+[Timestamp: 2026/12/16 23:42:18]
