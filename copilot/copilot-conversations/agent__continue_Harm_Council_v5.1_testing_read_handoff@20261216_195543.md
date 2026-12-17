@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":73127,"contextWindow":200000,"updatedAt":1797494592237}'
+usage: '{"usedTokens":75141,"contextWindow":200000,"updatedAt":1797494882415}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -1552,3 +1552,74 @@ I created a scratch derivation pass (temp only, not merged): `C:\Users\conta\App
 If you want, I can next (vault diff edits): (1) add this evidence kind/rule to [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL]] (and the gate script if needed) as a named lane, and/or (2) extend the scratch pass over all 72 rows into a reviewable proposal list. Which should I do?
 <!-- copilot-message {"tools":["@' $inv = Get-Content \"$env:TEMP\\v51-inventory\\inventory.cleaned21.json\" -Raw | ConvertFrom-Json $inv=@($inv) $rows = @($inv | Where-Object { [string]$_.clause_function -eq 'harm_prevention_aim' -or ([string]$_.framing -eq 'remedy_goal' -and [string]$_.excerpt_or_passage_pointer) } | Sort-Object inventory_id) Write-Host \"count=$($rows.Count)\" foreach($r in $rows){ $ex=[string]$r.excerpt_or_passage_pointer if($ex.Length -gt 180){$ex=$ex.Substring(0,180)+'...'} Write-Host (\"{0} | cf={1} | fr={2} | oc={3} | {4}\" -f $r.inventory_id,$r.clause_function,$r.framing,$r.organizing_capacity,$ex) } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_prev.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_prev.ps1\" 2\u003e&1 | Select-Object -First 120 (execute)","@' $rows = @( @{id='INV-V51-SND-027'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Disaster mortality (loss of life in disasters)'; excerpt='Substantially reduce global disaster mortality by 2030'}, @{id='INV-V51-A15-040'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Disaster mortality (loss of life in disasters)'; excerpt='(a) Substantially reduce global disaster mortality by 2030'}, @{id='INV-V51-SND-028'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='People affected by disasters'; excerpt='Substantially reduce the number of affected people globally by 2030'}, @{id='INV-V51-A15-041'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='People affected by disasters'; excerpt='(b) Substantially reduce the number of affected people globally by 2030'}, @{id='INV-V51-SND-029'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Direct economic loss from disasters'; excerpt='Reduce direct disaster economic loss in relation to global gross domestic product (GDP) by 2030'}, @{id='INV-V51-SND-030'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Damage to critical infrastructure and disruption of basic services (including health and education)'; excerpt='Substantially reduce disaster damage to critical infrastructure and disruption of basic services, among them health and educational facilities'}, @{id='INV-V51-A15-042'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Damage to critical infrastructure and disruption of basic services (including health and education)'; excerpt='(d) Substantially reduce disaster damage to critical infrastructure and disruption of basic services, among them health and educational facilities'}, @{id='INV-V51-SND-024'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Losses in lives, livelihoods, health, and economic/physical/social/cultural/environmental assets'; excerpt='The substantial reduction of disaster risk and losses in lives, livelihoods and health and in the economic, physical, social, cultural and environmental assets of persons, businesses, communities and countries.'}, @{id='INV-V51-SCI-010'; src='science_for_drr_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Losses in lives, livelihoods, health, and economic/physical/social/cultural/environmental assets'; excerpt='The substantial reduction of disaster risk and losses in lives, livelihoods and health and in the economic, physical, social, cultural and environmental assets of persons, businesses, communities and countries'}, @{id='INV-V51-A15-028'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Disaster losses in lives and social/economic/environmental assets'; excerpt='substantial reduction of disaster losses, in the lives and in the social, economic and environmental assets of communities and countries'}, @{id='INV-V51-SND-060'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Displacement and loss of safe shelter/essential supplies after disasters'; excerpt='rapid and effective response to disasters and related displacement, including access to safe shelter, essential food and non-food relief supplies'}, @{id='INV-V51-A15-049'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Disaster-caused morbidity and mortality'; excerpt='Establish a mechanism of case registry and a database of mortality caused by disaster in order to improve the prevention of morbidity and mortality'}, @{id='INV-V51-SND-061'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Disaster-caused morbidity and mortality'; excerpt='a database of mortality caused by disaster in order to improve the prevention of morbidity and mortality'}, @{id='INV-V51-HLT-008'; src='health_sids_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Disaster-caused morbidity and mortality'; excerpt='establishing a mechanism of case registry and a database of mortality caused by disaster to improve the prevention of morbidity and mortality'}, @{id='INV-V51-A15-050'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Mental health / psychosocial harm needing support after disasters'; excerpt='Enhance recovery schemes to provide psychosocial support and mental health services for all people in need'}, @{id='INV-V51-HLT-009'; src='health_sids_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Mental health / psychosocial harm needing support after disasters'; excerpt='enhancing recovery schemes to provide psychosocial support and mental health services for all people in need'}, @{id='INV-V51-SND-062'; src='sendai_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Mental health / psychosocial harm needing support after disasters'; excerpt='to provide psychosocial support and mental health services for all people in need'}, @{id='INV-V51-A15-051'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Lives lost and disease related to disasters'; excerpt='save lives and reduce disease related to disasters'}, @{id='INV-V51-HLT-007'; src='health_sids_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Loss of safe/effective/operational health infrastructure during/after disasters (service disruption)'; excerpt='improving the resilience of new and existing critical infrastructure, including hospitals, to ensure that they remain safe, effective and operational during and after disasters, to...'}, @{id='INV-V51-A15-023'; src='aitsi-selmi_raw.txt'; kind='presupposed_by_prevention_aim'; implied_harm='Harm to patients, health staff, and public from unsafe health facilities in disasters'; excerpt='protect the lives of patients, health staff, and the public by reinforcing the structural resilience of health facilities'} ) $out = [pscustomobject]@{ note='Scratch v5.1 derivation pass: harm categories presupposed by prevention/aim/remedy language. These are NOT harm_occurring claims; provenance is explicit. Gate currently filters these out of oc=yes.' rule='evidence_kind=presupposed_by_prevention_aim' count=$rows.Count rows=$rows } $out | ConvertTo-Json -Depth 10 | Set-Content \"$env:TEMP\\v51-inventory\\prevention_presupposed_harms.scratch.json\" -Encoding UTF8 'count='+$rows.Count '@ | Set-Content \"$env:TEMP\\v51-inventory\\_prev2.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_prev2.ps1\" 2\u003e&1 | Select-Object -Last 10 (execute)","@' $j = Get-Content \"$env:TEMP\\v51-inventory\\prevention_presupposed_harms.scratch.json\" -Raw | ConvertFrom-Json $i=0 foreach($r in $j.rows){ $i++; Write-Host (\"{0}. {1} <- {2} [{3}]\" -f $i,$r.implied_harm,$r.id,$r.kind) } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_prev3.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_prev3.ps1\" 2\u003e&1 | Select-Object -Last 40 (execute)"]} -->
 [Timestamp: 2026/12/17 01:01:50]
+
+**user**: and the associated Hazard Information Profiles describe in great detail the causative factors that cause or contribute to causing the harms - storms, chemical spills, armed conflict, etc
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:05:25]
+
+**ai**: Right — HIPs add the causal/mechanism side of the same structure:
+
+- **Hazard / causative factor** (storm, chemical spill, armed conflict, pathogen, drought…) — the mechanism/driver.
+- **Harm / impact** (death, injury, illness, displacement, livelihood loss, service disruption, environmental degradation…) — the harm category/target.
+- **Link** — “causes / contributes to / may cause / leads to”.
+
+Under current v5.1 this gets filtered twice: potential/definition language isn’t `harm_occurring`, and mechanism/driver clauses are demoted (`axis=mechanism`, `borderline_driver`, not oc=yes). So we lose both the harm type and the causal linkage.
+
+For ros-02 (HDCR/HIPs) the useful capture is a **linked taxonomy record**, not forcing it into oc=yes:
+
+- `hazard_or_causative_factor` (mechanism/driver; e.g. “storm”, “chemical spill”, “armed conflict”)
+- `harm_type` / impacted value-target (death, injury, health impact, property damage, social/economic disruption, environmental degradation, etc.)
+- `relation` (`may_cause` / `causes` / `contributes_to` / `often_causes`) — preserves your “potential / often cause” point
+- `evidence_kind` (`definition_potential` or `presupposed_by_prevention_aim` or `harm_claim_generic`)
+- `source_locator` (HDCR section/page marker; HIP `@id`/`skos:prefLabel`)
+- `axis` kept explicit (`mechanism` for the hazard factor, `target` for the harm)
+
+That keeps the gate honest (no mechanism promoted as a harm category; no potential claim promoted as an occurring-harm instance) while still mining what HDCR/HIPs are actually for: hazard→harm taxonomy and causal linkage. This fits ros-02 as a definition/taxonomy pass, separate from the ros-03 harm-claim/oc=yes pass. Shall I draft this as a small “ros-02 taxonomy extraction schema + rule note” in the scratch workspace (and/or add the lane to the v5.1 skill)?
+[Timestamp: 2026/12/17 01:05:25]
+
+**user**: Definition: Hazard
+A process, phenomenon or human activity that may cause loss of life, injury or other health impacts, property damage, social and economic disruption or environmental degradation.
+
+Annotations: Hazards may be natural, anthropogenic or socionatural in origin. Natural hazards are predominantly associated with natural processes and phenomena. Anthropogenic hazards, or human-induced hazards, are induced entirely or predominantly by human activities and choices. This term does not include the occurrence or risk of armed conflicts and other situations of social instability or tension which are subject to international humanitarian law and national legislation. Several hazards are socionatural, in that they are associated with a combination of natural and anthropogenic factors, including environmental degradation and climate change.
+
+Hazards may be single, sequential or combined in their origin and effects. Each hazard is characterized by its location, intensity or magnitude, frequency and probability. Biological hazards are also defined by their infectiousness or toxicity, or other characteristics of the pathogen such as dose-response, incubation period, case fatality rate and estimation of the pathogen for transmission.
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:07:44]
+
+**ai**: This is the HDCR anchor definition (we already have it in `hdcr.extracted.anchors.md`) — and it’s a perfect example of what the current gate drops.
+
+**How current v5.1 would classify it:** `framing=definition`, clause = potential/modal (“may cause…”), not `harm_occurring` → filtered out of oc=yes. 
+
+**What it actually contains (taxonomy evidence):**
+
+- **Harm types enumerated (target axis):** loss of life; injury; other health impacts; property damage; social and economic disruption; environmental degradation.
+- **Hazard/causative-factor classes (mechanism/origin axis):** natural; anthropogenic (human-induced); socionatural (natural + anthropogenic, incl. environmental degradation and climate change). Exclusion noted: armed conflicts/social instability/tension (IHL/national legislation).
+- **Relation:** `may_cause` (potential/definition), not an asserted occurrence.
+- **Source:** HDCR 2020, UNGA-adopted hazard definition (Exec Summary / Annex 3 / Section 2.1 context), `hdcr.pdf`.
+
+**As a taxonomy-lane record (scratch schema):**
+
+```json
+{
+  "evidence_kind": "definition_potential_harm_enumeration",
+  "source": "UNDRR/ISC HDCR 2020 (hazard definition, UNGA 2017)",
+  "locator": "HDCR Executive Summary / Annex 3 (UNGA definitions)",
+  "excerpt": "A process, phenomenon or human activity that may cause loss of life, injury or other health impacts, property damage, social and economic disruption or environmental degradation.",
+  "relation": "may_cause",
+  "hazard_origin_classes": ["natural", "anthropogenic", "socionatural"],
+  "harm_types": [
+    "loss of life",
+    "injury",
+    "other health impacts",
+    "property damage",
+    "social and economic disruption",
+    "environmental degradation"
+  ],
+  "axis_hazard": "mechanism/origin",
+  "axis_harm": "target",
+  "not_oc_yes_because": "definitional + modal potential; no asserted occurring harm instance"
+}
+```
+
+So: the gate is right to exclude this from *occurring-harm organizing evidence*, but wrong to leave it unused. It should feed a definition/taxonomy lane (and HIPs then add per-hazard causative factors → these same harm types with the same explicit relation/provenance).
+[Timestamp: 2026/12/17 01:07:44]
