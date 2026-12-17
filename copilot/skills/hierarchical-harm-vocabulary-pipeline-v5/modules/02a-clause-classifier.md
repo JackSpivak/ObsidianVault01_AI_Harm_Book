@@ -32,3 +32,6 @@ Write `clause_function`, `clause_chain` (required whenever Step 3 ran), and `cla
 
 ## Outputs
 Updated `raw_inventory[]` rows; a stage summary with counts (by flag, by clause_function, trigger count, disagreement count). Record `02a-clause_function-classifier` in `ledger.completed_stages` only when G-P1b passes.
+
+## Batching and merge
+Judgement steps run under `batch_contract` (SKILL): 25 rows per batch, each batch count-checked before the next. Merges follow the contract's merge rule: apply only new fields to the latest verified artefact, keyed by inventory_id, with a row-count check after every merge. The framing and clause merges must not regenerate from a base lacking earlier outputs.

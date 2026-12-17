@@ -59,3 +59,5 @@ When finished, write the file and reply with ONE line: output path, number of hi
 ---
 
 Verification after the run (mandatory): run `check-proposals.ps1 <ledger> -SourceDir <folder containing the source files>`. Any G-P1 "not a verbatim substring" failure means the row must be re-extracted or re-dispositioned to needs_bridge; do not hand-edit the excerpt.
+
+Source reading: read the source file in chunks under SKILL `batch_contract` (20,000 characters per chunk, paragraph-aligned). Do not restate the thresholds; follow the contract.

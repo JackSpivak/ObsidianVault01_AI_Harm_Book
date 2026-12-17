@@ -26,3 +26,5 @@ OUTPUT (JSON only, no other fields):
 ---
 
 Agreement: this prompt is run twice per row. Rows where the two answers differ are recorded with `framing_disagreement: true` and both answers, and are NOT silently resolved. Rows answered `unclear` by either run are listed for review.
+
+Batching: judged in batches under SKILL `batch_contract` (25 rows per batch). Do not restate the thresholds; follow the contract.

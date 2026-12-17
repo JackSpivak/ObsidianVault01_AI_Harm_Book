@@ -86,6 +86,24 @@ This rule governs prose whose subject is HarmCategory or `skos:Concept` vocabula
 
 5. **No lint.** A word check was written and deleted on 2026-12-12: it flagged model-layer prose, never the confusion that prompted the rule, which occurs in design conversation rather than in module text. The rule is held by the author and by the handoff constraint each new session reads.
 
+## Batch Contract (applies to all stages; the only definition of batching)
+
+`batch_contract`: the rule for splitting any judgement, merge, or read that is too large to do safely in one step. A step is **batched** whenever any of these holds:
+
+- it judges more than **25 rows** in one pass (judgement batches are fixed at 25 rows), or
+- it reads a source file larger than **20,000 characters** in one call (source reads are chunked at 20,000 characters, split on paragraph boundaries), or
+- it is expected to run longer than **2 minutes** or has already timed out once.
+
+Each batch must:
+1. carry a stable key (`inventory_id` for rows, file and character offset for reads);
+2. return an exact count that the caller checks before continuing (rows in = rows out, or chunks read = chunks expected);
+3. be verified before the next batch starts; a failed or short batch is re-run, not silently accepted;
+4. checkpoint progress (batch n of N, counts so far), so a stall appears as a missing batch rather than silence.
+
+**Merge rule:** a merge reads the most recent verified artefact and applies only the new fields, keyed by the stable key. It never regenerates an artefact from a base that lacks earlier outputs. A count check (rows before = rows after, plus the number of new fields applied) runs after every merge.
+
+Thresholds are fixed numbers so they can be tested. Subagent prompts and scripts reference this section by name (`batch_contract`); they do not restate the thresholds.
+
 ## Stage Sequence & Gates
 Run stages strictly in order unless explicitly resuming from a saved ledger state:
 
