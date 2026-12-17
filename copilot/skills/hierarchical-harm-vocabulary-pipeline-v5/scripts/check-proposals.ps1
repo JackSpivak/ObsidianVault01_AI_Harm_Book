@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Gates G-P1 (proposal validity) and G-P2 (tag/coverage accounting) for v5.
 .DESCRIPTION
@@ -134,12 +134,12 @@ foreach($inv in $inventory){
     $disp=[string]$inv.disposition
     if($oc -eq 'yes' -and $disp -eq 'candidate_leaf'){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes cannot be candidate_leaf") }
     if($oc -eq 'no' -and $disp -eq 'candidate_grouping'){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=no cannot be candidate_grouping") }
-    # Polarity fields (SKILL 2b): required on v5.1 rows; capacity precondition enforced.
+    # clause_function fields (SKILL 2b): required on v5.1 rows; capacity precondition enforced.
     foreach($pf in @('setback_present','value_present','remedy_marker')){ $pv=[string]$inv.$pf; if($pv -notin @('yes','no')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid $pf '$pv'") } }
-    $pol=[string]$inv.polarity
-    if($pol -notin @('setback','prevention_goal','neutral')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid polarity '$pol'") }
-    if([string]$inv.setback_present -eq 'yes' -and [string]$inv.remedy_marker -eq 'yes' -and -not (NonEmpty ([string]$inv.polarity_chain))){ $failures.Add("G-P2: inventory '$iid' has setback+remedy so polarity is judged, but polarity_chain is empty") }
-    if($oc -eq 'yes' -and ([string]$inv.value_present -ne 'yes' -or $pol -ne 'setback')){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes requires value_present=yes and polarity=setback (got value_present='$($inv.value_present)', polarity='$pol')") }
+    $pol=[string]$inv.clause_function
+    if($pol -notin @('harm_occurring','harm_prevention_aim','no_harm_claim')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid clause_function '$pol'") }
+    if([string]$inv.setback_present -eq 'yes' -and [string]$inv.remedy_marker -eq 'yes' -and -not (NonEmpty ([string]$inv.clause_chain))){ $failures.Add("G-P2: inventory '$iid' has setback+remedy so clause_function is judged, but clause_chain is empty") }
+    if($oc -eq 'yes' -and ([string]$inv.value_present -ne 'yes' -or $pol -ne 'harm_occurring')){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes requires value_present=yes and clause_function=harm_occurring (got value_present='$($inv.value_present)', clause_function='$pol')") }
   } else { $legacyInv++ }
 }
 $selections = Get-Array $ledger 'proposal_selection'

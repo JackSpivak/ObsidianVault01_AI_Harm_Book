@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
     Computes the v5.1 lexical flags (setback_present, value_present, remedy_marker) and the mechanical
-    polarity for each inventory row. Single source of the lexicon for SKILL 2b / module 02a.
+    clause_function for each inventory row. Single source of the lexicon for SKILL 2b / module 02a.
 .DESCRIPTION
     Reads the v5.1 rows from a ledger (or a bare JSON array of rows) and writes the flags back.
     The lexicon below is the authority; SKILL 2b names this script as the source of the term lists.
     Matching is case-insensitive whole-word-prefix matching on the excerpt (or the note when the excerpt
-    is empty). Rows whose polarity trigger applies (setback AND remedy) get polarity = $null; the LLM
+    is empty). Rows whose clause_function trigger applies (setback AND remedy) get clause_function = $null; the LLM
     judgement (module 02a Step 3) fills it.
 .PARAMETER InPath
     Path to a ledger JSON (object with raw_inventory) or a JSON array of inventory rows.
@@ -48,12 +48,12 @@ foreach($r in $rows){
   $r | Add-Member -NotePropertyName value_present   -NotePropertyValue ($(if($v){'yes'}else{'no'})) -Force
   $r | Add-Member -NotePropertyName remedy_marker   -NotePropertyValue ($(if($m){'yes'}else{'no'})) -Force
   if($s -and $m){
-    # polarity trigger: judged by module 02a Step 3 (subagent). Left null here.
-    $r | Add-Member -NotePropertyName polarity -NotePropertyValue $null -Force
+    # clause_function trigger: judged by module 02a Step 3 (subagent). Left null here.
+    $r | Add-Member -NotePropertyName clause_function -NotePropertyValue $null -Force
   } elseif($s){
-    $r | Add-Member -NotePropertyName polarity -NotePropertyValue 'setback' -Force
+    $r | Add-Member -NotePropertyName clause_function -NotePropertyValue 'harm_occurring' -Force
   } else {
-    $r | Add-Member -NotePropertyName polarity -NotePropertyValue 'neutral' -Force
+    $r | Add-Member -NotePropertyName clause_function -NotePropertyValue 'no_harm_claim' -Force
   }
   $out.Add($r)
 }
@@ -62,4 +62,4 @@ if($isLedger){ $raw.raw_inventory = @($out); $raw | ConvertTo-Json -Depth 60 | S
 else { $out | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $OutPath -Encoding UTF8 }
 
 $trig = @($out | Where-Object { $_.setback_present -eq 'yes' -and $_.remedy_marker -eq 'yes' }).Count
-Write-Output ("classify-lexical-flags: rows={0}; polarity-trigger rows={1}; written {2}" -f $out.Count,$trig,$OutPath)
+Write-Output ("classify-lexical-flags: rows={0}; clause_function-trigger rows={1}; written {2}" -f $out.Count,$trig,$OutPath)

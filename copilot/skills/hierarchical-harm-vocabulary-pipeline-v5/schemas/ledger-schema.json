@@ -1,4 +1,4 @@
-﻿{
+{
     "$schema":  "https://json-schema.org/draft/2020-12/schema",
     "title":  "HOVOC Pipeline Ledger Schema (V5)",
     "type":  "object",
@@ -1232,14 +1232,14 @@
                                                   "enum": ["yes","no"],
                                                   "description": "Defined in SKILL 2b. Required on v5.1 rows. A remedy or aim term is present."
                                               },
-                                              "polarity": {
+                                              "clause_function": {
                                                   "type": "string",
-                                                  "enum": ["setback","prevention_goal","neutral"],
-                                                  "description": "Defined in SKILL 2b. Net effect after resolving operators. Required on v5.1 rows; derived mechanically unless the polarity trigger applies."
+                                                  "enum": ["harm_occurring","harm_prevention_aim","no_harm_claim"],
+                                                  "description": "Defined in SKILL 2b. Net effect after resolving operators. Required on v5.1 rows; derived mechanically unless the clause_function trigger applies."
                                               },
-                                              "polarity_chain": {
+                                              "clause_chain": {
                                                   "type": "string",
-                                                  "description": "Defined in SKILL 2b. Operator chain recorded whenever polarity was judged by the LLM (trigger: setback_present=yes AND remedy_marker=yes)."
+                                                  "description": "Defined in SKILL 2b. Operator chain recorded whenever clause_function was judged by the LLM (trigger: setback_present=yes AND remedy_marker=yes)."
                                                                                            },
                                                                                   "category_form":  {
                                                                                                         "type":  "string",

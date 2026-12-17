@@ -1,4 +1,4 @@
-﻿---
+---
 name: hierarchical-harm-vocabulary-pipeline-v5
 description: "V5: Coordinate a multi-stage, cross-platform workflow that builds a calibrated expert council, performs granular source-text harm decomposition, runs anti-reductionist asymmetrical enumeration/iteration, and populates a spec-defined concept property schema while preserving full provenance in a single state ledger. Use when building or extending a harm taxonomy/vocabulary with strict textual grounding, asymmetry, and saturation gates."
 ---
@@ -58,10 +58,10 @@ Each roster member's evidence is limited to its own tradition's foundational tex
   - `value_present` (`yes` | `no`): a valued target from the lexicon is the object of the setback or of its remedy.
   - `remedy_marker` (`yes` | `no`): a remedy or aim term from the lexicon is present.
   - **Lexicon authority:** the term lists are defined only in `scripts/classify-lexical-flags.ps1`. This section defines the fields; it does not restate the terms, so the two cannot drift.
-  - `polarity` (`setback` | `prevention_goal` | `neutral`): the net effect of the clause after resolving its operators. Derived mechanically unless the trigger below applies.
-  - `polarity_chain` (note, required when polarity was judged): the operator chain, e.g. `reduce ∘ (disaster risk, losses in lives) → prevention_goal`.
-  - **Polarity trigger:** an LLM polarity judgement runs only when `setback_present=yes` AND `remedy_marker=yes`. All other clauses take the lexical result. The judgement is recorded with its `polarity_chain`; it is never silent.
-  - **Capacity precondition:** `organizing_capacity: yes` additionally requires `value_present=yes` and `polarity=setback`. A `prevention_goal` or `neutral` clause cannot be `yes`, whatever its valued-target content.
+  - `clause_function` (`harm_occurring` | `harm_prevention_aim` | `no_harm_claim`): the net effect of the clause after resolving its operators. Derived mechanically unless the trigger below applies.
+  - `clause_chain` (note, required when clause_function was judged): the operator chain, e.g. `reduce ∘ (disaster risk, losses in lives) → prevention_goal`.
+  - **Polarity trigger:** an LLM clause_function judgement runs only when `setback_present=yes` AND `remedy_marker=yes`. All other clauses take the lexical result. The judgement is recorded with its `clause_chain`; it is never silent.
+  - **Capacity precondition:** `organizing_capacity: yes` additionally requires `value_present=yes` and `clause_function=harm_occurring`. A `harm_prevention_aim` or `no_harm_claim` clause cannot be `yes`, whatever its valued-target content.
   - A candidate's `candidate_grouping` vs `candidate_leaf` disposition, and a proposal's branch vs leaf status, both derive from `organizing_capacity`. No other wording may be used as a substitute.
 - **Branch (organizing) HarmCategory.** A branch/grouping is an articulated harm category with `organizing_capacity: yes`: it states a harm kind and an `axis` that can represent, transcend, and include narrower categories below it, including subordinate branches and leaves. A branch is not a label above leaves; its `axis` and `harm_reading` must make the inclusion intelligible.
 - **Promotion rule (leaf -> branch).** A leaf becomes a branch when a yet-unplaced or newly discovered harm category is a narrower kind of setback under it and the leaf can be stated as the organizing category for that narrower kind (not merely a co-occurring instance or synonym). When this happens: re-articulate the former leaf as a grouping, record/confirm its `axis`, confirm its `harm_reading` covers the narrower cases, keep its original textual attestation, and place the narrower category under it. Do not leave two categories as siblings when one is actually the organizing kind of the other.
