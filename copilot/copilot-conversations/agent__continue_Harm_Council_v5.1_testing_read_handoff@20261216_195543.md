@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":121388,"contextWindow":200000,"updatedAt":1797483005346}'
+usage: '{"usedTokens":124610,"contextWindow":200000,"updatedAt":1797483586607}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -605,3 +605,45 @@ Modern Risk Management Council Harm Vocabulary (ros-03 / Amina Aitsi-Selmi)
 **Reading notes (baseline):** grouping/instance labels are from `concept_proposals` (not admitted concepts; stage 02 output). Multi-parent proposals (`ML01,02,03,04,05,06,07,08`) are shown once with primary placement by narrative fit and cross-linked elsewhere. v5.1 cleaning demoted several driver/remedy/borderline rows and left 8 oc=yes target-axis inventory survivors, so a v5.1-derived ros-03 proposal set would need to be re-derived (not ported) from [[copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.handoff-02-v51-scratch]].
 <!-- copilot-message {"tools":["@' $main = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v5-risk-council-20261216-3a9d.ledger.json\" -Raw | ConvertFrom-Json $ros03 = @($main.concept_proposals | Where-Object { [string]$_.source_member_id -eq 'ros-03' }) foreach($p in $ros03){ $parents = ($p.proposed_broader_ids | ForEach-Object { $_ }) -join ', ' $att = [string]$p.trace_attests $label = [string]$p.prefLabel $gloss = [string]$p.gloss Write-Host \"=== $($p.proposal_id) [$att] parents=[$parents] ===\" Write-Host \" LABEL: $label\" Write-Host \" GLOSS: $($gloss.Substring(0,[Math]::Min(220,$gloss.Length)))\" } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_tree.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_tree.ps1\" 2\u003e&1 | Select-Object -Last 120 (execute)"]} -->
 [Timestamp: 2026/12/16 21:49:23]
+
+**user**: continue
+<!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
+[Timestamp: 2026/12/16 21:53:12]
+
+**ai**: Promoted the temp gate tweak into the vault skill (vault edit, so diff shows):
+
+- `copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-proposals.ps1` — empty-excerpt `needs_bridge` rows with `framing=unclear` are now reported as `G-P2-REVIEW` (not hard-fail) and counted separately; hard G-P2 still fails on any other `unclear` framing.
+
+**Remaining (needs your decision/input, not silent action):**
+- **G-P0 (blocked):** grant an explicit partial-coverage waiver for this run, or supply missing sources (ros-01 Maskrey 2011; ros-02 UNDRR/ISC 2020, Hazard Information Profiles 2021, Stanke App. 1). Stage 03 cannot advance without waiver/sources.
+- **ros-03 proposals:** re-derive from `inventory.cleaned21.json` (recommended, Pass A/B with context-window discipline) vs. selective re-admit from baseline. Baseline ledger stays untouched either way.
+- **23 `G-P2-REVIEW` rows:** recover verbatim excerpts from sources or leave as needs_bridge/non-organizing.
+
+If you say “re-derive ros-03 from cleaned21”, I’ll start stage 02 Pass A (grouping proposals) from the 8 oc=yes survivors + eligible cleaned inventory, in `batch_contract` batches, writing only to temp/scratch artifacts until you confirm a port target.
+<!-- copilot-message {"tools":["edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/scripts/check-proposals.ps1"]} -->
+[Timestamp: 2026/12/16 21:53:12]
+
+**user**: if i can find a version of undrr/isc 2020 in html, csv, json which is preferred?
+<!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
+[Timestamp: 2026/12/16 21:58:22]
+
+**ai**: **HTML** (preferred for this pipeline).
+
+- **HTML:** best default for the 2020 *Hazard Definition and Classification Review* (narrative report). It preserves headings/sections for stable locators, is easy to convert to clean text for scanning, and supports verbatim excerpt extraction + context windows. Save the source file and cite by section/heading/paragraph.
+- **JSON:** good secondary format if it contains the structured hazard entries/definitions (machine-readable fields give clean IDs/locators). Useful alongside HTML, not as a substitute for the report narrative.
+- **CSV:** similar to JSON but flatter; fine for term lists/tables, weakest for narrative/definitions and context.
+
+If you can get only one, pick **HTML**. If you can get two, keep **HTML + JSON** (HTML as the quotable/locatable source text; JSON as a structured index for hazard IDs/terms). Avoid relying on CSV alone for a document whose value is definitional text.
+[Timestamp: 2026/12/16 21:58:22]
+
+**user**: if i get html and json do i upload both?
+<!-- copilot-message {"notes":["00_Methods/Causal_Chain_Methodology/Harm Categories Causal Chain Methodology Part 3.md"]} -->
+[Timestamp: 2026/12/16 21:59:32]
+
+**ai**: Yes — upload both, with different roles:
+
+- **HTML = primary source** for the pipeline. Use it for scan units, verbatim `excerpt_or_passage_pointer` quotes, and context windows (it has the citable narrative/section structure). This is the one `source_file` / quote checks should point to.
+- **JSON = companion index**. Use it to confirm hazard IDs/names/field values and to cross-check extraction; don’t use it as the verbatim quote source unless a specific field is being cited and you record that locator explicitly.
+
+If you place them in the vault, keep them alongside the other ros-02 source files and I’ll treat the HTML as the foundational text and the JSON as supporting structured data.
+[Timestamp: 2026/12/16 21:59:32]

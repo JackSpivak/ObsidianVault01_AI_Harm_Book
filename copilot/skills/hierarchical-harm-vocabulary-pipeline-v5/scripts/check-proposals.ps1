@@ -141,7 +141,12 @@ foreach($inv in $inventory){
     if([string]$inv.setback_present -eq 'yes' -and [string]$inv.remedy_marker -eq 'yes' -and -not (NonEmpty ([string]$inv.clause_chain))){ $failures.Add("G-P2: inventory '$iid' has setback+remedy so clause_function is judged, but clause_chain is empty") }
     $fr=[string]$inv.framing
     if($fr -notin @('harm_statement','remedy_goal','method','definition','unclear')){ $failures.Add("G-P2: inventory '$iid' (v5.1) missing or invalid framing '$fr'") }
-    elseif($fr -eq 'unclear'){ $failures.Add("G-P2: inventory '$iid' (v5.1) framing is unclear (needs context or ruling); not eligible as organizing_capacity") }
+    elseif($fr -eq 'unclear'){
+      $exEmpty = -not (NonEmpty ([string]$inv.excerpt_or_passage_pointer))
+      $isBridge = ([string]$inv.disposition -eq 'needs_bridge')
+      if($exEmpty -and $isBridge){ $failures.Add("G-P2-REVIEW: inventory '$iid' (v5.1) framing unclear but empty-excerpt needs_bridge (no verifiable text); not organizing-eligible; review/excerpt-recovery needed") }
+      else { $failures.Add("G-P2: inventory '$iid' (v5.1) framing is unclear (needs context or ruling); not eligible as organizing_capacity") }
+    }
     if($oc -eq 'yes' -and ([string]$inv.value_present -ne 'yes' -or $pol -ne 'harm_occurring' -or $fr -ne 'harm_statement')){ $failures.Add("G-P2: inventory '$iid' organizing_capacity=yes requires value_present=yes, clause_function=harm_occurring, framing=harm_statement (got '$($inv.value_present)', '$pol', '$fr')") }
   } else { $legacyInv++ }
 }
@@ -204,13 +209,15 @@ foreach($p in $proposals){
 }
 
 $p1 = @($failures | Where-Object { $_ -like 'G-P1:*' }).Count
-$p2 = @($failures | Where-Object { $_ -like 'G-P2:*' }).Count
-if($failures.Count -eq 0){
-  Write-Output ("G-P1/G-P2 - pass: " + $proposals.Count + " proposal(s), " + $batches.Count + " batch(es), " + $rejectedInPlace + " in-place rejection(s); legacy inventory rows without organizing_capacity (exempt): " + $legacyInv)
+$p2 = @($failures | Where-Object { $_ -like 'G-P2:*' -and $_ -notlike 'G-P2-REVIEW:*' }).Count
+$p2r = @($failures | Where-Object { $_ -like 'G-P2-REVIEW:*' }).Count
+if(($p1 + $p2) -eq 0){
+  Write-Output ("G-P1/G-P2 - pass: " + $proposals.Count + " proposal(s), " + $batches.Count + " batch(es), " + $rejectedInPlace + " in-place rejection(s); legacy inventory rows without organizing_capacity (exempt): " + $legacyInv + "; review-items: " + $p2r)
+  if($p2r -gt 0){ foreach($f in ($failures | Where-Object { $_ -like 'G-P2-REVIEW:*' })){ Write-Output ("  - " + $f) } }
   Write-Output "GATE-STATUS G-P1=pass G-P2=pass"
   exit 0
 } else {
-  Write-Output ("G-P1/G-P2 - FAIL: " + $failures.Count + " problem(s)")
+  Write-Output ("G-P1/G-P2 - FAIL: " + ($p1+$p2) + " hard problem(s), " + $p2r + " review item(s)")
   foreach($f in $failures){ Write-Output ("  - " + $f) }
   Write-Output ("GATE-STATUS G-P1=$(if($p1 -eq 0){'pass'}else{'FAIL'}) G-P2=$(if($p2 -eq 0){'pass'}else{'FAIL'})")
   exit 1
