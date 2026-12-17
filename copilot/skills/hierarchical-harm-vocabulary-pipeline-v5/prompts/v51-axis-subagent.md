@@ -14,6 +14,8 @@ CONTEXT (surrounding text from the same `source_file`; required input, not optio
 
 Context rule (mandatory): always provide at least one sentence (or equivalent paragraph/list item) before and one after the target, when present. A target sentence is never judged alone. If the target is at a source boundary, include the available side and mark the missing side `NONE` (not an error). If neither side exists and the target cannot be classified on its own, return `axis: "other"` and `harm_statement_check: "unclear"` with reason.
 
+STAGE A POLARITY (SKILL 2c; required when ambiguous outcome terms are present): ambiguous_terms={{AMBIGUOUS_TERMS}}; impact_polarity={{IMPACT_POLARITY}}; inference_cues={{INFERENCE_CUES}}; stageA_resolved={{STAGEA_RESOLVED}}. If ambiguous terms are present and stageA_resolved is not true, do not judge; return `axis: "other"` and `harm_statement_check: "unclear"` with reason `blocked_unresolved_ambiguity`. Use resolved polarity as context; do not re-infer polarity from the small window alone.
+
 ROW FLAGS (already computed, do not invent): setback_present={{SETBACK}}, value_present={{VALUE}}, clause_function={{CLAUSE_FUNCTION}}, framing={{FRAMING}}, organizing_capacity={{ORGANIZING_CAPACITY}}
 
 QUESTION: What is the primary organizing axis of this harm statement?

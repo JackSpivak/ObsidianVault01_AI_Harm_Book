@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":94377,"contextWindow":200000,"updatedAt":1797496236653}'
+usage: '{"usedTokens":112565,"contextWindow":200000,"updatedAt":1797496977696}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -1808,6 +1808,44 @@ I can apply this comprehensively now (module 02 + the 4 prompts + minimal schema
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
 [Timestamp: 2026/12/17 01:30:51]
 
-**ai**: 
-<!-- copilot-message {"tools":["$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md\"; $lines[40..110] -join \"`n\" (execute)","$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md\"; $lines[0..42] -join \"`n\" (execute)","Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-scan-subagent.md\" -Raw (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md"]} -->
+**ai**: Updated comprehensively (SKILL remains the single rule source; other carriers now reference it and require capture).
+
+**Vault files changed (diff):**
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL]] — added rule **2c** (Stage A wide-window polarity resolution before small-window judgement) + pointer from Context window rule.
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator]] — requires Stage A before small-window clause/framing/axis judgement; requires storing small+wide context windows and polarity fields in inventory rows.
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-scan-subagent]] — added RULE 2b/2c and output fields for context windows + Stage A polarity.
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent]] — carries Stage A polarity; blocks judgement if ambiguous term unresolved.
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent]] — carries Stage A polarity; blocks judgement if ambiguous term unresolved.
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent]] (clause_function) — added missing mandatory before/after context window + Stage A polarity carry/block.
+- [[copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json]] — added inventory fields: `context_before`, `context_after`, `context_source_file`, `ambiguous_terms`, `stageA_window_before`, `stageA_window_after`, `impact_polarity`, `inference_cues`, `polarity_scope`, `window_used`, `stageA_resolved`.
+
+**Capture answer:** yes — context paragraphs/windows now need to be captured in the inventory row (not a temp sidecar): small window = `context_before`/`context_after` (actual text used); Stage A wide window = `stageA_window_before`/`stageA_window_after` + resolution fields. This makes Stage A and small-window judgements auditable/reprocessable.
+
+**Not changed:** `check-proposals.ps1` (no new gate enforcement for these fields) and no existing ledger rows were backfilled/reprocessed. If you want, next step is to add a light gate check for “ambiguous term present => stageA_resolved/context fields present” and/or re-run ros-02 extraction with this rule.
+<!-- copilot-message {"tools":["$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md\"; $lines[40..110] -join \"`n\" (execute)","$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md\"; $lines[0..42] -join \"`n\" (execute)","Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-scan-subagent.md\" -Raw (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/modules/02-domain-enumerator.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-polarity-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-framing-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-axis-subagent.md","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/prompts/v51-scan-subagent.md","$lines = Get-Content \"copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json\"; $lines[365..405] -join \"`n\" (execute)","edit (edit): copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/schemas/ledger-schema.json"]} -->
 [Timestamp: 2026/12/17 01:30:51]
+
+**user**: will the large context window be applied to any "impact" like word rather than just to impact itself?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:37:02]
+
+**ai**: Yes. As written it applies to the class of ambiguous outcome terms, not only the literal word “impact”.
+
+- SKILL 2c lists: `impact`, `effect`, `consequence`, `outcome`, `change`, `affected` (and equivalent source-language forms), and marks the list as **non-exhaustive**.
+- The trigger is **ambiguity of polarity/meaning**, not the exact token: use Stage A when such a term could be adverse or beneficial in context.
+- It should **not** trigger on every use of any “impact-like” word blindly; e.g. where polarity is already explicit in the same phrase (“harmful impact”, “adverse effects”, “beneficial impact”) the term is still in that class, but the wide window should confirm/record the resolved polarity quickly. The guard is: ambiguous outcome term → Stage A resolution; resolved result is recorded (`inferred_adverse/beneficial/mixed/unclear`).
+[Timestamp: 2026/12/17 01:37:02]
+
+**user**: i need you to add a required instrucction to the design distiller.
+each time i run i have needed to say that original verbatim dialog from both the user and the assistant must be extracted and recorded with any insights, ideas, design decisions, implementation decisions and implementation execution that are captured and documented in the design note
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:41:35]
+
+**ai**: Added the required instruction to [[copilot/skills/design-session-distiller/SKILL]] (vault edit/diff).
+
+- **Rules (required):** for every captured insight, idea, design decision, implementation decision, and implementation execution documented in the note, extract and record the original verbatim dialog from both the user and the assistant that carries it (both sides where relevant; cuts marked `…`; no paraphrase in place of the dialog record).
+- **Quality checks:** added the same requirement as a pre-write check.
+
+This applies to each run of the design distiller.
+<!-- copilot-message {"tools":["glob (search)","grep (search)","Get-ChildItem \"copilot/skills\" -Directory | Select-Object -ExpandProperty Name (execute)","Get-ChildItem \"copilot/skills/design-session-distiller\" -Recurse -File | Select-Object FullName,Length | Format-Table -AutoSize (execute)","(Get-Content \"copilot/skills/design-session-distiller/SKILL.md\").Count (execute)","Get-Content \"copilot/skills/design-session-distiller/SKILL.md\" -Raw (execute)","edit (edit): copilot/skills/design-session-distiller/SKILL.md"]} -->
+[Timestamp: 2026/12/17 01:41:35]

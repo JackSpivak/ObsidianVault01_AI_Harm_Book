@@ -385,7 +385,46 @@
                                                                                               },
                                                                               "excerpt_or_passage_pointer":  {
                                                                                                                  "description":  "Stage 02 scan/inventory field: excerpt_or_passage_pointer."
-                                                                                                             }
+                                                                                                             },
+                                                                              "context_before":  {
+                                                                                                     "description":  "Stage 02 v5.1 small-window context: text before target (sentence/paragraph/list item) from same source; 'NONE' at boundary. Required for framing/clause/axis judgement audit."
+                                                                                                 },
+                                                                              "context_after":  {
+                                                                                                    "description":  "Stage 02 v5.1 small-window context: text after target (sentence/paragraph/list item) from same source; 'NONE' at boundary. Required for framing/clause/axis judgement audit."
+                                                                                                },
+                                                                              "context_source_file":  {
+                                                                                                          "description":  "Stage 02 v5.1: source file the small-window context was taken from (normally same as source_file)."
+                                                                                                      },
+                                                                              "ambiguous_terms":  {
+                                                                                                      "type":  "array",
+                                                                                                      "items":  { "type": "string" },
+                                                                                                      "description":  "Stage 02 v5.1 SKILL 2c: ambiguous outcome terms detected (impact/effect/consequence/outcome/change/affected etc.). Empty/absent when none."
+                                                                                                  },
+                                                                              "stageA_window_before":  {
+                                                                                                           "description":  "Stage 02 v5.1 SKILL 2c: wide Stage A window text before target (target paragraph ±1 paragraph; fallback recorded in window_used)."
+                                                                                                       },
+                                                                              "stageA_window_after":  {
+                                                                                                          "description":  "Stage 02 v5.1 SKILL 2c: wide Stage A window text after target (target paragraph ±1 paragraph; fallback recorded in window_used)."
+                                                                                                      },
+                                                                              "impact_polarity":  {
+                                                                                                      "type":  "string",
+                                                                                                      "enum":  ["inferred_adverse", "inferred_beneficial", "mixed", "unclear", "not_applicable"],
+                                                                                                      "description":  "Stage 02 v5.1 SKILL 2c: resolved local polarity of ambiguous outcome term(s). Inference, not an explicit source label."
+                                                                                                  },
+                                                                              "inference_cues":  {
+                                                                                                     "type":  "array",
+                                                                                                     "items":  { "type": "string" },
+                                                                                                     "description":  "Stage 02 v5.1 SKILL 2c: cues supporting polarity inference."
+                                                                                                 },
+                                                                              "polarity_scope":  {
+                                                                                                     "description":  "Stage 02 v5.1 SKILL 2c: local passage/section scope used for polarity resolution (never global to document)."
+                                                                                                 },
+                                                                              "window_used":  {
+                                                                                                  "description":  "Stage 02 v5.1 SKILL 2c: actual wide window used (paragraphs/sentences/chars fallback)."
+                                                                                              },
+                                                                              "stageA_resolved":  {
+                                                                                                      "description":  "Stage 02 v5.1 SKILL 2c: true/false/not_applicable. Small-window harm extraction/oc/axis judgement blocked until resolved when ambiguous terms present."
+                                                                                                  }
                                                                           }
                                                        }
                                          },

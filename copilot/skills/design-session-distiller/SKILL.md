@@ -98,6 +98,7 @@ For each realization:
 ```
 
 Rules:
+- **Required (verbatim dialog):** For every captured insight, idea, design decision, implementation decision, and implementation execution documented in the note, extract and record the original verbatim dialog from both the user and the assistant that carries it. Include both sides where relevant (user prompt/request/correction and assistant response/analysis/implementation). Mark cuts with `…`. Do not replace this dialog with paraphrase; paraphrase may appear only in Discussion/framing, not as the dialog record.
 - Quotes are verbatim or near-verbatim where possible. Mark cuts with `…`. Do not invent quotes.
 - If wording is reconstructed from chat replies rather than checked against a saved transcript, say so in the provenance statement.
 - Keep all four framings. If one is genuinely thin, make it precise rather than padded; do not drop the frame.
@@ -115,6 +116,7 @@ Before presenting/writing:
 - Title follows the sequence pattern and includes the current design level.
 - Frontmatter present (`fileClass: Idea`, `type: note`).
 - Provenance statement present and honest about quote reconstruction.
+- Every captured insight, idea, design decision, implementation decision, and implementation execution has original verbatim dialog extracted/recorded from both user and assistant (both sides where relevant).
 - Every entry has the four framings + Discussion.
 - Bullets/tables/structural devices from the source are preserved where they carried meaning.
 - No Decisions_Log claim unless actually logged.
