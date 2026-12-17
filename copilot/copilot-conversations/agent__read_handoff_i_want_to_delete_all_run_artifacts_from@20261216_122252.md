@@ -7,7 +7,7 @@ model: '{"baseModelId":"anthropic/claude-haiku-5-5","effort":"none"}'
 tags:
   - copilot-conversation
 topic: "Reset harm pipeline run with new council"
-usage: '{"usedTokens":237719,"contextWindow":1000000,"updatedAt":1797466643378}'
+usage: '{"usedTokens":244116,"contextWindow":1000000,"updatedAt":1797467106373}'
 ---
 
 **user**: read handoff
@@ -1758,6 +1758,49 @@ Do you want me to list the 56 `yes` rows grouped by axis, so you can judge which
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
 [Timestamp: 2026/12/16 17:19:19]
 
-**ai**: I'll list the 56 `yes` rows grouped by axis, with their excerpts and notes, so you can judge which are genuine top-level candidates.
-<!-- copilot-message {"tools":["shell (execute)"]} -->
+**ai**: I'll list the 56 `yes` rows grouped by axis, with their excerpts and notes, so you can judge which are genuine top-level candidates.The 56 `yes` rows show a clear problem with the rule, and it's the most important finding so far. The list isn't a set of genuine top-level groupings. It's mostly the same few harm framings repeated many times, plus a lot of items that aren't harm categories at all. Here's what I see when I read them:
+
+**1. Many are the same sentence counted repeatedly.** The Sendai "substantial reduction of disaster risk and losses in lives, livelihoods and health…" appears as SND-024, SCI-010, HLT-005, and A15-028 — the same outcome statement, four times. "Disasters destroy lives and livelihoods" and "Substantially reduce disaster damage to critical infrastructure" also recur. The duplicate checker didn't catch these, because they're across texts, not within one.
+
+**2. Many are not harm categories.** Examples: SND-052 ("to empower and assist…"), SND-055 ("To increase business resilience…"), SND-057 ("assessing and anticipating…"), SND-074, SND-061 ("a database of mortality… in order to improve prevention"), SCI-036 (a definition of risk assessment), and several target/remedy statements. These are actions, priorities, or methods. The rule's "states a valued target or setback class" test is too loose: almost any sentence that names a valued thing (livelihoods, health, assets) passes it, even when the sentence is a remedy.
+
+**3. Many are definitions or methodology, not harm divisions.** The mechanism-axis rows (A15-005, SCI-026/027/029/037/041/042) describe hazard/vulnerability frameworks and risk models. These are real content, but they're about how risk is conceptualised, which the skill elsewhere keeps separate from harm categories.
+
+**4. Only a handful look like genuine top-level harm groupings**, for example: the bearer-scope disproportionate-impact statements (SND-034, SND-052, A15-003), the scale/frequency division (SND-023), the four-factor influence (HLT-003), and the "lives, livelihoods, health" target statement (SND-024). Even these are probably the same few categories restated.
+
+So the honest finding is: **the rule fixed the mis-tagging, but over-corrected.** It now calls too many things `yes`, because the test lets any valued-target sentence through. The `no` default has become too rare to act as a check. That's the result of changing the default, so it isn't a bug in the scan, but it needs a tighter operational test before this can be trusted.
+
+The fix to propose: `organizing_capacity: yes` should require the candidate to name **a division or a whole harm class with ≥2 distinct narrower harm categories that are themselves setbacks**, and it should exclude remedy, method, priority, and definition sentences outright (a new rule: non-harm content is `not_harm_related` before the capacity test is applied). Plus a cross-text dedup step before any grouping is proposed.
+
+Should I draft that tighter test into SKILL 2b and re-classify the 56 under it, so we can see how many survive?
+<!-- copilot-message {"tools":["$inv=[System.IO.File]::ReadAllText((Join-Path $env:TEMP 'v51-inventory\\inventory.v51.json')) | ConvertFrom-Json; $yes=@($inv | Where-Object { $_.organizing_capacity -eq 'yes' } | Sort-Object axis, inventory_id); Write-Output (\"yes rows={0}\" -f $yes.Count); $yes | Group-Object axis | ForEach-Object { Write-Output (\"`n== axis={0} ({1}) ==\" -f $_.Name,$_.Count); foreach($r in $_.Group){ $ex=[string]$r.excerpt_or_passage_pointer; if($ex.Length -gt 110){$ex=$ex.Substring(0,110)+'...'}; Write-Output (\"{0} [{1}] {2} | {3}\" -f $r.inventory_id,$r.source_file,$r.disposition,$ex) } } (execute)"]} -->
 [Timestamp: 2026/12/16 17:19:19]
+
+**user**: i dont know yet.
+you have some language describing the setback (destroy, diminish, damage, impair, etc)  rather than blindly accepting valued target passages, maybe qualify passages that have both setback and value language (to distinguish usages of value language in the midst of a setback)
+does this make sense? is it a good fix? downsides? better ideas?
+<!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/Harm Category Pipeline Skill v5 Design Notes - Part 3 - Full-Corpus Coverage, Harm-Category Articulation, and Organizing Axes.md"]} -->
+[Timestamp: 2026/12/16 17:24:58]
+
+**ai**: Yes, the idea makes sense, and it targets the right thing: the current test accepts any sentence that names a valued target, so "livelihoods" alone passes. Requiring a setback verb is a real discriminator. Let me give you my honest assessment, including where it would fail.
+
+**Why it's a good fix**
+- It separates "a valued thing is mentioned" from "a valued thing is harmed." That's the distinction the rule was supposed to make, and it would have rejected most of the 56 (the remedy and method sentences name livelihoods but don't set them back).
+- It's cheap and checkable. A small, explicit setback lexicon can be applied mechanically at scan time and recorded, so it's auditable in a way a judgement isn't.
+- Your point about value language inside a setback is right: "Disasters **destroy lives and livelihoods**" is a setback containing value words, which is exactly the case to keep. Requiring the setback and value to co-occur in one clause captures it.
+
+**Downsides and failure modes**
+1. **Lexical brittleness.** Setbacks are often expressed without a clear verb: "losses in lives", "impacts on health", "mortality", "displacement", "deprivation of", "exposure". A verb list misses these. Several of the real top-level candidates (e.g., "substantial reduction of disaster risk and losses in lives…") use "losses" and "reduction", not "destroy". So a lexicon would drop real harm framings.
+2. **Remedy sentences can use setback words.** "Reduce disaster damage to critical infrastructure" contains "damage" but is a target to reduce harm, not a harm. A setback word alone would admit it. The test has to distinguish "is the setback the subject" from "is the setback the goal to prevent", which is a judgement again.
+3. **Negation and hypothetical.** "Prevent mortality" and "avoid losses" contain setback nouns but state the opposite.
+4. **Co-occurrence is a proxy for the harm claim.** Setback + value in one clause catches many, but a harm can be stated across two clauses, with the value in one and the setback in the next.
+
+**Better ideas, or refinements**
+- **Use the setback test as a required-with-exception check, not a sole gate.** Set `organizing_capacity: yes` only when a setback (lexicon or verb/noun list) co-occurs with a valued target *and* the clause is not marked as a remedy/goal (preventive/aim language: "reduce", "prevent", "avoid", "aim", "target", "to build", "protect"). That keeps the lexicon as a filter and uses explicit exclusion cues for the remedy case.
+- **Separate the two judgements in the record.** Add two fields: `setback_present` (`yes`|`no`) and `value_present` (`yes`|`no`), and a `framing` field (`harm_statement` | `remedy_goal` | `method` | `definition`). Then `organizing_capacity: yes` requires `setback_present=yes`, `value_present=yes`, `framing=harm_statement`. Auditable, and each field can be checked on its own.
+- **Keep the 2-category minimum**, since the setback test alone doesn't tell you whether the statement organizes narrower categories.
+
+**My recommendation:** adopt the setback co-occurrence as one required condition, add the `framing` field to separate harm statements from remedy goals, and accept that the lexicon will be imperfect and needs a review step. I would not rely on a verb list alone.
+
+Do you want me to draft that as SKILL 2b language (the `setback_present`, `value_present`, `framing` fields, the exclusion cues, and the requirement that `yes` needs all three) and re-run the classification on the 56 to see how many survive?
+[Timestamp: 2026/12/16 17:24:58]
