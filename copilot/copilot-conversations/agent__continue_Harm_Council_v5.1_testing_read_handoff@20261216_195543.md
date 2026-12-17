@@ -7,7 +7,7 @@ model: '{"baseModelId":"opencode/big-pickle","effort":null}'
 tags:
   - copilot-conversation
 topic: "Harm Council v5.1 testing"
-usage: '{"usedTokens":92296,"contextWindow":200000,"updatedAt":1797490244152}'
+usage: '{"usedTokens":123630,"contextWindow":200000,"updatedAt":1797490421246}'
 ---
 
 **user**: continue Harm Council v5.1 testing
@@ -781,6 +781,26 @@ If you want, I can next save the full extracted HDCR text to `C:\Users\conta\App
 <!-- copilot-message {"notes":["copilot/skills/hierarchical-harm-vocabulary-pipeline-v5/SKILL.md"]} -->
 [Timestamp: 2026/12/16 23:50:44]
 
-**ai**: 
+**ai**: Resumed and completed the source-verification work in scratch/temp (main ledger untouched):
+
+**Done now:**
+- **HDCR 2020 extracted** with `obsidian-copilot_miyo_parse` — full document parsed end-to-end (247,193 chars). Confirmed as UNDRR/ISC *Hazard Definition & Classification Review: Technical Report* (© 2020 UN; TWG chaired by Virginia Murray, foreword 22 June 2020).
+- Saved a quotable anchor file: `C:\Users\conta\AppData\Local\Temp\risk02\ros-02\hdcr.extracted.anchors.md` (metadata, verbatim UNGA hazard definition, 302-hazard/8-cluster scope, recommendations, annex locators).
+- **HIPs 2021 JSON-LD** already validated: 281 `skos:Concept` entries, all with `prefLabel` — structured index/companion, not a verbatim narrative source.
+- Updated [[copilot/runs/harm_pipeline_runs/hovoc-v5-risk-council-20261216-3a9d.session]] with the ros-02 verification checkpoint.
+
+**G-P0 status (scratch):**
+- **ros-02:** both formerly-unverified foundational sources are now present and content-verified (HDCR 2020 PDF + HIPs 2021 JSON-LD). Locator policy: HDCR by section/page marker; HIPs by `@id`/`prefLabel`.
+- **ros-01:** *Revisiting community-based disaster risk management* (Maskrey 2011) is still the only remaining unverified foundational source.
+- **Stanke Appendix 1** remains the separate deferred note from the handoff.
+
+**Not done (by design):** no edit to the main ledger roster/coverage — that needs your decision, since promotion to `verified: true` is a ledger mutation.
+
+**Next — your call:**
+1. **Ledger update:** promote ros-02 HDCR + HIPs to `verified: true` in the main ledger (with locators)? 
+2. **G-P0:** grant an explicit partial-coverage waiver for the remaining ros-01 Maskrey 2011 gap, or keep stage 03 blocked until it's found?
+3. Then: re-derive ros-03 proposals from `inventory.cleaned21.json` (recommended), or handle sources first.
+
+Reply e.g. “promote ros-02 coverage and waive ros-01, then re-derive ros-03” and I'll proceed.
 <!-- copilot-message {"tools":["obsidian-copilot_miyo_parse (other)","write (edit)","@' $main = Get-Content \"copilot\\runs\\harm_pipeline_runs\\hovoc-v5-risk-council-20261216-3a9d.ledger.json\" -Raw | ConvertFrom-Json $ros02 = $main.roster | Where-Object { $_.id -eq 'ros-02' } $ros02.tradition_boundary | ForEach-Object { [pscustomobject]@{kind=$_.kind; verified=$_.verified; title=$_.title; locator=$_.locator} } | ConvertTo-Json -Depth 6 '@ | Set-Content \"$env:TEMP\\v51-inventory\\_ros02b.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_ros02b.ps1\" 2\u003e&1 | Select-Object -Last 60 (execute)","@' $path = \"copilot\\runs\\harm_pipeline_runs\\hovoc-v5-risk-council-20261216-3a9d.session.md\" $c = Get-Content $path -Raw $append = @\" ## Checkpoint (2026-12-16, ros-02 source verification) - HDCR 2020 (`C:\\Users\\conta\\AppData\\Local\\Temp\\risk02\\ros-02\\hdcr.pdf`, 6,251,116 bytes) extracted end-to-end via miyo_parse (247,193 chars). Confirmed: UNDRR/ISC Hazard Definition & Classification Review: Technical Report (©2020 UN). Anchor extract saved: `C:\\Users\\conta\\AppData\\Local\\Temp\\risk02\\ros-02\\hdcr.extracted.anchors.md`. PDF not promoted to verified in main ledger (no ledger edit). - HIPs 2021 (`hips-collection.jsonld`, 6,253,509 bytes) validated as JSON-LD SKOS: 281 `skos:Concept` entries, all with `skos:prefLabel` (sample bi0109 \"Viral Haemorrhagic Fevers\"). Structured companion/index only. - G-P0 status (scratch): ros-02 two formerly-unverified foundational sources now present+content-verified (HDCR 2020 PDF, HIPs 2021 JSON-LD). ros-01 Maskrey 2011 \"Revisiting community-based disaster risk management\" remains unverified/unobtainable. Main ledger untouched; waiver/ledger update pending user decision. \"@ if($c -notmatch '## Checkpoint \\(2026-12-16, ros-02 source verification\\)'){ Set-Content -Path $path -Value ($c + $append) -Encoding UTF8 \"appended\" } else { \"already present\" } '@ | Set-Content \"$env:TEMP\\v51-inventory\\_sess2.ps1\" -Encoding UTF8 powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:TEMP\\v51-inventory\\_sess2.ps1\" 2\u003e&1 | Select-Object -Last 5 (execute)"]} -->
 [Timestamp: 2026/12/16 23:50:44]
